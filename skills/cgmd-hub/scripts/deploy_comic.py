@@ -288,6 +288,27 @@ def stage_pillow(python: str, root: Optional[Path] = None) -> str:
 LEANREA_TARBALL = "https://codeload.github.com/hukeying85-ux/leanrea/tar.gz/main"
 
 
+LEANREA_ATTEMPTS = 3
+
+
+def _archive_is_complete(path: Path) -> Tuple[bool, str]:
+    """True only if the gzip stream ends properly.
+
+    A truncated gzip still starts with the right magic bytes and can be large,
+    so size alone proves nothing.  gzip.GzipFile raises EOFError at the missing
+    end-of-stream marker, which is cheap to detect and worth checking before
+    spending minutes on an unpack that is doomed.
+    """
+    import gzip
+    try:
+        with gzip.open(path, "rb") as handle:
+            while handle.read(1 << 20):
+                pass
+    except Exception as exc:                    # noqa: BLE001
+        return False, f"{type(exc).__name__}: {exc}"
+    return True, "ok"
+
+
 def _fetch_leanrea_tarball(root: Path, work: Path, notice=None) -> Optional[Path]:
     """Get leanrea via curl + tar instead of git.
 
@@ -300,12 +321,25 @@ def _fetch_leanrea_tarball(root: Path, work: Path, notice=None) -> Optional[Path
     Returns the healing-comic directory, or None so the caller can fall back.
     """
     archive = work / "_leanrea.tar.gz"
-    for url in (LEANREA_TARBALL,):
-        code, out = run(["curl", "-sSLk", "--max-time", "900", "-o", str(archive), url],
+    for attempt in range(1, LEANREA_ATTEMPTS + 1):
+        if archive.exists():
+            archive.unlink(missing_ok=True)
+        code, out = run(["curl", "-sSLk", "--max-time", "900", "--retry", "3",
+                         "--retry-delay", "2", "-o", str(archive), LEANREA_TARBALL],
                         timeout=1000)
         if not archive.is_file() or archive.stat().st_size < 1_000_000:
             if notice:
-                notice(f"     curl could not download leanrea ({len(out)} bytes of output)")
+                notice(f"     download attempt {attempt} produced no usable file")
+            continue
+
+        # codeload ignores Range requests, so a truncated transfer cannot be
+        # resumed - it must be fetched again whole.  Verify the archive before
+        # trusting it: g9 got 286 MB that ended mid-stream and the unpack failed
+        # with a bare EOFError.
+        healthy, why = _archive_is_complete(archive)
+        if not healthy:
+            if notice:
+                notice(f"     download attempt {attempt} was incomplete ({why}); retrying")
             continue
 
         extract = work / "_extract"
@@ -313,23 +347,27 @@ def _fetch_leanrea_tarball(root: Path, work: Path, notice=None) -> Optional[Path
             _force_remove(extract)
         extract.mkdir(parents=True, exist_ok=True)
 
-        # tar is present on Windows 10; Python's tarfile is the fallback because
-        # it also handles the symlinks that bsdtar may refuse.
-        code, out = run(["tar", "-xzf", str(archive), "-C", str(extract)], timeout=1800)
         inner = None
+        code, out = run(["tar", "-xzf", str(archive), "-C", str(extract)], timeout=1800)
         if code == 0:
             tops = [p for p in extract.iterdir() if p.is_dir()]
             inner = tops[0] if len(tops) == 1 else None
+
         if inner is None:
             import tarfile
+            # EOFError is neither OSError nor TarError - that is exactly how g9
+            # produced a traceback.  Catch Exception, and say what happened.
             try:
                 with tarfile.open(archive) as tf:
-                    tops = {m.name.split("/")[0] for m in tf.getmembers()}
+                    names = tf.getnames()
+                    tops = {n.split("/")[0] for n in names}
                     tf.extractall(extract)
                 inner = extract / tops.pop() if len(tops) == 1 else None
-            except (OSError, tarfile.TarError) as exc:
+            except Exception as exc:            # noqa: BLE001 - never traceback
                 if notice:
-                    notice(f"     could not unpack leanrea: {exc}")
+                    notice(f"     could not unpack leanrea: {type(exc).__name__}: {exc}")
+                if extract.exists():
+                    _force_remove(extract)
                 continue
 
         source = (inner / "healing-comic") if inner else None
@@ -913,5 +951,27 @@ def main(argv: Optional[List[str]] = None) -> int:
         return 1
 
 
+    except KeyboardInterrupt:
+        print("\ninterrupted - nothing was deleted", flush=True)
+        return 130
+    except Exception as exc:                    # noqa: BLE001
+        # g9 leaked EOFError straight to the operator because EOFError is
+        # neither OSError nor a tarfile.TarError.  Any exception that gets this
+        # far is a bug in this script, not in the machine, and it must still
+        # read like a result rather than a Python traceback.
+        import traceback
+        print(f"\nFAILED [internal]: {type(exc).__name__}: {exc}", flush=True)
+        print("  This is a bug in the deploy script, not your machine.", flush=True)
+        print("  Nothing was deleted.  The last lines of the detail below matter",
+              flush=True)
+        detail = "".join(traceback.format_exception(type(exc), exc, exc.__traceback__))
+        print("\n".join(detail.strip().splitlines()[-6:]), flush=True)
+        try:
+            write_receipt(root, {"schema": SCHEMA, "ok": False, "root": str(root),
+                                 "failed_step": "internal",
+                                 "message": f"{type(exc).__name__}: {exc}"})
+        except Exception:                       # noqa: BLE001
+            pass
+        return 1
 if __name__ == "__main__":
     sys.exit(main())

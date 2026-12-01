@@ -807,3 +807,80 @@ def test_a_corrupt_download_is_rejected(dc, tmp_path, monkeypatch) -> None:
     work.mkdir()
     assert dc._fetch_leanrea_tarball(tmp_path, work, None) is None
     assert not (work / "healing-comic").exists()
+
+
+# ---------------------------------------- truncated download (the g9 traceback)
+
+def test_a_truncated_archive_is_detected(dc, tmp_path) -> None:
+    """EOFError is not an OSError, which is how g9 leaked a traceback."""
+    import gzip
+    good = tmp_path / "good.tgz"
+    with gzip.open(good, "wb") as handle:
+        handle.write(b"payload" * 10_000)
+    assert dc._archive_is_complete(good) == (True, "ok")
+
+    # Cut in half: a real dropped connection loses far more than the trailing
+    # padding, and 500 bytes can still leave a readable stream.
+    truncated = tmp_path / "cut.tgz"
+    truncated.write_bytes(good.read_bytes()[: len(good.read_bytes()) // 2])
+    healthy, why = dc._archive_is_complete(truncated)
+    assert healthy is False
+    assert "EOFError" in why
+
+
+def test_a_truncated_download_is_retried_and_recovers(dc, tmp_path, monkeypatch) -> None:
+    """The operator's exact failure: 286 MB ending mid-stream."""
+    import gzip
+    import io
+    import os as _os
+    import tarfile as _tarfile
+
+    buffer = io.BytesIO()
+    with _tarfile.open(fileobj=buffer, mode="w:gz") as tf:
+        payload = _os.urandom(3_000_000)
+        info = _tarfile.TarInfo("leanrea-main/healing-comic/scripts/compose.py")
+        info.size = len(payload)
+        tf.addfile(info, io.BytesIO(payload))
+    good = buffer.getvalue()
+    # Still above the 1 MB sanity floor, so the truncation check is what
+    # rejects it - not the "this looks like an error page" guard.
+    cut = good[: max(1_200_000, len(good) // 2)]
+
+    state = {"n": 0}
+
+    def fake_run(cmd, cwd=None, timeout=1800, capture=True):
+        if cmd[0] == "curl":
+            state["n"] += 1
+            dest = Path(str(cmd[cmd.index("-o") + 1]))
+            dest.write_bytes(cut if state["n"] == 1 else good)
+            return 0, ""
+        if cmd[0] == "tar":
+            import subprocess as _sp
+            return _sp.run(cmd, capture_output=True, text=True).returncode, ""
+        return 0, ""
+
+    monkeypatch.setattr(dc, "run", fake_run)
+    notices = []
+    work = tmp_path / "healing-comic"
+    work.mkdir()
+    result = dc._fetch_leanrea_tarball(tmp_path, work, notices.append)
+
+    assert result is not None, "the retry must recover"
+    assert (result / "scripts" / "compose.py").is_file()
+    assert state["n"] == 2, "exactly one retry should have been needed"
+    assert any("incomplete" in n for n in notices)
+
+
+def test_an_unexpected_exception_is_not_a_traceback(dc, tmp_path, monkeypatch, capsys) -> None:
+    """Whatever goes wrong, the operator sees a result, not a stack trace."""
+    def boom(*_a, **_k):
+        raise EOFError("Compressed file ended before the end-of-stream marker")
+
+    monkeypatch.setattr(dc, "deploy", boom)
+    code = dc.main(["--root", str(tmp_path / "apps")])
+
+    assert code == 1
+    out = capsys.readouterr().out
+    assert "Traceback (most recent call last)" not in out
+    assert "FAILED [internal]" in out
+    assert "not your machine" in out
