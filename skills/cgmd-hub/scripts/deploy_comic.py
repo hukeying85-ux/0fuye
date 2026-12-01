@@ -162,25 +162,126 @@ def stage_environment(root: Path) -> Dict[str, Any]:
     return info
 
 
-def stage_pillow(python: str) -> str:
+PYPI_JSON = "https://pypi.org/pypi/Pillow/json"
+
+
+def _wheel_for(python: str, version: str = "") -> Optional[Dict[str, Any]]:
+    """Find the Windows wheel matching this interpreter.
+
+    pip on the operator's box cannot reach the package index ("from versions:
+    none"), but curl with -k works, so the wheel is fetched over curl and pip is
+    used only for the offline install.
+    """
+    import json as _json
+    import urllib.request
+    try:
+        with urllib.request.urlopen(PYPI_JSON, timeout=60) as resp:
+            data = _json.load(resp)
+    except Exception:                                     # noqa: BLE001
+        return None
+
+    # The tag must come from the TARGET interpreter, not from the one running
+    # this script.  Resolving cp311 here while the desktop runs 3.12 produced a
+    # wheel pip can never install there.
+    tag, abi = None, None
+    code, out = run([python, "-c",
+                     "import sys;"
+                     "print('cp%d%d' % sys.version_info[:2] + ' ' + "
+                     "('cp%d%d' % sys.version_info[:2] if sys.version_info >= (3, 8) else 'cp36m'))"],
+                    timeout=60)
+    if code == 0 and out.strip():
+        parts = out.strip().splitlines()[-1].strip().split()
+        if parts:
+            tag = parts[0]
+            abi = parts[1] if len(parts) > 1 else parts[0]
+
+    def _rank(name: str) -> int:
+        # Prefer an exact cpXY-cpXY wheel, then abi3, then anything matching tag.
+        if abi and f"{abi}-{abi}" in name:
+            return 0
+        if "abi3" in name:
+            return 1
+        return 2
+
+    def _release_key(rel: str):
+        parts = []
+        for piece in rel.split("."):
+            parts.append(int(piece) if piece.isdigit() else 0)
+        return tuple(parts)
+
+    # Newest release first.  Pillow 13 needs Python >= 3.11, so a 3.10 box needs
+    # an older release that still ships a cp310 wheel - do not pin one version.
+    releases = [r for r in data.get("releases", {}) if r]
+    releases.sort(key=_release_key, reverse=True)
+    if version:
+        releases = [version] + [r for r in releases if r != version]
+
+    for release in releases:
+        candidates = []
+        for item in data["releases"].get(release, []) or []:
+            name = item.get("filename", "")
+            if not name.endswith(".whl") or "win_amd64" not in name:
+                continue
+            if not name.startswith("pillow-"):
+                continue
+            if tag and tag not in name and "abi3" not in name:
+                continue
+            if "cp3" in name and not (tag and tag in name) and "abi3" not in name:
+                continue
+            candidates.append((_rank(name), item.get("url"), name))
+        if candidates:
+            candidates.sort()
+            return {"url": candidates[0][1], "filename": candidates[0][2],
+                    "release": release}
+    return None
+
+
+def stage_pillow(python: str, root: Optional[Path] = None) -> str:
     """Make sure Pillow is importable; install it if not.
 
-    The composer needs Pillow and nothing else.  Failing here is a hard stop,
-    because every later page render would fail anyway.
+    Tries three routes in order, because each fails for a different reason on
+    this box:
+      1. it may already be there;
+      2. `pip install Pillow` needs the index, which is unreachable;
+      3. so download the wheel with curl (which works with -k) and install it
+         from disk with --no-index.
+    A hard stop with the exact manual command is better than a vague failure.
     """
     code, _ = run([python, "-c", "import PIL"], timeout=120)
     if code == 0:
         return "already installed"
+
     code, out = run([python, "-m", "pip", "install", "--quiet",
                      "--disable-pip-version-check", "Pillow"], timeout=900)
-    code2, _ = run([python, "-c", "import PIL"], timeout=120)
-    if code2 != 0:
-        raise StepFailed(
-            "pillow",
-            "Pillow is not importable and could not be installed",
-            f"Try manually: {python} -m pip install Pillow\n{tail(out)}",
-        )
-    return "installed"
+    code, _ = run([python, "-c", "import PIL"], timeout=120)
+    if code == 0:
+        return "installed (online)"
+
+    wheel_dir = (root or Path.cwd()) / "_wheels"
+    wheel_dir.mkdir(parents=True, exist_ok=True)
+    chosen = _wheel_for(python)
+    url = chosen["url"] if chosen else None
+    detail = tail(out, 6)
+    if url:
+        wheel = wheel_dir / chosen["filename"]
+        if not wheel.is_file() or wheel.stat().st_size < 100_000:
+            run(["curl", "-sSLk", "--max-time", "600", "-o", str(wheel), url], timeout=700)
+        if wheel.is_file() and wheel.stat().st_size > 100_000:
+            run([python, "-m", "pip", "install", "--quiet", "--no-index",
+                 "--disable-pip-version-check", str(wheel)], timeout=900)
+            code, _ = run([python, "-c", "import PIL"], timeout=120)
+            if code == 0:
+                return f"installed (offline {chosen['release']} from {wheel.name})"
+        detail = f"downloaded {url} but the install still failed\n{detail}"
+
+    raise StepFailed(
+        "pillow",
+        "Pillow is not importable and could not be installed",
+        "No internet route from this box to the package index.\n"
+        f"Manual fix - download this file in a browser, then run:\n"
+        f"  {url or 'https://pypi.org/project/Pillow/#files'}\n"
+        f"  \"{python}\" -m pip install --no-index <downloaded>.whl\n{detail}",
+    )
 
 
 def stage_leanrea(root: Path, git: List[str]) -> Path:
@@ -391,7 +492,7 @@ def deploy(root: Path, python: str, skip_healing: bool = False,
     step("environment", f"{info['free_bytes'] / 1024**3:.1f} GB free"
          if info["free_bytes"] else "free space unknown")
 
-    pillow = stage_pillow(python)
+    pillow = stage_pillow(python, root)
     step("pillow", pillow)
 
     if not skip_healing:

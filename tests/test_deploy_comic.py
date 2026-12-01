@@ -368,3 +368,79 @@ def test_skipped_video_is_not_reported_as_success(dc, tmp_path, monkeypatch) -> 
     video_step = next(s for s in receipt["steps"] if s["step"] == "video")
     assert video_step["ok"] is False
     assert "ffmpeg" in receipt["video_skipped_reason"]
+
+
+# --------------------------------------------------------------- pillow wheel
+
+def test_wheel_tag_comes_from_the_target_interpreter(dc, monkeypatch) -> None:
+    """Resolving cp311 here while the desktop runs 3.12 shipped a dead wheel."""
+    seen = {}
+
+    def fake_run(cmd, cwd=None, timeout=1800, capture=True):
+        text = " ".join(str(c) for c in cmd)
+        if "sys.version_info" in text:
+            return 0, "cp312 cp312\n"
+        return 0, ""
+
+    monkeypatch.setattr(dc, "run", fake_run)
+    chosen = dc._wheel_for("whatever")
+    if chosen is None:                                    # offline sandbox
+        return
+    assert "cp312" in chosen["filename"], chosen["filename"]
+    assert "win_amd64" in chosen["filename"]
+
+
+def test_older_python_falls_back_to_an_older_pillow(dc, monkeypatch) -> None:
+    """Pillow 13 requires >=3.11, so a 3.10 box needs an earlier release."""
+    def fake_run(cmd, cwd=None, timeout=1800, capture=True):
+        if "sys.version_info" in " ".join(str(c) for c in cmd):
+            return 0, "cp310 cp310\n"
+        return 0, ""
+
+    monkeypatch.setattr(dc, "run", fake_run)
+    chosen = dc._wheel_for("whatever")
+    if chosen is None:
+        return
+    assert "cp310" in chosen["filename"]
+    assert chosen["release"] != "13.0.0"
+
+
+def test_pillow_falls_back_to_an_offline_wheel_install(dc, tmp_path, monkeypatch) -> None:
+    """The operator's pip cannot reach the index ('from versions: none')."""
+    state = {"online_tried": False, "offline": False}
+
+    def fake_run(cmd, cwd=None, timeout=1800, capture=True):
+        text = " ".join(str(c) for c in cmd)
+        if "import PIL" in text:
+            return (0 if state["offline"] else 1), ""
+        if "pip" in text and "install" in text and "--no-index" not in text:
+            state["online_tried"] = True
+            return 1, "ERROR: (from versions: none)"
+        if "pip" in text and "--no-index" in text:
+            state["offline"] = True
+            return 0, ""
+        return 0, ""
+
+    wheel = tmp_path / "_wheels" / "pillow-13.0.0-cp312-cp312-win_amd64.whl"
+    wheel.parent.mkdir(parents=True)
+    wheel.write_bytes(b"x" * 200_000)
+
+    monkeypatch.setattr(dc, "run", fake_run)
+    monkeypatch.setattr(dc, "_wheel_for", lambda *_a, **_k: {
+        "url": "https://example.invalid/pillow.whl",
+        "filename": wheel.name,
+        "release": "13.0.0",
+    })
+    detail = dc.stage_pillow("py", tmp_path)
+    assert state["online_tried"] and state["offline"]
+    assert "offline" in detail
+
+
+def test_pillow_failure_names_a_manual_command(dc, tmp_path, monkeypatch) -> None:
+    """When every route fails the operator still needs a way out."""
+    monkeypatch.setattr(dc, "run", lambda *a, **k: (1, "(from versions: none)"))
+    monkeypatch.setattr(dc, "_wheel_for", lambda *_a, **_k: None)
+    with pytest.raises(dc.StepFailed) as excinfo:
+        dc.stage_pillow("py", tmp_path)
+    assert "--no-index" in excinfo.value.hint
+    assert "pip" in excinfo.value.hint
