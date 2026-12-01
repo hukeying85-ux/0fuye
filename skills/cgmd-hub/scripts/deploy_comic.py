@@ -312,6 +312,16 @@ def stage_leanrea(root: Path, git: List[str], notice=None) -> Path:
             ) from exc
     work.mkdir(parents=True, exist_ok=True)
 
+    # A clone left behind by an earlier run may be unusable - the g5 build used
+    # `--sparse`, which leaves core.sparseCheckout=true forever, and neither
+    # fetch nor reset ever brings the missing directories back.  Refreshing such
+    # a repo can never succeed, so drop it and clone cleanly instead of
+    # inheriting a corpse.
+    if (repo / ".git").exists() and not (repo / "healing-comic").is_dir():
+        if notice:
+            notice("     previous clone is missing healing-comic - discarding it")
+        shutil.rmtree(repo, ignore_errors=True)
+
     if (repo / ".git").exists():
         code, out = run(git + ["-C", str(repo), "fetch", "--depth", "1", "origin", "main"], timeout=900)
         if code != 0:
@@ -333,6 +343,17 @@ def stage_leanrea(root: Path, git: List[str], notice=None) -> Path:
             raise StepFailed("leanrea", "git clone failed", tail(out))
 
     hc = repo / "healing-comic"
+    if not hc.is_dir() and (repo / ".git").exists():
+        # Last resort: the refresh path can preserve broken sparse state, so
+        # throw the repo away and clone once more before reporting failure.
+        if notice:
+            notice("     healing-comic still absent after refresh - recloning from scratch")
+        shutil.rmtree(repo, ignore_errors=True)
+        code, out = run(git + ["clone", "--depth", "1", LEANREA_URL, str(repo)], timeout=1800)
+        if code != 0:
+            raise StepFailed("leanrea", "git clone failed while rebuilding", tail(out))
+        hc = repo / "healing-comic"
+
     if not hc.is_dir():
         # Say what IS there - a bare "missing" cost a whole round trip.
         try:

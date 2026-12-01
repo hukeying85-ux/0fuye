@@ -577,3 +577,83 @@ def test_stage_font_returns_none_when_every_route_fails(dc, tmp_path, monkeypatc
     monkeypatch.setattr(dc, "CJK_FONT_CANDIDATES", ())
     monkeypatch.setattr(dc, "run", lambda *a, **k: (1, "nope"))
     assert dc.stage_font(tmp_path / "apps") is None
+
+
+# ------------------------------------------------ stale clone from earlier run
+
+def test_a_stale_sparse_clone_is_replaced_not_reused(dc, tmp_path, monkeypatch) -> None:
+    """g5 left a --sparse clone with core.sparseCheckout=true; g6 refreshed it,
+    which can never restore healing-comic.  It must be dropped and recloned."""
+    work = tmp_path / "healing-comic"
+    repo = work / "leanrea"
+    (repo / ".git").mkdir(parents=True)
+    (repo / "README.md").write_text("stale", encoding="utf-8")   # no healing-comic
+
+    seen = []
+
+    def fake_run(cmd, cwd=None, timeout=1800, capture=True):
+        text = " ".join(str(c) for c in cmd)
+        seen.append(text)
+        if "clone" in cmd:
+            target = Path(str(cmd[-1]))
+            (target / ".git").mkdir(parents=True, exist_ok=True)
+            (target / "healing-comic").mkdir(parents=True, exist_ok=True)
+        return 0, ""
+
+    monkeypatch.setattr(dc, "run", fake_run)
+    notices = []
+    hc = dc.stage_leanrea(tmp_path, ["git"], notice=notices.append)
+
+    assert hc.is_dir()
+    # it did NOT take the fetch/reset path on the broken repo
+    assert not any("fetch" in s for s in seen), "must not refresh an unusable clone"
+    assert any(" clone " in f" {x} " for x in seen)
+    assert any("discarding" in n for n in notices), "the operator must be told"
+
+
+def test_a_healthy_clone_is_still_refreshed_not_recloned(dc, tmp_path, monkeypatch) -> None:
+    """The good path must stay cheap: fetch + reset, no second full clone."""
+    repo = tmp_path / "healing-comic" / "leanrea"
+    (repo / ".git").mkdir(parents=True)
+    (repo / "healing-comic").mkdir(parents=True)
+
+    seen = []
+
+    def fake_run(cmd, cwd=None, timeout=1800, capture=True):
+        seen.append(" ".join(str(c) for c in cmd))
+        return 0, ""
+
+    monkeypatch.setattr(dc, "run", fake_run)
+    hc = dc.stage_leanrea(tmp_path, ["git"])
+
+    assert hc.is_dir()
+    assert any("fetch" in s for s in seen)
+    # Match the subcommand, not the substring: tmp_path contains the test name,
+    # which itself contains "cloned" - that false positive cost a debug cycle.
+    assert not any(" clone " in f" {s} " for s in seen), \
+        "a healthy clone must not be re-cloned"
+
+
+def test_reclone_happens_if_refresh_still_leaves_it_missing(dc, tmp_path, monkeypatch) -> None:
+    """Belt and braces: refresh can preserve broken sparse state."""
+    repo = tmp_path / "healing-comic" / "leanrea"
+    (repo / ".git").mkdir(parents=True)
+    (repo / "healing-comic").mkdir(parents=True)      # looks healthy at first
+
+    state = {"cloned": False}
+
+    def fake_run(cmd, cwd=None, timeout=1800, capture=True):
+        text = " ".join(str(c) for c in cmd)
+        if "fetch" in cmd:
+            (repo / "healing-comic").rmdir()          # refresh destroys it
+        if "clone" in cmd:
+            state["cloned"] = True
+            target = Path(str(cmd[-1]))
+            (target / ".git").mkdir(parents=True, exist_ok=True)
+            (target / "healing-comic").mkdir(parents=True, exist_ok=True)
+        return 0, ""
+
+    monkeypatch.setattr(dc, "run", fake_run)
+    hc = dc.stage_leanrea(tmp_path, ["git"])
+    assert hc.is_dir()
+    assert state["cloned"] is True
