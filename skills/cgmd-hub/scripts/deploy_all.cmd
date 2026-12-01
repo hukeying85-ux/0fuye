@@ -39,35 +39,39 @@ if not exist "F:\" (
   set "FAILED=1"
   goto :finish
 )
-for /f "tokens=3" %%a in ('dir /-c F:\ ^| findstr /C:"bytes free"') do set "FREEB=%%a"
+set "FREEB=0"
+call :diskfree
 if not defined FREEB set "FREEB=0"
 call :say "     F: free bytes = !FREEB!"
 
 REM ---------------------------------------------------------------- 1. python
-call :say "1/7  locating Python 3"
+call :say "1/7  locating a real Python 3"
+REM python.exe on this box is 2.7 and cannot run compose.py at all, so each
+REM candidate is asked its version and only a major of 3 is accepted.  py -3
+REM goes first: the launcher resolves the newest 3.x even when PATH is 2.7.
 set "PY="
-for %%p in (python.exe py.exe) do (
-  if not defined PY (
-    where %%p >nul 2>&1 && set "PY=%%p"
-  )
+set "PYVER="
+call :try_python "py -3"
+if not defined PY call :try_python "python3"
+if not defined PY call :try_python "python"
+if not defined PY call :try_python "py"
+if not defined PY (
+  call :say "     no Python 3 found (python.exe here is 2.7); bootstrapping one into F:"
+  call :bootstrap_python
 )
 if not defined PY (
-  call :say "FAIL: no python on PATH. Install Python 3.10+ and tick 'Add to PATH'."
+  call :say "FAIL: could not obtain Python 3."
+  call :say "      Install Python 3.10+ from python.org and tick 'Add python.exe to PATH'."
   set "FAILED=1"
   goto :finish
 )
-set "PYVER="
-for /f "delims=" %%v in ('%PY% -c "import sys;print(sys.version.split()[0])" 2^>nul') do set "PYVER=%%v"
-call :say "     %PY% version !PYVER!"
-if not defined PYVER (
-  call :say "FAIL: python did not answer; try: py -3 -c \"print(1)\""
-  set "FAILED=1"
-  goto :finish
-)
+call :say "     using [!PY!]  version !PYVER!"
 
 REM pip cache must not fill C:
 set "PIP_CACHE_DIR=%ROOT%\_pipcache"
 if not exist "%PIP_CACHE_DIR%" mkdir "%PIP_CACHE_DIR%"
+if not exist "%PIP_CACHE_DIR%" set "PIP_CACHE_DIR=%TEMP%"
+set "PIP_NO_WARN_SCRIPT_LOCATION=0"
 
 REM ---------------------------------------------------------------- 2. tools
 call :say "2/7  checking git and ffmpeg"
@@ -179,8 +183,8 @@ if defined SKIP_HF (
   ) else (
     call :say "     WARN: ffmpeg or pages missing; video skipped"
   )
-  :after_hf
 )
+:after_hf
 
 REM ---------------------------------------------------------------- 5. bun
 if defined SKIP_TF (
@@ -316,6 +320,71 @@ echo   healing-comic video : %HF%\carousel.mp4
 echo   Toonflow            : http://127.0.0.1:3000/
 endlocal & exit /b 0
 
+:diskfree
+REM fsutil gives three locale-dependent lines; the middle number is free bytes.
+REM `dir | findstr "bytes free"` returns nothing on a Chinese-locale Windows.
+set "FREEB=0"
+for /f "tokens=1,2,3" %%a in ('fsutil volume diskfree F: 2^>nul ^| findstr /R "[0-9]"') do (
+  set "DN1=%%a"
+  set "DN2=%%b"
+)
+if defined DN2 echo !DN2!| findstr /R "^[0-9][0-9]*$" >nul && set "FREEB=!DN2!"
+if "!FREEB!"=="0" if defined DN1 echo !DN1!| findstr /R "^[0-9][0-9]*$" >nul && set "FREEB=!DN1!"
+if not defined FREEB set "FREEB=0"
+goto :eof
+
+:try_python
+REM Accept a candidate only if its major version is 3.
+set "CAND=%~1"
+set "VTEST="
+for /f "delims=" %%v in ('%CAND% -c "import sys;print(sys.version.split()[0])" 2^>nul') do set "VTEST=%%v"
+if not defined VTEST goto :eof
+for /f "tokens=1 delims=." %%m in ("!VTEST!") do set "VMAJ=%%m"
+if "!VMAJ!"=="3" (
+  set "PY=%CAND%"
+  set "PYVER=!VTEST!"
+)
+goto :eof
+
+:bootstrap_python
+REM Embeddable CPython into F: - no admin, no PATH surgery, no reboot.
+set "PBOOT=%ROOT%\_py3"
+if not exist "%PBOOT%" mkdir "%PBOOT%"
+set "PZIP=%PBOOT%\py3.zip"
+set "PURL=https://www.python.org/ftp/python/3.11.9/python-3.11.9-embed-amd64.zip"
+call :say "     downloading embedded Python 3.11"
+curl -sSLk --max-time 300 -o "!PZIP!" "!PURL!"
+if not exist "!PZIP!" (
+  call :say "     download failed"
+  goto :eof
+)
+for %%z in ("!PZIP!") do if %%~zz LSS 5000000 (
+  call :say "     download too small (!PZIP!)"
+  goto :eof
+)
+tar -xf "!PZIP!" -C "!PBOOT!" 2>>"%LOG%"
+if not exist "!PBOOT!\python.exe" (
+  call :say "     extract failed"
+  goto :eof
+)
+set "PY=!PBOOT!\python.exe"
+set "PYVER="
+for /f "delims=" %%v in ('"!PY!" -c "import sys;print(sys.version.split()[0])" 2^>nul') do set "PYVER=%%v"
+if not defined PYVER (
+  call :say "     embedded python will not start"
+  set "PY="
+  goto :eof
+)
+call :say "     embedded Python !PYVER! at !PBOOT!"
+REM The embeddable build has no pip and no site-packages on sys.path.
+set "PTH=!PBOOT!\python311._pth"
+if exist "!PTH!" (
+  findstr /c:"import site" "!PTH!" >nul 2>&1 || echo import site>>"!PTH!"
+)
+curl -sSLk --max-time 180 -o "!PBOOT!\get-pip.py" https://bootstrap.pypa.io/get-pip.py
+if exist "!PBOOT!\get-pip.py" "!PY!" "!PBOOT!\get-pip.py" --no-warn-script-location >>"%LOG%" 2>&1
+goto :eof
+
 :tail12
 REM Show the last lines of the log without PowerShell: findstr numbers every
 REM line, we keep the highest numbers, then strip the prefix.
@@ -330,6 +399,7 @@ for /f "tokens=1,* delims=:" %%a in ('findstr /n "^" "%LOG%" 2^>nul') do (
 goto :eof
 
 :say
-echo [%TIME%] %~1
-echo [%TIME%] %~1>>"%LOG%"
+set "MSG=%~1"
+echo [%TIME%] %MSG%
+>>"%LOG%" echo [%TIME%] %MSG%
 goto :eof

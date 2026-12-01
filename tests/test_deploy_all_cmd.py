@@ -198,3 +198,38 @@ def test_go_launcher_is_ascii_crlf() -> None:
     assert all(b < 128 for b in raw)
     text = raw.decode("ascii")
     assert text.count("\n") - text.count("\r\n") == 0
+
+
+def test_labels_are_at_column_zero() -> None:
+    """An indented label inside a block is skipped by cmd.exe.
+
+    `  :after_hf` sat inside an `if` block, so all three `goto :after_hf` jumps
+    would have found no label and aborted the script mid-run.
+    """
+    text = read_text()
+    indented = [l for l in text.splitlines()
+                if re.match(r"^\s+:[A-Za-z_]\w*\s*$", l)]
+    assert not indented, f"indented labels are unreachable: {indented}"
+
+
+def test_labels_are_unique_and_well_formed() -> None:
+    text = read_text()
+    labels = [l.strip() for l in text.splitlines() if re.match(r"^\s*:[A-Za-z_]\w*\s*$", l)]
+    assert len(labels) == len(set(labels)), "duplicate label"
+    for label in labels:
+        assert re.fullmatch(r":[A-Za-z_]\w*", label), f"malformed label {label!r}"
+
+
+def test_every_goto_resolves_to_a_real_label() -> None:
+    text = read_text()
+    labels = {l.strip()[1:] for l in text.splitlines() if re.match(r"^\s*:[A-Za-z_]\w*\s*$", l)}
+    gotos = {g for g in re.findall(r"goto\s+:?(\w+)", text, re.I) if g.lower() != "eof"}
+    missing = {g for g in gotos if g not in labels and g.lower() not in {x.lower() for x in labels}}
+    assert not missing, f"goto without label: {missing}"
+
+
+def test_helpers_are_defined_exactly_once() -> None:
+    text = read_text()
+    for helper in (":diskfree", ":try_python", ":bootstrap_python", ":say", ":tail12"):
+        count = len(re.findall(rf"^{re.escape(helper)}\s*$", text, re.M))
+        assert count == 1, f"{helper} defined {count} times"
