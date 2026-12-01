@@ -1,0 +1,17 @@
+{
+    "schema":  "cgmd.mailbox.result.v1",
+    "id":  "20261201T015824-c776",
+    "kind":  "files",
+    "status":  "unsupported",
+    "summary":  "unknown kind: files",
+    "detail":  null,
+    "logs_tail":  [
+
+                  ],
+    "note":  "verify files kind loaded after branch switch",
+    "requested_by":  "user",
+    "started_at":  "2026-12-01T09:58:58+08:00",
+    "finished_at":  "2026-12-01T09:58:58+08:00",
+    "seconds":  0.03,
+    "worker":  "DESKTOP-IEUDGS5"
+}
