@@ -41,6 +41,7 @@ import json
 import os
 import platform
 import shutil
+import stat
 import subprocess
 import sys
 import time
@@ -284,6 +285,62 @@ def stage_pillow(python: str, root: Optional[Path] = None) -> str:
     )
 
 
+def _force_remove(path: Path) -> None:
+    """Delete a tree and prove it is gone.
+
+    shutil.rmtree(ignore_errors=True) is what broke g7: on Windows the object
+    files under .git are read-only, rmtree could not remove them, the error was
+    swallowed, and what survived was a half-deleted directory whose .git is no
+    longer a valid repository.  The next git command then failed with
+    'fatal: not a git repository', which named the symptom but not the cause.
+
+    Clear the read-only bit first, then retry, then check.
+    """
+    if not path.exists():
+        return
+
+    def clear_readonly(func, target, _exc):
+        try:
+            os.chmod(target, stat.S_IWRITE | stat.S_IREAD | stat.S_IEXEC)
+            func(target)
+        except OSError:
+            pass
+
+    # Restore directory permissions first: a read-only directory cannot have
+    # its children unlinked no matter how hard the children are chmod-ed.
+    # Windows has no such bit (only the read-only file attribute matters), so
+    # this is a no-op there and never harmful.
+    for depth in range(6):
+        for dirpath, dirnames, _files in os.walk(path):
+            rel = Path(dirpath).relative_to(path)
+            if len(rel.parts) == depth:
+                try:
+                    os.chmod(dirpath, stat.S_IRWXU)
+                except OSError:
+                    pass
+
+    for _attempt in range(3):
+        try:
+            if sys.version_info >= (3, 12):
+                shutil.rmtree(path, onexc=clear_readonly)
+            else:
+                shutil.rmtree(path, onerror=clear_readonly)
+        except OSError:
+            pass
+        if not path.exists():
+            return
+        time.sleep(0.3)
+
+    if path.exists():
+        raise StepFailed(
+            "cleanup",
+            f"could not remove {path}",
+            "Something is holding this directory open.\n"
+            f"Close any Explorer window or editor on {path}, then re-run.\n"
+            "Nothing else was changed.",
+        )
+
+
 def stage_leanrea(root: Path, git: List[str], notice=None) -> Path:
     """Clone (or refresh) leanrea and return the healing-comic directory."""
     work = root / "healing-comic"
@@ -320,9 +377,24 @@ def stage_leanrea(root: Path, git: List[str], notice=None) -> Path:
     if (repo / ".git").exists() and not (repo / "healing-comic").is_dir():
         if notice:
             notice("     previous clone is missing healing-comic - discarding it")
-        shutil.rmtree(repo, ignore_errors=True)
+        _force_remove(repo)
 
     if (repo / ".git").exists():
+        probe = run(git + ["-C", str(repo), "rev-parse", "--is-inside-work-tree"], timeout=120)
+        if probe[0] != 0:
+            # A directory with a .git that git refuses: half-deleted tree.
+            # Fetching into it can only fail, so rebuild it.
+            if notice:
+                notice("     existing clone is not a usable repository - rebuilding")
+            _force_remove(repo)
+            code, out = run(git + ["clone", "--depth", "1", LEANREA_URL, str(repo)], timeout=1800)
+            if code != 0:
+                raise StepFailed("leanrea", "git clone failed while rebuilding", tail(out))
+            hc = repo / "healing-comic"
+            if not hc.is_dir():
+                raise StepFailed("leanrea", f"healing-comic is missing after rebuild at {repo}")
+            return hc
+
         code, out = run(git + ["-C", str(repo), "fetch", "--depth", "1", "origin", "main"], timeout=900)
         if code != 0:
             raise StepFailed("leanrea", "git fetch failed", tail(out))
@@ -330,8 +402,7 @@ def stage_leanrea(root: Path, git: List[str], notice=None) -> Path:
         if code != 0:
             raise StepFailed("leanrea", "could not refresh the existing clone", tail(out))
     else:
-        if repo.exists():
-            shutil.rmtree(repo, ignore_errors=True)
+        _force_remove(repo)
         # Plain clone on purpose.  The earlier `--sparse --filter=blob:none`
         # form left only the root README + LICENSE on disk, because
         # `git sparse-checkout set healing-comic` silently did nothing and its
@@ -341,6 +412,13 @@ def stage_leanrea(root: Path, git: List[str], notice=None) -> Path:
         code, out = run(git + ["clone", "--depth", "1", LEANREA_URL, str(repo)], timeout=1800)
         if code != 0:
             raise StepFailed("leanrea", "git clone failed", tail(out))
+        raw = run(git + ["-C", str(repo), "rev-parse", "--is-inside-work-tree"], timeout=120)
+        if raw[0] != 0:
+            raise StepFailed(
+                "leanrea",
+                f"the clone at {repo} is not a usable git repository",
+                tail(raw[1]) + "\nDelete that directory and re-run.",
+            )
 
     hc = repo / "healing-comic"
     if not hc.is_dir() and (repo / ".git").exists():
@@ -348,7 +426,7 @@ def stage_leanrea(root: Path, git: List[str], notice=None) -> Path:
         # throw the repo away and clone once more before reporting failure.
         if notice:
             notice("     healing-comic still absent after refresh - recloning from scratch")
-        shutil.rmtree(repo, ignore_errors=True)
+        _force_remove(repo)
         code, out = run(git + ["clone", "--depth", "1", LEANREA_URL, str(repo)], timeout=1800)
         if code != 0:
             raise StepFailed("leanrea", "git clone failed while rebuilding", tail(out))

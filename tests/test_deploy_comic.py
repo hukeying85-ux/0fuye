@@ -657,3 +657,66 @@ def test_reclone_happens_if_refresh_still_leaves_it_missing(dc, tmp_path, monkey
     hc = dc.stage_leanrea(tmp_path, ["git"])
     assert hc.is_dir()
     assert state["cloned"] is True
+
+
+# --------------------------------------------- half-deleted tree (the g7 crash)
+
+def test_force_remove_deletes_read_only_trees(dc, tmp_path) -> None:
+    """Windows keeps .git objects read-only; ignore_errors left a corpse."""
+    import os as _os
+    import stat as _stat
+    victim = tmp_path / "repo"
+    (victim / ".git" / "objects").mkdir(parents=True)
+    payload = victim / ".git" / "objects" / "pack"
+    payload.write_bytes(b"x")
+    _os.chmod(payload, _stat.S_IREAD)
+    _os.chmod(victim / ".git" / "objects", _stat.S_IREAD | _stat.S_IEXEC)
+
+    dc._force_remove(victim)
+    assert not victim.exists(), "a read-only tree must actually be gone"
+
+
+def test_force_remove_says_so_when_it_cannot_delete(dc, tmp_path, monkeypatch) -> None:
+    """Silently continuing is what produced 'not a git repository'."""
+    victim = tmp_path / "repo"
+    victim.mkdir()
+    (victim / "f").write_bytes(b"x")
+
+    real_rmtree = dc.shutil.rmtree
+    monkeypatch.setattr(dc.shutil, "rmtree", lambda *a, **k: None)   # never deletes
+    with pytest.raises(dc.StepFailed) as excinfo:
+        dc._force_remove(victim)
+    assert "could not remove" in excinfo.value.message
+    assert "holding this directory open" in excinfo.value.hint
+
+
+def test_an_unusable_dot_git_is_rebuilt_not_fetched_into(dc, tmp_path, monkeypatch) -> None:
+    """Half-deleted clone: .git is there but git rejects it."""
+    repo = tmp_path / "healing-comic" / "leanrea"
+    (repo / ".git").mkdir(parents=True)
+    (repo / "healing-comic").mkdir(parents=True)   # present, so the earlier
+                                                   # "missing" check does not fire
+
+    seen = []
+    state = {"healthy": False}
+
+    def fake_run(cmd, cwd=None, timeout=1800, capture=True):
+        text = " ".join(str(c) for c in cmd)
+        seen.append(text)
+        if "rev-parse" in cmd:
+            # only the pre-existing corpse is invalid; a fresh clone is fine
+            return (1, "fatal: not a git repository") if not state["healthy"] else (0, "true")
+        if "clone" in cmd:
+            target = Path(str(cmd[-1]))
+            (target / ".git").mkdir(parents=True, exist_ok=True)
+            (target / "healing-comic").mkdir(parents=True, exist_ok=True)
+            state["healthy"] = True
+        return 0, ""
+
+    monkeypatch.setattr(dc, "run", fake_run)
+    notices = []
+    hc = dc.stage_leanrea(tmp_path, ["git"], notice=notices.append)
+
+    assert hc.is_dir()
+    assert not any("fetch" in s for s in seen), "must not fetch into a broken repo"
+    assert any("rebuilding" in n for n in notices)
