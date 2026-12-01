@@ -884,3 +884,125 @@ def test_an_unexpected_exception_is_not_a_traceback(dc, tmp_path, monkeypatch, c
     assert "Traceback (most recent call last)" not in out
     assert "FAILED [internal]" in out
     assert "not your machine" in out
+
+
+# -------------------------------- contents API transport (the 286 MB blocker)
+
+def test_spec_preference_is_shared_by_downloader_and_chooser(dc, tmp_path) -> None:
+    """They disagreed once: the downloader fetched spec-3-7, find_spec wanted
+    spec-xhs8, and the render died with 'no usable spec file'."""
+    import json as _json
+    (tmp_path / "examples").mkdir(parents=True)
+    for name in dc.SPEC_PREFERENCE:
+        (tmp_path / "examples" / name).write_text(_json.dumps([]), encoding="utf-8")
+    assert dc.find_spec(tmp_path).name == dc.SPEC_PREFERENCE[0]
+
+
+def test_find_spec_lists_what_it_found(dc, tmp_path) -> None:
+    (tmp_path / "examples").mkdir(parents=True)
+    (tmp_path / "examples" / "something-else.json").write_text("[]", encoding="utf-8")
+    with pytest.raises(dc.StepFailed) as excinfo:
+        dc.find_spec(tmp_path)
+    assert "something-else.json" in excinfo.value.hint
+
+
+def test_api_transport_uses_api_urls_not_raw(dc, tmp_path, monkeypatch) -> None:
+    """raw.githubusercontent.com is unreachable here; its URLs must never be used."""
+    import json as _json
+
+    requested = []
+
+    def fake_run(cmd, cwd=None, timeout=1800, capture=True):
+        if cmd[0] == "curl":
+            url = cmd[-1]
+            requested.append(url)
+            has_o = "-o" in cmd
+            dest = Path(str(cmd[cmd.index("-o") + 1])) if has_o else None
+            if "contents/healing-comic/scripts" in url and not url.endswith(".py"):
+                payload = [{"type": "file", "name": "compose.py",
+                            "url": f"{dc.API_ROOT}/healing-comic/scripts/compose.py"}]
+            elif url.endswith("compose.py"):
+                payload = b"print('hi')\n"
+            elif "contents/healing-comic/references" in url:
+                payload = []
+            elif "contents/healing-comic/examples" in url and not url.endswith(".json"):
+                payload = [{"type": "file", "name": dc.SPEC_PREFERENCE[0],
+                            "url": f"{dc.API_ROOT}/healing-comic/examples/{dc.SPEC_PREFERENCE[0]}"}]
+            elif url.endswith(".json"):
+                payload = b"[]"
+            else:
+                payload = []
+            body = payload if isinstance(payload, bytes) else _json.dumps(payload).encode()
+            if dest is None:
+                return 0, body.decode("utf-8", "replace")   # _api_list reads stdout
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            dest.write_bytes(body)
+            return 0, ""
+        return 0, ""
+
+    monkeypatch.setattr(dc, "run", fake_run)
+    work = tmp_path / "healing-comic"
+    work.mkdir()
+    result = dc._fetch_leanrea_api(work, None)
+
+    assert result is not None
+    assert (result / "scripts" / "compose.py").is_file()
+    assert not any("raw.githubusercontent.com" in u for u in requested), requested
+
+
+def test_api_transport_lands_in_the_same_place_as_the_others(dc, tmp_path, monkeypatch) -> None:
+    """Whichever transport wins, the paths in the logs must not change."""
+    import json as _json
+
+    def fake_run(cmd, cwd=None, timeout=1800, capture=True):
+        if cmd[0] == "curl":
+            url = cmd[-1]
+            has_o = "-o" in cmd
+            dest = Path(str(cmd[cmd.index("-o") + 1])) if has_o else None
+            if "scripts" in url and not url.endswith(".py"):
+                payload = [{"type": "file", "name": "compose.py",
+                            "url": f"{dc.API_ROOT}/healing-comic/scripts/compose.py"}]
+            elif url.endswith("compose.py"):
+                payload = b"x"
+            elif "examples" in url and not url.endswith(".json"):
+                payload = [{"type": "file", "name": dc.SPEC_PREFERENCE[0],
+                            "url": f"{dc.API_ROOT}/healing-comic/examples/spec.json"}]
+            elif url.endswith(".json"):
+                payload = b"[]"
+            else:
+                payload = []
+            body = payload if isinstance(payload, bytes) else _json.dumps(payload).encode()
+            if dest is None:
+                return 0, body.decode("utf-8", "replace")   # _api_list reads stdout
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            dest.write_bytes(body)
+            return 0, ""
+        return 0, ""
+
+    monkeypatch.setattr(dc, "run", fake_run)
+    work = tmp_path / "healing-comic"
+    work.mkdir()
+    result = dc._fetch_leanrea_api(work, None)
+    assert result == work / "leanrea" / "healing-comic"
+
+
+def test_api_failure_falls_through_to_git(dc, tmp_path, monkeypatch, no_network) -> None:
+    monkeypatch.setattr(dc, "_fetch_leanrea_tarball", lambda *a, **k: None)
+    monkeypatch.setattr(dc, "_fetch_leanrea_api", lambda *a, **k: None)
+
+    seen = []
+
+    def fake_run(cmd, cwd=None, timeout=1800, capture=True):
+        seen.append(" ".join(str(c) for c in cmd))
+        if "clone" in cmd:
+            target = Path(str(cmd[-1]))
+            (target / ".git").mkdir(parents=True, exist_ok=True)
+            (target / "healing-comic").mkdir(parents=True, exist_ok=True)
+        return 0, ""
+
+    monkeypatch.setattr(dc, "run", fake_run)
+    notices = []
+    hc = dc.stage_leanrea(tmp_path, ["git"], notice=notices.append)
+
+    assert hc.is_dir()
+    assert any("falling back to git" in n for n in notices)

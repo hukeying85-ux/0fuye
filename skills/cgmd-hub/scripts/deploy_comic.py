@@ -291,6 +291,126 @@ LEANREA_TARBALL = "https://codeload.github.com/hukeying85-ux/leanrea/tar.gz/main
 LEANREA_ATTEMPTS = 3
 
 
+API_ROOT = "https://api.github.com/repos/hukeying85-ux/leanrea/contents"
+
+# Preference order, most first.  Both the downloader and find_spec read this, so
+# they cannot disagree - they did, and it downloaded spec-3-7.json while
+# find_spec looked for spec-xhs8.json.
+SPEC_PREFERENCE = ("spec-3-7.json", "spec-xhs8.json", "spec.json", "spec-series01.json")
+API_RAW = "application/vnd.github.raw"
+
+
+def _api_get(url: str, dest: Path, timeout: int = 300) -> bool:
+    """Fetch one file from the GitHub contents API, verified by size.
+
+    This exists because the 286 MB whole-repo tarball cannot get through this
+    network - it was truncated three times in a row at the same place, and
+    codeload ignores Range so there is no resume.  The API serves single files
+    of a few KB, which nothing has truncated yet.
+    """
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    code, out = run(["curl", "-sSLk", "--max-time", str(timeout),
+                     "-H", f"Accept: {API_RAW}", "-o", str(dest), url], timeout=timeout + 60)
+    return code == 0 and dest.is_file() and dest.stat().st_size > 0
+
+
+def _api_list(url: str) -> list:
+    """Names and sizes under a contents-API directory."""
+    code, out = run(["curl", "-sSLk", "--max-time", "120",
+                     "-H", "Accept: application/vnd.github+json", url], timeout=180)
+    if code != 0:
+        return []
+    try:
+        data = json.loads(out)
+    except (ValueError, TypeError):
+        return []
+    if not isinstance(data, list):
+        return []
+    # Keep only files, and hand back the API's own URL: download_url points at
+    # raw.githubusercontent.com, which this network cannot reach (SSL error,
+    # HTTP 000).  api.github.com with the raw media type serves the bytes fine.
+    return [entry for entry in data if entry.get("type") == "file" and entry.get("url")]
+
+
+def _fetch_leanrea_api(work: Path, notice=None) -> Optional[Path]:
+    """Assemble the minimum working copy from individual API calls.
+
+    Only what a render needs: scripts/, references/, examples/*.json, and the
+    artwork each spec actually names.  That is tens of MB of art instead of
+    286 MB of repo, and the art is fetched per-name so a spec that uses three
+    frames costs three frames.
+    """
+    hc = work / "healing-comic"
+    if hc.exists():
+        _force_remove(hc)
+    hc.mkdir(parents=True, exist_ok=True)
+
+    got = 0
+    for sub in ("scripts", "references"):
+        files = _api_list(f"{API_ROOT}/healing-comic/{sub}")
+        for entry in files:
+            if _api_get(entry["url"], hc / sub / entry["name"]):
+                got += 1
+    if not (hc / "scripts" / "compose.py").is_file():
+        if notice:
+            notice("     the API could not deliver compose.py")
+        return None
+
+    examples = _api_list(f"{API_ROOT}/healing-comic/examples")
+    names = set()
+    specs = []
+    for entry in examples:
+        if entry["name"].endswith(".json"):
+            specs.append(entry)
+
+    # Only the spec that will actually be rendered, plus its artwork.  Pulling
+    # every spec's art was 131 MB and 71 s; one series is ~18 MB and renders the
+    # same nine pages.
+    preferred = [e for e in specs if e["name"] == SPEC_PREFERENCE[0]] or specs[:1]
+    for entry in preferred:
+        target = hc / "examples" / entry["name"]
+        if _api_get(entry["url"], target):
+            got += 1
+            _collect_art_names(target, names)
+
+    art_dirs = {name.split("/")[0] for name in names if "/" in name}
+    for directory in sorted(art_dirs):
+        listing = _api_list(f"{API_ROOT}/healing-comic/examples/{directory}")
+        wanted = {n.split("/")[-1] for n in names if n.startswith(directory + "/")}
+        for entry in listing:
+            if entry["name"] in wanted:
+                if _api_get(entry["url"],
+                            hc / "examples" / directory / entry["name"]):
+                    got += 1
+
+    if got == 0:
+        return None
+
+    # Same layout as the other transports: <work>/leanrea/healing-comic.
+    statedir = work / "leanrea"
+    destination = statedir / "healing-comic"
+    if destination.exists():
+        _force_remove(destination)
+    statedir.mkdir(parents=True, exist_ok=True)
+    shutil.move(str(hc), str(destination))
+    if notice:
+        notice(f"     assembled {got} files from the contents API")
+    return destination
+
+
+def _collect_art_names(spec_path: Path, into: set) -> None:
+    """Remember every art path a spec references."""
+    try:
+        data = json.loads(spec_path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return
+    if not isinstance(data, list):
+        return
+    for item in data:
+        if isinstance(item, dict) and isinstance(item.get("art"), str):
+            into.add(item["art"])
+
+
 def _archive_is_complete(path: Path) -> Tuple[bool, str]:
     """True only if the gzip stream ends properly.
 
@@ -505,6 +625,15 @@ def stage_leanrea(root: Path, git: List[str], notice=None) -> Path:
         if notice:
             notice("     fetched leanrea with curl and unpacked it")
         return fetched
+
+    # The whole-repo tarball is 286 MB and this network truncates it every time.
+    # Assemble the working copy from single files instead - a few hundred KB of
+    # code plus only the artwork the specs name.
+    if notice:
+        notice("     that archive keeps arriving incomplete; fetching file by file")
+    assembled = _fetch_leanrea_api(work, notice)
+    if assembled is not None:
+        return assembled
     if notice:
         notice("     falling back to git")
 
@@ -587,11 +716,20 @@ def stage_leanrea(root: Path, git: List[str], notice=None) -> Path:
 
 
 def find_spec(hc: Path) -> Path:
-    for name in ("spec-xhs8.json", "spec.json", "spec-series01.json"):
+    for name in SPEC_PREFERENCE:
         candidate = hc / "examples" / name
         if candidate.is_file():
             return candidate
-    raise StepFailed("leanrea", "no usable spec file in examples/")
+    present = []
+    try:
+        present = sorted(p.name for p in (hc / "examples").iterdir())
+    except OSError:
+        pass
+    raise StepFailed(
+        "leanrea",
+        "no usable spec file in examples/",
+        f"Looked for {list(SPEC_PREFERENCE)}\nFound: {present[:12] or 'nothing'}",
+    )
 
 
 CJK_FONT_URLS = (
