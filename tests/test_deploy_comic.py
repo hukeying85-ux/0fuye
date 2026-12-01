@@ -444,3 +444,63 @@ def test_pillow_failure_names_a_manual_command(dc, tmp_path, monkeypatch) -> Non
         dc.stage_pillow("py", tmp_path)
     assert "--no-index" in excinfo.value.hint
     assert "pip" in excinfo.value.hint
+
+
+# ------------------------------------------------- blocking paths on the box
+
+def test_a_file_blocking_the_directory_is_parked_not_deleted(dc, tmp_path, monkeypatch) -> None:
+    """F:\\apps\\healing-comic existed as a FILE; mkdir raised WinError 183.
+
+    The operator's data must survive: move it aside, tell them the new name.
+    """
+    root = tmp_path / "apps"
+    root.mkdir()
+    blocker = root / "healing-comic"
+    blocker.write_text("IMPORTANT", encoding="utf-8")
+
+    def fake_run(cmd, cwd=None, timeout=1800, capture=True):
+        if "clone" in cmd:
+            target = Path(str(cmd[-1]))
+            (target / ".git").mkdir(parents=True, exist_ok=True)
+            (target / "healing-comic").mkdir(parents=True, exist_ok=True)
+        return 0, ""
+
+    monkeypatch.setattr(dc, "run", fake_run)
+    notices = []
+    hc = dc.stage_leanrea(root, ["git"], notice=notices.append)
+
+    assert hc.is_dir()
+    parked = list(root.glob("healing-comic.blocked-*"))
+    assert len(parked) == 1, "the blocking file must be preserved"
+    assert parked[0].read_text(encoding="utf-8") == "IMPORTANT"
+    assert any("moved" in n for n in notices), "the operator must be told"
+
+
+def test_parking_failure_explains_what_to_do(dc, tmp_path, monkeypatch) -> None:
+    """If the file cannot be moved, say so instead of crashing."""
+    root = tmp_path / "apps"
+    root.mkdir()
+    blocker = root / "healing-comic"
+    blocker.write_text("x", encoding="utf-8")
+
+    def no_rename(self, target):
+        raise OSError("access denied")
+
+    monkeypatch.setattr(dc.Path, "rename", no_rename)
+    with pytest.raises(dc.StepFailed) as excinfo:
+        dc.stage_leanrea(root, ["git"])
+    assert "not a directory" in excinfo.value.message
+    assert "Nothing was removed" in excinfo.value.hint
+
+
+def test_filesystem_errors_render_without_a_traceback(dc, tmp_path, monkeypatch, capsys) -> None:
+    def boom(*_a, **_k):
+        raise OSError(13, "Permission denied", str(tmp_path / "x"))
+
+    monkeypatch.setattr(dc, "deploy", boom)
+    code = dc.main(["--root", str(tmp_path / "apps")])
+    assert code == 1
+    out = capsys.readouterr().out
+    assert "FAILED [filesystem]" in out
+    assert "Traceback" not in out
+    assert "Nothing was deleted" in out

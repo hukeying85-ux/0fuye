@@ -284,13 +284,32 @@ def stage_pillow(python: str, root: Optional[Path] = None) -> str:
     )
 
 
-def stage_leanrea(root: Path, git: List[str]) -> Path:
+def stage_leanrea(root: Path, git: List[str], notice=None) -> Path:
     """Clone (or refresh) leanrea and return the healing-comic directory."""
     work = root / "healing-comic"
     repo = work / "leanrea"
 
     # The batch version called `git clone` into a parent that did not exist yet,
     # which is exactly the "system cannot find the path" the operator saw.
+    #
+    # `exist_ok=True` is not enough: on this box F:\apps\healing-comic exists as
+    # a *file* (probably a stray redirect from an earlier run), and mkdir then
+    # raises WinError 183 even with exist_ok.  Never delete the operator's data:
+    # move it aside under a timestamped name and say so.
+    if work.exists() and not work.is_dir():
+        stamp = time.strftime("%Y%m%d-%H%M%S")
+        parked = work.with_name(work.name + f".blocked-{stamp}")
+        try:
+            work.rename(parked)
+            if notice:
+                notice(f"     moved the blocking file aside -> {parked.name}")
+        except OSError as exc:
+            raise StepFailed(
+                "leanrea",
+                f"{work} exists and is not a directory, and could not be moved: {exc}",
+                f"Inspect it with:  dir \"{work}\"\n"
+                f"Then rename or delete it yourself and re-run. Nothing was removed.",
+            ) from exc
     work.mkdir(parents=True, exist_ok=True)
 
     if (repo / ".git").exists():
@@ -500,7 +519,7 @@ def deploy(root: Path, python: str, skip_healing: bool = False,
         if not git:
             raise StepFailed("leanrea", "git is not on PATH",
                              "Install Git for Windows, or use the release archive.")
-        hc = stage_leanrea(root, git)
+        hc = stage_leanrea(root, git, notice=say)
         step("leanrea", str(hc))
 
         out = root / "healing-comic" / "out"
@@ -573,6 +592,20 @@ def main(argv: Optional[List[str]] = None) -> int:
         print(f"\nreceipt: {path}")
         print("RESULT: OK")
         return 0
+    except OSError as exc:
+        # Filesystem surprises (WinError 183, permissions, long paths) must read
+        # like every other failure, with the step that hit them.
+        name = getattr(exc, "filename", "") or ""
+        print(f"\nFAILED [filesystem]: {exc}", flush=True)
+        print(f"  path: {name}", flush=True)
+        print("  Nothing was deleted.  Fix the path and re-run.", flush=True)
+        try:
+            write_receipt(root, {"schema": SCHEMA, "ok": False, "root": str(root),
+                                 "failed_step": "filesystem", "message": str(exc),
+                                 "path": name})
+        except OSError:
+            pass
+        return 1
     except StepFailed as exc:
         print(f"\nFAILED [{exc.step}]: {exc.message}", flush=True)
         if exc.hint:
