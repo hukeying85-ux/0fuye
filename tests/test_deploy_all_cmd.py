@@ -124,3 +124,77 @@ def test_bun_zip_extraction_avoids_powershell() -> None:
     text = read_text()
     assert "tar -xf" in text, "use Windows' bundled bsdtar"
     assert "Expand-Archive" not in text
+
+
+def test_git_blob_keeps_crlf() -> None:
+    """The committed blob must carry CRLF, not just the working tree.
+
+    Adding `*.cmd text eol=crlf` to .gitattributes looked helpful and was the
+    opposite: git normalized the stored blob to LF, so a fresh clone would hand
+    cmd.exe a LF-only script.  The file is stored verbatim instead, which means
+    .gitattributes must NOT mention it.
+    """
+    import subprocess
+
+    attrs = (REPO_ROOT / ".gitattributes").read_text(encoding="utf-8")
+    assert "*.cmd" not in attrs, "an eol rule would rewrite the .cmd blob to LF"
+
+    head = subprocess.run(
+        ["git", "show", "HEAD:skills/cgmd-hub/scripts/deploy_all.cmd"],
+        cwd=REPO_ROOT, capture_output=True, check=True,
+    ).stdout.decode("ascii")
+    crlf = head.count("\r\n")
+    bare_lf = head.count("\n") - crlf
+    assert bare_lf == 0, f"committed blob has {bare_lf} bare LF"
+    assert crlf > 200
+
+
+# --------------------------------------------------------------------------
+# go.cmd: the launcher used when curl cannot verify certificates
+# --------------------------------------------------------------------------
+
+GO = REPO_ROOT / "skills" / "cgmd-hub" / "scripts" / "go.cmd"
+
+
+def test_go_launcher_decodes_to_the_exact_deploy_script() -> None:
+    """The embedded payload must reproduce deploy_all.cmd byte for byte."""
+    import base64
+    import re
+
+    text = GO.read_bytes().decode("ascii")
+    lines = text.replace("\r\n", "\n").split("\n")
+    payload = [line[6:] for line in lines if line.startswith("::B64|")]
+    assert len(payload) > 100, "payload missing"
+    b64 = re.sub(r"[^A-Za-z0-9+/=]", "", "".join(payload))
+    decoded = base64.b64decode(b64 + "=" * (-len(b64) % 4))
+    assert decoded == CMD.read_bytes()
+    # And the reconstructed file must still be a valid batch file.
+    assert decoded.decode("ascii").count("\r\n") > 200
+
+
+def test_go_layload_lines_are_comments_to_cmd() -> None:
+    """Bare base64 lines would be executed as commands and error out."""
+    text = GO.read_bytes().decode("ascii")
+    b64ish = [
+        line for line in text.splitlines()
+        if len(line) > 40 and not line.startswith(("REM", "::", "echo", "set", "for", "if"))
+        and all(c.isalnum() or c in "+/=" for c in line)
+    ]
+    assert not b64ish, f"unguarded base64 lines would execute: {b64ish[:2]}"
+
+
+def test_go_launcher_needs_no_powershell_and_no_network() -> None:
+    text = GO.read_bytes().decode("ascii")
+    for line in text.splitlines():
+        if line.strip().upper().startswith("REM"):
+            continue
+        assert "powershell" not in line.lower()
+        assert "curl" not in line.lower()
+    assert "certutil -decode" in text, "certutil is present on every Windows 10"
+
+
+def test_go_launcher_is_ascii_crlf() -> None:
+    raw = GO.read_bytes()
+    assert all(b < 128 for b in raw)
+    text = raw.decode("ascii")
+    assert text.count("\n") - text.count("\r\n") == 0
