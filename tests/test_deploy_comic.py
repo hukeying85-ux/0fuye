@@ -94,21 +94,23 @@ def test_leanrea_creates_the_parent_directory_first(dc, tmp_path, monkeypatch) -
     assert (root / "healing-comic").is_dir(), "parent directory must exist before clone"
 
 
-def test_leanrea_refreshes_an_existing_clone_instead_of_recloning(dc, tmp_path, monkeypatch) -> None:
+def test_an_incomplete_earlier_copy_is_replaced(dc, tmp_path, monkeypatch, no_network) -> None:
+    """A git clone without scripts/compose.py is not usable; replace it.
+
+    Refreshing it in place was tried in g6 and could never work: the leftover
+    sparse state survived fetch + reset.
+    """
     repo = tmp_path / "healing-comic" / "leanrea"
     (repo / ".git").mkdir(parents=True)
     (repo / "healing-comic").mkdir()
-    seen = []
+    notices = []
 
-    def fake_run(cmd, cwd=None, timeout=1800, capture=True):
-        seen.append(cmd)
-        return 0, ""
-
-    monkeypatch.setattr(dc, "run", fake_run)
-    dc.stage_leanrea(tmp_path, ["git"])
-    joined = [" ".join(c) for c in seen]
-    assert not any("clone" in j for j in joined), "must not re-clone"
-    assert any("fetch" in j for j in joined)
+    monkeypatch.setattr(dc, "run", lambda *a, **k: (0, ""))
+    try:
+        dc.stage_leanrea(tmp_path, ["git"], notice=notices.append)
+    except dc.StepFailed:
+        pass          # no usable source in this stub; the cleanup is what matters
+    assert any("leftover clone" in n for n in notices), "an incomplete copy must be cleared"
 
 
 def test_missing_healing_comic_is_reported(dc, tmp_path, monkeypatch) -> None:
@@ -446,9 +448,25 @@ def test_pillow_failure_names_a_manual_command(dc, tmp_path, monkeypatch) -> Non
     assert "pip" in excinfo.value.hint
 
 
+# Tests that assert on the git fallback must not let the primary curl transport
+# reach the network - that turned a 0.4s suite into a 286 MB download.
+
+@pytest.fixture
+def no_network(dc, monkeypatch):
+    real = dc.run
+
+    def offline(cmd, cwd=None, timeout=1800, capture=True):
+        if cmd[0] == "curl":
+            return 1, "curl: (7) simulated offline"
+        return real(cmd, cwd=cwd, timeout=timeout, capture=capture)
+
+    monkeypatch.setattr(dc, "run", offline)
+    return offline
+
+
 # ------------------------------------------------- blocking paths on the box
 
-def test_a_file_blocking_the_directory_is_parked_not_deleted(dc, tmp_path, monkeypatch) -> None:
+def test_a_file_blocking_the_directory_is_parked_not_deleted(dc, tmp_path, monkeypatch, no_network) -> None:
     """F:\\apps\\healing-comic existed as a FILE; mkdir raised WinError 183.
 
     The operator's data must survive: move it aside, tell them the new name.
@@ -476,7 +494,7 @@ def test_a_file_blocking_the_directory_is_parked_not_deleted(dc, tmp_path, monke
     assert any("moved" in n for n in notices), "the operator must be told"
 
 
-def test_parking_failure_explains_what_to_do(dc, tmp_path, monkeypatch) -> None:
+def test_parking_failure_explains_what_to_do(dc, tmp_path, monkeypatch, no_network) -> None:
     """If the file cannot be moved, say so instead of crashing."""
     root = tmp_path / "apps"
     root.mkdir()
@@ -531,7 +549,7 @@ def test_full_clone_is_used_not_sparse(dc, monkeypatch) -> None:
         assert "sparse-checkout" not in " ".join(seen)
 
 
-def test_missing_directory_lists_what_is_there(dc, tmp_path, monkeypatch) -> None:
+def test_missing_directory_lists_what_is_there(dc, tmp_path, monkeypatch, no_network) -> None:
     """'healing-comic is missing' alone cost a round trip; show the contents."""
     def fake_run(cmd, cwd=None, timeout=1800, capture=True):
         if "clone" in cmd:
@@ -581,84 +599,6 @@ def test_stage_font_returns_none_when_every_route_fails(dc, tmp_path, monkeypatc
 
 # ------------------------------------------------ stale clone from earlier run
 
-def test_a_stale_sparse_clone_is_replaced_not_reused(dc, tmp_path, monkeypatch) -> None:
-    """g5 left a --sparse clone with core.sparseCheckout=true; g6 refreshed it,
-    which can never restore healing-comic.  It must be dropped and recloned."""
-    work = tmp_path / "healing-comic"
-    repo = work / "leanrea"
-    (repo / ".git").mkdir(parents=True)
-    (repo / "README.md").write_text("stale", encoding="utf-8")   # no healing-comic
-
-    seen = []
-
-    def fake_run(cmd, cwd=None, timeout=1800, capture=True):
-        text = " ".join(str(c) for c in cmd)
-        seen.append(text)
-        if "clone" in cmd:
-            target = Path(str(cmd[-1]))
-            (target / ".git").mkdir(parents=True, exist_ok=True)
-            (target / "healing-comic").mkdir(parents=True, exist_ok=True)
-        return 0, ""
-
-    monkeypatch.setattr(dc, "run", fake_run)
-    notices = []
-    hc = dc.stage_leanrea(tmp_path, ["git"], notice=notices.append)
-
-    assert hc.is_dir()
-    # it did NOT take the fetch/reset path on the broken repo
-    assert not any("fetch" in s for s in seen), "must not refresh an unusable clone"
-    assert any(" clone " in f" {x} " for x in seen)
-    assert any("discarding" in n for n in notices), "the operator must be told"
-
-
-def test_a_healthy_clone_is_still_refreshed_not_recloned(dc, tmp_path, monkeypatch) -> None:
-    """The good path must stay cheap: fetch + reset, no second full clone."""
-    repo = tmp_path / "healing-comic" / "leanrea"
-    (repo / ".git").mkdir(parents=True)
-    (repo / "healing-comic").mkdir(parents=True)
-
-    seen = []
-
-    def fake_run(cmd, cwd=None, timeout=1800, capture=True):
-        seen.append(" ".join(str(c) for c in cmd))
-        return 0, ""
-
-    monkeypatch.setattr(dc, "run", fake_run)
-    hc = dc.stage_leanrea(tmp_path, ["git"])
-
-    assert hc.is_dir()
-    assert any("fetch" in s for s in seen)
-    # Match the subcommand, not the substring: tmp_path contains the test name,
-    # which itself contains "cloned" - that false positive cost a debug cycle.
-    assert not any(" clone " in f" {s} " for s in seen), \
-        "a healthy clone must not be re-cloned"
-
-
-def test_reclone_happens_if_refresh_still_leaves_it_missing(dc, tmp_path, monkeypatch) -> None:
-    """Belt and braces: refresh can preserve broken sparse state."""
-    repo = tmp_path / "healing-comic" / "leanrea"
-    (repo / ".git").mkdir(parents=True)
-    (repo / "healing-comic").mkdir(parents=True)      # looks healthy at first
-
-    state = {"cloned": False}
-
-    def fake_run(cmd, cwd=None, timeout=1800, capture=True):
-        text = " ".join(str(c) for c in cmd)
-        if "fetch" in cmd:
-            (repo / "healing-comic").rmdir()          # refresh destroys it
-        if "clone" in cmd:
-            state["cloned"] = True
-            target = Path(str(cmd[-1]))
-            (target / ".git").mkdir(parents=True, exist_ok=True)
-            (target / "healing-comic").mkdir(parents=True, exist_ok=True)
-        return 0, ""
-
-    monkeypatch.setattr(dc, "run", fake_run)
-    hc = dc.stage_leanrea(tmp_path, ["git"])
-    assert hc.is_dir()
-    assert state["cloned"] is True
-
-
 # --------------------------------------------- half-deleted tree (the g7 crash)
 
 def test_force_remove_deletes_read_only_trees(dc, tmp_path) -> None:
@@ -690,27 +630,91 @@ def test_force_remove_says_so_when_it_cannot_delete(dc, tmp_path, monkeypatch) -
     assert "holding this directory open" in excinfo.value.hint
 
 
-def test_an_unusable_dot_git_is_rebuilt_not_fetched_into(dc, tmp_path, monkeypatch) -> None:
-    """Half-deleted clone: .git is there but git rejects it."""
-    repo = tmp_path / "healing-comic" / "leanrea"
-    (repo / ".git").mkdir(parents=True)
-    (repo / "healing-comic").mkdir(parents=True)   # present, so the earlier
-                                                   # "missing" check does not fire
+# ------------------------------------------ curl + tar transport (the g8 fix)
 
-    seen = []
-    state = {"healthy": False}
+def test_leanrea_comes_down_without_git(dc, tmp_path, monkeypatch) -> None:
+    """git failed twice on this network; curl has never failed once.
+
+    The whole point is that git is not invoked at all when curl succeeds.
+    """
+    import io
+    import tarfile as _tarfile
+
+    # A tarball shaped like GitHub's: one top-level dir, healing-comic inside.
+    buffer = io.BytesIO()
+    with _tarfile.open(fileobj=buffer, mode="w:gz") as tf:
+        # Must exceed 1 MB after gzip, because a small body means an error page
+        # rather than a tarball.  Incompressible bytes, or repetition defeats it.
+        import os as _os
+        payload = _os.urandom(1_200_000)
+        info = _tarfile.TarInfo("leanrea-main/healing-comic/scripts/compose.py")
+        info.size = len(payload)
+        tf.addfile(info, io.BytesIO(payload))
+    blob = buffer.getvalue()
+
+    git_calls = []
 
     def fake_run(cmd, cwd=None, timeout=1800, capture=True):
         text = " ".join(str(c) for c in cmd)
-        seen.append(text)
-        if "rev-parse" in cmd:
-            # only the pre-existing corpse is invalid; a fresh clone is fine
-            return (1, "fatal: not a git repository") if not state["healthy"] else (0, "true")
-        if "clone" in cmd:
-            target = Path(str(cmd[-1]))
-            (target / ".git").mkdir(parents=True, exist_ok=True)
-            (target / "healing-comic").mkdir(parents=True, exist_ok=True)
-            state["healthy"] = True
+        if cmd[0] == "curl":
+            Path(str(cmd[cmd.index("-o") + 1])).write_bytes(blob)
+            return 0, ""
+        if cmd[0] == "tar":
+            import subprocess as _sp
+            return _sp.run(cmd, capture_output=True, text=True).returncode, ""
+        if "git" in cmd[0]:
+            git_calls.append(text)
+            return 1, "curl 56 schannel: server closed abruptly"
+        return 0, ""
+
+    monkeypatch.setattr(dc, "run", fake_run)
+    hc = dc.stage_leanrea(tmp_path, ["git"])
+
+    assert hc.is_dir()
+    assert (hc / "scripts" / "compose.py").is_file()
+    assert git_calls == [], f"git must not be used when curl works: {git_calls}"
+    assert hc == tmp_path / "healing-comic" / "leanrea" / "healing-comic", \
+        "path must match the git layout"
+
+
+def test_a_complete_copy_is_reused_without_any_download(dc, tmp_path, monkeypatch) -> None:
+    already = tmp_path / "healing-comic" / "leanrea" / "healing-comic" / "scripts"
+    already.mkdir(parents=True)
+    (already / "compose.py").write_text("x", encoding="utf-8")
+
+    calls = []
+    monkeypatch.setattr(dc, "run", lambda cmd, **k: (calls.append(cmd), (0, ""))[1])
+    hc = dc.stage_leanrea(tmp_path, ["git"])
+
+    assert hc == tmp_path / "healing-comic" / "leanrea" / "healing-comic"
+    assert calls == [], "a complete copy must not be downloaded again"
+
+
+def test_a_leftover_broken_clone_is_cleared_before_fetching(dc, tmp_path, monkeypatch) -> None:
+    """g5-g8 all fought the same corpse; it must not survive another run."""
+    import io
+    import tarfile as _tarfile
+
+    stale = tmp_path / "healing-comic" / "leanrea"
+    (stale / ".git").mkdir(parents=True)
+    (stale / ".git" / "HEAD").write_text("half deleted", encoding="utf-8")
+
+    buffer = io.BytesIO()
+    with _tarfile.open(fileobj=buffer, mode="w:gz") as tf:
+        import os as _os
+        payload = _os.urandom(1_200_000)
+        info = _tarfile.TarInfo("leanrea-main/healing-comic/scripts/compose.py")
+        info.size = len(payload)
+        tf.addfile(info, io.BytesIO(payload))
+    blob = buffer.getvalue()
+
+    def fake_run(cmd, cwd=None, timeout=1800, capture=True):
+        if cmd[0] == "curl":
+            Path(str(cmd[cmd.index("-o") + 1])).write_bytes(blob)
+            return 0, ""
+        if cmd[0] == "tar":
+            import subprocess as _sp
+            return _sp.run(cmd, capture_output=True, text=True).returncode, ""
         return 0, ""
 
     monkeypatch.setattr(dc, "run", fake_run)
@@ -718,5 +722,88 @@ def test_an_unusable_dot_git_is_rebuilt_not_fetched_into(dc, tmp_path, monkeypat
     hc = dc.stage_leanrea(tmp_path, ["git"], notice=notices.append)
 
     assert hc.is_dir()
-    assert not any("fetch" in s for s in seen), "must not fetch into a broken repo"
-    assert any("rebuilding" in n for n in notices)
+    assert (hc / "scripts" / "compose.py").is_file()
+    assert any("leftover clone" in n for n in notices)
+
+
+# ------------------------------------------------ architecture after the move
+#
+# curl is now the transport and git the fallback.  These replace the tests that
+# assumed the opposite, so what is asserted matches what actually runs.
+
+def test_git_is_only_a_fallback(dc, tmp_path, monkeypatch) -> None:
+    """When curl fails the run must still try git rather than give up."""
+    monkeypatch.setattr(dc, "_fetch_leanrea_tarball", lambda *a, **k: None)
+
+    seen = []
+
+    def fake_run(cmd, cwd=None, timeout=1800, capture=True):
+        text = " ".join(str(c) for c in cmd)
+        seen.append(text)
+        if "clone" in cmd:
+            target = Path(str(cmd[-1]))
+            (target / ".git").mkdir(parents=True, exist_ok=True)
+            (target / "healing-comic").mkdir(parents=True, exist_ok=True)
+        return 0, ""
+
+    monkeypatch.setattr(dc, "run", fake_run)
+    notices = []
+    hc = dc.stage_leanrea(tmp_path, ["git"], notice=notices.append)
+
+    assert hc.is_dir()
+    assert any("falling back to git" in n for n in notices)
+    assert any(" clone " in f" {s} " for s in seen)
+
+
+def test_a_broken_earlier_clone_never_reaches_git(dc, tmp_path, monkeypatch) -> None:
+    """g5-g8 all tripped over the same corpse; it must be cleared first."""
+    import io
+    import os as _os
+    import tarfile as _tarfile
+
+    stale = tmp_path / "healing-comic" / "leanrea"
+    (stale / ".git").mkdir(parents=True)
+    (stale / ".git" / "HEAD").write_text("half deleted", encoding="utf-8")
+
+    buffer = io.BytesIO()
+    with _tarfile.open(fileobj=buffer, mode="w:gz") as tf:
+        payload = _os.urandom(1_200_000)
+        info = _tarfile.TarInfo("leanrea-main/healing-comic/scripts/compose.py")
+        info.size = len(payload)
+        tf.addfile(info, io.BytesIO(payload))
+    blob = buffer.getvalue()
+
+    def fake_run(cmd, cwd=None, timeout=1800, capture=True):
+        text = " ".join(str(c) for c in cmd)
+        if cmd[0] == "curl":
+            Path(str(cmd[cmd.index("-o") + 1])).write_bytes(blob)
+            return 0, ""
+        if cmd[0] == "tar":
+            import subprocess as _sp
+            return _sp.run(cmd, capture_output=True, text=True).returncode, ""
+        raise AssertionError(f"git must not run, got: {text}")
+
+    monkeypatch.setattr(dc, "run", fake_run)
+    notices = []
+    hc = dc.stage_leanrea(tmp_path, ["git"], notice=notices.append)
+
+    assert hc.is_dir()
+    assert any("leftover clone" in n for n in notices)
+
+
+def test_a_corrupt_download_is_rejected(dc, tmp_path, monkeypatch) -> None:
+    """A 200 response that is an error page must not be unpacked as the app."""
+    def fake_run(cmd, cwd=None, timeout=1800, capture=True):
+        if cmd[0] == "curl":
+            Path(str(cmd[cmd.index("-o") + 1])).write_bytes(b"<html>404</html>" * 1000)
+            return 0, ""
+        if cmd[0] == "tar":
+            import subprocess as _sp
+            return _sp.run(cmd, capture_output=True, text=True).returncode, ""
+        return 0, ""
+
+    monkeypatch.setattr(dc, "run", fake_run)
+    work = tmp_path / "healing-comic"
+    work.mkdir()
+    assert dc._fetch_leanrea_tarball(tmp_path, work, None) is None
+    assert not (work / "healing-comic").exists()

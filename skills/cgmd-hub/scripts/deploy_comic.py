@@ -285,6 +285,79 @@ def stage_pillow(python: str, root: Optional[Path] = None) -> str:
     )
 
 
+LEANREA_TARBALL = "https://codeload.github.com/hukeying85-ux/leanrea/tar.gz/main"
+
+
+def _fetch_leanrea_tarball(root: Path, work: Path, notice=None) -> Optional[Path]:
+    """Get leanrea via curl + tar instead of git.
+
+    git has failed on this network twice: a silent sparse-checkout no-op, and
+    'curl 56 schannel: server closed abruptly (missing close_notify)' mid-clone.
+    curl -sSLk has succeeded on every single attempt (go.cmd itself is fetched
+    that way, eight times running), and it already carries -k, which is exactly
+    what schannel's revocation-check failure requires.
+
+    Returns the healing-comic directory, or None so the caller can fall back.
+    """
+    archive = work / "_leanrea.tar.gz"
+    for url in (LEANREA_TARBALL,):
+        code, out = run(["curl", "-sSLk", "--max-time", "900", "-o", str(archive), url],
+                        timeout=1000)
+        if not archive.is_file() or archive.stat().st_size < 1_000_000:
+            if notice:
+                notice(f"     curl could not download leanrea ({len(out)} bytes of output)")
+            continue
+
+        extract = work / "_extract"
+        if extract.exists():
+            _force_remove(extract)
+        extract.mkdir(parents=True, exist_ok=True)
+
+        # tar is present on Windows 10; Python's tarfile is the fallback because
+        # it also handles the symlinks that bsdtar may refuse.
+        code, out = run(["tar", "-xzf", str(archive), "-C", str(extract)], timeout=1800)
+        inner = None
+        if code == 0:
+            tops = [p for p in extract.iterdir() if p.is_dir()]
+            inner = tops[0] if len(tops) == 1 else None
+        if inner is None:
+            import tarfile
+            try:
+                with tarfile.open(archive) as tf:
+                    tops = {m.name.split("/")[0] for m in tf.getmembers()}
+                    tf.extractall(extract)
+                inner = extract / tops.pop() if len(tops) == 1 else None
+            except (OSError, tarfile.TarError) as exc:
+                if notice:
+                    notice(f"     could not unpack leanrea: {exc}")
+                continue
+
+        source = (inner / "healing-comic") if inner else None
+        if source is None or not source.is_dir():
+            if notice:
+                notice("     the archive did not contain healing-comic")
+            continue
+
+        # Land it at the same place git would have: <work>/leanrea/healing-comic.
+        # Otherwise which transport won would silently change every path in the
+        # logs and the receipt.
+        statedir = work / "leanrea"
+        destination = statedir / "healing-comic"
+        if destination.exists():
+            _force_remove(destination)
+        statedir.mkdir(parents=True, exist_ok=True)
+        shutil.move(str(source), str(destination))
+        _force_remove(extract)
+        archive.unlink(missing_ok=True)
+        if (destination / "scripts" / "compose.py").is_file():
+            return destination
+        if notice:
+            notice("     healing-comic arrived without scripts/compose.py")
+    archive.unlink(missing_ok=True)
+    return None
+
+
+
 def _force_remove(path: Path) -> None:
     """Delete a tree and prove it is gone.
 
@@ -342,7 +415,11 @@ def _force_remove(path: Path) -> None:
 
 
 def stage_leanrea(root: Path, git: List[str], notice=None) -> Path:
-    """Clone (or refresh) leanrea and return the healing-comic directory."""
+    """Fetch leanrea and return the healing-comic directory.
+
+    Transport order is deliberate: curl + tar first, git only as a fallback.
+    See _fetch_leanrea_tarball for why.
+    """
     work = root / "healing-comic"
     repo = work / "leanrea"
 
@@ -368,6 +445,30 @@ def stage_leanrea(root: Path, git: List[str], notice=None) -> Path:
                 f"Then rename or delete it yourself and re-run. Nothing was removed.",
             ) from exc
     work.mkdir(parents=True, exist_ok=True)
+
+    # Fast path: already deployed and complete from an earlier run.
+    done = work / "leanrea" / "healing-comic"
+    if (done / "scripts" / "compose.py").is_file():
+        if notice:
+            notice("     reusing the copy already on disk")
+        return done
+
+    # A broken git clone may still be sitting here from g5-g8; it cannot help,
+    # and leaving it behind is what confused two earlier runs.
+    stale = work / "leanrea"
+    if stale.exists():
+        _force_remove(stale)
+        if notice:
+            notice("     removed the leftover clone from an earlier run")
+
+    # Preferred transport: curl + tar, the one proven to work on this network.
+    fetched = _fetch_leanrea_tarball(root, work, notice)
+    if fetched is not None:
+        if notice:
+            notice("     fetched leanrea with curl and unpacked it")
+        return fetched
+    if notice:
+        notice("     falling back to git")
 
     # A clone left behind by an earlier run may be unusable - the g5 build used
     # `--sparse`, which leaves core.sparseCheckout=true forever, and neither
