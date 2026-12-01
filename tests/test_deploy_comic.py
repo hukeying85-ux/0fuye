@@ -1,0 +1,370 @@
+"""Tests for deploy_comic.py - executed, not just inspected.
+
+The batch versions could not be run in this sandbox, so every defect surfaced on
+the operator's machine instead.  This module is Python precisely so the logic can
+be exercised here before the operator touches it.
+"""
+
+from __future__ import annotations
+
+import importlib.util
+import json
+import sys
+from pathlib import Path
+
+import pytest
+
+REPO_ROOT = Path(__file__).resolve().parents[1]
+MODULE = REPO_ROOT / "skills" / "cgmd-hub" / "scripts" / "deploy_comic.py"
+
+
+def load_module():
+    spec = importlib.util.spec_from_file_location("deploy_comic", MODULE)
+    module = importlib.util.module_from_spec(spec)
+    assert spec.loader is not None
+    sys.modules["deploy_comic"] = module
+    spec.loader.exec_module(module)
+    return module
+
+
+@pytest.fixture(scope="module")
+def dc():
+    return load_module()
+
+
+# --------------------------------------------------------------- environment
+
+def test_module_imports_without_third_party_deps(dc) -> None:
+    """The box may have no pip at all, so stdlib only.
+
+    Check real import statements at column zero, not the string passed to
+    `python -c "import PIL"`, which is how Pillow is probed in a subprocess.
+    """
+    import re as _re
+    source = MODULE.read_text(encoding="utf-8")
+    tops = _re.findall(r"^(?:import|from)\s+([A-Za-z_][\w.]*)", source, _re.M)
+    third_party = {"requests", "numpy", "PIL", "yaml", "urllib3"}
+    imported = {name.split(".")[0] for name in tops}
+    assert not (imported & third_party), f"third-party imports: {imported & third_party}"
+
+
+def test_free_bytes_is_locale_independent(dc, tmp_path) -> None:
+    """`dir | findstr "bytes free"` fails on a zh-CN box; disk_usage does not."""
+    value = dc.free_bytes(str(tmp_path))
+    assert value is None or value > 0
+    assert dc.free_bytes("/definitely/not/a/path/here") is None
+
+
+def test_environment_reports_the_cjk_font(dc, tmp_path) -> None:
+    info = dc.stage_environment(tmp_path)
+    assert "cjk_font" in info
+    # on Linux the stock font list is absent; the key must still exist
+    assert info["cjk_font"] is None or Path(info["cjk_font"]).is_file()
+
+
+def test_environment_refuses_a_tiny_drive(dc, tmp_path, monkeypatch) -> None:
+    """A nearly full disk must stop us before gigabytes get written."""
+    monkeypatch.setattr(dc, "free_bytes", lambda _p: 100)
+    with pytest.raises(dc.StepFailed) as excinfo:
+        dc.stage_environment(tmp_path / "root")
+    assert excinfo.value.step == "environment"
+    assert "free" in excinfo.value.message
+
+
+# ------------------------------------------------------------------- cloning
+
+def test_leanrea_creates_the_parent_directory_first(dc, tmp_path, monkeypatch) -> None:
+    """`git clone <url> F:\\apps\\healing-comic\\leanrea` failed because the
+    parent did not exist yet.  stage_leanrea must create it."""
+    calls = []
+
+    def fake_run(cmd, cwd=None, timeout=1800, capture=True):
+        calls.append(cmd)
+        if "clone" in cmd:
+            target = Path(cmd[-1])
+            (target / ".git").mkdir(parents=True)
+            (target / "healing-comic").mkdir(parents=True)
+        return 0, ""
+
+    monkeypatch.setattr(dc, "run", fake_run)
+    root = tmp_path / "apps"
+    root.mkdir()
+    hc = dc.stage_leanrea(root, ["git"])
+    assert hc.is_dir()
+    assert (root / "healing-comic").is_dir(), "parent directory must exist before clone"
+
+
+def test_leanrea_refreshes_an_existing_clone_instead_of_recloning(dc, tmp_path, monkeypatch) -> None:
+    repo = tmp_path / "healing-comic" / "leanrea"
+    (repo / ".git").mkdir(parents=True)
+    (repo / "healing-comic").mkdir()
+    seen = []
+
+    def fake_run(cmd, cwd=None, timeout=1800, capture=True):
+        seen.append(cmd)
+        return 0, ""
+
+    monkeypatch.setattr(dc, "run", fake_run)
+    dc.stage_leanrea(tmp_path, ["git"])
+    joined = [" ".join(c) for c in seen]
+    assert not any("clone" in j for j in joined), "must not re-clone"
+    assert any("fetch" in j for j in joined)
+
+
+def test_missing_healing_comic_is_reported(dc, tmp_path, monkeypatch) -> None:
+    monkeypatch.setattr(dc, "run", lambda *a, **k: (0, ""))
+    (tmp_path / "healing-comic" / "leanrea" / ".git").mkdir(parents=True)
+    with pytest.raises(dc.StepFailed) as excinfo:
+        dc.stage_leanrea(tmp_path, ["git"])
+    assert excinfo.value.step == "leanrea"
+
+
+# ------------------------------------------------------------------ composing
+
+def test_find_spec_prefers_the_known_good_spec(dc, tmp_path) -> None:
+    examples = tmp_path / "examples"
+    examples.mkdir()
+    (examples / "spec.json").write_text("[]", encoding="utf-8")
+    (examples / "spec-xhs8.json").write_text("[]", encoding="utf-8")
+    assert dc.find_spec(tmp_path).name == "spec-xhs8.json"
+
+
+def test_find_spec_explains_a_missing_spec(dc, tmp_path) -> None:
+    with pytest.raises(dc.StepFailed):
+        dc.find_spec(tmp_path)
+
+
+def test_compose_passes_the_font_when_we_have_one(dc, tmp_path, monkeypatch) -> None:
+    hc = tmp_path / "hc"
+    (hc / "scripts").mkdir(parents=True)
+    (hc / "examples").mkdir()
+    (hc / "examples" / "spec-xhs8.json").write_text("[]", encoding="utf-8")
+    (hc / "scripts" / "compose.py").write_text("", encoding="utf-8")
+    seen = {}
+
+    def fake_run(cmd, cwd=None, timeout=1800, capture=True):
+        seen["cmd"] = cmd
+        out = Path(cmd[cmd.index("--outdir") + 1])
+        out.mkdir(parents=True, exist_ok=True)
+        (out / "page1.png").write_bytes(b"x")
+        return 0, "[compose] 1 pages"
+
+    monkeypatch.setattr(dc, "run", fake_run)
+    count, _ = dc.stage_compose("py", hc, tmp_path / "out", r"C:\Windows\Fonts\msyh.ttc")
+    assert count == 1
+    assert "--font" in seen["cmd"]
+
+
+def test_compose_without_font_still_runs(dc, tmp_path, monkeypatch) -> None:
+    hc = tmp_path / "hc"
+    (hc / "scripts").mkdir(parents=True)
+    (hc / "examples").mkdir()
+    (hc / "examples" / "spec-xhs8.json").write_text("[]", encoding="utf-8")
+    (hc / "scripts" / "compose.py").write_text("", encoding="utf-8")
+    seen = {}
+
+    def fake_run(cmd, cwd=None, timeout=1800, capture=True):
+        seen["cmd"] = cmd
+        out = Path(cmd[cmd.index("--outdir") + 1])
+        out.mkdir(parents=True, exist_ok=True)
+        (out / "p.png").write_bytes(b"x")
+        return 0, ""
+
+    monkeypatch.setattr(dc, "run", fake_run)
+    dc.stage_compose("py", hc, tmp_path / "out", None)
+    assert "--font" not in seen["cmd"]
+
+
+def test_compose_that_writes_nothing_is_a_failure(dc, tmp_path, monkeypatch) -> None:
+    """Success exit code with no output would otherwise be reported as green."""
+    hc = tmp_path / "hc"
+    (hc / "scripts").mkdir(parents=True)
+    (hc / "examples").mkdir()
+    (hc / "examples" / "spec-xhs8.json").write_text("[]", encoding="utf-8")
+    (hc / "scripts" / "compose.py").write_text("", encoding="utf-8")
+    monkeypatch.setattr(dc, "run", lambda *a, **k: (0, "claimed success"))
+    with pytest.raises(dc.StepFailed) as excinfo:
+        dc.stage_compose("py", hc, tmp_path / "out", None)
+    assert "no PNGs" in excinfo.value.message
+
+
+# --------------------------------------------------------------------- video
+
+def test_video_is_skipped_without_ffmpeg(dc, tmp_path) -> None:
+    assert dc.stage_video("", [tmp_path / "a.png", tmp_path / "b.png"], tmp_path / "v.mp4") is False
+
+
+def test_video_is_skipped_with_too_few_pages(dc, tmp_path) -> None:
+    ffmpeg = "/usr/bin/ffmpeg"
+    assert dc.stage_video(ffmpeg, [tmp_path / "a.png"], tmp_path / "v.mp4") is False
+
+
+def test_video_lists_pages_as_concatenation_input(dc, tmp_path, monkeypatch) -> None:
+    pages = []
+    for name in ("a.png", "b.png", "c.png"):
+        page = tmp_path / name
+        page.write_bytes(b"x")
+        pages.append(page)
+    seen = {}
+
+    def fake_run(cmd, cwd=None, timeout=1800, capture=True):
+        seen["cmd"] = cmd
+        Path(cmd[-1]).write_bytes(b"fake")
+        return 0, ""
+
+    monkeypatch.setattr(dc, "run", fake_run)
+    ok = dc.stage_video("/usr/bin/ffmpeg", pages, tmp_path / "carousel.mp4")
+    assert ok is True
+    listing = (tmp_path / "_frames.txt").read_text(encoding="utf-8")
+    assert "a.png" in listing and "c.png" in listing
+    # forward slashes keep ffmpeg's concat demuxer happy on Windows
+    assert "\\" not in listing
+
+
+# ------------------------------------------------------------------ readiness
+
+def test_http_ok_is_false_for_a_dead_port(dc) -> None:
+    assert dc.http_ok("http://127.0.0.1:9/", timeout=0.5) is False
+
+
+def test_port_open_is_false_for_a_free_port(dc) -> None:
+    assert dc.port_open(9) is False
+
+
+# ------------------------------------------------------------------- receipt
+
+def test_write_receipt_is_valid_json_with_unicode(dc, tmp_path) -> None:
+    path = dc.write_receipt(tmp_path, {"schema": dc.SCHEMA, "note": "治愈漫画", "ok": True})
+    data = json.loads(path.read_text(encoding="utf-8"))
+    assert data["note"] == "治愈漫画"
+    assert data["schema"] == dc.SCHEMA
+
+
+def test_failure_writes_a_receipt_and_returns_one(dc, tmp_path, monkeypatch) -> None:
+    """A failed run must still leave a machine-readable record."""
+    def boom(*_a, **_k):
+        raise dc.StepFailed("compose", "simulated", "do the thing")
+
+    monkeypatch.setattr(dc, "deploy", boom)
+    code = dc.main(["--root", str(tmp_path / "apps")])
+    assert code == 1
+    receipt = json.loads((tmp_path / "apps" / "_receipt.json").read_text(encoding="utf-8"))
+    assert receipt["ok"] is False
+    assert receipt["failed_step"] == "compose"
+    assert receipt["hint"] == "do the thing"
+
+
+def test_check_mode_reports_environment_without_deploying(dc, tmp_path, capsys) -> None:
+    code = dc.main(["--root", str(tmp_path / "apps"), "--check"])
+    assert code == 0
+    out = capsys.readouterr().out
+    assert "python" in out
+    assert "free_bytes" in out
+
+
+# ------------------------------------------------------- real end-to-end run
+
+def test_end_to_end_video_only_with_a_stub_composer(dc, tmp_path, monkeypatch) -> None:
+    """Drive deploy() through every stage with git/ffmpeg/tar stubbed out.
+
+    This is the test the batch scripts could never have: it runs the actual
+    orchestration and asserts the receipt shape.
+    """
+    root = tmp_path / "apps"
+
+    def fake_run(cmd, cwd=None, timeout=1800, capture=True):
+        text = " ".join(str(c) for c in cmd)
+        if "clone" in text:
+            target = Path(str(cmd[-1]))
+            (target / ".git").mkdir(parents=True, exist_ok=True)
+            (target / "healing-comic" / "scripts").mkdir(parents=True, exist_ok=True)
+            (target / "healing-comic" / "examples").mkdir(parents=True, exist_ok=True)
+            (target / "healing-comic" / "scripts" / "compose.py").write_text("", encoding="utf-8")
+            (target / "healing-comic" / "examples" / "spec-xhs8.json").write_text("[]", encoding="utf-8")
+            return 0, ""
+        if "compose.py" in text:
+            out = Path(str(cmd[cmd.index("--outdir") + 1]))
+            out.mkdir(parents=True, exist_ok=True)
+            for i in range(3):
+                (out / f"p{i}.png").write_bytes(b"x")
+            return 0, "[compose] 3 pages"
+        if "--frozen-lockfile" in text:
+            return 0, ""
+        if "build:server" in text:
+            entry = Path(cwd) / "build" / "server"
+            entry.mkdir(parents=True, exist_ok=True)
+            (entry / "index.js").write_text("", encoding="utf-8")
+            return 0, ""
+        if "-c" in cmd and "import PIL" in text:
+            return 0, ""
+        return 0, ""
+
+    monkeypatch.setattr(dc, "run", fake_run)
+    monkeypatch.setattr(dc, "git_cmd", lambda: ["git"])
+    monkeypatch.setattr(dc, "which", lambda name: "/usr/bin/ffmpeg" if name == "ffmpeg" else None)
+    monkeypatch.setattr(dc, "free_bytes", lambda _p: 50 * 1024 ** 3)
+
+    receipt = dc.deploy(root, "py", skip_toonflow=True, say=lambda *_a: None)
+    assert receipt["ok"] is True
+    assert receipt["pages"]["count"] == 3
+    names = [s["step"] for s in receipt["steps"]]
+    assert "compose" in names
+    assert "toonflow-serve" not in names
+
+
+def test_unwritable_root_explains_itself_and_exits_one(dc, capsys) -> None:
+    """A traceback is not an error message; the operator needs a next step."""
+    code = dc.main(["--root", "/proc/definitely-not-writable"])
+    assert code == 1
+    out = capsys.readouterr().out
+    assert "FAILED [environment]" in out
+    assert "--root" in out, "must suggest a way forward"
+    assert "Traceback" not in out
+
+
+def test_receipt_writer_failure_does_not_mask_the_real_error(dc, tmp_path, monkeypatch, capsys) -> None:
+    def boom(*_a, **_k):
+        raise dc.StepFailed("compose", "the real problem")
+
+    monkeypatch.setattr(dc, "deploy", boom)
+
+    def bad_write(*_a, **_k):
+        raise OSError("disk full")
+
+    monkeypatch.setattr(dc, "write_receipt", bad_write)
+    code = dc.main(["--root", str(tmp_path)])
+    assert code == 1
+    out = capsys.readouterr().out
+    assert "the real problem" in out
+    assert "could not write a receipt" in out
+
+
+def test_skipped_video_is_not_reported_as_success(dc, tmp_path, monkeypatch) -> None:
+    """A missing ffmpeg must not look green in the receipt."""
+    def fake_run(cmd, cwd=None, timeout=1800, capture=True):
+        text = " ".join(str(c) for c in cmd)
+        if "clone" in text:
+            target = Path(str(cmd[-1]))
+            (target / ".git").mkdir(parents=True, exist_ok=True)
+            (target / "healing-comic" / "scripts").mkdir(parents=True, exist_ok=True)
+            (target / "healing-comic" / "examples").mkdir(parents=True, exist_ok=True)
+            (target / "healing-comic" / "scripts" / "compose.py").write_text("", encoding="utf-8")
+            (target / "healing-comic" / "examples" / "spec-xhs8.json").write_text("[]", encoding="utf-8")
+            return 0, ""
+        if "compose.py" in text:
+            out = Path(str(cmd[cmd.index("--outdir") + 1]))
+            out.mkdir(parents=True, exist_ok=True)
+            for i in range(3):
+                (out / f"p{i}.png").write_bytes(b"x")
+            return 0, ""
+        return 0, ""
+
+    monkeypatch.setattr(dc, "run", fake_run)
+    monkeypatch.setattr(dc, "git_cmd", lambda: ["git"])
+    monkeypatch.setattr(dc, "which", lambda _n: None)          # no ffmpeg
+    monkeypatch.setattr(dc, "free_bytes", lambda _p: 50 * 1024 ** 3)
+
+    receipt = dc.deploy(tmp_path / "apps", "py", skip_toonflow=True, say=lambda *_a: None)
+    video_step = next(s for s in receipt["steps"] if s["step"] == "video")
+    assert video_step["ok"] is False
+    assert "ffmpeg" in receipt["video_skipped_reason"]

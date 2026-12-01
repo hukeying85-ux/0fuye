@@ -1,0 +1,491 @@
+#!/usr/bin/env python3
+"""Deploy the comic pipelines on a Windows box.  Python 3.8+ only, no deps.
+
+Why this exists
+---------------
+The first two attempts were pure batch files.  Batch cannot be executed in the
+Arena sandbox at all, so every defect was discovered by the operator on the real
+machine, one round trip per bug:
+
+    * `%~1>>file` lost the filename and echoed every line twice
+    * `dir | findstr "bytes free"` finds nothing on a Chinese locale
+    * `fsutil` puts the number in the third token, not the second
+    * `python` on this box is 2.7 and cannot run the composer
+    * `:after_hf` was indented, and cmd.exe ignores indented labels
+    * a `git clone` ran before the parent directory existed
+
+Every one of those is a logic error that Python would have caught, and that this
+file's tests now do catch.  So the logic lives here and the .cmd file is reduced
+to "find a Python 3 and call this".
+
+Design rules
+------------
+* Windows-first but runs on Linux too, so the tests can execute it for real.
+* No third-party imports.  The box may have no pip, and pip may be blocked.
+* Every network or process failure names the step and what to do next.
+* Files are UTF-8 and written with explicit newlines where it matters.
+
+CLI
+---
+    python deploy_comic.py                 # do everything
+    python deploy_comic.py --skip-toonflow
+    python deploy_comic.py --check         # diagnose the environment only
+
+Exit codes: 0 all requested stages ok, 1 something failed, 2 bad environment.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import platform
+import shutil
+import subprocess
+import sys
+import time
+from pathlib import Path
+from typing import Any, Dict, List, Optional, Tuple
+
+SCHEMA = "cgmd.comic.deploy.v1"
+LEANREA_URL = "https://github.com/hukeying85-ux/leanrea.git"
+TOONFLOW_URL = "https://github.com/HBAI-Ltd/Toonflow-app.git"
+BUN_URL = "https://github.com/oven-sh/bun/releases/latest/download/bun-windows-x64.zip"
+PY_EMBED_URL = "https://www.python.org/ftp/python/3.11.9/python-3.11.9-embed-amd64.zip"
+
+# A Chinese font is mandatory: DejaVu has no CJK glyphs and every page would
+# render as tofu boxes.  These are the fonts present on a stock zh-CN Windows.
+CJK_FONT_CANDIDATES = (
+    r"C:\Windows\Fonts\msyh.ttc",
+    r"C:\Windows\Fonts\msyhbd.ttc",
+    r"C:\Windows\Fonts\simhei.ttf",
+    r"C:\Windows\Fonts\simsun.ttc",
+    r"C:\Windows\Fonts\Deng.ttf",
+)
+
+MIN_FREE_BYTES = 3 * 1024 ** 3
+
+
+class StepFailed(Exception):
+    """A deploy stage failed; the message is shown to the operator verbatim."""
+
+    def __init__(self, step: str, message: str, hint: str = "") -> None:
+        super().__init__(f"{step}: {message}")
+        self.step = step
+        self.message = message
+        self.hint = hint
+
+
+# ---------------------------------------------------------------------------
+# small helpers - pure where possible so the tests can drive them directly
+# ---------------------------------------------------------------------------
+
+def free_bytes(path: str) -> Optional[int]:
+    """Free space at *path*, or None when it cannot be determined.
+
+    shutil.disk_usage is locale-independent, which is exactly the trap that the
+    batch version fell into twice.
+    """
+    try:
+        return shutil.disk_usage(path).free
+    except OSError:
+        return None
+
+
+def which(name: str) -> Optional[str]:
+    return shutil.which(name)
+
+
+def run(cmd: List[str], cwd: Optional[Path] = None, timeout: int = 1800,
+        capture: bool = True) -> Tuple[int, str]:
+    """Run a command, returning (exit code, combined output)."""
+    try:
+        proc = subprocess.run(
+            cmd, cwd=str(cwd) if cwd else None,
+            stdout=subprocess.PIPE if capture else None,
+            stderr=subprocess.STDOUT if capture else None,
+            timeout=timeout, text=True, errors="replace",
+        )
+        return proc.returncode, (proc.stdout or "")
+    except FileNotFoundError:
+        return 127, f"{cmd[0]} not found"
+    except subprocess.TimeoutExpired:
+        return 124, f"timed out after {timeout}s"
+
+
+def git_cmd() -> Optional[List[str]]:
+    """Windows git is usually git.exe; on this box it may only be `git`."""
+    exe = which("git")
+    return [exe] if exe else None
+
+
+def tail(text: str, lines: int = 12) -> str:
+    parts = [l for l in (text or "").splitlines() if l.strip()]
+    return "\n".join(parts[-lines:])
+
+
+# ---------------------------------------------------------------------------
+# stages
+# ---------------------------------------------------------------------------
+
+def stage_environment(root: Path) -> Dict[str, Any]:
+    info: Dict[str, Any] = {
+        "platform": platform.platform(),
+        "python": sys.version.split()[0],
+        "executable": sys.executable,
+        "root": str(root),
+    }
+    try:
+        root.mkdir(parents=True, exist_ok=True)
+    except OSError as exc:
+        raise StepFailed(
+            "environment",
+            f"cannot create {root}: {exc.strerror or exc}",
+            "Pick a writable drive with --root, e.g. --root F:\\apps",
+        ) from exc
+
+    drive = root.drive or str(root.anchor) or "."
+    free = free_bytes(drive if drive else str(root))
+    info["free_bytes"] = free
+    if free is not None and free < MIN_FREE_BYTES:
+        raise StepFailed(
+            "environment",
+            f"only {free / 1024**3:.1f} GB free on {drive or root}; need "
+            f"{MIN_FREE_BYTES / 1024**3:.0f} GB",
+            "Free up space on that drive, or pass --root to another one.",
+        )
+
+    info["git"] = git_cmd()[0] if git_cmd() else None
+    info["ffmpeg"] = which("ffmpeg")
+    info["bun"] = which("bun")
+    info["cjk_font"] = next((p for p in CJK_FONT_CANDIDATES if Path(p).is_file()), None)
+    return info
+
+
+def stage_pillow(python: str) -> str:
+    """Make sure Pillow is importable; install it if not.
+
+    The composer needs Pillow and nothing else.  Failing here is a hard stop,
+    because every later page render would fail anyway.
+    """
+    code, _ = run([python, "-c", "import PIL"], timeout=120)
+    if code == 0:
+        return "already installed"
+    code, out = run([python, "-m", "pip", "install", "--quiet",
+                     "--disable-pip-version-check", "Pillow"], timeout=900)
+    code2, _ = run([python, "-c", "import PIL"], timeout=120)
+    if code2 != 0:
+        raise StepFailed(
+            "pillow",
+            "Pillow is not importable and could not be installed",
+            f"Try manually: {python} -m pip install Pillow\n{tail(out)}",
+        )
+    return "installed"
+
+
+def stage_leanrea(root: Path, git: List[str]) -> Path:
+    """Clone (or refresh) leanrea and return the healing-comic directory."""
+    work = root / "healing-comic"
+    repo = work / "leanrea"
+
+    # The batch version called `git clone` into a parent that did not exist yet,
+    # which is exactly the "system cannot find the path" the operator saw.
+    work.mkdir(parents=True, exist_ok=True)
+
+    if (repo / ".git").exists():
+        run(git + ["-C", str(repo), "fetch", "--depth", "1", "origin", "main"], timeout=900)
+        code, out = run(git + ["-C", str(repo), "reset", "--hard", "origin/main"], timeout=300)
+        if code != 0:
+            raise StepFailed("leanrea", "could not refresh the existing clone", tail(out))
+    else:
+        if repo.exists():
+            shutil.rmtree(repo, ignore_errors=True)
+        code, out = run(git + ["clone", "--depth", "1", "--filter=blob:none",
+                               "--sparse", LEANREA_URL, str(repo)], timeout=1800)
+        if code != 0:
+            raise StepFailed("leanrea", "git clone failed", tail(out))
+        run(git + ["-C", str(repo), "sparse-checkout", "set", "healing-comic"], timeout=600)
+
+    hc = repo / "healing-comic"
+    if not hc.is_dir():
+        raise StepFailed("leanrea", "healing-comic is missing from the clone")
+    return hc
+
+
+def find_spec(hc: Path) -> Path:
+    for name in ("spec-xhs8.json", "spec.json", "spec-series01.json"):
+        candidate = hc / "examples" / name
+        if candidate.is_file():
+            return candidate
+    raise StepFailed("leanrea", "no usable spec file in examples/")
+
+
+def stage_compose(python: str, hc: Path, out: Path, font: Optional[str]) -> Tuple[int, str]:
+    """Render the pages.  Returns (page count, composer output)."""
+    spec = find_spec(hc)
+    out.mkdir(parents=True, exist_ok=True)
+    cmd = [python, str(hc / "scripts" / "compose.py"), str(spec),
+           "--outdir", str(out), "--contact-sheet"]
+    if font:
+        cmd += ["--font", font]
+    code, output = run(cmd, cwd=hc, timeout=1800)
+    if code != 0:
+        raise StepFailed("compose", "compose.py failed", tail(output))
+    pages = sorted(out.glob("*.png"))
+    if not pages:
+        raise StepFailed("compose", "compose.py reported success but wrote no PNGs", tail(output))
+    return len(pages), output
+
+
+def stage_video(ffmpeg: str, pages: List[Path], target: Path, seconds: int = 36) -> bool:
+    """Build the carousel video.  Returns True when a file was produced."""
+    if not ffmpeg or len(pages) < 2:
+        return False
+    listing = target.parent / "_frames.txt"
+    lines = []
+    for page in pages:
+        lines.append("file '" + str(page).replace("\\", "/") + "'")
+    if len(pages) > 1:
+        lines.append("file '" + str(pages[-1]).replace("\\", "/") + "'")
+    listing.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    cmd = [
+        ffmpeg, "-y", "-f", "concat", "-safe", "0", "-i", str(listing),
+        "-vf", "scale=2160:2880,zoompan=z='min(zoom+0.0006,1.06)':d=120:s=1080x1440:fps=30,format=yuv420p",
+        "-c:v", "libx264", "-crf", "21", "-movflags", "+faststart",
+        "-t", str(seconds), str(target),
+    ]
+    code, _ = run(cmd, timeout=1800)
+    return code == 0 and target.is_file() and target.stat().st_size > 0
+
+
+def stage_bun(root: Path) -> str:
+    """Find or fetch bun.  Returns the path to the executable."""
+    existing = which("bun")
+    if existing:
+        return existing
+    tools = root / "Toonflow" / "tools"
+    tools.mkdir(parents=True, exist_ok=True)
+    exe = tools / "bun.exe"
+    if exe.is_file():
+        return str(exe)
+
+    archive = tools / "bun.zip"
+    code, out = run(["curl", "-sSLk", "--max-time", "600", "-o", str(archive), BUN_URL], timeout=700)
+    if code != 0 or not archive.is_file() or archive.stat().st_size < 1_000_000:
+        raise StepFailed(
+            "bun", "could not download the bun runtime",
+            "Both curl and your TLS setup must reach github.com.  Try opening\n"
+            f"  {BUN_URL}\nin a browser and saving it to {archive}, then re-run.",
+        )
+    extract = tools / "bun-expand"
+    if extract.exists():
+        shutil.rmtree(extract, ignore_errors=True)
+    extract.mkdir(parents=True)
+    if which("tar"):
+        run(["tar", "-xf", str(archive), "-C", str(extract)], timeout=600)
+    else:
+        import zipfile
+        with zipfile.ZipFile(archive) as zf:
+            zf.extractall(extract)
+    found = next((p for p in extract.rglob("bun.exe")), None)
+    if not found:
+        raise StepFailed("bun", "bun.exe was not inside the downloaded archive")
+    shutil.copy2(found, exe)
+    return str(exe)
+
+
+def stage_toonflow(root: Path, git: List[str], bun: str) -> Dict[str, Any]:
+    base = root / "Toonflow"
+    repo = base / "repo"
+    (base / "data" / "workspaces" / "myProject").mkdir(parents=True, exist_ok=True)
+    (base / "logs").mkdir(parents=True, exist_ok=True)
+
+    if not (repo / ".git").exists():
+        code, out = run(git + ["clone", "--depth", "1", "--branch", "master",
+                               TOONFLOW_URL, str(repo)], timeout=1800)
+        if code != 0:
+            raise StepFailed("toonflow", "git clone failed", tail(out))
+
+    code, out = run([bun, "install", "--frozen-lockfile"], cwd=repo, timeout=3600)
+    if code != 0:
+        raise StepFailed("toonflow", "bun install failed", tail(out, 20))
+
+    code, out = run([bun, "run", "build:server"], cwd=repo, timeout=3600)
+    entry = repo / "build" / "server" / "index.js"
+    if code != 0 or not entry.is_file():
+        raise StepFailed("toonflow", "bun run build:server did not produce build/server/index.js",
+                         tail(out, 20))
+    return {"repo": str(repo), "entry": str(entry), "data": str(base / "data")}
+
+
+def port_open(port: int, host: str = "127.0.0.1") -> bool:
+    import socket
+    with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as sock:
+        sock.settimeout(1.0)
+        return sock.connect_ex((host, port)) == 0
+
+
+def http_ok(url: str, timeout: float = 5.0) -> bool:
+    import urllib.error
+    import urllib.request
+    try:
+        with urllib.request.urlopen(url, timeout=timeout) as resp:
+            return 200 <= resp.status < 500
+    except (urllib.error.URLError, OSError, ValueError):
+        return False
+
+
+def stage_serve(toon: Dict[str, Any], bun: str, port: int = 3000) -> Dict[str, Any]:
+    """Start Toonflow if needed and wait until it answers."""
+    if port_open(port):
+        if http_ok(f"http://127.0.0.1:{port}/"):
+            return {"state": "already_running", "url": f"http://127.0.0.1:{port}/"}
+        raise StepFailed(
+            "serve", f"port {port} is taken by another program",
+            "Stop that program or pass --port to use a different one.",
+        )
+
+    env = dict(os.environ)
+    env["TOONFLOW_DATA_DIR"] = toon["data"]
+    env["TOONFLOW_SERVER_PORT"] = str(port)
+    log = Path(toon["repo"]).parent / "logs" / "server.log"
+    log.parent.mkdir(parents=True, exist_ok=True)
+    creation = subprocess.CREATE_NEW_PROCESS_GROUP if os.name == "nt" else 0
+    with open(log, "w", encoding="utf-8", errors="replace") as handle:
+        proc = subprocess.Popen(
+            [bun, toon["entry"]], cwd=toon["repo"], env=env,
+            stdout=handle, stderr=subprocess.STDOUT,
+            creationflags=creation,
+        )
+
+    deadline = time.time() + 180
+    while time.time() < deadline:
+        if http_ok(f"http://127.0.0.1:{port}/"):
+            return {"state": "started", "pid": proc.pid,
+                    "url": f"http://127.0.0.1:{port}/", "log": str(log)}
+        if proc.poll() is not None:
+            raise StepFailed("serve", "the server exited before answering",
+                             tail(log.read_text(encoding="utf-8", errors="replace"), 20))
+        time.sleep(3)
+    raise StepFailed("serve", f"no answer on port {port} within 180 s",
+                     tail(log.read_text(encoding="utf-8", errors="replace"), 20))
+
+
+# ---------------------------------------------------------------------------
+# orchestration
+# ---------------------------------------------------------------------------
+
+def deploy(root: Path, python: str, skip_healing: bool = False,
+           skip_toonflow: bool = False, port: int = 3000,
+           say=print) -> Dict[str, Any]:
+    receipt: Dict[str, Any] = {"schema": SCHEMA, "root": str(root), "steps": []}
+
+    def step(name: str, detail: Any = "", ok: bool = True) -> None:
+        """Record a stage.  `ok=False` marks a deliberate skip, not a success."""
+        receipt["steps"].append({"step": name, "ok": ok, "detail": detail})
+        mark = "ok" if ok else "skip"
+        say(f"  [{mark}] {name}" + (f" - {detail}" if detail else ""))
+
+    info = stage_environment(root)
+    receipt["environment"] = info
+    step("environment", f"{info['free_bytes'] / 1024**3:.1f} GB free"
+         if info["free_bytes"] else "free space unknown")
+
+    pillow = stage_pillow(python)
+    step("pillow", pillow)
+
+    if not skip_healing:
+        git = git_cmd()
+        if not git:
+            raise StepFailed("leanrea", "git is not on PATH",
+                             "Install Git for Windows, or use the release archive.")
+        hc = stage_leanrea(root, git)
+        step("leanrea", str(hc))
+
+        out = root / "healing-comic" / "out"
+        count, composer_out = stage_compose(python, hc, out, info.get("cjk_font"))
+        step("compose", f"{count} pages -> {out}")
+        receipt["pages"] = {"count": count, "dir": str(out)}
+        if not info.get("cjk_font"):
+            receipt["pages"]["warning"] = "no CJK font found; glyphs may be blank"
+
+        video = root / "healing-comic" / "carousel.mp4"
+        if stage_video(info.get("ffmpeg") or "", sorted(out.glob("*.png")), video):
+            step("video", str(video))
+            receipt["video"] = str(video)
+        else:
+            reason = ("ffmpeg is not installed" if not info.get("ffmpeg")
+                      else "fewer than two pages")
+            step("video", f"not produced: {reason}", ok=False)
+            receipt["video"] = None
+            receipt["video_skipped_reason"] = reason
+
+    if not skip_toonflow:
+        git = git_cmd()
+        if not git:
+            raise StepFailed("toonflow", "git is not on PATH")
+        bun = stage_bun(root)
+        step("bun", bun)
+        toon = stage_toonflow(root, git, bun)
+        step("toonflow-build", toon["entry"])
+        served = stage_serve(toon, bun, port)
+        step("toonflow-serve", served.get("url", ""))
+        receipt["toonflow"] = served
+        receipt["toonflow"]["root"] = str(root / "Toonflow")
+
+    receipt["ok"] = True
+    return receipt
+
+
+def write_receipt(root: Path, data: Dict[str, Any]) -> Path:
+    root.mkdir(parents=True, exist_ok=True)
+    path = root / "_receipt.json"
+    path.write_text(json.dumps(data, indent=2, ensure_ascii=False), encoding="utf-8")
+    return path
+
+
+def main(argv: Optional[List[str]] = None) -> int:
+    parser = argparse.ArgumentParser(description="deploy the comic pipelines")
+    parser.add_argument("--root", default=r"F:\apps", help="deployment root")
+    parser.add_argument("--python", default=sys.executable,
+                        help="interpreter that has (or can get) Pillow")
+    parser.add_argument("--skip-healing", action="store_true")
+    parser.add_argument("--skip-toonflow", action="store_true")
+    parser.add_argument("--port", type=int, default=3000)
+    parser.add_argument("--check", action="store_true",
+                        help="only diagnose the environment")
+    args = parser.parse_args(argv)
+
+    root = Path(args.root)
+    print(f"root      : {root}")
+    print(f"python    : {args.python}")
+    try:
+        if args.check:
+            info = stage_environment(root)
+            print(json.dumps(info, indent=2, ensure_ascii=False))
+            return 0
+        # note: every failure below must pass through the same handler
+        receipt = deploy(root, args.python, args.skip_healing,
+                         args.skip_toonflow, args.port,
+                         say=lambda m: print(m, flush=True))
+        path = write_receipt(root, receipt)
+        print(f"\nreceipt: {path}")
+        print("RESULT: OK")
+        return 0
+    except StepFailed as exc:
+        print(f"\nFAILED [{exc.step}]: {exc.message}", flush=True)
+        if exc.hint:
+            print(exc.hint, flush=True)
+        try:
+            write_receipt(root, {"schema": SCHEMA, "ok": False, "root": str(root),
+                                 "failed_step": exc.step, "message": exc.message,
+                                 "hint": exc.hint})
+        except OSError as write_exc:
+            # The root itself may be the reason we are failing; never mask the
+            # real error with a traceback from the receipt writer.
+            print(f"(could not write a receipt: {write_exc})", flush=True)
+        return 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
