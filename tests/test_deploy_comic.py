@@ -504,3 +504,76 @@ def test_filesystem_errors_render_without_a_traceback(dc, tmp_path, monkeypatch,
     assert "FAILED [filesystem]" in out
     assert "Traceback" not in out
     assert "Nothing was deleted" in out
+
+
+# ------------------------------------------------ sparse clone / font download
+
+def test_full_clone_is_used_not_sparse(dc, monkeypatch) -> None:
+    """`--sparse` left only README+LICENSE because sparse-checkout silently
+    failed and its exit code was never checked."""
+    seen = []
+
+    def fake_run(cmd, cwd=None, timeout=1800, capture=True):
+        seen.append(" ".join(str(c) for c in cmd))
+        if "clone" in cmd:
+            target = Path(str(cmd[-1]))
+            (target / ".git").mkdir(parents=True, exist_ok=True)
+            (target / "healing-comic").mkdir(parents=True, exist_ok=True)
+        return 0, ""
+
+    monkeypatch.setattr(dc, "run", fake_run)
+    import tempfile
+    with tempfile.TemporaryDirectory() as tmp:
+        hc = dc.stage_leanrea(Path(tmp) / "apps", ["git"])
+        assert hc.is_dir()
+        clone_cmd = next(c for c in seen if "clone" in c)
+        assert "--sparse" not in clone_cmd
+        assert "sparse-checkout" not in " ".join(seen)
+
+
+def test_missing_directory_lists_what_is_there(dc, tmp_path, monkeypatch) -> None:
+    """'healing-comic is missing' alone cost a round trip; show the contents."""
+    def fake_run(cmd, cwd=None, timeout=1800, capture=True):
+        if "clone" in cmd:
+            target = Path(str(cmd[-1]))
+            (target / ".git").mkdir(parents=True, exist_ok=True)
+            (target / "README.md").write_text("x", encoding="utf-8")
+        return 0, ""
+
+    monkeypatch.setattr(dc, "run", fake_run)
+    with pytest.raises(dc.StepFailed) as excinfo:
+        dc.stage_leanrea(tmp_path / "apps", ["git"])
+    assert "README.md" in excinfo.value.hint
+
+
+def test_font_detection_rejects_a_tarball(dc, tmp_path) -> None:
+    """A 90 MB tarball saved as cjk.ttc made Pillow say 'unknown file format'."""
+    fake = tmp_path / "cjk.ttc"
+    fake.write_bytes(b"\x1f\x8b\x08\x00" + b"0" * 100_000)   # gzip magic
+    assert dc._looks_like_font(fake) is False
+
+
+def test_font_detection_accepts_a_real_collection(dc, tmp_path) -> None:
+    real = tmp_path / "cjk.ttc"
+    real.write_bytes(b"ttcf" + b"\x00" * 100_000)
+    assert dc._looks_like_font(real) is True
+
+
+def test_font_detection_accepts_truetype_and_opentype(dc, tmp_path) -> None:
+    for magic in (b"\x00\x01\x00\x00", b"OTTO"):
+        candidate = tmp_path / f"{magic.hex()}.ttf"
+        candidate.write_bytes(magic + b"\x00" * 100_000)
+        assert dc._looks_like_font(candidate) is True
+
+
+def test_stage_font_prefers_a_windows_font_when_present(dc, tmp_path, monkeypatch) -> None:
+    existing = tmp_path / "msyh.ttc"
+    existing.write_bytes(b"ttcf" + b"\x00" * 100_000)
+    monkeypatch.setattr(dc, "CJK_FONT_CANDIDATES", (str(existing),))
+    assert dc.stage_font(tmp_path / "apps") == str(existing)
+
+
+def test_stage_font_returns_none_when_every_route_fails(dc, tmp_path, monkeypatch) -> None:
+    monkeypatch.setattr(dc, "CJK_FONT_CANDIDATES", ())
+    monkeypatch.setattr(dc, "run", lambda *a, **k: (1, "nope"))
+    assert dc.stage_font(tmp_path / "apps") is None

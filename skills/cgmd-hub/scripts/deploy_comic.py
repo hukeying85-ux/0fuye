@@ -313,22 +313,38 @@ def stage_leanrea(root: Path, git: List[str], notice=None) -> Path:
     work.mkdir(parents=True, exist_ok=True)
 
     if (repo / ".git").exists():
-        run(git + ["-C", str(repo), "fetch", "--depth", "1", "origin", "main"], timeout=900)
+        code, out = run(git + ["-C", str(repo), "fetch", "--depth", "1", "origin", "main"], timeout=900)
+        if code != 0:
+            raise StepFailed("leanrea", "git fetch failed", tail(out))
         code, out = run(git + ["-C", str(repo), "reset", "--hard", "origin/main"], timeout=300)
         if code != 0:
             raise StepFailed("leanrea", "could not refresh the existing clone", tail(out))
     else:
         if repo.exists():
             shutil.rmtree(repo, ignore_errors=True)
-        code, out = run(git + ["clone", "--depth", "1", "--filter=blob:none",
-                               "--sparse", LEANREA_URL, str(repo)], timeout=1800)
+        # Plain clone on purpose.  The earlier `--sparse --filter=blob:none`
+        # form left only the root README + LICENSE on disk, because
+        # `git sparse-checkout set healing-comic` silently did nothing and its
+        # exit code was never checked - which is exactly the "healing-comic is
+        # missing from the clone" the operator hit.  A full clone of this repo
+        # is small and has no such second step to fail.
+        code, out = run(git + ["clone", "--depth", "1", LEANREA_URL, str(repo)], timeout=1800)
         if code != 0:
             raise StepFailed("leanrea", "git clone failed", tail(out))
-        run(git + ["-C", str(repo), "sparse-checkout", "set", "healing-comic"], timeout=600)
 
     hc = repo / "healing-comic"
     if not hc.is_dir():
-        raise StepFailed("leanrea", "healing-comic is missing from the clone")
+        # Say what IS there - a bare "missing" cost a whole round trip.
+        try:
+            present = sorted(p.name for p in repo.iterdir())[:15]
+        except OSError:
+            present = []
+        raise StepFailed(
+            "leanrea",
+            f"healing-comic is missing from the clone at {repo}",
+            f"Contents found: {present or 'nothing'}\n"
+            f"The clone may be incomplete; delete {repo} and re-run.",
+        )
     return hc
 
 
@@ -338,6 +354,78 @@ def find_spec(hc: Path) -> Path:
         if candidate.is_file():
             return candidate
     raise StepFailed("leanrea", "no usable spec file in examples/")
+
+
+CJK_FONT_URLS = (
+    # Tarballs, because raw.githubusercontent.com is blocked on this network and
+    # a raw URL silently returns an HTML error page that looks like a font by
+    # size alone.
+    "https://codeload.github.com/anthonyfok/fonts-wqy-microhei/tar.gz/master",
+    "https://codeload.github.com/lxgw/LxgwWenKai/tar.gz/main",
+)
+
+
+def _looks_like_font(path: Path) -> bool:
+    """True only for a real TrueType/OpenType file.
+
+    Checking the size is not enough: the first attempt saved a 90 MB GitHub
+    tarball as cjk.ttc and Pillow failed later with 'unknown file format'.
+    """
+    try:
+        if not path.is_file() or path.stat().st_size < 50_000:
+            return False
+        with open(path, "rb") as handle:
+            head = handle.read(4)
+    except OSError:
+        return False
+    # ttcf = TrueType collection, 0x00010000 = TrueType, OTTO = CFF OpenType,
+    # true/typ1 = legacy Apple variants
+    return head in (b"ttcf", b"OTTO", b"true", b"typ1") or head == b"\x00\x01\x00\x00"
+
+
+def stage_font(root: Path) -> Optional[str]:
+    """Return a CJK font path, fetching one into the deploy root if needed.
+
+    The composer exits with '找不到中文字体' when it cannot find a font, and a
+    stock Windows install only sometimes has one.  Rather than fail, download a
+    known-good OFL font once and reuse it.  Returns None if every route fails -
+    the caller warns instead of pretending the pages will be legible.
+    """
+    for candidate in CJK_FONT_CANDIDATES:
+        if Path(candidate).is_file():
+            return candidate
+
+    fonts = root / "fonts"
+    fonts.mkdir(parents=True, exist_ok=True)
+    existing = sorted(fonts.glob("*.tt[fc]"))
+    if existing:
+        return str(existing[0])
+
+    target = fonts / "cjk.ttc"
+    for url in CJK_FONT_URLS:
+        archive = fonts / "_font_download"
+        run(["curl", "-sSLk", "--max-time", "600", "-o", str(archive), url], timeout=700)
+        if not archive.is_file() or archive.stat().st_size < 200_000:
+            continue
+        extract = fonts / "_x"
+        if extract.exists():
+            shutil.rmtree(extract, ignore_errors=True)
+        extract.mkdir(parents=True, exist_ok=True)
+        run(["tar", "-xf", str(archive), "-C", str(extract)], timeout=600)
+        hits = [p for p in extract.rglob("*.tt[fc]") if _looks_like_font(p)]
+        # Prefer a regular-weight face over a mono or bold variant.
+        hits.sort(key=lambda p: ("Mono" in p.name, "Bold" in p.name, len(p.name)))
+        if hits:
+            shutil.copy2(hits[0], target)
+            if _looks_like_font(target):
+                shutil.rmtree(extract, ignore_errors=True)
+                archive.unlink(missing_ok=True)
+                return str(target)
+        shutil.rmtree(extract, ignore_errors=True)
+        archive.unlink(missing_ok=True)
+    if target.is_file() and not _looks_like_font(target):
+        target.unlink(missing_ok=True)
+    return None
 
 
 def stage_compose(python: str, hc: Path, out: Path, font: Optional[str]) -> Tuple[int, str]:
@@ -522,8 +610,12 @@ def deploy(root: Path, python: str, skip_healing: bool = False,
         hc = stage_leanrea(root, git, notice=say)
         step("leanrea", str(hc))
 
+        font = info.get("cjk_font") or stage_font(root)
+        if font and not info.get("cjk_font"):
+            info["cjk_font"] = font
+            step("font", font)
         out = root / "healing-comic" / "out"
-        count, composer_out = stage_compose(python, hc, out, info.get("cjk_font"))
+        count, composer_out = stage_compose(python, hc, out, font)
         step("compose", f"{count} pages -> {out}")
         receipt["pages"] = {"count": count, "dir": str(out)}
         if not info.get("cjk_font"):
