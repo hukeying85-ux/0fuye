@@ -156,6 +156,20 @@ class ModelsError(Exception):
     """A step failed; the message is what the operator sees."""
 
 
+class PartialDownload(ModelsError):
+    """The link stopped before the file was whole, but the bytes are kept.
+
+    This is not a failure: every finished range is on disk in the sidecar's
+    ledger, so the next run continues instead of starting over.  It carries the
+    figures the receipt needs to say how far the transfer got.
+    """
+
+    def __init__(self, message: str, written: int = 0, missing: int = 0):
+        ModelsError.__init__(self, message)
+        self.written = written
+        self.missing = missing
+
+
 # ---------------------------------------------------------------------------
 # filesystem
 # ---------------------------------------------------------------------------
@@ -414,7 +428,7 @@ def _range(url: str, start: int, end: int, timeout: int = 45) -> bytes:
 
 def parallel_download(url: str, dest: Path, total: int, threads: int = 6,
                       chunk: int = 8 * 1024 * 1024, attempts: int = 8,
-                      log=None) -> Dict[str, Any]:
+                      log=None, deadline: Optional[float] = None) -> Dict[str, Any]:
     """Fetch a big file as independent byte ranges, resuming across runs.
 
     Why: measured on the desktop (2026-12-02), one connection to huggingface.co
@@ -423,6 +437,10 @@ def parallel_download(url: str, dest: Path, total: int, threads: int = 6,
     fewer, and each finished range is recorded in a sidecar so a later run does
     not redo it.  The assembled bytes are written straight into the target file
     at their offset - no ram copy of the whole checkpoint.
+
+    ``deadline`` is an epoch second: workers stop asking for new ranges once it
+    passes, so a job budget can end the transfer instead of the worker's
+    SIGKILL.  What came down stays in the ledger and raises ``PartialDownload``.
     """
     part = dest.with_suffix(dest.suffix + ".part")
     state_path = dest.with_suffix(dest.suffix + ".ranges.json")
@@ -449,6 +467,7 @@ def parallel_download(url: str, dest: Path, total: int, threads: int = 6,
     if log:
         log("  %s: %d range(s) left, %d already held" % (dest.name, len(pending), len(done)))
     history = []
+    written = 0
     started = time.time()
 
     def save_state():
@@ -461,10 +480,13 @@ def parallel_download(url: str, dest: Path, total: int, threads: int = 6,
     queue_lock = threading.Lock()
 
     def worker():
+        nonlocal written
         while True:
             with queue_lock:
                 if not queue:
                     return
+                if deadline and time.time() > deadline:
+                    return          # out of budget: keep what is held, resume later
                 start, end = queue.pop(0)
             for attempt in range(1, attempts + 1):
                 try:
@@ -480,6 +502,7 @@ def parallel_download(url: str, dest: Path, total: int, threads: int = 6,
                         handle.seek(start)
                         handle.write(body)
                     done.add((start, end))
+                    written += len(body)
                     history.append({"range": [start, end], "attempt": attempt, "bytes": len(body)})
                     if len(done) % 4 == 0:
                         save_state()
@@ -498,16 +521,17 @@ def parallel_download(url: str, dest: Path, total: int, threads: int = 6,
     hold = {tuple(pair) for pair in state["done"]} | done
     missing = total - sum(end - start + 1 for start, end in hold)
     if missing > 0:
-        raise ModelsError("%s: %s still missing at a %d-byte granularity; it resumes next run"
-                          % (dest.name, human(missing), chunk))
+        raise PartialDownload(
+            "%s: %s still missing at a %d-byte granularity; it resumes next run"
+            % (dest.name, human(missing), chunk), written=written, missing=missing)
     if dest.exists():
         dest.unlink()
     part.rename(dest)
     if state_path.exists():
         state_path.unlink()
     seconds = round(time.time() - started, 1)
-    return {"url": url, "bytes": total, "seconds": seconds,
-            "mb_per_s": round(total / max(1e-6, seconds) / 1024.0 / 1024.0, 2),
+    return {"url": url, "bytes": total, "written_bytes": written, "seconds": seconds,
+            "mb_per_s": round(written / max(1e-6, seconds) / 1024.0 / 1024.0, 2),
             "ranges": len(done), "threads": threads,
             "retries": len([item for item in history if item.get("error")])}
 
@@ -631,32 +655,68 @@ def install(root: Path, only: Optional[str] = None, dry_run: bool = False,
             continue
         errors = []
         done = None
+        partial = None
+        held_bytes = 0
+        # stop one and a half probes short of the budget, so the receipt is
+        # written before the runner's own ceiling lands
+        soft = (install_started + deadline_seconds - 45) if deadline_seconds else None
         for url in urls:
             head = probe(url)
             item.setdefault("probe", []).append(head)
             if not head.get("status") or head["status"] >= 400:
                 errors.append("%s -> HTTP %s" % (url, head.get("status")))
                 continue
-            try:
-                if log:
-                    log("%s: fetching %s" % (entry["name"], url))
-                if entry["size"] >= 64 * 1024 * 1024 and threads > 1:
-                    done = parallel_download(url, dest, entry["size"], threads=threads,
-                                             log=log)
-                else:
-                    done = download(url, dest, entry["min_bytes"], log=log,
-                                    expected=entry["size"])
-                done["verify"] = verify_file(dest)
+            if log:
+                log("%s: fetching %s" % (entry["name"], url))
+            passes = 0
+            while True:
+                try:
+                    if entry["size"] >= 64 * 1024 * 1024 and threads > 1:
+                        done = parallel_download(url, dest, entry["size"], threads=threads,
+                                                 log=log, deadline=soft)
+                        done["verify"] = verify_file(dest)
+                    else:
+                        done = download(url, dest, entry["min_bytes"], log=log,
+                                        expected=entry["size"])
+                        done["verify"] = verify_file(dest)
+                    break
+                except PartialDownload as exc:
+                    # ranges that died mid-body: another pass in this same run
+                    # costs nothing and often finishes the last chunk
+                    passes += 1
+                    held_bytes += exc.written
+                    partial = {"url": url, "missing_bytes": exc.missing,
+                               "note": "every finished range is on disk; the next run resumes it"}
+                    if passes >= 4 or (soft and time.time() > soft - 20):
+                        break
+                    if log:
+                        log("%s: %s still to go, pass %d" % (entry["name"],
+                                                             human(exc.missing), passes + 1))
+                    continue
+                except (ModelsError, urllib.error.URLError, socket.timeout, OSError) as exc:
+                    errors.append("%s -> %s" % (url, exc))
+                    break
+            if done is not None:
                 break
-            except (ModelsError, urllib.error.URLError, socket.timeout, OSError) as exc:
-                errors.append("%s -> %s" % (url, exc))
-        if done is None:
-            item["status"] = "failed"
-            item["errors"] = errors
-        else:
+            if partial and soft and time.time() > soft - 20:
+                break           # no budget left for the mirror either
+        if done is not None:
             item["status"] = "downloaded"
             item.update(done)
             item["host"] = urllib.parse.urlsplit(done["url"]).netloc
+        elif partial:
+            item["status"] = "deferred"
+            item["bytes"] = held_bytes
+            item.update({key: value for key, value in partial.items() if key != "url"})
+            item["host"] = urllib.parse.urlsplit(partial["url"]).netloc
+            item["reason"] = ("%s still to come; the bytes already on disk are kept"
+                              % human(partial["missing_bytes"]))
+            if log:
+                log("%s: deferred, %s still to come" % (entry["name"],
+                                                        human(partial["missing_bytes"])))
+        else:
+            item["status"] = "failed"
+            item["errors"] = errors
         results.append(item)
     ok = all(item["status"] in ("present", "downloaded", "would_download", "deferred")
              for item in results)
@@ -665,7 +725,9 @@ def install(root: Path, only: Optional[str] = None, dry_run: bool = False,
             "only": only or "core", "dry_run": dry_run, "ok": ok,
             "deferred": deferred, "items": results,
             "bytes_downloaded": sum(item.get("bytes", 0) for item in results
-                                    if item["status"] == "downloaded"),
+                                    if item["status"] in ("downloaded", "deferred")),
+            "bytes_remaining": sum(item.get("missing_bytes", 0) for item in results
+                                   if item["status"] == "deferred"),
             "time": time.strftime("%Y-%m-%dT%H:%M:%S%z")}
 
 
@@ -694,14 +756,17 @@ def summarise(receipt: Dict[str, Any]) -> str:
                    receipt["enough_space"], len(receipt["installed"])))
     if action == "install":
         good = [item for item in receipt["items"] if item["status"] in ("present", "downloaded")]
-        bad = [item for item in receipt["items"] if item["status"] not in
-               ("present", "downloaded", "would_download")]
+        waiting = receipt.get("deferred") or []
+        bad = [item for item in receipt["items"]
+               if item["status"] not in ("present", "downloaded", "would_download", "deferred")]
         text = ("install: %d/%d model(s) ready, %s downloaded"
                 % (len(good), len(receipt["items"]), human(receipt.get("bytes_downloaded"))))
+        if waiting:
+            text += "; waiting for the next run: " + ", ".join(waiting)
+            if receipt.get("bytes_remaining"):
+                text += " (%s to go)" % human(receipt["bytes_remaining"])
         if bad:
             text += "; failed: " + ", ".join(item["name"] for item in bad)
-        if receipt.get("deferred"):
-            text += "; deferred to the next run: " + ", ".join(receipt["deferred"])
         return text
     if action == "verify":
         bad = [item["name"] for item in receipt["items"] if item["status"] != "ok"]

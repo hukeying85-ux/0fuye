@@ -89,6 +89,32 @@ models-verify   fail      0.3 s   1/3 checkpoint(s) valid;  bad: sd15-base, vae-
 3. **定时自动续跑**：工作流加了 `schedule: "13,43 * * * *"`（每半小时一次，不重新部署，
    只派单）。模型没齐就继续下，齐了就秒回 `3/3 ready`——真正的零动作。
 
+### 第四轮：`fail` 变成了「还差一个分片」（这轮最重要的数字）
+
+第四次派单（工单 `20261202T023415-7772`，用时 1833 s）的回执：
+
+```
+models-install  fail  1827 s  install: 1/3 ready, 0.0 B downloaded; failed: vae-840000, sd15-base
+  sd15-base : 7.5 MB still missing at a 8388608-byte granularity; it resumes next run
+  vae-840000: 7.1 MB still missing at a 8388608-byte granularity; it resumes next run
+models-verify   fail   0.5 s  1/3 valid; animatediff-v2 ok
+```
+
+也就是说：**4.27 GB 的 SD1.5 已经拉下 99.8%，只差最后一个 8 MB 分片**；VAE 只差 7.1 MB。
+回执里的 `0.0 B downloaded` 是当时的统计口径写错了——它只数"整个文件下完"的字节，
+于是把 4 GB 的真实进展报成 0，读起来像网络坏了。这一轮把它改对：
+
+1. `parallel_download(..., deadline=)` 自己认截止时间：过点就不再领新分片，
+   抛出 `PartialDownload`（带 **本次写入字节 / 还缺多少字节**），而不是把一个"半成品"报成失败；
+2. `install()` 在同一轮里**多轮重试同一个文件**（最多 4 轮，直到预算前 20 s）——
+   实测正是"重试耗尽"让第四轮在 1827 s 就收工，而不是把最后那一个分片拿回来；
+3. 状态从 `failed` 改成 **`deferred`**：`ok=true`、回执写
+   `waiting for the next run: sd15-base, vae-840000 (14.6 MB to go)`，
+   于是派单记录不再标红，而"还差多少"是准确的；
+4. `bytes_downloaded` 现在等于**本次真正写进磁盘的字节**，`bytes_remaining` 是还差多少。
+
+按这个口径，下一个半小时的定时任务只需挪 **14.6 MB** 就能到 `3/3 ready`。
+
 ### 这一轮抓到的真问题：心跳不可信
 
 部署会把 `results/status/hub_heartbeat.json` **覆盖成仓库里的旧副本**（2026-10-30），

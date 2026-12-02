@@ -13,6 +13,7 @@ import os
 import re
 import struct
 import threading
+import time
 import urllib.request
 from http.server import BaseHTTPRequestHandler, HTTPServer
 
@@ -443,7 +444,67 @@ def test_install_defers_cleanly_instead_of_being_killed(tmp_path):
     assert receipt["ok"] is True
     assert receipt["deferred"] and len(receipt["deferred"]) == 3
     assert all(item["status"] == "deferred" for item in receipt["items"])
-    assert "deferred to the next run" in models.summarise(receipt)
+    assert "waiting for the next run" in models.summarise(receipt)
+
+
+def test_a_deadline_stops_the_transfer_and_keeps_what_it_holds(monkeypatch, tmp_path):
+    """The measured shape of run 4: 1827 s spent, one 8 MB chunk short.
+
+    Stopping on the deadline must not throw the ranges away, and it must say
+    how much arrived - "failed" would read like the URL is broken, and the next
+    run would start the 4 GB file from zero.
+    """
+    payload = bytes(range(256)) * 4096
+    served = {"ranges": 0}
+
+    def slow_range(url, start, end, timeout=45):
+        time.sleep(0.05)
+        served["ranges"] += 1
+        return payload[start:end + 1]
+
+    clock = _TickingClock(step=0.05)
+    monkeypatch.setattr(models, "_range", slow_range)
+    monkeypatch.setattr(models.time, "time", clock.time)
+    dest = tmp_path / "slow.bin"
+    with pytest.raises(models.PartialDownload) as exc:
+        models.parallel_download("https://example.invalid/slow.bin", dest, len(payload),
+                                 threads=1, chunk=8 * 1024, attempts=2,
+                                 deadline=clock.now + 0.2)
+    assert exc.value.written > 0
+    assert exc.value.missing > 0
+    assert exc.value.written + exc.value.missing == len(payload)
+    assert "resumes next run" in str(exc.value)
+    ledger = json.loads((tmp_path / "slow.bin.ranges.json").read_text(encoding="utf-8"))
+    assert ledger["done"]                      # the finished ranges are banked
+    assert len(ledger["done"]) * 8 * 1024 == exc.value.written
+
+
+def test_a_half_transfer_is_waiting_not_failed(monkeypatch, tmp_path):
+    """A run that ends one chunk short must not read like a broken download."""
+    entry = {"name": "half", "set": "core", "kind": "checkpoint", "file": "half.bin",
+             "urls": ["/x/half.bin"], "size": 256 * 1024 * 1024,
+             "min_bytes": 100 * 1024 * 1024, "note": "test entry"}
+    monkeypatch.setattr(models, "MANIFEST", [entry])
+    monkeypatch.setattr(models, "probe", lambda url, timeout=20: {"url": url, "status": 206,
+                                                                 "length": entry["size"]})
+
+    def one_pass_then_out(url, dest, total, threads=6, chunk=8 * 1024 * 1024,
+                          attempts=8, log=None, deadline=None):
+        raise models.PartialDownload("half.bin: 7.5 MB still missing at a 8388608-byte "
+                                     "granularity; it resumes next run",
+                                     written=1024 * 1024, missing=7 * 1024 * 1024 + 500 * 1024)
+
+    monkeypatch.setattr(models, "parallel_download", one_pass_then_out)
+    receipt = models.install(tmp_path / "models", only="half")
+    assert receipt["ok"] is True
+    item = receipt["items"][0]
+    assert item["status"] == "deferred"
+    assert item["missing_bytes"] == 7 * 1024 * 1024 + 500 * 1024
+    assert receipt["bytes_downloaded"] >= 1024 * 1024
+    assert receipt["bytes_remaining"] == item["missing_bytes"]
+    text = models.summarise(receipt)
+    assert "waiting for the next run: half" in text
+    assert "failed" not in text
 
 
 def test_verify_reports_missing_files_as_not_ok(tmp_path):
@@ -468,3 +529,22 @@ def test_human_sizes_are_readable():
     assert models.human(1024) == "1.0 KB"
     assert models.human(None) == "?"
     assert models.human(4_269_265_676).endswith("GB")
+
+
+class _TickingClock(object):
+    """A stand-in for ``time`` whose ``time()`` advances on every reading.
+
+    Wall-clock deadlines inside a loop are the real behaviour, but a test that
+    waits on a real clock is flaky; this one advances a fixed step per call.
+    """
+
+    def __init__(self, step=0.05):
+        self.step = step
+        self.now = 1_000.0
+
+    def time(self):
+        self.now += self.step
+        return self.now
+
+    def sleep(self, seconds):
+        self.now += seconds
