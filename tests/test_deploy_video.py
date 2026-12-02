@@ -113,8 +113,13 @@ def test_pick_wheel_ignores_release_candidates_and_says_nothing_when_empty():
 # ---------------------------------------------------------------------------
 # install
 # ---------------------------------------------------------------------------
+EVERYTHING_OK = {"torch": "2.6.0+cu124", "diffusers": "0.35.0", "transformers": "4.46.0",
+                 "accelerate": "1.0.0", "imageio": "2.36.0", "imageio-ffmpeg": "0.5.1",
+                 "safetensors": "0.4.5"}
+
+
 def test_install_is_a_no_op_when_torch_has_cuda_and_packages_are_there(monkeypatch, tmp_path):
-    monkeypatch.setattr(video, "module_version", lambda name: "1.0")
+    monkeypatch.setattr(video, "module_version", lambda name: EVERYTHING_OK.get(name))
     monkeypatch.setattr(video, "gpu_info", lambda: {"torch": {"version": "2.5.1+cu121",
                                                               "cuda": True}})
     monkeypatch.setattr(video, "_run", lambda *a, **k: pytest.fail("nothing to install"))
@@ -125,7 +130,7 @@ def test_install_is_a_no_op_when_torch_has_cuda_and_packages_are_there(monkeypat
 
 
 def test_install_defers_the_wheel_instead_of_failing_when_the_budget_ends(monkeypatch, tmp_path):
-    monkeypatch.setattr(video, "module_version", lambda name: "1.0")
+    monkeypatch.setattr(video, "module_version", lambda name: EVERYTHING_OK.get(name))
     monkeypatch.setattr(video, "gpu_info", lambda: {"torch": {}})
     monkeypatch.setattr(video, "find_torch_wheel", lambda log=None: {
         "url": "https://download.pytorch.org/whl/cu121/torch-2.5.1%2Bcu121-cp312-cp312-win_amd64.whl",
@@ -148,7 +153,7 @@ def test_install_defers_the_wheel_instead_of_failing_when_the_budget_ends(monkey
 
 
 def test_install_reports_a_failure_when_no_cuda_wheel_exists(monkeypatch, tmp_path):
-    monkeypatch.setattr(video, "module_version", lambda name: "1.0")
+    monkeypatch.setattr(video, "module_version", lambda name: EVERYTHING_OK.get(name))
     monkeypatch.setattr(video, "gpu_info", lambda: {"torch": {}})
 
     def none(log=None):
@@ -160,6 +165,87 @@ def test_install_reports_a_failure_when_no_cuda_wheel_exists(monkeypatch, tmp_pa
     item = [entry for entry in receipt["items"] if entry["name"] == "torch-cuda"][0]
     assert item["status"] == "failed"
     assert "no CUDA torch wheel" in item["errors"][0]
+
+
+# ---------------------------------------------------------------------------
+# torch <-> diffusers versions
+# ---------------------------------------------------------------------------
+def test_the_pin_follows_the_torch_that_is_actually_installed():
+    assert video.wanted_diffusers("2.5.1+cu121") == video.DIFFUSERS_PINNED
+    assert video.wanted_diffusers("2.4.1") == video.DIFFUSERS_PINNED
+    assert video.wanted_diffusers("2.6.0+cu124") == video.DIFFUSERS_FLOOR
+    assert video.wanted_diffusers("2.7.1") == video.DIFFUSERS_FLOOR
+    assert video.wanted_diffusers(None) == video.DIFFUSERS_FLOOR
+
+
+def test_version_tuple_reads_what_metadata_gives():
+    assert video.version_tuple("2.5.1+cu121") == (2, 5, 1)
+    assert video.version_tuple("0.35.0.dev0") == (0, 35, 0)
+    assert video.version_tuple("") == ()
+    assert video.version_tuple(None) == ()
+
+
+def test_install_downgrades_diffusers_when_torch_is_older_than_it_wants(monkeypatch, tmp_path):
+    """Measured: torch 2.5.1 + diffusers 0.35 -> "MotionAdapter requires torch>=2.6"."""
+    versions = {"torch": "2.5.1+cu121", "diffusers": "0.35.0", "transformers": "4.46.0",
+                "accelerate": "1.0.0", "imageio": "2.36.0", "imageio-ffmpeg": "0.5.1",
+                "safetensors": "0.4.5"}
+    monkeypatch.setattr(video, "module_version", lambda name: versions.get(name))
+    monkeypatch.setattr(video, "gpu_info", lambda: {"torch": {"version": "2.5.1+cu121",
+                                                              "cuda": True}})
+    seen = {}
+
+    def fake_run(command, timeout=1800, log=None):
+        seen["command"] = command
+        return {"command": command, "exit_code": 0, "seconds": 3.0,
+                "stdout_tail": ["Successfully installed diffusers-0.32.2"], "stderr_tail": []}
+
+    monkeypatch.setattr(video, "_run", fake_run)
+    receipt = video.install(tmp_path / "work")
+    assert video.DIFFUSERS_PINNED in seen["command"]
+    assert receipt["items"][0]["status"] == "downloaded"
+    assert receipt["ok"] is True
+
+
+def test_a_render_that_says_torch_is_too_old_is_repaired_once(monkeypatch, tmp_path):
+    root = _fake_weights(tmp_path)
+    monkeypatch.setattr(video, "gpu_info", lambda: {"torch": {"version": "2.5.1+cu121",
+                                                              "cuda": True}})
+    calls = {"render": 0, "install": 0}
+
+    def flaky_render(*args, **options):
+        calls["render"] += 1
+        if calls["render"] == 1:
+            raise video.VideoError("render failed (exit 1): MotionAdapter requires "
+                                   "`torch>=2.6` but a compatible version was not found")
+        return {"action": "render", "ok": True, "summary": "render: 400 KB, 16 frames"}
+
+    def fake_install(work, deadline_seconds=0, threads=6, log=None, extra_specs=None):
+        calls["install"] += 1
+        assert extra_specs == [video.DIFFUSERS_PINNED]
+        return {"action": "install", "ok": True, "items": [], "deferred": []}
+
+    monkeypatch.setattr(video, "render", flaky_render)
+    monkeypatch.setattr(video, "install", fake_install)
+    result = video.render_with_repair(root, tmp_path / "out", tmp_path / "work", "a boat")
+    assert result["ok"] is True
+    assert calls == {"render": 2, "install": 1}
+
+
+def test_a_render_failure_that_is_not_a_version_clash_is_not_retried(monkeypatch, tmp_path):
+    root = _fake_weights(tmp_path)
+    monkeypatch.setattr(video, "gpu_info", lambda: {"torch": {"version": "2.5.1+cu121",
+                                                              "cuda": True}})
+    calls = {"install": 0}
+
+    def boom(*args, **options):
+        raise video.VideoError("render failed (exit 1): CUDA out of memory")
+
+    monkeypatch.setattr(video, "render", boom)
+    monkeypatch.setattr(video, "install", lambda *a, **k: calls.__setitem__("install", 1))
+    with pytest.raises(video.VideoError):
+        video.render_with_repair(root, tmp_path / "out", tmp_path / "work", "a boat")
+    assert calls["install"] == 0
 
 
 # ---------------------------------------------------------------------------

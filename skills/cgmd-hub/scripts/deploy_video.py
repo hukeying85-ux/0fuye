@@ -66,6 +66,38 @@ RUNTIME_PACKAGES = [
 ]
 
 
+def version_tuple(text: Optional[str]) -> tuple:
+    """'2.5.1+cu121' -> (2, 5, 1); unusable input -> ()."""
+    if not text:
+        return ()
+    digits = re.match(r"(\d+(?:\.\d+)*)", str(text).strip())
+    if not digits:
+        return ()
+    return tuple(int(part) for part in digits.group(1).split("."))
+
+
+# Measured 2026-12-02: the newest diffusers refuses to build a MotionAdapter
+# with torch < 2.6 ("MotionAdapter requires `torch>=2.6`"), and the cu121 wheel
+# line stops at 2.5.1.  Rather than pull another 2.5 GB of CUDA wheel, pin
+# diffusers to the last line that works with the torch this box has.
+DIFFUSERS_NEEDS_TORCH = (2, 6, 0)
+DIFFUSERS_FLOOR = "diffusers>=0.27"
+DIFFUSERS_PINNED = "diffusers>=0.27,<0.33"
+
+
+def wanted_diffusers(torch_version: Optional[str]) -> str:
+    torch_bits = version_tuple(torch_version)
+    if torch_bits and torch_bits < DIFFUSERS_NEEDS_TORCH:
+        return DIFFUSERS_PINNED
+    return DIFFUSERS_FLOOR
+
+
+def needs_diffusers_downgrade(message: str) -> bool:
+    """The render error that means "your torch is older than diffusers wants"."""
+    text = (message or "").lower()
+    return "requires `torch>=" in text or "requires torch>=" in text
+
+
 class VideoError(models.ModelsError):
     """A stage failed; the message is what the operator sees."""
 
@@ -265,16 +297,37 @@ def survey(root: Path, work: Path) -> Dict[str, Any]:
     return report
 
 
-def install(work: Path, deadline_seconds: float = 0, threads: int = 6, log=None) -> Dict[str, Any]:
+def install(work: Path, deadline_seconds: float = 0, threads: int = 6, log=None,
+            extra_specs: Optional[List[str]] = None) -> Dict[str, Any]:
     started = time.time()
     soft = (started + deadline_seconds - 45) if deadline_seconds else None
     work.mkdir(parents=True, exist_ok=True)
     wheels = work / "wheels"
     wheels.mkdir(parents=True, exist_ok=True)
     items: List[Dict[str, Any]] = []
+    forced = list(extra_specs or [])
 
-    # 1. the small pure-python stack (pip's own retry loop is enough here)
-    missing = [spec for spec in RUNTIME_PACKAGES if not module_version(spec.split(">")[0])]
+    # 1. the small pure-python stack (pip's own retry loop is enough here).
+    # diffusers is pinned to the torch that is actually installed: the newest
+    # diffusers will not build a MotionAdapter on torch < 2.6, and the cu121
+    # wheel line stops at 2.5.1.
+    torch_version = module_version("torch")
+    missing = []
+    for spec in RUNTIME_PACKAGES:
+        name = spec.split(">")[0].split("=")[0]
+        installed = module_version(name)
+        if not installed:
+            if name == "diffusers":
+                missing.append(wanted_diffusers(torch_version))
+            else:
+                missing.append(spec)
+        elif name == "diffusers":
+            want = wanted_diffusers(torch_version)
+            if want == DIFFUSERS_PINNED and version_tuple(installed) >= (0, 33):
+                missing.append(DIFFUSERS_PINNED)
+    for spec in forced:
+        if spec not in missing:
+            missing.append(spec)
     item: Dict[str, Any] = {"name": "runtime-packages", "wanted": missing}
     if not missing:
         item["status"] = "present"
@@ -457,6 +510,28 @@ def render(root: Path, outdir: Path, prompt: str, frames: int = 16, steps: int =
     return receipt
 
 
+def render_with_repair(root: Path, outdir: Path, work: Path, prompt: str, log=None,
+                       **options) -> Dict[str, Any]:
+    """Render once; if diffusers is newer than this torch allows, pin and retry.
+
+    Hard-coding the pin at install time covers today's versions, but the honest
+    general rule is "believe the error": a render that fails with "requires
+    `torch>=X`" is fixed by installing a diffusers that accepts what we have.
+    """
+    try:
+        return render(root, outdir, prompt, log=log, **options)
+    except VideoError as exc:
+        if not needs_diffusers_downgrade(str(exc)):
+            raise
+        if log:
+            log("diffusers is newer than this torch; pinning %s and retrying" % DIFFUSERS_PINNED)
+        repair = install(work, threads=options.get("threads", 6), log=log,
+                         extra_specs=[DIFFUSERS_PINNED])
+        if not repair.get("ok"):
+            raise VideoError(str(exc) + " | the downgrade to " + DIFFUSERS_PINNED + " failed")
+        return render(root, outdir, prompt, log=log, **options)
+
+
 def summarise(receipt: Dict[str, Any]) -> str:
     action = receipt.get("action")
     if action == "survey":
@@ -516,10 +591,21 @@ def main(argv: Optional[List[str]] = None) -> int:
             else:
                 receipt = installed
         if args.action == "auto" and receipt.get("ok"):
-            clip = render(root, work / ("render-" + time.strftime("%Y%m%d-%H%M%S")),
-                          args.prompt, frames=args.frames, steps=args.steps, size=args.size,
-                          fps=args.fps, seed=args.seed,
-                          embed_max_bytes=args.embed_max_bytes, log=log)
+            outdir = work / ("render-" + time.strftime("%Y%m%d-%H%M%S"))
+            try:
+                clip = render_with_repair(root, outdir, work, args.prompt, log=log,
+                                          frames=args.frames, steps=args.steps, size=args.size,
+                                          fps=args.fps, seed=args.seed,
+                                          embed_max_bytes=args.embed_max_bytes,
+                                          threads=args.threads)
+            except VideoError as exc:
+                receipt["ok"] = False
+                receipt["error"] = str(exc)
+                receipt["summary"] = receipt["summary"] + " | render failed: " + str(exc)[:300]
+                if args.out:
+                    Path(args.out).write_text(json.dumps(receipt, indent=1), encoding="utf-8")
+                log(receipt["summary"])
+                return 1
             receipt["stages"].append(clip)
             receipt["summary"] = receipt["summary"] + " | " + summarise(clip)
         if args.action == "render":

@@ -51,7 +51,15 @@ python3 tools/desk.py run video --timeout 4200 --no-wait \
 | `render` | `MotionAdapter.from_single_file(mm_sd_v15_v2.ckpt)` + `StableDiffusionPipeline.from_single_file(SD1.5)` + `AnimateDiffPipeline.from_pipe(...)` → 16 帧 → mp4 | 1–3 min |
 | `auto` | 三者串起来；装不完就 `deferred`（`ok`，不是 `fail`） | — |
 
-## 4. 守卫没变
+## 4. 第一次真跑踩到的三个坑（都写进代码了）
+
+| 现象 | 根因 | 修法 |
+|---|---|---|
+| `install 0/2`，`No matching distribution found … (from versions: none)` | 这台机器的 `pip.conf` 指向一个**什么都不返回**的镜像 | 不再继承配置：`pypi.org` → 清华 → 阿里 → 配置值，逐个试，每次结果都写进回执 |
+| `no cp312 wheel` | pytorch 索引页的每个 href 都带 `#sha256=…`，正则要求 `.whl"` 结尾，于是一个都匹配不上 | 允许 hash 片段；同时读 cu121/cu124/cu126 三页；失败时回执里写出每页的 href 数与字节数 |
+| 渲染 `MotionAdapter requires torch>=2.6` | 装到的是 cu121 线的 **torch 2.5.1**（这条线到 2.5.1 为止），而最新 diffusers 要 2.6+ | **按已装的 torch 钉 diffusers**（<2.6 就装 `diffusers<0.33`）；渲染若仍报这个错，自动降级后重试一次——"相信报错"，而不是预先猜版本 |
+
+## 5. 守卫没变
 
 `kind: video` 和 `kind: comic` 是同一把锁：`allow_shell` 仍然是 `false`，
 能启动的程序只有仓库里的 `deploy_video.py`，参数全部来自白名单/数值 clamp，
@@ -59,7 +67,7 @@ prompt 去掉引号与换行并截断 300 字符，所有产物落在 `F:\cgmd\v
 `F:\cgmd\runs\video-<stamp>\`，仓库里不会出现大文件。
 测试：`tests/test_video_kind.py`（7 条）+ `tests/test_deploy_video.py`（13 条）。
 
-## 5. 回执里会看到什么
+## 6. 回执里会看到什么
 
 ```json
 {
