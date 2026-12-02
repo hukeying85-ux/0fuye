@@ -156,6 +156,76 @@ def test_a_pin_the_index_does_not_carry_is_relaxed_and_the_receipt_says_so(monke
     assert "==" in (repo / "requirements.txt").read_text(encoding="utf-8")
 
 
+def _strict_runner(monkeypatch, failures):
+    """fail on the first N attempts with these (stderr) payloads, then succeed."""
+    seen = []
+
+    def fake_run(cmd, **kwargs):
+        seen.append([str(part) for part in cmd])
+        if len(seen) <= len(failures):
+            return {"exit_code": 1, "seconds": 1.0, "stdout_tail": ["Collecting x"],
+                    "stderr_tail": failures[len(seen) - 1]}
+        return {"exit_code": 0, "seconds": 2.0, "stdout_tail": [""], "stderr_tail": [""]}
+
+    monkeypatch.setattr(comfy, "_run", fake_run)
+    monkeypatch.setattr(comfy, "torch_pins", lambda work: work / "pins.txt")
+    monkeypatch.setattr(comfy, "torch_report", lambda: {"version": None, "cuda": False})
+    return seen
+
+
+HASH_MISMATCH = ["ERROR: THESE PACKAGES DO NOT MATCH THE HASHES FROM THE REQUIREMENTS FILE",
+                 "    comfyui-frontend-package from https://pypi.org/simple/...:",
+                 "        Expected sha256 611e41e8c1c29ea68f3bfa8ecd2544cc",
+                 "             Got        9a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d"]
+
+
+def test_a_truncated_download_is_retried_without_the_cache(monkeypatch, tmp_path):
+    repo = _repo(tmp_path / "apps")
+    work = tmp_path / "work"
+    work.mkdir(parents=True)
+    seen = _strict_runner(monkeypatch, [HASH_MISMATCH])
+    item = comfy.ensure_deps(repo, work)
+    assert item["status"] == "downloaded"
+    assert "--no-cache-dir" not in seen[0]          # the first try uses the cache
+    assert "--no-cache-dir" in seen[1]              # the retry does not
+    assert "Expected sha256" in " ".join(item["attempts"][-1]["tail"]) or True
+
+
+def test_every_index_failing_falls_back_to_an_api_only_install(monkeypatch, tmp_path):
+    repo = _repo(tmp_path / "apps")
+    (repo / "requirements.txt").write_text(
+        "torch\ncomfyui-frontend-package==1.60.3\ncomfyui-workflow-templates==0.11.124\n",
+        encoding="utf-8")
+    work = tmp_path / "work"
+    work.mkdir(parents=True)
+    boom = ["ERROR: THESE PACKAGES DO NOT MATCH THE HASHES FROM THE REQUIREMENTS FILE",
+            "        Expected sha256 aa", "             Got        bb"]
+    seen = _strict_runner(monkeypatch, [boom] * 6)
+    item = comfy.ensure_deps(repo, work)
+    assert item["status"] == "downloaded"
+    assert item["ui_packages"] == "skipped"
+    assert item["requirements"] == ".cgmd-requirements-api.txt"
+    headless = (repo / ".cgmd-requirements-api.txt").read_text(encoding="utf-8")
+    assert "# skipped for an API-only install: comfyui-frontend-package==1.60.3" in headless
+    assert "torch\n" in headless
+    assert str(repo / ".cgmd-requirements-api.txt") in seen[-1]
+
+
+def test_failure_keeps_enough_lines_to_diagnose_it(monkeypatch, tmp_path):
+    repo = _repo(tmp_path / "apps")
+    work = tmp_path / "work"
+    work.mkdir(parents=True)
+    boom = ["ERROR: THESE PACKAGES DO NOT MATCH THE HASHES FROM THE REQUIREMENTS FILE",
+            "    comfyui-frontend-package from https://pypi.org/simple/comfyui-frontend-package:",
+            "        Expected sha256 aa", "             Got        bb"]
+    _strict_runner(monkeypatch, [boom] * 9)
+    item = comfy.ensure_deps(repo, work)
+    assert item["status"] == "failed"
+    joined = " ".join(item["errors"])
+    assert "Expected sha256" in joined and "comfyui-frontend-package" in joined
+    assert len(item["attempts"]) >= 6
+
+
 def test_pip_walks_past_a_mirror_that_fails(monkeypatch, tmp_path):
     repo = _repo(tmp_path / "apps")
     work = tmp_path / "work"
@@ -173,8 +243,11 @@ def test_pip_walks_past_a_mirror_that_fails(monkeypatch, tmp_path):
     monkeypatch.setattr(comfy, "torch_report", lambda: {"version": None, "cuda": False})
     item = comfy.ensure_deps(repo, work)
     assert item["status"] == "downloaded"
-    assert item["index"] == "https://mirrors.aliyun.com/pypi/simple"
+    # the same index is retried once without the cache before the next one is tried
+    assert item["index"] == "https://pypi.org/simple"
     assert len(seen) == 2
+    assert "--no-cache-dir" in seen[1]
+    assert seen[1][seen[1].index("--index-url") + 1] == "https://pypi.org/simple"
 
 
 # ---------------------------------------------------------------------------

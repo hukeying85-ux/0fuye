@@ -233,6 +233,36 @@ def torch_report() -> Dict[str, Any]:
     return {"version": None, "cuda": False, "error": (done["stderr_tail"] or [""])[-1][:200]}
 
 
+OPTIONAL_UI = ("comfyui-frontend-package", "comfyui-workflow-templates",
+               "comfyui-embedded-docs")
+
+
+def _pip(requirements: Path, pin: Path, index: str, extra: List[str], cwd: Path,
+         log, deadline: Optional[float]) -> Dict[str, Any]:
+    command = [sys.executable, "-m", "pip", "install", "--disable-pip-version-check",
+               "--no-input", "--prefer-binary", "--retries", "12", "--timeout", "60",
+               "-r", str(requirements), "-c", str(pin), "--index-url", index] + extra
+    return _run(command, cwd=cwd,
+                timeout=max(240, int((deadline - time.time()) if deadline else 3600)),
+                log=log)
+
+
+def _relax(requirements: Path, name: str, working: Path, log=None) -> Path:
+    """Keep the requirement, drop only the "==" pin the index cannot serve."""
+    text = requirements.read_text(encoding="utf-8", errors="replace")
+    rows = []
+    for row in text.splitlines():
+        bare = row.split("#", 1)[0].strip()
+        if bare and bare.split("==")[0].strip().lower() == name.lower():
+            rows.append(bare.split("==")[0])
+        else:
+            rows.append(row)
+    working.write_text("\n".join(rows) + "\n", encoding="utf-8")
+    if log:
+        log("relaxed %s: the index does not carry that exact version" % name)
+    return working
+
+
 def ensure_deps(repo: Path, work: Path, log=None,
                 deadline: Optional[float] = None) -> Dict[str, Any]:
     marker = repo / ".cgmd-deps-ok"
@@ -242,62 +272,92 @@ def ensure_deps(repo: Path, work: Path, log=None,
         return _item("deps", "deferred", reason="no budget left for pip")
     before = torch_report()
     pin = torch_pins(work)
-    errors: List[str] = []
-    relaxed: List[str] = []
-    requirements = repo / "requirements.txt"
+    original = repo / "requirements.txt"
     working = repo / ".cgmd-requirements.txt"
     if working.exists():
         working.unlink()
-    source = requirements
+    headless_file = repo / ".cgmd-requirements-api.txt"
+    errors: List[str] = []
+    relaxed: List[str] = []
+    attempts: List[Dict[str, Any]] = []
+    source = original
+    # a throttled link truncates bodies, and pip calls that "Expected sha256 ...
+    # Got ..."; --no-cache-dir keeps a half file out of the retry as well
+    plans: List[tuple] = []
     for index in PIP_INDEXES:
-        command = [sys.executable, "-m", "pip", "install", "--disable-pip-version-check",
-                   "--no-input", "--prefer-binary", "-r", str(source), "-c", str(pin),
-                   "--index-url", index]
-        done = _run(command, cwd=repo,
-                    timeout=max(240, int((deadline - time.time()) if deadline else 3600)),
-                    log=log)
-        if done["exit_code"] != 0:
-            tail = done["stderr_tail"] or [""]
-            errors.append("%s: %s" % (index, tail[-1][:200]))
-            # a pin the index does not carry is relaxed to a range and retried:
-            # the requirement stays, only the "==" goes
-            missing = None
-            for line in tail:
-                needle = "No matching distribution found for "
-                if needle in line:
-                    missing = line.split(needle, 1)[1].split()[0].split(";")[0].strip()
-            if missing:
-                name = missing.split("==")[0].split(">")[0].split("<")[0].split("~")[0]
-                if name and name not in relaxed:
-                    text = source.read_text(encoding="utf-8", errors="replace")
-                    kept = []
-                    for row in text.splitlines():
-                        bare = row.split("#", 1)[0].strip()
-                        if bare and bare.split("==")[0].strip().lower() == name.lower():
-                            kept.append(bare.split("==")[0])
-                            relaxed.append(name)
-                        else:
-                            kept.append(row)
-                    working.write_text("\n".join(kept) + "\n", encoding="utf-8")
-                    source = working
-                    if log:
-                        log("relaxed %s (the index does not carry that version)" % name)
-            continue
-        after = torch_report()
-        item = _item("deps", "downloaded", index=index,
-                     seconds=done["seconds"], torch_before=before, torch_after=after,
-                     relaxed=relaxed,
-                     requirements=str(source.relative_to(repo)))
-        if before.get("cuda") and not after.get("cuda"):
-            # no marker: the next run must try again, and nothing may claim this
-            # box still renders on the GPU
-            item["status"] = "failed"
-            item["errors"] = ["pip replaced the CUDA torch with %s (cuda=False was %s)"
-                              % (after.get("version"), before.get("version"))]
+        plans.append((index, []))                  # cached, fast
+        plans.append((index, ["--no-cache-dir"]))  # same index, fresh body
+    for index, extra in plans:
+        if expired(deadline):
+            return _item("deps", "deferred", errors=errors, relaxed=relaxed,
+                         reason="no budget left for another pip attempt")
+        done = _pip(source, pin, index, extra, repo, log, deadline)
+        attempts.append({"index": index, "extra": extra, "exit_code": done["exit_code"],
+                         "seconds": done["seconds"],
+                         "tail": (done["stderr_tail"] or [""])[-12:]})
+        if done["stdout_tail"]:
+            attempts[-1]["stdout_tail"] = done["stdout_tail"][-6:]
+        if done["exit_code"] == 0:
+            return _finish_deps(repo, work, marker, index, done, before, relaxed,
+                                str(source.name), attempts)
+        tail = done["stderr_tail"] or [""]
+        errors.extend("%s: %s" % (index, line[:200]) for line in tail[-6:])
+        missing = None
+        for line in tail:
+            needle = "No matching distribution found for "
+            if needle in line:
+                missing = line.split(needle, 1)[1].split()[0].split(";")[0].strip()
+        if missing:
+            name = missing.split("==")[0].split(">")[0].split("<")[0].split("~")[0]
+            if name and name not in relaxed:
+                source = _relax(source, name, working, log=log)
+                relaxed.append(name)
+                continue
+    # last resort: the API does not need the web UI, so install without it and say so
+    if not headless_file.exists():
+        rows = []
+        for row in original.read_text(encoding="utf-8", errors="replace").splitlines():
+            bare = row.split("#", 1)[0].strip().split("==")[0].strip().lower()
+            if bare in OPTIONAL_UI:
+                rows.append("# skipped for an API-only install: " + row)
+            else:
+                rows.append(row)
+        headless_file.write_text("\n".join(rows) + "\n", encoding="utf-8")
+    for index in PIP_INDEXES:
+        if expired(deadline):
+            break
+        done = _pip(headless_file, pin, index, ["--no-cache-dir"], repo, log, deadline)
+        attempts.append({"index": index, "extra": ["--no-cache-dir", "api-only"],
+                         "exit_code": done["exit_code"], "seconds": done["seconds"],
+                         "tail": (done["stderr_tail"] or [""])[-12:]})
+        if done["exit_code"] == 0:
+            item = _finish_deps(repo, work, marker, index, done, before, relaxed,
+                                headless_file.name, attempts)
+            item["ui_packages"] = "skipped"
+            if log:
+                log("the web UI packages would not install; the API path is what ran")
             return item
-        marker.write_text(time.strftime("%Y-%m-%dT%H:%M:%S"), encoding="utf-8")
+        errors.extend("%s (api-only): %s" % (index, line[:200])
+                      for line in (done["stderr_tail"] or [""])[-4:])
+    return _item("deps", "failed", errors=errors, relaxed=relaxed, attempts=attempts)
+
+
+def _finish_deps(repo: Path, work: Path, marker: Path, index: str, done: Dict[str, Any],
+                 before: Dict[str, Any], relaxed: List[str], source: str,
+                 attempts: List[Dict[str, Any]]) -> Dict[str, Any]:
+    after = torch_report()
+    item = _item("deps", "downloaded", index=index, seconds=done["seconds"],
+                 torch_before=before, torch_after=after, relaxed=relaxed,
+                 requirements=source, attempts=attempts[-4:])
+    if before.get("cuda") and not after.get("cuda"):
+        # no marker: the next run must try again, and nothing may claim this box
+        # still renders on the GPU
+        item["status"] = "failed"
+        item["errors"] = ["pip replaced the CUDA torch with %s (cuda=False was %s)"
+                          % (after.get("version"), before.get("version"))]
         return item
-    return _item("deps", "failed", errors=errors, relaxed=relaxed)
+    marker.write_text(time.strftime("%Y-%m-%dT%H:%M:%S"), encoding="utf-8")
+    return item
 
 
 def write_model_paths(repo: Path, models_root: Path, log=None) -> Dict[str, Any]:
