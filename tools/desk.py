@@ -62,7 +62,7 @@ POLL_SECONDS = 60                   # the desk's poll interval, used in messages
 # Kinds the current worker knows; a name outside this list is still sent (the
 # desk answers "unsupported: unknown kind"), we just warn first.
 KINDS = ("ping", "selfcheck", "smoke", "sync", "gmx", "deskdiag", "deskfix",
-         "shell", "pipeline", "files")
+         "shell", "pipeline", "files", "comic")
 
 STATUS_OK = "ok"
 STATUS_TIMEOUT = "timeout"

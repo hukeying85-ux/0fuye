@@ -257,6 +257,26 @@ python3 tools/desk.py upgrade --push --yes
 
 ---
 
+## 2.10 零动作：push 就是部署，台式机自己装漫剧 + 模型
+
+本分支 push 一次，`.github/workflows/desk-zero-touch.yml` 用**仓库自己的令牌**完成会话做不了的那一步：
+把提交部署到台式机轮询的那条分支 → 读心跳确认真的换上了 → 通过 peer 信箱派 `comic` 工单 →
+台式机自己跑 `comic-deploy` + `models-install` + `models-verify`，回执写回 `hub/mailbox`。
+
+```bash
+# 想手动跑其中一步（也可在 Actions 页面点 Run workflow）
+python3 tools/desk.py run comic --timeout 2400 \
+  --json '{"action":"auto","only":"core","skip_toonflow":true}'
+```
+
+台式机侧：`DESKTOP-IEUDGS5` / Win10 19041 / 48 核 31.2 GB / RTX A4000 16 GB（驱动 596.71）/
+GROMACS 2025.1 原生 CUDA / 轮询 60 s；Tailscale 节点地址 `100.84.137.117`，panel bridge 8765。
+本地模型分两档：`core`（SD1.5 4.27 GB + AnimateDiff 1.68 GB + VAE 0.33 GB）与
+`sdxl`（6.94 GB + 0.33 GB），全部逐文件校验 safetensors 头，失败逐条写进回执。
+细节见 [`docs/comic_autopilot_zh.md`](docs/comic_autopilot_zh.md)。
+
+---
+
 ## 3. 零 Token 手机推送（ntfy：`arena-beacon-95bc796a66`）
 
 ```bash

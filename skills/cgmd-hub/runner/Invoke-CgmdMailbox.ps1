@@ -17,9 +17,10 @@
     runs it here on the Windows GROMACS / GPU, and publishes the answer back.
     Nothing is ever written to the caller's branch, so no rebase conflicts.
 
-    Supported kinds: ping, selfcheck, smoke, sync, gmx, pipeline, files, deskdiag,
-    deskfix, shell (opt-in).  pipeline runs the whole Martini 3 chain with the
-    NATIVE Windows python + gmx.exe (no WSL).
+    Supported kinds: ping, selfcheck, smoke, sync, gmx, pipeline, files, comic,
+    deskdiag, deskfix, shell (opt-in).  pipeline runs the whole Martini 3 chain with
+    the NATIVE Windows python + gmx.exe (no WSL).  comic deploys the comic
+    pipelines and provisions the local diffusion models, never a free-form shell.
 
 .PARAMETER RepoPath
     Checkout of the hub (default C:\cgmd\0fuye from the config).
@@ -972,6 +973,164 @@ function Invoke-JobGmx {
     }
 }
 
+function Get-ComicPython {
+    # A native CPython >= 3.8 as a command prefix ("py -3", "python", ...).  The
+    # box still answers "python" with 2.7 in some shells, so the version is
+    # checked instead of assumed: that mistake cost a whole round trip before.
+    foreach ($prefix in @('py -3', 'python', 'python3')) {
+        $exe = ($prefix -split ' ')[0]
+        if (-not (Get-Command $exe -ErrorAction SilentlyContinue)) { continue }
+        $probe = Join-Path $script:StateDir ('python-probe-{0}.txt' -f ([guid]::NewGuid().ToString('N').Substring(0, 6)))
+        $code = Invoke-Captured -CommandLine ($prefix + ' -c "import sys;print(sys.version_info[0],sys.version_info[1])"') -OutFile $probe -TimeoutSeconds 30
+        if ($code -ne 0) { continue }
+        $text = ''
+        try { $text = [string](Get-Content -LiteralPath $probe -Raw -ErrorAction SilentlyContinue) } catch { }
+        $match = [regex]::Match($text, '(\d+)\s+(\d+)')
+        if (-not $match.Success) { continue }
+        if ([int]$match.Groups[1].Value -eq 3 -and [int]$match.Groups[2].Value -ge 8) { return $prefix }
+    }
+    return ''
+}
+
+function Invoke-ComicStep {
+    # One captured command: exit code, wall clock, log path and (when the script
+    # wrote one) its JSON receipt.  Never throws: a crashed step is data.
+    param([string]$Name, [string]$CommandLine, [string]$Log, [int]$Limit,
+          [string]$ReceiptFile = '', [string]$WorkingDirectory = '')
+    $watch = [System.Diagnostics.Stopwatch]::StartNew()
+    $code = Invoke-Captured -CommandLine $CommandLine -OutFile $Log -TimeoutSeconds $Limit -WorkingDirectory $WorkingDirectory
+    $watch.Stop()
+    $state = 'ok'
+    if ($code -eq 124) { $state = 'timeout' }
+    elseif ($code -ne 0) { $state = 'fail' }
+    $document = $null
+    if ($ReceiptFile -and (Test-Path -LiteralPath $ReceiptFile)) {
+        $document = Read-JsonFile -Path $ReceiptFile
+    }
+    return [ordered]@{
+        name      = $Name
+        status    = $state
+        exit_code = $code
+        seconds   = [math]::Round($watch.Elapsed.TotalSeconds, 1)
+        command   = $CommandLine
+        log       = $Log
+        receipt   = $document
+    }
+}
+
+function Invoke-JobComic {
+    # Deploy the comic pipelines and provision the local models on this box.
+    # This kind is deliberately NOT a shell: the only programs it can start are
+    # the two scripts shipped in this repository, with arguments from a
+    # whitelist, and every artefact lands under run_root\comic-<stamp> so
+    # nothing large can reach the checkout.
+    param($JobArgs)
+    $action = [string](Get-Property $JobArgs 'action' 'auto')
+    $known = @('auto', 'survey', 'deploy', 'models', 'verify')
+    if ($known -notcontains $action) {
+        return [ordered]@{ status = 'unsupported'
+                           summary = ('comic: unknown action "' + $action + '" (auto|survey|deploy|models|verify)') }
+    }
+    $scripts = Join-Path $RepoPath 'skills\cgmd-hub\scripts'
+    $comicScript = Join-Path $scripts 'deploy_comic.py'
+    $modelScript = Join-Path $scripts 'deploy_models.py'
+    foreach ($file in @($comicScript, $modelScript)) {
+        if (-not (Test-Path -LiteralPath $file)) {
+            return [ordered]@{ status = 'unsupported'; summary = ('comic: missing ' + $file) }
+        }
+    }
+    $python = Get-ComicPython
+    if (-not $python) {
+        return [ordered]@{ status = 'unsupported'
+                           summary = 'comic: no native Python >= 3.8 (tried py -3, python, python3)' }
+    }
+    $only = [string](Get-Property $JobArgs 'only' 'core')
+    if ($only -notmatch '^[A-Za-z0-9_,+-]+$') {
+        return [ordered]@{ status = 'unsupported'; summary = 'comic: invalid "only" value' }
+    }
+    $appsRoot = [string](Get-Property $JobArgs 'apps_root' 'F:\apps')
+    $modelRoot = [string](Get-Property $JobArgs 'model_root' '')
+    $runRoot = Get-CgmdRoot -Name 'run_root' -Default 'F:\cgmd\runs'
+    if (-not $modelRoot) { $modelRoot = Join-Path (Split-Path -Parent $runRoot) 'models' }
+    foreach ($dirPath in @($appsRoot, $modelRoot)) {
+        if ($dirPath -notmatch '^[A-Za-z]:\\[A-Za-z0-9_ .:\\-]*$') {
+            return [ordered]@{ status = 'unsupported'; summary = ('comic: invalid path ' + $dirPath) }
+        }
+    }
+    $stamp = Get-Date -Format 'yyyyMMdd-HHmmss'
+    $workdir = Join-Path $runRoot ('comic-' + $stamp)
+    foreach ($dir in @($workdir, $modelRoot)) {
+        if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }
+    }
+    $budget = [int](Get-Property $JobArgs 'timeout_s' $MaxJobSeconds)
+    $budget = [math]::Max(300, [math]::Min($MaxJobSeconds, $budget))
+    $skipToonflow = [bool](Get-Property $JobArgs 'skip_toonflow' $true)
+    $surveyFile = Join-Path $workdir 'models-survey.json'
+    $installFile = Join-Path $workdir 'models-install.json'
+    $verifyFile = Join-Path $workdir 'models-verify.json'
+    $comicReceipt = Join-Path $appsRoot '_receipt.json'
+    $steps = New-Object System.Collections.ArrayList
+    $watch = [System.Diagnostics.Stopwatch]::StartNew()
+    $quote = '"'
+
+    if ($action -eq 'auto' -or $action -eq 'survey') {
+        $limit = [int][math]::Max(60, [math]::Min(900, $budget - $watch.Elapsed.TotalSeconds))
+        $line = $python + ' ' + $quote + $modelScript + $quote + ' --action survey --out ' + $quote + $surveyFile + $quote + ' --quiet'
+        [void]$steps.Add((Invoke-ComicStep -Name 'models-survey' -CommandLine $line -Log (Join-Path $workdir 'models-survey.log') -Limit $limit -ReceiptFile $surveyFile -WorkingDirectory $workdir))
+    }
+    if ($action -eq 'auto' -or $action -eq 'deploy') {
+        $limit = [int][math]::Max(60, [math]::Min(2400, $budget - $watch.Elapsed.TotalSeconds))
+        $line = $python + ' ' + $quote + $comicScript + $quote + ' --root ' + $quote + $appsRoot + $quote
+        if ($skipToonflow) { $line += ' --skip-toonflow' }
+        [void]$steps.Add((Invoke-ComicStep -Name 'comic-deploy' -CommandLine $line -Log (Join-Path $workdir 'comic-deploy.log') -Limit $limit -ReceiptFile $comicReceipt -WorkingDirectory $workdir))
+    }
+    if ($action -eq 'auto' -or $action -eq 'models') {
+        $limit = [int][math]::Max(60, [math]::Min(3600, $budget - $watch.Elapsed.TotalSeconds))
+        $line = $python + ' ' + $quote + $modelScript + $quote + ' --action install --only ' + $only + ' --root ' + $quote + $modelRoot + $quote + ' --out ' + $quote + $installFile + $quote + ' --quiet'
+        [void]$steps.Add((Invoke-ComicStep -Name 'models-install' -CommandLine $line -Log (Join-Path $workdir 'models-install.log') -Limit $limit -ReceiptFile $installFile -WorkingDirectory $workdir))
+    }
+    if ($action -eq 'auto' -or $action -eq 'verify' -or $action -eq 'models') {
+        $limit = [int][math]::Max(60, [math]::Min(600, $budget - $watch.Elapsed.TotalSeconds))
+        $line = $python + ' ' + $quote + $modelScript + $quote + ' --action verify --only ' + $only + ' --root ' + $quote + $modelRoot + $quote + ' --out ' + $quote + $verifyFile + $quote + ' --quiet'
+        [void]$steps.Add((Invoke-ComicStep -Name 'models-verify' -CommandLine $line -Log (Join-Path $workdir 'models-verify.log') -Limit $limit -ReceiptFile $verifyFile -WorkingDirectory $workdir))
+    }
+    $watch.Stop()
+
+    $states = @()
+    $bits = @()
+    foreach ($step in $steps) {
+        $states += [string]$step['status']
+        $text = ''
+        if ($step['receipt'] -and $step['receipt']['summary']) { $text = [string]$step['receipt']['summary'] }
+        else { $text = ($step['name'] + ' exit ' + [string]$step['exit_code']) }
+        $bits += $text
+    }
+    $status = 'ok'
+    if ($states -contains 'fail') { $status = 'fail' }
+    elseif ($states -contains 'timeout') { $status = 'timeout' }
+    $summary = 'comic ' + $action + ' -> ' + $status + ': ' + ($bits -join '; ')
+    $lastLog = ''
+    foreach ($step in $steps) { if ($step['log']) { $lastLog = [string]$step['log'] } }
+    return [ordered]@{
+        status    = $status
+        summary   = $summary
+        detail    = [ordered]@{
+            action        = $action
+            status        = $status
+            python        = $python
+            workdir       = $workdir
+            model_root    = $modelRoot
+            apps_root     = $appsRoot
+            only          = $only
+            skip_toonflow = $skipToonflow
+            seconds       = [math]::Round($watch.Elapsed.TotalSeconds, 1)
+            budget_s      = $budget
+            steps         = @($steps)
+        }
+        logs_tail = @(Get-Tail -Path $lastLog -Count 40)
+    }
+}
+
 function Invoke-JobPipeline {
     # The whole Martini 3 chain (structure -> martinize2 -> insane -> topology ->
     # EM -> eq -> production -> analysis) executed by the NATIVE Windows python
@@ -1529,6 +1688,7 @@ function Invoke-Job {
         'deskfix'   { return Invoke-JobDeskfix -JobArgs $jobArgs }
         'shell'     { return Invoke-JobShell -JobArgs $jobArgs }
         'pipeline'  { return Invoke-JobPipeline -JobArgs $jobArgs }
+        'comic'     { return Invoke-JobComic -JobArgs $jobArgs }
         'files'     { return Invoke-JobFiles -JobArgs $jobArgs }
         default     { return [ordered]@{ status = 'unsupported'; summary = ('unknown kind: ' + $kind) } }
     }
