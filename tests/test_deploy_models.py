@@ -550,6 +550,59 @@ def test_a_deadline_stops_the_transfer_and_keeps_what_it_holds(monkeypatch, tmp_
     assert len(ledger["done"]) * 8 * 1024 == exc.value.written
 
 
+def test_install_trusts_the_host_when_it_says_the_file_is_shorter(monkeypatch, tmp_path):
+    """The manifest said 4,269,265,676; hf said 4,265,146,304.
+
+    Downloading to the manifest figure makes the last range run past the end of
+    the file, and every attempt is refused - which is why six runs ended
+    "14.6 MB to go" and never got closer.
+    """
+    seen = {}
+    manifest_figure = 200 * 1024 * 1024
+    host_figure = manifest_figure - 1024 * 1024     # inside the 1% tolerance
+    entry = {"name": "short", "set": "core", "kind": "checkpoint", "file": "short.bin",
+             "urls": ["/x/short.bin"], "size": manifest_figure,
+             "min_bytes": 100 * 1024 * 1024, "note": "test entry"}
+    monkeypatch.setattr(models, "MANIFEST", [entry])
+    monkeypatch.setattr(models, "probe", lambda url, timeout=20: {"url": url, "status": 200,
+                                                                 "length": host_figure})
+
+    def fake_parallel(url, dest, total, threads=6, chunk=8 * 1024 * 1024, attempts=8,
+                      log=None, deadline=None):
+        seen["total"] = total
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        dest.write_bytes(b"\0" * 1024)
+        return {"url": url, "bytes": total, "written_bytes": total, "seconds": 1.0}
+
+    monkeypatch.setattr(models, "parallel_download", fake_parallel)
+    monkeypatch.setattr(models, "verify_file", lambda path: {"bytes": host_figure,
+                                                             "format": "fake"})
+    receipt = models.install(tmp_path / "models", only="short")
+    assert seen["total"] == host_figure
+    item = receipt["items"][0]
+    assert item["status"] == "downloaded"
+    assert item["size_source"] == "server"
+    assert item["size_delta"] == host_figure - manifest_figure
+
+
+def test_a_ledger_for_a_byte_longer_file_keeps_its_ranges(range_server, tmp_path):
+    chunk = 64 * 1024
+    total = len(range_server["payload"])
+    dest = tmp_path / "shorter.bin"
+    banked = total + 4096                       # the figure the manifest used
+    (tmp_path / "shorter.bin.part").write_bytes(range_server["payload"] + b"\0" * 4096)
+    (tmp_path / "shorter.bin.ranges.json").write_text(json.dumps({
+        "total": banked, "url": "https://elsewhere/other-mirror",
+        "done": [[0, chunk - 1], [chunk, 2 * chunk - 1]]}), encoding="utf-8")
+
+    result = models.parallel_download(range_server["url"], dest, total, threads=2,
+                                      chunk=chunk, attempts=2)
+
+    assert dest.stat().st_size == total        # trimmed to the host's figure
+    assert dest.read_bytes() == range_server["payload"]
+    assert len(range_server["state"]["requests"]) == 4 - 2
+
+
 def test_a_half_transfer_is_waiting_not_failed(monkeypatch, tmp_path):
     """A run that ends one chunk short must not read like a broken download."""
     entry = {"name": "half", "set": "core", "kind": "checkpoint", "file": "half.bin",

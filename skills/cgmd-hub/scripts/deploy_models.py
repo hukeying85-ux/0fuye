@@ -185,6 +185,18 @@ def human(n: Optional[float]) -> str:
     return "%.1f TB" % value
 
 
+def size_tolerance(size: int) -> int:
+    """How far the publisher's figure may sit from the host's before it wins.
+
+    Measured 2026-12-02: hf said 4,265,146,304 for sd15-base while the manifest
+    said 4,269,265,676 (4.1 MB more), and 334,641,190 vs 334,643,092 for the
+    VAE.  Downloading to the manifest figure means the last range runs past the
+    end of the file and every attempt is refused - the "14.6 MB to go" that six
+    runs could never close.
+    """
+    return max(1_000_000, size // 100)
+
+
 def free_bytes(path: Path) -> Optional[int]:
     probe = path
     while not probe.exists() and probe != probe.parent:
@@ -446,13 +458,16 @@ def parallel_download(url: str, dest: Path, total: int, threads: int = 6,
     state_path = dest.with_suffix(dest.suffix + ".ranges.json")
     dest.parent.mkdir(parents=True, exist_ok=True)
     lock = threading.Lock()
-    if part.exists() and part.stat().st_size != total:
+    if part.exists() and not state_path.exists() and part.stat().st_size != total:
         part.unlink()  # a leftover of unknown shape cannot be trusted
     if not part.exists():
         with open(part, "wb") as handle:
             handle.truncate(total)
         if state_path.exists():
             state_path.unlink()
+    elif part.stat().st_size != total:
+        with open(part, "r+b") as handle:      # the server's figure is the truth
+            handle.truncate(total)
     state = {"total": total, "url": url, "done": [], "pass": 0}
     if state_path.exists():
         try:
@@ -461,9 +476,17 @@ def parallel_download(url: str, dest: Path, total: int, threads: int = 6,
             # huggingface.co and hf-mirror.com carry the same file, and a run
             # that switches mirror mid-transfer must not throw away 4 GB of
             # ranges it already holds.  Only a different file size invalidates.
-            if loaded.get("total") == total:
+            banked_total = loaded.get("total")
+            if banked_total == total:
                 state["done"] = [list(pair) for pair in loaded.get("done", [])]
                 state["pass"] = int(loaded.get("pass") or 0)
+            elif isinstance(banked_total, int) and abs(banked_total - total) <= size_tolerance(total):
+                # the file got a few bytes shorter than the ledger expected:
+                # keep every range that still lies inside the real file
+                state["done"] = [list(pair) for pair in loaded.get("done", [])
+                                 if int(pair[1]) < total]
+                state["pass"] = int(loaded.get("pass") or 0)
+                state["trimmed_from"] = banked_total
                 if loaded.get("url") and loaded.get("url") != url:
                     state["previous_url"] = loaded["url"]
         except (ValueError, OSError):
@@ -683,18 +706,32 @@ def install(root: Path, only: Optional[str] = None, dry_run: bool = False,
             if not head.get("status") or head["status"] >= 400:
                 errors.append("%s -> HTTP %s" % (url, head.get("status")))
                 continue
+            # the host's own figure for the file beats the manifest's: a manifest
+            # that is a few bytes long makes the last range unsatisfiable
+            truth = head.get("length")
+            total = entry["size"]
+            if isinstance(truth, int) and truth > 0 and truth != total:
+                if abs(truth - total) <= size_tolerance(total) and truth >= entry["min_bytes"]:
+                    total = truth
+                    item["size_source"] = "server"
+                    item["size_delta"] = truth - entry["size"]
+                else:
+                    item["size_note"] = ("host says %d bytes, manifest says %d"
+                                         % (truth, entry["size"]))
             if log:
-                log("%s: fetching %s" % (entry["name"], url))
+                log("%s: fetching %s%s" % (entry["name"], url,
+                                           " (%s by the host)" % human(total)
+                                           if total != entry["size"] else ""))
             passes = 0
             while True:
                 try:
-                    if entry["size"] >= 64 * 1024 * 1024 and threads > 1:
-                        done = parallel_download(url, dest, entry["size"], threads=threads,
+                    if total >= 64 * 1024 * 1024 and threads > 1:
+                        done = parallel_download(url, dest, total, threads=threads,
                                                  log=log, deadline=soft)
                         done["verify"] = verify_file(dest)
                     else:
                         done = download(url, dest, entry["min_bytes"], log=log,
-                                        expected=entry["size"])
+                                        expected=total)
                         done["verify"] = verify_file(dest)
                     break
                 except PartialDownload as exc:
