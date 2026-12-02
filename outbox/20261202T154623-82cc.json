@@ -1,0 +1,100 @@
+{
+    "schema":  "cgmd.mailbox.result.v1",
+    "id":  "20261202T154623-82cc",
+    "kind":  "comfy",
+    "status":  "fail",
+    "summary":  "comfy auto -\u003e fail: comfy auto -\u003e ok",
+    "detail":  {
+                   "action":  "auto",
+                   "status":  "fail",
+                   "python":  "py -3",
+                   "rundir":  "F:\\cgmd\\runs\\comfy-20261202-234643",
+                   "apps_root":  "F:\\apps\\ComfyUI",
+                   "model_root":  "F:\\cgmd\\models\\ComfyUI\\models",
+                   "work":  "F:\\cgmd\\comfy",
+                   "prompt":  "anime style, a high school girl in uniform standing by a classroom window, morning light, cel shading, detailed background, clean lineart",
+                   "size":  512,
+                   "steps":  14,
+                   "seed":  42,
+                   "seconds":  129.9,
+                   "budget_s":  5400,
+                   "command":  "py -3 \"C:\\cgmd\\0fuye\\skills\\cgmd-hub\\scripts\\deploy_comfy.py\" --action auto --apps \"F:\\apps\\ComfyUI\" --work \"F:\\cgmd\\comfy\" --models \"F:\\cgmd\\models\\ComfyUI\\models\" --deadline-seconds 5310 --size 512 --steps 14 --seed 42 --prompt \"anime style, a high school girl in uniform standing by a classroom window, morning light, cel shading, detailed background, clean lineart\" --outdir \"F:\\cgmd\\runs\\comfy-20261202-234643\\preview\" --out \"F:\\cgmd\\runs\\comfy-20261202-234643\\comfy-receipt.json\" --quiet",
+                   "receipt":  {
+                                   "schema":  "cgmd.comfy.v1",
+                                   "action":  "auto",
+                                   "apps":  "F:\\apps\\ComfyUI",
+                                   "work":  "F:\\cgmd\\comfy",
+                                   "stages":  [
+                                                  {
+                                                      "schema":  "cgmd.comfy.v1",
+                                                      "action":  "survey",
+                                                      "apps":  "F:\\apps\\ComfyUI",
+                                                      "work":  "F:\\cgmd\\comfy",
+                                                      "models_root":  "F:\\cgmd\\models\\ComfyUI\\models",
+                                                      "facts":  {
+                                                                    "repo":  false,
+                                                                    "deps":  false,
+                                                                    "models_config":  false,
+                                                                    "checkpoints":  [
+                                                                                        "v1-5-pruned-emaonly.safetensors"
+                                                                                    ],
+                                                                    "port_open":  false,
+                                                                    "comfy":  {
+                                                                                  "open":  false,
+                                                                                  "is_comfy":  false,
+                                                                                  "evidence":  "port 8188 closed"
+                                                                              },
+                                                                    "free_gb":  1295.5
+                                                                },
+                                                      "ok":  true,
+                                                      "summary":  "comfy survey: repo no, deps no, models 1, port 8188 closed, 1295.5 GB free"
+                                                  },
+                                                  {
+                                                      "schema":  "cgmd.comfy.v1",
+                                                      "action":  "install",
+                                                      "apps":  "F:\\apps\\ComfyUI",
+                                                      "items":  [
+                                                                    {
+                                                                        "name":  "repo",
+                                                                        "status":  "downloaded",
+                                                                        "path":  "F:\\apps\\ComfyUI\\repo",
+                                                                        "seconds":  7.0
+                                                                    },
+                                                                    {
+                                                                        "name":  "deps",
+                                                                        "status":  "failed",
+                                                                        "errors":  [
+                                                                                       "pypi.org: ERROR: No matching distribution found for comfyui-frontend-package==1.60.3",
+                                                                                       "https://mirrors.aliyun.com/pypi/simple:              Got        c57cf80278af397b6a1dfdd2715416f50a4eefc08e52f21330e1f89b43c5396b",
+                                                                                       "https://mirrors.tuna.tsinghua.edu.cn/pypi/web/simple: ERROR: No matching distribution found for comfyui-frontend-package==1.60.3"
+                                                                                   ]
+                                                                    }
+                                                                ],
+                                                      "ok":  false,
+                                                      "deferred":  [
+
+                                                                   ],
+                                                      "ready":  [
+                                                                    "repo"
+                                                                ],
+                                                      "summary":  "install: 1/2 step(s) ready; failed: deps"
+                                                  }
+                                              ],
+                                   "ok":  false,
+                                   "deferred":  [
+
+                                                ],
+                                   "summary":  "comfy auto -\u003e ok"
+                               }
+               },
+    "logs_tail":  [
+                      "CGMD_EXIT_CODE=1 "
+                  ],
+    "note":  "comfy: install local ComfyUI, start 8188, one test image",
+    "requested_by":  "user",
+    "peer":  "hukeying85-ux/0fuye#arena/7ed6241a-0fuye",
+    "worker":  "DESKTOP-IEUDGS5",
+    "started_at":  "2026-12-02T23:46:43+08:00",
+    "finished_at":  "2026-12-02T23:48:53+08:00",
+    "seconds":  130.4
+}
