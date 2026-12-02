@@ -340,6 +340,24 @@ def test_a_stale_heartbeat_on_a_fresh_tip_still_counts_as_alive(rig):
     assert state["commit_age_minutes"] < 20
 
 
+def test_a_heartbeat_that_names_another_branch_is_not_the_desk(rig):
+    """Every branch carries a copy of the file; only the desk's copy is self-consistent."""
+    _publish(rig["seed"], "arena/copied-heartbeat", {
+        WORKER_PATH: NEW_WORKER,
+        "results/status/hub_heartbeat.json": json.dumps(
+            {"schema": "cgmd.heartbeat.v1", "at": _stamp(1), "host": "DESKTOP",
+             "branch": "arena/some-other-branch", "head": "aaaaaaa", "state": "idle"}),
+    }, message="stale copy with a newer stamp")
+    _publish(rig["seed"], "arena/real-desk", {
+        WORKER_PATH: NEW_WORKER,
+        "results/status/hub_heartbeat.json": json.dumps(
+            {"schema": "cgmd.heartbeat.v1", "at": _stamp(5), "host": "DESKTOP",
+             "branch": "arena/real-desk", "head": "bbbbbbb", "state": "idle"}),
+    }, message="the desk itself")
+    state = desk.desk_state(rig["agent"], fetch=True)
+    assert state["desk_branch"] == "arena/real-desk"
+
+
 def test_a_desk_that_stopped_committing_and_heartbeating_is_not_alive(rig):
     _publish(rig["seed"], "arena/desk-dead", {
         WORKER_PATH: NEW_WORKER,

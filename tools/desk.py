@@ -450,7 +450,7 @@ def desk_state(repo, remote=DEFAULT_REMOTE, fetch=False):
     branch by heartbeat alone is how this once reported a live desk as dead.
     """
     rows = remote_branches(repo, remote, fetch=fetch)
-    best = None
+    candidates = []
     for branch, sha in rows:
         beat = read_json(repo, sha, HEARTBEAT_PATH)
         wstate = read_json(repo, sha, WORKER_STATE_PATH)
@@ -461,10 +461,17 @@ def desk_state(repo, remote=DEFAULT_REMOTE, fetch=False):
         stamps = [stamp for stamp in stamps if stamp]
         if not stamps:
             continue
-        newest = max(stamps)
-        if best is None or newest > best["stamp"]:
-            best = {"stamp": newest, "branch": branch, "sha": sha, "beat": beat or {},
-                    "worker_state": wstate or {}}
+        candidates.append({"stamp": max(stamps), "branch": branch, "sha": sha,
+                           "beat": beat or {}, "worker_state": wstate or {}})
+    # A heartbeat names the branch it was written on ("branch": "arena/...#").
+    # Every branch in this repository carries a copy of that file, so the copies
+    # disagree with their own ref name - only the desk's live branch agrees with
+    # itself.  Filtering on that agreement survives a fresh deployment, which
+    # overwrites the desk's copy with the stale one from this repository.
+    consistent = [item for item in candidates
+                  if str(item["beat"].get("branch", "")) == item["branch"]]
+    pool = consistent or candidates
+    best = max(pool, key=lambda item: item["stamp"]) if pool else None
     if best is None:
         return {"found": False, "branches": rows,
                 "reason": "no heartbeat or worker report on any %s branch" % remote}
