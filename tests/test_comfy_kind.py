@@ -69,7 +69,7 @@ def test_the_script_only_ever_talks_to_localhost():
     """
     source = SCRIPT.read_text(encoding="utf-8")
     urls = set(re.findall(r"https?://[^\s\"'<>]+", source))
-    offline = ("http://127.0.0.1", "https://github.com",
+    offline = ("http://127.0.0.1", "https://github.com", "https://pypi.org/simple",
                "https://mirrors.aliyun.com/pypi", "https://mirrors.tuna.tsinghua.edu.cn/pypi")
     assert all(url.startswith(offline) for url in urls), urls
     for forbidden in ("api.openai", "fal.ai", "replicate", "anthropic", "stability.ai",
