@@ -364,6 +364,51 @@ def test_parallel_download_resumes_across_runs_without_redoing_ranges(range_serv
     assert len(range_server["state"]["requests"]) <= 4 - kept
 
 
+def test_the_chunk_every_run_skips_is_taken_first_next_time(monkeypatch, tmp_path):
+    """Six runs in a row ended 14.6 MB short - the last chunk of each file.
+
+    The queue is drained in order and stops on the deadline, so the tail was
+    never reached.  Alternating the order per run makes the skipped tail the
+    first thing the next run asks for.
+    """
+    total = 8 * 1024 * 5 + 1024        # five full chunks and a short tail
+    payload = bytes(range(256)) * (total // 256 + 1)
+    payload = payload[:total]
+    asked = []
+
+    def bound(url, start, end, timeout=45):
+        asked.append(start)
+        return payload[start:end + 1]
+
+    clock = _TickingClock(step=0.05)
+    monkeypatch.setattr(models, "_range", bound)
+    monkeypatch.setattr(models.time, "time", clock.time)
+    dest = tmp_path / "tail.bin"
+
+    with pytest.raises(models.PartialDownload):
+        models.parallel_download("https://example.invalid/tail.bin", dest, total,
+                                 threads=1, chunk=8 * 1024, attempts=2,
+                                 deadline=clock.now + 0.1)
+    first_run = asked[0]
+    assert first_run == 0                       # head first
+    ledger = json.loads((tmp_path / "tail.bin.ranges.json").read_text(encoding="utf-8"))
+    tail_start = (total // (8 * 1024)) * 8 * 1024
+    assert tail_start not in [pair[0] for pair in ledger["done"]]
+
+    asked.clear()
+    with pytest.raises(models.PartialDownload):
+        models.parallel_download("https://example.invalid/tail.bin", dest, total,
+                                 threads=1, chunk=8 * 1024, attempts=2,
+                                 deadline=clock.now + 0.1)
+    assert asked[0] == tail_start              # the chunk that was always skipped
+
+    asked.clear()
+    models.parallel_download("https://example.invalid/tail.bin", dest, total,
+                             threads=1, chunk=8 * 1024, attempts=2)
+    assert dest.read_bytes() == payload
+    assert not (tmp_path / "tail.bin.ranges.json").exists()
+
+
 def test_switching_mirror_keeps_the_ranges_the_other_one_served(range_server, tmp_path):
     """huggingface.co and hf-mirror.com carry the same file - and the same bytes.
 

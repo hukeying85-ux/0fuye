@@ -115,6 +115,32 @@ models-verify   fail   0.5 s  1/3 valid; animatediff-v2 ok
 
 按这个口径，下一个半小时的定时任务只需挪 **14.6 MB** 就能到 `3/3 ready`。
 
+第六轮派单（`20261202T035617-f75c`）的回执，终于把"半途"说清楚了：
+
+```
+models-install  ok   2304 s  install: 1/3 model(s) ready, 1.6 GB downloaded;
+                             waiting for the next run: vae-840000, sd15-base (14.6 MB to go)
+models-verify   fail   0.3 s 1/3 valid
+```
+
+**`exit 0`、`ok`、`14.6 MB to go`**——这三个词就是这一轮的成果：不再被 SIGKILL、
+不再假装失败、缺口精确到字节。而 14.6 MB 正好是 **两个文件各自的最后一个短分片**
+（4,269,265,676 = 508×8 MiB + 7,852,812；334,643,092 = 39×8 MiB + 7,487,380）。
+
+### 为什么偏偏是最后一个分片：队列尾永远是它
+
+分片队列按顺序发，截止时间一到就不领新的——于是"排在最后的那一段"每一轮都被跳掉，
+六轮下来缺口一直是同一个 14.6 MB。修法是**每轮换方向**（账本里记 `pass`，
+奇数轮从尾部开始）：
+
+```python
+if state["pass"] % 2:
+    pending.reverse()      # 上一轮跳过的那段，这一轮第一个拿
+```
+
+测试 `test_the_chunk_every_run_skips_is_taken_first_next_time`：
+第一轮从 0 开始、尾部没下到；第二轮**第一笔请求就是尾部的偏移**；第三轮补齐。
+
 ### 一个更贵的问题：换镜像把 4 GB 进度清零
 
 第五轮派单（`20261202T031301-84e9`）复跑时，账本里记着"这些分片是 hf-mirror.com 给的"，

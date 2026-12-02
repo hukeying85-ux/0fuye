@@ -453,7 +453,7 @@ def parallel_download(url: str, dest: Path, total: int, threads: int = 6,
             handle.truncate(total)
         if state_path.exists():
             state_path.unlink()
-    state = {"total": total, "url": url, "done": []}
+    state = {"total": total, "url": url, "done": [], "pass": 0}
     if state_path.exists():
         try:
             loaded = json.loads(state_path.read_text(encoding="utf-8"))
@@ -463,6 +463,7 @@ def parallel_download(url: str, dest: Path, total: int, threads: int = 6,
             # ranges it already holds.  Only a different file size invalidates.
             if loaded.get("total") == total:
                 state["done"] = [list(pair) for pair in loaded.get("done", [])]
+                state["pass"] = int(loaded.get("pass") or 0)
                 if loaded.get("url") and loaded.get("url") != url:
                     state["previous_url"] = loaded["url"]
         except (ValueError, OSError):
@@ -470,18 +471,25 @@ def parallel_download(url: str, dest: Path, total: int, threads: int = 6,
     done = {tuple(pair) for pair in state["done"]}
     pending = [(start, min(start + chunk, total) - 1)
                for start in range(0, total, chunk) if (start, min(start + chunk, total) - 1) not in done]
+    # The queue is drained in order until the deadline, so whatever sits last is
+    # what every run skips - measured as 14.6 MB outstanding for six runs, and
+    # it was exactly the final (short) chunk of both files.  Alternating the
+    # order per run puts the previously-skipped tail first.
+    if state["pass"] % 2:
+        pending.reverse()
     if log:
-        log("  %s: %d range(s) left, %d already held%s"
+        log("  %s: %d range(s) left, %d already held%s, order %s"
             % (dest.name, len(pending), len(done),
                " (from %s)" % urllib.parse.urlsplit(state["previous_url"]).netloc
-               if state.get("previous_url") else ""))
+               if state.get("previous_url") else "",
+               "tail first" if state["pass"] % 2 else "head first"))
     history = []
     written = 0
     started = time.time()
 
     def save_state():
         tmp = state_path.with_suffix(state_path.suffix + ".tmp")
-        tmp.write_text(json.dumps({"total": total, "url": url,
+        tmp.write_text(json.dumps({"total": total, "url": url, "pass": state["pass"] + 1,
                                    "done": sorted(done)}, ensure_ascii=False), encoding="utf-8")
         tmp.replace(state_path)
 
