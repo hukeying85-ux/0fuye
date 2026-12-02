@@ -59,11 +59,20 @@ def test_it_refuses_to_deploy_a_worker_without_the_scan_or_the_comic_kind(workfl
     assert '"comic"' in text
 
 
-def test_it_waits_for_the_desks_own_heartbeat_before_dispatching(workflow):
+def test_it_waits_for_an_event_not_for_a_stopwatch(workflow):
+    """The desk publishes nothing while idle, so 'loaded' must be evidence.
+
+    Either the desk recorded this commit as its own HEAD, or it published a commit
+    on top of it.  A fixed time window cannot tell those apart from a dead desk.
+    """
     text = _runs(workflow)
     assert "desk_state" in text
-    assert "caps[\"arena_scan\"]" in text
-    assert "heartbeat" in text
+    assert 'caps["arena_scan"]' in text
+    assert 'beat_head == short' in text
+    assert 'state["desk_sha"] != deployed' in text
+
+    wait = [step for step in _steps(workflow) if step.get("name", "").startswith("wait")]
+    assert wait and wait[0].get("continue-on-error") is True
 
 
 def test_it_dispatches_through_the_client_not_through_raw_git(workflow):

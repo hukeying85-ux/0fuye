@@ -493,11 +493,15 @@ def desk_state(repo, remote=DEFAULT_REMOTE, fetch=False):
     state["origin_slug"] = slug
     state["peer_covers_repo"] = bool(slug) and any(p.split("#")[0] == slug for p in peers)
 
+    # An idle desk publishes nothing for up to an hour (HeartbeatMinutes = 60),
+    # so the window has to cover that cadence or a healthy machine looks dead
+    # between heartbeats.  75 minutes = one cadence plus one poll of slack.
+    window = 75
     fresh = {
-        "heartbeat": (state["age_minutes"] is not None and state["age_minutes"] < 150),
+        "heartbeat": (state["age_minutes"] is not None and state["age_minutes"] < window),
         "worker report": (state["report_age_minutes"] is not None
-                          and state["report_age_minutes"] < 30),
-        "branch tip": (commit_age is not None and commit_age < 20),
+                          and state["report_age_minutes"] < window),
+        "branch tip": (commit_age is not None and commit_age < window),
     }
     state["liveness"] = next((name for name, ok in fresh.items() if ok), "none")
     state["alive"] = state["liveness"] != "none"
