@@ -57,12 +57,14 @@ Exit codes: 0 ok, 1 something failed, 3 nothing to do / already complete.
 from __future__ import annotations
 
 import argparse
+import http.client
 import json
 import os
 import shutil
 import socket
 import struct
 import subprocess
+import threading
 import sys
 import time
 import urllib.error
@@ -285,15 +287,15 @@ def candidates(entry: Dict[str, Any], preferred_host: Optional[str] = None) -> L
     return urls
 
 
-def download(url: str, dest: Path, min_bytes: int = 1, timeout: int = 60,
-             chunk: int = 1024 * 1024, log=None) -> Dict[str, Any]:
-    """Fetch *url* to *dest* (resumable), then check the size.
+def _transfer(url: str, part: Path, timeout: int = 45, chunk: int = 1024 * 1024,
+              log=None) -> Dict[str, Any]:
+    """One pass of a resumable GET into ``part``.  Never deletes ``part``.
 
-    ``.part`` -> rename keeps a crashed run from leaving a file that looks
-    complete.  A 416 (already complete) and a 206 (resumed) are both handled.
+    Returns what happened instead of raising on a short read: a connection that
+    dies at 7 MB is the *normal* failure on the desktop's network (measured
+    2026-12-02: every host answered 200 and then stopped between 1 and 13 MB),
+    and the only way through it is to resume, not to give up.
     """
-    part = dest.with_suffix(dest.suffix + ".part")
-    dest.parent.mkdir(parents=True, exist_ok=True)
     have = part.stat().st_size if part.exists() else 0
     headers = {"User-Agent": "cgmd-models/1"}
     if have:
@@ -301,39 +303,213 @@ def download(url: str, dest: Path, min_bytes: int = 1, timeout: int = 60,
     request = urllib.request.Request(url, headers=headers)
     started = time.time()
     received = 0
+    total = None
     with urllib.request.urlopen(request, timeout=timeout) as response:
         status = int(getattr(response, "status", 200))
         if status == 206:
             mode = "ab"
-        elif status in (200, 416):
+        elif status == 200:
             mode = "wb"
             have = 0
+        elif status == 416:
+            return {"status": status, "received": 0, "have": have, "complete": True}
         else:
             raise ModelsError("unexpected HTTP %d from %s" % (status, url))
-        total = response.headers.get("Content-Length")
-        total = int(total) + have if total and total.isdigit() else None
-        with open(part, mode) as handle:
-            while True:
-                block = response.read(chunk)
-                if not block:
-                    break
-                handle.write(block)
-                received += len(block)
-                if log and received and (received % (64 * 1024 * 1024) < chunk):
-                    log("  %s: %s of %s" % (dest.name, human(have + received),
-                                            human(total) if total else "?"))
-    size = part.stat().st_size
+        length = response.headers.get("Content-Length")
+        if length and length.isdigit():
+            total = int(length) + have
+        try:
+            with open(part, mode) as handle:
+                while True:
+                    block = response.read(chunk)
+                    if not block:
+                        break
+                    handle.write(block)
+                    received += len(block)
+                    if log and received % (128 * 1024 * 1024) < chunk:
+                        log("  %s: %s of %s" % (part.name, human(have + received),
+                                                human(total) if total else "?"))
+        except (urllib.error.URLError, socket.timeout, OSError, http.client.HTTPException) as exc:
+            # a mid-stream break is expected; the bytes written so far stay
+            return {"status": status, "received": received, "have": have,
+                    "total": total, "error": str(exc)[:160],
+                    "seconds": round(time.time() - started, 1)}
+    return {"status": status, "received": received, "have": have, "total": total,
+            "seconds": round(time.time() - started, 1)}
+
+
+def download(url: str, dest: Path, min_bytes: int = 1, timeout: int = 45,
+             chunk: int = 1024 * 1024, log=None, attempts: int = 12,
+             expected: Optional[int] = None) -> Dict[str, Any]:
+    """Fetch *url* to *dest*, resuming across dropped connections.
+
+    The loop is the point: measured on the desktop, huggingface.co and
+    hf-mirror.com both answered 200 and then closed the stream after a few MB.
+    Each attempt continues from the bytes already in ``.part`` with a Range
+    request, and the file is renamed into place only when the size reaches the
+    publisher's figure (or the manifest floor when that figure is unknown).
+    """
+    part = dest.with_suffix(dest.suffix + ".part")
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    target = expected if expected and expected > 0 else None
+    history = []
+    started = time.time()
+    for attempt in range(1, max(1, attempts) + 1):
+        before = part.stat().st_size if part.exists() else 0
+        if target and before >= target:
+            break
+        try:
+            pass_info = _transfer(url, part, timeout=timeout, chunk=chunk, log=log)
+        except (urllib.error.URLError, socket.timeout, OSError, ModelsError) as exc:
+            pass_info = {"status": 0, "error": str(exc)[:160], "received": 0}
+        after = part.stat().st_size if part.exists() else 0
+        if pass_info.get("total") and not target:
+            target = pass_info["total"]
+        history.append({"attempt": attempt, "before": before, "after": after,
+                        "status": pass_info.get("status"),
+                        "error": pass_info.get("error", "")})
+        if log and after != before:
+            log("  %s: attempt %d brought it to %s" % (dest.name, attempt, human(after)))
+        if target and after >= target:
+            break
+        if after == before and pass_info.get("status") in (404, 401, 403):
+            break  # no point hammering a URL that says no
+        if after == before:
+            time.sleep(min(20, 2 * attempt))
+    size = part.stat().st_size if part.exists() else 0
+    if target and size < target:
+        raise ModelsError("%s: stopped at %s of %s after %d attempt(s); it resumes next run"
+                          % (dest.name, human(size), human(target), len(history)))
     if size < min_bytes:
         raise ModelsError("%s: only %s came down, expected at least %s"
                           % (dest.name, human(size), human(min_bytes)))
-    if total and size < total:
-        raise ModelsError("%s: truncated at %s of %s (rerun to resume)"
-                          % (dest.name, human(size), human(total)))
     if dest.exists():
         dest.unlink()
     part.rename(dest)
-    return {"url": url, "bytes": size, "seconds": round(time.time() - started, 1),
-            "mb_per_s": round(size / max(1e-6, time.time() - started) / 1024.0 / 1024.0, 2)}
+    seconds = round(time.time() - started, 1)
+    return {"url": url, "bytes": size, "seconds": seconds,
+            "mb_per_s": round(size / max(1e-6, seconds) / 1024.0 / 1024.0, 2),
+            "attempts": history}
+
+
+def _range(url: str, start: int, end: int, timeout: int = 45) -> bytes:
+    """Fetch ``[start, end]`` (inclusive) with one connection."""
+    request = urllib.request.Request(url, headers={"User-Agent": "cgmd-models/1",
+                                                   "Range": "bytes=%d-%d" % (start, end)})
+    with urllib.request.urlopen(request, timeout=timeout) as response:
+        status = int(getattr(response, "status", 200))
+        if status != 206:
+            raise ModelsError("host ignored the range request (HTTP %d)" % status)
+        try:
+            body = response.read()
+        except http.client.HTTPException as exc:
+            # Content-Length promised more than the socket delivered: the normal
+            # shape of a throttled link here, and a retryable one.
+            raise ModelsError("connection died mid-range (%s)" % str(exc)[:80])
+    wanted = end - start + 1
+    if len(body) != wanted:
+        raise ModelsError("short range: %d of %d bytes" % (len(body), wanted))
+    return body
+
+
+def parallel_download(url: str, dest: Path, total: int, threads: int = 6,
+                      chunk: int = 8 * 1024 * 1024, attempts: int = 8,
+                      log=None) -> Dict[str, Any]:
+    """Fetch a big file as independent byte ranges, resuming across runs.
+
+    Why: measured on the desktop (2026-12-02), one connection to huggingface.co
+    or hf-mirror.com dies after 1-13 MB.  Sequential resume therefore needs
+    hundreds of attempts per gigabyte; N connections in flight need N times
+    fewer, and each finished range is recorded in a sidecar so a later run does
+    not redo it.  The assembled bytes are written straight into the target file
+    at their offset - no ram copy of the whole checkpoint.
+    """
+    part = dest.with_suffix(dest.suffix + ".part")
+    state_path = dest.with_suffix(dest.suffix + ".ranges.json")
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    lock = threading.Lock()
+    if part.exists() and part.stat().st_size != total:
+        part.unlink()  # a leftover of unknown shape cannot be trusted
+    if not part.exists():
+        with open(part, "wb") as handle:
+            handle.truncate(total)
+        if state_path.exists():
+            state_path.unlink()
+    state = {"total": total, "url": url, "done": []}
+    if state_path.exists():
+        try:
+            loaded = json.loads(state_path.read_text(encoding="utf-8"))
+            if loaded.get("total") == total and loaded.get("url") == url:
+                state["done"] = [list(pair) for pair in loaded.get("done", [])]
+        except (ValueError, OSError):
+            state["done"] = []
+    done = {tuple(pair) for pair in state["done"]}
+    pending = [(start, min(start + chunk, total) - 1)
+               for start in range(0, total, chunk) if (start, min(start + chunk, total) - 1) not in done]
+    if log:
+        log("  %s: %d range(s) left, %d already held" % (dest.name, len(pending), len(done)))
+    history = []
+    started = time.time()
+
+    def save_state():
+        tmp = state_path.with_suffix(state_path.suffix + ".tmp")
+        tmp.write_text(json.dumps({"total": total, "url": url,
+                                   "done": sorted(done)}, ensure_ascii=False), encoding="utf-8")
+        tmp.replace(state_path)
+
+    queue = list(pending)
+    queue_lock = threading.Lock()
+
+    def worker():
+        while True:
+            with queue_lock:
+                if not queue:
+                    return
+                start, end = queue.pop(0)
+            for attempt in range(1, attempts + 1):
+                try:
+                    body = _range(url, start, end)
+                except (ModelsError, urllib.error.URLError, socket.timeout, OSError) as exc:
+                    with lock:
+                        history.append({"range": [start, end], "attempt": attempt,
+                                        "error": str(exc)[:120]})
+                    time.sleep(min(15, attempt * 2))
+                    continue
+                with lock:
+                    with open(part, "r+b") as handle:
+                        handle.seek(start)
+                        handle.write(body)
+                    done.add((start, end))
+                    history.append({"range": [start, end], "attempt": attempt, "bytes": len(body)})
+                    if len(done) % 4 == 0:
+                        save_state()
+                break
+            else:
+                with queue_lock:          # put it back for a later pass
+                    queue.append((start, end))
+                return
+
+    workers = [threading.Thread(target=worker, daemon=True) for _ in range(max(1, threads))]
+    for item in workers:
+        item.start()
+    for item in workers:
+        item.join()
+    save_state()
+    hold = {tuple(pair) for pair in state["done"]} | done
+    missing = total - sum(end - start + 1 for start, end in hold)
+    if missing > 0:
+        raise ModelsError("%s: %s still missing at a %d-byte granularity; it resumes next run"
+                          % (dest.name, human(missing), chunk))
+    if dest.exists():
+        dest.unlink()
+    part.rename(dest)
+    if state_path.exists():
+        state_path.unlink()
+    seconds = round(time.time() - started, 1)
+    return {"url": url, "bytes": total, "seconds": seconds,
+            "mb_per_s": round(total / max(1e-6, seconds) / 1024.0 / 1024.0, 2),
+            "ranges": len(done), "threads": threads,
+            "retries": len([item for item in history if item.get("error")])}
 
 
 # ---------------------------------------------------------------------------
@@ -406,8 +582,11 @@ def clone_comfy(root: Path, log=None) -> Dict[str, Any]:
 
 
 def install(root: Path, only: Optional[str] = None, dry_run: bool = False,
-            preferred_host: Optional[str] = None, log=None) -> Dict[str, Any]:
-    entries = wanted_entries(only)
+            preferred_host: Optional[str] = None, log=None,
+            threads: int = 6) -> Dict[str, Any]:
+    # smallest first: if the link only carries a few hundred MB per run, the VAE
+    # finishes and proves the path before the 4 GB checkpoint starts moving.
+    entries = sorted(wanted_entries(only), key=lambda item: item["min_bytes"])
     results = []
     root.mkdir(parents=True, exist_ok=True)
     for entry in entries:
@@ -445,7 +624,12 @@ def install(root: Path, only: Optional[str] = None, dry_run: bool = False,
             try:
                 if log:
                     log("%s: fetching %s" % (entry["name"], url))
-                done = download(url, dest, entry["min_bytes"], log=log)
+                if entry["size"] >= 64 * 1024 * 1024 and threads > 1:
+                    done = parallel_download(url, dest, entry["size"], threads=threads,
+                                             log=log)
+                else:
+                    done = download(url, dest, entry["min_bytes"], log=log,
+                                    expected=entry["size"])
                 done["verify"] = verify_file(dest)
                 break
             except (ModelsError, urllib.error.URLError, socket.timeout, OSError) as exc:
@@ -513,6 +697,8 @@ def main(argv: Optional[List[str]] = None) -> int:
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--no-network", action="store_true", help="survey only")
     parser.add_argument("--host", default=None, help="prefer this mirror host")
+    parser.add_argument("--threads", type=int, default=6,
+                        help="connections per file for the parallel range download")
     parser.add_argument("--out", default=None, help="write the receipt JSON here")
     parser.add_argument("--quiet", action="store_true")
     args = parser.parse_args(argv)
@@ -536,7 +722,8 @@ def main(argv: Optional[List[str]] = None) -> int:
                 clone = clone_comfy(root, log=log)
             except ModelsError as exc:
                 log("ComfyUI clone skipped: %s" % exc)
-            receipt = install(root, args.only, args.dry_run, args.host, log=log)
+            receipt = install(root, args.only, args.dry_run, args.host, log=log,
+                              threads=args.threads)
             receipt["comfyui"] = clone
         else:
             receipt = verify_all(root, args.only)

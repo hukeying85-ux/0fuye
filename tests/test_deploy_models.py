@@ -10,6 +10,7 @@ run leaves behind.
 import importlib.util
 import json
 import os
+import re
 import struct
 import threading
 import urllib.request
@@ -204,6 +205,191 @@ def test_a_short_download_is_refused_and_leaves_the_part_for_a_retry(http_file, 
     assert (tmp_path / "small.bin.part").exists()  # next run resumes, does not restart
 
 
+@pytest.fixture()
+def flaky_server(tmp_path):
+    """A server that closes the stream early, exactly like the desktop's link.
+
+    Measured 2026-12-02: huggingface.co and hf-mirror.com both answered 200 and
+    then dropped between 1 and 13 MB.  This reproduces that shape so the resume
+    loop is tested against it instead of against a comment.
+    """
+    payload = os.urandom(400 * 1024)
+    drops = {"left": 2, "chunk": 120 * 1024, "requests": []}
+
+    class Handler(BaseHTTPRequestHandler):
+        protocol_version = "HTTP/1.1"
+
+        def log_message(self, *_args):
+            pass
+
+        def do_GET(self):
+            header = self.headers.get("Range")
+            start = 0
+            if header and header.startswith("bytes="):
+                start = int(header.split("=")[1].split("-")[0] or 0)
+            drops["requests"].append(start)
+            body = payload[start:]
+            self.send_response(206 if start else 200)
+            self.send_header("Content-Length", str(len(body)))
+            if start:
+                self.send_header("Content-Range", "bytes %d-%d/%d"
+                                 % (start, len(payload) - 1, len(payload)))
+            self.send_header("Connection", "close")
+            self.end_headers()
+            if drops["left"] > 0:
+                drops["left"] -= 1
+                self.wfile.write(body[: drops["chunk"]])   # then the socket closes
+                self.wfile.flush()
+                self.close_connection = True
+                return
+            self.wfile.write(body)
+            self.close_connection = True
+
+    server = HTTPServer(("127.0.0.1", 0), Handler)
+    thread = threading.Thread(target=server.serve_forever, daemon=True)
+    thread.start()
+    yield {"url": "http://127.0.0.1:%d/flaky.bin" % server.server_address[1],
+           "payload": payload, "drops": drops}
+    server.shutdown()
+
+
+def test_download_resumes_through_a_connection_that_keeps_dropping(flaky_server, tmp_path):
+    dest = tmp_path / "flaky.bin"
+    result = models.download(flaky_server["url"], dest, min_bytes=1024,
+                             expected=len(flaky_server["payload"]), log=None)
+    assert dest.read_bytes() == flaky_server["payload"]
+    assert len(result["attempts"]) >= 3
+    # the second request resumed from the byte count, it did not start over
+    assert flaky_server["drops"]["requests"][1] > 0
+    assert not (tmp_path / "flaky.bin.part").exists()
+
+
+def test_a_link_that_never_finishes_keeps_the_progress_for_the_next_run(flaky_server, tmp_path):
+    flaky_server["drops"]["left"] = 99        # every pass dies early
+    dest = tmp_path / "never.bin"
+    with pytest.raises(models.ModelsError) as exc:
+        models.download(flaky_server["url"], dest, min_bytes=1024,
+                        expected=len(flaky_server["payload"]), attempts=3)
+    assert "resumes next run" in str(exc.value)
+    assert not dest.exists()
+    progressed = (tmp_path / "never.bin.part").stat().st_size
+    assert progressed >= flaky_server["drops"]["chunk"] * 2
+
+
+def test_a_404_on_every_mirror_is_not_hammered(flaky_server, tmp_path):
+    dest = tmp_path / "gone.bin"
+    with pytest.raises(models.ModelsError):
+        models.download("http://127.0.0.1:1/gone.bin", dest, min_bytes=1024, attempts=4)
+    assert not dest.exists()
+
+
+@pytest.fixture()
+def range_server(tmp_path):
+    """Range-capable server whose connections can be told to die mid-body."""
+    payload = os.urandom(200 * 1024)
+    state = {"drops": 0, "requests": []}
+
+    class Handler(BaseHTTPRequestHandler):
+        protocol_version = "HTTP/1.1"
+
+        def log_message(self, *_args):
+            pass
+
+        def do_GET(self):
+            header = self.headers.get("Range") or ""
+            match = re.match(r"bytes=(\d+)-(\d+)", header)
+            if not match:
+                self.send_response(200)
+                self.send_header("Content-Length", str(len(payload)))
+                self.end_headers()
+                self.wfile.write(payload)
+                return
+            start, end = int(match.group(1)), int(match.group(2))
+            body = payload[start:end + 1]
+            state["requests"].append((start, end))
+            self.send_response(206)
+            self.send_header("Content-Range", "bytes %d-%d/%d" % (start, end, len(payload)))
+            self.send_header("Content-Length", str(len(body)))
+            self.send_header("Connection", "close")
+            self.end_headers()
+            if state["drops"] > 0:
+                state["drops"] -= 1
+                self.wfile.write(body[: max(1, len(body) // 3)])  # then the socket dies
+                self.wfile.flush()
+                self.close_connection = True
+                return
+            self.wfile.write(body)
+            self.close_connection = True
+
+    server = HTTPServer(("127.0.0.1", 0), Handler)
+    thread = threading.Thread(target=server.serve_forever, daemon=True)
+    thread.start()
+    yield {"url": "http://127.0.0.1:%d/big.bin" % server.server_address[1],
+           "payload": payload, "state": state}
+    server.shutdown()
+
+
+def test_parallel_download_survives_ranges_that_die_mid_body(range_server, tmp_path):
+    range_server["state"]["drops"] = 3
+    dest = tmp_path / "big.bin"
+    result = models.parallel_download(range_server["url"], dest, len(range_server["payload"]),
+                                      threads=3, chunk=64 * 1024, attempts=4)
+    assert dest.read_bytes() == range_server["payload"]
+    assert result["ranges"] >= 4
+    assert result["retries"] >= 3
+    assert not (tmp_path / "big.bin.part").exists()
+    assert not (tmp_path / "big.bin.ranges.json").exists()
+
+
+def test_parallel_download_resumes_across_runs_without_redoing_ranges(range_server, tmp_path):
+    total = len(range_server["payload"])
+    dest = tmp_path / "resume.bin"
+    range_server["state"]["drops"] = 99        # nothing completes this run
+    with pytest.raises(models.ModelsError) as exc:
+        models.parallel_download(range_server["url"], dest, total, threads=2,
+                                 chunk=64 * 1024, attempts=1)
+    assert "resumes next run" in str(exc.value)
+    assert (tmp_path / "resume.bin.part").exists()
+    assert (tmp_path / "resume.bin.ranges.json").exists()
+
+    # second run: a healthy link, and it must not refetch what the first run held
+    held = json.loads((tmp_path / "resume.bin.ranges.json").read_text(encoding="utf-8"))["done"]
+    kept = len(held)
+    range_server["state"]["drops"] = 0
+    range_server["state"]["requests"] = []
+    models.parallel_download(range_server["url"], dest, total, threads=2,
+                             chunk=64 * 1024, attempts=2)
+    assert dest.read_bytes() == range_server["payload"]
+    assert len(range_server["state"]["requests"]) <= 4 - kept
+
+
+def test_parallel_download_refuses_a_host_that_ignores_ranges(tmp_path):
+    payload = b"x" * (128 * 1024)
+
+    class Handler(BaseHTTPRequestHandler):
+        protocol_version = "HTTP/1.1"
+
+        def log_message(self, *_args):
+            pass
+
+        def do_GET(self):
+            self.send_response(200)          # 200, not 206: ranges are ignored
+            self.send_header("Content-Length", str(len(payload)))
+            self.end_headers()
+            self.wfile.write(payload)
+
+    server = HTTPServer(("127.0.0.1", 0), Handler)
+    thread = threading.Thread(target=server.serve_forever, daemon=True)
+    thread.start()
+    try:
+        with pytest.raises(models.ModelsError):
+            models.parallel_download("http://127.0.0.1:%d/x.bin" % server.server_address[1],
+                                     tmp_path / "x.bin", len(payload), threads=2,
+                                     chunk=64 * 1024, attempts=1)
+    finally:
+        server.shutdown()
+
+
 def test_probe_reports_a_dead_host_instead_of_raising():
     result = models.probe("http://127.0.0.1:1/nothing", timeout=2)
     assert result["status"] == 0
@@ -227,6 +413,9 @@ def test_install_dry_run_touches_no_network_and_no_disk(tmp_path):
     receipt = models.install(root, only="core", dry_run=True)
     assert receipt["ok"] is True
     assert all(item["status"] == "would_download" for item in receipt["items"])
+    # smallest first, so a slow link still completes something usable
+    sizes = [item["expected_bytes"] for item in receipt["items"]]
+    assert sizes == sorted(sizes)
     assert not (root / "ComfyUI").exists()
     assert "install:" in models.summarise(receipt)
 

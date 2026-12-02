@@ -1,6 +1,13 @@
 # 打通台式机：任何分支、一条命令（2026-12-02 实测）
 
-> 结论先行：**台式机是活的，但它只认一条分支。** 12 条分支里只有 `arena/7ed6241a-0fuye`
+> **2026-12-02 09:43（北京时间）更新：已打通到"任何分支"。** 台式机已换成会扫 `arena/*`
+> 的新 worker（它自己的 worker report 写着 `11 branch(es) scanned`，`tools/desk.py doctor`
+> 现在给出 `all_branches: true`），`comic` / `files` / `pipeline` 三个 kind 同时上线。
+> 部署不是人做的，是 `.github/workflows/desk-zero-touch.yml` 做的：见
+> [`docs/comic_autopilot_zh.md`](comic_autopilot_zh.md)。下面是当天上午的原始诊断，
+> 保留下来是因为它记录了"为什么只有一条分支能派单"，那仍然是理解这套协议的前提。
+>
+> 结论先行（诊断时的状态）：**台式机是活的，但它只认一条分支。** 12 条分支里只有 `arena/7ed6241a-0fuye`
 > 能把工单递进去，其余 11 条（包括你现在这条）递进去也没人看。
 > 原因不是网络、不是权限、也不是台式机坏了，而是**台式机加载的那份 worker 比仓库里的代码旧**。
 > 修法只有一步（`tools/desk.py upgrade --push --yes`），修完之后**任何分支都能派单**，
@@ -102,7 +109,10 @@ python3 tools/desk.py clean       # 已回执的工单从 job ref 上删掉（jo
 
 ---
 
-## 4. 那一步修复：让台式机换成会扫 arena/* 的 worker
+## 4. 那一步修复：让台式机换成会扫 arena/* 的 worker（**已于 09:43 由工作流执行**）
+
+> 结果：`arena/32cd826e-0fuye` 从 `a312a3a` 换到本分支的提交，台式机在 09:43:01 的
+> worker report 里写出 `11 branch(es) scanned`；`files`/`pipeline`/`comic` 一并可用。
 
 ```bash
 # 1) 先看它要干什么（不推送、不改任何东西）
@@ -146,17 +156,18 @@ python3 tools/desk.py upgrade --push --yes
 
 ## 5. 分支矩阵（快照，随时可用 `tools/desk.py matrix` 重算）
 
-快照生成于 2026-12-02 09:3x（`python3 tools/desk.py matrix --markdown -`），机器可读版本在 `results/status/desk_reach.json`：
+快照生成于 2026-12-02 09:5x（部署之后）（`python3 tools/desk.py matrix --markdown -`），机器可读版本在 `results/status/desk_reach.json`：
 
 | branch | head | client | worker | arena/* scan | queued | desk |
 |---|---|:--:|:--:|:--:|--:|:--:|
-| `arena/32cd826e-0fuye` | a312a3a | - | yes | - | 0 | loaded |
+| `arena/32cd826e-0fuye` | 7291a84 | yes | yes | yes | 0 | loaded |
 | `arena/3a8e0140-0fuye` | 38688dd | - | yes | yes | 0 |  |
 | `arena/41f575b6-0fuye` | 044413e | - | yes | yes | 0 |  |
 | `arena/47e29393-0fuye` | 8b1d3a4 | - | yes | - | 0 |  |
 | `arena/5308c7fc-0fuye` | 8b045bc | - | yes | yes | 0 |  |
 | `arena/6d1134b9-0fuye` | e96f3a2 | - | yes | yes | 0 |  |
-| `arena/7a7d9004-0fuye` | b28a401 | yes | yes | yes | 0 |  |
+| `arena/7a7d9004-0fuye` | c23887d | yes | yes | yes | 0 |  |
+| `arena/7a7d9004-0fuye-jobs` | 4c0f0e5 | - | - | - | 1 |  |
 | `arena/7ed6241a-0fuye` | df9a7e7 | - | - | - | 1 |  |
 | `arena/88ba3795-0fuye` | 2cc819d | - | yes | yes | 0 |  |
 | `arena/e0596827-0fuye` | 2228076 | - | yes | yes | 0 |  |

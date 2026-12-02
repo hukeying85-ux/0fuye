@@ -243,9 +243,11 @@ python3 tools/desk.py ping       # 派一次 ping，等回执（≤ 60 s）
 python3 tools/desk.py matrix     # 12 条分支：谁带客户端、谁带会扫 arena/* 的 worker
 ```
 
-2026-12-02 实测结论：台式机活着（心跳 08:25，`idle`），但**它加载的 `arena/32cd826e-0fuye`
-是仓库里最旧的 worker 之一，不认 `arena/*` 扫描，所以今天只有 `arena/7ed6241a-0fuye`
-一条分支能派单**；而带扫描的 worker 已经在 7 条分支上了。换掉它是一步、可回滚：
+2026-12-02 09:43 起**已打通到"任何分支"**：台式机换上了会扫 `arena/*` 的 worker
+（它自己的 report 写着 `11 branch(es) scanned`，`doctor` 给出 `all_branches: true`），
+`comic` / `files` / `pipeline` 同时上线。在那之前只有 `arena/7ed6241a-0fuye` 一条分支能派单，
+因为台式机加载的分支恰好是仓库里最旧的 worker 之一——细节见
+[`docs/comic_autopilot_zh.md`](docs/comic_autopilot_zh.md) 的实测记录。手动部署（仍可用、可回滚）：
 
 ```bash
 python3 tools/desk.py upgrade            # 先看计划：它会把哪条分支推到台式机的轮询分支

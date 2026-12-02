@@ -33,6 +33,54 @@ GitHub Actions  .github/workflows/desk-zero-touch.yml   （仓库自己的令牌
 
 ---
 
+## 1.5 首次运行的实测记录（2026-12-02，全部为 git 里的证据）
+
+| 北京时间 | 发生了什么 | 证据 |
+|---|---|---|
+| 09:41 | 我 push，工作流开始 | run `46789210993`，`deploy to the branch the desk polls` ✓ |
+| 09:43:01 | 台式机 reset 到新代码，**扫到 11 条 arena 分支** | `arena/32cd826e-0fuye:results/status/hub_mailbox.json` 的 `peers[1].note` |
+| 09:43:31 | 它顺手把 100 ps 的 GROMACS 冒烟跑了一遍（新代码触发的例行复验） | 提交 `smoke: gmx 2025.1 - 100 ps [native windows]` |
+| 09:44:46 | 新心跳落地，`head` 指向部署后的提交 | `hub_heartbeat.json` |
+| 09:45:01 | CI 通过 peer 信箱派单 `comic` | `arena/7a7d9004-0fuye-jobs:inbox/20261202T014501-9318.json` |
+
+### 第二轮抓到的真问题：链接会掐断每一个大文件
+
+模型那一步的回执（同一份 outbox 文件里）写得很清楚：
+
+| 模型 | huggingface.co | hf-mirror.com |
+|---|---|---|
+| sd15-base | 200，但只下来 1.1 MB / 4.27 GB | 200，只下来 6.1 MB |
+| animatediff-v2 | 200，7.6 MB / 1.68 GB | 200，13.4 MB |
+| vae-840000 | 200，7.2 MB / 335 MB | 200，12.7 MB |
+
+URL 全对、HTTP 全 200、字节确实在动，但**每个连接在 1–13 MB 处被掐断**。
+这不是 404，也不是墙，是逐连接的上限——顺序重试要几百次才能拉完 4.3 GB。
+
+所以下载器改成了**分块并行 + 进度落盘**（`parallel_download`）：
+
+* 按 8 MB 切块，6 条连接各自 `Range` 取一段，某段失败只重取那一段；
+* 完成任务写进 `<文件>.ranges.json`，`.part` 预分配到最终大小直接按偏移写入，
+  所以**跨 CI 运行也能续**，不会重头开始；
+* 服务端要是忽略 Range（回 200 而不是 206），脚本会明确报错而不是拼出一个坏文件；
+* 先下最小的文件（VAE 335 MB → AnimateDiff 1.68 GB → SD1.5 4.27 GB），
+  这样"能下但很慢"的网络也能先产出一个可验证的成果。
+
+### 这一轮抓到的真问题：心跳不可信
+
+部署会把 `results/status/hub_heartbeat.json` **覆盖成仓库里的旧副本**（2026-10-30），
+于是第一版等待逻辑把一台正在干活的台式机判成"死了 47,000 分钟"。修法不是加超时，
+而是承认台式机会发出三种时间戳，任何一种新鲜都算活着：
+
+| 信号 | 更新频率 | 会不会被部署覆盖 |
+|---|---|---|
+| `hub_heartbeat.json` 的 `at` | 每 `HeartbeatMinutes`（60 min） | **会** |
+| `hub_mailbox.json` 的 `generated_at` | 每轮有变化就写 | 会被覆盖，但下一轮就重写 |
+| 分支 tip 的提交时间 | 每次发布任何东西都变 | 不会（它是提交本身） |
+
+`tools/desk.py doctor` 现在会写明它用了哪个信号（`liveness_signal`）。
+
+---
+
 ## 2. 漫剧部署到底装了什么
 
 `Invoke-JobComic` 是**关着的门**：它只能启动本仓库里的两个脚本，参数走白名单，
