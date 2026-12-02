@@ -84,3 +84,28 @@ Toonflow 起来之后，画面要靠**本地 ComfyUI**。这一步还没做，�
 
 前三步能做成无人值守；第 4 步的"对白/配音"要中文 TTS，我打算用离线方案，
 不接任何付费 API。
+
+## 6. 实测部署（2026-12-02，派单 `20261202T090033-6140`）
+
+`status: ok`，**1901.86 s**，全程无人：
+
+| 阶段 | 结果 | 耗时 |
+|---|---|---|
+| survey | bun missing, repo no, deps no, build no, port 3000 closed, 1297.6 GB free | 0.8 s |
+| install · bun | `1.4.5`（GitHub release 的 zip 里取出 `bun.exe`，再验 `--version`） | 21.9 s |
+| install · repo | 浅克隆 `HBAI-Ltd/Toonflow-app` → `F:\apps\Toonflow\repo` | 11.1 s |
+| install · deps | `bun install --frozen-lockfile` | **1555.7 s** |
+| install · build | `bun run build:server`，产出 `build/server/index.js` | 304.6 s |
+| start | 脱离进程起 `bun run start:server`，探测到页面标题 `Toonflow` | 7.5 s |
+
+**脱离验证**：派单结束 8 分钟后再派 `survey`（`20261202T093432-307d`，0.78 s）：
+
+```
+toonflow survey: bun 1.4.5, repo yes, deps yes, build yes, port 3000 Toonflow, 1295.5 GB free
+```
+
+说明服务不是"派单期间临时起的"：它是独立的 `bun` 进程，面板重启、派单结束都不影响。
+
+访问地址：台式机本机 `http://127.0.0.1:3000/`；tailscale 内网 `http://100.84.137.117:3000/`
+（后者需你在自己的设备上验证——我这边不在你的 tailnet 里，不能替你确认）。
+3000 端口无登录鉴权，别往公网放。
