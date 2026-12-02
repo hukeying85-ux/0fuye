@@ -108,6 +108,54 @@ def test_the_pin_file_names_the_torch_family(tmp_path):
         assert "torch==" in text
 
 
+def test_the_first_index_is_spelled_out_so_pip_conf_cannot_hijack_it(monkeypatch, tmp_path):
+    """Measured: a mirror in pip.conf made pypi.org look like it lacked the package."""
+    repo = _repo(tmp_path / "apps")
+    work = tmp_path / "work"
+    work.mkdir(parents=True)
+    seen = []
+
+    def fake_run(cmd, **kwargs):
+        seen.append([str(part) for part in cmd])
+        return {"exit_code": 0, "seconds": 1.0, "stdout_tail": [""], "stderr_tail": [""]}
+
+    monkeypatch.setattr(comfy, "_run", fake_run)
+    monkeypatch.setattr(comfy, "torch_pins", lambda work: work / "pins.txt")
+    monkeypatch.setattr(comfy, "torch_report", lambda: {"version": None, "cuda": False})
+    comfy.ensure_deps(repo, work)
+    assert "--index-url" in seen[0]
+    assert seen[0][seen[0].index("--index-url") + 1] == "https://pypi.org/simple"
+
+
+def test_a_pin_the_index_does_not_carry_is_relaxed_and_the_receipt_says_so(monkeypatch, tmp_path):
+    repo = _repo(tmp_path / "apps")
+    (repo / "requirements.txt").write_text("torch\ncomfyui-frontend-package==1.60.3\n", encoding="utf-8")
+    work = tmp_path / "work"
+    work.mkdir(parents=True)
+    seen = []
+
+    def fake_run(cmd, **kwargs):
+        seen.append([str(part) for part in cmd])
+        if len(seen) == 1:
+            return {"exit_code": 1, "seconds": 1.0, "stdout_tail": [""],
+                    "stderr_tail": ["ERROR: No matching distribution found for "
+                                    "comfyui-frontend-package==1.60.3"]}
+        return {"exit_code": 0, "seconds": 2.0, "stdout_tail": [""], "stderr_tail": [""]}
+
+    monkeypatch.setattr(comfy, "_run", fake_run)
+    monkeypatch.setattr(comfy, "torch_pins", lambda work: work / "pins.txt")
+    monkeypatch.setattr(comfy, "torch_report", lambda: {"version": None, "cuda": False})
+    item = comfy.ensure_deps(repo, work)
+    assert item["status"] == "downloaded"
+    assert item["relaxed"] == ["comfyui-frontend-package"]
+    rewritten = (repo / ".cgmd-requirements.txt").read_text(encoding="utf-8")
+    assert "comfyui-frontend-package\n" in rewritten
+    assert "==" not in rewritten
+    assert str(repo / ".cgmd-requirements.txt") in seen[1]
+    # the original file is never edited
+    assert "==" in (repo / "requirements.txt").read_text(encoding="utf-8")
+
+
 def test_pip_walks_past_a_mirror_that_fails(monkeypatch, tmp_path):
     repo = _repo(tmp_path / "apps")
     work = tmp_path / "work"

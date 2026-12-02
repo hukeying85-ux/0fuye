@@ -45,7 +45,11 @@ DEFAULT_APPS = "F:/apps/ComfyUI"
 DEFAULT_WORK = "F:/cgmd/comfy"
 DEFAULT_MODELS = "F:/cgmd/models/ComfyUI/models"
 
-PIP_INDEXES = ["", "https://mirrors.aliyun.com/pypi/simple",
+# the first entry is spelled out on purpose: an unset --index-url lets pip read
+# pip.conf, and a mirror listed there is what made "No matching distribution
+# found for comfyui-frontend-package" appear while pypi.org had it all along.
+PIP_INDEXES = ["https://pypi.org/simple",
+               "https://mirrors.aliyun.com/pypi/simple",
                "https://mirrors.tuna.tsinghua.edu.cn/pypi/web/simple"]
 
 MARKERS = {"repo": "main.py", "deps": "requirements.txt"}
@@ -239,21 +243,51 @@ def ensure_deps(repo: Path, work: Path, log=None,
     before = torch_report()
     pin = torch_pins(work)
     errors: List[str] = []
+    relaxed: List[str] = []
+    requirements = repo / "requirements.txt"
+    working = repo / ".cgmd-requirements.txt"
+    if working.exists():
+        working.unlink()
+    source = requirements
     for index in PIP_INDEXES:
         command = [sys.executable, "-m", "pip", "install", "--disable-pip-version-check",
-                   "--no-input", "-r", "requirements.txt", "-c", str(pin)]
-        if index:
-            command += ["--index-url", index]
+                   "--no-input", "--prefer-binary", "-r", str(source), "-c", str(pin),
+                   "--index-url", index]
         done = _run(command, cwd=repo,
                     timeout=max(240, int((deadline - time.time()) if deadline else 3600)),
                     log=log)
         if done["exit_code"] != 0:
-            errors.append("%s: %s" % (index or "pypi.org",
-                                      (done["stderr_tail"] or [""])[-1][:160]))
+            tail = done["stderr_tail"] or [""]
+            errors.append("%s: %s" % (index, tail[-1][:200]))
+            # a pin the index does not carry is relaxed to a range and retried:
+            # the requirement stays, only the "==" goes
+            missing = None
+            for line in tail:
+                needle = "No matching distribution found for "
+                if needle in line:
+                    missing = line.split(needle, 1)[1].split()[0].split(";")[0].strip()
+            if missing:
+                name = missing.split("==")[0].split(">")[0].split("<")[0].split("~")[0]
+                if name and name not in relaxed:
+                    text = source.read_text(encoding="utf-8", errors="replace")
+                    kept = []
+                    for row in text.splitlines():
+                        bare = row.split("#", 1)[0].strip()
+                        if bare and bare.split("==")[0].strip().lower() == name.lower():
+                            kept.append(bare.split("==")[0])
+                            relaxed.append(name)
+                        else:
+                            kept.append(row)
+                    working.write_text("\n".join(kept) + "\n", encoding="utf-8")
+                    source = working
+                    if log:
+                        log("relaxed %s (the index does not carry that version)" % name)
             continue
         after = torch_report()
-        item = _item("deps", "downloaded", index=index or "pypi.org",
-                     seconds=done["seconds"], torch_before=before, torch_after=after)
+        item = _item("deps", "downloaded", index=index,
+                     seconds=done["seconds"], torch_before=before, torch_after=after,
+                     relaxed=relaxed,
+                     requirements=str(source.relative_to(repo)))
         if before.get("cuda") and not after.get("cuda"):
             # no marker: the next run must try again, and nothing may claim this
             # box still renders on the GPU
@@ -263,7 +297,7 @@ def ensure_deps(repo: Path, work: Path, log=None,
             return item
         marker.write_text(time.strftime("%Y-%m-%dT%H:%M:%S"), encoding="utf-8")
         return item
-    return _item("deps", "failed", errors=errors)
+    return _item("deps", "failed", errors=errors, relaxed=relaxed)
 
 
 def write_model_paths(repo: Path, models_root: Path, log=None) -> Dict[str, Any]:
@@ -431,6 +465,8 @@ def survey(apps: Path, work: Path, models_root: Path) -> Dict[str, Any]:
                               if path.suffix.lower() in (".safetensors", ".ckpt"))
         if (models_root / "checkpoints").exists() else [],
         "port_open": found["open"], "comfy": found,
+        "pip": (_run([sys.executable, "-m", "pip", "--version"], timeout=120)
+                ["stdout_tail"][-1] if True else ""),
         "free_gb": (lambda free: round(free / 1e9, 1) if free else None)(
             models.free_bytes(apps)),
     }
