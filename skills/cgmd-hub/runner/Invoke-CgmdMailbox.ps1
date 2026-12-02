@@ -1235,6 +1235,84 @@ function Invoke-JobVideo {
     }
 }
 
+function Invoke-JobToonflow {
+    # Install and start Toonflow (the 23k-star AI short-drama studio) on this box.
+    # Same contract as Invoke-JobVideo: NOT a shell - the only program it may
+    # start is deploy_toonflow.py from this repository, every argument comes
+    # from a whitelist, and the repo, tools, logs and data all stay under
+    # apps_root so nothing large can reach the checkout.
+    param($JobArgs)
+    $action = [string](Get-Property $JobArgs 'action' 'auto')
+    $known = @('auto', 'survey', 'install', 'start')
+    if ($known -notcontains $action) {
+        return [ordered]@{ status = 'unsupported'
+                           summary = ('toonflow: unknown action "' + $action + '" (auto|survey|install|start)') }
+    }
+    $scriptFile = Join-Path (Join-Path $RepoPath 'skills\cgmd-hub\scripts') 'deploy_toonflow.py'
+    if (-not (Test-Path -LiteralPath $scriptFile)) {
+        return [ordered]@{ status = 'unsupported'; summary = ('toonflow: missing ' + $scriptFile) }
+    }
+    $python = Get-ComicPython
+    if (-not $python) {
+        return [ordered]@{ status = 'unsupported'
+                           summary = 'toonflow: no native Python >= 3.8 (tried py -3, python, python3)' }
+    }
+    $runRoot = Get-CgmdRoot -Name 'run_root' -Default 'F:\cgmd\runs'
+    $appsRoot = [string](Get-Property $JobArgs 'apps_root' '')
+    if (-not $appsRoot) { $appsRoot = 'F:\apps\Toonflow' }
+    $workRoot = Join-Path (Split-Path -Parent $runRoot) 'toonflow'
+    foreach ($dirPath in @($appsRoot, $workRoot)) {
+        if ($dirPath -notmatch '^[A-Za-z]:\\[A-Za-z0-9_ .:\\-]*$') {
+            return [ordered]@{ status = 'unsupported'; summary = ('toonflow: invalid path ' + $dirPath) }
+        }
+    }
+    $stamp = Get-Date -Format 'yyyyMMdd-HHmmss'
+    $rundir = Join-Path $runRoot ('toonflow-' + $stamp)
+    foreach ($dir in @($rundir, $workRoot, $appsRoot)) {
+        if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }
+    }
+    $budget = [int](Get-Property $JobArgs 'timeout_s' $MaxJobSeconds)
+    $budget = [math]::Max(300, [math]::Min($MaxJobSeconds, $budget))
+    $receiptFile = Join-Path $rundir 'toonflow-receipt.json'
+    $logFile = Join-Path $rundir 'toonflow.log'
+    $watch = [System.Diagnostics.Stopwatch]::StartNew()
+    $quote = '"'
+    # stop well before the runner's own ceiling so the receipt is written
+    $soft = [int][math]::Max(60, $budget - $watch.Elapsed.TotalSeconds - 90)
+    $limit = [int][math]::Max(120, $budget - $watch.Elapsed.TotalSeconds - 30)
+    $line = $python + ' ' + $quote + $scriptFile + $quote + ' --action ' + $action
+    $line += ' --apps ' + $quote + $appsRoot + $quote + ' --work ' + $quote + $workRoot + $quote
+    $line += ' --deadline-seconds ' + [string]$soft
+    $line += ' --out ' + $quote + $receiptFile + $quote + ' --quiet'
+    $step = Invoke-ComicStep -Name ('toonflow-' + $action) -CommandLine $line -Log $logFile -Limit $limit -ReceiptFile $receiptFile -WorkingDirectory $rundir
+    $watch.Stop()
+    $status = [string]$step['status']
+    $receipt = $step['receipt']
+    $text = 'toonflow ' + $action + ' exit ' + [string]$step['exit_code']
+    $carried = [string](Get-Property $receipt 'summary' '')
+    if ($carried) { $text = $carried }
+    # a receipt that says "deferred" is progress: the next dispatch continues
+    $waiting = @(Get-Property $receipt 'deferred' @())
+    if ($waiting.Count -gt 0) { $status = 'ok' }
+    return [ordered]@{
+        status    = $status
+        summary   = ('toonflow ' + $action + ' -> ' + $status + ': ' + $text)
+        detail    = [ordered]@{
+            action    = $action
+            status    = $status
+            python    = $python
+            rundir    = $rundir
+            apps_root = $appsRoot
+            work      = $workRoot
+            seconds   = [math]::Round($watch.Elapsed.TotalSeconds, 1)
+            budget_s  = $budget
+            command   = $line
+            receipt   = $receipt
+        }
+        logs_tail = @(Get-Tail -Path $logFile -Count 40)
+    }
+}
+
 function Invoke-JobPipeline {
     # The whole Martini 3 chain (structure -> martinize2 -> insane -> topology ->
     # EM -> eq -> production -> analysis) executed by the NATIVE Windows python
@@ -1794,6 +1872,7 @@ function Invoke-Job {
         'pipeline'  { return Invoke-JobPipeline -JobArgs $jobArgs }
         'comic'     { return Invoke-JobComic -JobArgs $jobArgs }
         'video'     { return Invoke-JobVideo -JobArgs $jobArgs }
+        'toonflow'  { return Invoke-JobToonflow -JobArgs $jobArgs }
         'files'     { return Invoke-JobFiles -JobArgs $jobArgs }
         default     { return [ordered]@{ status = 'unsupported'; summary = ('unknown kind: ' + $kind) } }
     }

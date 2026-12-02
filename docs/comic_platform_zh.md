@@ -52,3 +52,35 @@
 
 旧的 `docs/toonflow_deploy_zh.md` 是 2026-10-30 写的**需人工粘贴一次 PowerShell**
 的版本；这次改成走 `desk.py run toonflow`，人不用碰键盘。
+
+## 4. 已经写好的东西（2026-12-02）
+
+| 文件 | 作用 |
+|---|---|
+| `skills/cgmd-hub/scripts/deploy_toonflow.py` | 五个阶段：`bun` → `repo`（浅克隆）→ `deps`（`bun install --frozen-lockfile`）→ `build`（`bun run build:server`）→ `start`（脱离进程 + 探测 3000） |
+| `Invoke-CgmdMailbox.ps1` 里的 `Invoke-JobToonflow` | 新 kind `toonflow`，actions `auto|survey|install|start`，只允许启动这一个脚本 |
+| `tests/test_deploy_toonflow.py`（22 条）+ `tests/test_toonflow_kind.py`（7 条） | 锁住可续跑、可失败、端口不自称 |
+
+设计上几个刻意的选择：
+
+* **每阶段一个磁盘标记**（`package.json` / `node_modules` / `build/server/index.js`），
+  所以 `bun install` 跑不完的那一单会写 `deferred`，下一单从断点接着跑，不重下。
+* **3000 端口必须自证**：探测页面里出现 `toonflow` 才算我们的；被别的程序占着时
+  回执明确写 "port 3000 is taken by something that is not Toonflow: <证据>"。
+* **服务脱离父进程**（Windows 下 `DETACHED_PROCESS | NEW_GROUP | NO_WINDOW`），
+  派单结束、面板重启都不影响它；pid 和日志路径写进 `toonflow-state.json`。
+* **不往 checkout 里写**：源码在 `F:\apps\Toonflow\repo`，bun 在 `tools`，
+  日志在 `logs`，缓冲在 `F:\cgmd\toonflow`。
+
+## 5. 真正出片还差什么（说清楚，不画饼）
+
+Toonflow 起来之后，画面要靠**本地 ComfyUI**。这一步还没做，顺序是：
+
+1. 装 ComfyUI（`F:\apps\ComfyUI`），复用 `F:\cgmd\models` 里已有的 SD1.5 / VAE；
+2. 把"校园漫剧"的工作流（角色设定 → 分镜 → 逐镜出图 → 字幕 → 合成）做成
+   ComfyUI API 工作流；
+3. 在 Toonflow 里把模型通道指到 `http://127.0.0.1:8188`；
+4. 30 秒样片（角色 + 对白字幕 + 中文配音）→ 回执 → 上传 Google 云端硬盘。
+
+前三步能做成无人值守；第 4 步的"对白/配音"要中文 TTS，我打算用离线方案，
+不接任何付费 API。
