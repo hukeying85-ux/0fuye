@@ -1,0 +1,125 @@
+{
+    "schema":  "cgmd.mailbox.result.v1",
+    "id":  "20261202T090033-6140",
+    "kind":  "toonflow",
+    "status":  "ok",
+    "summary":  "toonflow auto -\u003e ok: toonflow auto -\u003e ok",
+    "detail":  {
+                   "action":  "auto",
+                   "status":  "ok",
+                   "python":  "py -3",
+                   "rundir":  "F:\\cgmd\\runs\\toonflow-20261202-170055",
+                   "apps_root":  "F:\\apps\\Toonflow",
+                   "work":  "F:\\cgmd\\toonflow",
+                   "seconds":  1899.2,
+                   "budget_s":  5400,
+                   "command":  "py -3 \"C:\\cgmd\\0fuye\\skills\\cgmd-hub\\scripts\\deploy_toonflow.py\" --action auto --apps \"F:\\apps\\Toonflow\" --work \"F:\\cgmd\\toonflow\" --deadline-seconds 5310 --out \"F:\\cgmd\\runs\\toonflow-20261202-170055\\toonflow-receipt.json\" --quiet",
+                   "receipt":  {
+                                   "schema":  "cgmd.toonflow.v1",
+                                   "action":  "auto",
+                                   "apps":  "F:\\apps\\Toonflow",
+                                   "work":  "F:\\cgmd\\toonflow",
+                                   "stages":  [
+                                                  {
+                                                      "schema":  "cgmd.toonflow.v1",
+                                                      "action":  "survey",
+                                                      "apps":  "F:\\apps\\Toonflow",
+                                                      "work":  "F:\\cgmd\\toonflow",
+                                                      "facts":  {
+                                                                    "bun":  null,
+                                                                    "bun_path":  "",
+                                                                    "repo":  false,
+                                                                    "deps":  false,
+                                                                    "build":  false,
+                                                                    "port_open":  false,
+                                                                    "page":  null,
+                                                                    "free_gb":  1297.6,
+                                                                    "pid":  null
+                                                                },
+                                                      "ok":  true,
+                                                      "summary":  "toonflow survey: bun missing, repo no, deps no, build no, port 3000 closed, 1297.6 GB free"
+                                                  },
+                                                  {
+                                                      "schema":  "cgmd.toonflow.v1",
+                                                      "action":  "install",
+                                                      "apps":  "F:\\apps\\Toonflow",
+                                                      "items":  [
+                                                                    {
+                                                                        "name":  "bun",
+                                                                        "status":  "downloaded",
+                                                                        "version":  "1.4.5",
+                                                                        "path":  "F:\\apps\\Toonflow\\tools\\bun.exe",
+                                                                        "bytes":  54437990
+                                                                    },
+                                                                    {
+                                                                        "name":  "repo",
+                                                                        "status":  "downloaded",
+                                                                        "path":  "F:\\apps\\Toonflow\\repo",
+                                                                        "seconds":  11.1
+                                                                    },
+                                                                    {
+                                                                        "name":  "deps",
+                                                                        "status":  "downloaded",
+                                                                        "seconds":  1555.7
+                                                                    },
+                                                                    {
+                                                                        "name":  "build",
+                                                                        "status":  "downloaded",
+                                                                        "seconds":  304.6,
+                                                                        "path":  "F:\\apps\\Toonflow\\repo\\build\\server\\index.js",
+                                                                        "errors":  [
+
+                                                                                   ]
+                                                                    }
+                                                                ],
+                                                      "ok":  true,
+                                                      "deferred":  [
+
+                                                                   ],
+                                                      "ready":  [
+                                                                    "bun",
+                                                                    "repo",
+                                                                    "deps",
+                                                                    "build"
+                                                                ],
+                                                      "summary":  "install: 4/4 step(s) ready"
+                                                  },
+                                                  {
+                                                      "schema":  "cgmd.toonflow.v1",
+                                                      "action":  "start",
+                                                      "apps":  "F:\\apps\\Toonflow",
+                                                      "ok":  true,
+                                                      "items":  [
+                                                                    {
+                                                                        "name":  "server",
+                                                                        "status":  "downloaded",
+                                                                        "port":  3000,
+                                                                        "pid":  45716,
+                                                                        "title":  "Toonflow",
+                                                                        "log":  "F:\\apps\\Toonflow\\logs\\server-20261202-173227.log",
+                                                                        "seconds":  7.5
+                                                                    }
+                                                                ],
+                                                      "port":  3000,
+                                                      "url":  "http://127.0.0.1:3000/",
+                                                      "summary":  "start: port 3000 serving Toonflow (Toonflow)"
+                                                  }
+                                              ],
+                                   "ok":  true,
+                                   "deferred":  [
+
+                                                ],
+                                   "summary":  "toonflow auto -\u003e ok"
+                               }
+               },
+    "logs_tail":  [
+                      "CGMD_EXIT_CODE=0 "
+                  ],
+    "note":  "toonflow: install bun+repo+deps+build, start 3000",
+    "requested_by":  "user",
+    "peer":  "hukeying85-ux/0fuye#arena/7ed6241a-0fuye",
+    "worker":  "DESKTOP-IEUDGS5",
+    "started_at":  "2026-12-02T17:00:55+08:00",
+    "finished_at":  "2026-12-02T17:32:36+08:00",
+    "seconds":  1901.86
+}
