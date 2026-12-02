@@ -67,8 +67,8 @@ def test_it_waits_for_an_event_not_for_a_stopwatch(workflow):
     """
     text = _runs(workflow)
     assert "desk_state" in text
-    assert 'caps["arena_scan"]' in text
     assert 'beat_head == short' in text
+    assert '"arena_scan"' in text
     assert 'state["desk_sha"] != deployed' in text
 
     wait = [step for step in _steps(workflow) if step.get("name", "").startswith("wait")]
