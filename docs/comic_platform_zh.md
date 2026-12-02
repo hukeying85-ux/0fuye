@@ -109,3 +109,37 @@ toonflow survey: bun 1.4.5, repo yes, deps yes, build yes, port 3000 Toonflow, 1
 访问地址：台式机本机 `http://127.0.0.1:3000/`；tailscale 内网 `http://100.84.137.117:3000/`
 （后者需你在自己的设备上验证——我这边不在你的 tailnet 里，不能替你确认）。
 3000 端口无登录鉴权，别往公网放。
+
+## 7. 本地 ComfyUI 已装好（2026-12-02，派单 `20261202T160156-9f03`）
+
+`status: ok`，265.38 s：
+
+| 阶段 | 结果 |
+|---|---|
+| repo | ComfyUI 浅克隆（第一单已下好，本单 `present`） |
+| deps | `pip install -r requirements.txt`，**一次成功**（pypi.org，显式 `--index-url`） |
+| torch | 装完复查 **`2.14.1+cu126, cuda=True`** —— 约束文件把 CUDA 版钉住了，没被换成 CPU 版 |
+| models-config | `extra_model_paths.yaml` 指向 `F:\cgmd\models\ComfyUI\models`（不复制权重） |
+| start | **ComfyUI 0.47.0** 在 8188 上自证（`/system_stats`） |
+| image | `cgmd-test_00001_.png`，**327 877 B，54.3 s**，`v1-5-pruned-emaonly.safetensors` |
+
+产物副本：`media/comfy/local-test-01.png`（回执里 `png_base64` 直接解码，未重编码）。
+
+前三次失败都记在提交信息里，各自对应一个真实缺陷：
+
+1. `20261202T154623-82cc`——pip 没传 `--index-url`，读了 pip.conf 里配的镜像，
+   报 `No matching distribution found for comfyui-frontend-package==1.60.3`，
+   而 pypi.org 明明有 1.60.3；
+2. `20261202T155338-2f9c`——放松版本后遇到 `Expected sha256 … Got …`，
+   即下载被截断（这条链路每连接限速、会重置）；
+3. `20261202T160156-9f03`——改成每个索引先吃缓存、再 `--no-cache-dir` 重试一次，
+   三个索引都失败则退到"只装 API 所需"的 `.cgmd-requirements-api.txt`（本次没用上）。
+
+## 8. 还差最后一段：30 秒校园漫剧
+
+ComfyUI 现在能按提示词出图（上面那张就是），但"漫剧"还需要：
+固定角色 → 8 个镜头 → 中文字幕 → 中文配音 → ffmpeg 合成。
+
+配音走 **piper**（1.8.0，本机 onnxruntime，`zh_CN-huayan-medium` 63 MB 中文音色），
+字幕烧录用 `F:\cgmd\models` 旁边已有的 ffmpeg，全程不碰任何在线服务。
+这一步写成 `render_drama.py` + `drama` kind，接在同一套派单通道上。
