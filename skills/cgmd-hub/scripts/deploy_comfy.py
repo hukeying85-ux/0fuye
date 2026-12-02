@@ -1,0 +1,572 @@
+#!/usr/bin/env python3
+"""Stand up a local ComfyUI on the workstation - no cloud, no API keys.
+
+ComfyUI is the generator Toonflow talks to.  This script installs it, points it
+at the weights already on this box, starts it detached and proves it can render
+by driving its HTTP API for one image.
+
+Contract, the same one the other deploy scripts keep:
+
+* no shell: `git`, this interpreter's `pip` and the server it launches are the
+  only programs started, and every argument is built here.
+* the weights are not copied: an `extra_model_paths.yaml` makes ComfyUI read
+  `F:\\cgmd\\models\\ComfyUI\\models` in place, so a 4 GB checkpoint is not
+  duplicated just to be visible.
+* a listening port is not proof: `/system_stats` must answer as ComfyUI before
+  the receipt says ok, and the image has to come back out of the API before the
+  render stage counts.
+"""
+
+from __future__ import annotations
+
+import argparse
+import base64
+import json
+import os
+import shutil
+import socket
+import subprocess
+import sys
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+import uuid
+from pathlib import Path
+from typing import Any, Dict, List, Optional
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import deploy_models as models                               # noqa: E402
+
+SCHEMA = "cgmd.comfy.v1"
+REPO_URL = "https://github.com/comfyanonymous/ComfyUI.git"
+PORT = 8188
+DEFAULT_APPS = "F:/apps/ComfyUI"
+DEFAULT_WORK = "F:/cgmd/comfy"
+DEFAULT_MODELS = "F:/cgmd/models/ComfyUI/models"
+
+PIP_INDEXES = ["", "https://mirrors.aliyun.com/pypi/simple",
+               "https://mirrors.tuna.tsinghua.edu.cn/pypi/web/simple"]
+
+MARKERS = {"repo": "main.py", "deps": "requirements.txt"}
+
+# a minimal text-to-image graph in ComfyUI's API format: 512x512, 12 steps
+GRAPH = {
+    "4": {"class_type": "CheckpointLoaderSimple",
+          "inputs": {"ckpt_name": "__CKPT__"}},
+    "5": {"class_type": "EmptyLatentImage",
+          "inputs": {"width": "__SIZE__", "height": "__SIZE__", "batch_size": 1}},
+    "6": {"class_type": "CLIPTextEncode",
+          "inputs": {"text": "__PROMPT__", "clip": ["4", 1]}},
+    "7": {"class_type": "CLIPTextEncode",
+          "inputs": {"text": "__NEGATIVE__", "clip": ["4", 1]}},
+    "3": {"class_type": "KSampler",
+          "inputs": {"seed": "__SEED__", "steps": "__STEPS__", "cfg": 7.0,
+                     "sampler_name": "dpmpp_2m", "scheduler": "karras",
+                     "denoise": 1.0, "model": ["4", 0], "positive": ["6", 0],
+                     "negative": ["7", 0], "latent_image": ["5", 0]}},
+    "8": {"class_type": "VAEDecode", "inputs": {"samples": ["3", 0], "vae": ["4", 2]}},
+    "9": {"class_type": "SaveImage",
+          "inputs": {"filename_prefix": "__PREFIX__", "images": ["8", 0]}},
+}
+
+
+class ComfyError(Exception):
+    """A stage failed in a way the next run cannot fix by itself."""
+
+
+# ---------------------------------------------------------------------------
+# helpers
+# ---------------------------------------------------------------------------
+def _run(command: List[str], cwd: Optional[Path] = None, timeout: int = 1800,
+         log=None) -> Dict[str, Any]:
+    if log:
+        log("+ " + " ".join(str(part) for part in command))
+    started = time.time()
+    try:
+        done = subprocess.run([str(part) for part in command], cwd=str(cwd) if cwd else None,
+                              capture_output=True, text=True, timeout=timeout,
+                              errors="replace")
+        code, out, err = done.returncode, done.stdout or "", done.stderr or ""
+    except (OSError, subprocess.SubprocessError) as exc:
+        code, out, err = 1, "", str(exc)
+    if log and code != 0:
+        log("  exit %s: %s" % (code, (err.strip().splitlines() or [""])[-1][:220]))
+    return {"command": [str(part) for part in command], "exit_code": code,
+            "seconds": round(time.time() - started, 1),
+            "stdout_tail": (out.strip().splitlines() or [""])[-6:],
+            "stderr_tail": (err.strip().splitlines() or [""])[-24:]}
+
+
+def port_open(host: str = "127.0.0.1", port: int = PORT, timeout: float = 1.5) -> bool:
+    try:
+        with socket.create_connection((host, port), timeout=timeout):
+            return True
+    except OSError:
+        return False
+
+
+def http_json(path: str, payload: Optional[Dict[str, Any]] = None,
+              timeout: int = 30) -> Dict[str, Any]:
+    url = "http://127.0.0.1:%d%s" % (PORT, path)
+    data = None
+    headers = {"User-Agent": "cgmd-comfy/1"}
+    if payload is not None:
+        data = json.dumps(payload).encode("utf-8")
+        headers["Content-Type"] = "application/json"
+    request = urllib.request.Request(url, data=data, headers=headers,
+                                     method="POST" if data else "GET")
+    with urllib.request.urlopen(request, timeout=timeout) as response:
+        return json.loads(response.read(2_000_000).decode("utf-8", "replace") or "{}")
+
+
+def http_bytes(path: str, timeout: int = 60) -> bytes:
+    request = urllib.request.Request("http://127.0.0.1:%d%s" % (PORT, path),
+                                     headers={"User-Agent": "cgmd-comfy/1"})
+    with urllib.request.urlopen(request, timeout=timeout) as response:
+        return response.read(60_000_000)
+
+
+def probe(timeout: int = 20) -> Dict[str, Any]:
+    """`/system_stats` is ComfyUI's own handshake; anything else is a stranger."""
+    if not port_open():
+        return {"open": False, "is_comfy": False, "evidence": "port %d closed" % PORT}
+    try:
+        stats = http_json("/system_stats", timeout=timeout)
+    except (urllib.error.URLError, OSError, ValueError) as exc:
+        return {"open": True, "is_comfy": False,
+                "evidence": "/system_stats did not answer: %s" % exc}
+    system = stats.get("system") or {}
+    devices = stats.get("devices") or []
+    version = system.get("comfyui_version") or system.get("python_version") or ""
+    return {"open": True, "is_comfy": bool(stats.get("system")),
+            "version": version,
+            "device": (devices[0].get("name") if devices else ""),
+            "vram_total": (devices[0].get("vram_total") if devices else None),
+            "evidence": "ComfyUI %s on %s" % (version or "?", (devices[0].get("name")
+                                                               if devices else "?"))}
+
+
+def expired(deadline: Optional[float]) -> bool:
+    return deadline is not None and time.time() >= deadline
+
+
+def _item(name: str, status: str, **extra) -> Dict[str, Any]:
+    item = {"name": name, "status": status}
+    item.update(extra)
+    return item
+
+
+def state_path(work: Path) -> Path:
+    return work / "comfy-state.json"
+
+
+def load_state(work: Path) -> Dict[str, Any]:
+    try:
+        return json.loads(state_path(work).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+
+
+def save_state(work: Path, state: Dict[str, Any]) -> None:
+    work.mkdir(parents=True, exist_ok=True)
+    state_path(work).write_text(json.dumps(state, indent=1), encoding="utf-8")
+
+
+# ---------------------------------------------------------------------------
+# stages
+# ---------------------------------------------------------------------------
+def ensure_repo(apps: Path, log=None, deadline: Optional[float] = None) -> Dict[str, Any]:
+    repo = apps / "repo"
+    if (repo / MARKERS["repo"]).exists():
+        return _item("repo", "present", path=str(repo))
+    if expired(deadline):
+        return _item("repo", "deferred", reason="no budget left to clone")
+    git = shutil.which("git")
+    if not git:
+        return _item("repo", "failed", errors=["git is not on PATH"])
+    repo.parent.mkdir(parents=True, exist_ok=True)
+    if repo.exists() and not (repo / MARKERS["repo"]).exists():
+        shutil.rmtree(repo, ignore_errors=True)
+    done = _run([git, "clone", "--depth", "1", REPO_URL, str(repo)], timeout=2400, log=log)
+    if done["exit_code"] != 0 or not (repo / MARKERS["repo"]).exists():
+        return _item("repo", "failed", path=str(repo),
+                     errors=done["stderr_tail"][-3:] or ["no main.py after clone"])
+    return _item("repo", "downloaded", path=str(repo), seconds=done["seconds"])
+
+
+def torch_pins(work: Path) -> Path:
+    """Pin the torch this box already has, so pip cannot swap CUDA for the CPU build.
+
+    ComfyUI's requirements list torch.  Without a constraint, pip is free to
+    replace 2.14.1+cu126 with the CPU wheel that pypi.org serves, and every video
+    render on this machine would then fall back to the CPU without a word.
+    """
+    from importlib.metadata import version
+    lines = ["# written by deploy_comfy.py - the CUDA torch on this box stays put"]
+    for name in ("torch", "torchvision", "torchaudio"):
+        try:
+            lines.append("%s==%s" % (name, version(name)))
+        except Exception:                            # noqa: BLE001 - not installed
+            continue
+    work.mkdir(parents=True, exist_ok=True)
+    path = work / "torch-constraints.txt"
+    path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    return path
+
+
+def torch_report() -> Dict[str, Any]:
+    done = _run([sys.executable, "-c",
+                 "import torch,json;print(json.dumps({'version':torch.__version__,"
+                 "'cuda':bool(torch.cuda.is_available())}))"], timeout=180)
+    for line in reversed(done["stdout_tail"]):
+        try:
+            payload = json.loads(line)
+        except ValueError:
+            continue
+        if isinstance(payload, dict):
+            return payload
+    return {"version": None, "cuda": False, "error": (done["stderr_tail"] or [""])[-1][:200]}
+
+
+def ensure_deps(repo: Path, work: Path, log=None,
+                deadline: Optional[float] = None) -> Dict[str, Any]:
+    marker = repo / ".cgmd-deps-ok"
+    if marker.exists():
+        return _item("deps", "present", path=str(marker))
+    if expired(deadline):
+        return _item("deps", "deferred", reason="no budget left for pip")
+    before = torch_report()
+    pin = torch_pins(work)
+    errors: List[str] = []
+    for index in PIP_INDEXES:
+        command = [sys.executable, "-m", "pip", "install", "--disable-pip-version-check",
+                   "--no-input", "-r", "requirements.txt", "-c", str(pin)]
+        if index:
+            command += ["--index-url", index]
+        done = _run(command, cwd=repo,
+                    timeout=max(240, int((deadline - time.time()) if deadline else 3600)),
+                    log=log)
+        if done["exit_code"] != 0:
+            errors.append("%s: %s" % (index or "pypi.org",
+                                      (done["stderr_tail"] or [""])[-1][:160]))
+            continue
+        after = torch_report()
+        item = _item("deps", "downloaded", index=index or "pypi.org",
+                     seconds=done["seconds"], torch_before=before, torch_after=after)
+        if before.get("cuda") and not after.get("cuda"):
+            # no marker: the next run must try again, and nothing may claim this
+            # box still renders on the GPU
+            item["status"] = "failed"
+            item["errors"] = ["pip replaced the CUDA torch with %s (cuda=False was %s)"
+                              % (after.get("version"), before.get("version"))]
+            return item
+        marker.write_text(time.strftime("%Y-%m-%dT%H:%M:%S"), encoding="utf-8")
+        return item
+    return _item("deps", "failed", errors=errors)
+
+
+def write_model_paths(repo: Path, models_root: Path, log=None) -> Dict[str, Any]:
+    """Make the weights on this box visible without copying a byte."""
+    config = repo / "extra_model_paths.yaml"
+    if not models_root.exists():
+        return _item("models-config", "failed",
+                     errors=["%s does not exist" % models_root])
+    text = ("# written by skills/cgmd-hub/scripts/deploy_comfy.py\n"
+            "cgmd:\n"
+            "    base_path: %s\n"
+            "    checkpoints: checkpoints\n"
+            "    vae: vae\n"
+            "    loras: loras\n"
+            "    animatediff_models: animatediff_models\n"
+            % models_root.as_posix())
+    previous = config.read_text(encoding="utf-8") if config.exists() else ""
+    if previous != text:
+        config.write_text(text, encoding="utf-8")
+        if log:
+            log("wrote %s -> %s" % (config, models_root))
+    checkpoints = sorted(path.name for path in (models_root / "checkpoints").glob("*")
+                         if path.suffix.lower() in (".safetensors", ".ckpt"))
+    return _item("models-config", "present", path=str(config),
+                 checkpoints=checkpoints)
+
+
+def start_server(apps: Path, work: Path, log=None, wait: int = 240) -> Dict[str, Any]:
+    """Start ComfyUI detached and wait for its own API to answer."""
+    repo = apps / "repo"
+    log_path = apps / "logs" / ("comfy-%s.log" % time.strftime("%Y%m%d-%H%M%S"))
+    log_path.parent.mkdir(parents=True, exist_ok=True)
+    if port_open():
+        found = probe()
+        if found["is_comfy"]:
+            return _item("server", "present", port=PORT, version=found.get("version"),
+                         pid=load_state(work).get("pid") or 0)
+        return _item("server", "failed", port=PORT, probe=found,
+                     errors=["port %d is taken by something that is not ComfyUI: %s"
+                             % (PORT, found["evidence"])])
+    if not (repo / MARKERS["repo"]).exists():
+        return _item("server", "failed", errors=["ComfyUI is not cloned yet"])
+    handle = open(log_path, "ab")
+    flags = 0
+    if os.name == "nt":
+        flags = 0x00000008 | 0x00000200 | 0x08000000
+    command = [sys.executable, "main.py", "--listen", "127.0.0.1", "--port", str(PORT),
+               "--disable-auto-launch"]
+    try:
+        process = subprocess.Popen(command, cwd=str(repo), stdout=handle,
+                                   stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL,
+                                   creationflags=flags, start_new_session=(os.name != "nt"),
+                                   close_fds=True)
+    except OSError as exc:
+        return _item("server", "failed", errors=["%s: %s" % (type(exc).__name__, exc)])
+    state = load_state(work)
+    state.update(pid=process.pid, log=str(log_path),
+                 started=time.strftime("%Y-%m-%dT%H:%M:%S"))
+    save_state(work, state)
+    if log:
+        log("started ComfyUI as pid %d, log %s" % (process.pid, log_path))
+    deadline = time.time() + wait
+    found: Dict[str, Any] = {}
+    while time.time() < deadline:
+        time.sleep(4)
+        found = probe()
+        if found["is_comfy"]:
+            return _item("server", "downloaded", port=PORT, pid=process.pid,
+                         version=found.get("version"), log=str(log_path),
+                         device=found.get("device"))
+        if process.poll() is not None:
+            tail = (log_path.read_text(encoding="utf-8", errors="replace").splitlines())[-8:]
+            return _item("server", "failed", pid=process.pid, log=str(log_path),
+                         errors=["the server exited early"] + tail)
+    return _item("server", "deferred", port=PORT, pid=process.pid, log=str(log_path),
+                 reason="ComfyUI is still loading; the next run probes again")
+
+
+def first_checkpoint(models_root: Path, prefer: str = "") -> str:
+    folder = models_root / "checkpoints"
+    names = sorted(path.name for path in folder.glob("*")
+                   if path.suffix.lower() in (".safetensors", ".ckpt"))
+    if not names:
+        return ""
+    if prefer:
+        for name in names:
+            if prefer.lower() in name.lower():
+                return name
+    anime = [name for name in names
+             if any(word in name.lower() for word in ("anime", "counterfeit", "meina",
+                                                      "anything", "mix", "toon"))]
+    return (anime or names)[0]
+
+
+def render_image(prompt: str, negative: str = "", size: int = 512, steps: int = 12,
+                 seed: int = 42, ckpt: str = "", outdir: Path = Path("."),
+                 prefix: str = "cgmd-test", timeout: int = 600,
+                 log=None) -> Dict[str, Any]:
+    """Push one graph through the API and bring the pixels back."""
+    found = probe()
+    if not found["is_comfy"]:
+        raise ComfyError("ComfyUI is not answering: " + str(found.get("evidence")))
+    if not ckpt:
+        raise ComfyError("no checkpoint is visible to ComfyUI")
+    graph = json.loads(json.dumps(GRAPH).replace("__CKPT__", ckpt))
+    graph["5"]["inputs"]["width"] = int(size)
+    graph["5"]["inputs"]["height"] = int(size)
+    graph["6"]["inputs"]["text"] = prompt
+    graph["7"]["inputs"]["text"] = negative or ("blurry, low quality, watermark, text, "
+                                                "extra fingers, deformed")
+    graph["3"]["inputs"]["seed"] = int(seed)
+    graph["3"]["inputs"]["steps"] = int(steps)
+    graph["9"]["inputs"]["filename_prefix"] = prefix
+    started = time.time()
+    queued = http_json("/prompt", {"prompt": graph, "client_id": uuid.uuid4().hex})
+    prompt_id = queued.get("prompt_id")
+    if not prompt_id:
+        raise ComfyError("ComfyUI refused the graph: %s" % json.dumps(queued)[:400])
+    deadline = time.time() + timeout
+    entry: Dict[str, Any] = {}
+    while time.time() < deadline:
+        time.sleep(2)
+        history = http_json("/history/%s" % prompt_id)
+        entry = history.get(prompt_id) or {}
+        if entry.get("outputs"):
+            break
+        status = (entry.get("status") or {})
+        if status.get("status_str") == "error":
+            raise ComfyError("ComfyUI reported an error: %s"
+                             % json.dumps(status.get("messages"))[:600])
+    images = ((entry.get("outputs") or {}).get("9") or {}).get("images") or []
+    if not images:
+        raise ComfyError("no image came back within %d s" % timeout)
+    image = images[0]
+    query = "/view?filename=%s&subfolder=%s&type=%s" % (
+        urllib.parse.quote(image["filename"]),
+        urllib.parse.quote(image.get("subfolder", "")),
+        urllib.parse.quote(image.get("type", "output")))
+    raw = http_bytes(query)
+    outdir.mkdir(parents=True, exist_ok=True)
+    target = outdir / image["filename"]
+    target.write_bytes(raw)
+    if log:
+        log("rendered %s (%d bytes in %.1f s)" % (target.name, len(raw), time.time() - started))
+    return {"action": "image", "ok": True, "path": str(target), "bytes": len(raw),
+            "checkpoint": ckpt, "size": size, "steps": steps, "seed": seed,
+            "seconds": round(time.time() - started, 1),
+            "prompt": prompt, "prompt_id": prompt_id,
+            "png_base64": base64.b64encode(raw).decode("ascii") if len(raw) <= 2_500_000 else "",
+            "summary": "image: %s, %d bytes, %.1f s (%s)" % (target.name, len(raw),
+                                                            time.time() - started, ckpt)}
+
+
+# ---------------------------------------------------------------------------
+# actions
+# ---------------------------------------------------------------------------
+def survey(apps: Path, work: Path, models_root: Path) -> Dict[str, Any]:
+    repo = apps / "repo"
+    found = probe()
+    facts = {
+        "repo": (repo / MARKERS["repo"]).exists(),
+        "deps": (repo / ".cgmd-deps-ok").exists(),
+        "models_config": (repo / "extra_model_paths.yaml").exists(),
+        "checkpoints": sorted(path.name for path in (models_root / "checkpoints").glob("*")
+                              if path.suffix.lower() in (".safetensors", ".ckpt"))
+        if (models_root / "checkpoints").exists() else [],
+        "port_open": found["open"], "comfy": found,
+        "free_gb": (lambda free: round(free / 1e9, 1) if free else None)(
+            models.free_bytes(apps)),
+    }
+    bits = ["repo " + ("yes" if facts["repo"] else "no"),
+            "deps " + ("yes" if facts["deps"] else "no"),
+            "models " + str(len(facts["checkpoints"])),
+            ("port %d %s" % (PORT, facts["comfy"]["evidence"])) if facts["port_open"]
+            else ("port %d closed" % PORT)]
+    if facts["free_gb"] is not None:
+        bits.append("%.1f GB free" % facts["free_gb"])
+    return {"schema": SCHEMA, "action": "survey", "apps": str(apps), "work": str(work),
+            "models_root": str(models_root), "facts": facts, "ok": True,
+            "summary": "comfy survey: " + ", ".join(bits)}
+
+
+def install(apps: Path, work: Path, models_root: Path, deadline: Optional[float] = None,
+            log=None) -> Dict[str, Any]:
+    items = [ensure_repo(apps, log=log, deadline=deadline)]
+    if items[-1]["status"] in ("failed", "deferred"):
+        return _install_receipt(apps, items)
+    items.append(ensure_deps(apps / "repo", work, log=log, deadline=deadline))
+    if items[-1]["status"] in ("failed", "deferred"):
+        return _install_receipt(apps, items)
+    items.append(write_model_paths(apps / "repo", models_root, log=log))
+    return _install_receipt(apps, items)
+
+
+def _install_receipt(apps: Path, items: List[Dict[str, Any]]) -> Dict[str, Any]:
+    waiting = [item["name"] for item in items if item["status"] == "deferred"]
+    ready = [item["name"] for item in items if item["status"] in ("present", "downloaded")]
+    failed = [item["name"] for item in items if item["status"] == "failed"]
+    text = "install: %d/%d step(s) ready" % (len(ready), len(items))
+    if waiting:
+        text += "; waiting for the next run: " + ", ".join(waiting)
+    if failed:
+        text += "; failed: " + ", ".join(failed)
+    return {"schema": SCHEMA, "action": "install", "apps": str(apps), "items": items,
+            "ok": not failed, "deferred": waiting, "ready": ready, "summary": text}
+
+
+def start(apps: Path, work: Path, log=None) -> Dict[str, Any]:
+    if not (apps / "repo" / MARKERS["repo"]).exists():
+        raise ComfyError("ComfyUI is not cloned (run the install action first)")
+    item = start_server(apps, work, log=log)
+    ok = item["status"] in ("present", "downloaded")
+    text = "start: port %d %s" % (PORT, "serving ComfyUI" if ok else item["status"])
+    if item.get("version"):
+        text += " (%s)" % item["version"]
+    return {"schema": SCHEMA, "action": "start", "apps": str(apps), "ok": ok,
+            "items": [item], "port": PORT, "summary": text}
+
+
+def summarise(receipt: Dict[str, Any]) -> str:
+    return str(receipt.get("summary") or "")
+
+
+def main(argv: Optional[List[str]] = None) -> int:
+    parser = argparse.ArgumentParser(description="install, start and drive a local ComfyUI")
+    parser.add_argument("--action", default="auto",
+                        choices=["auto", "survey", "install", "start", "image"])
+    parser.add_argument("--apps", default="")
+    parser.add_argument("--work", default="")
+    parser.add_argument("--models", default="")
+    parser.add_argument("--prompt", default="anime style, a high school girl by the window, "
+                                           "cel shading, soft light, detailed background")
+    parser.add_argument("--negative", default="")
+    parser.add_argument("--size", type=int, default=512)
+    parser.add_argument("--steps", type=int, default=12)
+    parser.add_argument("--seed", type=int, default=42)
+    parser.add_argument("--checkpoint", default="")
+    parser.add_argument("--out", default="")
+    parser.add_argument("--outdir", default="")
+    parser.add_argument("--deadline-seconds", type=float, default=0)
+    parser.add_argument("--quiet", action="store_true")
+    args = parser.parse_args(argv)
+
+    def log(message: str) -> None:
+        if not args.quiet:
+            sys.stderr.write(message + "\n")
+
+    apps = Path(args.apps or os.environ.get("CGMD_COMFY_APPS", DEFAULT_APPS))
+    work = Path(args.work or os.environ.get("CGMD_COMFY_WORK", DEFAULT_WORK))
+    models_root = Path(args.models or os.environ.get("CGMD_MODELS_ROOT", DEFAULT_MODELS))
+    deadline = (time.time() + args.deadline_seconds) if args.deadline_seconds else None
+    receipt: Dict[str, Any] = {"schema": SCHEMA, "action": args.action, "apps": str(apps),
+                               "work": str(work), "stages": []}
+    try:
+        if args.action in ("auto", "survey"):
+            receipt["stages"].append(survey(apps, work, models_root))
+        if args.action in ("auto", "install"):
+            receipt["stages"].append(install(apps, work, models_root, deadline=deadline, log=log))
+        if args.action == "auto":
+            last = receipt["stages"][-1]
+            receipt["ok"] = bool(last.get("ok"))
+            receipt["deferred"] = last.get("deferred") or []
+            if receipt["ok"] and not receipt["deferred"]:
+                receipt["stages"].append(start(apps, work, log=log))
+                receipt["ok"] = bool(receipt["stages"][-1].get("ok"))
+                if receipt["ok"]:
+                    receipt["stages"].append(_image_stage(apps, args, models_root, log))
+                    receipt["ok"] = bool(receipt["stages"][-1].get("ok"))
+        elif args.action == "install":
+            receipt = dict(receipt["stages"][-1], stages=receipt["stages"])
+        elif args.action == "start":
+            receipt = dict(start(apps, work, log=log), stages=receipt["stages"])
+        elif args.action == "image":
+            receipt = dict(_image_stage(apps, args, models_root, log), stages=receipt["stages"])
+    except Exception as exc:                             # noqa: BLE001 - any crash
+        error = str(exc) if isinstance(exc, ComfyError) \
+            else "%s: %s" % (type(exc).__name__, exc)
+        receipt = {"schema": SCHEMA, "action": args.action, "apps": str(apps),
+                   "work": str(work), "stages": receipt.get("stages", []), "ok": False,
+                   "error": error,
+                   "summary": "comfy %s -> fail: %s" % (args.action, error)}
+        if args.out:
+            Path(args.out).write_text(json.dumps(receipt, indent=1), encoding="utf-8")
+        log(receipt["summary"])
+        return 1
+    receipt.setdefault("ok", True)
+    receipt.setdefault("summary", "comfy %s -> ok" % args.action)
+    text = json.dumps(receipt, indent=1)
+    if args.out:
+        Path(args.out).write_text(text, encoding="utf-8")
+    else:
+        sys.stdout.write(text + "\n")
+    log(receipt["summary"])
+    return 0 if receipt.get("ok") else 1
+
+
+def _image_stage(apps: Path, args, models_root: Path, log) -> Dict[str, Any]:
+    outdir = Path(args.outdir) if args.outdir else apps / "preview"
+    ckpt = args.checkpoint or first_checkpoint(models_root)
+    return render_image(args.prompt, negative=args.negative, size=args.size,
+                        steps=args.steps, seed=args.seed, ckpt=ckpt, outdir=outdir,
+                        timeout=900, log=log)
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -1313,6 +1313,106 @@ function Invoke-JobToonflow {
     }
 }
 
+function Invoke-JobComfy {
+    # A local ComfyUI is the generator Toonflow draws from, so this kind exists
+    # to stand one up without a cloud account.  Same contract as the others:
+    # NOT a shell - the only program it may start is deploy_comfy.py from this
+    # repository, every number and string is clamped first, and the weights stay
+    # where they already are (models_root) instead of being copied into apps.
+    param($JobArgs)
+    $action = [string](Get-Property $JobArgs 'action' 'auto')
+    $known = @('auto', 'survey', 'install', 'start', 'image')
+    if ($known -notcontains $action) {
+        return [ordered]@{ status = 'unsupported'
+                           summary = ('comfy: unknown action "' + $action + '" (auto|survey|install|start|image)') }
+    }
+    $scriptFile = Join-Path (Join-Path $RepoPath 'skills\cgmd-hub\scripts') 'deploy_comfy.py'
+    if (-not (Test-Path -LiteralPath $scriptFile)) {
+        return [ordered]@{ status = 'unsupported'; summary = ('comfy: missing ' + $scriptFile) }
+    }
+    $python = Get-ComicPython
+    if (-not $python) {
+        return [ordered]@{ status = 'unsupported'
+                           summary = 'comfy: no native Python >= 3.8 (tried py -3, python, python3)' }
+    }
+    $runRoot = Get-CgmdRoot -Name 'run_root' -Default 'F:\cgmd\runs'
+    $modelRoot = [string](Get-Property $JobArgs 'model_root' '')
+    if (-not $modelRoot) { $modelRoot = Join-Path (Split-Path -Parent $runRoot) 'models\ComfyUI\models' }
+    $appsRoot = [string](Get-Property $JobArgs 'apps_root' '')
+    if (-not $appsRoot) { $appsRoot = 'F:\apps\ComfyUI' }
+    $workRoot = Join-Path (Split-Path -Parent $runRoot) 'comfy'
+    foreach ($dirPath in @($appsRoot, $workRoot, $modelRoot)) {
+        if ($dirPath -notmatch '^[A-Za-z]:\\[A-Za-z0-9_ .:\\-]*$') {
+            return [ordered]@{ status = 'unsupported'; summary = ('comfy: invalid path ' + $dirPath) }
+        }
+    }
+    $stamp = Get-Date -Format 'yyyyMMdd-HHmmss'
+    $rundir = Join-Path $runRoot ('comfy-' + $stamp)
+    foreach ($dir in @($rundir, $workRoot, $appsRoot)) {
+        if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }
+    }
+    $prompt = [string](Get-Property $JobArgs 'prompt' 'anime style, a high school girl by the window, cel shading, soft light')
+    $prompt = ($prompt -replace '[\r\n"]', ' ').Trim()
+    if ($prompt.Length -gt 400) { $prompt = $prompt.Substring(0, 400) }
+    $negative = [string](Get-Property $JobArgs 'negative' '')
+    $negative = ($negative -replace '[\r\n"]', ' ').Trim()
+    if ($negative.Length -gt 300) { $negative = $negative.Substring(0, 300) }
+    $size = [int](Get-Property $JobArgs 'size' 512)
+    $steps = [int](Get-Property $JobArgs 'steps' 12)
+    $seed = [int](Get-Property $JobArgs 'seed' 42)
+    $size = [math]::Max(384, [math]::Min(768, $size))
+    $steps = [math]::Max(4, [math]::Min(30, $steps))
+    $seed = [math]::Max(0, [math]::Min(2147483647, $seed))
+    $budget = [int](Get-Property $JobArgs 'timeout_s' $MaxJobSeconds)
+    $budget = [math]::Max(300, [math]::Min($MaxJobSeconds, $budget))
+    $receiptFile = Join-Path $rundir 'comfy-receipt.json'
+    $logFile = Join-Path $rundir 'comfy.log'
+    $watch = [System.Diagnostics.Stopwatch]::StartNew()
+    $quote = '"'
+    $soft = [int][math]::Max(60, $budget - $watch.Elapsed.TotalSeconds - 90)
+    $limit = [int][math]::Max(120, $budget - $watch.Elapsed.TotalSeconds - 30)
+    $line = $python + ' ' + $quote + $scriptFile + $quote + ' --action ' + $action
+    $line += ' --apps ' + $quote + $appsRoot + $quote + ' --work ' + $quote + $workRoot + $quote
+    $line += ' --models ' + $quote + $modelRoot + $quote
+    $line += ' --deadline-seconds ' + [string]$soft
+    $line += ' --size ' + [string]$size + ' --steps ' + [string]$steps + ' --seed ' + [string]$seed
+    $line += ' --prompt ' + $quote + $prompt + $quote
+    $line += ' --outdir ' + $quote + (Join-Path $rundir 'preview') + $quote
+    if ($negative) { $line += ' --negative ' + $quote + $negative + $quote }
+    $line += ' --out ' + $quote + $receiptFile + $quote + ' --quiet'
+    $step = Invoke-ComicStep -Name ('comfy-' + $action) -CommandLine $line -Log $logFile -Limit $limit -ReceiptFile $receiptFile -WorkingDirectory $rundir
+    $watch.Stop()
+    $status = [string]$step['status']
+    $receipt = $step['receipt']
+    $text = 'comfy ' + $action + ' exit ' + [string]$step['exit_code']
+    $carried = [string](Get-Property $receipt 'summary' '')
+    if ($carried) { $text = $carried }
+    $waiting = @(Get-Property $receipt 'deferred' @())
+    if ($waiting.Count -gt 0) { $status = 'ok' }
+    return [ordered]@{
+        status    = $status
+        summary   = ('comfy ' + $action + ' -> ' + $status + ': ' + $text)
+        detail    = [ordered]@{
+            action    = $action
+            status    = $status
+            python    = $python
+            rundir    = $rundir
+            apps_root = $appsRoot
+            model_root = $modelRoot
+            work      = $workRoot
+            prompt    = $prompt
+            size      = $size
+            steps     = $steps
+            seed      = $seed
+            seconds   = [math]::Round($watch.Elapsed.TotalSeconds, 1)
+            budget_s  = $budget
+            command   = $line
+            receipt   = $receipt
+        }
+        logs_tail = @(Get-Tail -Path $logFile -Count 40)
+    }
+}
+
 function Invoke-JobPipeline {
     # The whole Martini 3 chain (structure -> martinize2 -> insane -> topology ->
     # EM -> eq -> production -> analysis) executed by the NATIVE Windows python
@@ -1873,6 +1973,7 @@ function Invoke-Job {
         'comic'     { return Invoke-JobComic -JobArgs $jobArgs }
         'video'     { return Invoke-JobVideo -JobArgs $jobArgs }
         'toonflow'  { return Invoke-JobToonflow -JobArgs $jobArgs }
+        'comfy'     { return Invoke-JobComfy -JobArgs $jobArgs }
         'files'     { return Invoke-JobFiles -JobArgs $jobArgs }
         default     { return [ordered]@{ status = 'unsupported'; summary = ('unknown kind: ' + $kind) } }
     }

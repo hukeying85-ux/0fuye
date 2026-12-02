@@ -1,0 +1,361 @@
+#!/usr/bin/env python3
+"""The comfy job: local install, no cloud, and a CUDA torch that must survive pip."""
+
+import importlib.util
+import json
+import pathlib
+import sys
+
+import pytest
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+SCRIPTS = ROOT / "skills" / "cgmd-hub" / "scripts"
+
+
+def _load(name):
+    if name in sys.modules:
+        return sys.modules[name]
+    spec = importlib.util.spec_from_file_location(name, SCRIPTS / (name + ".py"))
+    module = importlib.util.module_from_spec(spec)
+    sys.modules[name] = module
+    spec.loader.exec_module(module)
+    return module
+
+
+models = _load("deploy_models")
+comfy = _load("deploy_comfy")
+
+
+class _Response:
+    def __init__(self, payload=b"", status=200):
+        self._payload = payload if isinstance(payload, bytes) else json.dumps(payload).encode()
+        self.status = status
+
+    def read(self, size=-1):
+        return self._payload
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *exc):
+        return False
+
+
+def _repo(apps, deps=False):
+    repo = apps / "repo"
+    repo.mkdir(parents=True, exist_ok=True)
+    (repo / "main.py").write_text("#", encoding="utf-8")
+    (repo / "requirements.txt").write_text("torch\n", encoding="utf-8")
+    if deps:
+        (repo / ".cgmd-deps-ok").write_text("ok", encoding="utf-8")
+    return repo
+
+
+# ---------------------------------------------------------------------------
+# install
+# ---------------------------------------------------------------------------
+def test_an_existing_clone_is_left_alone(monkeypatch, tmp_path):
+    apps = tmp_path / "apps"
+    _repo(apps)
+    monkeypatch.setattr(comfy, "_run", lambda *a, **k: pytest.fail("no git"))
+    assert comfy.ensure_repo(apps)["status"] == "present"
+
+
+def test_pip_is_pinned_to_the_torch_this_box_already_has(monkeypatch, tmp_path):
+    repo = _repo(tmp_path / "apps")
+    work = tmp_path / "work"
+    seen = {}
+
+    def fake_run(cmd, **kwargs):
+        seen["cmd"] = [str(part) for part in cmd]
+        return {"exit_code": 0, "seconds": 1.0, "stdout_tail": [""], "stderr_tail": [""]}
+
+    pins = work / "torch-constraints.txt"
+    work.mkdir(parents=True)
+    pins.write_text("torch==2.14.1+cu126\n", encoding="utf-8")
+    monkeypatch.setattr(comfy, "_run", fake_run)
+    monkeypatch.setattr(comfy, "torch_pins", lambda work: pins)
+    monkeypatch.setattr(comfy, "torch_report",
+                        lambda: {"version": "2.14.1+cu126", "cuda": True})
+    item = comfy.ensure_deps(repo, work)
+    assert item["status"] == "downloaded"
+    assert "-c" in seen["cmd"] and str(pins) in seen["cmd"]
+
+
+def test_a_pip_that_loses_cuda_is_a_failure_not_a_quiet_downgrade(monkeypatch, tmp_path):
+    repo = _repo(tmp_path / "apps")
+    work = tmp_path / "work"
+    work.mkdir(parents=True)
+    monkeypatch.setattr(comfy, "torch_pins", lambda work: work / "pins.txt")
+    monkeypatch.setattr(comfy, "_run", lambda cmd, **k: {"exit_code": 0, "seconds": 1.0,
+                                                         "stdout_tail": [""],
+                                                         "stderr_tail": [""]})
+    reports = iter([{"version": "2.14.1+cu126", "cuda": True},
+                    {"version": "2.14.1", "cuda": False}])
+    monkeypatch.setattr(comfy, "torch_report", lambda: next(reports))
+    item = comfy.ensure_deps(repo, work)
+    assert item["status"] == "failed"
+    assert "cuda=False" in item["errors"][0]
+    assert not (repo / ".cgmd-deps-ok").exists()
+
+
+def test_the_pin_file_names_the_torch_family(tmp_path):
+    pins = comfy.torch_pins(tmp_path)
+    text = pins.read_text(encoding="utf-8")
+    assert "the CUDA torch on this box stays put" in text
+    # in this sandbox torch may be absent; when it is there it must be pinned
+    if comfy.torch_report().get("version"):
+        assert "torch==" in text
+
+
+def test_pip_walks_past_a_mirror_that_fails(monkeypatch, tmp_path):
+    repo = _repo(tmp_path / "apps")
+    work = tmp_path / "work"
+    work.mkdir(parents=True)
+    seen = []
+
+    def fake_run(cmd, **kwargs):
+        seen.append([str(part) for part in cmd])
+        code = 1 if len(seen) == 1 else 0
+        return {"exit_code": code, "seconds": 1.0, "stdout_tail": [""],
+                "stderr_tail": ["ERROR: nothing here"]}
+
+    monkeypatch.setattr(comfy, "_run", fake_run)
+    monkeypatch.setattr(comfy, "torch_pins", lambda work: work / "pins.txt")
+    monkeypatch.setattr(comfy, "torch_report", lambda: {"version": None, "cuda": False})
+    item = comfy.ensure_deps(repo, work)
+    assert item["status"] == "downloaded"
+    assert item["index"] == "https://mirrors.aliyun.com/pypi/simple"
+    assert len(seen) == 2
+
+
+# ---------------------------------------------------------------------------
+# models
+# ---------------------------------------------------------------------------
+def test_the_weights_are_pointed_at_not_copied(tmp_path):
+    repo = _repo(tmp_path / "apps")
+    models_root = tmp_path / "models"
+    (models_root / "checkpoints").mkdir(parents=True)
+    (models_root / "checkpoints" / "anime-mix.safetensors").write_bytes(b"x")
+    item = comfy.write_model_paths(repo, models_root)
+    assert item["status"] == "present"
+    assert item["checkpoints"] == ["anime-mix.safetensors"]
+    text = (repo / "extra_model_paths.yaml").read_text(encoding="utf-8")
+    assert models_root.as_posix() in text
+    assert "checkpoints: checkpoints" in text
+    # nothing was copied next to the repo
+    assert not (repo / "models").exists()
+
+
+def test_a_missing_model_root_is_reported_not_guessed(tmp_path):
+    repo = _repo(tmp_path / "apps")
+    item = comfy.write_model_paths(repo, tmp_path / "nope")
+    assert item["status"] == "failed"
+    assert "does not exist" in item["errors"][0]
+
+
+def test_an_anime_checkpoint_is_preferred_when_one_is_there(tmp_path):
+    folder = tmp_path / "checkpoints"
+    folder.mkdir()
+    for name in ("v1-5-pruned-emaonly.safetensors", "Counterfeit-V3.safetensors"):
+        (folder / name).write_bytes(b"x")
+    assert comfy.first_checkpoint(tmp_path) == "Counterfeit-V3.safetensors"
+
+
+def test_the_checkpoint_list_survives_a_missing_folder(tmp_path):
+    assert comfy.first_checkpoint(tmp_path) == ""
+
+
+# ---------------------------------------------------------------------------
+# the port and the API
+# ---------------------------------------------------------------------------
+def test_system_stats_is_what_proves_comfy(monkeypatch):
+    monkeypatch.setattr(comfy, "port_open", lambda *a, **k: True)
+    monkeypatch.setattr(comfy, "http_json", lambda path, payload=None, timeout=30: {
+        "system": {"comfyui_version": "0.3.60"},
+        "devices": [{"name": "cuda:0 NVIDIA GeForce RTX A4000", "vram_total": 17_000}]})
+    found = comfy.probe()
+    assert found["is_comfy"] is True
+    assert found["version"] == "0.3.60"
+    assert "A4000" in found["device"]
+
+
+def test_a_foreign_server_on_the_port_is_not_comfy(monkeypatch):
+    monkeypatch.setattr(comfy, "port_open", lambda *a, **k: True)
+
+    def boom(path, payload=None, timeout=30):
+        raise comfy.urllib.error.URLError("not json")
+
+    monkeypatch.setattr(comfy, "http_json", boom)
+    found = comfy.probe()
+    assert found["is_comfy"] is False
+    assert "did not answer" in found["evidence"]
+
+
+def test_a_closed_port_is_simply_closed(monkeypatch):
+    monkeypatch.setattr(comfy, "port_open", lambda *a, **k: False)
+    found = comfy.probe()
+    assert found == {"open": False, "is_comfy": False,
+                     "evidence": "port 8188 closed"}
+
+
+def test_the_server_is_started_detached_with_its_pid_remembered(monkeypatch, tmp_path):
+    apps = tmp_path / "apps"
+    _repo(apps, deps=True)
+    work = tmp_path / "work"
+    started = {}
+
+    class FakeProcess:
+        pid = 777
+
+        def poll(self):
+            return None
+
+    def fake_popen(cmd, **kwargs):
+        started["cmd"] = [str(part) for part in cmd]
+        started["kwargs"] = kwargs
+        return FakeProcess()
+
+    monkeypatch.setattr(comfy, "port_open", lambda *a, **k: False)
+    monkeypatch.setattr(comfy.subprocess, "Popen", fake_popen)
+    monkeypatch.setattr(comfy, "probe", lambda *a, **k: {"is_comfy": False})
+    monkeypatch.setattr(comfy.time, "sleep", lambda seconds: None)
+    ticks = iter(range(0, 900, 5))
+    monkeypatch.setattr(comfy.time, "time", lambda: float(next(ticks)))
+    item = comfy.start_server(apps, work, wait=8)
+    assert started["cmd"][1:] == ["main.py", "--listen", "127.0.0.1", "--port", "8188",
+                                 "--disable-auto-launch"]
+    assert "--disable-auto-launch" in started["cmd"]
+    assert started["kwargs"]["cwd"] == str(apps / "repo")
+    assert item["pid"] == 777
+    assert json.loads((work / "comfy-state.json").read_text())["pid"] == 777
+
+
+def test_a_port_already_serving_comfy_is_adopted(monkeypatch, tmp_path):
+    apps = tmp_path / "apps"
+    _repo(apps)
+    monkeypatch.setattr(comfy, "port_open", lambda *a, **k: True)
+    monkeypatch.setattr(comfy, "probe", lambda *a, **k: {"is_comfy": True,
+                                                         "version": "0.3.60",
+                                                         "device": "A4000"})
+    item = comfy.start_server(apps, tmp_path / "work")
+    assert item["status"] == "present"
+    assert item["version"] == "0.3.60"
+
+
+# ---------------------------------------------------------------------------
+# one image through the API
+# ---------------------------------------------------------------------------
+def _api(monkeypatch, images=("cgmd-test_00001_.png",)):
+    calls = {"queued": None, "history": 0}
+
+    def fake_json(path, payload=None, timeout=30):
+        if path == "/system_stats":
+            return {"system": {"comfyui_version": "0.3.60"}, "devices": [{"name": "A4000"}]}
+        if path == "/prompt":
+            calls["queued"] = payload
+            return {"prompt_id": "abc"}
+        if path.startswith("/history/"):
+            calls["history"] += 1
+            return {"abc": {"outputs": {"9": {"images": [
+                {"filename": name, "subfolder": "", "type": "output"} for name in images]}}}}
+        raise AssertionError(path)
+
+    monkeypatch.setattr(comfy, "http_json", fake_json)
+    monkeypatch.setattr(comfy, "http_bytes", lambda query, timeout=60: b"\x89PNG fake")
+    monkeypatch.setattr(comfy, "probe", lambda *a, **k: {"is_comfy": True,
+                                                         "evidence": "ok"})
+    monkeypatch.setattr(comfy.time, "sleep", lambda seconds: None)
+    return calls
+
+
+def test_the_graph_it_sends_is_a_plain_sd_graph(monkeypatch, tmp_path):
+    calls = _api(monkeypatch)
+    receipt = comfy.render_image("anime schoolgirl", ckpt="anime.safetensors",
+                                 size=512, steps=10, seed=7,
+                                 outdir=tmp_path / "out")
+    graph = calls["queued"]["prompt"]
+    assert graph["4"]["inputs"]["ckpt_name"] == "anime.safetensors"
+    assert graph["3"]["inputs"]["steps"] == 10
+    assert graph["3"]["inputs"]["seed"] == 7
+    assert graph["5"]["inputs"]["width"] == 512
+    assert graph["9"]["inputs"]["filename_prefix"] == "cgmd-test"
+    assert receipt["ok"] is True
+
+
+def test_the_pixels_come_back_and_are_written(monkeypatch, tmp_path):
+    _api(monkeypatch)
+    receipt = comfy.render_image("anime schoolgirl", ckpt="a.safetensors",
+                                 outdir=tmp_path / "out")
+    written = pathlib.Path(receipt["path"])
+    assert written.read_bytes() == b"\x89PNG fake"
+    assert receipt["bytes"] == 9
+    assert receipt["png_base64"]
+
+
+def test_no_checkpoint_means_no_render(monkeypatch, tmp_path):
+    monkeypatch.setattr(comfy, "probe", lambda *a, **k: {"is_comfy": True})
+    with pytest.raises(comfy.ComfyError) as caught:
+        comfy.render_image("x", ckpt="", outdir=tmp_path)
+    assert "no checkpoint" in str(caught.value)
+
+
+def test_a_refused_graph_is_reported_with_comfys_own_words(monkeypatch, tmp_path):
+    monkeypatch.setattr(comfy, "probe", lambda *a, **k: {"is_comfy": True})
+    monkeypatch.setattr(comfy, "http_json",
+                        lambda path, payload=None, timeout=30: {"error": "ckpt not found"})
+    with pytest.raises(comfy.ComfyError) as caught:
+        comfy.render_image("x", ckpt="a.safetensors", outdir=tmp_path)
+    assert "ckpt not found" in str(caught.value)
+
+
+def test_no_image_inside_the_budget_is_a_failure(monkeypatch, tmp_path):
+    monkeypatch.setattr(comfy, "probe", lambda *a, **k: {"is_comfy": True})
+    monkeypatch.setattr(comfy, "http_json", lambda path, payload=None, timeout=30:
+                        {"prompt_id": "abc"} if path == "/prompt" else {"abc": {}})
+    monkeypatch.setattr(comfy.time, "sleep", lambda seconds: None)
+    ticks = iter(range(0, 100_000, 100))
+    monkeypatch.setattr(comfy.time, "time", lambda: float(next(ticks)))
+    with pytest.raises(comfy.ComfyError) as caught:
+        comfy.render_image("x", ckpt="a.safetensors", outdir=tmp_path, timeout=10)
+    assert "no image came back" in str(caught.value)
+
+
+# ---------------------------------------------------------------------------
+# the receipt
+# ---------------------------------------------------------------------------
+def test_a_crash_still_writes_the_stages_that_ran(monkeypatch, tmp_path):
+    monkeypatch.setattr(comfy, "survey", lambda apps, work, models_root: {
+        "action": "survey", "ok": True, "summary": "survey ok"})
+    monkeypatch.setattr(comfy, "install", lambda apps, work, models_root, **k: {
+        "action": "install", "ok": True, "items": [], "deferred": [], "summary": "ok"})
+    monkeypatch.setattr(comfy, "start", lambda *a, **k: pytest.fail("stop here"))
+
+    def boom(*a, **k):
+        raise RuntimeError("no comfy for you")
+
+    monkeypatch.setattr(comfy, "start", boom)
+    out = tmp_path / "receipt.json"
+    code = comfy.main(["--action", "auto", "--apps", str(tmp_path / "apps"),
+                       "--work", str(tmp_path / "work"),
+                       "--models", str(tmp_path / "models"), "--out", str(out)])
+    receipt = json.loads(out.read_text(encoding="utf-8"))
+    assert code == 1
+    assert "RuntimeError" in receipt["error"]
+    assert [stage["action"] for stage in receipt["stages"]] == ["survey", "install"]
+
+
+def test_nothing_is_rendered_before_the_install_is_complete(monkeypatch, tmp_path):
+    monkeypatch.setattr(comfy, "survey", lambda apps, work, models_root: {
+        "action": "survey", "ok": True, "summary": "survey ok"})
+    monkeypatch.setattr(comfy, "install", lambda apps, work, models_root, **k: {
+        "action": "install", "ok": True, "items": [], "deferred": ["deps"],
+        "summary": "install: 1/3 step(s) ready; waiting for the next run: deps"})
+    monkeypatch.setattr(comfy, "start", lambda *a, **k: pytest.fail("not yet"))
+    out = tmp_path / "receipt.json"
+    code = comfy.main(["--action", "auto", "--apps", str(tmp_path / "apps"),
+                       "--work", str(tmp_path / "work"),
+                       "--models", str(tmp_path / "models"), "--out", str(out)])
+    receipt = json.loads(out.read_text(encoding="utf-8"))
+    assert code == 0
+    assert receipt["deferred"] == ["deps"]
