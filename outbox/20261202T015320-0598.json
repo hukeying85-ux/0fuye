@@ -1,0 +1,289 @@
+{
+    "schema":  "cgmd.mailbox.result.v1",
+    "id":  "20261202T015320-0598",
+    "kind":  "comic",
+    "status":  "fail",
+    "summary":  "comic auto -\u003e fail: models-survey exit 0; comic-deploy exit 0; models-install exit 1; models-verify exit 1",
+    "detail":  {
+                   "action":  "auto",
+                   "status":  "fail",
+                   "python":  "py -3",
+                   "workdir":  "F:\\cgmd\\runs\\comic-20261202-095448",
+                   "model_root":  "F:\\cgmd\\models",
+                   "apps_root":  "F:\\apps",
+                   "only":  "core",
+                   "skip_toonflow":  true,
+                   "seconds":  53.4,
+                   "budget_s":  2400,
+                   "steps":  [
+                                 {
+                                     "name":  "models-survey",
+                                     "status":  "ok",
+                                     "exit_code":  0,
+                                     "seconds":  2.4,
+                                     "command":  "py -3 \"C:\\cgmd\\0fuye\\skills\\cgmd-hub\\scripts\\deploy_models.py\" --action survey --out \"F:\\cgmd\\runs\\comic-20261202-095448\\models-survey.json\" --quiet",
+                                     "log":  "F:\\cgmd\\runs\\comic-20261202-095448\\models-survey.log",
+                                     "receipt":  {
+                                                     "schema":  "cgmd.models.v1",
+                                                     "action":  "survey",
+                                                     "root":  "F:\\cgmd\\models",
+                                                     "root_exists":  true,
+                                                     "free_bytes":  1310726094848,
+                                                     "free_human":  "1.2 TB",
+                                                     "python":  "3.12.10",
+                                                     "platform":  "win32",
+                                                     "git":  true,
+                                                     "time":  "2026-12-02T09:54:48+0800",
+                                                     "manifest_bytes":  4600000000,
+                                                     "manifest_human":  "4.3 GB",
+                                                     "expected_bytes":  13553508180,
+                                                     "expected_human":  "12.6 GB",
+                                                     "enough_space":  true,
+                                                     "hosts":  [
+                                                                   {
+                                                                       "url":  "https://huggingface.co/",
+                                                                       "status":  200,
+                                                                       "length":  180960,
+                                                                       "host":  "huggingface.co"
+                                                                   },
+                                                                   {
+                                                                       "url":  "https://hf-mirror.com/",
+                                                                       "status":  200,
+                                                                       "length":  18351,
+                                                                       "host":  "hf-mirror.com"
+                                                                   }
+                                                               ],
+                                                     "host_reachable":  [
+                                                                            "huggingface.co",
+                                                                            "hf-mirror.com"
+                                                                        ],
+                                                     "installed":  [
+
+                                                                   ],
+                                                     "summary":  "survey: 1.2 TB free at F:\\cgmd\\models, manifest needs 4.3 GB, space ok=True, installed=0"
+                                                 }
+                                 },
+                                 {
+                                     "name":  "comic-deploy",
+                                     "status":  "ok",
+                                     "exit_code":  0,
+                                     "seconds":  1.8,
+                                     "command":  "py -3 \"C:\\cgmd\\0fuye\\skills\\cgmd-hub\\scripts\\deploy_comic.py\" --root \"F:\\apps\" --skip-toonflow",
+                                     "log":  "F:\\cgmd\\runs\\comic-20261202-095448\\comic-deploy.log",
+                                     "receipt":  {
+                                                     "schema":  "cgmd.comic.deploy.v1",
+                                                     "root":  "F:\\apps",
+                                                     "steps":  [
+                                                                   {
+                                                                       "step":  "environment",
+                                                                       "ok":  true,
+                                                                       "detail":  "1220.7 GB free"
+                                                                   },
+                                                                   {
+                                                                       "step":  "pillow",
+                                                                       "ok":  true,
+                                                                       "detail":  "already installed"
+                                                                   },
+                                                                   {
+                                                                       "step":  "leanrea",
+                                                                       "ok":  true,
+                                                                       "detail":  "F:\\apps\\healing-comic\\leanrea\\healing-comic"
+                                                                   },
+                                                                   {
+                                                                       "step":  "compose",
+                                                                       "ok":  true,
+                                                                       "detail":  "3 pages -\u003e F:\\apps\\healing-comic\\out"
+                                                                   },
+                                                                   {
+                                                                       "step":  "video",
+                                                                       "ok":  false,
+                                                                       "detail":  "not produced: ffmpeg is not installed"
+                                                                   }
+                                                               ],
+                                                     "environment":  {
+                                                                         "platform":  "Windows-10-10.0.19045-SP0",
+                                                                         "python":  "3.12.10",
+                                                                         "executable":  "C:\\Users\\BNI\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+                                                                         "root":  "F:\\apps",
+                                                                         "free_bytes":  1310726090752,
+                                                                         "git":  "F:\\Program Files\\Git\\cmd\\git.EXE",
+                                                                         "ffmpeg":  null,
+                                                                         "bun":  null,
+                                                                         "cjk_font":  "C:\\Windows\\Fonts\\msyh.ttc"
+                                                                     },
+                                                     "pages":  {
+                                                                   "count":  3,
+                                                                   "dir":  "F:\\apps\\healing-comic\\out"
+                                                               },
+                                                     "video":  null,
+                                                     "video_skipped_reason":  "ffmpeg is not installed",
+                                                     "ok":  true
+                                                 }
+                                 },
+                                 {
+                                     "name":  "models-install",
+                                     "status":  "fail",
+                                     "exit_code":  1,
+                                     "seconds":  48.8,
+                                     "command":  "py -3 \"C:\\cgmd\\0fuye\\skills\\cgmd-hub\\scripts\\deploy_models.py\" --action install --only core --root \"F:\\cgmd\\models\" --out \"F:\\cgmd\\runs\\comic-20261202-095448\\models-install.json\" --quiet",
+                                     "log":  "F:\\cgmd\\runs\\comic-20261202-095448\\models-install.log",
+                                     "receipt":  {
+                                                     "schema":  "cgmd.models.v1",
+                                                     "action":  "install",
+                                                     "root":  "F:\\cgmd\\models",
+                                                     "only":  "core",
+                                                     "dry_run":  false,
+                                                     "ok":  false,
+                                                     "items":  [
+                                                                   {
+                                                                       "name":  "sd15-base",
+                                                                       "set":  "core",
+                                                                       "kind":  "checkpoint",
+                                                                       "path":  "F:\\cgmd\\models\\ComfyUI\\models\\checkpoints\\v1-5-pruned-emaonly.safetensors",
+                                                                       "expected_bytes":  4269265676,
+                                                                       "note":  "SD 1.5 base; anime checkpoints are drop-in replacements later",
+                                                                       "candidates":  [
+                                                                                          "https://huggingface.co/stable-diffusion-v1-5/stable-diffusion-v1-5/resolve/main/v1-5-pruned-emaonly.safetensors",
+                                                                                          "https://hf-mirror.com/stable-diffusion-v1-5/stable-diffusion-v1-5/resolve/main/v1-5-pruned-emaonly.safetensors"
+                                                                                      ],
+                                                                       "probe":  [
+                                                                                     {
+                                                                                         "url":  "https://huggingface.co/stable-diffusion-v1-5/stable-diffusion-v1-5/resolve/main/v1-5-pruned-emaonly.safetensors",
+                                                                                         "status":  200,
+                                                                                         "length":  4265146304,
+                                                                                         "host":  "huggingface.co"
+                                                                                     },
+                                                                                     {
+                                                                                         "url":  "https://hf-mirror.com/stable-diffusion-v1-5/stable-diffusion-v1-5/resolve/main/v1-5-pruned-emaonly.safetensors",
+                                                                                         "status":  200,
+                                                                                         "length":  4265146304,
+                                                                                         "host":  "hf-mirror.com"
+                                                                                     }
+                                                                                 ],
+                                                                       "status":  "failed",
+                                                                       "errors":  [
+                                                                                      "https://huggingface.co/stable-diffusion-v1-5/stable-diffusion-v1-5/resolve/main/v1-5-pruned-emaonly.safetensors -\u003e v1-5-pruned-emaonly.safetensors: only 12.5 MB came down, expected at least 953.7 MB",
+                                                                                      "https://hf-mirror.com/stable-diffusion-v1-5/stable-diffusion-v1-5/resolve/main/v1-5-pruned-emaonly.safetensors -\u003e v1-5-pruned-emaonly.safetensors: only 25.0 MB came down, expected at least 953.7 MB"
+                                                                                  ]
+                                                                   },
+                                                                   {
+                                                                       "name":  "animatediff-v2",
+                                                                       "set":  "core",
+                                                                       "kind":  "motion",
+                                                                       "path":  "F:\\cgmd\\models\\ComfyUI\\models\\animatediff_models\\mm_sd_v15_v2.ckpt",
+                                                                       "expected_bytes":  1676174818,
+                                                                       "note":  "AnimateDiff v2 motion module: turns stills into short clips",
+                                                                       "candidates":  [
+                                                                                          "https://huggingface.co/guoyww/animatediff/resolve/main/mm_sd_v15_v2.ckpt",
+                                                                                          "https://hf-mirror.com/guoyww/animatediff/resolve/main/mm_sd_v15_v2.ckpt"
+                                                                                      ],
+                                                                       "probe":  [
+                                                                                     {
+                                                                                         "url":  "https://huggingface.co/guoyww/animatediff/resolve/main/mm_sd_v15_v2.ckpt",
+                                                                                         "status":  200,
+                                                                                         "length":  1817888431,
+                                                                                         "host":  "huggingface.co"
+                                                                                     },
+                                                                                     {
+                                                                                         "url":  "https://hf-mirror.com/guoyww/animatediff/resolve/main/mm_sd_v15_v2.ckpt",
+                                                                                         "status":  200,
+                                                                                         "length":  1817888431,
+                                                                                         "host":  "hf-mirror.com"
+                                                                                     }
+                                                                                 ],
+                                                                       "status":  "failed",
+                                                                       "errors":  [
+                                                                                      "https://huggingface.co/guoyww/animatediff/resolve/main/mm_sd_v15_v2.ckpt -\u003e mm_sd_v15_v2.ckpt: only 13.8 MB came down, expected at least 381.5 MB",
+                                                                                      "https://hf-mirror.com/guoyww/animatediff/resolve/main/mm_sd_v15_v2.ckpt -\u003e mm_sd_v15_v2.ckpt: only 16.2 MB came down, expected at least 381.5 MB"
+                                                                                  ]
+                                                                   },
+                                                                   {
+                                                                       "name":  "vae-840000",
+                                                                       "set":  "core",
+                                                                       "kind":  "vae",
+                                                                       "path":  "F:\\cgmd\\models\\ComfyUI\\models\\vae\\vae-ft-mse-840000-ema-pruned.safetensors",
+                                                                       "expected_bytes":  334643092,
+                                                                       "note":  "sharper faces/line art than the SD 1.5 stock VAE",
+                                                                       "candidates":  [
+                                                                                          "https://huggingface.co/stabilityai/sd-vae-ft-mse-original/resolve/main/vae-ft-mse-840000-ema-pruned.safetensors",
+                                                                                          "https://hf-mirror.com/stabilityai/sd-vae-ft-mse-original/resolve/main/vae-ft-mse-840000-ema-pruned.safetensors"
+                                                                                      ],
+                                                                       "probe":  [
+                                                                                     {
+                                                                                         "url":  "https://huggingface.co/stabilityai/sd-vae-ft-mse-original/resolve/main/vae-ft-mse-840000-ema-pruned.safetensors",
+                                                                                         "status":  200,
+                                                                                         "length":  334641190,
+                                                                                         "host":  "huggingface.co"
+                                                                                     },
+                                                                                     {
+                                                                                         "url":  "https://hf-mirror.com/stabilityai/sd-vae-ft-mse-original/resolve/main/vae-ft-mse-840000-ema-pruned.safetensors",
+                                                                                         "status":  200,
+                                                                                         "length":  334641190,
+                                                                                         "host":  "hf-mirror.com"
+                                                                                     }
+                                                                                 ],
+                                                                       "status":  "failed",
+                                                                       "errors":  [
+                                                                                      "https://huggingface.co/stabilityai/sd-vae-ft-mse-original/resolve/main/vae-ft-mse-840000-ema-pruned.safetensors -\u003e vae-ft-mse-840000-ema-pruned.safetensors: only 14.2 MB came down, expected at least 95.4 MB",
+                                                                                      "https://hf-mirror.com/stabilityai/sd-vae-ft-mse-original/resolve/main/vae-ft-mse-840000-ema-pruned.safetensors -\u003e vae-ft-mse-840000-ema-pruned.safetensors: only 17.3 MB came down, expected at least 95.4 MB"
+                                                                                  ]
+                                                                   }
+                                                               ],
+                                                     "bytes_downloaded":  0,
+                                                     "time":  "2026-12-02T09:55:41+0800",
+                                                     "comfyui":  {
+                                                                     "status":  "present",
+                                                                     "path":  "F:\\cgmd\\models\\ComfyUI"
+                                                                 },
+                                                     "summary":  "install: 0/3 model(s) ready, 0.0 B downloaded; failed: sd15-base, animatediff-v2, vae-840000"
+                                                 }
+                                 },
+                                 {
+                                     "name":  "models-verify",
+                                     "status":  "fail",
+                                     "exit_code":  1,
+                                     "seconds":  0.3,
+                                     "command":  "py -3 \"C:\\cgmd\\0fuye\\skills\\cgmd-hub\\scripts\\deploy_models.py\" --action verify --only core --root \"F:\\cgmd\\models\" --out \"F:\\cgmd\\runs\\comic-20261202-095448\\models-verify.json\" --quiet",
+                                     "log":  "F:\\cgmd\\runs\\comic-20261202-095448\\models-verify.log",
+                                     "receipt":  {
+                                                     "schema":  "cgmd.models.v1",
+                                                     "action":  "verify",
+                                                     "root":  "F:\\cgmd\\models",
+                                                     "ok":  false,
+                                                     "items":  [
+                                                                   {
+                                                                       "name":  "sd15-base",
+                                                                       "status":  "missing_or_invalid",
+                                                                       "path":  "F:\\cgmd\\models\\ComfyUI\\models\\checkpoints\\v1-5-pruned-emaonly.safetensors",
+                                                                       "error":  "v1-5-pruned-emaonly.safetensors is missing"
+                                                                   },
+                                                                   {
+                                                                       "name":  "animatediff-v2",
+                                                                       "status":  "missing_or_invalid",
+                                                                       "path":  "F:\\cgmd\\models\\ComfyUI\\models\\animatediff_models\\mm_sd_v15_v2.ckpt",
+                                                                       "error":  "mm_sd_v15_v2.ckpt is missing"
+                                                                   },
+                                                                   {
+                                                                       "name":  "vae-840000",
+                                                                       "status":  "missing_or_invalid",
+                                                                       "path":  "F:\\cgmd\\models\\ComfyUI\\models\\vae\\vae-ft-mse-840000-ema-pruned.safetensors",
+                                                                       "error":  "vae-ft-mse-840000-ema-pruned.safetensors is missing"
+                                                                   }
+                                                               ],
+                                                     "time":  "2026-12-02T09:55:41+0800",
+                                                     "summary":  "verify: 0/3 checkpoint(s) valid; bad: sd15-base, animatediff-v2, vae-840000"
+                                                 }
+                                 }
+                             ]
+               },
+    "logs_tail":  [
+                      "CGMD_EXIT_CODE=1 "
+                  ],
+    "note":  "zero-touch auto from hukeying85-ux/0fuye@c23887d",
+    "requested_by":  "runner",
+    "peer":  "hukeying85-ux/0fuye#arena/7ed6241a-0fuye",
+    "worker":  "DESKTOP-IEUDGS5",
+    "started_at":  "2026-12-02T09:54:47+08:00",
+    "finished_at":  "2026-12-02T09:55:41+08:00",
+    "seconds":  53.76
+}
