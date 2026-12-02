@@ -224,8 +224,9 @@ def _run(command: List[str], timeout: int = 1800, log=None) -> Dict[str, Any]:
     tail = (out.strip().splitlines() or [""])[-3:]
     if log and code != 0:
         log("  exit %s: %s" % (code, (err.strip().splitlines() or [""])[-1][:200]))
+    lines = err.strip().splitlines() or [""]
     return {"command": command, "exit_code": code, "seconds": round(time.time() - started, 1),
-            "stdout_tail": tail, "stderr_tail": (err.strip().splitlines() or [""])[-2:]}
+            "stdout_tail": tail, "stderr_tail": lines[-24:]}
 
 
 def have_module(name: str) -> bool:
@@ -451,15 +452,60 @@ def install(work: Path, deadline_seconds: float = 0, threads: int = 6, log=None,
             "time": time.strftime("%Y-%m-%dT%H:%M:%S%z")}
 
 
+# The same weights the publisher ships as a .ckpt, in diffusers layout.  Only
+# fetched when the single-file loader cannot read that pickle.
+ADAPTER_REPO = "https://huggingface.co/guoyww/animatediff-motion-adapter-v1-5-2/resolve/main"
+ADAPTER_FILES = [("config.json", 800),
+                 ("diffusion_pytorch_model.safetensors", 1_700_000_000)]
+
+
+def ensure_adapter_dir(root: Path, threads: int = 6, deadline: Optional[float] = None,
+                       log=None) -> Path:
+    """Fetch the diffusers-format motion adapter, resuming across runs."""
+    target = resolve_under(root, "AnimateDiff", "motion-adapter-v1-5-2")
+    target.mkdir(parents=True, exist_ok=True)
+    for name, expected in ADAPTER_FILES:
+        dest = target / name
+        if dest.exists() and dest.stat().st_size > 0:
+            continue
+        head = models.probe(ADAPTER_REPO + "/" + name)
+        if not head.get("status") or head["status"] >= 400:
+            raise VideoError("%s/%s -> HTTP %s" % (ADAPTER_REPO, name, head.get("status")))
+        total = head.get("length") or expected
+        if total >= 64 * 1024 * 1024:
+            models.parallel_download(ADAPTER_REPO + "/" + name, dest, total,
+                                     threads=threads, log=log, deadline=deadline)
+        else:
+            models.download(ADAPTER_REPO + "/" + name, dest, 1, log=log, expected=total)
+    return target
+
+
+def resolve_under(root: Path, *parts: str) -> Path:
+    path = Path(root)
+    for part in parts:
+        path = path / part
+    return path
+
+
 RENDER_SCRIPT = r'''
-import json, sys, time
+import json, sys, time, traceback
 import torch
 from diffusers import AnimateDiffPipeline, DDIMScheduler, MotionAdapter, StableDiffusionPipeline
 from diffusers.utils import export_to_video
 
 args = json.loads(sys.argv[1])
 started = time.time()
-adapter = MotionAdapter.from_single_file(args["motion"], torch_dtype=torch.float16)
+# Two ways to the same 1.68 GB of motion weights: the publisher's pickled .ckpt
+# through diffusers' single-file loader, or a diffusers-format copy when that
+# loader cannot read the pickle ("Unable to load weights from checkpoint file").
+if args.get("adapter_dir"):
+    adapter = MotionAdapter.from_pretrained(args["adapter_dir"], torch_dtype=torch.float16)
+else:
+    try:
+        adapter = MotionAdapter.from_single_file(args["motion"], torch_dtype=torch.float16)
+    except Exception:
+        print(json.dumps({"stage": "adapter", "error": traceback.format_exc()[-1500:]}))
+        raise
 base = StableDiffusionPipeline.from_single_file(args["checkpoint"], torch_dtype=torch.float16,
                                                use_safetensors=True)
 pipe = AnimateDiffPipeline.from_pipe(base, motion_adapter=adapter)
@@ -487,7 +533,8 @@ print(json.dumps({"frames": len(frames), "seconds": round(time.time() - started,
 
 def render(root: Path, outdir: Path, prompt: str, frames: int = 16, steps: int = 12,
            size: int = 512, fps: int = 8, seed: int = 42, guidance: float = 7.5,
-           embed_max_bytes: int = 1200000, timeout: int = 1800, log=None) -> Dict[str, Any]:
+           embed_max_bytes: int = 1200000, timeout: int = 1800, threads: int = 6,
+           deadline: Optional[float] = None, log=None) -> Dict[str, Any]:
     """Run one AnimateDiff clip from the weights already on this box."""
     paths = model_paths(root)
     missing = [name for name, path in paths.items() if not path.exists()]
@@ -499,14 +546,35 @@ def render(root: Path, outdir: Path, prompt: str, frames: int = 16, steps: int =
         raise VideoError("torch is not installed with CUDA (run this job's install action)")
     outdir.mkdir(parents=True, exist_ok=True)
     mp4 = outdir / "test-clip.mp4"
-    payload = {"checkpoint": str(paths["sd15-base"]), "motion": str(paths["animatediff-v2"]),
-               "vae": str(paths["vae-840000"]) if paths["vae-840000"].exists() else "",
-               "prompt": prompt, "frames": frames, "steps": steps, "size": size,
-               "fps": fps, "seed": seed, "guidance": guidance, "mp4": str(mp4)}
-    run = _run([sys.executable, "-c", RENDER_SCRIPT, json.dumps(payload)], timeout=timeout, log=log)
+    attempts = []
+
+    def once(adapter_dir: str, label: str) -> Dict[str, Any]:
+        payload = {"checkpoint": str(paths["sd15-base"]), "motion": str(paths["animatediff-v2"]),
+                   "vae": str(paths["vae-840000"]) if paths["vae-840000"].exists() else "",
+                   "adapter_dir": adapter_dir,
+                   "prompt": prompt, "frames": frames, "steps": steps, "size": size,
+                   "fps": fps, "seed": seed, "guidance": guidance, "mp4": str(mp4)}
+        run = _run([sys.executable, "-c", RENDER_SCRIPT, json.dumps(payload)],
+                   timeout=timeout, log=log)
+        attempts.append({"adapter": label, "exit_code": run["exit_code"],
+                         "stderr_tail": run["stderr_tail"][-6:]})
+        run["label"] = label
+        return run
+
+    run = once("", "single-file")
+    if run["exit_code"] != 0 and not mp4.exists():
+        said = " ".join(run["stderr_tail"]).lower()
+        if "unable to load weights" in said or "checkpoint file" in said:
+            # the pickled .ckpt is unreadable by this diffusers; the same weights
+            # exist in diffusers layout and that path is documented
+            if log:
+                log("the .ckpt would not load; fetching the diffusers-format adapter")
+            adapter_dir = ensure_adapter_dir(root, threads=threads, deadline=deadline, log=log)
+            run = once(str(adapter_dir), "diffusers-format")
     if run["exit_code"] != 0 or not mp4.exists():
-        raise VideoError("render failed (exit %s): %s"
-                         % (run["exit_code"], "; ".join(run["stderr_tail"])[:400]))
+        raise VideoError("render failed (exit %s, %d attempt(s)): %s"
+                         % (run["exit_code"], len(attempts),
+                            " | ".join("; ".join(item["stderr_tail"][-3:]) for item in attempts)[-700:]))
     meta = {}
     try:
         meta = json.loads(run["stdout_tail"][-1])
@@ -520,6 +588,9 @@ def render(root: Path, outdir: Path, prompt: str, frames: int = 16, steps: int =
                "seconds": meta.get("seconds"), "peak_vram_gb": meta.get("peak_vram_gb"),
                "device": meta.get("device"),
                "weights": {name: str(path) for name, path in paths.items()},
+               "adapter": run.get("label", "single-file"),
+               "attempts": [{"adapter": item["adapter"], "exit_code": item["exit_code"]}
+                            for item in attempts],
                "time": time.strftime("%Y-%m-%dT%H:%M:%S%z")}
     if len(raw) <= embed_max_bytes:
         # the desk can only publish text; a small base64 copy rides along in the
@@ -548,7 +619,7 @@ def render_with_repair(root: Path, outdir: Path, work: Path, prompt: str, log=No
     options = dict(options)
     threads = int(options.pop("threads", 6)) or 6   # install's knob, not render's
     try:
-        return render(root, outdir, prompt, log=log, **options)
+        return render(root, outdir, prompt, log=log, threads=threads, **options)
     except VideoError as exc:
         if not needs_diffusers_downgrade(str(exc)):
             raise
@@ -558,7 +629,7 @@ def render_with_repair(root: Path, outdir: Path, work: Path, prompt: str, log=No
                          extra_specs=repair_specs(module_version("torch")))
         if not repair.get("ok"):
             raise VideoError(str(exc) + " | the downgrade to " + DIFFUSERS_PINNED + " failed")
-        return render(root, outdir, prompt, log=log, **options)
+        return render(root, outdir, prompt, log=log, threads=threads, **options)
 
 
 def summarise(receipt: Dict[str, Any]) -> str:
@@ -626,7 +697,9 @@ def main(argv: Optional[List[str]] = None) -> int:
                                           frames=args.frames, steps=args.steps, size=args.size,
                                           fps=args.fps, seed=args.seed,
                                           embed_max_bytes=args.embed_max_bytes,
-                                          threads=args.threads)
+                                          threads=args.threads,
+                                          deadline=(time.time() + args.deadline_seconds - 120)
+                                          if args.deadline_seconds else None)
             except VideoError as exc:
                 receipt["ok"] = False
                 receipt["error"] = str(exc)

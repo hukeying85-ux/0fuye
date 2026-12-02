@@ -59,6 +59,16 @@ python3 tools/desk.py run video --timeout 4200 --no-wait \
 | `no cp312 wheel` | pytorch 索引页的每个 href 都带 `#sha256=…`，正则要求 `.whl"` 结尾，于是一个都匹配不上 | 允许 hash 片段；同时读 cu121/cu124/cu126 三页；失败时回执里写出每页的 href 数与字节数 |
 | 渲染 `MotionAdapter requires torch>=2.6` | 装到的是 cu121 线的 **torch 2.5.1**（这条线到 2.5.1 为止），而最新 diffusers 要 2.6+ | **按已装的 torch 钉 diffusers**（<2.6 就装 `diffusers<0.33`）；渲染若仍报这个错，自动降级后重试一次——"相信报错"，而不是预先猜版本 |
 
+| 渲染 `OSError: Unable to load weights from checkpoint file for mm_sd_v15_v2.ckpt` | diffusers 0.32 的单文件加载器读不了这个 pickle | 自动改用**同一份权重的 diffusers 格式副本**（`guoyww/animatediff-motion-adapter-v1-5-2`，1.7 GB，走同一套断点续传）；只在单文件失败时才下载，成功则不花这 1.7 GB |
+
+### 本机装好的版本组合（2026-12-02 实测）
+
+```
+torch 2.5.1+cu121 (cuda=True) | diffusers 0.32.2 | transformers <5 (被钉住)
+accelerate 1.16.0 | imageio 2.38.2 | imageio-ffmpeg 0.8.2 | safetensors 0.8.0
+GPU: NVIDIA RTX A4000 16376 MiB / driver 596.71
+```
+
 ## 5. 守卫没变
 
 `kind: video` 和 `kind: comic` 是同一把锁：`allow_shell` 仍然是 `false`，

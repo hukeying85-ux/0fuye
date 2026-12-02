@@ -266,7 +266,7 @@ def test_a_render_that_says_torch_is_too_old_is_repaired_once(monkeypatch, tmp_p
     assert calls == {"render": 2, "install": 1}
 
 
-def test_the_repair_path_does_not_hand_install_flags_to_render(monkeypatch, tmp_path):
+def test_the_repair_path_hands_render_only_render_arguments(monkeypatch, tmp_path):
     """Measured: TypeError: render() got an unexpected keyword argument 'threads'."""
     root = _fake_weights(tmp_path)
     monkeypatch.setattr(video, "gpu_info", lambda: {"torch": {"version": "2.5.1+cu121",
@@ -274,15 +274,17 @@ def test_the_repair_path_does_not_hand_install_flags_to_render(monkeypatch, tmp_
     seen = {}
 
     def strict_render(root_, outdir, prompt, log=None, frames=16, steps=12, size=512,
-                      fps=8, seed=42, guidance=7.5, embed_max_bytes=1200000, timeout=1800):
-        seen["render_kwargs"] = sorted(locals())
+                      fps=8, seed=42, guidance=7.5, embed_max_bytes=1200000, timeout=1800,
+                      threads=6, deadline=None):
+        seen["kwargs"] = sorted(k for k in locals() if k not in ("root_", "outdir", "prompt"))
         return {"action": "render", "ok": True, "summary": "render: fine"}
 
     monkeypatch.setattr(video, "render", strict_render)
     result = video.render_with_repair(root, tmp_path / "out", tmp_path / "work", "a boat",
                                       threads=6, frames=16)
     assert result["ok"] is True
-    assert "threads" not in seen["render_kwargs"]
+    assert "threads" in seen["kwargs"]          # render takes it for its own downloads
+    assert "extra_specs" not in seen["kwargs"]  # install's knob does not leak
 
 
 def test_a_render_failure_that_is_not_a_version_clash_is_not_retried(monkeypatch, tmp_path):
@@ -373,6 +375,73 @@ def test_render_leaves_a_big_clip_on_disk_and_does_not_pretend(monkeypatch, tmp_
     assert "mp4_base64" not in receipt
     assert "larger than" in receipt["embed_note"]
     assert "(not embedded)" in receipt["summary"]
+
+
+def test_an_unreadable_ckpt_falls_back_to_the_diffusers_format_adapter(monkeypatch, tmp_path):
+    """Measured: OSError: Unable to load weights from checkpoint file for mm_sd_v15_v2.ckpt."""
+    root = _fake_weights(tmp_path)
+    monkeypatch.setattr(video, "gpu_info", lambda: {"torch": {"version": "2.5.1+cu121",
+                                                              "cuda": True}})
+    calls = []
+
+    def fake_run(command, timeout=1800, log=None):
+        payload = json.loads(command[-1])
+        calls.append(payload.get("adapter_dir") or "(ckpt)")
+        if not payload.get("adapter_dir"):
+            return {"command": command, "exit_code": 1, "seconds": 2.0, "stdout_tail": [],
+                    "stderr_tail": ["OSError: Unable to load weights from checkpoint file "
+                                    "for mm_sd_v15_v2.ckpt"]}
+        mp4 = pathlib.Path(payload["mp4"])
+        mp4.write_bytes(b"\0\0\0\x18ftypmp42" + b"z" * 200)
+        return {"command": command, "exit_code": 0, "seconds": 30.0,
+                "stdout_tail": [json.dumps({"frames": 16, "seconds": 28.0,
+                                            "peak_vram_gb": 7.2, "device": "NVIDIA RTX A4000"})],
+                "stderr_tail": []}
+
+    monkeypatch.setattr(video, "_run", fake_run)
+    monkeypatch.setattr(video, "ensure_adapter_dir",
+                        lambda root_, threads=6, deadline=None, log=None: tmp_path / "adapter")
+    receipt = video.render(root, tmp_path / "out", "a boat", frames=16)
+    assert receipt["adapter"] == "diffusers-format"
+    assert [attempt["adapter"] for attempt in receipt["attempts"]] == ["single-file",
+                                                                      "diffusers-format"]
+    assert calls[1] == str(tmp_path / "adapter")
+    assert receipt["embedded"] is True
+
+
+def test_a_render_that_fails_for_another_reason_does_not_download_an_adapter(monkeypatch, tmp_path):
+    root = _fake_weights(tmp_path)
+    monkeypatch.setattr(video, "gpu_info", lambda: {"torch": {"version": "2.5.1+cu121",
+                                                              "cuda": True}})
+    monkeypatch.setattr(video, "_run", lambda *a, **k: {
+        "command": a[0], "exit_code": 1, "seconds": 2.0, "stdout_tail": [],
+        "stderr_tail": ["torch.OutOfMemoryError: CUDA out of memory"]})
+    monkeypatch.setattr(video, "ensure_adapter_dir",
+                        lambda *a, **k: pytest.fail("no adapter download for an OOM"))
+    with pytest.raises(video.VideoError) as exc:
+        video.render(root, tmp_path / "out", "a boat")
+    assert "render failed" in str(exc.value)
+    assert "CUDA out of memory" in str(exc.value)
+
+
+def test_the_adapter_fetch_resumes_and_skips_what_is_already_there(monkeypatch, tmp_path):
+    monkeypatch.setattr(video.models, "probe", lambda url, timeout=20: {"status": 200,
+                                                                        "length": 900})
+    fetched = []
+
+    def fake_download(url, dest, min_bytes=1, log=None, expected=None):
+        fetched.append(url.rsplit("/", 1)[-1])
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        dest.write_bytes(b"{}")
+        return {"url": url, "bytes": 2}
+
+    monkeypatch.setattr(video.models, "download", fake_download)
+    (tmp_path / "AnimateDiff" / "motion-adapter-v1-5-2").mkdir(parents=True)
+    (tmp_path / "AnimateDiff" / "motion-adapter-v1-5-2" / "config.json").write_text("{}",
+                                                                                   encoding="utf-8")
+    target = video.ensure_adapter_dir(tmp_path)
+    assert target.name == "motion-adapter-v1-5-2"
+    assert fetched == ["diffusion_pytorch_model.safetensors"]   # config was already there
 
 
 def test_render_fails_loudly_when_the_pipeline_errors(monkeypatch, tmp_path):
