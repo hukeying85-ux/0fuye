@@ -1,0 +1,18 @@
+{
+    "schema":  "cgmd.mailbox.result.v1",
+    "id":  "20261202T064523-326d",
+    "kind":  "video",
+    "status":  "unsupported",
+    "summary":  "unknown kind: video",
+    "detail":  null,
+    "logs_tail":  [
+
+                  ],
+    "note":  "",
+    "requested_by":  "user",
+    "peer":  "hukeying85-ux/0fuye#arena/7ed6241a-0fuye",
+    "worker":  "DESKTOP-IEUDGS5",
+    "started_at":  "2026-12-02T14:45:51+08:00",
+    "finished_at":  "2026-12-02T14:45:52+08:00",
+    "seconds":  0.03
+}
