@@ -1,0 +1,63 @@
+{
+    "schema":  "cgmd.mailbox.result.v1",
+    "id":  "20261202T093432-307d",
+    "kind":  "toonflow",
+    "status":  "ok",
+    "summary":  "toonflow survey -\u003e ok: toonflow survey -\u003e ok",
+    "detail":  {
+                   "action":  "survey",
+                   "status":  "ok",
+                   "python":  "py -3",
+                   "rundir":  "F:\\cgmd\\runs\\toonflow-20261202-173851",
+                   "apps_root":  "F:\\apps\\Toonflow",
+                   "work":  "F:\\cgmd\\toonflow",
+                   "seconds":  0.5,
+                   "budget_s":  600,
+                   "command":  "py -3 \"C:\\cgmd\\0fuye\\skills\\cgmd-hub\\scripts\\deploy_toonflow.py\" --action survey --apps \"F:\\apps\\Toonflow\" --work \"F:\\cgmd\\toonflow\" --deadline-seconds 510 --out \"F:\\cgmd\\runs\\toonflow-20261202-173851\\toonflow-receipt.json\" --quiet",
+                   "receipt":  {
+                                   "schema":  "cgmd.toonflow.v1",
+                                   "action":  "survey",
+                                   "apps":  "F:\\apps\\Toonflow",
+                                   "work":  "F:\\cgmd\\toonflow",
+                                   "stages":  [
+                                                  {
+                                                      "schema":  "cgmd.toonflow.v1",
+                                                      "action":  "survey",
+                                                      "apps":  "F:\\apps\\Toonflow",
+                                                      "work":  "F:\\cgmd\\toonflow",
+                                                      "facts":  {
+                                                                    "bun":  "1.4.5",
+                                                                    "bun_path":  "F:\\apps\\Toonflow\\tools\\bun.exe",
+                                                                    "repo":  true,
+                                                                    "deps":  true,
+                                                                    "build":  true,
+                                                                    "port_open":  true,
+                                                                    "page":  {
+                                                                                 "url":  "http://127.0.0.1:3000/",
+                                                                                 "status":  200,
+                                                                                 "title":  "Toonflow",
+                                                                                 "is_toonflow":  true,
+                                                                                 "evidence":  "Toonflow"
+                                                                             },
+                                                                    "free_gb":  1295.5,
+                                                                    "pid":  45716
+                                                                },
+                                                      "ok":  true,
+                                                      "summary":  "toonflow survey: bun 1.4.5, repo yes, deps yes, build yes, port 3000 Toonflow, 1295.5 GB free"
+                                                  }
+                                              ],
+                                   "ok":  true,
+                                   "summary":  "toonflow survey -\u003e ok"
+                               }
+               },
+    "logs_tail":  [
+                      "CGMD_EXIT_CODE=0 "
+                  ],
+    "note":  "toonflow: still serving?",
+    "requested_by":  "user",
+    "peer":  "hukeying85-ux/0fuye#arena/7ed6241a-0fuye",
+    "worker":  "DESKTOP-IEUDGS5",
+    "started_at":  "2026-12-02T17:38:51+08:00",
+    "finished_at":  "2026-12-02T17:38:52+08:00",
+    "seconds":  0.78
+}
