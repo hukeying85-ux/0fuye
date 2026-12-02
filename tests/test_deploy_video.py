@@ -62,6 +62,56 @@ def test_pick_wheel_reads_hrefs_that_carry_a_sha256_fragment():
     assert wheel["url"].endswith("torch-2.5.1%2Bcu121-cp312-cp312-win_amd64.whl")
 
 
+def test_a_wheel_url_is_built_from_the_page_it_came_from():
+    """Measured: a cu126 wheel was requested under the cu121 prefix -> HTTP 403."""
+    html = '<a href="/whl/cu126/torch-2.14.1%2Bcu126-cp312-cp312-win_amd64.whl#sha256=aa">t</a>'
+    wheel = video.pick_wheel(html, cuda_tag="", base="https://download.pytorch.org/whl/cu126")
+    assert wheel["url"] == ("https://download.pytorch.org/whl/cu126/"
+                            "torch-2.14.1%2Bcu126-cp312-cp312-win_amd64.whl")
+
+
+def _old_torch_versions(name):
+    return OLD_TORCH_SET.get(name)
+
+
+def test_a_wheel_that_403s_is_a_failure_not_a_zero_byte_file(monkeypatch, tmp_path):
+    monkeypatch.setattr(video, "module_version", _old_torch_versions)
+    monkeypatch.setattr(video, "gpu_info", lambda: {"torch": {"version": "2.5.1+cu121",
+                                                              "cuda": True}})
+    monkeypatch.setattr(video, "find_torch_wheel", lambda log=None: MODERN_TORCH_WHEEL)
+    monkeypatch.setattr(video.models, "probe", lambda url, timeout=20: {"status": 403,
+                                                                        "length": None})
+    monkeypatch.setattr(video, "_run", lambda *a, **k: pytest.fail("pip must not run"))
+    receipt = video.install(tmp_path / "work")
+    item = _item(receipt, "torch-cuda")
+    assert item["status"] == "failed"
+    assert "403" in item["errors"][0]
+    assert receipt["ok"] is False
+
+
+def test_a_half_downloaded_wheel_is_deferred_not_installed(monkeypatch, tmp_path):
+    monkeypatch.setattr(video, "module_version", _old_torch_versions)
+    monkeypatch.setattr(video, "gpu_info", lambda: {"torch": {"version": "2.5.1+cu121",
+                                                              "cuda": True}})
+    monkeypatch.setattr(video, "find_torch_wheel", lambda log=None: MODERN_TORCH_WHEEL)
+    monkeypatch.setattr(video.models, "probe", lambda url, timeout=20: {"status": 200,
+                                                                       "length": 10_000})
+
+    def fake_parallel(url, dest, total, threads=6, chunk=8 * 1024 * 1024, attempts=8,
+                      log=None, deadline=None):
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        dest.write_bytes(b"0" * 4096)      # a run that stopped early
+        return {"url": url, "bytes": 4096}
+
+    monkeypatch.setattr(video.models, "parallel_download", fake_parallel)
+    monkeypatch.setattr(video, "_run", lambda *a, **k: pytest.fail("pip must not run"))
+    receipt = video.install(tmp_path / "work")
+    item = _item(receipt, "torch-cuda")
+    assert item["status"] == "deferred"
+    assert item["missing_bytes"] == 10_000 - 4096
+    assert receipt["ok"] is True               # waiting is not failing
+
+
 def test_pip_walks_past_a_mirror_that_answers_with_nothing(monkeypatch, tmp_path):
     """Measured: pip.conf pointed at a mirror, which replied "versions: none"."""
     monkeypatch.setattr(video, "module_version", lambda name: None)
@@ -131,6 +181,12 @@ MODERN_TORCH_WHEEL = {"url": "https://download.pytorch.org/whl/cu126/torch-2.7.1
 EVERYTHING_OK = {"torch": "2.6.0+cu124", "diffusers": "0.35.0", "transformers": "4.46.0",
                  "accelerate": "1.0.0", "imageio": "2.36.0", "imageio-ffmpeg": "0.5.1",
                  "safetensors": "0.4.5"}
+
+
+# a box that is consistent on the old line: nothing needs pinning, so pip is not
+# expected to run at all in the two tests that use it
+OLD_TORCH_SET = dict(EVERYTHING_OK, torch="2.5.1+cu121", diffusers="0.32.2",
+                     transformers="4.49.0")
 
 
 def test_install_is_a_no_op_when_torch_has_cuda_and_packages_are_there(monkeypatch, tmp_path):

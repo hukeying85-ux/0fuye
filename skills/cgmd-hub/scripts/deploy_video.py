@@ -153,7 +153,7 @@ def _version_key(text: str) -> tuple:
 
 
 def pick_wheel(html: str, python_tag: str = "312", platform_tag: str = "win_amd64",
-               cuda_tag: str = "cu121") -> Optional[Dict[str, str]]:
+               cuda_tag: str = "cu121", base: str = TORCH_INDEX) -> Optional[Dict[str, str]]:
     """Choose the newest CUDA torch wheel that this interpreter can install.
 
     The index page is plain HTML; picking the highest version rather than the
@@ -170,7 +170,9 @@ def pick_wheel(html: str, python_tag: str = "312", platform_tag: str = "win_amd6
         if "rc" in version.lower():       # release candidates are not what a
             continue                       # zero-touch box should install
         # (note: testing the *filename* instead would match "to[rc]h")
-        candidate = {"url": href if href.startswith("http") else TORCH_INDEX + "/" + href.lstrip("./"),
+        # the href is relative to the page it came from: cu126's page under the
+        # cu121 prefix would 403 and leave a zero-byte "wheel" behind
+        candidate = {"url": href if href.startswith("http") else base + "/" + href.lstrip("./"),
                      "version": version, "cuda": cuda, "python_tag": py_tag,
                      "platform": platform}
         if best is None or _version_key(version) > _version_key(best["version"]):
@@ -196,8 +198,9 @@ def find_torch_wheel(log=None) -> Dict[str, str]:
             continue
         py_tag = "%d%d" % sys.version_info[:2]
         platform_tag = "win_amd64" if os.name == "nt" else "linux_x86_64"
+        base = page.rsplit("/torch/", 1)[0]
         wheel = pick_wheel(html, python_tag=py_tag, platform_tag=platform_tag,
-                           cuda_tag="")
+                           cuda_tag="", base=base)
         if wheel:
             if log:
                 log("torch: %s (%s) on the index" % (wheel["version"], wheel["cuda"]))
@@ -360,6 +363,10 @@ def _ensure_torch(work: Path, wheels: Path, soft: Optional[float], threads: int,
     head = models.probe(wheel["url"])
     item["probe"] = head
     total = head.get("length") or 0
+    if not head.get("status") or head["status"] >= 400 or not total:
+        item.update(status="failed", errors=["%s -> HTTP %s (no length)"
+                                             % (wheel["url"], head.get("status"))])
+        return item
     if not target.exists() or target.stat().st_size != total:
         if soft and time.time() > soft:
             item.update(status="deferred", missing_bytes=total, written_bytes=0,
@@ -373,6 +380,11 @@ def _ensure_torch(work: Path, wheels: Path, soft: Optional[float], threads: int,
                         missing_bytes=exc.missing,
                         reason="the wheel resumes on the next run")
             return item
+    if target.stat().st_size != total:
+        item.update(status="deferred", written_bytes=target.stat().st_size,
+                    missing_bytes=max(0, total - target.stat().st_size),
+                    reason="the wheel resumes on the next run")
+        return item
     spec = "torch==" + wheel["version"] + "+" + wheel["cuda"]
     attempts = []
     run = {"exit_code": 1, "seconds": 0.0, "stdout_tail": [], "stderr_tail": []}
