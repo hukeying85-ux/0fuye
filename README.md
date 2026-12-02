@@ -230,6 +230,33 @@ python3 -m core.hub_mailbox run --kind deskfix --timeout 900 \
 
 ---
 
+## 2.9 任何分支都能打通台式机（一条命令，不需要共享写权限）
+
+`hub/mailbox` 那条总线要求调用方对这条 ref 有 push 权限，而 Arena 会话只拥有**自己那条分支**。
+所以另开一条：调用方在 `arena/<自己的分支>-jobs` 上提交 `inbox/<id>.json`（自己名下，永远有权限），
+台式机扫 peer 仓库的所有 `arena/*` 分支，把回执写进 `hub/mailbox/outbox/<id>.json`（调用方只读）。
+**没有一条分支会跑到别人的分支上去提交。**
+
+```bash
+python3 tools/desk.py doctor     # 只读：台式机活着吗？它看得见我这分支吗？
+python3 tools/desk.py ping       # 派一次 ping，等回执（≤ 60 s）
+python3 tools/desk.py matrix     # 12 条分支：谁带客户端、谁带会扫 arena/* 的 worker
+```
+
+2026-12-02 实测结论：台式机活着（心跳 08:25，`idle`），但**它加载的 `arena/32cd826e-0fuye`
+是仓库里最旧的 worker 之一，不认 `arena/*` 扫描，所以今天只有 `arena/7ed6241a-0fuye`
+一条分支能派单**；而带扫描的 worker 已经在 7 条分支上了。换掉它是一步、可回滚：
+
+```bash
+python3 tools/desk.py upgrade            # 先看计划：它会把哪条分支推到台式机的轮询分支
+python3 tools/desk.py upgrade --push --yes
+```
+
+台式机每轮都 `fetch + reset --hard origin/<它的分支>` 并重新读脚本，所以推完 ≤ 60 s 自动换新，
+**不用碰键盘**。细节、证据链与边界见 [`docs/desk_all_branches_zh.md`](docs/desk_all_branches_zh.md)。
+
+---
+
 ## 3. 零 Token 手机推送（ntfy：`arena-beacon-95bc796a66`）
 
 ```bash
