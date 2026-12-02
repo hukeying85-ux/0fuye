@@ -232,6 +232,25 @@ def test_a_render_that_says_torch_is_too_old_is_repaired_once(monkeypatch, tmp_p
     assert calls == {"render": 2, "install": 1}
 
 
+def test_the_repair_path_does_not_hand_install_flags_to_render(monkeypatch, tmp_path):
+    """Measured: TypeError: render() got an unexpected keyword argument 'threads'."""
+    root = _fake_weights(tmp_path)
+    monkeypatch.setattr(video, "gpu_info", lambda: {"torch": {"version": "2.5.1+cu121",
+                                                              "cuda": True}})
+    seen = {}
+
+    def strict_render(root_, outdir, prompt, log=None, frames=16, steps=12, size=512,
+                      fps=8, seed=42, guidance=7.5, embed_max_bytes=1200000, timeout=1800):
+        seen["render_kwargs"] = sorted(locals())
+        return {"action": "render", "ok": True, "summary": "render: fine"}
+
+    monkeypatch.setattr(video, "render", strict_render)
+    result = video.render_with_repair(root, tmp_path / "out", tmp_path / "work", "a boat",
+                                      threads=6, frames=16)
+    assert result["ok"] is True
+    assert "threads" not in seen["render_kwargs"]
+
+
 def test_a_render_failure_that_is_not_a_version_clash_is_not_retried(monkeypatch, tmp_path):
     root = _fake_weights(tmp_path)
     monkeypatch.setattr(video, "gpu_info", lambda: {"torch": {"version": "2.5.1+cu121",

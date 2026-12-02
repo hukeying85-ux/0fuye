@@ -518,6 +518,8 @@ def render_with_repair(root: Path, outdir: Path, work: Path, prompt: str, log=No
     general rule is "believe the error": a render that fails with "requires
     `torch>=X`" is fixed by installing a diffusers that accepts what we have.
     """
+    options = dict(options)
+    threads = int(options.pop("threads", 6)) or 6   # install's knob, not render's
     try:
         return render(root, outdir, prompt, log=log, **options)
     except VideoError as exc:
@@ -525,7 +527,7 @@ def render_with_repair(root: Path, outdir: Path, work: Path, prompt: str, log=No
             raise
         if log:
             log("diffusers is newer than this torch; pinning %s and retrying" % DIFFUSERS_PINNED)
-        repair = install(work, threads=options.get("threads", 6), log=log,
+        repair = install(work, threads=threads, log=log,
                          extra_specs=[DIFFUSERS_PINNED])
         if not repair.get("ok"):
             raise VideoError(str(exc) + " | the downgrade to " + DIFFUSERS_PINNED + " failed")
