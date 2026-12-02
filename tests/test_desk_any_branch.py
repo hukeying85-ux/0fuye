@@ -62,9 +62,12 @@ def _load_client():
 desk = _load_client()
 
 
-def _git(cwd, *args):
+def _git(cwd, *args, date=None):
     env = dict(os.environ)
     env.update(GIT_ENV)
+    if date:
+        env["GIT_AUTHOR_DATE"] = date
+        env["GIT_COMMITTER_DATE"] = date
     proc = subprocess.run(["git"] + list(args), cwd=str(cwd), env=env,
                           capture_output=True, text=True)
     assert proc.returncode == 0, "git %s failed: %s" % (" ".join(args),
@@ -80,17 +83,17 @@ def _write(path, text):
         handle.write(text)
 
 
-def _commit_all(seed, message):
+def _commit_all(seed, message, date=None):
     _git(seed, "add", "-A")
-    _git(seed, "commit", "--quiet", "--allow-empty", "-m", message)
+    _git(seed, "commit", "--quiet", "--allow-empty", "-m", message, date=date)
 
 
-def _publish(seed, branch, files, message="add files"):
+def _publish(seed, branch, files, message="add files", date=None):
     """Create/refresh ``branch`` in the seed clone and push it."""
     _git(seed, "checkout", "--quiet", "-B", branch)
     for rel, text in files.items():
         _write(os.path.join(seed, rel), text)
-    _commit_all(seed, message)
+    _commit_all(seed, message, date=date)
     _git(seed, "push", "--quiet", "origin", branch)
 
 
@@ -317,7 +320,13 @@ def test_doctor_calls_it_reachable_when_the_worker_has_the_scan(rig, monkeypatch
     assert state["all_branches"] is True
 
 
-def test_stale_heartbeat_is_not_alive(rig):
+def test_a_stale_heartbeat_on_a_fresh_tip_still_counts_as_alive(rig):
+    """A deployment overwrites hub_heartbeat.json; that is not a dead desk.
+
+    The copy in this repository is from 2026-10-30, so the first deploy to the
+    desk branch makes the heartbeat look 47k minutes old while the desk is
+    committing every 60 s.  The tip and the worker report carry the truth.
+    """
     _publish(rig["seed"], "arena/desk-old", {
         WORKER_PATH: NEW_WORKER,
         "results/status/hub_heartbeat.json": json.dumps(
@@ -325,9 +334,43 @@ def test_stale_heartbeat_is_not_alive(rig):
              "branch": "arena/desk-old", "head": "0ldc0de", "state": "idle"}),
     }, message="stale desk branch")
     state = desk.desk_state(rig["agent"], fetch=True)
-    assert state["alive"] is False
-    assert state["all_branches"] is False
     assert state["age_minutes"] > 500
+    assert state["alive"] is True
+    assert state["liveness"] == "branch tip"
+    assert state["commit_age_minutes"] < 20
+
+
+def test_a_desk_that_stopped_committing_and_heartbeating_is_not_alive(rig):
+    _publish(rig["seed"], "arena/desk-dead", {
+        WORKER_PATH: NEW_WORKER,
+        "results/status/hub_heartbeat.json": json.dumps(
+            {"schema": "cgmd.heartbeat.v1", "at": _stamp(600), "host": "FAKE-DESK",
+             "branch": "arena/desk-dead", "head": "0ldc0de", "state": "idle"}),
+    }, message="dead desk branch", date="2026-10-30T00:00:00+00:00")
+    state = desk.desk_state(rig["agent"], fetch=True)
+    assert state["alive"] is False
+    assert state["liveness"] == "none"
+    assert state["all_branches"] is False
+
+
+def test_the_desk_is_picked_by_its_latest_publication_not_the_repo_copy(rig):
+    """Several branches carry a hub_heartbeat.json; only one of them is the desk."""
+    _publish(rig["seed"], "arena/copy-of-repo", {
+        "results/status/hub_heartbeat.json": json.dumps(
+            {"schema": "cgmd.heartbeat.v1", "at": _stamp(40000), "host": "OLD",
+             "branch": "main", "head": "0", "state": "idle"}),
+        "results/status/hub_mailbox.json": json.dumps(
+            {"schema": "cgmd.mailbox.worker.v1", "generated_at": _stamp(40000)}),
+    }, message="stale copy", date="2026-10-30T00:00:00+00:00")
+    _publish(rig["seed"], "arena/live-desk", {
+        WORKER_PATH: NEW_WORKER,
+        "results/status/hub_mailbox.json": json.dumps(
+            {"schema": "cgmd.mailbox.worker.v1", "generated_at": _stamp(2), "queued": 0,
+             "peer_repos": ["hukeying85-ux/0fuye#arena/sess-1"]}),
+    }, message="live desk")
+    state = desk.desk_state(rig["agent"], fetch=True)
+    assert state["desk_branch"] == "arena/live-desk"
+    assert state["liveness"] == "worker report"
 
 
 def test_upgrade_refuses_a_source_branch_without_the_scan(rig):

@@ -436,37 +436,75 @@ def worker_caps(repo, commit):
 
 
 def desk_state(repo, remote=DEFAULT_REMOTE, fetch=False):
-    """Find the desk from its heartbeat, then read what it can actually do."""
+    """Find the desk from what it publishes, then read what it can actually do.
+
+    Three stamps identify it, and all three matter:
+
+    * ``hub_heartbeat.json`` ``at``      - written at most every HeartbeatMinutes (60)
+    * ``hub_mailbox.json`` ``generated_at`` - written whenever a poll changes it
+    * the branch tip's committer date    - moves whenever the desk publishes anything
+
+    A deployment replaces the first file with whatever the branch carried (the
+    copy in this repository is from 2026-10-30), so a stale heartbeat is *not*
+    evidence of a dead desk: the tip and the worker report are.  Picking the
+    branch by heartbeat alone is how this once reported a live desk as dead.
+    """
     rows = remote_branches(repo, remote, fetch=fetch)
     best = None
     for branch, sha in rows:
         beat = read_json(repo, sha, HEARTBEAT_PATH)
-        if not beat:
+        wstate = read_json(repo, sha, WORKER_STATE_PATH)
+        if not beat and not wstate:
             continue
-        stamp = _parse_stamp(beat.get("at"))
-        if stamp is None:
+        stamps = [_parse_stamp((beat or {}).get("at")),
+                  _parse_stamp((wstate or {}).get("generated_at"))]
+        stamps = [stamp for stamp in stamps if stamp]
+        if not stamps:
             continue
-        if best is None or stamp > best["_stamp"]:
-            best = {"_stamp": stamp, "branch": branch, "sha": sha, "beat": beat}
+        newest = max(stamps)
+        if best is None or newest > best["stamp"]:
+            best = {"stamp": newest, "branch": branch, "sha": sha, "beat": beat or {},
+                    "worker_state": wstate or {}}
     if best is None:
         return {"found": False, "branches": rows,
-                "reason": "no %s on any %s branch" % (HEARTBEAT_PATH, remote)}
-    state = {"found": True, "branches": rows, "desk_branch": best["branch"],
-             "desk_sha": best["sha"], "heartbeat": best["beat"],
-             "age_minutes": _age_minutes(best["beat"].get("at"))}
-    worker_state = read_json(repo, best["sha"], WORKER_STATE_PATH) or {}
-    state["worker_state"] = worker_state
+                "reason": "no heartbeat or worker report on any %s branch" % remote}
+
+    code, out, _ = _run(repo, ["log", "-1", "--format=%ct", best["sha"]])
+    tip_epoch = int(out.strip()) if code == 0 and out.strip().isdigit() else None
+    commit_age = round((time.time() - tip_epoch) / 60.0, 1) if tip_epoch else None
+
+    state = {
+        "found": True,
+        "branches": rows,
+        "desk_branch": best["branch"],
+        "desk_sha": best["sha"],
+        "heartbeat": best["beat"],
+        "worker_state": best["worker_state"],
+        "age_minutes": _age_minutes(best["beat"].get("at")),
+        "report_age_minutes": _age_minutes(best["worker_state"].get("generated_at")),
+        "commit_age_minutes": commit_age,
+        "commit_at": (time.strftime("%Y-%m-%dT%H:%M:%S+00:00", time.gmtime(tip_epoch))
+                      if tip_epoch else None),
+    }
     state["caps"] = worker_caps(repo, best["sha"])
-    peers = [str(item) for item in (worker_state.get("peer_repos") or [])]
+    peers = [str(item) for item in (best["worker_state"].get("peer_repos") or [])]
     state["peer_repos"] = peers
     slug = _origin_slug(repo, remote)
     state["origin_slug"] = slug
     state["peer_covers_repo"] = bool(slug) and any(p.split("#")[0] == slug for p in peers)
-    state["alive"] = state["age_minutes"] is not None and state["age_minutes"] < 150
+
+    fresh = {
+        "heartbeat": (state["age_minutes"] is not None and state["age_minutes"] < 150),
+        "worker report": (state["report_age_minutes"] is not None
+                          and state["report_age_minutes"] < 30),
+        "branch tip": (commit_age is not None and commit_age < 20),
+    }
+    state["liveness"] = next((name for name, ok in fresh.items() if ok), "none")
+    state["alive"] = state["liveness"] != "none"
     state["all_branches"] = bool(state["alive"] and state["caps"]["arena_scan"]
                                  and state["peer_covers_repo"])
-    state["queued"] = worker_state.get("queued")
-    state["allow_shell"] = worker_state.get("allow_shell")
+    state["queued"] = best["worker_state"].get("queued")
+    state["allow_shell"] = best["worker_state"].get("allow_shell")
     return state
 
 
@@ -537,7 +575,10 @@ def cmd_doctor(args, repo):
         "state": beat.get("state"),
         "heartbeat_at": beat.get("at"),
         "heartbeat_age_minutes": state["age_minutes"],
+        "worker_report_age_minutes": state.get("report_age_minutes"),
+        "branch_tip_age_minutes": state.get("commit_age_minutes"),
         "alive": state["alive"],
+        "liveness_signal": state.get("liveness"),
         "worker_caps": caps,
         "peer_repos": state["peer_repos"],
         "peer_covers_this_repo": state["peer_covers_repo"],
@@ -746,7 +787,7 @@ def cmd_upgrade(args, repo):
     while time.time() < deadline:
         time.sleep(15)
         fresh = desk_state(repo, args.remote, fetch=True)
-        if fresh.get("desk_sha") == rows[source] or fresh.get("caps", {}).get("arena_scan"):
+        if fresh.get("caps", {}).get("arena_scan") and fresh.get("alive"):
             plan["loaded_head"] = str((fresh.get("heartbeat") or {}).get("head", ""))[:7]
             plan["can_serve_every_branch"] = fresh.get("all_branches")
             plan["peer_repos"] = fresh.get("peer_repos")
