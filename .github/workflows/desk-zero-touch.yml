@@ -47,8 +47,10 @@ permissions:
   contents: write
 
 concurrency:
+  # the newest commit is the one that should be on the desk: a queued run that is
+  # still waiting on an older commit only wastes the desk's only job slot.
   group: desk-zero-touch
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 env:
   # The branch the desk has in its cgmd_hub.local.json today.  `tools/desk.py
