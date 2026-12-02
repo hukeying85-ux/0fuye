@@ -17,7 +17,7 @@
     runs it here on the Windows GROMACS / GPU, and publishes the answer back.
     Nothing is ever written to the caller's branch, so no rebase conflicts.
 
-    Supported kinds: ping, selfcheck, smoke, sync, gmx, pipeline, files, comic,
+    Supported kinds: ping, selfcheck, smoke, sync, gmx, pipeline, files, comic, video,
     deskdiag, deskfix, shell (opt-in).  pipeline runs the whole Martini 3 chain with
     the NATIVE Windows python + gmx.exe (no WSL).  comic deploys the comic
     pipelines and provisions the local diffusion models, never a free-form shell.
@@ -1132,6 +1132,107 @@ function Invoke-JobComic {
     }
 }
 
+function Invoke-JobVideo {
+    # Install the text-to-video stack and render one clip from the weights this
+    # box already holds (SD 1.5 + AnimateDiff v2 + the ft-MSE VAE).  Same
+    # contract as Invoke-JobComic: NOT a shell - the only program it may start is
+    # deploy_video.py from this repository, every argument comes from a
+    # whitelist, and wheels and clips stay under run_root so nothing large can
+    # reach the checkout.
+    param($JobArgs)
+    $action = [string](Get-Property $JobArgs 'action' 'auto')
+    $known = @('auto', 'survey', 'install', 'render')
+    if ($known -notcontains $action) {
+        return [ordered]@{ status = 'unsupported'
+                           summary = ('video: unknown action "' + $action + '" (auto|survey|install|render)') }
+    }
+    $videoScript = Join-Path (Join-Path $RepoPath 'skills\cgmd-hub\scripts') 'deploy_video.py'
+    if (-not (Test-Path -LiteralPath $videoScript)) {
+        return [ordered]@{ status = 'unsupported'; summary = ('video: missing ' + $videoScript) }
+    }
+    $python = Get-ComicPython
+    if (-not $python) {
+        return [ordered]@{ status = 'unsupported'
+                           summary = 'video: no native Python >= 3.8 (tried py -3, python, python3)' }
+    }
+    $runRoot = Get-CgmdRoot -Name 'run_root' -Default 'F:\cgmd\runs'
+    $modelRoot = [string](Get-Property $JobArgs 'model_root' '')
+    if (-not $modelRoot) { $modelRoot = Join-Path (Split-Path -Parent $runRoot) 'models' }
+    $workRoot = Join-Path (Split-Path -Parent $runRoot) 'video'
+    foreach ($dirPath in @($modelRoot, $workRoot)) {
+        if ($dirPath -notmatch '^[A-Za-z]:\\[A-Za-z0-9_ .:\\-]*$') {
+            return [ordered]@{ status = 'unsupported'; summary = ('video: invalid path ' + $dirPath) }
+        }
+    }
+    $stamp = Get-Date -Format 'yyyyMMdd-HHmmss'
+    $rundir = Join-Path $runRoot ('video-' + $stamp)
+    foreach ($dir in @($rundir, $workRoot, $modelRoot)) {
+        if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }
+    }
+    $prompt = [string](Get-Property $JobArgs 'prompt' 'a paper boat drifting down a rainy street, cinematic')
+    $prompt = ($prompt -replace '[\r\n"]', ' ').Trim()
+    if ($prompt.Length -gt 300) { $prompt = $prompt.Substring(0, 300) }
+    $frames = [int](Get-Property $JobArgs 'frames' 16)
+    $steps = [int](Get-Property $JobArgs 'steps' 12)
+    $size = [int](Get-Property $JobArgs 'size' 512)
+    $fps = [int](Get-Property $JobArgs 'fps' 8)
+    $seed = [int](Get-Property $JobArgs 'seed' 42)
+    $embed = [int](Get-Property $JobArgs 'embed_max_bytes' 1200000)
+    $frames = [math]::Max(8, [math]::Min(24, $frames))
+    $steps = [math]::Max(4, [math]::Min(30, $steps))
+    $size = [math]::Max(256, [math]::Min(640, $size))
+    $fps = [math]::Max(6, [math]::Min(24, $fps))
+    $embed = [math]::Max(0, [math]::Min(4000000, $embed))
+    $budget = [int](Get-Property $JobArgs 'timeout_s' $MaxJobSeconds)
+    $budget = [math]::Max(300, [math]::Min($MaxJobSeconds, $budget))
+    $receiptFile = Join-Path $rundir 'video-receipt.json'
+    $logFile = Join-Path $rundir 'video.log'
+    $watch = [System.Diagnostics.Stopwatch]::StartNew()
+    $quote = '"'
+    # stop well before the runner's own ceiling so the receipt is written
+    $soft = [int][math]::Max(60, $budget - $watch.Elapsed.TotalSeconds - 90)
+    $limit = [int][math]::Max(120, $budget - $watch.Elapsed.TotalSeconds - 30)
+    $line = $python + ' ' + $quote + $videoScript + $quote + ' --action ' + $action
+    $line += ' --root ' + $quote + $modelRoot + $quote + ' --work ' + $quote + $workRoot + $quote
+    $line += ' --deadline-seconds ' + [string]$soft + ' --frames ' + [string]$frames
+    $line += ' --steps ' + [string]$steps + ' --size ' + [string]$size + ' --fps ' + [string]$fps
+    $line += ' --seed ' + [string]$seed + ' --embed-max-bytes ' + [string]$embed
+    $line += ' --prompt ' + $quote + $prompt + $quote
+    $line += ' --out ' + $quote + $receiptFile + $quote + ' --quiet'
+    $step = Invoke-ComicStep -Name ('video-' + $action) -CommandLine $line -Log $logFile -Limit $limit -ReceiptFile $receiptFile -WorkingDirectory $rundir
+    $watch.Stop()
+    $status = [string]$step['status']
+    $receipt = $step['receipt']
+    $text = 'video ' + $action + ' exit ' + [string]$step['exit_code']
+    if ($receipt -and $receipt['summary']) { $text = [string]$receipt['summary'] }
+    # a receipt that says "deferred" is progress, not a failure: the next run of
+    # the schedule picks the wheel up where this one stopped
+    if ($receipt -and $receipt['deferred'] -and $receipt['deferred'].Count -gt 0) { $status = 'ok' }
+    return [ordered]@{
+        status    = $status
+        summary   = ('video ' + $action + ' -> ' + $status + ': ' + $text)
+        detail    = [ordered]@{
+            action    = $action
+            status    = $status
+            python    = $python
+            rundir    = $rundir
+            work      = $workRoot
+            model_root = $modelRoot
+            prompt    = $prompt
+            frames    = $frames
+            steps     = $steps
+            size      = $size
+            fps       = $fps
+            seed      = $seed
+            seconds   = [math]::Round($watch.Elapsed.TotalSeconds, 1)
+            budget_s  = $budget
+            command   = $line
+            receipt   = $receipt
+        }
+        logs_tail = @(Get-Tail -Path $logFile -Count 40)
+    }
+}
+
 function Invoke-JobPipeline {
     # The whole Martini 3 chain (structure -> martinize2 -> insane -> topology ->
     # EM -> eq -> production -> analysis) executed by the NATIVE Windows python
@@ -1690,6 +1791,7 @@ function Invoke-Job {
         'shell'     { return Invoke-JobShell -JobArgs $jobArgs }
         'pipeline'  { return Invoke-JobPipeline -JobArgs $jobArgs }
         'comic'     { return Invoke-JobComic -JobArgs $jobArgs }
+        'video'     { return Invoke-JobVideo -JobArgs $jobArgs }
         'files'     { return Invoke-JobFiles -JobArgs $jobArgs }
         default     { return [ordered]@{ status = 'unsupported'; summary = ('unknown kind: ' + $kind) } }
     }

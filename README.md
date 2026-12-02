@@ -280,6 +280,10 @@ GROMACS 2025.1 原生 CUDA / 轮询 60 s；Tailscale 节点地址 `100.84.137.11
 派单回执 `comic auto -> ok`、整单 15.5 s。链路要点：**主机给的字节数优先于清单**
 （清单曾比文件长 4.1 MB，导致最后一个分片永远越界被拒），加上分块并行、跨运行续传、
 软截止与 `waiting … to go` 回执。
+文生视频（AnimateDiff v2）走的是同一套零动作链路：`kind: video` 装 CUDA torch
+（2.4 GB wheel 用分块续传下）、用**已经下好的三个权重**渲染 16 帧测试片，
+mp4 以 base64 塞进回执送回，台式机不需要任何云盘 Token。
+见 [`docs/video_stack_zh.md`](docs/video_stack_zh.md)。
 细节见 [`docs/comic_autopilot_zh.md`](docs/comic_autopilot_zh.md)。
 
 ---
