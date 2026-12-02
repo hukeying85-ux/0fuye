@@ -71,6 +71,29 @@ accelerate 1.16.0 | imageio 2.38.2 | imageio-ffmpeg 0.8.2 | safetensors 0.8.0
 GPU: NVIDIA RTX A4000 16376 MiB / driver 596.71
 ```
 
+## 4.5 第一段真片（2026-12-02 实测，不是预期值）
+
+第 11 次派单 `20261202T082931-9cf3`，`status: ok`，总耗时 **220.81 s**：
+
+```
+survey : NVIDIA RTX A4000, torch 2.14.1+cu126 cuda=True, ffmpeg yes, models 3/3, 1.2 TB free
+install: 2/2 step(s) ready        (torch-cuda present 2.14.1+cu126, runtime-packages present)
+render : 543.0 KB, 16 frames, 196.2s, peak 5.8 GB VRAM
+```
+
+| 项 | 值 |
+|---|---|
+| 文件 | `F:\cgmd\video\render-20261202-162956\test-clip.mp4` |
+| 大小 / sha256 | 555 989 B / `84360b38…a681222a58c` |
+| 参数 | 512×512, 16 帧, 8 fps, 12 steps, seed 42, guidance 7.5 |
+| adapter | `diffusers-format`（`F:\cgmd\models\AnimateDiff\motion-adapter-v1-5-2`） |
+| 耗时 / 显存 | 196.2 s / 峰值 5.78 GB（16 GB 卡余量充足） |
+| base64 | 741 320 字符，小于 4 MB 上限，随回执一起回传 |
+| 副本 | 工作区 `media/video-tests/test-clip-20261202T082956.mp4`；Google 云端硬盘 `cgmd-video-tests/cgmd-test-clip-20261202T082956.mp4` |
+
+回执里的 `mp4_base64` 解码后与 `sha256` 一致，`ftypisom` + `moov` + `mdat` 齐全，
+所以这不是"写了个空文件就算成功"。
+
 ## 5. 守卫没变
 
 `kind: video` 和 `kind: comic` 是同一把锁：`allow_shell` 仍然是 `false`，
