@@ -1204,10 +1204,12 @@ function Invoke-JobVideo {
     $status = [string]$step['status']
     $receipt = $step['receipt']
     $text = 'video ' + $action + ' exit ' + [string]$step['exit_code']
-    if ($receipt -and $receipt['summary']) { $text = [string]$receipt['summary'] }
+    $carried = [string](Get-Property $receipt 'summary' '')
+    if ($carried) { $text = $carried }
     # a receipt that says "deferred" is progress, not a failure: the next run of
     # the schedule picks the wheel up where this one stopped
-    if ($receipt -and $receipt['deferred'] -and $receipt['deferred'].Count -gt 0) { $status = 'ok' }
+    $waiting = @(Get-Property $receipt 'deferred' @())
+    if ($waiting.Count -gt 0) { $status = 'ok' }
     return [ordered]@{
         status    = $status
         summary   = ('video ' + $action + ' -> ' + $status + ': ' + $text)

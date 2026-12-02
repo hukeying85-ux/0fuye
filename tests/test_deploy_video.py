@@ -52,6 +52,56 @@ def test_pick_wheel_takes_the_newest_matching_cuda_build():
     assert wheel["url"].endswith("torch-2.8.0%2Bcu121-cp312-cp312-win_amd64.whl")
 
 
+def test_pick_wheel_reads_hrefs_that_carry_a_sha256_fragment():
+    """PyPI-style pages end every link with #sha256=...; missing that was a bug."""
+    html = ('<a href="/whl/cu121/torch-2.5.1%2Bcu121-cp312-cp312-win_amd64.whl'
+            '#sha256=deadbeef">torch</a>')
+    wheel = video.pick_wheel(html)
+    assert wheel is not None
+    assert wheel["version"] == "2.5.1"
+    assert wheel["url"].endswith("torch-2.5.1%2Bcu121-cp312-cp312-win_amd64.whl")
+
+
+def test_pip_walks_past_a_mirror_that_answers_with_nothing(monkeypatch, tmp_path):
+    """Measured: pip.conf pointed at a mirror, which replied "versions: none"."""
+    monkeypatch.setattr(video, "module_version", lambda name: None)
+    monkeypatch.setattr(video, "gpu_info", lambda: {"torch": {"version": "2.5.1+cu121",
+                                                              "cuda": True}})
+    seen = []
+
+    def fake_run(command, timeout=1800, log=None):
+        index = command[command.index("--index-url") + 1] if "--index-url" in command else "(none)"
+        seen.append(index)
+        if index == video.PIP_INDEXES[0]:
+            return {"command": command, "exit_code": 1, "seconds": 1.0, "stdout_tail": [],
+                    "stderr_tail": ["ERROR: No matching distribution found for diffusers>=0.27"]}
+        return {"command": command, "exit_code": 0, "seconds": 9.0,
+                "stdout_tail": ["Successfully installed diffusers-0.33.0"], "stderr_tail": []}
+
+    monkeypatch.setattr(video, "_run", fake_run)
+    receipt = video.install(tmp_path / "work")
+    item = receipt["items"][0]
+    assert item["status"] == "downloaded"
+    assert item["index"] == video.PIP_INDEXES[1]
+    assert [attempt["exit_code"] for attempt in item["attempts"]] == [1, 0]
+    assert seen[0] == "https://pypi.org/simple"
+    assert receipt["ok"] is True
+
+
+def test_pip_says_which_indexes_it_tried_when_all_of_them_fail(monkeypatch, tmp_path):
+    monkeypatch.setattr(video, "module_version", lambda name: None)
+    monkeypatch.setattr(video, "gpu_info", lambda: {"torch": {"version": "2.5.1+cu121",
+                                                              "cuda": True}})
+    monkeypatch.setattr(video, "_run", lambda *a, **k: {
+        "command": a[0], "exit_code": 1, "seconds": 1.0, "stdout_tail": [],
+        "stderr_tail": ["ERROR: no network"]})
+    receipt = video.install(tmp_path / "work")
+    item = receipt["items"][0]
+    assert item["status"] == "failed"
+    assert len(item["attempts"]) == len(video.PIP_INDEXES) + 1
+    assert receipt["ok"] is False
+
+
 def test_pick_wheel_ignores_release_candidates_and_says_nothing_when_empty():
     html = _index_html("torch-2.9.0rc1%2Bcu121-cp312-cp312-win_amd64.whl",
                        "torch-2.5.1%2Bcu121-cp312-cp312-win_amd64.whl")

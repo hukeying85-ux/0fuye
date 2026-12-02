@@ -44,8 +44,18 @@ import deploy_models as models  # noqa: E402  (shared downloader, tested there)
 
 SCHEMA = "cgmd.video.v1"
 TORCH_INDEX = "https://download.pytorch.org/whl/cu121"
-TORCH_INDEX_PAGES = [TORCH_INDEX + "/torch/"]
+# tried in order: cu121 first because the box's driver is new enough for all of
+# them, but pytorch retires a cuda line from time to time and the page for it
+# then stops carrying this interpreter's wheels
+TORCH_INDEX_PAGES = [TORCH_INDEX + "/torch/",
+                     "https://download.pytorch.org/whl/cu124/torch/",
+                     "https://download.pytorch.org/whl/cu126/torch/"]
 # small, pure-python-ish wheels: pip handles these over a slow link with retries
+PIP_INDEXES = [
+    "https://pypi.org/simple",
+    "https://mirrors.tuna.tsinghua.edu.cn/pypi/web/simple",
+    "https://mirrors.aliyun.com/pypi/simple",
+]
 RUNTIME_PACKAGES = [
     "diffusers>=0.27",
     "transformers>=4.38",
@@ -75,7 +85,9 @@ def model_paths(root: Path) -> Dict[str, Path]:
 # torch wheel discovery
 # ---------------------------------------------------------------------------
 WHEEL_RE = re.compile(
-    r'href="[^"]*?(torch-(\d+(?:\.\d+)*)(?:%2B|\+)(cu\d+)-cp(\d+)-cp\d+-(win_amd64|linux_x86_64)\.whl)"',
+    # the hash fragment is part of every href on a PyPI-style page; without it
+    # the pattern silently finds nothing and the job reports "no wheel"
+    r'href="[^"]*?(torch-(\d+(?:\.\d+)*)(?:%2B|\+)(cu\d+)-cp(\d+)-cp\d+-(win_amd64|linux_x86_64)\.whl)(?:#[^"]*)?"',
     re.IGNORECASE)
 
 
@@ -111,6 +123,7 @@ def pick_wheel(html: str, python_tag: str = "312", platform_tag: str = "win_amd6
 
 def find_torch_wheel(log=None) -> Dict[str, str]:
     errors = []
+    seen = []
     for page in TORCH_INDEX_PAGES:
         info = models.probe(page)
         if not info.get("status") or info["status"] >= 400:
@@ -123,14 +136,23 @@ def find_torch_wheel(log=None) -> Dict[str, str]:
         except Exception as exc:                      # noqa: BLE001 - report, never crash
             errors.append("%s -> %s" % (page, exc))
             continue
-        wheel = pick_wheel(html, python_tag="%d%d" % sys.version_info[:2],
-                           platform_tag="win_amd64" if os.name == "nt" else "linux_x86_64")
+        py_tag = "%d%d" % sys.version_info[:2]
+        platform_tag = "win_amd64" if os.name == "nt" else "linux_x86_64"
+        wheel = pick_wheel(html, python_tag=py_tag, platform_tag=platform_tag,
+                           cuda_tag="")
         if wheel:
             if log:
                 log("torch: %s (%s) on the index" % (wheel["version"], wheel["cuda"]))
             return wheel
-        errors.append("%s -> no cp%d wheel" % (page, sys.version_info[0] * 100 + sys.version_info[1]))
-    raise VideoError("no CUDA torch wheel found: " + "; ".join(errors))
+        anchors = len(re.findall(r'href="', html))
+        sample = [match.group(1) for match in WHEEL_RE.finditer(html)][:1]
+        seen.append({"page": page, "bytes": len(html), "hrefs": anchors,
+                     "first_wheel": sample[0] if sample else "",
+                     "wanted": "torch-*-cp%s-cp%s-*.whl" % (py_tag, py_tag)})
+        errors.append("%s -> no cp%s %s wheel (%d hrefs, %d bytes)"
+                      % (page, py_tag, platform_tag, anchors, len(html)))
+    raise VideoError("no CUDA torch wheel found: " + "; ".join(errors)
+                     + " | pages: " + json.dumps(seen))
 
 
 # ---------------------------------------------------------------------------
@@ -260,11 +282,31 @@ def install(work: Path, deadline_seconds: float = 0, threads: int = 6, log=None)
         item["status"] = "deferred"
         item["reason"] = "job budget reached before pip could run"
     else:
-        run = _run([sys.executable, "-m", "pip", "install", "--no-input", "--disable-pip-version-check",
-                    "--retries", "20", "--timeout", "60"] + missing,
-                   timeout=int(max(120, (soft - time.time()) if soft else 1200)), log=log)
-        item["status"] = "downloaded" if run["exit_code"] == 0 else "failed"
-        item.update({key: run[key] for key in ("exit_code", "seconds", "stdout_tail", "stderr_tail")})
+        # this box's pip.conf points at a mirror that answered
+        # "No matching distribution found ... (from versions: none)", so the
+        # index is chosen here instead of inherited: public PyPI first, then the
+        # two mirrors a China-side box usually reaches, then whatever is
+        # configured.
+        attempts = []
+        budget = int(max(150, (soft - time.time()) if soft else 1200))
+        for index in (PIP_INDEXES + [""]):
+            command = [sys.executable, "-m", "pip", "install", "--no-input",
+                       "--disable-pip-version-check", "--retries", "20", "--timeout", "60"]
+            if index:
+                command += ["--index-url", index]
+            command += missing
+            run = _run(command, timeout=budget, log=log)
+            attempts.append({"index": index or "(configured)", "exit_code": run["exit_code"],
+                             "stderr_tail": run["stderr_tail"]})
+            if run["exit_code"] == 0:
+                item.update({key: run[key] for key in ("exit_code", "seconds",
+                                                       "stdout_tail", "stderr_tail")})
+                item["index"] = index or "(configured)"
+                break
+        item["attempts"] = attempts
+        item["status"] = "downloaded" if any(a["exit_code"] == 0 for a in attempts) else "failed"
+        if item["status"] == "failed":
+            item.setdefault("exit_code", 1)
     items.append(item)
 
     # 2. CUDA torch: one ~2.4 GB wheel, fetched by ranges and resumed across runs
@@ -298,10 +340,22 @@ def install(work: Path, deadline_seconds: float = 0, threads: int = 6, log=None)
                             "deferred": [entry["name"] for entry in items
                                          if entry["status"] == "deferred"],
                             "items": items, "time": time.strftime("%Y-%m-%dT%H:%M:%S%z")}
-            run = _run([sys.executable, "-m", "pip", "install", "--no-input",
-                        "--disable-pip-version-check", "--find-links", str(wheels),
-                        "torch==" + wheel["version"] + "+" + wheel["cuda"]],
-                       timeout=int(max(300, (soft - time.time()) if soft else 1800)), log=log)
+            torch_spec = "torch==" + wheel["version"] + "+" + wheel["cuda"]
+            run = {"exit_code": 1, "seconds": 0.0, "stdout_tail": [], "stderr_tail": []}
+            tried = []
+            for index in PIP_INDEXES + [""]:
+                command = [sys.executable, "-m", "pip", "install", "--no-input",
+                           "--disable-pip-version-check", "--find-links", str(wheels)]
+                if index:
+                    command += ["--index-url", index]
+                command.append(torch_spec)
+                run = _run(command, timeout=int(max(300, (soft - time.time())
+                                                    if soft else 1800)), log=log)
+                tried.append({"index": index or "(configured)", "exit_code": run["exit_code"]})
+                if run["exit_code"] == 0:
+                    torch_item["index"] = index or "(configured)"
+                    break
+            torch_item["attempts"] = tried
             torch_item.update(status="downloaded" if run["exit_code"] == 0 else "failed",
                               bytes=total, version=wheel["version"] + "+" + wheel["cuda"])
             torch_item.update({key: run[key] for key in ("exit_code", "seconds", "stdout_tail")})

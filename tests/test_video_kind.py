@@ -58,8 +58,16 @@ def test_the_job_stops_before_the_runner_ceiling_so_a_receipt_exists(body):
 
 
 def test_deferred_counts_as_progress_not_failure(body):
-    assert "if ($receipt -and $receipt['deferred']" in body
-    assert "$status = 'ok'" in body
+    assert "$waiting = @(Get-Property $receipt 'deferred' @())" in body
+    assert "if ($waiting.Count -gt 0) { $status = 'ok' }" in body
+
+
+def test_the_summary_comes_from_the_receipt_not_from_the_exit_code(body):
+    # the 06:47 run exited 1 with a receipt full of detail and still reported
+    # "video auto exit 1": the receipt was read with [] indexing, which a
+    # ConvertFrom-Json object does not answer
+    assert "$carried = [string](Get-Property $receipt 'summary' '')" in body
+    assert "if ($carried) { $text = $carried }" in body
 
 
 def test_the_clip_comes_back_inside_the_receipt(body):
