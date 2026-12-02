@@ -1,0 +1,18 @@
+{
+  "args": {
+    "action": "auto",
+    "fps": 8,
+    "frames": 16,
+    "prompt": "anime style, a young courier running across rain-soaked rooftops at dusk, dynamic camera, cinematic lighting",
+    "size": 512,
+    "steps": 12
+  },
+  "created_at": "2026-12-02T07:44:42+00:00",
+  "from": "user",
+  "host": "e2b.local",
+  "id": "20261202T074442-6433",
+  "kind": "video",
+  "note": "video: adapter fallback, render one clip",
+  "schema": "cgmd.mailbox.request.v1",
+  "timeout_s": 3600
+}
