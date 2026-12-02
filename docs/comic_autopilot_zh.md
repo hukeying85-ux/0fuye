@@ -144,6 +144,28 @@ models-verify   fail   0.3 s 1/3 valid
 `.part` 就地截断到真实长度，账本也跟着裁掉越界的区间——不从头再下。
 回执里写明 `size_source: server` 与 `size_delta`，谁说了算一目了然。
 
+### 收官：`ok`，3/3，15.5 秒
+
+采纳主机字节数之后的第一单（`20261202T052613-a818`）：
+
+```
+comic auto -> ok
+models-survey   ok    2.7 s  1.2 TB free
+comic-deploy    ok    1.8 s
+models-install  ok   10.3 s  install: 3/3 model(s) ready, 4.3 GB downloaded
+models-verify   ok    0.3 s  verify: 3/3 checkpoint(s) valid
+整个作业 15.52 s
+```
+
+| 文件 | 落地字节 | `size_source` | 校验 |
+|---|---|---|---|
+| sd15-base | 4,265,146,304 | server（-4,119,372） | safetensors，1,145 个张量 |
+| animatediff-v2 | 1,676,174,818 | manifest | torch-zip |
+| vae-840000 | 334,641,190 | server（-1,902） | safetensors，250 个张量 |
+
+前一轮同一个作业跑了 **2346 秒**还差 14.6 MB；这一轮 **15.5 秒**全绿。
+差别不是网速，是"该下多少字节"这一个人的错。
+
 ### 为什么偏偏是最后一个分片：队列尾永远是它
 
 分片队列按顺序发，截止时间一到就不领新的——于是"排在最后的那一段"每一轮都被跳掉，

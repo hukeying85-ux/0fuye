@@ -275,10 +275,11 @@ python3 tools/desk.py run comic --timeout 2400 \
 GROMACS 2025.1 原生 CUDA / 轮询 60 s；Tailscale 节点地址 `100.84.137.117`，panel bridge 8765。
 本地模型分两档：`core`（SD1.5 4.27 GB + AnimateDiff 1.68 GB + VAE 0.33 GB）与
 `sdxl`（6.94 GB + 0.33 GB），全部逐文件校验 safetensors 头，失败逐条写进回执。
-2026-12-02 实测：漫剧流水线已在台式机落地；模型在逐连接被掐断的网络上用
-**分块并行 + 断点状态**下载，AnimateDiff 1.68 GB 已校验通过（1/3）；
-SD1.5 已到 **99.8%（只差最后一个 8 MB 分片）**、VAE 只差 7.1 MB，
-下一个每半小时的定时任务就能把它们收尾，回执里如实写 `waiting … 14.6 MB to go`。
+2026-12-02 实测：漫剧流水线已在台式机落地，模型 **3/3 全部校验通过**
+（SD1.5 4.27 GB + AnimateDiff 1.68 GB + VAE 0.33 GB，safetensors 头与张量数逐个验），
+派单回执 `comic auto -> ok`、整单 15.5 s。链路要点：**主机给的字节数优先于清单**
+（清单曾比文件长 4.1 MB，导致最后一个分片永远越界被拒），加上分块并行、跨运行续传、
+软截止与 `waiting … to go` 回执。
 细节见 [`docs/comic_autopilot_zh.md`](docs/comic_autopilot_zh.md)。
 
 ---
