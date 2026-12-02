@@ -61,6 +61,16 @@
       "worker": true
     },
     {
+      "arena_scan": true,
+      "branch": "arena/7a7d9004-0fuye",
+      "client": true,
+      "desk_branch": false,
+      "is_arena": true,
+      "queued": 0,
+      "sha": "b28a401",
+      "worker": true
+    },
+    {
       "arena_scan": false,
       "branch": "arena/7ed6241a-0fuye",
       "client": false,
@@ -122,7 +132,7 @@
     }
   ],
   "desk": {
-    "age_minutes": 56.7,
+    "age_minutes": 58.6,
     "alive": true,
     "all_branches": false,
     "branch": "arena/32cd826e-0fuye",
@@ -151,6 +161,6 @@
       "hukeying85-ux/0fuye#arena/7ed6241a-0fuye"
     ]
   },
-  "generated_at": "2026-12-02T01:21:45+00:00",
+  "generated_at": "2026-12-02T01:23:35+00:00",
   "schema": "cgmd.desk.reach.v1"
 }

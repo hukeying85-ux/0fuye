@@ -134,7 +134,23 @@ python3 tools/desk.py upgrade --push --yes
 
 ## 5. 分支矩阵（快照，随时可用 `tools/desk.py matrix` 重算）
 
-<!-- MATRIX -->
+快照生成于 2026-12-02 09:3x（`python3 tools/desk.py matrix --markdown -`），机器可读版本在 `results/status/desk_reach.json`：
+
+| branch | head | client | worker | arena/* scan | queued | desk |
+|---|---|:--:|:--:|:--:|--:|:--:|
+| `arena/32cd826e-0fuye` | a312a3a | - | yes | - | 0 | loaded |
+| `arena/3a8e0140-0fuye` | 38688dd | - | yes | yes | 0 |  |
+| `arena/41f575b6-0fuye` | 044413e | - | yes | yes | 0 |  |
+| `arena/47e29393-0fuye` | 8b1d3a4 | - | yes | - | 0 |  |
+| `arena/5308c7fc-0fuye` | 8b045bc | - | yes | yes | 0 |  |
+| `arena/6d1134b9-0fuye` | e96f3a2 | - | yes | yes | 0 |  |
+| `arena/7a7d9004-0fuye` | b28a401 | yes | yes | yes | 0 |  |
+| `arena/7ed6241a-0fuye` | df9a7e7 | - | - | - | 1 |  |
+| `arena/88ba3795-0fuye` | 2cc819d | - | yes | yes | 0 |  |
+| `arena/e0596827-0fuye` | 2228076 | - | yes | yes | 0 |  |
+| `arena/e45a6b66-0fuye` | 957f2f9 | - | yes | - | 0 |  |
+| `hub/mailbox` | 69293e4 | - | - | - | 0 |  |
+| `main` | 73d0fa4 | - | yes | yes | 0 |  |
 
 `client` = 这条分支带不带 `tools/desk.py`；`worker` = 带不带信箱 worker；
 `arena/* scan` = 这份 worker 认不认「peer 仓库里所有 arena/* 分支」；
