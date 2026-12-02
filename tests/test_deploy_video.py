@@ -3,6 +3,7 @@
 
 import importlib.util
 import json
+from pathlib import Path
 import pathlib
 import sys
 
@@ -110,6 +111,104 @@ def test_a_half_downloaded_wheel_is_deferred_not_installed(monkeypatch, tmp_path
     assert item["status"] == "deferred"
     assert item["missing_bytes"] == 10_000 - 4096
     assert receipt["ok"] is True               # waiting is not failing
+
+
+def _weights_on_disk(monkeypatch, tmp_path):
+    paths = {}
+    for name, rel in (("sd15-base", "checkpoints/base.safetensors"),
+                      ("animatediff-v2", "animatediff/mm.ckpt"),
+                      ("vae-840000", "vae/vae.safetensors")):
+        path = tmp_path / rel
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(b"w")
+        paths[name] = path
+    monkeypatch.setattr(video, "model_paths", lambda root: paths)
+    monkeypatch.setattr(video, "gpu_info", lambda: {"torch": {"version": "2.7.1+cu126",
+                                                              "cuda": True}})
+    return paths
+
+
+def test_render_uses_the_adapter_that_is_already_on_disk(monkeypatch, tmp_path):
+    """Measured: render() raised UnboundLocalError here, because the fallback
+    branch assigned a local named adapter_dir over the helper of that name."""
+    _weights_on_disk(monkeypatch, tmp_path)
+    adapter = tmp_path / "adapter"
+    adapter.mkdir()
+    monkeypatch.setattr(video, "adapter_ready", lambda root: True)
+    monkeypatch.setattr(video, "adapter_dir", lambda root: adapter)
+    monkeypatch.setattr(video, "ensure_adapter_dir",
+                        lambda *a, **k: pytest.fail("nothing to fetch"))
+    seen = {}
+
+    def fake_run(cmd, **kwargs):
+        seen["payload"] = json.loads(cmd[3])
+        out = Path(seen["payload"]["mp4"])
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_bytes(b"mp4")
+        return {"exit_code": 0, "stderr_tail": [], "stdout_tail": []}
+
+    monkeypatch.setattr(video, "_run", fake_run)
+    receipt = video.render(tmp_path / "root", tmp_path / "out", "a courier")
+    assert seen["payload"]["adapter_dir"] == str(adapter)
+    assert receipt["bytes"] == 3
+
+
+def test_render_fetches_the_adapter_only_after_the_ckpt_fails(monkeypatch, tmp_path):
+    _weights_on_disk(monkeypatch, tmp_path)
+    monkeypatch.setattr(video, "adapter_ready", lambda root: False)
+    fetched = tmp_path / "adapter-fetched"
+    fetched.mkdir()
+    calls = []
+
+    def fake_ensure(root, **kwargs):
+        calls.append("ensure")
+        return fetched
+
+    monkeypatch.setattr(video, "ensure_adapter_dir", fake_ensure)
+    labels = []
+
+    def fake_run(cmd, **kwargs):
+        payload = json.loads(cmd[3])
+        labels.append("fetched" if payload["adapter_dir"] else "single-file")
+        if not payload["adapter_dir"]:
+            return {"exit_code": 1, "stdout_tail": [],
+                    "stderr_tail": ["OSError: Unable to load weights from checkpoint file "
+                                    "for mm_sd_v15_v2.ckpt"]}
+        out = Path(payload["mp4"])
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_bytes(b"mp4")
+        return {"exit_code": 0, "stderr_tail": [], "stdout_tail": []}
+
+    monkeypatch.setattr(video, "_run", fake_run)
+    receipt = video.render(tmp_path / "root", tmp_path / "out", "a courier")
+    assert labels == ["single-file", "fetched"]
+    assert calls == ["ensure"]
+    assert receipt["attempts"][-1]["adapter"] == "diffusers-format"
+
+
+def test_a_crash_in_the_renderer_still_writes_the_earlier_stages(monkeypatch, tmp_path):
+    """Measured: an UnboundLocalError in render() escaped main(), so the receipt
+    was never written and the survey and install results were lost with it."""
+    monkeypatch.setattr(video, "survey", lambda root, work: {"action": "survey", "ok": True,
+                                                             "summary": "survey ok"})
+
+    def fake_install(work, **kwargs):
+        return {"action": "install", "ok": True, "items": [], "summary": "install ok"}
+
+    monkeypatch.setattr(video, "install", fake_install)
+
+    def boom(*a, **k):
+        raise RuntimeError("cannot access local variable")
+
+    monkeypatch.setattr(video, "render_with_repair", boom)
+    out = tmp_path / "receipt.json"
+    code = video.main(["--action", "auto", "--root", str(tmp_path / "r"),
+                       "--work", str(tmp_path / "w"), "--out", str(out)])
+    receipt = json.loads(out.read_text(encoding="utf-8"))
+    assert code == 1
+    assert receipt["ok"] is False
+    assert "RuntimeError" in receipt["error"]
+    assert [stage["action"] for stage in receipt["stages"]] == ["survey", "install"]
 
 
 def test_pip_walks_past_a_mirror_that_answers_with_nothing(monkeypatch, tmp_path):

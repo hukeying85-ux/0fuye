@@ -617,8 +617,8 @@ def render(root: Path, outdir: Path, prompt: str, frames: int = 16, steps: int =
             # exist in diffusers layout and that path is documented
             if log:
                 log("the .ckpt would not load; fetching the diffusers-format adapter")
-            adapter_dir = ensure_adapter_dir(root, threads=threads, deadline=deadline, log=log)
-            run = once(str(adapter_dir), "diffusers-format")
+            fetched = ensure_adapter_dir(root, threads=threads, deadline=deadline, log=log)
+            run = once(str(fetched), "diffusers-format")
     if run["exit_code"] != 0 or not mp4.exists():
         raise VideoError("render failed (exit %s, %d attempt(s)): %s"
                          % (run["exit_code"], len(attempts),
@@ -748,10 +748,13 @@ def main(argv: Optional[List[str]] = None) -> int:
                                           threads=args.threads,
                                           deadline=(time.time() + args.deadline_seconds - 120)
                                           if args.deadline_seconds else None)
-            except VideoError as exc:
+            except Exception as exc:                       # noqa: BLE001 - a crash must
+                # still leave a receipt: the survey and install stages above are
+                # expensive and worth reading even when the renderer dies badly
                 receipt["ok"] = False
-                receipt["error"] = str(exc)
-                receipt["summary"] = receipt["summary"] + " | render failed: " + str(exc)[:300]
+                receipt["error"] = "%s: %s" % (type(exc).__name__, exc)
+                receipt["summary"] = (receipt["summary"] + " | render failed: "
+                                      + receipt["error"][:300])
                 if args.out:
                     Path(args.out).write_text(json.dumps(receipt, indent=1), encoding="utf-8")
                 log(receipt["summary"])
@@ -763,10 +766,14 @@ def main(argv: Optional[List[str]] = None) -> int:
                              args.prompt, frames=args.frames, steps=args.steps, size=args.size,
                              fps=args.fps, seed=args.seed,
                              embed_max_bytes=args.embed_max_bytes, log=log)
-    except (VideoError, models.ModelsError) as exc:
+    except Exception as exc:                             # noqa: BLE001 - any crash
+        # (a SyntaxError in a subprocess, an UnboundLocalError here) must leave a
+        # receipt saying which stage died, not just a traceback in video.log
+        error = str(exc) if isinstance(exc, (VideoError, models.ModelsError)) \
+            else "%s: %s" % (type(exc).__name__, exc)
         receipt = {"schema": SCHEMA, "action": args.action, "ok": False,
-                   "root": str(root), "work": str(work), "error": str(exc),
-                   "summary": "video %s -> fail: %s" % (args.action, exc)}
+                   "root": str(root), "work": str(work), "error": error,
+                   "summary": "video %s -> fail: %s" % (args.action, error)}
         if args.out:
             Path(args.out).write_text(json.dumps(receipt, indent=1), encoding="utf-8")
         log(receipt["summary"])
