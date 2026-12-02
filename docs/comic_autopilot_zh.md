@@ -115,6 +115,21 @@ models-verify   fail   0.5 s  1/3 valid; animatediff-v2 ok
 
 按这个口径，下一个半小时的定时任务只需挪 **14.6 MB** 就能到 `3/3 ready`。
 
+### 一个更贵的问题：换镜像把 4 GB 进度清零
+
+第五轮派单（`20261202T031301-84e9`）复跑时，账本里记着"这些分片是 hf-mirror.com 给的"，
+新一单从候选列表第一个（huggingface.co）开始，发现 URL 对不上就**把整份账本丢掉重下**——
+于是 4.26 GB 又从头开始。修法很直接：
+
+```python
+# 旧：看是谁给的          # 新：只看长度（偏移量才是账本的全部意义）
+if loaded["total"] == total and loaded["url"] == url:      if loaded["total"] == total:
+```
+
+两个镜像发的是**同一个文件、同样的字节**，已下的分片与谁服务过无关；
+只有文件长度变了（清单换版本）才作废。测试 `test_switching_mirror_keeps_the_ranges_the_other_one_served`
+就是"半个账本 + 换镜像 → 只补缺的那一段"。
+
 ### 这一轮抓到的真问题：心跳不可信
 
 部署会把 `results/status/hub_heartbeat.json` **覆盖成仓库里的旧副本**（2026-10-30），

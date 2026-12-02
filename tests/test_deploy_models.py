@@ -364,6 +364,32 @@ def test_parallel_download_resumes_across_runs_without_redoing_ranges(range_serv
     assert len(range_server["state"]["requests"]) <= 4 - kept
 
 
+def test_switching_mirror_keeps_the_ranges_the_other_one_served(range_server, tmp_path):
+    """huggingface.co and hf-mirror.com carry the same file - and the same bytes.
+
+    Measured shape on the desktop: a run banked 500 MB from the mirror, the next
+    run started on huggingface.co and, because the ledger recorded which URL had
+    served the ranges, refetched all of it.  The ledger is about offsets.
+    """
+    total = len(range_server["payload"])
+    dest = tmp_path / "mirror.bin"
+    range_server["state"]["drops"] = 1     # one range dies, the rest arrive
+    with pytest.raises(models.PartialDownload):
+        models.parallel_download(range_server["url"], dest, total, threads=2,
+                                 chunk=64 * 1024, attempts=1)
+    held = json.loads((tmp_path / "mirror.bin.ranges.json").read_text(encoding="utf-8"))["done"]
+    assert held and len(held) < 4
+
+    other_url = range_server["url"].replace("/big.bin", "/big.bin?mirror=2")
+    range_server["state"]["drops"] = 0
+    range_server["state"]["requests"] = []
+    result = models.parallel_download(other_url, dest, total, threads=2,
+                                      chunk=64 * 1024, attempts=2)
+    assert dest.read_bytes() == range_server["payload"]
+    assert result["ranges"] == 4
+    assert len(range_server["state"]["requests"]) == 4 - len(held)
+
+
 def test_parallel_download_refuses_a_host_that_ignores_ranges(tmp_path):
     payload = b"x" * (128 * 1024)
 

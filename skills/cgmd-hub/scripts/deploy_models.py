@@ -457,15 +457,24 @@ def parallel_download(url: str, dest: Path, total: int, threads: int = 6,
     if state_path.exists():
         try:
             loaded = json.loads(state_path.read_text(encoding="utf-8"))
-            if loaded.get("total") == total and loaded.get("url") == url:
+            # The ledger is about byte offsets, not about who served them:
+            # huggingface.co and hf-mirror.com carry the same file, and a run
+            # that switches mirror mid-transfer must not throw away 4 GB of
+            # ranges it already holds.  Only a different file size invalidates.
+            if loaded.get("total") == total:
                 state["done"] = [list(pair) for pair in loaded.get("done", [])]
+                if loaded.get("url") and loaded.get("url") != url:
+                    state["previous_url"] = loaded["url"]
         except (ValueError, OSError):
             state["done"] = []
     done = {tuple(pair) for pair in state["done"]}
     pending = [(start, min(start + chunk, total) - 1)
                for start in range(0, total, chunk) if (start, min(start + chunk, total) - 1) not in done]
     if log:
-        log("  %s: %d range(s) left, %d already held" % (dest.name, len(pending), len(done)))
+        log("  %s: %d range(s) left, %d already held%s"
+            % (dest.name, len(pending), len(done),
+               " (from %s)" % urllib.parse.urlsplit(state["previous_url"]).netloc
+               if state.get("previous_url") else ""))
     history = []
     written = 0
     started = time.time()
