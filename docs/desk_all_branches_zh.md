@@ -121,6 +121,18 @@ python3 tools/desk.py upgrade --push --yes
    从磁盘读脚本，所以**不需要碰键盘、不需要登远程桌面、不需要重启计划任务**；
 5. 客户端继续读心跳，直到确认新代码已经在跑，并打印 `can_serve_every_branch: true`。
 
+本次对真实仓库跑 `--push` 之前的计划输出（只读，未推送）：
+
+```json
+{
+  "desk_branch": "arena/32cd826e-0fuye",
+  "desk_head": "a312a3a",
+  "source": "arena/7a7d9004-0fuye",
+  "source_head": "b28a401",
+  "push": "git push --force origin b28a401:refs/heads/arena/32cd826e-0fuye"
+}
+```
+
 这条路是单向的、可回滚的：台式机分支原来指向哪个 sha 会在计划里打印出来，回退就是
 `git push --force origin <那个 sha>:refs/heads/arena/32cd826e-0fuye`。
 
