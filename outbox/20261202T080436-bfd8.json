@@ -1,0 +1,167 @@
+{
+    "schema":  "cgmd.mailbox.result.v1",
+    "id":  "20261202T080436-bfd8",
+    "kind":  "video",
+    "status":  "fail",
+    "summary":  "video auto -\u003e fail: survey: NVIDIA RTX A4000, torch 2.5.1+cu121 cuda=True, ffmpeg yes, models 3/3, 1.2 TB free | install: 1/2 step(s) ready",
+    "detail":  {
+                   "action":  "auto",
+                   "status":  "fail",
+                   "python":  "py -3",
+                   "rundir":  "F:\\cgmd\\runs\\video-20261202-160556",
+                   "work":  "F:\\cgmd\\video",
+                   "model_root":  "F:\\cgmd\\models",
+                   "prompt":  "anime style, a young courier running across rain-soaked rooftops at dusk, dynamic camera, cinematic lighting",
+                   "frames":  16,
+                   "steps":  12,
+                   "size":  512,
+                   "fps":  8,
+                   "seed":  42,
+                   "seconds":  30.9,
+                   "budget_s":  4200,
+                   "command":  "py -3 \"C:\\cgmd\\0fuye\\skills\\cgmd-hub\\scripts\\deploy_video.py\" --action auto --root \"F:\\cgmd\\models\" --work \"F:\\cgmd\\video\" --deadline-seconds 4110 --frames 16 --steps 12 --size 512 --fps 8 --seed 42 --embed-max-bytes 1200000 --prompt \"anime style, a young courier running across rain-soaked rooftops at dusk, dynamic camera, cinematic lighting\" --out \"F:\\cgmd\\runs\\video-20261202-160556\\video-receipt.json\" --quiet",
+                   "receipt":  {
+                                   "schema":  "cgmd.video.v1",
+                                   "action":  "auto",
+                                   "root":  "F:\\cgmd\\models",
+                                   "work":  "F:\\cgmd\\video",
+                                   "stages":  [
+                                                  {
+                                                      "schema":  "cgmd.video.v1",
+                                                      "action":  "survey",
+                                                      "root":  "F:\\cgmd\\models",
+                                                      "work":  "F:\\cgmd\\video",
+                                                      "python":  "3.12.10",
+                                                      "executable":  "C:\\Users\\BNI\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+                                                      "platform":  "win32",
+                                                      "pip":  true,
+                                                      "packages":  {
+                                                                       "torch":  "2.5.1+cu121",
+                                                                       "diffusers":  "0.32.2",
+                                                                       "transformers":  "4.57.6",
+                                                                       "accelerate":  "1.16.0",
+                                                                       "imageio":  "2.38.2",
+                                                                       "imageio-ffmpeg":  "0.8.2",
+                                                                       "safetensors":  "0.8.0"
+                                                                   },
+                                                      "ffmpeg":  "C:\\Users\\BNI\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\imageio_ffmpeg\\binaries\\ffmpeg-win-x86_64-v9.0.2.exe",
+                                                      "models":  {
+                                                                     "sd15-base":  {
+                                                                                       "path":  "F:\\cgmd\\models\\ComfyUI\\models\\checkpoints\\v1-5-pruned-emaonly.safetensors",
+                                                                                       "exists":  true,
+                                                                                       "bytes":  4265146304
+                                                                                   },
+                                                                     "animatediff-v2":  {
+                                                                                            "path":  "F:\\cgmd\\models\\ComfyUI\\models\\animatediff_models\\mm_sd_v15_v2.ckpt",
+                                                                                            "exists":  true,
+                                                                                            "bytes":  1676174818
+                                                                                        },
+                                                                     "vae-840000":  {
+                                                                                        "path":  "F:\\cgmd\\models\\ComfyUI\\models\\vae\\vae-ft-mse-840000-ema-pruned.safetensors",
+                                                                                        "exists":  true,
+                                                                                        "bytes":  334641190
+                                                                                    }
+                                                                 },
+                                                      "free_bytes":  1300214218752,
+                                                      "free_human":  "1.2 TB",
+                                                      "time":  "2026-12-02T16:05:56+0800",
+                                                      "nvidia_smi":  "C:\\WINDOWS\\system32\\nvidia-smi.EXE",
+                                                      "devices":  [
+                                                                      {
+                                                                          "name":  "NVIDIA RTX A4000",
+                                                                          "driver":  "596.71",
+                                                                          "memory":  "16376 MiB"
+                                                                      }
+                                                                  ],
+                                                      "torch":  {
+                                                                    "version":  "2.5.1+cu121",
+                                                                    "cuda":  true,
+                                                                    "device":  "NVIDIA RTX A4000",
+                                                                    "cuda_version":  "12.1"
+                                                                },
+                                                      "gpu":  "NVIDIA RTX A4000",
+                                                      "can_render":  true,
+                                                      "summary":  "survey: NVIDIA RTX A4000, torch 2.5.1+cu121 cuda=True, ffmpeg yes, models 3/3, 1.2 TB free"
+                                                  },
+                                                  {
+                                                      "schema":  "cgmd.video.v1",
+                                                      "action":  "install",
+                                                      "work":  "F:\\cgmd\\video",
+                                                      "ok":  false,
+                                                      "deferred":  [
+
+                                                                   ],
+                                                      "items":  [
+                                                                    {
+                                                                        "name":  "torch-cuda",
+                                                                        "upgrade_from":  "2.5.1+cu121",
+                                                                        "wheel":  "https://download.pytorch.org/whl/cu121/torch-2.14.1%2Bcu126-cp312-cp312-win_amd64.whl",
+                                                                        "probe":  {
+                                                                                      "url":  "https://download.pytorch.org/whl/cu121/torch-2.14.1%2Bcu126-cp312-cp312-win_amd64.whl",
+                                                                                      "status":  403,
+                                                                                      "length":  null,
+                                                                                      "host":  "download.pytorch.org"
+                                                                                  },
+                                                                        "attempts":  [
+                                                                                         {
+                                                                                             "index":  "https://pypi.org/simple",
+                                                                                             "exit_code":  1
+                                                                                         },
+                                                                                         {
+                                                                                             "index":  "https://mirrors.tuna.tsinghua.edu.cn/pypi/web/simple",
+                                                                                             "exit_code":  1
+                                                                                         },
+                                                                                         {
+                                                                                             "index":  "https://mirrors.aliyun.com/pypi/simple",
+                                                                                             "exit_code":  1
+                                                                                         },
+                                                                                         {
+                                                                                             "index":  "(configured)",
+                                                                                             "exit_code":  1
+                                                                                         }
+                                                                                     ],
+                                                                        "status":  "failed",
+                                                                        "bytes":  0,
+                                                                        "version":  "2.14.1+cu126",
+                                                                        "exit_code":  1,
+                                                                        "seconds":  3.5,
+                                                                        "stdout_tail":  [
+                                                                                            "Looking in indexes: https://mirrors.tuna.tsinghua.edu.cn/pypi/web/simple",
+                                                                                            "Looking in links: f:\\cgmd\\video\\wheels",
+                                                                                            "Processing f:\\cgmd\\video\\wheels\\torch-2.14.1+cu126-cp312-cp312-win_amd64.whl"
+                                                                                        ],
+                                                                        "errors":  [
+                                                                                       "ERROR: Wheel \u0027torch\u0027 located at F:\\cgmd\\video\\wheels\\torch-2.14.1+cu126-cp312-cp312-win_amd64.whl is invalid."
+                                                                                   ]
+                                                                    },
+                                                                    {
+                                                                        "name":  "runtime-packages",
+                                                                        "wanted":  [
+
+                                                                                   ],
+                                                                        "status":  "present"
+                                                                    }
+                                                                ],
+                                                      "torch_version":  "2.5.1+cu121",
+                                                      "seconds":  26.7,
+                                                      "time":  "2026-12-02T16:06:27+0800"
+                                                  }
+                                              ],
+                                   "deferred":  [
+
+                                                ],
+                                   "ok":  false,
+                                   "summary":  "survey: NVIDIA RTX A4000, torch 2.5.1+cu121 cuda=True, ffmpeg yes, models 3/3, 1.2 TB free | install: 1/2 step(s) ready"
+                               }
+               },
+    "logs_tail":  [
+                      "CGMD_EXIT_CODE=1 "
+                  ],
+    "note":  "video: upgrade torch to cu126, render one clip",
+    "requested_by":  "user",
+    "peer":  "hukeying85-ux/0fuye#arena/7ed6241a-0fuye",
+    "worker":  "DESKTOP-IEUDGS5",
+    "started_at":  "2026-12-02T16:05:56+08:00",
+    "finished_at":  "2026-12-02T16:06:27+08:00",
+    "seconds":  31.22
+}
