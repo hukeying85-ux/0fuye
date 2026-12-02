@@ -318,26 +318,10 @@ python3 tools/desk.py run comic --timeout 2400 \
 
 ---
 
-## 5.5 视频：同一条链路跑通了（2026-12-02）
+## 5.5 视频部分（2026-12-02 修正）
 
-漫剧除了分镜插画，还能出**短动态镜头**。用的不是新模型，就是本机已有的
-SD1.5 + AnimateDiff v2（细节见 `docs/video_stack_zh.md`）：
-
-```bash
-python3 tools/desk.py run video --timeout 3600 --no-wait \
-  --json '{"action":"auto","frames":16,"steps":12,"size":512,"fps":8,"prompt":"anime style, ..."}'
-```
-
-`video` 是第二个 kind，和 `comic` 共用同一条推送即部署、回执进 git 的通道：
-`auto` = survey（显卡/torch/ffmpeg/权重）→ install（torch + 推理栈）→ render（一段 mp4）。
-
-实测一单 `20261202T082931-9cf3`：**220.81 s 全部走完**，512×512×16 帧 / 8 fps，
-渲染 196.2 s、峰值显存 5.78 GB，mp4 543 KB 以 base64 写进回执，解码后 sha256 与
-回执一致，随后上传到 Google 云端硬盘 `cgmd-video-tests/`。
-
-一句话：**你 push，台式机自己装、自己渲、自己回报，视频出现在网盘里。**
-
----
+先跑通的 AnimateDiff 短片产物被判不合格（无对白、角色不固定、只有 2 秒），
+已从交付物里撤下。漫剧改走现成平台，选型与部署见 `docs/comic_platform_zh.md`。
 
 ## 6. 边界（不吹的部分）
 
