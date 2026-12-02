@@ -47,9 +47,9 @@ TORCH_INDEX = "https://download.pytorch.org/whl/cu121"
 # tried in order: cu121 first because the box's driver is new enough for all of
 # them, but pytorch retires a cuda line from time to time and the page for it
 # then stops carrying this interpreter's wheels
-TORCH_INDEX_PAGES = [TORCH_INDEX + "/torch/",
+TORCH_INDEX_PAGES = ["https://download.pytorch.org/whl/cu126/torch/",
                      "https://download.pytorch.org/whl/cu124/torch/",
-                     "https://download.pytorch.org/whl/cu126/torch/"]
+                     TORCH_INDEX + "/torch/"]
 # small, pure-python-ish wheels: pip handles these over a slow link with retries
 PIP_INDEXES = [
     "https://pypi.org/simple",
@@ -119,6 +119,10 @@ def needs_diffusers_downgrade(message: str) -> bool:      # older name, kept for
     return needs_repair(message)
 
 
+class _KeptOldTorch(Exception):
+    """Internal: the installed torch stays because no newer wheel exists."""
+
+
 class VideoError(models.ModelsError):
     """A stage failed; the message is what the operator sees."""
 
@@ -177,6 +181,7 @@ def pick_wheel(html: str, python_tag: str = "312", platform_tag: str = "win_amd6
 def find_torch_wheel(log=None) -> Dict[str, str]:
     errors = []
     seen = []
+    best: Optional[Dict[str, str]] = None
     for page in TORCH_INDEX_PAGES:
         info = models.probe(page)
         if not info.get("status") or info["status"] >= 400:
@@ -196,7 +201,8 @@ def find_torch_wheel(log=None) -> Dict[str, str]:
         if wheel:
             if log:
                 log("torch: %s (%s) on the index" % (wheel["version"], wheel["cuda"]))
-            return wheel
+            if best is None or version_tuple(wheel["version"]) > version_tuple(best["version"]):
+                best = wheel
         anchors = len(re.findall(r'href="', html))
         sample = [match.group(1) for match in WHEEL_RE.finditer(html)][:1]
         seen.append({"page": page, "bytes": len(html), "hrefs": anchors,
@@ -204,6 +210,8 @@ def find_torch_wheel(log=None) -> Dict[str, str]:
                      "wanted": "torch-*-cp%s-cp%s-*.whl" % (py_tag, py_tag)})
         errors.append("%s -> no cp%s %s wheel (%d hrefs, %d bytes)"
                       % (page, py_tag, platform_tag, anchors, len(html)))
+    if best:
+        return best
     raise VideoError("no CUDA torch wheel found: " + "; ".join(errors)
                      + " | pages: " + json.dumps(seen))
 
@@ -319,6 +327,108 @@ def survey(root: Path, work: Path) -> Dict[str, Any]:
     return report
 
 
+def _ensure_torch(work: Path, wheels: Path, soft: Optional[float], threads: int,
+                  log=None) -> Dict[str, Any]:
+    """The CUDA build of torch, fetched by ranges and resumed across runs.
+
+    An installed torch below 2.6 is upgraded rather than pinned around: the
+    modern diffusers/transformers pair needs it, and pinning both of them back
+    was measured to fail twice (torch.accelerator, FLAX_WEIGHTS_NAME).
+    """
+    item: Dict[str, Any] = {"name": "torch-cuda"}
+    info = gpu_info().get("torch") or {}
+    installed = info.get("version") or module_version("torch")
+    has_cuda = bool(info.get("cuda"))
+    needs_newer = bool(installed) and version_tuple(installed) < DIFFUSERS_NEEDS_TORCH
+    if installed and has_cuda and not needs_newer:
+        item.update(status="present", version=installed)
+        return item
+    try:
+        wheel = find_torch_wheel(log=log)
+    except VideoError as exc:
+        item.update(status="failed", errors=[str(exc)])
+        return item
+    if installed and has_cuda and version_tuple(wheel["version"]) < DIFFUSERS_NEEDS_TORCH:
+        item.update(status="present", version=installed,
+                    upgrade_skipped="no wheel above %s"
+                    % ".".join(str(bit) for bit in DIFFUSERS_NEEDS_TORCH))
+        return item
+    if installed:
+        item["upgrade_from"] = installed
+    item["wheel"] = wheel["url"]
+    target = wheels / wheel["url"].rsplit("/", 1)[-1].replace("%2B", "+")
+    head = models.probe(wheel["url"])
+    item["probe"] = head
+    total = head.get("length") or 0
+    if not target.exists() or target.stat().st_size != total:
+        if soft and time.time() > soft:
+            item.update(status="deferred", missing_bytes=total, written_bytes=0,
+                        reason="budget reached before the wheel started")
+            return item
+        try:
+            models.parallel_download(wheel["url"], target, total, threads=threads,
+                                     log=log, deadline=soft)
+        except models.PartialDownload as exc:
+            item.update(status="deferred", written_bytes=exc.written,
+                        missing_bytes=exc.missing,
+                        reason="the wheel resumes on the next run")
+            return item
+    spec = "torch==" + wheel["version"] + "+" + wheel["cuda"]
+    attempts = []
+    run = {"exit_code": 1, "seconds": 0.0, "stdout_tail": [], "stderr_tail": []}
+    for index in PIP_INDEXES + [""]:
+        command = [sys.executable, "-m", "pip", "install", "--no-input",
+                   "--disable-pip-version-check", "--find-links", str(wheels)]
+        if index:
+            command += ["--index-url", index]
+        command.append(spec)
+        run = _run(command, timeout=int(max(300, (soft - time.time()) if soft else 1800)),
+                   log=log)
+        attempts.append({"index": index or "(configured)", "exit_code": run["exit_code"]})
+        if run["exit_code"] == 0:
+            item["index"] = index or "(configured)"
+            break
+    item["attempts"] = attempts
+    item.update(status="downloaded" if run["exit_code"] == 0 else "failed",
+                bytes=total, version=wheel["version"] + "+" + wheel["cuda"])
+    item.update({key: run[key] for key in ("exit_code", "seconds", "stdout_tail")})
+    if item["status"] == "failed":
+        item["errors"] = ["; ".join(run["stderr_tail"][-2:])]
+    return item
+
+
+def _ensure_runtime(missing: List[str], soft: Optional[float], log=None) -> Dict[str, Any]:
+    """The small pure-python stack, through whichever index actually answers."""
+    item: Dict[str, Any] = {"name": "runtime-packages", "wanted": missing}
+    if not missing:
+        item["status"] = "present"
+        return item
+    if soft and time.time() > soft:
+        item.update(status="deferred", reason="job budget reached before pip could run")
+        return item
+    attempts = []
+    budget = int(max(150, (soft - time.time()) if soft else 1200))
+    for index in PIP_INDEXES + [""]:
+        command = [sys.executable, "-m", "pip", "install", "--no-input",
+                   "--disable-pip-version-check", "--retries", "20", "--timeout", "60"]
+        if index:
+            command += ["--index-url", index]
+        command += missing
+        run = _run(command, timeout=budget, log=log)
+        attempts.append({"index": index or "(configured)", "exit_code": run["exit_code"],
+                         "stderr_tail": run["stderr_tail"]})
+        if run["exit_code"] == 0:
+            item.update({key: run[key] for key in ("exit_code", "seconds",
+                                                   "stdout_tail", "stderr_tail")})
+            item["index"] = index or "(configured)"
+            break
+    item["attempts"] = attempts
+    item["status"] = "downloaded" if any(a["exit_code"] == 0 for a in attempts) else "failed"
+    if item["status"] == "failed":
+        item.setdefault("exit_code", 1)
+    return item
+
+
 def install(work: Path, deadline_seconds: float = 0, threads: int = 6, log=None,
             extra_specs: Optional[List[str]] = None) -> Dict[str, Any]:
     started = time.time()
@@ -327,14 +437,13 @@ def install(work: Path, deadline_seconds: float = 0, threads: int = 6, log=None,
     wheels = work / "wheels"
     wheels.mkdir(parents=True, exist_ok=True)
     items: List[Dict[str, Any]] = []
-    forced = list(extra_specs or [])
 
-    # 1. the small pure-python stack (pip's own retry loop is enough here).
-    # diffusers is pinned to the torch that is actually installed: the newest
-    # diffusers will not build a MotionAdapter on torch < 2.6, and the cu121
-    # wheel line stops at 2.5.1.
-    torch_version = module_version("torch")
-    missing = []
+    # torch first: every other version decision follows from which torch is here
+    torch_item = _ensure_torch(work, wheels, soft, threads, log=log)
+    items.append(torch_item)
+    torch_version = module_version("torch") or torch_item.get("version")
+
+    missing: List[str] = []
     for spec in RUNTIME_PACKAGES:
         name = spec.split(">")[0].split("=")[0]
         installed = module_version(name)
@@ -346,109 +455,23 @@ def install(work: Path, deadline_seconds: float = 0, threads: int = 6, log=None,
             else:
                 missing.append(spec)
         elif name == "diffusers":
-            want = wanted_diffusers(torch_version)
-            if want == DIFFUSERS_PINNED and version_tuple(installed) >= (0, 33):
+            if (wanted_diffusers(torch_version) == DIFFUSERS_PINNED
+                    and version_tuple(installed) >= (0, 33)):
                 missing.append(DIFFUSERS_PINNED)
         elif name == "transformers":
-            want = wanted_transformers(torch_version)
-            if want == TRANSFORMERS_PINNED and version_tuple(installed) >= (5,):
+            if (wanted_transformers(torch_version) == TRANSFORMERS_PINNED
+                    and version_tuple(installed) >= (5,)):
                 missing.append(TRANSFORMERS_PINNED)
-    for spec in forced:
+    for spec in (extra_specs or []):
         if spec not in missing:
             missing.append(spec)
-    item: Dict[str, Any] = {"name": "runtime-packages", "wanted": missing}
-    if not missing:
-        item["status"] = "present"
-    elif soft and time.time() > soft:
-        item["status"] = "deferred"
-        item["reason"] = "job budget reached before pip could run"
-    else:
-        # this box's pip.conf points at a mirror that answered
-        # "No matching distribution found ... (from versions: none)", so the
-        # index is chosen here instead of inherited: public PyPI first, then the
-        # two mirrors a China-side box usually reaches, then whatever is
-        # configured.
-        attempts = []
-        budget = int(max(150, (soft - time.time()) if soft else 1200))
-        for index in (PIP_INDEXES + [""]):
-            command = [sys.executable, "-m", "pip", "install", "--no-input",
-                       "--disable-pip-version-check", "--retries", "20", "--timeout", "60"]
-            if index:
-                command += ["--index-url", index]
-            command += missing
-            run = _run(command, timeout=budget, log=log)
-            attempts.append({"index": index or "(configured)", "exit_code": run["exit_code"],
-                             "stderr_tail": run["stderr_tail"]})
-            if run["exit_code"] == 0:
-                item.update({key: run[key] for key in ("exit_code", "seconds",
-                                                       "stdout_tail", "stderr_tail")})
-                item["index"] = index or "(configured)"
-                break
-        item["attempts"] = attempts
-        item["status"] = "downloaded" if any(a["exit_code"] == 0 for a in attempts) else "failed"
-        if item["status"] == "failed":
-            item.setdefault("exit_code", 1)
-    items.append(item)
-
-    # 2. CUDA torch: one ~2.4 GB wheel, fetched by ranges and resumed across runs
-    torch_item: Dict[str, Any] = {"name": "torch-cuda"}
-    torch_info = (gpu_info().get("torch") or {})
-    if torch_info.get("version") and torch_info.get("cuda"):
-        torch_item.update(status="present", version=torch_info["version"])
-    else:
-        try:
-            wheel = find_torch_wheel(log=log)
-            torch_item["wheel"] = wheel["url"]
-            target = wheels / wheel["url"].rsplit("/", 1)[-1].replace("%2B", "+")
-            head = models.probe(wheel["url"])
-            torch_item["probe"] = head
-            total = head.get("length") or 0
-            if not target.exists() or target.stat().st_size != total:
-                if soft and time.time() > soft:
-                    raise models.PartialDownload("budget reached before the wheel started",
-                                                 written=0, missing=total)
-                try:
-                    models.parallel_download(wheel["url"], target, total, threads=threads,
-                                             log=log, deadline=soft)
-                except models.PartialDownload as exc:
-                    torch_item.update(status="deferred", written_bytes=exc.written,
-                                      missing_bytes=exc.missing,
-                                      reason="the wheel resumes on the next run")
-                    items.append(torch_item)
-                    return {"schema": SCHEMA, "action": "install", "work": str(work),
-                            "ok": all(entry["status"] in ("present", "downloaded", "deferred")
-                                      for entry in items),
-                            "deferred": [entry["name"] for entry in items
-                                         if entry["status"] == "deferred"],
-                            "items": items, "time": time.strftime("%Y-%m-%dT%H:%M:%S%z")}
-            torch_spec = "torch==" + wheel["version"] + "+" + wheel["cuda"]
-            run = {"exit_code": 1, "seconds": 0.0, "stdout_tail": [], "stderr_tail": []}
-            tried = []
-            for index in PIP_INDEXES + [""]:
-                command = [sys.executable, "-m", "pip", "install", "--no-input",
-                           "--disable-pip-version-check", "--find-links", str(wheels)]
-                if index:
-                    command += ["--index-url", index]
-                command.append(torch_spec)
-                run = _run(command, timeout=int(max(300, (soft - time.time())
-                                                    if soft else 1800)), log=log)
-                tried.append({"index": index or "(configured)", "exit_code": run["exit_code"]})
-                if run["exit_code"] == 0:
-                    torch_item["index"] = index or "(configured)"
-                    break
-            torch_item["attempts"] = tried
-            torch_item.update(status="downloaded" if run["exit_code"] == 0 else "failed",
-                              bytes=total, version=wheel["version"] + "+" + wheel["cuda"])
-            torch_item.update({key: run[key] for key in ("exit_code", "seconds", "stdout_tail")})
-        except (VideoError, models.ModelsError, models.PartialDownload) as exc:
-            torch_item.setdefault("status", "failed")
-            torch_item.setdefault("errors", []).append(str(exc))
-    items.append(torch_item)
+    items.append(_ensure_runtime(missing, soft, log=log))
 
     ok = all(entry["status"] in ("present", "downloaded", "deferred") for entry in items)
     return {"schema": SCHEMA, "action": "install", "work": str(work), "ok": ok,
             "deferred": [entry["name"] for entry in items if entry["status"] == "deferred"],
-            "items": items, "seconds": round(time.time() - started, 1),
+            "items": items, "torch_version": torch_version,
+            "seconds": round(time.time() - started, 1),
             "time": time.strftime("%Y-%m-%dT%H:%M:%S%z")}
 
 
@@ -459,10 +482,27 @@ ADAPTER_FILES = [("config.json", 800),
                  ("diffusion_pytorch_model.safetensors", 1_700_000_000)]
 
 
+def resolve_under(root: Path, *parts: str) -> Path:
+    path = Path(root)
+    for part in parts:
+        path = path / part
+    return path
+
+
+def adapter_dir(root: Path) -> Path:
+    return resolve_under(root, "AnimateDiff", "motion-adapter-v1-5-2")
+
+
+def adapter_ready(root: Path) -> bool:
+    target = adapter_dir(root)
+    return (target / "diffusion_pytorch_model.safetensors").exists() and \
+        (target / "config.json").exists()
+
+
 def ensure_adapter_dir(root: Path, threads: int = 6, deadline: Optional[float] = None,
                        log=None) -> Path:
     """Fetch the diffusers-format motion adapter, resuming across runs."""
-    target = resolve_under(root, "AnimateDiff", "motion-adapter-v1-5-2")
+    target = adapter_dir(root)
     target.mkdir(parents=True, exist_ok=True)
     for name, expected in ADAPTER_FILES:
         dest = target / name
@@ -478,13 +518,6 @@ def ensure_adapter_dir(root: Path, threads: int = 6, deadline: Optional[float] =
         else:
             models.download(ADAPTER_REPO + "/" + name, dest, 1, log=log, expected=total)
     return target
-
-
-def resolve_under(root: Path, *parts: str) -> Path:
-    path = Path(root)
-    for part in parts:
-        path = path / part
-    return path
 
 
 RENDER_SCRIPT = r'''
@@ -561,7 +594,10 @@ def render(root: Path, outdir: Path, prompt: str, frames: int = 16, steps: int =
         run["label"] = label
         return run
 
-    run = once("", "single-file")
+    if adapter_ready(root):
+        run = once(str(adapter_dir(root)), "diffusers-format")
+    else:
+        run = once("", "single-file")
     if run["exit_code"] != 0 and not mp4.exists():
         said = " ".join(run["stderr_tail"]).lower()
         if "unable to load weights" in said or "checkpoint file" in said:

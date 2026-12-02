@@ -65,7 +65,7 @@ def test_pick_wheel_reads_hrefs_that_carry_a_sha256_fragment():
 def test_pip_walks_past_a_mirror_that_answers_with_nothing(monkeypatch, tmp_path):
     """Measured: pip.conf pointed at a mirror, which replied "versions: none"."""
     monkeypatch.setattr(video, "module_version", lambda name: None)
-    monkeypatch.setattr(video, "gpu_info", lambda: {"torch": {"version": "2.5.1+cu121",
+    monkeypatch.setattr(video, "gpu_info", lambda: {"torch": {"version": "2.6.0+cu124",
                                                               "cuda": True}})
     seen = []
 
@@ -80,7 +80,7 @@ def test_pip_walks_past_a_mirror_that_answers_with_nothing(monkeypatch, tmp_path
 
     monkeypatch.setattr(video, "_run", fake_run)
     receipt = video.install(tmp_path / "work")
-    item = receipt["items"][0]
+    item = _item(receipt, "runtime-packages")
     assert item["status"] == "downloaded"
     assert item["index"] == video.PIP_INDEXES[1]
     assert [attempt["exit_code"] for attempt in item["attempts"]] == [1, 0]
@@ -96,7 +96,7 @@ def test_pip_says_which_indexes_it_tried_when_all_of_them_fail(monkeypatch, tmp_
         "command": a[0], "exit_code": 1, "seconds": 1.0, "stdout_tail": [],
         "stderr_tail": ["ERROR: no network"]})
     receipt = video.install(tmp_path / "work")
-    item = receipt["items"][0]
+    item = _item(receipt, "runtime-packages")
     assert item["status"] == "failed"
     assert len(item["attempts"]) == len(video.PIP_INDEXES) + 1
     assert receipt["ok"] is False
@@ -113,6 +113,21 @@ def test_pick_wheel_ignores_release_candidates_and_says_nothing_when_empty():
 # ---------------------------------------------------------------------------
 # install
 # ---------------------------------------------------------------------------
+def _item(receipt, name):
+    for entry in receipt["items"]:
+        if entry["name"] == name:
+            return entry
+    raise AssertionError("no %s in %s" % (name, [e["name"] for e in receipt["items"]]))
+
+
+OLD_TORCH_WHEEL = {"url": "https://download.pytorch.org/whl/cu121/torch-2.5.1%2Bcu121-cp312-cp312-win_amd64.whl",
+                   "version": "2.5.1", "cuda": "cu121", "platform": "win_amd64",
+                   "python_tag": "312"}
+MODERN_TORCH_WHEEL = {"url": "https://download.pytorch.org/whl/cu126/torch-2.7.1%2Bcu126-cp312-cp312-win_amd64.whl",
+                      "version": "2.7.1", "cuda": "cu126", "platform": "win_amd64",
+                      "python_tag": "312"}
+
+
 EVERYTHING_OK = {"torch": "2.6.0+cu124", "diffusers": "0.35.0", "transformers": "4.46.0",
                  "accelerate": "1.0.0", "imageio": "2.36.0", "imageio-ffmpeg": "0.5.1",
                  "safetensors": "0.4.5"}
@@ -120,7 +135,7 @@ EVERYTHING_OK = {"torch": "2.6.0+cu124", "diffusers": "0.35.0", "transformers": 
 
 def test_install_is_a_no_op_when_torch_has_cuda_and_packages_are_there(monkeypatch, tmp_path):
     monkeypatch.setattr(video, "module_version", lambda name: EVERYTHING_OK.get(name))
-    monkeypatch.setattr(video, "gpu_info", lambda: {"torch": {"version": "2.5.1+cu121",
+    monkeypatch.setattr(video, "gpu_info", lambda: {"torch": {"version": "2.6.0+cu124",
                                                               "cuda": True}})
     monkeypatch.setattr(video, "_run", lambda *a, **k: pytest.fail("nothing to install"))
     receipt = video.install(tmp_path / "work")
@@ -211,11 +226,13 @@ def test_install_downgrades_diffusers_when_torch_is_older_than_it_wants(monkeypa
         return {"command": command, "exit_code": 0, "seconds": 3.0,
                 "stdout_tail": ["Successfully installed diffusers-0.32.2"], "stderr_tail": []}
 
+    monkeypatch.setattr(video, "find_torch_wheel", lambda log=None: OLD_TORCH_WHEEL)
     monkeypatch.setattr(video, "_run", fake_run)
     receipt = video.install(tmp_path / "work")
     assert video.DIFFUSERS_PINNED in seen["command"]
     assert video.TRANSFORMERS_PINNED in seen["command"]
-    assert receipt["items"][0]["status"] == "downloaded"
+    assert _item(receipt, "runtime-packages")["status"] == "downloaded"
+    assert _item(receipt, "torch-cuda").get("upgrade_skipped")
     assert receipt["ok"] is True
 
 
@@ -232,10 +249,47 @@ def test_a_transformers_that_is_too_new_is_downgraded_on_its_own(monkeypatch, tm
         return {"command": command, "exit_code": 0, "seconds": 2.0,
                 "stdout_tail": ["Successfully installed transformers-4.49.0"], "stderr_tail": []}
 
+    monkeypatch.setattr(video, "find_torch_wheel", lambda log=None: OLD_TORCH_WHEEL)
     monkeypatch.setattr(video, "_run", fake_run)
     receipt = video.install(tmp_path / "work")
     assert video.TRANSFORMERS_PINNED in seen["command"]
     assert video.DIFFUSERS_PINNED not in seen["command"]   # 0.32.2 already fits
+    assert receipt["ok"] is True
+
+
+def test_an_old_torch_is_upgraded_when_a_newer_cuda_wheel_exists(monkeypatch, tmp_path):
+    """torch 2.5.1 cannot satisfy the modern pair; 2.7.1+cu126 can."""
+    versions = dict(EVERYTHING_OK, torch="2.5.1+cu121")
+    monkeypatch.setattr(video, "module_version", lambda name: versions.get(name))
+    monkeypatch.setattr(video, "gpu_info", lambda: {"torch": {"version": "2.5.1+cu121",
+                                                              "cuda": True}})
+    monkeypatch.setattr(video, "find_torch_wheel", lambda log=None: MODERN_TORCH_WHEEL)
+    monkeypatch.setattr(video.models, "probe", lambda url, timeout=20: {"status": 200,
+                                                                       "length": 2048})
+    downloaded = {}
+
+    def fake_parallel(url, dest, total, threads=6, chunk=8 * 1024 * 1024, attempts=8,
+                      log=None, deadline=None):
+        downloaded["url"] = url
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        dest.write_bytes(b"0" * total)
+        return {"url": url, "bytes": total, "written_bytes": total, "seconds": 1.0}
+
+    monkeypatch.setattr(video.models, "parallel_download", fake_parallel)
+    commands = []
+
+    def fake_run(command, timeout=1800, log=None):
+        commands.append(command)
+        return {"command": command, "exit_code": 0, "seconds": 5.0,
+                "stdout_tail": ["Successfully installed torch-2.7.1+cu126"], "stderr_tail": []}
+
+    monkeypatch.setattr(video, "_run", fake_run)
+    receipt = video.install(tmp_path / "work")
+    torch_item = _item(receipt, "torch-cuda")
+    assert torch_item["status"] == "downloaded"
+    assert torch_item["upgrade_from"] == "2.5.1+cu121"
+    assert torch_item["version"] == "2.7.1+cu126"
+    assert "cu126" in downloaded["url"]
     assert receipt["ok"] is True
 
 

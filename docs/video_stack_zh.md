@@ -61,6 +61,8 @@ python3 tools/desk.py run video --timeout 4200 --no-wait \
 
 | 渲染 `OSError: Unable to load weights from checkpoint file for mm_sd_v15_v2.ckpt` | diffusers 0.32 的单文件加载器读不了这个 pickle | 自动改用**同一份权重的 diffusers 格式副本**（`guoyww/animatediff-motion-adapter-v1-5-2`，1.7 GB，走同一套断点续传）；只在单文件失败时才下载，成功则不花这 1.7 GB |
 
+| 渲染第二个尝试 `AttributeError: module 'torch' has no attribute 'accelerator'` | 把 diffusers/transformers 钉到老版本去迁就 **torch 2.5.1**，等于让整条生态往回退；现代 transformers 用到的 `torch.accelerator` 是 2.6+ 才有的 | 决定**升级 torch**：索引页按 cu126 → cu124 → cu121 读，取最新 wheel；装的 torch <2.6 且存在更新 wheel 就升级（记录 `upgrade_from`），升级后版本钉自动解除；只有"确实没有更新 wheel"时才保留旧 torch + 钉住那一对 |
+
 ### 本机装好的版本组合（2026-12-02 实测）
 
 ```
