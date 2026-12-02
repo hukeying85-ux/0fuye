@@ -1,0 +1,43 @@
+{
+    "schema":  "cgmd.mailbox.result.v1",
+    "id":  "20261202T065234-11e8",
+    "kind":  "video",
+    "status":  "fail",
+    "summary":  "video auto -\u003e fail: video auto -\u003e fail: render failed (exit 1): MotionAdapter requires `torch\u003e=2.6` but a compatible version was not found in your environment. Checkout the instructions; on the installation page: https://pytorch.org/get-started/locally/ and follow the ones that match your environment.",
+    "detail":  {
+                   "action":  "auto",
+                   "status":  "fail",
+                   "python":  "py -3",
+                   "rundir":  "F:\\cgmd\\runs\\video-20261202-145355",
+                   "work":  "F:\\cgmd\\video",
+                   "model_root":  "F:\\cgmd\\models",
+                   "prompt":  "anime style, a young courier running across rain-soaked rooftops at dusk, dynamic camera, cinematic lighting",
+                   "frames":  16,
+                   "steps":  12,
+                   "size":  512,
+                   "fps":  8,
+                   "seed":  42,
+                   "seconds":  881.4,
+                   "budget_s":  4200,
+                   "command":  "py -3 \"C:\\cgmd\\0fuye\\skills\\cgmd-hub\\scripts\\deploy_video.py\" --action auto --root \"F:\\cgmd\\models\" --work \"F:\\cgmd\\video\" --deadline-seconds 4110 --frames 16 --steps 12 --size 512 --fps 8 --seed 42 --embed-max-bytes 1200000 --prompt \"anime style, a young courier running across rain-soaked rooftops at dusk, dynamic camera, cinematic lighting\" --out \"F:\\cgmd\\runs\\video-20261202-145355\\video-receipt.json\" --quiet",
+                   "receipt":  {
+                                   "schema":  "cgmd.video.v1",
+                                   "action":  "auto",
+                                   "ok":  false,
+                                   "root":  "F:\\cgmd\\models",
+                                   "work":  "F:\\cgmd\\video",
+                                   "error":  "render failed (exit 1): MotionAdapter requires `torch\u003e=2.6` but a compatible version was not found in your environment. Checkout the instructions; on the installation page: https://pytorch.org/get-started/locally/ and follow the ones that match your environment.",
+                                   "summary":  "video auto -\u003e fail: render failed (exit 1): MotionAdapter requires `torch\u003e=2.6` but a compatible version was not found in your environment. Checkout the instructions; on the installation page: https://pytorch.org/get-started/locally/ and follow the ones that match your environment."
+                               }
+               },
+    "logs_tail":  [
+                      "CGMD_EXIT_CODE=1 "
+                  ],
+    "note":  "video stack: install cuda torch + render one clip",
+    "requested_by":  "user",
+    "peer":  "hukeying85-ux/0fuye#arena/7ed6241a-0fuye",
+    "worker":  "DESKTOP-IEUDGS5",
+    "started_at":  "2026-12-02T14:53:55+08:00",
+    "finished_at":  "2026-12-02T15:08:37+08:00",
+    "seconds":  881.69
+}
