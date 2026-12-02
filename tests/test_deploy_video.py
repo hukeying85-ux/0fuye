@@ -178,6 +178,17 @@ def test_the_pin_follows_the_torch_that_is_actually_installed():
     assert video.wanted_diffusers(None) == video.DIFFUSERS_FLOOR
 
 
+def test_transformers_is_pinned_with_diffusers_because_the_pair_must_fit():
+    """transformers 5.25 dropped FLAX_WEIGHTS_NAME, which diffusers 0.32 imports."""
+    assert video.wanted_transformers("2.5.1+cu121") == video.TRANSFORMERS_PINNED
+    assert video.wanted_transformers("2.6.0") == video.TRANSFORMERS_FLOOR
+    assert video.repair_specs("2.5.1+cu121") == [video.DIFFUSERS_PINNED,
+                                                 video.TRANSFORMERS_PINNED]
+    assert video.needs_repair("cannot import name 'FLAX_WEIGHTS_NAME' from "
+                              "'transformers.utils'") is True
+    assert video.needs_repair("CUDA out of memory") is False
+
+
 def test_version_tuple_reads_what_metadata_gives():
     assert video.version_tuple("2.5.1+cu121") == (2, 5, 1)
     assert video.version_tuple("0.35.0.dev0") == (0, 35, 0)
@@ -187,7 +198,7 @@ def test_version_tuple_reads_what_metadata_gives():
 
 def test_install_downgrades_diffusers_when_torch_is_older_than_it_wants(monkeypatch, tmp_path):
     """Measured: torch 2.5.1 + diffusers 0.35 -> "MotionAdapter requires torch>=2.6"."""
-    versions = {"torch": "2.5.1+cu121", "diffusers": "0.35.0", "transformers": "4.46.0",
+    versions = {"torch": "2.5.1+cu121", "diffusers": "0.35.0", "transformers": "5.25.0",
                 "accelerate": "1.0.0", "imageio": "2.36.0", "imageio-ffmpeg": "0.5.1",
                 "safetensors": "0.4.5"}
     monkeypatch.setattr(video, "module_version", lambda name: versions.get(name))
@@ -203,12 +214,35 @@ def test_install_downgrades_diffusers_when_torch_is_older_than_it_wants(monkeypa
     monkeypatch.setattr(video, "_run", fake_run)
     receipt = video.install(tmp_path / "work")
     assert video.DIFFUSERS_PINNED in seen["command"]
+    assert video.TRANSFORMERS_PINNED in seen["command"]
     assert receipt["items"][0]["status"] == "downloaded"
+    assert receipt["ok"] is True
+
+
+def test_a_transformers_that_is_too_new_is_downgraded_on_its_own(monkeypatch, tmp_path):
+    versions = dict(EVERYTHING_OK, torch="2.5.1+cu121", diffusers="0.32.2",
+                    transformers="5.25.0")
+    monkeypatch.setattr(video, "module_version", lambda name: versions.get(name))
+    monkeypatch.setattr(video, "gpu_info", lambda: {"torch": {"version": "2.5.1+cu121",
+                                                              "cuda": True}})
+    seen = {}
+
+    def fake_run(command, timeout=1800, log=None):
+        seen["command"] = command
+        return {"command": command, "exit_code": 0, "seconds": 2.0,
+                "stdout_tail": ["Successfully installed transformers-4.49.0"], "stderr_tail": []}
+
+    monkeypatch.setattr(video, "_run", fake_run)
+    receipt = video.install(tmp_path / "work")
+    assert video.TRANSFORMERS_PINNED in seen["command"]
+    assert video.DIFFUSERS_PINNED not in seen["command"]   # 0.32.2 already fits
     assert receipt["ok"] is True
 
 
 def test_a_render_that_says_torch_is_too_old_is_repaired_once(monkeypatch, tmp_path):
     root = _fake_weights(tmp_path)
+    monkeypatch.setattr(video, "module_version", lambda name: (
+        "2.5.1+cu121" if name == "torch" else None))
     monkeypatch.setattr(video, "gpu_info", lambda: {"torch": {"version": "2.5.1+cu121",
                                                               "cuda": True}})
     calls = {"render": 0, "install": 0}
@@ -222,7 +256,7 @@ def test_a_render_that_says_torch_is_too_old_is_repaired_once(monkeypatch, tmp_p
 
     def fake_install(work, deadline_seconds=0, threads=6, log=None, extra_specs=None):
         calls["install"] += 1
-        assert extra_specs == [video.DIFFUSERS_PINNED]
+        assert video.DIFFUSERS_PINNED in extra_specs
         return {"action": "install", "ok": True, "items": [], "deferred": []}
 
     monkeypatch.setattr(video, "render", flaky_render)

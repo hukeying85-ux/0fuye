@@ -83,19 +83,40 @@ def version_tuple(text: Optional[str]) -> tuple:
 DIFFUSERS_NEEDS_TORCH = (2, 6, 0)
 DIFFUSERS_FLOOR = "diffusers>=0.27"
 DIFFUSERS_PINNED = "diffusers>=0.27,<0.33"
+# Measured 2026-12-02, second half of the same clash: transformers 5.25 dropped
+# the flax helpers diffusers 0.32 still imports, so the render died with
+# "cannot import name 'FLAX_WEIGHTS_NAME' from 'transformers.utils'".
+TRANSFORMERS_FLOOR = "transformers>=4.38"
+TRANSFORMERS_PINNED = "transformers>=4.38,<5"
+
+
+def _pinned(torch_version: Optional[str]) -> bool:
+    torch_bits = version_tuple(torch_version)
+    return bool(torch_bits) and torch_bits < DIFFUSERS_NEEDS_TORCH
 
 
 def wanted_diffusers(torch_version: Optional[str]) -> str:
-    torch_bits = version_tuple(torch_version)
-    if torch_bits and torch_bits < DIFFUSERS_NEEDS_TORCH:
-        return DIFFUSERS_PINNED
-    return DIFFUSERS_FLOOR
+    return DIFFUSERS_PINNED if _pinned(torch_version) else DIFFUSERS_FLOOR
 
 
-def needs_diffusers_downgrade(message: str) -> bool:
-    """The render error that means "your torch is older than diffusers wants"."""
+def wanted_transformers(torch_version: Optional[str]) -> str:
+    return TRANSFORMERS_PINNED if _pinned(torch_version) else TRANSFORMERS_FLOOR
+
+
+def repair_specs(torch_version: Optional[str]) -> List[str]:
+    """The pair to force when a render says the versions do not fit."""
+    return [wanted_diffusers(torch_version), wanted_transformers(torch_version)]
+
+
+def needs_repair(message: str) -> bool:
+    """Render errors that mean "these package versions do not fit together"."""
     text = (message or "").lower()
-    return "requires `torch>=" in text or "requires torch>=" in text
+    return ("requires `torch>=" in text or "requires torch>=" in text
+            or "flax_weights_name" in text)
+
+
+def needs_diffusers_downgrade(message: str) -> bool:      # older name, kept for callers
+    return needs_repair(message)
 
 
 class VideoError(models.ModelsError):
@@ -319,12 +340,18 @@ def install(work: Path, deadline_seconds: float = 0, threads: int = 6, log=None,
         if not installed:
             if name == "diffusers":
                 missing.append(wanted_diffusers(torch_version))
+            elif name == "transformers":
+                missing.append(wanted_transformers(torch_version))
             else:
                 missing.append(spec)
         elif name == "diffusers":
             want = wanted_diffusers(torch_version)
             if want == DIFFUSERS_PINNED and version_tuple(installed) >= (0, 33):
                 missing.append(DIFFUSERS_PINNED)
+        elif name == "transformers":
+            want = wanted_transformers(torch_version)
+            if want == TRANSFORMERS_PINNED and version_tuple(installed) >= (5,):
+                missing.append(TRANSFORMERS_PINNED)
     for spec in forced:
         if spec not in missing:
             missing.append(spec)
@@ -528,7 +555,7 @@ def render_with_repair(root: Path, outdir: Path, work: Path, prompt: str, log=No
         if log:
             log("diffusers is newer than this torch; pinning %s and retrying" % DIFFUSERS_PINNED)
         repair = install(work, threads=threads, log=log,
-                         extra_specs=[DIFFUSERS_PINNED])
+                         extra_specs=repair_specs(module_version("torch")))
         if not repair.get("ok"):
             raise VideoError(str(exc) + " | the downgrade to " + DIFFUSERS_PINNED + " failed")
         return render(root, outdir, prompt, log=log, **options)
