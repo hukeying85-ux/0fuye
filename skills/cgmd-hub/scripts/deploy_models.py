@@ -583,7 +583,15 @@ def clone_comfy(root: Path, log=None) -> Dict[str, Any]:
 
 def install(root: Path, only: Optional[str] = None, dry_run: bool = False,
             preferred_host: Optional[str] = None, log=None,
-            threads: int = 6) -> Dict[str, Any]:
+            threads: int = 6, deadline_seconds: float = 0) -> Dict[str, Any]:
+    """Fetch what is missing.  ``deadline_seconds`` stops cleanly, not by SIGKILL.
+
+    A job killed at the worker's ceiling leaves no receipt, so the caller cannot
+    tell "still downloading" from "crashed".  Stopping one file short of the
+    deadline writes a receipt that says which files are deferred - the next run
+    resumes them from the range sidecar.
+    """
+    install_started = time.time()
     # smallest first: if the link only carries a few hundred MB per run, the VAE
     # finishes and proves the path before the 4 GB checkpoint starts moving.
     entries = sorted(wanted_entries(only), key=lambda item: item["min_bytes"])
@@ -594,6 +602,14 @@ def install(root: Path, only: Optional[str] = None, dry_run: bool = False,
         item = {"name": entry["name"], "set": entry["set"], "kind": entry["kind"],
                 "path": str(dest), "expected_bytes": entry["size"],
                 "note": entry["note"]}
+        if (deadline_seconds and not dest.exists()
+                and (time.time() - install_started) > deadline_seconds - 30):
+            item["status"] = "deferred"
+            item["reason"] = "job budget reached; resumes on the next run"
+            results.append(item)
+            if log:
+                log("%s: deferred to the next run (budget)" % entry["name"])
+            continue
         if dest.exists():
             try:
                 info = verify_file(dest)
@@ -642,9 +658,12 @@ def install(root: Path, only: Optional[str] = None, dry_run: bool = False,
             item.update(done)
             item["host"] = urllib.parse.urlsplit(done["url"]).netloc
         results.append(item)
-    ok = all(item["status"] in ("present", "downloaded", "would_download") for item in results)
+    ok = all(item["status"] in ("present", "downloaded", "would_download", "deferred")
+             for item in results)
+    deferred = [item["name"] for item in results if item["status"] == "deferred"]
     return {"schema": SCHEMA, "action": "install", "root": str(root),
-            "only": only or "core", "dry_run": dry_run, "ok": ok, "items": results,
+            "only": only or "core", "dry_run": dry_run, "ok": ok,
+            "deferred": deferred, "items": results,
             "bytes_downloaded": sum(item.get("bytes", 0) for item in results
                                     if item["status"] == "downloaded"),
             "time": time.strftime("%Y-%m-%dT%H:%M:%S%z")}
@@ -677,9 +696,13 @@ def summarise(receipt: Dict[str, Any]) -> str:
         good = [item for item in receipt["items"] if item["status"] in ("present", "downloaded")]
         bad = [item for item in receipt["items"] if item["status"] not in
                ("present", "downloaded", "would_download")]
-        return ("install: %d/%d model(s) ready, %s downloaded%s"
-                % (len(good), len(receipt["items"]), human(receipt.get("bytes_downloaded")),
-                   "" if not bad else "; failed: " + ", ".join(item["name"] for item in bad)))
+        text = ("install: %d/%d model(s) ready, %s downloaded"
+                % (len(good), len(receipt["items"]), human(receipt.get("bytes_downloaded"))))
+        if bad:
+            text += "; failed: " + ", ".join(item["name"] for item in bad)
+        if receipt.get("deferred"):
+            text += "; deferred to the next run: " + ", ".join(receipt["deferred"])
+        return text
     if action == "verify":
         bad = [item["name"] for item in receipt["items"] if item["status"] != "ok"]
         return ("verify: %d/%d checkpoint(s) valid%s"
@@ -697,6 +720,8 @@ def main(argv: Optional[List[str]] = None) -> int:
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--no-network", action="store_true", help="survey only")
     parser.add_argument("--host", default=None, help="prefer this mirror host")
+    parser.add_argument("--deadline-seconds", type=float, default=0,
+                        help="stop cleanly before this many seconds and report what is deferred")
     parser.add_argument("--threads", type=int, default=6,
                         help="connections per file for the parallel range download")
     parser.add_argument("--out", default=None, help="write the receipt JSON here")
@@ -723,7 +748,7 @@ def main(argv: Optional[List[str]] = None) -> int:
             except ModelsError as exc:
                 log("ComfyUI clone skipped: %s" % exc)
             receipt = install(root, args.only, args.dry_run, args.host, log=log,
-                              threads=args.threads)
+                              threads=args.threads, deadline_seconds=args.deadline_seconds)
             receipt["comfyui"] = clone
         else:
             receipt = verify_all(root, args.only)

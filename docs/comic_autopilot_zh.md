@@ -65,6 +65,30 @@ URL 全对、HTTP 全 200、字节确实在动，但**每个连接在 1–13 MB 
 * 先下最小的文件（VAE 335 MB → AnimateDiff 1.68 GB → SD1.5 4.27 GB），
   这样"能下但很慢"的网络也能先产出一个可验证的成果。
 
+### 第三轮：模型真的落地了（1/3），而且不需要我再动
+
+第三次派单（工单 `20261202T015807-67ff`，用时 2401 s）的回执：
+
+```
+models-survey   ok        2.5 s   1.2 TB free at F:\cgmd\models
+comic-deploy    ok        1.9 s   healing-comic 已在台式机
+models-install  timeout   2396 s  ← 分块并行下载跑满 40 分钟预算
+models-verify   fail      0.3 s   1/3 checkpoint(s) valid;  bad: sd15-base, vae-840000
+```
+
+**AnimateDiff 的 1.68 GB 权重已经下载完并通过 safetensors 头校验**（`1/3 valid`），
+这证明"逐连接被掐断"的网络上，分块并行 + 断点续传是能拉完大文件的；
+剩下 SD1.5（4.27 GB）与 VAE 只是没在 40 分钟预算里跑完。
+
+于是又补了三件事，都是为了"没人看着也能收敛"：
+
+1. **软截止**：`deploy_models.py --deadline-seconds` 在预算前 90 s 主动收手，
+   把没轮到的文件标成 `deferred` 并写出回执——报告里写"下次继续"，
+   而不是被 SIGKILL 掉、留下一片空白；
+2. **跨运行续传**：没下完的文件保留 `.part` 与 `.ranges.json`，下一次只看缺哪几段；
+3. **定时自动续跑**：工作流加了 `schedule: "13,43 * * * *"`（每半小时一次，不重新部署，
+   只派单）。模型没齐就继续下，齐了就秒回 `3/3 ready`——真正的零动作。
+
 ### 这一轮抓到的真问题：心跳不可信
 
 部署会把 `results/status/hub_heartbeat.json` **覆盖成仓库里的旧副本**（2026-10-30），

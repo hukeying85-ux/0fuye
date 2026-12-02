@@ -1086,7 +1086,8 @@ function Invoke-JobComic {
     }
     if ($action -eq 'auto' -or $action -eq 'models') {
         $limit = [int][math]::Max(60, [math]::Min(3600, $budget - $watch.Elapsed.TotalSeconds))
-        $line = $python + ' ' + $quote + $modelScript + $quote + ' --action install --only ' + $only + ' --root ' + $quote + $modelRoot + $quote + ' --out ' + $quote + $installFile + $quote + ' --quiet'
+        $soft = [int][math]::Max(60, $budget - $watch.Elapsed.TotalSeconds - 90)
+        $line = $python + ' ' + $quote + $modelScript + $quote + ' --action install --only ' + $only + ' --root ' + $quote + $modelRoot + $quote + ' --deadline-seconds ' + $soft + ' --out ' + $quote + $installFile + $quote + ' --quiet'
         [void]$steps.Add((Invoke-ComicStep -Name 'models-install' -CommandLine $line -Log (Join-Path $workdir 'models-install.log') -Limit $limit -ReceiptFile $installFile -WorkingDirectory $workdir))
     }
     if ($action -eq 'auto' -or $action -eq 'verify' -or $action -eq 'models') {

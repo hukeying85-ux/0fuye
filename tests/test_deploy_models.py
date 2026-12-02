@@ -436,6 +436,16 @@ def test_install_reuses_a_valid_file_and_replaces_a_broken_one(tmp_path):
     assert receipt["items"][0]["status"] == "invalid_replaced"
 
 
+def test_install_defers_cleanly_instead_of_being_killed(tmp_path):
+    """A SIGKILL at the worker ceiling leaves no receipt; a deadline does."""
+    root = tmp_path / "models"
+    receipt = models.install(root, only="core", deadline_seconds=10)
+    assert receipt["ok"] is True
+    assert receipt["deferred"] and len(receipt["deferred"]) == 3
+    assert all(item["status"] == "deferred" for item in receipt["items"])
+    assert "deferred to the next run" in models.summarise(receipt)
+
+
 def test_verify_reports_missing_files_as_not_ok(tmp_path):
     receipt = models.verify_all(tmp_path / "models", only="core")
     assert receipt["ok"] is False

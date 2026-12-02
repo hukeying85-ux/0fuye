@@ -22,6 +22,11 @@ on:
   push:
     branches:
       - arena/7a7d9004-0fuye
+  # Models arrive in slices: the link on the desk drops every connection after a
+  # few MB, so each run makes progress and the next one resumes from the range
+  # sidecar.  Twice an hour, with no deploy - nothing changed on this branch.
+  schedule:
+    - cron: "13,43 * * * *"
   workflow_dispatch:
     inputs:
       action:
@@ -148,7 +153,7 @@ jobs:
           PY
 
       - name: queue the comic + model job and wait for the receipt
-        if: github.event_name == 'push' || inputs.dispatch
+        if: github.event_name != 'workflow_dispatch' || inputs.dispatch
         env:
           ACTION: ${{ github.event_name == 'workflow_dispatch' && inputs.action || 'auto' }}
           ONLY: ${{ github.event_name == 'workflow_dispatch' && inputs.only || 'core' }}

@@ -39,6 +39,15 @@ def test_it_is_wired_to_the_session_branch_and_to_a_manual_trigger(workflow):
     assert "arena/7a7d9004-0fuye" in workflow["_on"]["push"]["branches"]
 
 
+def test_it_also_runs_on_a_schedule_so_a_slow_link_finishes_itself(workflow):
+    cron = workflow["_on"]["schedule"][0]["cron"]
+    assert cron.count(",") == 1            # twice an hour
+    dispatch = [step for step in _steps(workflow)
+                if "desk.py run comic" in step.get("run", "")]
+    assert dispatch
+    assert dispatch[0]["if"] == "github.event_name != 'workflow_dispatch' || inputs.dispatch"
+
+
 def test_it_can_write_and_says_so(workflow):
     assert workflow["permissions"] == {"contents": "write"}
 
