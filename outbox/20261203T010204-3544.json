@@ -1,0 +1,85 @@
+{
+    "schema":  "cgmd.mailbox.result.v1",
+    "id":  "20261203T010204-3544",
+    "kind":  "drama",
+    "status":  "fail",
+    "summary":  "drama auto -\u003e fail: drama auto -\u003e fail: ffmpeg could not burn the subtitles: Error opening output files: Invalid argument",
+    "detail":  {
+                   "action":  "auto",
+                   "status":  "fail",
+                   "python":  "py -3",
+                   "rundir":  "F:\\cgmd\\runs\\drama-20261203-090239",
+                   "apps_root":  "F:\\apps\\ComfyUI",
+                   "model_root":  "F:\\cgmd\\models\\ComfyUI\\models",
+                   "work":  "F:\\cgmd\\comfy",
+                   "steps":  16,
+                   "seed":  42,
+                   "seconds":  105.9,
+                   "budget_s":  5400,
+                   "command":  "py -3 \"C:\\cgmd\\0fuye\\skills\\cgmd-hub\\scripts\\render_drama.py\" --action auto --apps \"F:\\apps\\ComfyUI\" --work \"F:\\cgmd\\comfy\" --models \"F:\\cgmd\\models\\ComfyUI\\models\" --outdir \"F:\\cgmd\\runs\\drama-20261203-090239\\drama\" --steps 16 --seed 42 --deadline-seconds 5310 --out \"F:\\cgmd\\runs\\drama-20261203-090239\\drama-receipt.json\" --quiet",
+                   "receipt":  {
+                                   "schema":  "cgmd.drama.v1",
+                                   "action":  "auto",
+                                   "stages":  [
+                                                  {
+                                                      "schema":  "cgmd.drama.v1",
+                                                      "action":  "survey",
+                                                      "apps":  "F:\\apps\\ComfyUI",
+                                                      "work":  "F:\\cgmd\\comfy",
+                                                      "facts":  {
+                                                                    "comfy":  true,
+                                                                    "comfy_evidence":  "ComfyUI 0.47.0 on cuda:0 NVIDIA RTX A4000 : cudaMallocAsync",
+                                                                    "checkpoints":  [
+                                                                                        "v1-5-pruned-emaonly.safetensors"
+                                                                                    ],
+                                                                    "piper":  null,
+                                                                    "voice":  false,
+                                                                    "ffmpeg":  "C:\\Users\\BNI\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\imageio_ffmpeg\\binaries\\ffmpeg-win-x86_64-v9.0.2.exe",
+                                                                    "shots":  8,
+                                                                    "seconds":  30.0
+                                                                },
+                                                      "ok":  true,
+                                                      "summary":  "drama survey: comfy yes, checkpoint v1-5-pruned-emaonly.safetensors, piper missing, voice no, ffmpeg yes, 30.0 s story"
+                                                  },
+                                                  {
+                                                      "schema":  "cgmd.drama.v1",
+                                                      "action":  "install",
+                                                      "items":  [
+                                                                    {
+                                                                        "name":  "tts",
+                                                                        "status":  "downloaded",
+                                                                        "voice":  "zh_CN-huayan-medium",
+                                                                        "model_bytes":  63201294
+                                                                    },
+                                                                    {
+                                                                        "name":  "ffmpeg",
+                                                                        "status":  "present",
+                                                                        "path":  "C:\\Users\\BNI\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\imageio_ffmpeg\\binaries\\ffmpeg-win-x86_64-v9.0.2.exe",
+                                                                        "errors":  [
+
+                                                                                   ]
+                                                                    }
+                                                                ],
+                                                      "ok":  true,
+                                                      "deferred":  [
+
+                                                                   ],
+                                                      "summary":  "install: 2/2 ready"
+                                                  }
+                                              ],
+                                   "ok":  false,
+                                   "error":  "ffmpeg could not burn the subtitles: Error opening output files: Invalid argument",
+                                   "summary":  "drama auto -\u003e fail: ffmpeg could not burn the subtitles: Error opening output files: Invalid argument"
+                               }
+               },
+    "logs_tail":  [
+                      "CGMD_EXIT_CODE=1 "
+                  ],
+    "note":  "drama: 8 shots, piper voice, subtitles",
+    "requested_by":  "user",
+    "peer":  "hukeying85-ux/0fuye#arena/7ed6241a-0fuye",
+    "worker":  "DESKTOP-IEUDGS5",
+    "started_at":  "2026-12-03T09:02:39+08:00",
+    "finished_at":  "2026-12-03T09:04:25+08:00",
+    "seconds":  106.26
+}
