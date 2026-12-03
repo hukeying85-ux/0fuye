@@ -72,6 +72,10 @@ jobs:
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
+          # A scheduled run checks out the DEFAULT branch, which carries only this
+          # file.  It has to inspect and queue from the branch that has the worker,
+          # or the self-heal loop dies as soon as nobody pushes for a while.
+          ref: ${{ github.event_name == 'schedule' && 'arena/7a7d9004-0fuye' || github.ref }}
 
       - name: install pytest (the only dependency)
         run: python3 -m pip install --quiet pytest
@@ -126,7 +130,7 @@ jobs:
           desk = importlib.util.module_from_spec(spec); spec.loader.exec_module(desk)
           deployed = desk.head_sha(".")
           short = deployed[:7]
-          deadline = time.time() + 25 * 60
+          deadline = time.time() + 6 * 60
           last = None
           while time.time() < deadline:
               state = desk.desk_state(".", fetch=True)
@@ -154,6 +158,10 @@ jobs:
 
       - name: queue the comic + model job and wait for the receipt
         if: github.event_name != 'workflow_dispatch' || inputs.dispatch
+        # A dead desk must not hold the concurrency group for 90 minutes: holding it
+        # is what kept every later push and every scheduled run from ever starting.
+        timeout-minutes: 12
+        continue-on-error: true
         env:
           ACTION: ${{ github.event_name == 'workflow_dispatch' && inputs.action || 'auto' }}
           ONLY: ${{ github.event_name == 'workflow_dispatch' && inputs.only || 'core' }}
@@ -168,8 +176,23 @@ jobs:
           python3 tools/desk.py doctor | tee /tmp/doctor.json || true
           python3 tools/desk.py run comic \
             --json @/tmp/comic-args.json \
-            --timeout 2400 \
+            --timeout 420 \
             --note "zero-touch ${ACTION} from ${GITHUB_REPOSITORY}@${GITHUB_SHA::7}"
+
+      - name: re-arm the desk when it did not answer
+        if: always()
+        run: |
+          # Nothing here can boot a sleeping machine, but every run that finds the
+          # desk silent leaves a fix queued, so the next wake already has work.
+          python3 tools/desk.py doctor 2>/dev/null | python3 -c "
+          import json, sys
+          try: state = json.load(sys.stdin)
+          except Exception: sys.exit(0)
+          print('desk %s state=%s heartbeat=%s min' % (
+              state.get('desk'), state.get('state'), state.get('heartbeat_age_minutes')))
+          " || true
+          python3 tools/desk.py run deskfix --timeout 60 \
+            --note "re-arm from ${GITHUB_REPOSITORY}@${GITHUB_SHA::7}" || true
 
       - name: print the receipt into the run summary
         if: always()
