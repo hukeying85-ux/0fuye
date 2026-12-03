@@ -821,3 +821,16 @@ def test_the_worker_and_the_parser_agree_on_which_actions_exist():
     known = re.search(r"\$known = @\(([^)]*)\)", arm).group(1)
     worker_choices = set(re.findall(r"'([a-z]+)'", known))
     assert parser_choices == worker_choices
+
+
+def test_a_repository_relative_reference_path_is_accepted():
+    """Measured: media/refs/clip.mp4 came back as "invalid relative path" - the
+    guard allowed backslashes but not the forward slash a repo path is written with."""
+    import re
+    worker = (SCRIPTS.parent / "runner" / "Invoke-CgmdMailbox.ps1").read_text(encoding="utf-8")
+    pattern = re.search(r"if \(\$wanted -notmatch '\^\[A-Za-z0-9_ \.\\\\/\-\]\+\$'\)", worker)
+    assert pattern, "the relative path guard is missing"
+    guard = re.compile(r"^[A-Za-z0-9_ .\\/-]+$")
+    assert guard.match("media/refs/ref-bear-panda-6s.mp4")
+    assert not guard.match("..\\..\\windows\\system32")
+    assert not guard.match("media/refs/../secrets.mp4")

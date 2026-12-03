@@ -1383,7 +1383,7 @@ function Invoke-JobComfy {
         $wanted = [string](Get-Property $JobArgs 'file' '')
         if ($wanted -and -not ($wanted -match '^[A-Za-z]:\\')) {
             # a relative path is resolved inside the repository, never elsewhere
-            if ($wanted -notmatch '^[A-Za-z0-9_ .\\-]+$') {
+            if ($wanted -notmatch '^[A-Za-z0-9_ .\\/-]+$') {
                 return [ordered]@{ status = 'unsupported'; summary = 'comfy: invalid relative path' }
             }
             $wanted = Join-Path $RepoPath $wanted
