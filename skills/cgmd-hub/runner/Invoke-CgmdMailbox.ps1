@@ -1449,101 +1449,6 @@ function Invoke-JobComfy {
     }
 }
 
-function Invoke-JobDrama {
-    # Renders the campus drama: eight shots through the local ComfyUI, piper for
-    # the voice, ffmpeg for the camera move and the burn-in.  Everything runs on
-    # this box.  Same contract as the other kinds: NOT a shell - the only
-    # program it may start is render_drama.py from this repository, and the
-    # numbers come from a whitelist.
-    param($JobArgs)
-    $action = [string](Get-Property $JobArgs 'action' 'auto')
-    $known = @('auto', 'survey', 'install', 'render', 'embed')
-    if ($known -notcontains $action) {
-        return [ordered]@{ status = 'unsupported'
-                           summary = ('drama: unknown action "' + $action + '" (auto|survey|install|render|embed)') }
-    }
-    $scriptFile = Join-Path (Join-Path $RepoPath 'skills\cgmd-hub\scripts') 'render_drama.py'
-    if (-not (Test-Path -LiteralPath $scriptFile)) {
-        return [ordered]@{ status = 'unsupported'; summary = ('drama: missing ' + $scriptFile) }
-    }
-    $python = Get-ComicPython
-    if (-not $python) {
-        return [ordered]@{ status = 'unsupported'
-                           summary = 'drama: no native Python >= 3.8 (tried py -3, python, python3)' }
-    }
-    $runRoot = Get-CgmdRoot -Name 'run_root' -Default 'F:\cgmd\runs'
-    $modelRoot = [string](Get-Property $JobArgs 'model_root' '')
-    if (-not $modelRoot) { $modelRoot = Join-Path (Split-Path -Parent $runRoot) 'models\ComfyUI\models' }
-    $appsRoot = [string](Get-Property $JobArgs 'apps_root' '')
-    if (-not $appsRoot) { $appsRoot = 'F:\apps\ComfyUI' }
-    $workRoot = Join-Path (Split-Path -Parent $runRoot) 'comfy'
-    foreach ($dirPath in @($appsRoot, $workRoot, $modelRoot)) {
-        if ($dirPath -notmatch '^[A-Za-z]:\\[A-Za-z0-9_ .:\\-]*$') {
-            return [ordered]@{ status = 'unsupported'; summary = ('drama: invalid path ' + $dirPath) }
-        }
-    }
-    $stamp = Get-Date -Format 'yyyyMMdd-HHmmss'
-    $rundir = Join-Path $runRoot ('drama-' + $stamp)
-    foreach ($dir in @($rundir, $workRoot, $appsRoot)) {
-        if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }
-    }
-    $steps = [int](Get-Property $JobArgs 'steps' 16)
-    $steps = [math]::Max(4, [math]::Min(30, $steps))
-    $seed = [int](Get-Property $JobArgs 'seed' 42)
-    $seed = [math]::Max(0, [math]::Min(2147483647, $seed))
-    $budget = [int](Get-Property $JobArgs 'timeout_s' $MaxJobSeconds)
-    $budget = [math]::Max(300, [math]::Min($MaxJobSeconds, $budget))
-    $receiptFile = Join-Path $rundir 'drama-receipt.json'
-    $logFile = Join-Path $rundir 'drama.log'
-    $watch = [System.Diagnostics.Stopwatch]::StartNew()
-    $quote = '"'
-    $soft = [int][math]::Max(60, $budget - $watch.Elapsed.TotalSeconds - 90)
-    $limit = [int][math]::Max(120, $budget - $watch.Elapsed.TotalSeconds - 30)
-    $line = $python + ' ' + $quote + $scriptFile + $quote + ' --action ' + $action
-    $line += ' --apps ' + $quote + $appsRoot + $quote + ' --work ' + $quote + $workRoot + $quote
-    $line += ' --models ' + $quote + $modelRoot + $quote
-    $line += ' --outdir ' + $quote + (Join-Path $rundir 'drama') + $quote
-    $line += ' --steps ' + [string]$steps + ' --seed ' + [string]$seed
-    $line += ' --deadline-seconds ' + [string]$soft
-    if ($action -eq 'embed') {
-        $wanted = [string](Get-Property $JobArgs 'file' '')
-        if ($wanted -notmatch '^[A-Za-z]:\\[A-Za-z0-9_ .\\-]*\.mp4$') {
-            return [ordered]@{ status = 'unsupported'; summary = ('drama: invalid mp4 path ' + $wanted) }
-        }
-        $line += ' --file ' + $quote + $wanted + $quote
-    }
-    $line += ' --out ' + $quote + $receiptFile + $quote + ' --quiet'
-    $step = Invoke-ComicStep -Name ('drama-' + $action) -CommandLine $line -Log $logFile -Limit $limit -ReceiptFile $receiptFile -WorkingDirectory $rundir
-    $watch.Stop()
-    $status = [string]$step['status']
-    $receipt = $step['receipt']
-    $text = 'drama ' + $action + ' exit ' + [string]$step['exit_code']
-    $carried = [string](Get-Property $receipt 'summary' '')
-    if ($carried) { $text = $carried }
-    $waiting = @(Get-Property $receipt 'deferred' @())
-    if ($waiting.Count -gt 0) { $status = 'ok' }
-    return [ordered]@{
-        status    = $status
-        summary   = ('drama ' + $action + ' -> ' + $status + ': ' + $text)
-        detail    = [ordered]@{
-            action    = $action
-            status    = $status
-            python    = $python
-            rundir    = $rundir
-            apps_root = $appsRoot
-            model_root = $modelRoot
-            work      = $workRoot
-            steps     = $steps
-            seed      = $seed
-            seconds   = [math]::Round($watch.Elapsed.TotalSeconds, 1)
-            budget_s  = $budget
-            command   = $line
-            receipt   = $receipt
-        }
-        logs_tail = @(Get-Tail -Path $logFile -Count 40)
-    }
-}
-
 function Invoke-JobPipeline {
     # The whole Martini 3 chain (structure -> martinize2 -> insane -> topology ->
     # EM -> eq -> production -> analysis) executed by the NATIVE Windows python
@@ -2105,7 +2010,6 @@ function Invoke-Job {
         'video'     { return Invoke-JobVideo -JobArgs $jobArgs }
         'toonflow'  { return Invoke-JobToonflow -JobArgs $jobArgs }
         'comfy'     { return Invoke-JobComfy -JobArgs $jobArgs }
-        'drama'     { return Invoke-JobDrama -JobArgs $jobArgs }
         'files'     { return Invoke-JobFiles -JobArgs $jobArgs }
         default     { return [ordered]@{ status = 'unsupported'; summary = ('unknown kind: ' + $kind) } }
     }
