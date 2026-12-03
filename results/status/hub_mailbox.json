@@ -1,6 +1,6 @@
 {
     "schema":  "cgmd.mailbox.worker.v1",
-    "generated_at":  "2026-12-04T03:30:02+08:00",
+    "generated_at":  "2026-12-04T03:33:02+08:00",
     "host":  "DESKTOP-IEUDGS5",
     "ref":  "hub/mailbox",
     "state":  "ran",
@@ -169,10 +169,6 @@
                      "selftest-20261203T132355":  1
                  },
     "log_tail":  [
-                     "2026-12-04 02:45:54 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-04 02:46:42 [INFO] job kind=deskfix",
-                     "2026-12-04 02:47:49 [WARN] panel did not come back on 18765 within 30 s",
-                     "2026-12-04 02:47:58 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261203T174826-2e67 (deskfix) -\u003e fail: panel DOWN | boot task trigger 1 | launched False | branch arena/7a7d9004-0fuye",
                      "2026-12-04 02:48:54 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-04 02:49:44 [INFO] job kind=deskfix",
                      "2026-12-04 02:50:52 [WARN] panel did not come back on 18765 within 30 s",
@@ -228,7 +224,11 @@
                      "2026-12-04 03:27:54 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-04 03:28:42 [INFO] job kind=deskfix",
                      "2026-12-04 03:29:49 [WARN] panel did not come back on 18765 within 30 s",
-                     "2026-12-04 03:29:58 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261203T182918-8767 (deskfix) -\u003e fail: panel DOWN | boot task trigger 1 | launched False | branch arena/7a7d9004-0fuye"
+                     "2026-12-04 03:29:58 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261203T182918-8767 (deskfix) -\u003e fail: panel DOWN | boot task trigger 1 | launched False | branch arena/7a7d9004-0fuye",
+                     "2026-12-04 03:30:54 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-04 03:31:43 [INFO] job kind=deskfix",
+                     "2026-12-04 03:32:50 [WARN] panel did not come back on 18765 within 30 s",
+                     "2026-12-04 03:32:58 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261203T183219-2183 (deskfix) -\u003e fail: panel DOWN | boot task trigger 1 | launched False | branch arena/7a7d9004-0fuye"
                  ],
     "call_tail":  [
 
@@ -277,13 +277,20 @@
               ],
     "processed":  [
                       {
-                          "id":  "20261203T182918-8767",
+                          "id":  "20261203T183219-2183",
                           "kind":  "deskfix",
                           "status":  "fail",
                           "summary":  "panel DOWN | boot task trigger 1 | launched False | branch arena/7a7d9004-0fuye"
                       }
                   ],
     "recent":  [
+                   {
+                       "id":  "20261203T183219-2183",
+                       "kind":  "deskfix",
+                       "status":  "fail",
+                       "summary":  "panel DOWN | boot task trigger 1 | launched False | branch arena/7a7d9004-0fuye",
+                       "finished_at":  "2026-12-04T03:32:58+08:00"
+                   },
                    {
                        "id":  "20261203T182918-8767",
                        "kind":  "deskfix",
@@ -416,13 +423,6 @@
                        "status":  "fail",
                        "summary":  "panel DOWN | boot task trigger 1 | launched False | branch arena/7a7d9004-0fuye",
                        "finished_at":  "2026-12-04T02:37:59+08:00"
-                   },
-                   {
-                       "id":  "20261203T173920-9a52",
-                       "kind":  "deskfix",
-                       "status":  "fail",
-                       "summary":  "panel DOWN | boot task trigger 1 | launched False | branch arena/7a7d9004-0fuye",
-                       "finished_at":  "2026-12-04T02:35:00+08:00"
                    }
                ]
 }
