@@ -835,3 +835,81 @@ def test_the_worker_takes_only_an_absolute_clip_path_and_a_strict_crop():
     assert "comfy: crop must be W:H:X:Y" in arm
     assert "Join-Path" not in arm
     assert "relative" not in arm
+
+def test_upscale_frame_goes_through_the_shipped_upscaler(monkeypatch, tmp_path):
+    frame = tmp_path / "src_00001.png"
+    frame.write_bytes(b"\x89PNG-frame")
+    monkeypatch.setattr(comfy, "http_upload_image", lambda path: path.name)
+
+    def fake_json(path, payload=None, timeout=30):
+        if path == "/prompt":
+            return {"prompt_id": "p1"}
+        return {"p1": {"outputs": {"4": {"images": [
+            {"filename": "frame4k_00001_.png", "subfolder": "", "type": "output"}]}}}}
+
+    monkeypatch.setattr(comfy, "http_json", fake_json)
+    monkeypatch.setattr(comfy, "http_bytes", lambda query, timeout=180: b"\x89PNG-big")
+    monkeypatch.setattr(comfy.time, "sleep", lambda s: None)
+    outdir = tmp_path / "up"
+    outdir.mkdir()
+    target = comfy.upscale_frame(frame, outdir)
+    assert target.read_bytes() == b"\x89PNG-big"
+    assert target.name == "u_src_00001.png"
+
+
+def test_the_video_graph_is_the_4x_model_and_nothing_else():
+    graph = comfy.VIDEO_GRAPH
+    assert graph["2"]["inputs"]["model_name"] == "__UPSCALER__"
+    assert graph["3"]["class_type"] == "ImageUpscaleWithModel"
+    assert graph["4"]["inputs"]["images"] == ["3", 0]
+
+
+def test_render_video_keeps_the_source_audio_and_the_frame_count(monkeypatch, tmp_path):
+    source = tmp_path / "clip.mp4"
+    source.write_bytes(b"mp4")
+    outdir = tmp_path / "out"
+    calls = []
+
+    def fake_run(command, capture_output=True, text=True, **kw):
+        calls.append(command)
+        if "src_%05d.png" in command[-1]:
+            (outdir / "frames").mkdir(parents=True, exist_ok=True)
+            for index in range(1, 4):
+                (outdir / "frames" / ("src_%05d.png" % index)).write_bytes(b"f")
+        else:
+            pathlib.Path(command[-1]).write_bytes(b"4k-mp4")
+
+        class Done:
+            returncode = 0
+            stdout = ""
+            stderr = ""
+
+        return Done()
+
+    monkeypatch.setattr(comfy, "ffmpeg_path", lambda work: "ffmpeg")
+    monkeypatch.setattr(comfy.subprocess, "run", fake_run)
+
+    def fake_upscale(frame, big_dir, log=None):
+        big_dir.mkdir(parents=True, exist_ok=True)
+        target = big_dir / ("u_" + frame.stem + ".png")
+        target.write_bytes(b"u")
+        return target
+
+    monkeypatch.setattr(comfy, "upscale_frame", fake_upscale)
+    receipt = comfy.render_video(source, outdir, tmp_path, crop="576:324:0:408",
+                                 width=3840, height=2160, fps=24)
+    assert receipt["ok"] is True
+    assert receipt["frames"] == 3
+    assert receipt["bytes"] == len(b"4k-mp4")
+    extract, join = calls[0], calls[-1]
+    assert "crop=576:324:0:408" in extract
+    assert "-map" in join and "1:a:0?" in join and "-c:a" in join
+    assert "scale=3840:2160:flags=lanczos" in join
+
+
+def test_render_video_refuses_a_clip_that_is_not_there(monkeypatch, tmp_path):
+    monkeypatch.setattr(comfy, "ffmpeg_path", lambda work: "ffmpeg")
+    with pytest.raises(comfy.ComfyError) as caught:
+        comfy.render_video(tmp_path / "nope.mp4", tmp_path, tmp_path)
+    assert "does not exist" in str(caught.value)
+

@@ -603,6 +603,149 @@ def restart(apps: Path, work: Path, log=None, wait: int = 240,
     return item
 
 
+VIDEO_GRAPH = {
+    "1": {"class_type": "LoadImage", "inputs": {"image": "__FRAME__"}},
+    "2": {"class_type": "UpscaleModelLoader", "inputs": {"model_name": "__UPSCALER__"}},
+    "3": {"class_type": "ImageUpscaleWithModel",
+          "inputs": {"upscale_model": ["2", 0], "image": ["1", 0]}},
+    "4": {"class_type": "SaveImage", "inputs": {"images": ["3", 0],
+                                                "filename_prefix": "frame4k"}},
+}
+
+
+def ffmpeg_path(work: Path) -> Optional[str]:
+    """The same rule the drama script uses: PATH, then a local copy, then the wheel."""
+    found = shutil.which("ffmpeg")
+    if found:
+        return found
+    local = work / "tools" / ("ffmpeg.exe" if os.name == "nt" else "ffmpeg")
+    if local.exists():
+        return str(local)
+    try:
+        import imageio_ffmpeg
+        exe = imageio_ffmpeg.get_ffmpeg_exe()
+        return exe if exe and Path(exe).exists() else None
+    except Exception:                                   # noqa: BLE001 - optional
+        return None
+
+
+def http_upload_image(path: Path) -> str:
+    """Put one frame in ComfyUI's input folder; returns the name it gave back."""
+    boundary = "----cgmd" + uuid.uuid4().hex
+    head = ("--%s\r\nContent-Disposition: form-data; name=\"image\"; "
+            "filename=\"%s\"\r\nContent-Type: image/png\r\n\r\n"
+            % (boundary, path.name)).encode("utf-8")
+    tail = ("\r\n--%s--\r\n" % boundary).encode("utf-8")
+    body = head + path.read_bytes() + tail
+    request = urllib.request.Request(
+        "http://127.0.0.1:%d/upload/image" % PORT, data=body,
+        headers={"Content-Type": "multipart/form-data; boundary=" + boundary,
+                 "User-Agent": "cgmd-comfy/1"})
+    try:
+        with urllib.request.urlopen(request, timeout=120) as response:
+            answer = json.loads(response.read(1_000_000).decode("utf-8", "replace"))
+    except urllib.error.HTTPError as exc:
+        raise ComfyError("ComfyUI refused the frame upload: HTTP %s" % exc.code) from None
+    name = answer.get("name") or ""
+    if not name:
+        raise ComfyError("the frame upload came back without a name: %s"
+                         % json.dumps(answer)[:200])
+    return name
+
+
+def upscale_frame(frame: Path, outdir: Path, log=None) -> Path:
+    """One frame through 4x-UltraSharp; the file it wrote is the answer."""
+    name = http_upload_image(frame)
+    graph = json.loads(json.dumps(VIDEO_GRAPH).replace("__FRAME__", name)
+                       .replace("__UPSCALER__", UPSCALER_NAME))
+    queued = http_json("/prompt", {"prompt": graph, "client_id": uuid.uuid4().hex})
+    prompt_id = queued.get("prompt_id")
+    if not prompt_id:
+        raise ComfyError("ComfyUI refused the frame graph: %s"
+                         % json.dumps(queued)[:300])
+    deadline = time.time() + 300
+    entry: Dict[str, Any] = {}
+    while time.time() < deadline:
+        time.sleep(0.4)
+        entry = (http_json("/history/%s" % prompt_id) or {}).get(prompt_id) or {}
+        if entry.get("outputs"):
+            break
+        if (entry.get("status") or {}).get("status_str") == "error":
+            raise ComfyError("ComfyUI failed on %s" % frame.name)
+    images = ((entry.get("outputs") or {}).get("4") or {}).get("images") or []
+    if not images:
+        raise ComfyError("no upscaled frame came back for %s" % frame.name)
+    image = images[0]
+    query = "/view?filename=%s&subfolder=%s&type=%s" % (
+        urllib.parse.quote(image["filename"]),
+        urllib.parse.quote(image.get("subfolder", "")),
+        urllib.parse.quote(image.get("type", "output")))
+    raw = http_bytes(query, timeout=180)
+    target = outdir / ("u_" + frame.stem + ".png")
+    target.write_bytes(raw)
+    return target
+
+
+def render_video(source: Path, outdir: Path, work: Path, crop: str = "",
+                 width: int = TARGET_W, height: int = TARGET_H,
+                 fps: int = 24, log=None) -> Dict[str, Any]:
+    """Lift a clip to 4K without changing a single frame of what happens in it.
+
+    Every frame goes through the same 4x upscaler the wallpaper uses, then the
+    sequence is resampled to the target size and re-encoded with the source's own
+    audio.  The pixels are rebuilt at higher resolution; the content is untouched,
+    which is the only sense in which a 4K "复刻" of a 576-wide clip can be honest.
+    """
+    exe = ffmpeg_path(work)
+    if not exe:
+        raise ComfyError("ffmpeg is not available on this box")
+    if not source.exists():
+        raise ComfyError("%s does not exist" % source)
+    work_dir = outdir / "frames"
+    big_dir = outdir / "upscaled"
+    for folder in (work_dir, big_dir):
+        folder.mkdir(parents=True, exist_ok=True)
+    extract = [exe, "-hide_banner", "-loglevel", "error", "-y", "-i", str(source)]
+    if crop:
+        extract += ["-vf", "crop=" + crop]
+    extract += [str(work_dir / "src_%05d.png")]
+    done = subprocess.run(extract, capture_output=True, text=True)
+    if done.returncode != 0:
+        raise ComfyError("ffmpeg could not cut frames: %s"
+                         % (done.stderr or done.stdout)[-400:])
+    frames = sorted(work_dir.glob("src_*.png"))
+    if not frames:
+        raise ComfyError("no frames came out of %s" % source)
+    if log:
+        log("%d frames to lift to %dx%d" % (len(frames), width, height))
+    started = time.time()
+    for index, frame in enumerate(frames, start=1):
+        upscale_frame(frame, big_dir)
+        if log and (index % 25 == 0 or index == len(frames)):
+            log("  %d/%d upscaled, %.0f s" % (index, len(frames),
+                                              time.time() - started))
+    assembled = outdir / "frames-4k.mp4"
+    join = [exe, "-hide_banner", "-loglevel", "error", "-y",
+            "-framerate", str(fps), "-i", str(big_dir / "u_src_%05d.png"),
+            "-i", str(source), "-map", "0:v:0", "-map", "1:a:0?",
+            "-vf", "scale=%d:%d:flags=lanczos" % (width, height),
+            "-c:v", "libx264", "-preset", "slow", "-crf", "17", "-pix_fmt", "yuv420p",
+            "-c:a", "copy", "-movflags", "+faststart", str(assembled)]
+    done = subprocess.run(join, capture_output=True, text=True)
+    if done.returncode != 0:
+        raise ComfyError("ffmpeg could not assemble the 4K clip: %s"
+                         % (done.stderr or done.stdout)[-400:])
+    size = assembled.stat().st_size
+    if log:
+        log("video4k %s (%d bytes, %.0f s)" % (assembled.name, size,
+                                               time.time() - started))
+    return {"action": "video4k", "ok": True, "path": str(assembled), "bytes": size,
+            "frames": len(frames), "fps": fps, "width": width, "height": height,
+            "seconds": round(time.time() - started, 1),
+            "summary": "video4k: %d frames -> %dx%d, %d bytes, %.0f s"
+                       % (len(frames), width, height, size, time.time() - started)}
+
+
 EMBED_SUFFIXES = (".png", ".jpg", ".jpeg")
 
 
@@ -859,7 +1002,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     parser = argparse.ArgumentParser(description="install, start and drive a local ComfyUI")
     parser.add_argument("--action", default="auto",
                         choices=["auto", "survey", "install", "start", "restart", "image",
-                                 "wallpaper", "embed"])
+                                 "wallpaper", "embed", "video4k"])
     parser.add_argument("--apps", default="")
     parser.add_argument("--work", default="")
     parser.add_argument("--models", default="")
@@ -877,6 +1020,8 @@ def main(argv: Optional[List[str]] = None) -> int:
     parser.add_argument("--file", default="", help="the file an embed action carries")
     parser.add_argument("--runs", default="", help="root that embed may read from")
     parser.add_argument("--offset", type=int, default=0)
+    parser.add_argument("--crop", default="", help="W:H:X:Y, applied before upscaling")
+    parser.add_argument("--fps", type=int, default=24)
     parser.add_argument("--chunk-bytes", type=int, default=4_000_000)
     parser.add_argument("--embed-max-bytes", type=int, default=20_000_000)
     parser.add_argument("--deadline-seconds", type=float, default=0)
@@ -924,6 +1069,15 @@ def main(argv: Optional[List[str]] = None) -> int:
                        "stages": receipt["stages"]}
         elif args.action == "image":
             receipt = dict(_image_stage(apps, args, models_root, log), stages=receipt["stages"])
+        elif args.action == "video4k":
+            if not args.file:
+                raise ComfyError("video4k needs --file")
+            _ensure_upscaler_visible(apps, work, models_root, log)
+            outdir = Path(args.outdir) if args.outdir else apps / "preview"
+            receipt = dict(render_video(Path(args.file), outdir, work, crop=args.crop,
+                                        width=args.width, height=args.height,
+                                        fps=args.fps, log=log),
+                           stages=receipt["stages"])
         elif args.action == "embed":
             if not args.file:
                 raise ComfyError("embed needs --file")
@@ -957,6 +1111,24 @@ def main(argv: Optional[List[str]] = None) -> int:
     return 0 if receipt.get("ok") else 1
 
 
+def _ensure_upscaler_visible(apps: Path, work: Path, models_root: Path, log) -> None:
+    """Restart the server once if it cannot see the upscaler; never guess."""
+    write_model_paths(apps / "repo", models_root, log=log)
+    seen = visible_models("upscale_models")
+    if UPSCALER_NAME in (seen or []):
+        return
+    first = "none" if seen is None else "%d (%s)" % (len(seen), ", ".join(seen[:4]))
+    if log:
+        log("the server has %s on its upscaler list, not %s; restarting it"
+            % (first, UPSCALER_NAME))
+    restart(apps, work, log=log, models_root=models_root)
+    seen = visible_models("upscale_models")
+    if UPSCALER_NAME not in (seen or []):
+        raise ComfyError("the server still does not list %s after a restart (%s)"
+                         % (UPSCALER_NAME,
+                            "no answer" if seen is None else ", ".join(seen) or "empty"))
+
+
 def _wallpaper_stage(apps: Path, args, models_root: Path, work: Path, log) -> Dict[str, Any]:
     outdir = Path(args.outdir) if args.outdir else apps / "preview"
     # writing the yaml every time is free and means a folder added to the weights
@@ -968,20 +1140,7 @@ def _wallpaper_stage(apps: Path, args, models_root: Path, work: Path, log) -> Di
         return {"schema": SCHEMA, "action": "wallpaper", "ok": False, "items": items,
                 "error": "models not ready: " + ", ".join(stuck),
                 "summary": "wallpaper: waiting for " + ", ".join(stuck)}
-    seen = visible_models("upscale_models")
-    first = "none" if seen is None else "%d (%s)" % (len(seen), ", ".join(seen[:4]))
-    if UPSCALER_NAME not in (seen or []):
-        # an unanswered question is not a pass: restart, which rewrites the yaml,
-        # then ask again.  One attempt, so a genuinely bad yaml cannot loop.
-        if log:
-            log("the server has %s on its upscaler list, not %s; restarting it"
-                % (first, UPSCALER_NAME))
-        restart(apps, work, log=log, models_root=models_root)
-        seen = visible_models("upscale_models")
-        if UPSCALER_NAME not in (seen or []):
-            raise ComfyError("the server still does not list %s after a restart (%s)"
-                             % (UPSCALER_NAME,
-                                "no answer" if seen is None else ", ".join(seen) or "empty"))
+    _ensure_upscaler_visible(apps, work, models_root, log)
     prompt = args.prompt if "wallpaper" in args.prompt.lower() else (
         args.prompt + ", 4k wallpaper, ultra detailed, cinematic composition, "
         "wide 16:9 framing")
