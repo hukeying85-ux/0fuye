@@ -1,0 +1,48 @@
+{
+    "schema":  "cgmd.mailbox.result.v1",
+    "id":  "20261203T034551-7c45",
+    "kind":  "comfy",
+    "status":  "ok",
+    "summary":  "comfy video4k -\u003e ok: video4k: 151 frames -\u003e 3840x2160, 16807815 bytes, 358 s",
+    "detail":  {
+                   "action":  "video4k",
+                   "status":  "ok",
+                   "python":  "py -3",
+                   "rundir":  "F:\\cgmd\\runs\\comfy-20261203-114751",
+                   "apps_root":  "F:\\apps\\ComfyUI",
+                   "model_root":  "F:\\cgmd\\models\\ComfyUI\\models",
+                   "work":  "F:\\cgmd\\comfy",
+                   "prompt":  "anime style, a high school girl by the window, cel shading, soft light",
+                   "size":  512,
+                   "steps":  12,
+                   "seed":  42,
+                   "seconds":  358.5,
+                   "budget_s":  1700,
+                   "command":  "py -3 \"C:\\cgmd\\0fuye\\skills\\cgmd-hub\\scripts\\deploy_comfy.py\" --action video4k --apps \"F:\\apps\\ComfyUI\" --work \"F:\\cgmd\\comfy\" --models \"F:\\cgmd\\models\\ComfyUI\\models\" --deadline-seconds 1610 --size 512 --steps 12 --seed 42 --prompt \"anime style, a high school girl by the window, cel shading, soft light\" --outdir \"F:\\cgmd\\runs\\comfy-20261203-114751\\preview\" --file \"C:\\cgmd\\0fuye\\media\\refs\\ref-bear-panda-6s.mp4\" --fps 24 --crop \"576:324:0:408\" --out \"F:\\cgmd\\runs\\comfy-20261203-114751\\comfy-receipt.json\" --quiet",
+                   "receipt":  {
+                                   "action":  "video4k",
+                                   "ok":  true,
+                                   "path":  "F:\\cgmd\\runs\\comfy-20261203-114751\\preview\\frames-4k.mp4",
+                                   "bytes":  16807815,
+                                   "frames":  151,
+                                   "fps":  24,
+                                   "width":  3840,
+                                   "height":  2160,
+                                   "seconds":  357.5,
+                                   "summary":  "video4k: 151 frames -\u003e 3840x2160, 16807815 bytes, 358 s",
+                                   "stages":  [
+
+                                              ]
+                               }
+               },
+    "logs_tail":  [
+                      "CGMD_EXIT_CODE=0 "
+                  ],
+    "note":  "video4k with the action actually in the script",
+    "requested_by":  "user",
+    "peer":  "hukeying85-ux/0fuye#arena/7ed6241a-0fuye",
+    "worker":  "DESKTOP-IEUDGS5",
+    "started_at":  "2026-12-03T11:47:50+08:00",
+    "finished_at":  "2026-12-03T11:53:49+08:00",
+    "seconds":  358.83
+}
