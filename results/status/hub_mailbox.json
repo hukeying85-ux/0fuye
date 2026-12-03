@@ -1,6 +1,6 @@
 {
     "schema":  "cgmd.mailbox.worker.v1",
-    "generated_at":  "2026-12-04T07:12:03+08:00",
+    "generated_at":  "2026-12-04T07:15:06+08:00",
     "host":  "DESKTOP-IEUDGS5",
     "ref":  "hub/mailbox",
     "state":  "ran",
@@ -169,10 +169,6 @@
                      "selftest-20261203T132355":  1
                  },
     "log_tail":  [
-                     "2026-12-04 06:28:55 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-04 06:29:44 [INFO] job kind=deskfix",
-                     "2026-12-04 06:30:52 [WARN] panel did not come back on 18765 within 30 s",
-                     "2026-12-04 06:31:00 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261203T211214-7b3c (deskfix) -\u003e fail: panel DOWN | boot task trigger 1 | launched False | branch arena/7a7d9004-0fuye",
                      "2026-12-04 06:31:55 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-04 06:32:43 [INFO] job kind=comic",
                      "2026-12-04 06:32:49 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261203T211517-d125 (comic) -\u003e ok: comic auto -\u003e ok: models-survey exit 0; comic-deploy exit 0; models-install exit 0; models-verify exit 0",
@@ -228,7 +224,11 @@
                      "2026-12-04 07:09:54 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-04 07:10:43 [INFO] job kind=deskfix",
                      "2026-12-04 07:11:51 [WARN] panel did not come back on 18765 within 30 s",
-                     "2026-12-04 07:11:59 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261203T214324-1900 (deskfix) -\u003e fail: panel DOWN | boot task trigger 1 | launched False | branch arena/7a7d9004-0fuye"
+                     "2026-12-04 07:11:59 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261203T214324-1900 (deskfix) -\u003e fail: panel DOWN | boot task trigger 1 | launched False | branch arena/7a7d9004-0fuye",
+                     "2026-12-04 07:12:54 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-04 07:13:47 [INFO] job kind=deskfix",
+                     "2026-12-04 07:14:54 [WARN] panel did not come back on 18765 within 30 s",
+                     "2026-12-04 07:15:02 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261203T214619-0b05 (deskfix) -\u003e fail: panel DOWN | boot task trigger 1 | launched False | branch arena/7a7d9004-0fuye"
                  ],
     "call_tail":  [
 
@@ -277,13 +277,20 @@
               ],
     "processed":  [
                       {
-                          "id":  "20261203T214324-1900",
+                          "id":  "20261203T214619-0b05",
                           "kind":  "deskfix",
                           "status":  "fail",
                           "summary":  "panel DOWN | boot task trigger 1 | launched False | branch arena/7a7d9004-0fuye"
                       }
                   ],
     "recent":  [
+                   {
+                       "id":  "20261203T214619-0b05",
+                       "kind":  "deskfix",
+                       "status":  "fail",
+                       "summary":  "panel DOWN | boot task trigger 1 | launched False | branch arena/7a7d9004-0fuye",
+                       "finished_at":  "2026-12-04T07:15:02+08:00"
+                   },
                    {
                        "id":  "20261203T214324-1900",
                        "kind":  "deskfix",
@@ -416,13 +423,6 @@
                        "status":  "ok",
                        "summary":  "comic auto -\u003e ok: models-survey exit 0; comic-deploy exit 0; models-install exit 0; models-verify exit 0",
                        "finished_at":  "2026-12-04T06:21:49+08:00"
-                   },
-                   {
-                       "id":  "20261203T210322-8c4e",
-                       "kind":  "deskfix",
-                       "status":  "fail",
-                       "summary":  "panel DOWN | boot task trigger 1 | launched False | branch arena/7a7d9004-0fuye",
-                       "finished_at":  "2026-12-04T06:20:01+08:00"
                    }
                ]
 }
