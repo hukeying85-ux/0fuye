@@ -1,0 +1,52 @@
+{
+    "schema":  "cgmd.mailbox.result.v1",
+    "id":  "20261203T020643-e80c",
+    "kind":  "comfy",
+    "status":  "ok",
+    "summary":  "comfy wallpaper -\u003e ok: wallpaper: 3840x2160, 10295771 bytes, 120.6 s (sd_xl_base_1.0.safetensors + 4x-UltraSharp.pth)",
+    "detail":  {
+                   "action":  "wallpaper",
+                   "status":  "ok",
+                   "python":  "py -3",
+                   "rundir":  "F:\\cgmd\\runs\\comfy-20261203-100753",
+                   "apps_root":  "F:\\apps\\ComfyUI",
+                   "model_root":  "F:\\cgmd\\models\\ComfyUI\\models",
+                   "work":  "F:\\cgmd\\comfy",
+                   "prompt":  "a serene alpine lake at sunrise, mist drifting over still water, pine forest and snow peaks, dramatic clouds, cinematic lighting, ultra detailed",
+                   "size":  768,
+                   "steps":  30,
+                   "seed":  20261203,
+                   "seconds":  151.3,
+                   "budget_s":  1800,
+                   "command":  "py -3 \"C:\\cgmd\\0fuye\\skills\\cgmd-hub\\scripts\\deploy_comfy.py\" --action wallpaper --apps \"F:\\apps\\ComfyUI\" --work \"F:\\cgmd\\comfy\" --models \"F:\\cgmd\\models\\ComfyUI\\models\" --deadline-seconds 1710 --size 768 --steps 30 --seed 20261203 --prompt \"a serene alpine lake at sunrise, mist drifting over still water, pine forest and snow peaks, dramatic clouds, cinematic lighting, ultra detailed\" --outdir \"F:\\cgmd\\runs\\comfy-20261203-100753\\preview\" --out \"F:\\cgmd\\runs\\comfy-20261203-100753\\comfy-receipt.json\" --quiet",
+                   "receipt":  {
+                                   "action":  "wallpaper",
+                                   "ok":  true,
+                                   "path":  "F:\\cgmd\\runs\\comfy-20261203-100753\\preview\\wallpaper_00001_.png",
+                                   "bytes":  10295771,
+                                   "checkpoint":  "sd_xl_base_1.0.safetensors",
+                                   "upscaler":  "4x-UltraSharp.pth",
+                                   "width":  3840,
+                                   "height":  2160,
+                                   "seed":  20261203,
+                                   "steps":  30,
+                                   "prompt":  "a serene alpine lake at sunrise, mist drifting over still water, pine forest and snow peaks, dramatic clouds, cinematic lighting, ultra detailed, 4k wallpaper, ultra detailed, cinematic composition, wide 16:9 framing",
+                                   "seconds":  120.6,
+                                   "png_base64":  "",
+                                   "summary":  "wallpaper: 3840x2160, 10295771 bytes, 120.6 s (sd_xl_base_1.0.safetensors + 4x-UltraSharp.pth)",
+                                   "stages":  [
+
+                                              ]
+                               }
+               },
+    "logs_tail":  [
+                      "CGMD_EXIT_CODE=0 "
+                  ],
+    "note":  "wallpaper 2: alpine lake 4K, combo parsing fixed",
+    "requested_by":  "user",
+    "peer":  "hukeying85-ux/0fuye#arena/7ed6241a-0fuye",
+    "worker":  "DESKTOP-IEUDGS5",
+    "started_at":  "2026-12-03T10:07:53+08:00",
+    "finished_at":  "2026-12-03T10:10:25+08:00",
+    "seconds":  151.63
+}
