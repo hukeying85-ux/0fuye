@@ -21,6 +21,7 @@ from __future__ import annotations
 
 import argparse
 import base64
+import hashlib
 import json
 import os
 import shutil
@@ -602,6 +603,42 @@ def restart(apps: Path, work: Path, log=None, wait: int = 240,
     return item
 
 
+EMBED_SUFFIXES = (".png", ".jpg", ".jpeg")
+
+
+def embed(file: Path, runs_root: Path, max_bytes: int = 20_000_000,
+          offset: int = 0, chunk: int = 4_000_000) -> Dict[str, Any]:
+    """Carry a finished image back through the receipt, in slices.
+
+    A 4K png is about 10 MB, and base64 turns that into 14 MB of JSON - past the
+    size each mailbox push can survive.  So this returns one slice at a time,
+    plus the length, the sha256 of the whole file and whether that slice is the
+    last one, and only ever from under the runs root.
+    """
+    resolved = file.resolve()
+    root = runs_root.resolve()
+    if root not in resolved.parents:
+        raise ComfyError("refusing %s: outside %s" % (resolved, root))
+    if resolved.suffix.lower() not in EMBED_SUFFIXES:
+        raise ComfyError("refusing %s: not an image" % resolved.name)
+    if not resolved.exists():
+        raise ComfyError("%s does not exist" % resolved)
+    raw = resolved.read_bytes()
+    if len(raw) > max_bytes:
+        raise ComfyError("the image is %d bytes, over the %d byte cap" % (len(raw), max_bytes))
+    start = max(0, min(int(offset), len(raw)))
+    size = max(1, min(int(chunk), 8_000_000))
+    part = raw[start:start + size]
+    end = start + len(part)
+    return {"action": "embed", "ok": True, "path": str(resolved), "bytes": len(raw),
+            "sha256": hashlib.sha256(raw).hexdigest(), "offset": start,
+            "length": len(part), "complete": end == len(raw),
+            "png_base64": base64.b64encode(part).decode("ascii"),
+            "summary": "embed: %s, %d..%d of %d bytes%s"
+                       % (resolved.name, start, end, len(raw),
+                          "" if end == len(raw) else ", more to come")}
+
+
 def render_wallpaper(prompt: str, models_root: Path, outdir: Path, work: Path,
                      negative: str = "", seed: int = 42, steps: int = 28,
                      timeout: int = 1200, log=None) -> Dict[str, Any]:
@@ -837,6 +874,11 @@ def main(argv: Optional[List[str]] = None) -> int:
     parser.add_argument("--height", type=int, default=TARGET_H)
     parser.add_argument("--out", default="")
     parser.add_argument("--outdir", default="")
+    parser.add_argument("--file", default="", help="the file an embed action carries")
+    parser.add_argument("--runs", default="", help="root that embed may read from")
+    parser.add_argument("--offset", type=int, default=0)
+    parser.add_argument("--chunk-bytes", type=int, default=4_000_000)
+    parser.add_argument("--embed-max-bytes", type=int, default=20_000_000)
     parser.add_argument("--deadline-seconds", type=float, default=0)
     parser.add_argument("--quiet", action="store_true")
     args = parser.parse_args(argv)
@@ -882,6 +924,14 @@ def main(argv: Optional[List[str]] = None) -> int:
                        "stages": receipt["stages"]}
         elif args.action == "image":
             receipt = dict(_image_stage(apps, args, models_root, log), stages=receipt["stages"])
+        elif args.action == "embed":
+            if not args.file:
+                raise ComfyError("embed needs --file")
+            runs_root = Path(args.runs) if args.runs else Path(args.work).parent / "runs"
+            receipt = dict(embed(Path(args.file), runs_root,
+                                 max_bytes=max(1, min(40_000_000, args.embed_max_bytes)),
+                                 offset=max(0, args.offset),
+                                 chunk=max(1, args.chunk_bytes)), stages=receipt["stages"])
         elif args.action == "wallpaper":
             receipt = dict(_wallpaper_stage(apps, args, models_root, work, log),
                            stages=receipt["stages"])

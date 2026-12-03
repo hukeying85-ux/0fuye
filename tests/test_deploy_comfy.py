@@ -2,6 +2,8 @@
 """The comfy job: local install, no cloud, and a CUDA torch that must survive pip."""
 
 import importlib.util
+import base64
+import hashlib
 import json
 import pathlib
 import sys
@@ -613,6 +615,61 @@ def test_a_rejected_graph_keeps_comfys_node_errors(monkeypatch):
     with pytest.raises(comfy.ComfyError) as caught:
         comfy.http_json("/prompt", {"prompt": {}})
     assert "bad model_name" in str(caught.value)
+
+
+def test_embed_carries_a_4k_png_in_slices_from_the_runs_root(tmp_path):
+    runs = tmp_path / "runs"
+    (runs / "comfy-1" / "preview").mkdir(parents=True)
+    raw = bytes(range(256)) * 40          # 10 240 bytes, stands in for 10 MB
+    target = runs / "comfy-1" / "preview" / "wallpaper_00001_.png"
+    target.write_bytes(raw)
+    first = comfy.embed(target, runs, chunk=4096)
+    assert first["ok"] is True
+    assert first["complete"] is False
+    assert first["length"] == 4096
+    assert first["bytes"] == len(raw)
+    assert base64.b64decode(first["png_base64"]) == raw[:4096]
+    pieces = []
+    offset = 0
+    while True:
+        part = comfy.embed(target, runs, chunk=4096, offset=offset)
+        pieces.append(base64.b64decode(part["png_base64"]))
+        offset = part["offset"] + part["length"]
+        if part["complete"]:
+            break
+    assert b"".join(pieces) == raw
+    assert first["sha256"] == hashlib.sha256(raw).hexdigest()
+
+
+@pytest.mark.parametrize("suffix", [".exe", ".mp4", ""])
+def test_embed_refuses_anything_that_is_not_an_image(tmp_path, suffix):
+    runs = tmp_path / "runs"
+    runs.mkdir()
+    target = runs / ("thing" + suffix)
+    target.write_bytes(b"x")
+    with pytest.raises(comfy.ComfyError) as caught:
+        comfy.embed(target, runs)
+    assert "not an image" in str(caught.value)
+
+
+def test_embed_refuses_to_read_outside_the_runs_root(tmp_path):
+    runs = tmp_path / "runs"
+    runs.mkdir()
+    outside = tmp_path / "secret.png"
+    outside.write_bytes(b"x")
+    with pytest.raises(comfy.ComfyError) as caught:
+        comfy.embed(outside, runs)
+    assert "outside" in str(caught.value)
+
+
+def test_embed_refuses_an_image_over_its_cap(tmp_path):
+    runs = tmp_path / "runs"
+    runs.mkdir()
+    target = runs / "big.png"
+    target.write_bytes(b"x" * 5000)
+    with pytest.raises(comfy.ComfyError) as caught:
+        comfy.embed(target, runs, max_bytes=1024)
+    assert "over the" in str(caught.value)
 
 
 @pytest.mark.parametrize("spec, expected", [
