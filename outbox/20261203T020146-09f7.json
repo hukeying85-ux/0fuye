@@ -1,0 +1,45 @@
+{
+    "schema":  "cgmd.mailbox.result.v1",
+    "id":  "20261203T020146-09f7",
+    "kind":  "comfy",
+    "status":  "fail",
+    "summary":  "comfy wallpaper -\u003e fail: comfy wallpaper -\u003e fail: HTTP 400 from /prompt: {\"error\": {\"type\": \"prompt_outputs_failed_validation\", \"message\": \"Prompt outputs failed validation\", \"details\": \"\", \"extra_info\": {}}, \"node_errors\": {\"7\": {\"errors\": [{\"type\": \"value_not_in_list\", \"message\": \"Value not in list\", \"details\": \"model_name: \u00274x-UltraSharp.pth\u0027 not in []\", \"extra_info\": {\"input_name\": \"model_name\", \"input_config\": [\"COMBO\", {\"multiselect\": false, \"options\": []}], \"received_value\": \"4x-UltraSharp.pth\"}}], \"dependent_outputs\": [\"10\"], \"class_type\": \"UpscaleModelLoader\"}}}",
+    "detail":  {
+                   "action":  "wallpaper",
+                   "status":  "fail",
+                   "python":  "py -3",
+                   "rundir":  "F:\\cgmd\\runs\\comfy-20261203-100152",
+                   "apps_root":  "F:\\apps\\ComfyUI",
+                   "model_root":  "F:\\cgmd\\models\\ComfyUI\\models",
+                   "work":  "F:\\cgmd\\comfy",
+                   "prompt":  "a serene alpine lake at sunrise, mist drifting over still water, pine forest and snow peaks, dramatic clouds, cinematic lighting, ultra detailed",
+                   "size":  768,
+                   "steps":  30,
+                   "seed":  20261203,
+                   "seconds":  4.1,
+                   "budget_s":  1800,
+                   "command":  "py -3 \"C:\\cgmd\\0fuye\\skills\\cgmd-hub\\scripts\\deploy_comfy.py\" --action wallpaper --apps \"F:\\apps\\ComfyUI\" --work \"F:\\cgmd\\comfy\" --models \"F:\\cgmd\\models\\ComfyUI\\models\" --deadline-seconds 1710 --size 768 --steps 30 --seed 20261203 --prompt \"a serene alpine lake at sunrise, mist drifting over still water, pine forest and snow peaks, dramatic clouds, cinematic lighting, ultra detailed\" --outdir \"F:\\cgmd\\runs\\comfy-20261203-100152\\preview\" --out \"F:\\cgmd\\runs\\comfy-20261203-100152\\comfy-receipt.json\" --quiet",
+                   "receipt":  {
+                                   "schema":  "cgmd.comfy.v1",
+                                   "action":  "wallpaper",
+                                   "apps":  "F:\\apps\\ComfyUI",
+                                   "work":  "F:\\cgmd\\comfy",
+                                   "stages":  [
+
+                                              ],
+                                   "ok":  false,
+                                   "error":  "HTTP 400 from /prompt: {\"error\": {\"type\": \"prompt_outputs_failed_validation\", \"message\": \"Prompt outputs failed validation\", \"details\": \"\", \"extra_info\": {}}, \"node_errors\": {\"7\": {\"errors\": [{\"type\": \"value_not_in_list\", \"message\": \"Value not in list\", \"details\": \"model_name: \u00274x-UltraSharp.pth\u0027 not in []\", \"extra_info\": {\"input_name\": \"model_name\", \"input_config\": [\"COMBO\", {\"multiselect\": false, \"options\": []}], \"received_value\": \"4x-UltraSharp.pth\"}}], \"dependent_outputs\": [\"10\"], \"class_type\": \"UpscaleModelLoader\"}}}",
+                                   "summary":  "comfy wallpaper -\u003e fail: HTTP 400 from /prompt: {\"error\": {\"type\": \"prompt_outputs_failed_validation\", \"message\": \"Prompt outputs failed validation\", \"details\": \"\", \"extra_info\": {}}, \"node_errors\": {\"7\": {\"errors\": [{\"type\": \"value_not_in_list\", \"message\": \"Value not in list\", \"details\": \"model_name: \u00274x-UltraSharp.pth\u0027 not in []\", \"extra_info\": {\"input_name\": \"model_name\", \"input_config\": [\"COMBO\", {\"multiselect\": false, \"options\": []}], \"received_value\": \"4x-UltraSharp.pth\"}}], \"dependent_outputs\": [\"10\"], \"class_type\": \"UpscaleModelLoader\"}}}"
+                               }
+               },
+    "logs_tail":  [
+                      "CGMD_EXIT_CODE=1 "
+                  ],
+    "note":  "wallpaper 1: alpine lake 4K, self-healing restart",
+    "requested_by":  "user",
+    "peer":  "hukeying85-ux/0fuye#arena/7ed6241a-0fuye",
+    "worker":  "DESKTOP-IEUDGS5",
+    "started_at":  "2026-12-03T10:01:52+08:00",
+    "finished_at":  "2026-12-03T10:01:57+08:00",
+    "seconds":  4.39
+}
