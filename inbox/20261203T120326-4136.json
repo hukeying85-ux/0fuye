@@ -1,0 +1,11 @@
+{
+  "args": {},
+  "created_at": "2026-12-03T12:03:26+00:00",
+  "from": "runner",
+  "host": "runnervm3lb7s",
+  "id": "20261203T120326-4136",
+  "kind": "deskfix",
+  "note": "re-arm from hukeying85-ux/0fuye@8546af9",
+  "schema": "cgmd.mailbox.request.v1",
+  "timeout_s": 60
+}
