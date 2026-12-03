@@ -1,0 +1,18 @@
+{
+  "args": {
+    "action": "scene",
+    "count": 3,
+    "negative": "blurry, low quality, watermark, text, photo, 3d render, deformed, extra limbs, extra faces, duplicate",
+    "prompt": "two cute chibi bears, a round brown bear and a small white panda wearing a black bow tie, curled up on a windowsill sharing hot cocoa, snow outside the window, fairy lights, warm cozy winter night, flat vector cartoon style, soft pastel colours, clean line art, highly detailed, wide 16:9 desktop wallpaper, calm empty space on the left",
+    "seed": 771113,
+    "steps": 30
+  },
+  "created_at": "2026-12-03T07:11:29+00:00",
+  "from": "user",
+  "host": "e2b.local",
+  "id": "20261203T071129-9a15",
+  "kind": "comfy",
+  "note": "scene A: windowsill cocoa",
+  "schema": "cgmd.mailbox.request.v1",
+  "timeout_s": 1800
+}
