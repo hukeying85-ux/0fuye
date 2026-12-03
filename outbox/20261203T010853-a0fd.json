@@ -1,0 +1,138 @@
+{
+    "schema":  "cgmd.mailbox.result.v1",
+    "id":  "20261203T010853-a0fd",
+    "kind":  "drama",
+    "status":  "ok",
+    "summary":  "drama auto -\u003e ok: drama auto -\u003e ok",
+    "detail":  {
+                   "action":  "auto",
+                   "status":  "ok",
+                   "python":  "py -3",
+                   "rundir":  "F:\\cgmd\\runs\\drama-20261203-090939",
+                   "apps_root":  "F:\\apps\\ComfyUI",
+                   "model_root":  "F:\\cgmd\\models\\ComfyUI\\models",
+                   "work":  "F:\\cgmd\\comfy",
+                   "steps":  16,
+                   "seed":  42,
+                   "seconds":  61.9,
+                   "budget_s":  5400,
+                   "command":  "py -3 \"C:\\cgmd\\0fuye\\skills\\cgmd-hub\\scripts\\render_drama.py\" --action auto --apps \"F:\\apps\\ComfyUI\" --work \"F:\\cgmd\\comfy\" --models \"F:\\cgmd\\models\\ComfyUI\\models\" --outdir \"F:\\cgmd\\runs\\drama-20261203-090939\\drama\" --steps 16 --seed 42 --deadline-seconds 5310 --out \"F:\\cgmd\\runs\\drama-20261203-090939\\drama-receipt.json\" --quiet",
+                   "receipt":  {
+                                   "schema":  "cgmd.drama.v1",
+                                   "action":  "auto",
+                                   "stages":  [
+                                                  {
+                                                      "schema":  "cgmd.drama.v1",
+                                                      "action":  "survey",
+                                                      "apps":  "F:\\apps\\ComfyUI",
+                                                      "work":  "F:\\cgmd\\comfy",
+                                                      "facts":  {
+                                                                    "comfy":  true,
+                                                                    "comfy_evidence":  "ComfyUI 0.47.0 on cuda:0 NVIDIA RTX A4000 : cudaMallocAsync",
+                                                                    "checkpoints":  [
+                                                                                        "v1-5-pruned-emaonly.safetensors"
+                                                                                    ],
+                                                                    "piper":  "piper",
+                                                                    "voice":  true,
+                                                                    "ffmpeg":  "C:\\Users\\BNI\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\imageio_ffmpeg\\binaries\\ffmpeg-win-x86_64-v9.0.2.exe",
+                                                                    "shots":  8,
+                                                                    "seconds":  30.0
+                                                                },
+                                                      "ok":  true,
+                                                      "summary":  "drama survey: comfy yes, checkpoint v1-5-pruned-emaonly.safetensors, piper piper, voice yes, ffmpeg yes, 30.0 s story"
+                                                  },
+                                                  {
+                                                      "schema":  "cgmd.drama.v1",
+                                                      "action":  "install",
+                                                      "items":  [
+                                                                    {
+                                                                        "name":  "tts",
+                                                                        "status":  "present",
+                                                                        "voice":  "zh_CN-huayan-medium",
+                                                                        "model_bytes":  63201294
+                                                                    },
+                                                                    {
+                                                                        "name":  "ffmpeg",
+                                                                        "status":  "present",
+                                                                        "path":  "C:\\Users\\BNI\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\imageio_ffmpeg\\binaries\\ffmpeg-win-x86_64-v9.0.2.exe",
+                                                                        "errors":  [
+
+                                                                                   ]
+                                                                    }
+                                                                ],
+                                                      "ok":  true,
+                                                      "deferred":  [
+
+                                                                   ],
+                                                      "summary":  "install: 2/2 ready"
+                                                  },
+                                                  {
+                                                      "path":  "F:\\cgmd\\runs\\drama-20261203-090939\\drama\\campus-drama.mp4",
+                                                      "bytes":  3759745,
+                                                      "sha256":  "c1c8cfcb3db10be4a44dac74d18cc6cab59415ebbd5e98dcd745052a842dcf7a",
+                                                      "seconds":  30.0,
+                                                      "shots":  8,
+                                                      "with_audio":  true,
+                                                      "subtitles":  "burned in",
+                                                      "ass":  "F:\\cgmd\\runs\\drama-20261203-090939\\drama\\lines.ass",
+                                                      "mp4_base64":  "",
+                                                      "action":  "render",
+                                                      "ok":  true,
+                                                      "audio":  "piper zh_CN-huayan-medium",
+                                                      "checkpoint":  "v1-5-pruned-emaonly.safetensors",
+                                                      "shots_dir":  "F:\\cgmd\\runs\\drama-20261203-090939\\drama\\shots",
+                                                      "story":  [
+                                                                    {
+                                                                        "line":  "早上好……又是新的一天。",
+                                                                        "seconds":  3.5
+                                                                    },
+                                                                    {
+                                                                        "line":  "转学第一天，我连路都找不到。",
+                                                                        "seconds":  4.0
+                                                                    },
+                                                                    {
+                                                                        "line":  "这里的风，好像能把烦恼吹散。",
+                                                                        "seconds":  4.0
+                                                                    },
+                                                                    {
+                                                                        "line":  "你的笔记……可以借我看看吗？",
+                                                                        "seconds":  3.5
+                                                                    },
+                                                                    {
+                                                                        "line":  "原来你也喜欢这部漫画。",
+                                                                        "seconds":  4.0
+                                                                    },
+                                                                    {
+                                                                        "line":  "明天……也一起回家吧。",
+                                                                        "seconds":  4.0
+                                                                    },
+                                                                    {
+                                                                        "line":  "说好了。",
+                                                                        "seconds":  3.5
+                                                                    },
+                                                                    {
+                                                                        "line":  "故事，才刚刚开始。",
+                                                                        "seconds":  3.5
+                                                                    }
+                                                                ],
+                                                      "summary":  "render: 30.0 s, 8 shots, 3759745 bytes, audio piper zh_CN-huayan-medium"
+                                                  }
+                                              ],
+                                   "ok":  true,
+                                   "deferred":  [
+
+                                                ],
+                                   "summary":  "drama auto -\u003e ok"
+                               }
+               },
+    "logs_tail":  [
+                      "CGMD_EXIT_CODE=0 "
+                  ],
+    "note":  "drama: burn by name, 8 shots, piper voice",
+    "requested_by":  "user",
+    "peer":  "hukeying85-ux/0fuye#arena/7ed6241a-0fuye",
+    "worker":  "DESKTOP-IEUDGS5",
+    "started_at":  "2026-12-03T09:09:39+08:00",
+    "finished_at":  "2026-12-03T09:10:41+08:00",
+    "seconds":  62.18
+}
