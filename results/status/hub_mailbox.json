@@ -1,6 +1,6 @@
 {
     "schema":  "cgmd.mailbox.worker.v1",
-    "generated_at":  "2026-12-04T00:32:09+08:00",
+    "generated_at":  "2026-12-04T00:35:06+08:00",
     "host":  "DESKTOP-IEUDGS5",
     "ref":  "hub/mailbox",
     "state":  "ran",
@@ -214,7 +214,11 @@
                      "2026-12-04 00:29:55 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-04 00:30:49 [INFO] job kind=deskfix",
                      "2026-12-04 00:31:56 [WARN] panel did not come back on 18765 within 30 s",
-                     "2026-12-04 00:32:05 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261203T154532-d5c8 (deskfix) -\u003e fail: panel DOWN | boot task trigger 1 | launched False | branch arena/7a7d9004-0fuye"
+                     "2026-12-04 00:32:05 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261203T154532-d5c8 (deskfix) -\u003e fail: panel DOWN | boot task trigger 1 | launched False | branch arena/7a7d9004-0fuye",
+                     "2026-12-04 00:32:55 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-04 00:33:46 [INFO] job kind=deskfix",
+                     "2026-12-04 00:34:54 [WARN] panel did not come back on 18765 within 30 s",
+                     "2026-12-04 00:35:02 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261203T154821-5768 (deskfix) -\u003e fail: panel DOWN | boot task trigger 1 | launched False | branch arena/7a7d9004-0fuye"
                  ],
     "call_tail":  [
 
@@ -263,13 +267,20 @@
               ],
     "processed":  [
                       {
-                          "id":  "20261203T154532-d5c8",
+                          "id":  "20261203T154821-5768",
                           "kind":  "deskfix",
                           "status":  "fail",
                           "summary":  "panel DOWN | boot task trigger 1 | launched False | branch arena/7a7d9004-0fuye"
                       }
                   ],
     "recent":  [
+                   {
+                       "id":  "20261203T154821-5768",
+                       "kind":  "deskfix",
+                       "status":  "fail",
+                       "summary":  "panel DOWN | boot task trigger 1 | launched False | branch arena/7a7d9004-0fuye",
+                       "finished_at":  "2026-12-04T00:35:02+08:00"
+                   },
                    {
                        "id":  "20261203T154532-d5c8",
                        "kind":  "deskfix",
@@ -402,13 +413,6 @@
                        "status":  "fail",
                        "summary":  "panel DOWN | boot task trigger 1 | launched False | branch arena/7a7d9004-0fuye",
                        "finished_at":  "2026-12-03T23:39:07+08:00"
-                   },
-                   {
-                       "id":  "20261203T145439-bee7",
-                       "kind":  "deskfix",
-                       "status":  "fail",
-                       "summary":  "panel DOWN | boot task trigger 1 | launched False | branch arena/7a7d9004-0fuye",
-                       "finished_at":  "2026-12-03T23:36:03+08:00"
                    }
                ]
 }
