@@ -1,0 +1,18 @@
+{
+    "schema":  "cgmd.mailbox.result.v1",
+    "id":  "20261203T035402-9f95",
+    "kind":  "comfy",
+    "status":  "unsupported",
+    "summary":  "comfy: invalid image path F:\\cgmd\\runs\\comfy-20261203-114751\\preview\\frames-4k.mp4",
+    "detail":  null,
+    "logs_tail":  [
+
+                  ],
+    "note":  "video4k embed offset 0",
+    "requested_by":  "user",
+    "peer":  "hukeying85-ux/0fuye#arena/7ed6241a-0fuye",
+    "worker":  "DESKTOP-IEUDGS5",
+    "started_at":  "2026-12-03T11:55:48+08:00",
+    "finished_at":  "2026-12-03T11:55:48+08:00",
+    "seconds":  0.29
+}
