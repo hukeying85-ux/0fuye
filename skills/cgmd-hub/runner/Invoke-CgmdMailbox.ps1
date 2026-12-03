@@ -1382,7 +1382,11 @@ function Invoke-JobComfy {
     if ($action -eq 'video4k') {
         $wanted = [string](Get-Property $JobArgs 'file' '')
         if ($wanted -and -not ($wanted -match '^[A-Za-z]:\\')) {
-            # a relative path is resolved inside the repository, never elsewhere
+            # a relative path is resolved inside the repository, never elsewhere,
+            # and it may not climb out of it with ..
+            if ($wanted -match '\.\.') {
+                return [ordered]@{ status = 'unsupported'; summary = 'comfy: relative path may not climb out' }
+            }
             if ($wanted -notmatch '^[A-Za-z0-9_ .\\/-]+$') {
                 return [ordered]@{ status = 'unsupported'; summary = 'comfy: invalid relative path' }
             }
