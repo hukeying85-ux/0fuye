@@ -1,0 +1,15 @@
+{
+  "args": {
+    "action": "auto",
+    "seed": 42,
+    "steps": 16
+  },
+  "created_at": "2026-12-03T01:08:53+00:00",
+  "from": "user",
+  "host": "e2b.local",
+  "id": "20261203T010853-a0fd",
+  "kind": "drama",
+  "note": "drama: burn by name, 8 shots, piper voice",
+  "schema": "cgmd.mailbox.request.v1",
+  "timeout_s": 5400
+}
