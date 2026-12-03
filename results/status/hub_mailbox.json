@@ -1,6 +1,6 @@
 {
     "schema":  "cgmd.mailbox.worker.v1",
-    "generated_at":  "2026-12-03T12:01:53+08:00",
+    "generated_at":  "2026-12-03T12:03:52+08:00",
     "host":  "DESKTOP-IEUDGS5",
     "ref":  "hub/mailbox",
     "state":  "ran",
@@ -168,9 +168,6 @@
                      "20261201T015824-c776":  1
                  },
     "log_tail":  [
-                     "2026-12-03 11:10:57 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-03 11:12:59 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-03 11:14:57 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-03 11:15:50 [INFO] job kind=comfy",
                      "2026-12-03 11:15:51 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261203T031403-ef72 (comfy) -\u003e unsupported: comfy: invalid relative path",
                      "2026-12-03 11:16:58 [INFO] mailbox: 0 queued, running at most 1",
@@ -227,7 +224,10 @@
                      "2026-12-03 11:59:48 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261203T035410-7902 (comfy) -\u003e unsupported: comfy: invalid image path F:\\cgmd\\runs\\comfy-20261203-114751\\preview\\frames-4k.mp4",
                      "2026-12-03 12:00:55 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-03 12:01:49 [INFO] job kind=comfy",
-                     "2026-12-03 12:01:49 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261203T035414-0c38 (comfy) -\u003e unsupported: comfy: invalid image path F:\\cgmd\\runs\\comfy-20261203-114751\\preview\\frames-4k.mp4"
+                     "2026-12-03 12:01:49 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261203T035414-0c38 (comfy) -\u003e unsupported: comfy: invalid image path F:\\cgmd\\runs\\comfy-20261203-114751\\preview\\frames-4k.mp4",
+                     "2026-12-03 12:02:55 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-03 12:03:48 [INFO] job kind=comfy",
+                     "2026-12-03 12:03:48 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261203T035417-4039 (comfy) -\u003e unsupported: comfy: invalid image path F:\\cgmd\\runs\\comfy-20261203-114751\\preview\\frames-4k.mp4"
                  ],
     "call_tail":  [
 
@@ -274,13 +274,20 @@
               ],
     "processed":  [
                       {
-                          "id":  "20261203T035414-0c38",
+                          "id":  "20261203T035417-4039",
                           "kind":  "comfy",
                           "status":  "unsupported",
                           "summary":  "comfy: invalid image path F:\\cgmd\\runs\\comfy-20261203-114751\\preview\\frames-4k.mp4"
                       }
                   ],
     "recent":  [
+                   {
+                       "id":  "20261203T035417-4039",
+                       "kind":  "comfy",
+                       "status":  "unsupported",
+                       "summary":  "comfy: invalid image path F:\\cgmd\\runs\\comfy-20261203-114751\\preview\\frames-4k.mp4",
+                       "finished_at":  "2026-12-03T12:03:48+08:00"
+                   },
                    {
                        "id":  "20261203T035414-0c38",
                        "kind":  "comfy",
@@ -413,13 +420,6 @@
                        "status":  "ok",
                        "summary":  "comic auto -\u003e ok: models-survey exit 0; comic-deploy exit 0; models-install exit 0; models-verify exit 0",
                        "finished_at":  "2026-12-03T10:33:57+08:00"
-                   },
-                   {
-                       "id":  "20261203T022229-2add",
-                       "kind":  "comfy",
-                       "status":  "ok",
-                       "summary":  "comfy embed -\u003e ok: embed: wallpaper_00001_.png, 8000000..10295771 of 10295771 bytes",
-                       "finished_at":  "2026-12-03T10:27:54+08:00"
                    }
                ]
 }
