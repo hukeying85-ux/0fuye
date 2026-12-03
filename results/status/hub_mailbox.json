@@ -1,6 +1,6 @@
 {
     "schema":  "cgmd.mailbox.worker.v1",
-    "generated_at":  "2026-12-03T11:41:54+08:00",
+    "generated_at":  "2026-12-03T11:43:59+08:00",
     "host":  "DESKTOP-IEUDGS5",
     "ref":  "hub/mailbox",
     "state":  "ran",
@@ -168,9 +168,6 @@
                      "20261201T015824-c776":  1
                  },
     "log_tail":  [
-                     "2026-12-03 10:33:57 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261203T023224-289b (comic) -\u003e ok: comic auto -\u003e ok: models-survey exit 0; comic-deploy exit 0; models-install exit 0; models-verify exit 0",
-                     "2026-12-03 10:34:57 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-03 10:36:56 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-03 10:38:57 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-03 10:40:56 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-03 10:42:56 [INFO] mailbox: 0 queued, running at most 1",
@@ -227,7 +224,10 @@
                      "2026-12-03 11:39:53 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261203T033539-22d7 (comic) -\u003e ok: comic auto -\u003e ok: models-survey exit 0; comic-deploy exit 0; models-install exit 0; models-verify exit 0",
                      "2026-12-03 11:40:56 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-03 11:41:48 [INFO] job kind=comfy",
-                     "2026-12-03 11:41:49 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261203T033842-e95a (comfy) -\u003e fail: comfy video4k -\u003e fail: comfy video4k exit 2"
+                     "2026-12-03 11:41:49 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261203T033842-e95a (comfy) -\u003e fail: comfy video4k -\u003e fail: comfy video4k exit 2",
+                     "2026-12-03 11:42:56 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-03 11:43:48 [INFO] job kind=deskdiag",
+                     "2026-12-03 11:43:55 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261203T034215-60ce (deskdiag) -\u003e drift: desk C:\\0apps\\ArenaDesk | drift 5 | served boot-fallback False | tasks 4"
                  ],
     "call_tail":  [
 
@@ -255,7 +255,7 @@
                       "peer":  "hukeying85-ux/0fuye#arena/7ed6241a-0fuye",
                       "status":  "ran",
                       "ran":  1,
-                      "note":  "12 branch(es) scanned",
+                      "note":  "arena/7ed6241a-0fuye: git.exe : fatal: unable to access \u0027https://github.com/hukeying85-ux/0fuye.git/\u0027: Empty reply from server\r\n所在位置 C:\\cgmd\\0fuye\\skills\\cgmd-hub\\runner\\Invoke-CgmdM",
                       "refs":  [
                                    "arena/7ed6241a-0fuye",
                                    "arena/32cd826e-0fuye",
@@ -274,13 +274,20 @@
               ],
     "processed":  [
                       {
-                          "id":  "20261203T033842-e95a",
-                          "kind":  "comfy",
-                          "status":  "fail",
-                          "summary":  "comfy video4k -\u003e fail: comfy video4k exit 2"
+                          "id":  "20261203T034215-60ce",
+                          "kind":  "deskdiag",
+                          "status":  "drift",
+                          "summary":  "desk C:\\0apps\\ArenaDesk | drift 5 | served boot-fallback False | tasks 4"
                       }
                   ],
     "recent":  [
+                   {
+                       "id":  "20261203T034215-60ce",
+                       "kind":  "deskdiag",
+                       "status":  "drift",
+                       "summary":  "desk C:\\0apps\\ArenaDesk | drift 5 | served boot-fallback False | tasks 4",
+                       "finished_at":  "2026-12-03T11:43:55+08:00"
+                   },
                    {
                        "id":  "20261203T033842-e95a",
                        "kind":  "comfy",
@@ -413,13 +420,6 @@
                        "status":  "fail",
                        "summary":  "comfy embed -\u003e fail: comfy embed exit 2",
                        "finished_at":  "2026-12-03T10:17:53+08:00"
-                   },
-                   {
-                       "id":  "20261203T021048-ffe6",
-                       "kind":  "comic",
-                       "status":  "ok",
-                       "summary":  "comic auto -\u003e ok: models-survey exit 0; comic-deploy exit 0; models-install exit 0; models-verify exit 0",
-                       "finished_at":  "2026-12-03T10:11:58+08:00"
                    }
                ]
 }
