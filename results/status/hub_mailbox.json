@@ -1,6 +1,6 @@
 {
     "schema":  "cgmd.mailbox.worker.v1",
-    "generated_at":  "2026-12-04T07:36:55+08:00",
+    "generated_at":  "2026-12-04T07:40:07+08:00",
     "host":  "DESKTOP-IEUDGS5",
     "ref":  "hub/mailbox",
     "state":  "ran",
@@ -169,10 +169,6 @@
                      "selftest-20261203T132355":  1
                  },
     "log_tail":  [
-                     "2026-12-04 06:53:55 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-04 06:54:43 [INFO] job kind=deskfix",
-                     "2026-12-04 06:55:50 [WARN] panel did not come back on 18765 within 30 s",
-                     "2026-12-04 06:55:58 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261203T213115-c6aa (deskfix) -\u003e fail: panel DOWN | boot task trigger 1 | launched False | branch arena/7a7d9004-0fuye",
                      "2026-12-04 06:56:55 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-04 06:57:43 [INFO] job kind=deskfix",
                      "2026-12-04 06:58:50 [WARN] panel did not come back on 18765 within 30 s",
@@ -228,7 +224,11 @@
                      "2026-12-04 07:35:00 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261203T220311-01c7 (deskfix) -\u003e fail: panel DOWN | boot task trigger 1 | launched False | branch arena/7a7d9004-0fuye",
                      "2026-12-04 07:35:54 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-04 07:36:45 [INFO] job kind=comic",
-                     "2026-12-04 07:36:51 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261203T220609-0b40 (comic) -\u003e ok: comic auto -\u003e ok: models-survey exit 0; comic-deploy exit 0; models-install exit 0; models-verify exit 0"
+                     "2026-12-04 07:36:51 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261203T220609-0b40 (comic) -\u003e ok: comic auto -\u003e ok: models-survey exit 0; comic-deploy exit 0; models-install exit 0; models-verify exit 0",
+                     "2026-12-04 07:37:56 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-04 07:38:46 [INFO] job kind=deskfix",
+                     "2026-12-04 07:39:54 [WARN] panel did not come back on 18765 within 30 s",
+                     "2026-12-04 07:40:02 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261203T220622-2524 (deskfix) -\u003e fail: panel DOWN | boot task trigger 1 | launched False | branch arena/7a7d9004-0fuye"
                  ],
     "call_tail":  [
 
@@ -277,13 +277,20 @@
               ],
     "processed":  [
                       {
-                          "id":  "20261203T220609-0b40",
-                          "kind":  "comic",
-                          "status":  "ok",
-                          "summary":  "comic auto -\u003e ok: models-survey exit 0; comic-deploy exit 0; models-install exit 0; models-verify exit 0"
+                          "id":  "20261203T220622-2524",
+                          "kind":  "deskfix",
+                          "status":  "fail",
+                          "summary":  "panel DOWN | boot task trigger 1 | launched False | branch arena/7a7d9004-0fuye"
                       }
                   ],
     "recent":  [
+                   {
+                       "id":  "20261203T220622-2524",
+                       "kind":  "deskfix",
+                       "status":  "fail",
+                       "summary":  "panel DOWN | boot task trigger 1 | launched False | branch arena/7a7d9004-0fuye",
+                       "finished_at":  "2026-12-04T07:40:02+08:00"
+                   },
                    {
                        "id":  "20261203T220609-0b40",
                        "kind":  "comic",
@@ -416,13 +423,6 @@
                        "status":  "fail",
                        "summary":  "panel DOWN | boot task trigger 1 | launched False | branch arena/7a7d9004-0fuye",
                        "finished_at":  "2026-12-04T06:47:01+08:00"
-                   },
-                   {
-                       "id":  "20261203T212311-d293",
-                       "kind":  "comic",
-                       "status":  "ok",
-                       "summary":  "comic auto -\u003e ok: models-survey exit 0; comic-deploy exit 0; models-install exit 0; models-verify exit 0",
-                       "finished_at":  "2026-12-04T06:43:53+08:00"
                    }
                ]
 }
