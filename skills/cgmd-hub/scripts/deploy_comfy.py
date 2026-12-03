@@ -528,6 +528,25 @@ def ensure_wallpaper_models(models_root: Path, work: Path, log=None,
     return items
 
 
+def _combo_names(spec: Any) -> List[str]:
+    """Pull the choices out of a combo input, whichever shape this build uses.
+
+    ComfyUI has shipped at least two: `[["a", "b"], {...}]` and the newer
+    `["COMBO", {"multi_select": false, "options": ["a", "b"]}]`.  Measured on
+    0.47.0 - the second one - which is why reading options[0] returned nothing
+    and a real folder looked like an empty one.
+    """
+    if not isinstance(spec, list):
+        return []
+    if spec and isinstance(spec[0], list):
+        return [str(name) for name in spec[0]]
+    if len(spec) > 1 and isinstance(spec[1], dict):
+        options = spec[1].get("options")
+        if isinstance(options, list):
+            return [str(name) for name in options]
+    return []
+
+
 def visible_models(folder: str) -> Optional[List[str]]:
     """What the *running* server can see, or None when it cannot be asked.
 
@@ -539,9 +558,8 @@ def visible_models(folder: str) -> Optional[List[str]]:
     except (ComfyError, urllib.error.URLError, OSError, ValueError):
         return None
     node = (info or {}).get("UpscaleModelLoader") or {}
-    options = (((node.get("input") or {}).get("required") or {}).get("model_name") or [[]])
-    names = options[0] if options and isinstance(options[0], list) else []
-    return [str(name) for name in names]
+    required = ((node.get("input") or {}).get("required") or {})
+    return _combo_names(required.get("model_name"))
 
 
 def restart(apps: Path, work: Path, log=None, wait: int = 240,
@@ -901,10 +919,19 @@ def _wallpaper_stage(apps: Path, args, models_root: Path, work: Path, log) -> Di
                 "error": "models not ready: " + ", ".join(stuck),
                 "summary": "wallpaper: waiting for " + ", ".join(stuck)}
     seen = visible_models("upscale_models")
-    if seen is not None and UPSCALER_NAME not in seen:
+    first = "none" if seen is None else "%d (%s)" % (len(seen), ", ".join(seen[:4]))
+    if UPSCALER_NAME not in (seen or []):
+        # an unanswered question is not a pass: restart, which rewrites the yaml,
+        # then ask again.  One attempt, so a genuinely bad yaml cannot loop.
         if log:
-            log("the server was started before the model paths changed; restarting it")
+            log("the server has %s on its upscaler list, not %s; restarting it"
+                % (first, UPSCALER_NAME))
         restart(apps, work, log=log, models_root=models_root)
+        seen = visible_models("upscale_models")
+        if UPSCALER_NAME not in (seen or []):
+            raise ComfyError("the server still does not list %s after a restart (%s)"
+                             % (UPSCALER_NAME,
+                                "no answer" if seen is None else ", ".join(seen) or "empty"))
     prompt = args.prompt if "wallpaper" in args.prompt.lower() else (
         args.prompt + ", 4k wallpaper, ultra detailed, cinematic composition, "
         "wide 16:9 framing")

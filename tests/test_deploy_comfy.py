@@ -615,6 +615,61 @@ def test_a_rejected_graph_keeps_comfys_node_errors(monkeypatch):
     assert "bad model_name" in str(caught.value)
 
 
+@pytest.mark.parametrize("spec, expected", [
+    ([["a.pth", "b.pth"], {"content": {}}], ["a.pth", "b.pth"]),
+    (["COMBO", {"multi_select": False, "options": ["a.pth"]}], ["a.pth"]),
+    (["COMBO", {"options": []}], []),
+    ([], []),
+    (None, []),
+])
+def test_the_combo_shape_of_object_info_is_read_whichever_build_it_is(spec, expected):
+    """0.47.0 answers ["COMBO", {"options": [...]}]; the old shape was [[...], {}]."""
+    assert comfy._combo_names(spec) == expected
+
+
+def test_the_wallpaper_stage_treats_an_unanswered_check_as_a_miss(monkeypatch, tmp_path):
+    apps = tmp_path / "apps"
+    models_root = tmp_path / "models"
+    (models_root / "checkpoints").mkdir(parents=True)
+    (models_root / "checkpoints" / comfy.SDXL_NAME).write_bytes(b"x")
+    (models_root / "upscale_models").mkdir(parents=True)
+    (models_root / "upscale_models" / comfy.UPSCALER_NAME).write_bytes(b"u")
+    monkeypatch.setattr(comfy, "ensure_wallpaper_models", lambda *a, **k: [
+        {"name": "upscaler", "status": "present"}, {"name": "sdxl", "status": "present"}])
+    answers = iter([None, [comfy.UPSCALER_NAME]])
+    monkeypatch.setattr(comfy, "visible_models", lambda folder: next(answers))
+    restarted = {}
+    monkeypatch.setattr(comfy, "restart", lambda *a, **k: restarted.update(ok=True) or {})
+    monkeypatch.setattr(comfy, "render_wallpaper", lambda *a, **k: {"action": "wallpaper",
+                                                                  "ok": True})
+    args = type("Args", (), {"outdir": "", "prompt": "lake", "negative": "",
+                             "seed": 1, "steps": 28})()
+    receipt = comfy._wallpaper_stage(apps, args, models_root, tmp_path / "work", None)
+    assert restarted.get("ok") is True
+    assert receipt["ok"] is True
+
+
+def test_the_wallpaper_stage_gives_up_after_one_restart(monkeypatch, tmp_path):
+    apps = tmp_path / "apps"
+    models_root = tmp_path / "models"
+    (models_root / "checkpoints").mkdir(parents=True)
+    (models_root / "checkpoints" / comfy.SDXL_NAME).write_bytes(b"x")
+    (models_root / "upscale_models").mkdir(parents=True)
+    (models_root / "upscale_models" / comfy.UPSCALER_NAME).write_bytes(b"u")
+    monkeypatch.setattr(comfy, "ensure_wallpaper_models", lambda *a, **k: [
+        {"name": "sdxl", "status": "present"}])
+    monkeypatch.setattr(comfy, "visible_models", lambda folder: [])
+    restarts = {"n": 0}
+    monkeypatch.setattr(comfy, "restart",
+                        lambda *a, **k: restarts.update(n=restarts["n"] + 1) or {})
+    args = type("Args", (), {"outdir": "", "prompt": "lake", "negative": "",
+                             "seed": 1, "steps": 28})()
+    with pytest.raises(comfy.ComfyError) as caught:
+        comfy._wallpaper_stage(apps, args, models_root, tmp_path / "work", None)
+    assert restarts["n"] == 1
+    assert "after a restart" in str(caught.value)
+
+
 def test_the_wallpaper_stage_restarts_a_server_that_predates_the_model_paths(
         monkeypatch, tmp_path):
     """Measured: the yaml was fixed but the running server still refused the
