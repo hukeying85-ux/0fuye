@@ -1321,10 +1321,10 @@ function Invoke-JobComfy {
     # where they already are (models_root) instead of being copied into apps.
     param($JobArgs)
     $action = [string](Get-Property $JobArgs 'action' 'auto')
-    $known = @('auto', 'survey', 'install', 'start', 'restart', 'image', 'wallpaper', 'embed')
+    $known = @('auto', 'survey', 'install', 'start', 'restart', 'image', 'wallpaper', 'embed', 'video4k')
     if ($known -notcontains $action) {
         return [ordered]@{ status = 'unsupported'
-                           summary = ('comfy: unknown action "' + $action + '" (auto|survey|install|start|restart|image|wallpaper|embed)') }
+                           summary = ('comfy: unknown action "' + $action + '" (auto|survey|install|start|restart|image|wallpaper|embed|video4k)') }
     }
     $scriptFile = Join-Path (Join-Path $RepoPath 'skills\cgmd-hub\scripts') 'deploy_comfy.py'
     if (-not (Test-Path -LiteralPath $scriptFile)) {
@@ -1379,6 +1379,27 @@ function Invoke-JobComfy {
     $line += ' --prompt ' + $quote + $prompt + $quote
     $line += ' --outdir ' + $quote + (Join-Path $rundir 'preview') + $quote
     if ($negative) { $line += ' --negative ' + $quote + $negative + $quote }
+    if ($action -eq 'video4k') {
+        $wanted = [string](Get-Property $JobArgs 'file' '')
+        if ($wanted -and -not ($wanted -match '^[A-Za-z]:\\')) {
+            # a relative path is resolved inside the repository, never elsewhere
+            if ($wanted -notmatch '^[A-Za-z0-9_ .\\-]+$') {
+                return [ordered]@{ status = 'unsupported'; summary = 'comfy: invalid relative path' }
+            }
+            $wanted = Join-Path $RepoPath $wanted
+        }
+        if ($wanted -notmatch '^[A-Za-z]:\\[A-Za-z0-9_ .\\-]*\.mp4$') {
+            return [ordered]@{ status = 'unsupported'; summary = ('comfy: invalid video path ' + $wanted) }
+        }
+        $crop = [string](Get-Property $JobArgs 'crop' '')
+        if ($crop -and ($crop -notmatch '^[0-9]{1,5}x[0-9]{1,5}\+[0-9]{1,5}\+[0-9]{1,5}$')) {
+            return [ordered]@{ status = 'unsupported'; summary = 'comfy: crop must be WxH+X+Y' }
+        }
+        $rate = [int](Get-Property $JobArgs 'fps' 24)
+        $rate = [math]::Max(1, [math]::Min(60, $rate))
+        $line += ' --file ' + $quote + $wanted + $quote + ' --fps ' + [string]$rate
+        if ($crop) { $line += ' --crop ' + $quote + $crop + $quote }
+    }
     if ($action -eq 'embed') {
         $wanted = [string](Get-Property $JobArgs 'file' '')
         if ($wanted -notmatch '^[A-Za-z]:\\[A-Za-z0-9_ .\\-]*\.(png|jpg|jpeg)$') {
