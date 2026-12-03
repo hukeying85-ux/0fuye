@@ -1,6 +1,6 @@
 {
     "schema":  "cgmd.mailbox.worker.v1",
-    "generated_at":  "2026-12-03T12:19:03+08:00",
+    "generated_at":  "2026-12-03T12:46:59+08:00",
     "host":  "DESKTOP-IEUDGS5",
     "ref":  "hub/mailbox",
     "state":  "ran",
@@ -168,24 +168,6 @@
                      "20261201T015824-c776":  1
                  },
     "log_tail":  [
-                     "2026-12-03 11:27:57 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261203T032615-3a29 (comic) -\u003e ok: comic auto -\u003e ok: models-survey exit 0; comic-deploy exit 0; models-install exit 0; models-verify exit 0",
-                     "2026-12-03 11:28:57 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-03 11:29:50 [INFO] job kind=comfy",
-                     "2026-12-03 11:29:51 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261203T032643-0b95 (comfy) -\u003e fail: comfy video4k -\u003e fail: comfy video4k exit 2",
-                     "2026-12-03 11:30:57 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-03 11:31:51 [INFO] job kind=comfy",
-                     "2026-12-03 11:31:52 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261203T033121-4baf (comfy) -\u003e fail: comfy video4k -\u003e fail: comfy video4k exit 2",
-                     "2026-12-03 11:32:57 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-03 11:33:51 [INFO] job kind=deskfix",
-                     "2026-12-03 11:35:09 [WARN] panel did not come back on 18765 within 30 s",
-                     "2026-12-03 11:35:17 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261203T033213-3d37 (deskfix) -\u003e fail: panel DOWN | boot task trigger 1 | launched False | branch arena/7a7d9004-0fuye",
-                     "2026-12-03 11:35:57 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-03 11:36:55 [INFO] job kind=deskfix",
-                     "2026-12-03 11:38:04 [WARN] panel did not come back on 18765 within 30 s",
-                     "2026-12-03 11:38:12 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261203T033218-b1ec (deskfix) -\u003e fail: panel DOWN | boot task trigger 1 | launched False | branch arena/7a7d9004-0fuye",
-                     "2026-12-03 11:38:56 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-03 11:39:48 [INFO] job kind=comic",
-                     "2026-12-03 11:39:53 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261203T033539-22d7 (comic) -\u003e ok: comic auto -\u003e ok: models-survey exit 0; comic-deploy exit 0; models-install exit 0; models-verify exit 0",
                      "2026-12-03 11:40:56 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-03 11:41:48 [INFO] job kind=comfy",
                      "2026-12-03 11:41:49 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261203T033842-e95a (comfy) -\u003e fail: comfy video4k -\u003e fail: comfy video4k exit 2",
@@ -227,7 +209,25 @@
                      "2026-12-03 12:14:53 [INFO] job kind=comfy",
                      "2026-12-03 12:14:54 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261203T040918-47a8 (comfy) -\u003e ok: comfy embed -\u003e ok: embed: frames-4k.mp4, 16000000..16807815 of 16807815 bytes",
                      "2026-12-03 12:15:55 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-03 12:17:55 [INFO] mailbox: 0 queued, running at most 1"
+                     "2026-12-03 12:17:55 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-03 12:19:55 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-03 12:21:55 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-03 12:23:54 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-03 12:25:55 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-03 12:27:55 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-03 12:29:54 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-03 12:31:55 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-03 12:33:55 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-03 12:35:55 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-03 12:37:55 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-03 12:39:55 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-03 12:41:55 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-03 12:43:55 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-03 12:44:57 [WARN] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye unreachable: arena/3a8e0140-0fuye: git.exe : fatal: unable to access \u0027https://github.com/hukeying85-ux/0fuye.git/\u0027: Empty reply from server",
+                     "所在位置 C:\\cgmd\\0fuye\\skills\\cgmd-hub\\runner\\Invoke-CgmdM",
+                     "2026-12-03 12:45:55 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-03 12:46:49 [INFO] job kind=comic",
+                     "2026-12-03 12:46:55 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261203T044521-b6f4 (comic) -\u003e ok: comic auto -\u003e ok: models-survey exit 0; comic-deploy exit 0; models-install exit 0; models-verify exit 0"
                  ],
     "call_tail":  [
 
@@ -253,8 +253,8 @@
                   },
                   {
                       "peer":  "hukeying85-ux/0fuye#arena/7ed6241a-0fuye",
-                      "status":  "empty",
-                      "ran":  0,
+                      "status":  "ran",
+                      "ran":  1,
                       "note":  "12 branch(es) scanned",
                       "refs":  [
                                    "arena/7ed6241a-0fuye",
@@ -273,9 +273,21 @@
                   }
               ],
     "processed":  [
-
+                      {
+                          "id":  "20261203T044521-b6f4",
+                          "kind":  "comic",
+                          "status":  "ok",
+                          "summary":  "comic auto -\u003e ok: models-survey exit 0; comic-deploy exit 0; models-install exit 0; models-verify exit 0"
+                      }
                   ],
     "recent":  [
+                   {
+                       "id":  "20261203T044521-b6f4",
+                       "kind":  "comic",
+                       "status":  "ok",
+                       "summary":  "comic auto -\u003e ok: models-survey exit 0; comic-deploy exit 0; models-install exit 0; models-verify exit 0",
+                       "finished_at":  "2026-12-03T12:46:55+08:00"
+                   },
                    {
                        "id":  "20261203T040918-47a8",
                        "kind":  "comfy",
@@ -408,13 +420,6 @@
                        "status":  "ok",
                        "summary":  "comic auto -\u003e ok: models-survey exit 0; comic-deploy exit 0; models-install exit 0; models-verify exit 0",
                        "finished_at":  "2026-12-03T11:27:57+08:00"
-                   },
-                   {
-                       "id":  "20261203T032431-97ec",
-                       "kind":  "comfy",
-                       "status":  "fail",
-                       "summary":  "comfy video4k -\u003e fail: comfy video4k exit 2",
-                       "finished_at":  "2026-12-03T11:25:54+08:00"
                    }
                ]
 }
