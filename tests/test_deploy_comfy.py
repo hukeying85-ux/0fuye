@@ -807,3 +807,17 @@ def test_restart_replaces_the_process_that_holds_the_port(monkeypatch, tmp_path)
     item = comfy.restart(apps, work)
     assert item["pid"] == 1234
     assert started["cmd"][1] == "main.py"
+
+
+def test_the_worker_and_the_parser_agree_on_which_actions_exist():
+    """Measured: the worker accepted --action embed and argparse rejected it with
+    exit 2 before a single byte was read.  Two lists, one truth: compare them."""
+    import re
+    source = (SCRIPTS / "deploy_comfy.py").read_text(encoding="utf-8")
+    block = re.search(r"choices=\[([^\]]+)\]\)", source).group(1)
+    parser_choices = set(re.findall(r'"([a-z]+)"', block))
+    worker = (SCRIPTS.parent / "runner" / "Invoke-CgmdMailbox.ps1").read_text(encoding="utf-8")
+    arm = worker[worker.index("function Invoke-JobComfy"):]
+    known = re.search(r"\$known = @\(([^)]*)\)", arm).group(1)
+    worker_choices = set(re.findall(r"'([a-z]+)'", known))
+    assert parser_choices == worker_choices

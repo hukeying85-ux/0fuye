@@ -859,7 +859,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     parser = argparse.ArgumentParser(description="install, start and drive a local ComfyUI")
     parser.add_argument("--action", default="auto",
                         choices=["auto", "survey", "install", "start", "restart", "image",
-                                 "wallpaper"])
+                                 "wallpaper", "embed"])
     parser.add_argument("--apps", default="")
     parser.add_argument("--work", default="")
     parser.add_argument("--models", default="")
