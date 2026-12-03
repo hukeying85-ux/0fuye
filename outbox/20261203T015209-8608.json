@@ -1,0 +1,71 @@
+{
+    "schema":  "cgmd.mailbox.result.v1",
+    "id":  "20261203T015209-8608",
+    "kind":  "comfy",
+    "status":  "ok",
+    "summary":  "comfy restart -\u003e ok: restart: port 8188 serving ComfyUI (0.47.0)",
+    "detail":  {
+                   "action":  "restart",
+                   "status":  "ok",
+                   "python":  "py -3",
+                   "rundir":  "F:\\cgmd\\runs\\comfy-20261203-095353",
+                   "apps_root":  "F:\\apps\\ComfyUI",
+                   "model_root":  "F:\\cgmd\\models\\ComfyUI\\models",
+                   "work":  "F:\\cgmd\\comfy",
+                   "prompt":  "anime style, a high school girl by the window, cel shading, soft light",
+                   "size":  512,
+                   "steps":  12,
+                   "seed":  42,
+                   "seconds":  32.3,
+                   "budget_s":  900,
+                   "command":  "py -3 \"C:\\cgmd\\0fuye\\skills\\cgmd-hub\\scripts\\deploy_comfy.py\" --action restart --apps \"F:\\apps\\ComfyUI\" --work \"F:\\cgmd\\comfy\" --models \"F:\\cgmd\\models\\ComfyUI\\models\" --deadline-seconds 810 --size 512 --steps 12 --seed 42 --prompt \"anime style, a high school girl by the window, cel shading, soft light\" --outdir \"F:\\cgmd\\runs\\comfy-20261203-095353\\preview\" --out \"F:\\cgmd\\runs\\comfy-20261203-095353\\comfy-receipt.json\" --quiet",
+                   "receipt":  {
+                                   "schema":  "cgmd.comfy.v1",
+                                   "action":  "restart",
+                                   "ok":  true,
+                                   "items":  [
+                                                 {
+                                                     "name":  "server",
+                                                     "status":  "downloaded",
+                                                     "port":  8188,
+                                                     "pid":  28872,
+                                                     "version":  "0.47.0",
+                                                     "log":  "F:\\apps\\ComfyUI\\logs\\comfy-20261203-095358.log",
+                                                     "device":  "cuda:0 NVIDIA RTX A4000 : cudaMallocAsync",
+                                                     "restarted_from":  1312,
+                                                     "stop":  {
+                                                                  "command":  [
+                                                                                  "taskkill",
+                                                                                  "/PID",
+                                                                                  "1312",
+                                                                                  "/F"
+                                                                              ],
+                                                                  "exit_code":  0,
+                                                                  "seconds":  0.2,
+                                                                  "stdout_tail":  [
+                                                                                      "成功: 已终止 PID 为 1312 的进程。"
+                                                                                  ],
+                                                                  "stderr_tail":  [
+                                                                                      ""
+                                                                                  ]
+                                                              }
+                                                 }
+                                             ],
+                                   "port":  8188,
+                                   "summary":  "restart: port 8188 serving ComfyUI (0.47.0)",
+                                   "stages":  [
+
+                                              ]
+                               }
+               },
+    "logs_tail":  [
+                      "CGMD_EXIT_CODE=0 "
+                  ],
+    "note":  "comfy: pick up the new model paths",
+    "requested_by":  "user",
+    "peer":  "hukeying85-ux/0fuye#arena/7ed6241a-0fuye",
+    "worker":  "DESKTOP-IEUDGS5",
+    "started_at":  "2026-12-03T09:53:53+08:00",
+    "finished_at":  "2026-12-03T09:54:26+08:00",
+    "seconds":  32.72
+}
