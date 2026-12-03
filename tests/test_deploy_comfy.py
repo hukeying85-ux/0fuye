@@ -925,3 +925,39 @@ def test_embed_can_carry_a_clip_as_well_as_a_still(tmp_path):
     part = comfy.embed(clip, runs, chunk=100)
     assert part["ok"] is True and part["bytes"] == 300
     assert ".mp4" in comfy.EMBED_SUFFIXES
+
+
+def test_the_scene_graph_is_wide_before_it_is_big():
+    """The wallpaper that got rejected was a 1440x3200 phone card inside a 16:9
+    frame.  The graph now starts at 16:9 and refines there, so the 3840x2160 it
+    ends at is detail rather than interpolation."""
+    graph = comfy.SCENE_GRAPH
+    assert graph["4"]["inputs"]["width"] > graph["4"]["inputs"]["height"]
+    assert abs(graph["4"]["inputs"]["width"] / graph["4"]["inputs"]["height"] - 16 / 9) < 0.05
+    assert graph["5"]["class_type"] == "LatentUpscale"
+    assert graph["7"]["inputs"]["denoise"] < 1.0        # a second pass, not a restart
+    assert graph["11"]["inputs"]["width"] == 3840 and graph["11"]["inputs"]["height"] == 2160
+
+
+def test_render_scene_writes_one_file_per_seed(monkeypatch, tmp_path):
+    models_root = tmp_path / "models"
+    (models_root / "checkpoints").mkdir(parents=True)
+    (models_root / "checkpoints" / comfy.SDXL_NAME).write_bytes(b"x")
+    monkeypatch.setattr(comfy, "http_json", lambda *a, **k: {"prompt_id": "s1"}
+                        if a[0] == "/prompt" else {"s1": {"outputs": {"12": {"images": [
+                            {"filename": "scene-01_00001_.png", "subfolder": "",
+                             "type": "output"}]}}}})
+    monkeypatch.setattr(comfy, "http_bytes", lambda query, timeout=180: b"\x89PNGscene")
+    monkeypatch.setattr(comfy.time, "sleep", lambda s: None)
+    receipt = comfy.render_scene("two bears", "bad", [7, 108], models_root, tmp_path / "out")
+    assert receipt["count"] == 2
+    names = sorted(path.name for path in (tmp_path / "out").glob("*.png"))
+    assert names == ["scene-01-seed7.png", "scene-02-seed108.png"]
+    assert all(item["bytes"] == len(b"\x89PNGscene") for item in receipt["items"])
+
+
+def test_scene_seeds_are_all_different_and_bounded():
+    worker = (SCRIPTS.parent / "runner" / "Invoke-CgmdMailbox.ps1").read_text(encoding="utf-8")
+    assert "$count = [math]::Max(1, [math]::Min(8, $count))" in worker
+    source = (SCRIPTS / "deploy_comfy.py").read_text(encoding="utf-8")
+    assert "max(1, min(8, args.count))" in source

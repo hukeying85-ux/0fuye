@@ -30,7 +30,7 @@ def test_the_only_program_it_can_start_is_the_shipped_script(body):
     assert "deploy_comfy.py" in body
     assert "Invoke-Expression" not in body
     assert ("$known = @('auto', 'survey', 'install', 'start', 'restart', 'image', "
-            "'wallpaper', 'embed', 'video4k')") in body
+            "'wallpaper', 'embed', 'video4k', 'scene')") in body
     assert "Get-ComicPython" in body
 
 

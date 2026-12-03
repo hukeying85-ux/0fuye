@@ -603,6 +603,101 @@ def restart(apps: Path, work: Path, log=None, wait: int = 240,
     return item
 
 
+# Wallpapers have to be born wide.  The last attempt upscaled a 1440x3200 phone
+# picture into a 3840x2160 frame, which can only ever be an interpolation - so this
+# graph samples at SDXL's own 16:9 size, refines that latent at 1.5x (a hires fix,
+# which is where the real detail comes from), then pushes the decoded image through
+# 4x-UltraSharp and resamples once to exactly 3840x2160.
+SCENE_W, SCENE_H = 1344, 768
+
+SCENE_GRAPH = {
+    "1": {"class_type": "CheckpointLoaderSimple", "inputs": {"ckpt_name": "__CKPT__"}},
+    "2": {"class_type": "CLIPTextEncode", "inputs": {"text": "__PROMPT__", "clip": ["1", 1]}},
+    "3": {"class_type": "CLIPTextEncode", "inputs": {"text": "__NEGATIVE__", "clip": ["1", 1]}},
+    "4": {"class_type": "EmptyLatentImage",
+          "inputs": {"width": SCENE_W, "height": SCENE_H, "batch_size": 1}},
+    "5": {"class_type": "LatentUpscale",
+          "inputs": {"upscale_method": "nearest-exact", "width": "__UPW__", "height": "__UPH__",
+                     "crop": "disabled", "samples": ["4", 0]}},
+    "6": {"class_type": "KSampler",
+          "inputs": {"seed": "__SEED__", "steps": "__STEPS1__", "cfg": 6.5,
+                     "sampler_name": "dpmpp_2m", "scheduler": "karras", "denoise": 1.0,
+                     "model": ["1", 0], "positive": ["2", 0], "negative": ["3", 0],
+                     "latent_image": ["4", 0]}},
+    "7": {"class_type": "KSampler",
+          "inputs": {"seed": "__SEED__", "steps": "__STEPS2__", "cfg": 6.0,
+                     "sampler_name": "dpmpp_2m", "scheduler": "karras", "denoise": 0.5,
+                     "model": ["1", 0], "positive": ["2", 0], "negative": ["3", 0],
+                     "latent_image": ["5", 0]}},
+    "8": {"class_type": "VAEDecode", "inputs": {"samples": ["7", 0], "vae": ["1", 2]}},
+    "9": {"class_type": "UpscaleModelLoader", "inputs": {"model_name": "__UPSCALER__"}},
+    "10": {"class_type": "ImageUpscaleWithModel",
+           "inputs": {"upscale_model": ["9", 0], "image": ["8", 0]}},
+    "11": {"class_type": "ImageScale",
+           "inputs": {"upscale_method": "lanczos", "width": TARGET_W, "height": TARGET_H,
+                      "crop": "disabled", "image": ["10", 0]}},
+    "12": {"class_type": "SaveImage",
+           "inputs": {"filename_prefix": "__PREFIX__", "images": ["11", 0]}},
+}
+
+
+def render_scene(prompt: str, negative: str, seeds: List[int], models_root: Path,
+                 outdir: Path, log=None, steps1: int = 30, steps2: int = 20,
+                 timeout: int = 600) -> Dict[str, Any]:
+    """One wide, detailed wallpaper per seed - sampled at 16:9, never upscaled from a card."""
+    ckpt = SDXL_NAME
+    if not (models_root / "checkpoints" / SDXL_NAME).exists():
+        ckpt = first_checkpoint(models_root)
+    if not ckpt:
+        raise ComfyError("no checkpoint is visible to ComfyUI")
+    outdir.mkdir(parents=True, exist_ok=True)
+    made: List[Dict[str, Any]] = []
+    for index, seed in enumerate(seeds, start=1):
+        graph = json.loads(json.dumps(SCENE_GRAPH)
+                           .replace("__CKPT__", ckpt)
+                           .replace("__UPSCALER__", UPSCALER_NAME)
+                           .replace("__UPW__", str(int(SCENE_W * 1.5)))
+                           .replace("__UPH__", str(int(SCENE_H * 1.5)))
+                           .replace("__SEED__", str(int(seed)))
+                           .replace("__STEPS1__", str(int(steps1)))
+                           .replace("__STEPS2__", str(int(steps2)))
+                           .replace("__PROMPT__", prompt.replace('"', "'"))
+                           .replace("__NEGATIVE__", negative.replace('"', "'"))
+                           .replace("__PREFIX__", "scene-%02d" % index))
+        queued = http_json("/prompt", {"prompt": graph, "client_id": uuid.uuid4().hex})
+        prompt_id = queued.get("prompt_id")
+        if not prompt_id:
+            raise ComfyError("ComfyUI refused the scene graph: %s" % json.dumps(queued)[:300])
+        deadline = time.time() + timeout
+        entry: Dict[str, Any] = {}
+        while time.time() < deadline:
+            time.sleep(2)
+            entry = (http_json("/history/%s" % prompt_id) or {}).get(prompt_id) or {}
+            if entry.get("outputs"):
+                break
+            if (entry.get("status") or {}).get("status_str") == "error":
+                raise ComfyError("ComfyUI failed on seed %d" % seed)
+        images = ((entry.get("outputs") or {}).get("12") or {}).get("images") or []
+        if not images:
+            raise ComfyError("no scene came back for seed %d" % seed)
+        image = images[0]
+        query = "/view?filename=%s&subfolder=%s&type=%s" % (
+            urllib.parse.quote(image["filename"]),
+            urllib.parse.quote(image.get("subfolder", "")),
+            urllib.parse.quote(image.get("type", "output")))
+        raw = http_bytes(query, timeout=180)
+        target = outdir / ("scene-%02d-seed%d.png" % (index, seed))
+        target.write_bytes(raw)
+        made.append({"seed": int(seed), "path": str(target), "bytes": len(raw)})
+        if log:
+            log("%d/%d seed %d -> %s (%d bytes)"
+                % (index, len(seeds), seed, target.name, len(raw)))
+    return {"action": "scene", "ok": True, "items": made, "count": len(made),
+            "width": TARGET_W, "height": TARGET_H, "checkpoint": ckpt,
+            "summary": "scene: %d wallpapers at %dx%d (%s + %s)"
+                       % (len(made), TARGET_W, TARGET_H, ckpt, UPSCALER_NAME)}
+
+
 VIDEO_GRAPH = {
     "1": {"class_type": "LoadImage", "inputs": {"image": "__FRAME__"}},
     "2": {"class_type": "UpscaleModelLoader", "inputs": {"model_name": "__UPSCALER__"}},
@@ -1002,7 +1097,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     parser = argparse.ArgumentParser(description="install, start and drive a local ComfyUI")
     parser.add_argument("--action", default="auto",
                         choices=["auto", "survey", "install", "start", "restart", "image",
-                                 "wallpaper", "embed", "video4k"])
+                                 "wallpaper", "embed", "video4k", "scene"])
     parser.add_argument("--apps", default="")
     parser.add_argument("--work", default="")
     parser.add_argument("--models", default="")
@@ -1022,6 +1117,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     parser.add_argument("--offset", type=int, default=0)
     parser.add_argument("--crop", default="", help="W:H:X:Y, applied before upscaling")
     parser.add_argument("--fps", type=int, default=24)
+    parser.add_argument("--count", type=int, default=3)
     parser.add_argument("--chunk-bytes", type=int, default=4_000_000)
     parser.add_argument("--embed-max-bytes", type=int, default=20_000_000)
     parser.add_argument("--deadline-seconds", type=float, default=0)
@@ -1069,6 +1165,17 @@ def main(argv: Optional[List[str]] = None) -> int:
                        "stages": receipt["stages"]}
         elif args.action == "image":
             receipt = dict(_image_stage(apps, args, models_root, log), stages=receipt["stages"])
+        elif args.action == "scene":
+            _ensure_upscaler_visible(apps, work, models_root, log)
+            count = max(1, min(8, args.count))
+            seeds = [int(args.seed) + 101 * step for step in range(count)]
+            outdir = Path(args.outdir) if args.outdir else apps / "preview"
+            negative = args.negative or ("blurry, low quality, watermark, text, signature, "
+                                         "deformed, extra limbs, extra faces, duplicate")
+            receipt = dict(render_scene(args.prompt, negative, seeds, models_root, outdir,
+                                        log=log, steps1=max(8, args.steps),
+                                        timeout=900),
+                           stages=receipt["stages"])
         elif args.action == "video4k":
             if not args.file:
                 raise ComfyError("video4k needs --file")
