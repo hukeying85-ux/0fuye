@@ -1,0 +1,149 @@
+{
+    "schema":  "cgmd.mailbox.result.v1",
+    "id":  "20261203T011539-2653",
+    "kind":  "comfy",
+    "status":  "ok",
+    "summary":  "comfy install -\u003e ok: install: 5/5 step(s) ready",
+    "detail":  {
+                   "action":  "install",
+                   "status":  "ok",
+                   "python":  "py -3",
+                   "rundir":  "F:\\cgmd\\runs\\comfy-20261203-091840",
+                   "apps_root":  "F:\\apps\\ComfyUI",
+                   "model_root":  "F:\\cgmd\\models\\ComfyUI\\models",
+                   "work":  "F:\\cgmd\\comfy",
+                   "prompt":  "anime style, a high school girl by the window, cel shading, soft light",
+                   "size":  512,
+                   "steps":  12,
+                   "seed":  42,
+                   "seconds":  1664,
+                   "budget_s":  5400,
+                   "command":  "py -3 \"C:\\cgmd\\0fuye\\skills\\cgmd-hub\\scripts\\deploy_comfy.py\" --action install --apps \"F:\\apps\\ComfyUI\" --work \"F:\\cgmd\\comfy\" --models \"F:\\cgmd\\models\\ComfyUI\\models\" --deadline-seconds 5310 --size 512 --steps 12 --seed 42 --prompt \"anime style, a high school girl by the window, cel shading, soft light\" --outdir \"F:\\cgmd\\runs\\comfy-20261203-091840\\preview\" --out \"F:\\cgmd\\runs\\comfy-20261203-091840\\comfy-receipt.json\" --quiet",
+                   "receipt":  {
+                                   "schema":  "cgmd.comfy.v1",
+                                   "action":  "install",
+                                   "apps":  "F:\\apps\\ComfyUI",
+                                   "items":  [
+                                                 {
+                                                     "name":  "repo",
+                                                     "status":  "present",
+                                                     "path":  "F:\\apps\\ComfyUI\\repo"
+                                                 },
+                                                 {
+                                                     "name":  "deps",
+                                                     "status":  "present",
+                                                     "path":  "F:\\apps\\ComfyUI\\repo\\.cgmd-deps-ok"
+                                                 },
+                                                 {
+                                                     "name":  "models-config",
+                                                     "status":  "present",
+                                                     "path":  "F:\\apps\\ComfyUI\\repo\\extra_model_paths.yaml",
+                                                     "checkpoints":  [
+                                                                         "v1-5-pruned-emaonly.safetensors"
+                                                                     ]
+                                                 },
+                                                 {
+                                                     "name":  "upscaler",
+                                                     "status":  "present",
+                                                     "path":  "F:\\cgmd\\models\\ComfyUI\\models\\upscale_models\\4x-UltraSharp.pth",
+                                                     "bytes":  66961958,
+                                                     "missing_bytes":  null,
+                                                     "errors":  [
+
+                                                                ]
+                                                 },
+                                                 {
+                                                     "name":  "sdxl",
+                                                     "status":  "present",
+                                                     "path":  "F:\\cgmd\\models\\ComfyUI\\models\\checkpoints\\sd_xl_base_1.0.safetensors",
+                                                     "bytes":  6938078334,
+                                                     "missing_bytes":  null,
+                                                     "errors":  [
+
+                                                                ]
+                                                 }
+                                             ],
+                                   "ok":  true,
+                                   "deferred":  [
+
+                                                ],
+                                   "ready":  [
+                                                 "repo",
+                                                 "deps",
+                                                 "models-config",
+                                                 "upscaler",
+                                                 "sdxl"
+                                             ],
+                                   "summary":  "install: 5/5 step(s) ready",
+                                   "stages":  [
+                                                  {
+                                                      "schema":  "cgmd.comfy.v1",
+                                                      "action":  "install",
+                                                      "apps":  "F:\\apps\\ComfyUI",
+                                                      "items":  [
+                                                                    {
+                                                                        "name":  "repo",
+                                                                        "status":  "present",
+                                                                        "path":  "F:\\apps\\ComfyUI\\repo"
+                                                                    },
+                                                                    {
+                                                                        "name":  "deps",
+                                                                        "status":  "present",
+                                                                        "path":  "F:\\apps\\ComfyUI\\repo\\.cgmd-deps-ok"
+                                                                    },
+                                                                    {
+                                                                        "name":  "models-config",
+                                                                        "status":  "present",
+                                                                        "path":  "F:\\apps\\ComfyUI\\repo\\extra_model_paths.yaml",
+                                                                        "checkpoints":  [
+                                                                                            "v1-5-pruned-emaonly.safetensors"
+                                                                                        ]
+                                                                    },
+                                                                    {
+                                                                        "name":  "upscaler",
+                                                                        "status":  "present",
+                                                                        "path":  "F:\\cgmd\\models\\ComfyUI\\models\\upscale_models\\4x-UltraSharp.pth",
+                                                                        "bytes":  66961958,
+                                                                        "missing_bytes":  null,
+                                                                        "errors":  [
+
+                                                                                   ]
+                                                                    },
+                                                                    {
+                                                                        "name":  "sdxl",
+                                                                        "status":  "present",
+                                                                        "path":  "F:\\cgmd\\models\\ComfyUI\\models\\checkpoints\\sd_xl_base_1.0.safetensors",
+                                                                        "bytes":  6938078334,
+                                                                        "missing_bytes":  null,
+                                                                        "errors":  [
+
+                                                                                   ]
+                                                                    }
+                                                                ],
+                                                      "ok":  true,
+                                                      "deferred":  [
+
+                                                                   ],
+                                                      "ready":  [
+                                                                    "repo",
+                                                                    "deps",
+                                                                    "models-config",
+                                                                    "upscaler",
+                                                                    "sdxl"
+                                                                ],
+                                                      "summary":  "install: 5/5 step(s) ready"
+                                                  }
+                                              ]
+                               }
+               },
+    "logs_tail":  [
+                      "CGMD_EXIT_CODE=0 "
+                  ],
+    "note":  "comfy: pull SDXL 6.9GB + 4x-UltraSharp for 4K wallpapers",
+    "requested_by":  "user",
+    "peer":  "hukeying85-ux/0fuye#arena/7ed6241a-0fuye",
+    "worker":  "DESKTOP-IEUDGS5",
+    "started_at":  "2026-12-03T09:18:40+08:00",
+    "finished_at":  "2026-12-03T09:46:24+08:00",
+    "seconds":  1664.4
+}
