@@ -642,7 +642,7 @@ def test_embed_carries_a_4k_png_in_slices_from_the_runs_root(tmp_path):
     assert first["sha256"] == hashlib.sha256(raw).hexdigest()
 
 
-@pytest.mark.parametrize("suffix", [".exe", ".mp4", ""])
+@pytest.mark.parametrize("suffix", [".exe", ".txt", ".webm", ""])
 def test_embed_refuses_anything_that_is_not_an_image(tmp_path, suffix):
     runs = tmp_path / "runs"
     runs.mkdir()
@@ -913,3 +913,15 @@ def test_render_video_refuses_a_clip_that_is_not_there(monkeypatch, tmp_path):
         comfy.render_video(tmp_path / "nope.mp4", tmp_path, tmp_path)
     assert "does not exist" in str(caught.value)
 
+
+
+def test_embed_can_carry_a_clip_as_well_as_a_still(tmp_path):
+    """Measured: the 4K clip came back "invalid image path" five times because the
+    embed action only knew pictures, and the clip was the thing that needed carrying."""
+    runs = tmp_path / "runs"
+    runs.mkdir()
+    clip = runs / "frames-4k.mp4"
+    clip.write_bytes(b"mp4" * 100)
+    part = comfy.embed(clip, runs, chunk=100)
+    assert part["ok"] is True and part["bytes"] == 300
+    assert ".mp4" in comfy.EMBED_SUFFIXES

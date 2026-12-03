@@ -1397,7 +1397,7 @@ function Invoke-JobComfy {
     }
     if ($action -eq 'embed') {
         $wanted = [string](Get-Property $JobArgs 'file' '')
-        if ($wanted -notmatch '^[A-Za-z]:\\[A-Za-z0-9_ .\\-]*\.(png|jpg|jpeg)$') {
+        if ($wanted -notmatch '^[A-Za-z]:\\[A-Za-z0-9_ .\\-]*\.(png|jpg|jpeg|mp4)$') {
             return [ordered]@{ status = 'unsupported'; summary = ('comfy: invalid image path ' + $wanted) }
         }
         $offset = [int](Get-Property $JobArgs 'offset' 0)

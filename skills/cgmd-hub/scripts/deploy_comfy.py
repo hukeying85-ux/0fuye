@@ -746,15 +746,15 @@ def render_video(source: Path, outdir: Path, work: Path, crop: str = "",
                        % (len(frames), width, height, size, time.time() - started)}
 
 
-EMBED_SUFFIXES = (".png", ".jpg", ".jpeg")
+EMBED_SUFFIXES = (".png", ".jpg", ".jpeg", ".mp4")
 
 
 def embed(file: Path, runs_root: Path, max_bytes: int = 20_000_000,
           offset: int = 0, chunk: int = 4_000_000) -> Dict[str, Any]:
     """Carry a finished image back through the receipt, in slices.
 
-    A 4K png is about 10 MB, and base64 turns that into 14 MB of JSON - past the
-    size each mailbox push can survive.  So this returns one slice at a time,
+    A 4K png is about 10 MB and a 6-second 4K clip about 17 MB, and base64 turns
+    those into more JSON than one mailbox push can survive.  So this returns one slice at a time,
     plus the length, the sha256 of the whole file and whether that slice is the
     last one, and only ever from under the runs root.
     """
