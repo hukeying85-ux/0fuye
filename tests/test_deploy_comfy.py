@@ -829,7 +829,7 @@ def test_a_repository_relative_reference_path_is_accepted():
     guard allowed backslashes but not the forward slash a repo path is written with."""
     import re
     worker = (SCRIPTS.parent / "runner" / "Invoke-CgmdMailbox.ps1").read_text(encoding="utf-8")
-    assert "$wanted = $wanted -replace '/', '\\\\'" in worker
+    assert "$wanted = $wanted -replace '/', '\'" in worker
     guard = re.compile(r"^[A-Za-z0-9_ .\\/-]+$")
     assert guard.match("media/refs/ref-bear-panda-6s.mp4")
     # the character class alone would let a climb through, so the worker refuses
