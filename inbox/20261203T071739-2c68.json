@@ -1,0 +1,18 @@
+{
+  "args": {
+    "action": "scene",
+    "count": 3,
+    "negative": "blurry, low quality, watermark, text, photo, 3d render, deformed, extra limbs, extra faces, duplicate",
+    "prompt": "two cute chibi bears, a round brown bear and a small white panda with a black bow tie, lying on a picnic blanket under a starry sky with fireflies, paper lantern glowing, warm healing mood, gentle night breeze, flat vector cartoon style, soft pastel colours, clean line art, highly detailed, wide 16:9 desktop wallpaper, calm empty space on the left",
+    "seed": 950517,
+    "steps": 30
+  },
+  "created_at": "2026-12-03T07:17:39+00:00",
+  "from": "user",
+  "host": "e2b.local",
+  "id": "20261203T071739-2c68",
+  "kind": "comfy",
+  "note": "scene C: starry picnic",
+  "schema": "cgmd.mailbox.request.v1",
+  "timeout_s": 1800
+}
