@@ -1421,10 +1421,10 @@ function Invoke-JobDrama {
     # numbers come from a whitelist.
     param($JobArgs)
     $action = [string](Get-Property $JobArgs 'action' 'auto')
-    $known = @('auto', 'survey', 'install', 'render')
+    $known = @('auto', 'survey', 'install', 'render', 'embed')
     if ($known -notcontains $action) {
         return [ordered]@{ status = 'unsupported'
-                           summary = ('drama: unknown action "' + $action + '" (auto|survey|install|render)') }
+                           summary = ('drama: unknown action "' + $action + '" (auto|survey|install|render|embed)') }
     }
     $scriptFile = Join-Path (Join-Path $RepoPath 'skills\cgmd-hub\scripts') 'render_drama.py'
     if (-not (Test-Path -LiteralPath $scriptFile)) {
@@ -1469,6 +1469,13 @@ function Invoke-JobDrama {
     $line += ' --outdir ' + $quote + (Join-Path $rundir 'drama') + $quote
     $line += ' --steps ' + [string]$steps + ' --seed ' + [string]$seed
     $line += ' --deadline-seconds ' + [string]$soft
+    if ($action -eq 'embed') {
+        $wanted = [string](Get-Property $JobArgs 'file' '')
+        if ($wanted -notmatch '^[A-Za-z]:\\[A-Za-z0-9_ .\\-]*\.mp4$') {
+            return [ordered]@{ status = 'unsupported'; summary = ('drama: invalid mp4 path ' + $wanted) }
+        }
+        $line += ' --file ' + $quote + $wanted + $quote
+    }
     $line += ' --out ' + $quote + $receiptFile + $quote + ' --quiet'
     $step = Invoke-ComicStep -Name ('drama-' + $action) -CommandLine $line -Log $logFile -Limit $limit -ReceiptFile $receiptFile -WorkingDirectory $rundir
     $watch.Stop()

@@ -400,6 +400,32 @@ def render(apps: Path, work: Path, outdir: Path, models_root: Path, seed: int = 
     return clip
 
 
+def embed(file: Path, runs_root: Path, max_bytes: int = 12_000_000) -> Dict[str, Any]:
+    """Hand a clip that is already on disk back through the receipt.
+
+    A 3.8 MB mp4 is too big to carry inside the render receipt without making
+    every mailbox commit heavy, so the render leaves it on F: and this action
+    fetches one named file - and only from under the runs root, and only .mp4 -
+    when the size justifies it.
+    """
+    resolved = file.resolve()
+    root = runs_root.resolve()
+    if root not in resolved.parents:
+        raise DramaError("refusing %s: outside %s" % (resolved, root))
+    if resolved.suffix.lower() != ".mp4":
+        raise DramaError("refusing %s: not an mp4" % resolved.name)
+    if not resolved.exists():
+        raise DramaError("%s does not exist" % resolved)
+    raw = resolved.read_bytes()
+    if len(raw) > max_bytes:
+        raise DramaError("the clip is %d bytes, over the %d byte cap"
+                         % (len(raw), max_bytes))
+    return {"action": "embed", "ok": True, "path": str(resolved), "bytes": len(raw),
+            "sha256": hashlib.sha256(raw).hexdigest(),
+            "mp4_base64": base64.b64encode(raw).decode("ascii"),
+            "summary": "embed: %s, %d bytes" % (resolved.name, len(raw))}
+
+
 # ---------------------------------------------------------------------------
 # actions
 # ---------------------------------------------------------------------------
@@ -432,7 +458,10 @@ def summarise(receipt: Dict[str, Any]) -> str:
 def main(argv: Optional[List[str]] = None) -> int:
     parser = argparse.ArgumentParser(description="render the campus drama test clip")
     parser.add_argument("--action", default="auto",
-                        choices=["auto", "survey", "install", "render"])
+                        choices=["auto", "survey", "install", "render", "embed"])
+    parser.add_argument("--file", default="", help="the mp4 an embed action fetches")
+    parser.add_argument("--runs", default="F:/cgmd/runs")
+    parser.add_argument("--max-bytes", type=int, default=12_000_000)
     parser.add_argument("--apps", default="F:/apps/ComfyUI")
     parser.add_argument("--work", default="F:/cgmd/comfy")
     parser.add_argument("--models", default="F:/cgmd/models/ComfyUI/models")
@@ -472,6 +501,12 @@ def main(argv: Optional[List[str]] = None) -> int:
         elif args.action == "render":
             receipt = dict(render(apps, work, outdir, models_root, seed=args.seed,
                                   steps=args.steps, deadline=deadline, log=log),
+                           stages=receipt["stages"])
+        elif args.action == "embed":
+            if not args.file:
+                raise DramaError("embed needs --file")
+            receipt = dict(embed(Path(args.file), Path(args.runs),
+                                 max_bytes=max(1, min(12_000_000, args.max_bytes))),
                            stages=receipt["stages"])
     except Exception as exc:                            # noqa: BLE001 - any crash
         error = str(exc) if isinstance(exc, DramaError) \

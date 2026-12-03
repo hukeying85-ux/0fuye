@@ -293,6 +293,50 @@ def test_without_a_voice_the_clip_still_renders_and_says_so(monkeypatch, tmp_pat
     assert clip["with_audio"] is False
 
 
+# ---------------------------------------------------------------------------
+# fetching a clip that is already on disk
+# ---------------------------------------------------------------------------
+def test_embed_reads_one_mp4_from_under_the_runs_root(tmp_path):
+    runs = tmp_path / "runs"
+    clip = runs / "drama-1" / "campus-drama.mp4"
+    clip.parent.mkdir(parents=True)
+    clip.write_bytes(b"\x00\x00\x00\x18ftypmp42" + b"1" * 5000)
+    got = drama.embed(clip, runs)
+    assert got["ok"] is True and got["bytes"] == 5012
+    assert len(got["mp4_base64"]) > 100
+    assert got["sha256"]
+
+
+def test_embed_refuses_a_path_outside_the_runs_root(tmp_path):
+    outside = tmp_path / "elsewhere.mp4"
+    outside.write_bytes(b"x")
+    runs = tmp_path / "runs"
+    runs.mkdir()
+    with pytest.raises(drama.DramaError) as caught:
+        drama.embed(outside, runs)
+    assert "outside" in str(caught.value)
+
+
+def test_embed_refuses_anything_that_is_not_an_mp4(tmp_path):
+    runs = tmp_path / "runs"
+    runs.mkdir()
+    sneaky = runs / "notes.txt"
+    sneaky.write_text("hello", encoding="utf-8")
+    with pytest.raises(drama.DramaError) as caught:
+        drama.embed(sneaky, runs)
+    assert "not an mp4" in str(caught.value)
+
+
+def test_embed_will_not_carry_a_file_past_the_cap(tmp_path):
+    runs = tmp_path / "runs"
+    runs.mkdir()
+    big = runs / "big.mp4"
+    big.write_bytes(b"0" * 2048)
+    with pytest.raises(drama.DramaError) as caught:
+        drama.embed(big, runs, max_bytes=1024)
+    assert "over the 1024 byte cap" in str(caught.value)
+
+
 def test_a_crash_still_writes_the_stages_that_ran(monkeypatch, tmp_path):
     monkeypatch.setattr(drama, "survey", lambda apps, work, models_root: {
         "action": "survey", "ok": True, "summary": "survey ok"})

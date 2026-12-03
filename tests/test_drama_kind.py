@@ -29,7 +29,9 @@ def test_the_switch_table_has_a_drama_arm(worker_source):
 def test_the_only_program_it_can_start_is_the_shipped_script(body):
     assert "render_drama.py" in body
     assert "Invoke-Expression" not in body
-    assert "$known = @('auto', 'survey', 'install', 'render')" in body
+    assert "$known = @('auto', 'survey', 'install', 'render', 'embed')" in body
+    assert "drama: invalid mp4 path" in body
+    assert ".mp4$" in body
     assert "Get-ComicPython" in body
 
 
