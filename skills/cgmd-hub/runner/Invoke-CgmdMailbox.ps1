@@ -1380,19 +1380,9 @@ function Invoke-JobComfy {
     $line += ' --outdir ' + $quote + (Join-Path $rundir 'preview') + $quote
     if ($negative) { $line += ' --negative ' + $quote + $negative + $quote }
     if ($action -eq 'video4k') {
+        # an absolute path only: the clip has to already live on this machine,
+        # and nothing here resolves a path on the caller's behalf
         $wanted = [string](Get-Property $JobArgs 'file' '')
-        if ($wanted -and -not ($wanted -match '^[A-Za-z]:\\')) {
-            # a relative path is resolved inside the repository, never elsewhere,
-            # and it may not climb out of it with ..
-            if ($wanted -match '\.\.') {
-                return [ordered]@{ status = 'unsupported'; summary = 'comfy: relative path may not climb out' }
-            }
-            $wanted = $wanted -replace '/', '\'
-            if ($wanted -notmatch '^[A-Za-z0-9_ .\\-]+$') {
-                return [ordered]@{ status = 'unsupported'; summary = ('comfy: invalid relative path ' + $wanted) }
-            }
-            $wanted = Join-Path $RepoPath $wanted
-        }
         if ($wanted -notmatch '^[A-Za-z]:\\[A-Za-z0-9_ .\\-]*\.mp4$') {
             return [ordered]@{ status = 'unsupported'; summary = ('comfy: invalid video path ' + $wanted) }
         }

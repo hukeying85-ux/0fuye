@@ -824,15 +824,14 @@ def test_the_worker_and_the_parser_agree_on_which_actions_exist():
     assert parser_choices == worker_choices
 
 
-def test_a_repository_relative_reference_path_is_accepted():
-    """Measured: media/refs/clip.mp4 came back as "invalid relative path" - the
-    guard allowed backslashes but not the forward slash a repo path is written with."""
-    import re
+def test_the_worker_takes_only_an_absolute_clip_path_and_a_strict_crop():
+    """Measured: a repository-relative path cost three round trips and still
+    produced media\\refs\\clip.mp4.  The worker now refuses anything but an
+    absolute Windows path, so the caller says exactly which file it means."""
     worker = (SCRIPTS.parent / "runner" / "Invoke-CgmdMailbox.ps1").read_text(encoding="utf-8")
-    assert "$wanted = $wanted -replace '/', '\'" in worker
-    guard = re.compile(r"^[A-Za-z0-9_ .\\/-]+$")
-    assert guard.match("media/refs/ref-bear-panda-6s.mp4")
-    # the character class alone would let a climb through, so the worker refuses
-    # ".." before it looks at the characters at all
-    assert "comfy: relative path may not climb out" in worker
-    assert re.search(r"if \(\$wanted -match '\\\.\\\.'\)", worker)
+    arm = worker[worker.index("if ($action -eq 'video4k')"):]
+    arm = arm[:arm.index("if ($action -eq 'embed')")]
+    assert "comfy: invalid video path" in arm
+    assert "comfy: crop must be W:H:X:Y" in arm
+    assert "Join-Path" not in arm
+    assert "relative" not in arm
