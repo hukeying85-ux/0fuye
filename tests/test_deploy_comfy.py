@@ -615,6 +615,63 @@ def test_a_rejected_graph_keeps_comfys_node_errors(monkeypatch):
     assert "bad model_name" in str(caught.value)
 
 
+def test_the_wallpaper_stage_restarts_a_server_that_predates_the_model_paths(
+        monkeypatch, tmp_path):
+    """Measured: the yaml was fixed but the running server still refused the
+    upscaler - model paths are read once, at startup."""
+    apps = tmp_path / "apps"
+    models_root = tmp_path / "models"
+    (models_root / "checkpoints").mkdir(parents=True)
+    (models_root / "checkpoints" / comfy.SDXL_NAME).write_bytes(b"x")
+    (models_root / "upscale_models").mkdir(parents=True)
+    (models_root / "upscale_models" / comfy.UPSCALER_NAME).write_bytes(b"u")
+    monkeypatch.setattr(comfy, "ensure_wallpaper_models", lambda *a, **k: [
+        {"name": "upscaler", "status": "present"}, {"name": "sdxl", "status": "present"}])
+    calls = {"visible": 0}
+
+    def fake_visible(folder):
+        calls["visible"] += 1
+        return ["4x_foolhardy.pth"] if calls["visible"] == 1 else [comfy.UPSCALER_NAME]
+
+    monkeypatch.setattr(comfy, "visible_models", fake_visible)
+    restarted = {}
+    monkeypatch.setattr(comfy, "restart",
+                        lambda apps, work, **kw: restarted.update(called=True) or {
+                            "status": "downloaded", "version": "0.47.0"})
+    monkeypatch.setattr(comfy, "render_wallpaper", lambda *a, **k: {"action": "wallpaper",
+                                                                  "ok": True,
+                                                                  "summary": "done"})
+    args = type("Args", (), {"outdir": "", "prompt": "lake", "negative": "",
+                             "seed": 1, "steps": 28})()
+    receipt = comfy._wallpaper_stage(apps, args, models_root, tmp_path / "work", None)
+    assert restarted.get("called") is True
+    assert receipt["ok"] is True
+    assert (apps / "repo" / "extra_model_paths.yaml").exists()
+
+
+def test_an_unasked_server_is_not_mistaken_for_an_empty_one(monkeypatch, tmp_path):
+    models_root = tmp_path / "models"
+    (models_root / "checkpoints").mkdir(parents=True)
+    (models_root / "checkpoints" / comfy.SDXL_NAME).write_bytes(b"x")
+    (models_root / "upscale_models").mkdir(parents=True)
+    (models_root / "upscale_models" / comfy.UPSCALER_NAME).write_bytes(b"u")
+    monkeypatch.setattr(comfy, "probe", lambda *a, **k: {"is_comfy": True})
+    monkeypatch.setattr(comfy, "visible_models", lambda folder: None)   # cannot ask
+
+    def fake_json(path, payload=None, timeout=30):
+        if path == "/prompt":
+            return {"prompt_id": "w2"}
+        return {"w2": {"outputs": {"10": {"images": [
+            {"filename": "wall_00001_.png", "subfolder": "", "type": "output"}]}}}}
+
+    monkeypatch.setattr(comfy, "http_json", fake_json)
+    monkeypatch.setattr(comfy, "http_bytes", lambda query, timeout=180: b"\x89PNG")
+    monkeypatch.setattr(comfy.time, "sleep", lambda s: None)
+    # None means the question never landed; it must not be read as "nothing there"
+    receipt = comfy.render_wallpaper("x", models_root, tmp_path / "out", tmp_path / "work")
+    assert receipt["ok"] is True
+
+
 def test_restart_replaces_the_process_that_holds_the_port(monkeypatch, tmp_path):
     apps = tmp_path / "apps"
     _repo(apps, deps=True)

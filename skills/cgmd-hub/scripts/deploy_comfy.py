@@ -419,6 +419,7 @@ def write_model_paths(repo: Path, models_root: Path, log=None) -> Dict[str, Any]
             "    embeddings: embeddings\n"
             "    animatediff_models: animatediff_models\n"
             % models_root.as_posix())
+    config.parent.mkdir(parents=True, exist_ok=True)
     previous = config.read_text(encoding="utf-8") if config.exists() else ""
     if previous != text:
         config.write_text(text, encoding="utf-8")
@@ -527,19 +528,24 @@ def ensure_wallpaper_models(models_root: Path, work: Path, log=None,
     return items
 
 
-def visible_models(folder: str) -> List[str]:
-    """What the *running* server can see - folder paths are read at startup."""
+def visible_models(folder: str) -> Optional[List[str]]:
+    """What the *running* server can see, or None when it cannot be asked.
+
+    None and [] are different answers: an empty list means the server looked and
+    found nothing, None means the question never landed.
+    """
     try:
         info = http_json("/object_info/UpscaleModelLoader")
     except (ComfyError, urllib.error.URLError, OSError, ValueError):
-        return []
+        return None
     node = (info or {}).get("UpscaleModelLoader") or {}
     options = (((node.get("input") or {}).get("required") or {}).get("model_name") or [[]])
     names = options[0] if options and isinstance(options[0], list) else []
     return [str(name) for name in names]
 
 
-def restart(apps: Path, work: Path, log=None, wait: int = 240) -> Dict[str, Any]:
+def restart(apps: Path, work: Path, log=None, wait: int = 240,
+            models_root: Optional[Path] = None) -> Dict[str, Any]:
     """Stop the server this script started, then start it again.
 
     ComfyUI reads extra_model_paths.yaml once, at startup, so a folder added to
@@ -547,6 +553,10 @@ def restart(apps: Path, work: Path, log=None, wait: int = 240) -> Dict[str, Any]
     stop is `taskkill /PID`, which is the one place this script is allowed to run
     a program other than git, pip and the server itself.
     """
+    if models_root is not None:
+        # the yaml is read at startup only, so it has to be current *before* the
+        # replacement starts, otherwise the restart changes nothing
+        write_model_paths(apps / "repo", models_root, log=log)
     state = load_state(work)
     pid = int(state.get("pid") or 0)
     killed = None
@@ -587,7 +597,7 @@ def render_wallpaper(prompt: str, models_root: Path, outdir: Path, work: Path,
     if not upscaler.exists():
         raise ComfyError("the 4x upscaler is missing (run the install action first)")
     seen = visible_models("upscale_models")
-    if seen and UPSCALER_NAME not in seen:
+    if seen is not None and UPSCALER_NAME not in seen:
         raise ComfyError("the server cannot see %s; it reads extra_model_paths.yaml at "
                          "startup, so run the restart action" % UPSCALER_NAME)
     if not ckpt:
@@ -844,7 +854,7 @@ def main(argv: Optional[List[str]] = None) -> int:
         elif args.action == "start":
             receipt = dict(start(apps, work, log=log), stages=receipt["stages"])
         elif args.action == "restart":
-            item = restart(apps, work, log=log)
+            item = restart(apps, work, log=log, models_root=models_root)
             ok = item["status"] in ("present", "downloaded")
             receipt = {"schema": SCHEMA, "action": "restart", "ok": ok, "items": [item],
                        "port": PORT,
@@ -881,12 +891,20 @@ def main(argv: Optional[List[str]] = None) -> int:
 
 def _wallpaper_stage(apps: Path, args, models_root: Path, work: Path, log) -> Dict[str, Any]:
     outdir = Path(args.outdir) if args.outdir else apps / "preview"
+    # writing the yaml every time is free and means a folder added to the weights
+    # root cannot be forgotten just because the server was started before it
+    write_model_paths(apps / "repo", models_root, log=log)
     items = ensure_wallpaper_models(models_root, work, log=log)
     stuck = [item["name"] for item in items if item["status"] != "present"]
     if stuck:
         return {"schema": SCHEMA, "action": "wallpaper", "ok": False, "items": items,
                 "error": "models not ready: " + ", ".join(stuck),
                 "summary": "wallpaper: waiting for " + ", ".join(stuck)}
+    seen = visible_models("upscale_models")
+    if seen is not None and UPSCALER_NAME not in seen:
+        if log:
+            log("the server was started before the model paths changed; restarting it")
+        restart(apps, work, log=log, models_root=models_root)
     prompt = args.prompt if "wallpaper" in args.prompt.lower() else (
         args.prompt + ", 4k wallpaper, ultra detailed, cinematic composition, "
         "wide 16:9 framing")
