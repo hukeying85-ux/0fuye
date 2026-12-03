@@ -1,6 +1,6 @@
 {
     "schema":  "cgmd.mailbox.worker.v1",
-    "generated_at":  "2026-12-03T21:47:17+08:00",
+    "generated_at":  "2026-12-03T21:49:07+08:00",
     "host":  "DESKTOP-IEUDGS5",
     "ref":  "hub/mailbox",
     "state":  "ran",
@@ -169,9 +169,6 @@
                      "selftest-20261203T132355":  1
                  },
     "log_tail":  [
-                     "2026-12-03 21:02:55 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-03 21:03:59 [INFO] job kind=deskfix",
-                     "2026-12-03 21:05:06 [WARN] panel did not come back on 18765 within 30 s",
                      "2026-12-03 21:05:14 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261203T124040-e076 (deskfix) -\u003e fail: panel DOWN | boot task trigger 1 | launched False | branch arena/7a7d9004-0fuye",
                      "2026-12-03 21:05:55 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-03 21:06:57 [INFO] job kind=deskfix",
@@ -228,7 +225,10 @@
                      "2026-12-03 21:44:55 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-03 21:45:57 [INFO] job kind=deskfix",
                      "2026-12-03 21:47:04 [WARN] panel did not come back on 18765 within 30 s",
-                     "2026-12-03 21:47:12 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261203T132037-157e (deskfix) -\u003e fail: panel DOWN | boot task trigger 1 | launched False | branch arena/7a7d9004-0fuye"
+                     "2026-12-03 21:47:12 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261203T132037-157e (deskfix) -\u003e fail: panel DOWN | boot task trigger 1 | launched False | branch arena/7a7d9004-0fuye",
+                     "2026-12-03 21:47:56 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-03 21:48:58 [INFO] job kind=comic",
+                     "2026-12-03 21:49:03 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261203T132325-c67f (comic) -\u003e ok: comic auto -\u003e ok: models-survey exit 0; comic-deploy exit 0; models-install exit 0; models-verify exit 0"
                  ],
     "call_tail":  [
 
@@ -277,13 +277,20 @@
               ],
     "processed":  [
                       {
-                          "id":  "20261203T132037-157e",
-                          "kind":  "deskfix",
-                          "status":  "fail",
-                          "summary":  "panel DOWN | boot task trigger 1 | launched False | branch arena/7a7d9004-0fuye"
+                          "id":  "20261203T132325-c67f",
+                          "kind":  "comic",
+                          "status":  "ok",
+                          "summary":  "comic auto -\u003e ok: models-survey exit 0; comic-deploy exit 0; models-install exit 0; models-verify exit 0"
                       }
                   ],
     "recent":  [
+                   {
+                       "id":  "20261203T132325-c67f",
+                       "kind":  "comic",
+                       "status":  "ok",
+                       "summary":  "comic auto -\u003e ok: models-survey exit 0; comic-deploy exit 0; models-install exit 0; models-verify exit 0",
+                       "finished_at":  "2026-12-03T21:49:03+08:00"
+                   },
                    {
                        "id":  "20261203T132037-157e",
                        "kind":  "deskfix",
@@ -416,13 +423,6 @@
                        "status":  "fail",
                        "summary":  "panel DOWN | boot task trigger 1 | launched False | branch arena/7a7d9004-0fuye",
                        "finished_at":  "2026-12-03T20:54:12+08:00"
-                   },
-                   {
-                       "id":  "20261203T122838-747a",
-                       "kind":  "deskfix",
-                       "status":  "fail",
-                       "summary":  "panel DOWN | boot task trigger 1 | launched False | branch arena/7a7d9004-0fuye",
-                       "finished_at":  "2026-12-03T20:51:13+08:00"
                    }
                ]
 }
