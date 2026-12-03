@@ -1,0 +1,13 @@
+{
+  "args": {
+    "action": "restart"
+  },
+  "created_at": "2026-12-03T01:52:09+00:00",
+  "from": "user",
+  "host": "e2b.local",
+  "id": "20261203T015209-8608",
+  "kind": "comfy",
+  "note": "comfy: pick up the new model paths",
+  "schema": "cgmd.mailbox.request.v1",
+  "timeout_s": 900
+}
