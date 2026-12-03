@@ -1,0 +1,244 @@
+"""The desk-side half of the self-heal chain, audited without Windows.
+
+There is no PowerShell in CI and no workstation to poke, so what is tested here
+is the contract between the three pieces that have to agree for the desk to
+repair itself:
+
+* ``Invoke-CgmdWatchdog.ps1`` - the repair brain (poll task, watchdog task,
+  sleep settings, panel, stale locks) and the only reader/writer of the two
+  channel files;
+* ``Invoke-CgmdPoll.ps1`` - must read ``results/status/desk_heal_request.json``
+  *before* it calls the mailbox worker, because a wedged worker is one of the
+  things this exists to survive;
+* ``core/desk_watchdog.py`` + ``.github/workflows/desk-watchdog.yml`` - the
+  off-machine half, which writes that file from a repository token.
+
+A schema string that drifts between the Python and the PowerShell side would
+mean the request is dropped silently, so the names are asserted on both sides.
+"""
+
+from __future__ import annotations
+
+import os
+import re
+
+import pytest
+
+yaml = pytest.importorskip("yaml")
+
+REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+RUNNER = os.path.join(REPO_ROOT, "skills", "cgmd-hub", "runner")
+WATCHDOG = os.path.join(RUNNER, "Invoke-CgmdWatchdog.ps1")
+VBS = os.path.join(RUNNER, "CgmdWatchdog.vbs")
+REGISTRAR = os.path.join(RUNNER, "Register-CgmdWatchdogTask.ps1")
+POLL = os.path.join(RUNNER, "Invoke-CgmdPoll.ps1")
+MAILBOX = os.path.join(RUNNER, "Invoke-CgmdMailbox.ps1")
+BOOTSTRAP = os.path.join(REPO_ROOT, "skills", "cgmd-hub", "bootstrap_desktop.ps1")
+WORKFLOW = os.path.join(REPO_ROOT, ".github", "workflows", "desk-watchdog.yml")
+PYTHON_SIDE = os.path.join(REPO_ROOT, "core", "desk_watchdog.py")
+
+HEAL_REQUEST = "results/status/desk_heal_request.json"
+HEAL_ACK = "results/status/desk_heal_ack.json"
+SELFHEAL_REPORT = "results/status/desk_selfheal.json"
+
+
+def _read(path):
+    with open(path, encoding="utf-8") as handle:
+        return handle.read()
+
+
+@pytest.fixture(scope="module")
+def watchdog_source():
+    return _read(WATCHDOG)
+
+
+@pytest.fixture(scope="module")
+def poll_source():
+    return _read(POLL)
+
+
+def test_the_repair_brain_exists_and_is_pure_ascii():
+    """Windows PowerShell 5.1 on a GBK code page must parse it (repo-wide rule)."""
+    assert os.path.exists(WATCHDOG)
+    raw = open(WATCHDOG, "rb").read()
+    raw.decode("ascii")                      # raises on the first non-ASCII byte
+
+
+def test_it_owns_the_two_channel_files_and_the_same_schema_names_as_python():
+    source = _read(WATCHDOG)
+    python_side = _read(PYTHON_SIDE)
+    for token in ("cgmd.desk.heal.v1", "cgmd.desk.healack.v1", "cgmd.desk.selfheal.v1"):
+        assert token in source, token
+    assert "desk_heal_request.json" in source
+    assert "desk_heal_ack.json" in source
+    assert SELFHEAL_REPORT.split("/")[-1] in source
+    # the off-machine writer and the on-desk reader must agree on the paths
+    assert HEAL_REQUEST in python_side
+    assert HEAL_ACK in python_side
+    assert "cgmd.desk.heal.v1" in python_side
+    assert "cgmd.desk.healack.v1" in python_side
+
+
+def test_it_repairs_everything_that_makes_a_healthy_desk_look_dead(watchdog_source):
+    for needle in ("CGMD-Hub-Poll", "CGMD-Hub-Watchdog", "Register-CgmdHubTask.ps1",
+                   "Register-CgmdWatchdogTask.ps1", "poll.lock", "poll.pid",
+                   "standby-timeout-ac", "hibernate-timeout-ac", "18765",
+                   "arena-desk-panel", "launch_panel.ps1"):
+        assert needle in watchdog_source, needle
+
+
+def test_a_sleeping_machine_is_treated_as_a_failure_not_as_normal(watchdog_source):
+    """A desktop that sleeps is a desktop that stops answering, and nothing off
+    the machine can boot it - so the power plan is repaired, not merely read."""
+    assert "powercfg.exe /change" in watchdog_source
+    for target in ("standby-timeout-ac", "hibernate-timeout-ac"):
+        assert target in watchdog_source, target
+    assert "' 0'" in watchdog_source            # ... and set to never, not merely read
+    assert "WakeToRun" in _read(REGISTRAR)
+
+
+def test_every_check_is_recorded_and_failures_are_not_fatal(watchdog_source):
+    assert "function Add-Check" in watchdog_source
+    assert "$ErrorActionPreference = 'Continue'" in watchdog_source
+    # exit codes: 0 healthy, 6 repaired, 7 still broken, 9 crashed
+    for code in ("exit $exitCode", "$exitCode = 7", "$exitCode = 6", "exit 9"):
+        assert code in watchdog_source
+
+
+def test_it_never_asks_a_human_for_anything(watchdog_source):
+    for forbidden in ("Read-Host", "pause", "Out-GridView", "$Host.UI.PromptForChoice"):
+        assert forbidden not in watchdog_source
+
+
+# ---------------------------------------------------------------------------
+# the silent entry point and the task that starts it
+# ---------------------------------------------------------------------------
+def test_the_vbs_entry_point_is_hidden_and_points_at_the_watchdog():
+    source = _read(VBS)
+    source.encode("ascii")
+    assert "Invoke-CgmdWatchdog.ps1" in source
+    assert "CGMDHub.exe" in source
+    # 0 = hidden window, False = do not wait: the same shape as CgmdPoll.vbs
+    assert re.search(r"shell\.Run cmd, 0, False", source)
+
+
+def test_the_registrar_repeats_forever_and_survives_a_reboot():
+    source = _read(REGISTRAR)
+    source.encode("ascii")
+    assert "$TaskName = 'CGMD-Hub-Watchdog'" in source
+    assert "$IntervalSeconds = 300" in source
+    assert "-RepetitionInterval" in source
+    assert "-RepetitionDuration (New-TimeSpan -Days 3650)" in source
+    assert "New-ScheduledTaskTrigger -AtLogOn" in source
+    assert "-StartWhenAvailable" in source
+    assert "-MultipleInstances Ignore" in source
+    assert "$settings.WakeToRun = $true" in source
+    # the action must stay windowless: wscript.exe (GUI) or the winexe wrapper
+    assert "wscript.exe" in source or "$WscriptPath" in source
+    assert "Register-ScheduledTask -TaskName $TaskName -Action $action -Trigger $triggers" in source
+
+
+# ---------------------------------------------------------------------------
+# the poll loop has to honour a heal request before the mailbox worker
+# ---------------------------------------------------------------------------
+def test_the_poll_loop_answers_a_heal_request(poll_source):
+    assert "function Invoke-SelfHeal" in poll_source
+    assert HEAL_REQUEST.split("/")[-1] in poll_source
+    assert "Invoke-CgmdWatchdog.ps1" in poll_source
+    assert "-HealRequestPath" in poll_source and "-AckPath" in poll_source
+
+
+def test_the_self_heal_step_runs_before_the_mailbox_worker(poll_source):
+    """Ordering is the whole point: a wedged worker must not hide a repair."""
+    heal_at = poll_source.index("Invoke-SelfHeal -Repo")
+    mailbox_at = poll_source.index("Invoke-MailboxOnce -Repo")
+    assert heal_at < mailbox_at
+
+
+def test_the_poll_loop_throttles_its_own_watchdog_calls(poll_source):
+    """-FromPoll every cycle would double the work; every N minutes is enough."""
+    assert "watchdog_interval_minutes" in poll_source
+    assert "-FromPoll" in poll_source
+
+
+def test_the_bootstrap_installs_the_watchdog_task():
+    source = _read(BOOTSTRAP)
+    assert "Register-CgmdWatchdogTask.ps1" in source
+    assert "CGMD-Hub-Watchdog" in source
+
+
+# ---------------------------------------------------------------------------
+# deskfix: one queued job has to repair the whole machine
+# ---------------------------------------------------------------------------
+def test_deskfix_runs_the_full_self_heal_pass():
+    source = _read(MAILBOX)
+    assert "Invoke-CgmdWatchdog.ps1" in source
+    body = source[source.index("function Invoke-JobDeskfix"):]
+    assert "-Force" in body[:body.index("function Invoke-JobShell")]
+    assert "selfheal" in body[:body.index("function Invoke-JobShell")]
+
+
+def test_restart_panel_records_why_it_failed():
+    """'panel DOWN' with no reason is what made this unfixable from a phone."""
+    source = _read(MAILBOX)
+    start = source.index("function Restart-Panel")
+    body = source[start:start + 6000]
+    assert "$script:PanelAttempts" in body
+    assert "arena-desk-panel" in body
+    assert "launch_panel.ps1" in body
+    assert "server.py" in body
+    assert "Get-NetTCPConnection" in body
+
+
+# ---------------------------------------------------------------------------
+# the off-machine workflow
+# ---------------------------------------------------------------------------
+@pytest.fixture(scope="module")
+def workflow():
+    with open(WORKFLOW, encoding="utf-8") as handle:
+        document = yaml.safe_load(handle)
+    document["_on"] = document.get(True) or document.get("on")
+    return document
+
+
+def _runs(workflow):
+    steps = workflow["jobs"]["watch"]["steps"]
+    return "\n".join(step.get("run", "") for step in steps)
+
+
+def test_the_watchdog_is_on_a_schedule_and_can_be_poked_by_hand(workflow):
+    cron = workflow["_on"]["schedule"][0]["cron"]
+    assert len(cron.split()) == 5
+    assert "workflow_dispatch" in workflow["_on"]
+    assert workflow["permissions"] == {"contents": "write"}
+    # a heal in flight must not be cancelled by the next tick
+    assert workflow["concurrency"]["cancel-in-progress"] is False
+
+
+def test_it_checks_before_it_heals(workflow):
+    text = _runs(workflow)
+    assert "core.desk_watchdog check --json" in text
+    heal = [step for step in workflow["jobs"]["watch"]["steps"]
+            if "core.desk_watchdog heal" in step.get("run", "")]
+    assert heal, "no heal step"
+    assert heal[0]["if"].startswith("steps.check.outputs.verdict != 'alive'")
+    # check must not fail the run: 10/11/12 are the diagnosis
+    check = [step for step in workflow["jobs"]["watch"]["steps"]
+             if step.get("id") == "check"][0]
+    assert check["continue-on-error"] is True
+
+
+def test_it_never_opens_a_shell_and_never_deploys_code(workflow):
+    text = _runs(workflow).lower()
+    assert "allow_shell" not in text
+    assert "run shell" not in text
+    assert "push --force" not in text      # deployment stays with desk-zero-touch
+
+
+def test_the_scheduled_checkout_falls_back_to_a_branch_that_carries_the_module(workflow):
+    """The default branch is old; the watchdog reads refs, so any tree with the
+    file works - but only if the run notices the file is missing."""
+    text = _runs(workflow)
+    assert "core/desk_watchdog.py" in text
+    assert "git cat-file -e" in text
+    assert "git switch" in text

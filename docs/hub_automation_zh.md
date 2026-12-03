@@ -10,6 +10,8 @@
 | 场景 | 以前 | 现在 |
 | --- | --- | --- |
 | 上一轮轮询被 `wsl.exe` 卡死、锁文件残留 | 值守静默数小时，要人上去删 `poll.lock` | 每轮检查 `state/poll.pid`：进程已死 → 立刻破锁；活着但锁龄超 90 min → `taskkill` 后破锁并继续 |
+| 计划任务被删/被禁/从未运行，或机器睡着 | 值守彻底静默，只能等人发现 | **独立的 `CGMD-Hub-Watchdog`（每 300 s）** 重注册并启动轮询、把插电睡眠改成永不睡；机器外 `core.desk_watchdog` 每 15 min 判定并在静默 ≥120 min 时推手机 |
+| 信箱 worker 自己卡死 | 派进去的工单没人读，外部完全看不见 | 轮询器在叫 worker **之前**先读 `results/status/desk_heal_request.json`，应答写 `desk_heal_ack.json` |
 | 100 ps 没跑过 / 上次失败 / 结果超过 24 h | 要人手动排请求 | `smoke_auto`：自动排一次 100 ps，失败退避 180 min 再试，成功则 24 h 后再验 |
 | 代码有更新 | 要人提醒 `git pull` | 每轮 `fetch` + `reset --hard origin/<branch>`（脏工作区先发布结果） |
 | 手机不知道结果 | 要人查 | ntfy 推送 + `results/status/gmx_smoke.json` 进 git |
