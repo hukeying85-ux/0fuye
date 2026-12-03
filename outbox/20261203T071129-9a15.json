@@ -1,0 +1,62 @@
+{
+    "schema":  "cgmd.mailbox.result.v1",
+    "id":  "20261203T071129-9a15",
+    "kind":  "comfy",
+    "status":  "ok",
+    "summary":  "comfy scene -\u003e ok: scene: 3 wallpapers at 3840x2160 (sd_xl_base_1.0.safetensors + 4x-UltraSharp.pth)",
+    "detail":  {
+                   "action":  "scene",
+                   "status":  "ok",
+                   "python":  "py -3",
+                   "rundir":  "F:\\cgmd\\runs\\comfy-20261203-151255",
+                   "apps_root":  "F:\\apps\\ComfyUI",
+                   "model_root":  "F:\\cgmd\\models\\ComfyUI\\models",
+                   "work":  "F:\\cgmd\\comfy",
+                   "prompt":  "two cute chibi bears, a round brown bear and a small white panda wearing a black bow tie, curled up on a windowsill sharing hot cocoa, snow outside the window, fairy lights, warm cozy winter night, flat vector cartoon style, soft pastel colours, clean line art, highly detailed, wide 16:9 desktop wallpaper, calm empty space on the left",
+                   "size":  512,
+                   "steps":  30,
+                   "seed":  771113,
+                   "seconds":  232.9,
+                   "budget_s":  1800,
+                   "command":  "py -3 \"C:\\cgmd\\0fuye\\skills\\cgmd-hub\\scripts\\deploy_comfy.py\" --action scene --apps \"F:\\apps\\ComfyUI\" --work \"F:\\cgmd\\comfy\" --models \"F:\\cgmd\\models\\ComfyUI\\models\" --deadline-seconds 1710 --size 512 --steps 30 --seed 771113 --prompt \"two cute chibi bears, a round brown bear and a small white panda wearing a black bow tie, curled up on a windowsill sharing hot cocoa, snow outside the window, fairy lights, warm cozy winter night, flat vector cartoon style, soft pastel colours, clean line art, highly detailed, wide 16:9 desktop wallpaper, calm empty space on the left\" --outdir \"F:\\cgmd\\runs\\comfy-20261203-151255\\preview\" --negative \"blurry, low quality, watermark, text, photo, 3d render, deformed, extra limbs, extra faces, duplicate\" --count 3 --out \"F:\\cgmd\\runs\\comfy-20261203-151255\\comfy-receipt.json\" --quiet",
+                   "receipt":  {
+                                   "action":  "scene",
+                                   "ok":  true,
+                                   "items":  [
+                                                 {
+                                                     "seed":  771113,
+                                                     "path":  "F:\\cgmd\\runs\\comfy-20261203-151255\\preview\\scene-01-seed771113.png",
+                                                     "bytes":  8546877
+                                                 },
+                                                 {
+                                                     "seed":  771214,
+                                                     "path":  "F:\\cgmd\\runs\\comfy-20261203-151255\\preview\\scene-02-seed771214.png",
+                                                     "bytes":  8951097
+                                                 },
+                                                 {
+                                                     "seed":  771315,
+                                                     "path":  "F:\\cgmd\\runs\\comfy-20261203-151255\\preview\\scene-03-seed771315.png",
+                                                     "bytes":  9608968
+                                                 }
+                                             ],
+                                   "count":  3,
+                                   "width":  3840,
+                                   "height":  2160,
+                                   "checkpoint":  "sd_xl_base_1.0.safetensors",
+                                   "summary":  "scene: 3 wallpapers at 3840x2160 (sd_xl_base_1.0.safetensors + 4x-UltraSharp.pth)",
+                                   "stages":  [
+
+                                              ]
+                               }
+               },
+    "logs_tail":  [
+                      "CGMD_EXIT_CODE=0 "
+                  ],
+    "note":  "scene A: windowsill cocoa",
+    "requested_by":  "user",
+    "peer":  "hukeying85-ux/0fuye#arena/7ed6241a-0fuye",
+    "worker":  "DESKTOP-IEUDGS5",
+    "started_at":  "2026-12-03T15:12:55+08:00",
+    "finished_at":  "2026-12-03T15:16:48+08:00",
+    "seconds":  233.23
+}
