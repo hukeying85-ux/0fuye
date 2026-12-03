@@ -1387,8 +1387,9 @@ function Invoke-JobComfy {
             if ($wanted -match '\.\.') {
                 return [ordered]@{ status = 'unsupported'; summary = 'comfy: relative path may not climb out' }
             }
-            if ($wanted -notmatch '^[A-Za-z0-9_ .\\/-]+$') {
-                return [ordered]@{ status = 'unsupported'; summary = 'comfy: invalid relative path' }
+            $wanted = $wanted -replace '/', '\\'
+            if ($wanted -notmatch '^[A-Za-z0-9_ .\\-]+$') {
+                return [ordered]@{ status = 'unsupported'; summary = ('comfy: invalid relative path ' + $wanted) }
             }
             $wanted = Join-Path $RepoPath $wanted
         }
