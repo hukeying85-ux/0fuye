@@ -308,22 +308,40 @@ def compose(story: List[Dict[str, Any]], shots: List[Path], lines: List[Optional
         if done["exit_code"] != 0:
             raise DramaError("ffmpeg could not join the voice track")
         command += ["-i", str(full_audio)]
-    # the ass filter needs a forward slash path on windows, and a name it can find
-    subtitle_arg = "ass=%s" % str(ass).replace("\\", "/").replace(":", "\\:")
-    command += ["-vf", subtitle_arg, "-c:v", "libx264", "-preset", "medium", "-crf", "20",
-                "-pix_fmt", "yuv420p"]
+    # the filter takes the subtitle file by name, run from the folder that holds
+    # it: a windows drive letter in an ass= argument is colon-escaped twice over
+    # and ffmpeg ends up "opening" the wrong thing (measured: Invalid argument)
+    command += ["-vf", "ass=%s" % ass.name, "-c:v", "libx264", "-preset", "medium",
+                "-crf", "20", "-pix_fmt", "yuv420p"]
     if audio_parts:
         command += ["-c:a", "aac", "-b:a", "128k", "-shortest"]
-    command.append(str(final))
-    done = _run(command, timeout=1800, log=log)
+    command.append(final.name)
+    done = _run(command, cwd=outdir, timeout=1800, log=log)
+    subtitles = "burned in"
     if done["exit_code"] != 0 or not final.exists():
-        # a build without libass cannot burn text; keep the picture and say so
-        raise DramaError("ffmpeg could not burn the subtitles: %s"
-                         % (done["stderr_tail"] or [""])[-1])
+        # no libass, or a font it cannot load: ship the picture plus the .ass file
+        # and say exactly that, rather than failing the whole render
+        plain = outdir / "campus-drama-plain.mp4"
+        fallback = [ffmpeg, "-y", "-i", str(silent)]
+        if audio_parts:
+            fallback += ["-i", str(outdir / "voice.wav")]
+        fallback += ["-c:v", "libx264", "-preset", "medium", "-crf", "20",
+                     "-pix_fmt", "yuv420p"]
+        if audio_parts:
+            fallback += ["-c:a", "aac", "-b:a", "128k", "-shortest"]
+        fallback.append(str(plain))
+        again = _run(fallback, timeout=1800, log=log)
+        if again["exit_code"] != 0 or not plain.exists():
+            raise DramaError("ffmpeg could not build the final file: %s"
+                             % (again["stderr_tail"] or [""])[-1])
+        final = plain
+        subtitles = ("sidecar only - libass refused: %s"
+                     % (done["stderr_tail"] or [""])[-1][:160])
     return {"path": str(final), "bytes": final.stat().st_size,
             "sha256": hashlib.sha256(final.read_bytes()).hexdigest(),
             "seconds": sum(float(shot["seconds"]) for shot in story),
-            "shots": len(shots), "with_audio": bool(audio_parts)}
+            "shots": len(shots), "with_audio": bool(audio_parts),
+            "subtitles": subtitles, "ass": str(ass)}
 
 
 def render(apps: Path, work: Path, outdir: Path, models_root: Path, seed: int = 42,
@@ -373,6 +391,7 @@ def render(apps: Path, work: Path, outdir: Path, models_root: Path, seed: int = 
     raw = Path(clip["path"]).read_bytes()
     clip["mp4_base64"] = base64.b64encode(raw).decode("ascii") if len(raw) <= 3_500_000 else ""
     clip.update(action="render", ok=True, audio=audio_note, checkpoint=ckpt,
+                subtitles=clip.get("subtitles", ""),
                 shots_dir=str(shots_dir), story=[{"line": shot["line"],
                                                   "seconds": shot["seconds"]}
                                                  for shot in STORY],

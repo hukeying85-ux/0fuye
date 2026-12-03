@@ -29,7 +29,7 @@ def test_the_switch_table_has_a_comfy_arm(worker_source):
 def test_the_only_program_it_can_start_is_the_shipped_script(body):
     assert "deploy_comfy.py" in body
     assert "Invoke-Expression" not in body
-    assert "$known = @('auto', 'survey', 'install', 'start', 'image')" in body
+    assert "$known = @('auto', 'survey', 'install', 'start', 'image', 'wallpaper')" in body
     assert "Get-ComicPython" in body
 
 
@@ -70,7 +70,10 @@ def test_the_script_only_ever_talks_to_localhost():
     source = SCRIPT.read_text(encoding="utf-8")
     urls = set(re.findall(r"https?://[^\s\"'<>]+", source))
     offline = ("http://127.0.0.1", "https://github.com", "https://pypi.org/simple",
-               "https://mirrors.aliyun.com/pypi", "https://mirrors.tuna.tsinghua.edu.cn/pypi")
+               "https://mirrors.aliyun.com/pypi", "https://mirrors.tuna.tsinghua.edu.cn/pypi",
+               # weights are files, not services: SDXL and the 4x upscaler
+               "https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0",
+               "https://huggingface.co/lokCX/4x-Ultrasharp")
     assert all(url.startswith(offline) for url in urls), urls
     for forbidden in ("api.openai", "fal.ai", "replicate", "anthropic", "stability.ai",
                       "huggingface.co/spaces"):

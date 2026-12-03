@@ -195,10 +195,11 @@ def test_the_lines_are_burned_and_the_voice_is_muxed(monkeypatch, tmp_path):
         path.write_bytes(b"RIFF")
         lines.append(path)
     drama.compose(drama.STORY, _stills(tmp_path), lines, tmp_path, "ffmpeg", with_audio=True)
-    last = " ".join(calls[-1])
-    assert "ass=" in last
-    assert "-c:a aac" in last
-    assert str(tmp_path / "lines.ass") in last or "lines.ass" in last
+    burn = [call for call in calls if any("ass=lines.ass" in part for part in call)]
+    assert len(burn) == 1                    # by name, from the folder that holds it
+    joined = " ".join(burn[0])
+    assert "-c:a aac" in joined
+    assert "campus-drama.mp4" in joined
 
 
 def test_ffmpeg_failing_on_a_shot_is_an_error_not_a_short_video(monkeypatch, tmp_path):
@@ -209,12 +210,17 @@ def test_ffmpeg_failing_on_a_shot_is_an_error_not_a_short_video(monkeypatch, tmp
     assert "shot 1" in str(caught.value)
 
 
-def test_a_missing_libass_is_reported_rather_than_shipped_silently(monkeypatch, tmp_path):
-    _fake_ffmpeg(monkeypatch, fail_on=("ass=",))
-    with pytest.raises(drama.DramaError) as caught:
-        drama.compose(drama.STORY, _stills(tmp_path), [None] * 8, tmp_path,
-                      "ffmpeg", with_audio=False)
-    assert "burn the subtitles" in str(caught.value)
+def test_a_missing_libass_falls_back_to_a_plain_clip_plus_the_ass_file(monkeypatch, tmp_path):
+    """Measured: ass= with an escaped windows path made ffmpeg open the wrong
+    thing ("Invalid argument").  The name-based call fixes that; if libass is
+    genuinely absent the clip still ships, with the .ass beside it and a receipt
+    that says "sidecar only"."""
+    _fake_ffmpeg(monkeypatch, fail_on=("ass=lines.ass",))
+    clip = drama.compose(drama.STORY, _stills(tmp_path), [None] * 8, tmp_path,
+                         "ffmpeg", with_audio=False)
+    assert clip["path"].endswith("campus-drama-plain.mp4")
+    assert clip["subtitles"].startswith("sidecar only")
+    assert (tmp_path / "lines.ass").exists()
 
 
 # ---------------------------------------------------------------------------
