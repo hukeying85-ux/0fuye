@@ -467,6 +467,7 @@ def test_the_wallpaper_graph_ends_at_four_k(monkeypatch, tmp_path):
         raise AssertionError(path)
 
     monkeypatch.setattr(comfy, "http_json", fake_json)
+    monkeypatch.setattr(comfy, "visible_models", lambda folder: [comfy.UPSCALER_NAME])
     monkeypatch.setattr(comfy, "http_bytes", lambda query, timeout=180: b"\x89PNG4k")
     monkeypatch.setattr(comfy.time, "sleep", lambda seconds: None)
     receipt = comfy.render_wallpaper("a mountain lake at dawn", models_root,
@@ -572,3 +573,68 @@ def test_nothing_is_rendered_before_the_install_is_complete(monkeypatch, tmp_pat
     receipt = json.loads(out.read_text(encoding="utf-8"))
     assert code == 0
     assert receipt["deferred"] == ["deps"]
+
+
+# ---------------------------------------------------------------------------
+# restart, and a yaml the server only reads at startup
+# ---------------------------------------------------------------------------
+def test_the_yaml_covers_every_folder_the_graphs_touch(tmp_path):
+    repo = tmp_path / "repo"
+    repo.mkdir()
+    models_root = tmp_path / "models"
+    (models_root / "upscale_models").mkdir(parents=True)
+    comfy.write_model_paths(repo, models_root)
+    text = (repo / "extra_model_paths.yaml").read_text(encoding="utf-8")
+    for folder in ("checkpoints", "vae", "upscale_models", "loras", "embeddings"):
+        assert "    %s: %s\n" % (folder, folder) in text, folder
+
+
+def test_the_wallpaper_refuses_when_the_server_cannot_see_the_upscaler(monkeypatch, tmp_path):
+    monkeypatch.setattr(comfy, "probe", lambda *a, **k: {"is_comfy": True})
+    models_root = tmp_path / "models"
+    (models_root / "checkpoints").mkdir(parents=True)
+    (models_root / "checkpoints" / comfy.SDXL_NAME).write_bytes(b"x")
+    (models_root / "upscale_models").mkdir(parents=True)
+    (models_root / "upscale_models" / comfy.UPSCALER_NAME).write_bytes(b"u")
+    monkeypatch.setattr(comfy, "visible_models", lambda folder: ["4x_foolhardy.pth"])
+    monkeypatch.setattr(comfy, "http_json", lambda *a, **k: pytest.fail("no queue"))
+    with pytest.raises(comfy.ComfyError) as caught:
+        comfy.render_wallpaper("x", models_root, tmp_path / "out", tmp_path / "work")
+    assert "restart" in str(caught.value)
+
+
+def test_a_rejected_graph_keeps_comfys_node_errors(monkeypatch):
+    def boom(request, timeout=None):
+        raise comfy.urllib.error.HTTPError("/prompt", 400, "Bad Request", {},
+                                           __import__("io").BytesIO(
+                                               b'{"node_errors": {"7": "bad model_name"}}'))
+
+    monkeypatch.setattr(comfy.urllib.request, "urlopen", boom)
+    with pytest.raises(comfy.ComfyError) as caught:
+        comfy.http_json("/prompt", {"prompt": {}})
+    assert "bad model_name" in str(caught.value)
+
+
+def test_restart_replaces_the_process_that_holds_the_port(monkeypatch, tmp_path):
+    apps = tmp_path / "apps"
+    _repo(apps, deps=True)
+    work = tmp_path / "work"
+    work.mkdir(parents=True)
+    (work / "comfy-state.json").write_text('{"pid": 999}', encoding="utf-8")
+    monkeypatch.setattr(comfy, "port_open", lambda *a, **k: False)
+    started = {}
+
+    class FakeProcess:
+        pid = 1234
+
+        def poll(self):
+            return None
+
+    monkeypatch.setattr(comfy.subprocess, "Popen",
+                        lambda cmd, **kw: (started.update(cmd=[str(c) for c in cmd]),
+                                           FakeProcess())[1])
+    monkeypatch.setattr(comfy, "probe", lambda *a, **k: {"is_comfy": True, "version": "0.47.0"})
+    monkeypatch.setattr(comfy.time, "sleep", lambda s: None)
+    item = comfy.restart(apps, work)
+    assert item["pid"] == 1234
+    assert started["cmd"][1] == "main.py"

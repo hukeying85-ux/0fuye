@@ -155,8 +155,14 @@ def http_json(path: str, payload: Optional[Dict[str, Any]] = None,
         headers["Content-Type"] = "application/json"
     request = urllib.request.Request(url, data=data, headers=headers,
                                      method="POST" if data else "GET")
-    with urllib.request.urlopen(request, timeout=timeout) as response:
-        return json.loads(response.read(2_000_000).decode("utf-8", "replace") or "{}")
+    try:
+        with urllib.request.urlopen(request, timeout=timeout) as response:
+            return json.loads(response.read(2_000_000).decode("utf-8", "replace") or "{}")
+    except urllib.error.HTTPError as exc:
+        # ComfyUI answers 400 with {"error": ..., "node_errors": {...}} and that
+        # body is the only thing that says which input was wrong
+        body = exc.read(200_000).decode("utf-8", "replace") if exc.fp else ""
+        raise ComfyError("HTTP %s from %s: %s" % (exc.code, path, body[:800])) from None
 
 
 def http_bytes(path: str, timeout: int = 60) -> bytes:
@@ -407,6 +413,10 @@ def write_model_paths(repo: Path, models_root: Path, log=None) -> Dict[str, Any]
             "    checkpoints: checkpoints\n"
             "    vae: vae\n"
             "    loras: loras\n"
+            "    upscale_models: upscale_models\n"
+            "    controlnet: controlnet\n"
+            "    clip_vision: clip_vision\n"
+            "    embeddings: embeddings\n"
             "    animatediff_models: animatediff_models\n"
             % models_root.as_posix())
     previous = config.read_text(encoding="utf-8") if config.exists() else ""
@@ -517,6 +527,53 @@ def ensure_wallpaper_models(models_root: Path, work: Path, log=None,
     return items
 
 
+def visible_models(folder: str) -> List[str]:
+    """What the *running* server can see - folder paths are read at startup."""
+    try:
+        info = http_json("/object_info/UpscaleModelLoader")
+    except (ComfyError, urllib.error.URLError, OSError, ValueError):
+        return []
+    node = (info or {}).get("UpscaleModelLoader") or {}
+    options = (((node.get("input") or {}).get("required") or {}).get("model_name") or [[]])
+    names = options[0] if options and isinstance(options[0], list) else []
+    return [str(name) for name in names]
+
+
+def restart(apps: Path, work: Path, log=None, wait: int = 240) -> Dict[str, Any]:
+    """Stop the server this script started, then start it again.
+
+    ComfyUI reads extra_model_paths.yaml once, at startup, so a folder added to
+    the weights root is invisible until the process is replaced.  On Windows the
+    stop is `taskkill /PID`, which is the one place this script is allowed to run
+    a program other than git, pip and the server itself.
+    """
+    state = load_state(work)
+    pid = int(state.get("pid") or 0)
+    killed = None
+    if pid and port_open():
+        if os.name == "nt":
+            killed = _run(["taskkill", "/PID", str(pid), "/F"], timeout=60, log=log)
+        else:
+            try:
+                os.kill(pid, 15)
+                killed = {"exit_code": 0}
+            except OSError as exc:
+                killed = {"exit_code": 1, "stderr_tail": [str(exc)]}
+        deadline = time.time() + 60
+        while port_open() and time.time() < deadline:
+            time.sleep(1)
+        if port_open():
+            return _item("server", "failed", pid=pid,
+                         errors=["pid %d did not let go of port %d" % (pid, PORT)])
+    state.pop("pid", None)
+    save_state(work, state)
+    item = start_server(apps, work, log=log, wait=wait)
+    item["restarted_from"] = pid or 0
+    if killed:
+        item["stop"] = killed
+    return item
+
+
 def render_wallpaper(prompt: str, models_root: Path, outdir: Path, work: Path,
                      negative: str = "", seed: int = 42, steps: int = 28,
                      timeout: int = 1200, log=None) -> Dict[str, Any]:
@@ -529,6 +586,10 @@ def render_wallpaper(prompt: str, models_root: Path, outdir: Path, work: Path,
     upscaler = models_root / "upscale_models" / UPSCALER_NAME
     if not upscaler.exists():
         raise ComfyError("the 4x upscaler is missing (run the install action first)")
+    seen = visible_models("upscale_models")
+    if seen and UPSCALER_NAME not in seen:
+        raise ComfyError("the server cannot see %s; it reads extra_model_paths.yaml at "
+                         "startup, so run the restart action" % UPSCALER_NAME)
     if not ckpt:
         raise ComfyError("no checkpoint is visible to ComfyUI")
     graph = json.loads(json.dumps(WALLPAPER_GRAPH)
@@ -732,7 +793,8 @@ def summarise(receipt: Dict[str, Any]) -> str:
 def main(argv: Optional[List[str]] = None) -> int:
     parser = argparse.ArgumentParser(description="install, start and drive a local ComfyUI")
     parser.add_argument("--action", default="auto",
-                        choices=["auto", "survey", "install", "start", "image", "wallpaper"])
+                        choices=["auto", "survey", "install", "start", "restart", "image",
+                                 "wallpaper"])
     parser.add_argument("--apps", default="")
     parser.add_argument("--work", default="")
     parser.add_argument("--models", default="")
@@ -781,6 +843,15 @@ def main(argv: Optional[List[str]] = None) -> int:
             receipt = dict(receipt["stages"][-1], stages=receipt["stages"])
         elif args.action == "start":
             receipt = dict(start(apps, work, log=log), stages=receipt["stages"])
+        elif args.action == "restart":
+            item = restart(apps, work, log=log)
+            ok = item["status"] in ("present", "downloaded")
+            receipt = {"schema": SCHEMA, "action": "restart", "ok": ok, "items": [item],
+                       "port": PORT,
+                       "summary": "restart: port %d %s%s" % (
+                           PORT, "serving ComfyUI" if ok else item["status"],
+                           (" (%s)" % item.get("version")) if item.get("version") else ""),
+                       "stages": receipt["stages"]}
         elif args.action == "image":
             receipt = dict(_image_stage(apps, args, models_root, log), stages=receipt["stages"])
         elif args.action == "wallpaper":

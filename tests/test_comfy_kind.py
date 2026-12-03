@@ -29,7 +29,8 @@ def test_the_switch_table_has_a_comfy_arm(worker_source):
 def test_the_only_program_it_can_start_is_the_shipped_script(body):
     assert "deploy_comfy.py" in body
     assert "Invoke-Expression" not in body
-    assert "$known = @('auto', 'survey', 'install', 'start', 'image', 'wallpaper')" in body
+    assert ("$known = @('auto', 'survey', 'install', 'start', 'restart', 'image', "
+            "'wallpaper')") in body
     assert "Get-ComicPython" in body
 
 

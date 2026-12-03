@@ -1321,10 +1321,10 @@ function Invoke-JobComfy {
     # where they already are (models_root) instead of being copied into apps.
     param($JobArgs)
     $action = [string](Get-Property $JobArgs 'action' 'auto')
-    $known = @('auto', 'survey', 'install', 'start', 'image', 'wallpaper')
+    $known = @('auto', 'survey', 'install', 'start', 'restart', 'image', 'wallpaper')
     if ($known -notcontains $action) {
         return [ordered]@{ status = 'unsupported'
-                           summary = ('comfy: unknown action "' + $action + '" (auto|survey|install|start|image|wallpaper)') }
+                           summary = ('comfy: unknown action "' + $action + '" (auto|survey|install|start|restart|image|wallpaper)') }
     }
     $scriptFile = Join-Path (Join-Path $RepoPath 'skills\cgmd-hub\scripts') 'deploy_comfy.py'
     if (-not (Test-Path -LiteralPath $scriptFile)) {
