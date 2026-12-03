@@ -1,6 +1,6 @@
 {
     "schema":  "cgmd.mailbox.worker.v1",
-    "generated_at":  "2026-12-03T20:37:16+08:00",
+    "generated_at":  "2026-12-03T20:40:18+08:00",
     "host":  "DESKTOP-IEUDGS5",
     "ref":  "hub/mailbox",
     "state":  "ran",
@@ -169,10 +169,6 @@
                      "selftest-20261203T132355":  1
                  },
     "log_tail":  [
-                     "2026-12-03 19:56:53 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261203T080946-1477 (deskfix) -\u003e fail: panel DOWN | boot task trigger 1 | launched False | self-heal not-run | branch arena/7a7d9004-0fuye",
-                     "2026-12-03 19:57:55 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-03 19:58:15 [WARN] peer hukeying85-ux/JevHarness unreachable: arena/80c9d20f-jevharness: git.exe : fatal: unable to access \u0027https://github.com/hukeying85-ux/JevHarness.git/\u0027: Empty reply from server",
-                     "所在位置 C:\\cgmd\\0fuye\\skills\\cgmd-hub\\runner\\Invoke-",
                      "2026-12-03 19:58:54 [INFO] job kind=comic",
                      "2026-12-03 19:58:59 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261203T084249-537a (comic) -\u003e ok: comic auto -\u003e ok: models-survey exit 0; comic-deploy exit 0; models-install exit 0; models-verify exit 0",
                      "2026-12-03 19:59:55 [INFO] mailbox: 0 queued, running at most 1",
@@ -228,7 +224,11 @@
                      "2026-12-03 20:34:56 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-03 20:35:57 [INFO] job kind=deskfix",
                      "2026-12-03 20:37:04 [WARN] panel did not come back on 18765 within 30 s",
-                     "2026-12-03 20:37:12 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261203T121736-3a49 (deskfix) -\u003e fail: panel DOWN | boot task trigger 1 | launched False | branch arena/7a7d9004-0fuye"
+                     "2026-12-03 20:37:12 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261203T121736-3a49 (deskfix) -\u003e fail: panel DOWN | boot task trigger 1 | launched False | branch arena/7a7d9004-0fuye",
+                     "2026-12-03 20:37:56 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-03 20:38:59 [INFO] job kind=deskfix",
+                     "2026-12-03 20:40:06 [WARN] panel did not come back on 18765 within 30 s",
+                     "2026-12-03 20:40:14 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261203T122033-ff58 (deskfix) -\u003e fail: panel DOWN | boot task trigger 1 | launched False | branch arena/7a7d9004-0fuye"
                  ],
     "call_tail":  [
 
@@ -277,13 +277,20 @@
               ],
     "processed":  [
                       {
-                          "id":  "20261203T121736-3a49",
+                          "id":  "20261203T122033-ff58",
                           "kind":  "deskfix",
                           "status":  "fail",
                           "summary":  "panel DOWN | boot task trigger 1 | launched False | branch arena/7a7d9004-0fuye"
                       }
                   ],
     "recent":  [
+                   {
+                       "id":  "20261203T122033-ff58",
+                       "kind":  "deskfix",
+                       "status":  "fail",
+                       "summary":  "panel DOWN | boot task trigger 1 | launched False | branch arena/7a7d9004-0fuye",
+                       "finished_at":  "2026-12-03T20:40:14+08:00"
+                   },
                    {
                        "id":  "20261203T121736-3a49",
                        "kind":  "deskfix",
@@ -416,13 +423,6 @@
                        "status":  "fail",
                        "summary":  "panel DOWN | boot task trigger 1 | launched False | branch arena/4dd6f102-0fuye",
                        "finished_at":  "2026-12-03T19:44:45+08:00"
-                   },
-                   {
-                       "id":  "20261203T071734-986f",
-                       "kind":  "comfy",
-                       "status":  "ok",
-                       "summary":  "comfy scene -\u003e ok: scene: 3 wallpapers at 3840x2160 (sd_xl_base_1.0.safetensors + 4x-UltraSharp.pth)",
-                       "finished_at":  "2026-12-03T15:54:22+08:00"
                    }
                ]
 }
