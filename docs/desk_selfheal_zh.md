@@ -227,6 +227,15 @@ powercfg.exe /change standby-timeout-dc 0
 >
 > 这是 `deskfix` 早就支持的 `branch` 参数（写进 `cgmd_hub.local.json` + fetch/checkout/reset），
 > 下一轮 60 s 生效，不需要碰键盘，也不需要仓库令牌。
+> 工单必须派到**台式机正在扫的 ref** 上：它扫自己的 `<分支>-jobs`，
+> 以及本仓库**所有** `arena/*-jobs` 分支（`Get-PeerRefs`），
+> 所以任何会话都能派单，回执一律回到 `hub/mailbox`。
+
+**2026-12-03 的实际结果**：`deskfix` 一共排了 9 条（含 CI 自动补排的 2 条
+`re-arm from hukeying85-ux/0fuye@d02cbd0`），`hub/mailbox` 的回执停在 `48f5ab5`
+（15:20 北京），此后**一条都没有**；`arena/7a7d9004-0fuye` 的 tip 也停在 `d02cbd0`。
+也就是说：机器在 15:20 之后就不再应答任何工单，而派单通道本身是好的——
+**缺的正是本文第一、二层**（机器自己发现并修）和**第三层**（机器外发现并喊人）。
 
 ---
 
