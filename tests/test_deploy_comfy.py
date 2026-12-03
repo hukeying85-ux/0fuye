@@ -445,6 +445,98 @@ def test_no_image_inside_the_budget_is_a_failure(monkeypatch, tmp_path):
 # ---------------------------------------------------------------------------
 # the receipt
 # ---------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
+# 4K wallpaper: SDXL frame, 4x upscale, exactly 3840x2160
+# ---------------------------------------------------------------------------
+def test_the_wallpaper_graph_ends_at_four_k(monkeypatch, tmp_path):
+    monkeypatch.setattr(comfy, "probe", lambda *a, **k: {"is_comfy": True})
+    models_root = tmp_path / "models"
+    (models_root / "checkpoints").mkdir(parents=True)
+    (models_root / "checkpoints" / comfy.SDXL_NAME).write_bytes(b"x" * 16)
+    (models_root / "upscale_models").mkdir(parents=True)
+    (models_root / "upscale_models" / comfy.UPSCALER_NAME).write_bytes(b"u" * 16)
+    seen = {}
+
+    def fake_json(path, payload=None, timeout=30):
+        if path == "/prompt":
+            seen["graph"] = payload["prompt"]
+            return {"prompt_id": "w1"}
+        if path.startswith("/history/"):
+            return {"w1": {"outputs": {"10": {"images": [
+                {"filename": "wallpaper_00001_.png", "subfolder": "", "type": "output"}]}}}}
+        raise AssertionError(path)
+
+    monkeypatch.setattr(comfy, "http_json", fake_json)
+    monkeypatch.setattr(comfy, "http_bytes", lambda query, timeout=180: b"\x89PNG4k")
+    monkeypatch.setattr(comfy.time, "sleep", lambda seconds: None)
+    receipt = comfy.render_wallpaper("a mountain lake at dawn", models_root,
+                                     tmp_path / "out", tmp_path / "work")
+    graph = seen["graph"]
+    assert graph["1"]["inputs"]["ckpt_name"] == comfy.SDXL_NAME
+    assert graph["7"]["inputs"]["model_name"] == comfy.UPSCALER_NAME
+    assert graph["9"]["inputs"]["width"] == 3840
+    assert graph["9"]["inputs"]["height"] == 2160
+    assert graph["10"]["inputs"]["filename_prefix"] == "wallpaper"
+    assert receipt["width"] == 3840 and receipt["height"] == 2160
+    assert pathlib.Path(receipt["path"]).read_bytes() == b"\x89PNG4k"
+
+
+def test_a_wallpaper_without_the_upscaler_is_refused(monkeypatch, tmp_path):
+    monkeypatch.setattr(comfy, "probe", lambda *a, **k: {"is_comfy": True})
+    models_root = tmp_path / "models"
+    (models_root / "checkpoints").mkdir(parents=True)
+    (models_root / "checkpoints" / comfy.SDXL_NAME).write_bytes(b"x")
+    with pytest.raises(comfy.ComfyError) as caught:
+        comfy.render_wallpaper("x", models_root, tmp_path / "out", tmp_path / "work")
+    assert "upscaler" in str(caught.value)
+
+
+def test_a_half_downloaded_model_is_left_for_the_next_run(monkeypatch, tmp_path):
+    target = tmp_path / "models" / "checkpoints" / comfy.SDXL_NAME
+    target.parent.mkdir(parents=True)
+    target.write_bytes(b"x" * 100)
+    monkeypatch.setattr(comfy.models, "probe", lambda url, timeout=20: {"status": 200,
+                                                                      "length": 1000})
+    monkeypatch.setattr(comfy, "expired", lambda deadline: True)
+    monkeypatch.setattr(comfy.models, "parallel_download",
+                        lambda *a, **k: pytest.fail("no budget"))
+    got = comfy.ensure_file(comfy.SDXL_URL, target, deadline=1.0)
+    assert got["ok"] is False and got["deferred"] is True
+    assert got["missing_bytes"] == 900
+    assert target.read_bytes() == b"x" * 100      # the partial is not thrown away
+
+
+def test_a_model_that_arrives_whole_is_skipped_next_time(monkeypatch, tmp_path):
+    target = tmp_path / "up.pth"
+    target.write_bytes(b"u" * 4096)
+    monkeypatch.setattr(comfy.models, "probe", lambda url, timeout=20: {"status": 200,
+                                                                      "length": 4096})
+    monkeypatch.setattr(comfy.models, "parallel_download", lambda *a, **k: pytest.fail("again?"))
+    got = comfy.ensure_file(comfy.UPSCALER_URL, target)
+    assert got["ok"] is True and got["skipped"] is True
+
+
+def test_a_missing_model_url_is_a_failure_with_the_status(monkeypatch, tmp_path):
+    monkeypatch.setattr(comfy.models, "probe", lambda url, timeout=20: {"status": 403,
+                                                                      "length": None})
+    got = comfy.ensure_file(comfy.SDXL_URL, tmp_path / "x.safetensors")
+    assert got["ok"] is False
+    assert "403" in got["errors"][0]
+
+
+def test_the_wallpaper_stage_waits_rather_than_composing_without_models(monkeypatch, tmp_path):
+    monkeypatch.setattr(comfy, "ensure_wallpaper_models", lambda *a, **k: [
+        {"name": "sdxl", "status": "deferred", "missing_bytes": 10}])
+    monkeypatch.setattr(comfy, "render_wallpaper",
+                        lambda *a, **k: pytest.fail("no model, no picture"))
+    args = type("Args", (), {"outdir": "", "prompt": "lake", "negative": "",
+                             "seed": 42, "steps": 28})()
+    receipt = comfy._wallpaper_stage(tmp_path / "apps", args, tmp_path / "models",
+                                     tmp_path / "work", None)
+    assert receipt["ok"] is False
+    assert "waiting for sdxl" in receipt["summary"]
+
+
 def test_a_crash_still_writes_the_stages_that_ran(monkeypatch, tmp_path):
     monkeypatch.setattr(comfy, "survey", lambda apps, work, models_root: {
         "action": "survey", "ok": True, "summary": "survey ok"})

@@ -54,6 +54,41 @@ PIP_INDEXES = ["https://pypi.org/simple",
 
 MARKERS = {"repo": "main.py", "deps": "requirements.txt"}
 
+# A 4K wallpaper out of a 16 GB card: SDXL draws the frame, a 4x ESRGAN-family
+# model lifts 960x540 to exactly 3840x2160.  Both are ordinary public weights,
+# fetched and resumed like every other model this repo installs.
+SDXL_NAME = "sd_xl_base_1.0.safetensors"
+SDXL_URL = ("https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0/resolve/main/"
+            "sd_xl_base_1.0.safetensors")
+UPSCALER_NAME = "4x-UltraSharp.pth"
+UPSCALER_URL = ("https://huggingface.co/lokCX/4x-Ultrasharp/resolve/main/4x-UltraSharp.pth")
+WALLPAPER_W, WALLPAPER_H = 960, 540
+TARGET_W, TARGET_H = 3840, 2160
+
+WALLPAPER_GRAPH = {
+    "1": {"class_type": "CheckpointLoaderSimple", "inputs": {"ckpt_name": "__CKPT__"}},
+    "4": {"class_type": "EmptyLatentImage",
+          "inputs": {"width": WALLPAPER_W, "height": WALLPAPER_H, "batch_size": 1}},
+    "2": {"class_type": "CLIPTextEncode", "inputs": {"text": "__PROMPT__",
+                                                    "clip": ["1", 1]}},
+    "3": {"class_type": "CLIPTextEncode", "inputs": {"text": "__NEGATIVE__",
+                                                    "clip": ["1", 1]}},
+    "5": {"class_type": "KSampler",
+          "inputs": {"seed": "__SEED__", "steps": "__STEPS__", "cfg": 6.5,
+                     "sampler_name": "dpmpp_2m", "scheduler": "karras", "denoise": 1.0,
+                     "model": ["1", 0], "positive": ["2", 0], "negative": ["3", 0],
+                     "latent_image": ["4", 0]}},
+    "6": {"class_type": "VAEDecode", "inputs": {"samples": ["5", 0], "vae": ["1", 2]}},
+    "7": {"class_type": "UpscaleModelLoader", "inputs": {"model_name": "__UPSCALER__"}},
+    "8": {"class_type": "ImageUpscaleWithModel",
+          "inputs": {"upscale_model": ["7", 0], "image": ["6", 0]}},
+    "9": {"class_type": "ImageScale",
+          "inputs": {"upscale_method": "lanczos", "width": TARGET_W, "height": TARGET_H,
+                     "crop": "disabled", "image": ["8", 0]}},
+    "10": {"class_type": "SaveImage",
+           "inputs": {"filename_prefix": "__PREFIX__", "images": ["9", 0]}},
+}
+
 # a minimal text-to-image graph in ComfyUI's API format: 512x512, 12 steps
 GRAPH = {
     "4": {"class_type": "CheckpointLoaderSimple",
@@ -436,6 +471,115 @@ def start_server(apps: Path, work: Path, log=None, wait: int = 240) -> Dict[str,
                  reason="ComfyUI is still loading; the next run probes again")
 
 
+def ensure_file(url: str, target: Path, log=None,
+                deadline: Optional[float] = None) -> Dict[str, Any]:
+    """One resumable model file; a partial is left for the next run, not deleted."""
+    head = models.probe(url)
+    total = head.get("length") or 0
+    if head.get("status") not in (200, 302) or not total:
+        return {"ok": False, "errors": ["%s -> HTTP %s" % (url, head.get("status"))]}
+    if target.exists() and target.stat().st_size == total:
+        return {"ok": True, "path": str(target), "bytes": total, "skipped": True}
+    target.parent.mkdir(parents=True, exist_ok=True)
+    if expired(deadline):
+        return {"ok": False, "deferred": True, "missing_bytes": total
+                - (target.stat().st_size if target.exists() else 0)}
+    try:
+        models.parallel_download(url, target, total, threads=6, log=log, deadline=deadline)
+    except Exception as exc:                             # noqa: BLE001
+        return {"ok": False, "deferred": True, "errors": ["%s: %s" % (type(exc).__name__, exc)]}
+    if not target.exists() or target.stat().st_size != total:
+        return {"ok": False, "deferred": True,
+                "missing_bytes": total - (target.stat().st_size if target.exists() else 0)}
+    return {"ok": True, "path": str(target), "bytes": total}
+
+
+def ensure_wallpaper_models(models_root: Path, work: Path, log=None,
+                            deadline: Optional[float] = None,
+                            with_sdxl: bool = True) -> List[Dict[str, Any]]:
+    """The two files a 4K wallpaper needs, each with its own receipt line."""
+    items: List[Dict[str, Any]] = []
+    upscaler = models_root / "upscale_models" / UPSCALER_NAME
+    got = ensure_file(UPSCALER_URL, upscaler, log=log, deadline=deadline)
+    items.append(_item("upscaler", "present" if got.get("ok") else
+                       ("deferred" if got.get("deferred") else "failed"),
+                       path=str(upscaler), bytes=got.get("bytes"),
+                       missing_bytes=got.get("missing_bytes"),
+                       errors=got.get("errors") or []))
+    if with_sdxl:
+        sdxl = models_root / "checkpoints" / SDXL_NAME
+        got = ensure_file(SDXL_URL, sdxl, log=log, deadline=deadline)
+        items.append(_item("sdxl", "present" if got.get("ok") else
+                           ("deferred" if got.get("deferred") else "failed"),
+                           path=str(sdxl), bytes=got.get("bytes"),
+                           missing_bytes=got.get("missing_bytes"),
+                           errors=got.get("errors") or []))
+    return items
+
+
+def render_wallpaper(prompt: str, models_root: Path, outdir: Path, work: Path,
+                     negative: str = "", seed: int = 42, steps: int = 28,
+                     timeout: int = 1200, log=None) -> Dict[str, Any]:
+    """SDXL frame -> 4x upscale -> exactly 3840x2160."""
+    found = probe()
+    if not found["is_comfy"]:
+        raise ComfyError("ComfyUI is not answering: " + str(found.get("evidence")))
+    sdxl = models_root / "checkpoints" / SDXL_NAME
+    ckpt = SDXL_NAME if sdxl.exists() else first_checkpoint(models_root)
+    upscaler = models_root / "upscale_models" / UPSCALER_NAME
+    if not upscaler.exists():
+        raise ComfyError("the 4x upscaler is missing (run the install action first)")
+    if not ckpt:
+        raise ComfyError("no checkpoint is visible to ComfyUI")
+    graph = json.loads(json.dumps(WALLPAPER_GRAPH)
+                       .replace("__CKPT__", ckpt)
+                       .replace("__UPSCALER__", UPSCALER_NAME))
+    graph["2"]["inputs"]["text"] = prompt
+    graph["3"]["inputs"]["text"] = negative or ("blurry, low quality, watermark, text, "
+                                                "signature, jpeg artifacts, deformed")
+    graph["5"]["inputs"]["seed"] = int(seed)
+    graph["5"]["inputs"]["steps"] = int(steps)
+    graph["10"]["inputs"]["filename_prefix"] = "wallpaper"
+    started = time.time()
+    queued = http_json("/prompt", {"prompt": graph, "client_id": uuid.uuid4().hex})
+    prompt_id = queued.get("prompt_id")
+    if not prompt_id:
+        raise ComfyError("ComfyUI refused the wallpaper graph: %s" % json.dumps(queued)[:400])
+    deadline = time.time() + timeout
+    entry: Dict[str, Any] = {}
+    while time.time() < deadline:
+        time.sleep(3)
+        entry = (http_json("/history/%s" % prompt_id) or {}).get(prompt_id) or {}
+        if entry.get("outputs"):
+            break
+        if (entry.get("status") or {}).get("status_str") == "error":
+            raise ComfyError("ComfyUI reported an error: %s"
+                             % json.dumps(entry["status"].get("messages"))[:600])
+    images = ((entry.get("outputs") or {}).get("10") or {}).get("images") or []
+    if not images:
+        raise ComfyError("no wallpaper came back within %d s" % timeout)
+    image = images[0]
+    query = "/view?filename=%s&subfolder=%s&type=%s" % (
+        urllib.parse.quote(image["filename"]),
+        urllib.parse.quote(image.get("subfolder", "")),
+        urllib.parse.quote(image.get("type", "output")))
+    raw = http_bytes(query, timeout=180)
+    outdir.mkdir(parents=True, exist_ok=True)
+    target = outdir / image["filename"]
+    target.write_bytes(raw)
+    if log:
+        log("wallpaper %s (%d bytes in %.1f s)" % (target.name, len(raw),
+                                                   time.time() - started))
+    return {"action": "wallpaper", "ok": True, "path": str(target), "bytes": len(raw),
+            "checkpoint": ckpt, "upscaler": UPSCALER_NAME, "width": TARGET_W,
+            "height": TARGET_H, "seed": seed, "steps": steps, "prompt": prompt,
+            "seconds": round(time.time() - started, 1),
+            "png_base64": base64.b64encode(raw).decode("ascii") if len(raw) <= 3_500_000 else "",
+            "summary": "wallpaper: %dx%d, %d bytes, %.1f s (%s + %s)"
+                       % (TARGET_W, TARGET_H, len(raw), time.time() - started, ckpt,
+                          UPSCALER_NAME)}
+
+
 def first_checkpoint(models_root: Path, prefer: str = "") -> str:
     folder = models_root / "checkpoints"
     names = sorted(path.name for path in folder.glob("*")
@@ -543,7 +687,7 @@ def survey(apps: Path, work: Path, models_root: Path) -> Dict[str, Any]:
 
 
 def install(apps: Path, work: Path, models_root: Path, deadline: Optional[float] = None,
-            log=None) -> Dict[str, Any]:
+            log=None, want_wallpaper: bool = True) -> Dict[str, Any]:
     items = [ensure_repo(apps, log=log, deadline=deadline)]
     if items[-1]["status"] in ("failed", "deferred"):
         return _install_receipt(apps, items)
@@ -551,6 +695,8 @@ def install(apps: Path, work: Path, models_root: Path, deadline: Optional[float]
     if items[-1]["status"] in ("failed", "deferred"):
         return _install_receipt(apps, items)
     items.append(write_model_paths(apps / "repo", models_root, log=log))
+    if want_wallpaper:
+        items.extend(ensure_wallpaper_models(models_root, work, log=log, deadline=deadline))
     return _install_receipt(apps, items)
 
 
@@ -586,7 +732,7 @@ def summarise(receipt: Dict[str, Any]) -> str:
 def main(argv: Optional[List[str]] = None) -> int:
     parser = argparse.ArgumentParser(description="install, start and drive a local ComfyUI")
     parser.add_argument("--action", default="auto",
-                        choices=["auto", "survey", "install", "start", "image"])
+                        choices=["auto", "survey", "install", "start", "image", "wallpaper"])
     parser.add_argument("--apps", default="")
     parser.add_argument("--work", default="")
     parser.add_argument("--models", default="")
@@ -597,6 +743,8 @@ def main(argv: Optional[List[str]] = None) -> int:
     parser.add_argument("--steps", type=int, default=12)
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--checkpoint", default="")
+    parser.add_argument("--width", type=int, default=TARGET_W)
+    parser.add_argument("--height", type=int, default=TARGET_H)
     parser.add_argument("--out", default="")
     parser.add_argument("--outdir", default="")
     parser.add_argument("--deadline-seconds", type=float, default=0)
@@ -617,7 +765,8 @@ def main(argv: Optional[List[str]] = None) -> int:
         if args.action in ("auto", "survey"):
             receipt["stages"].append(survey(apps, work, models_root))
         if args.action in ("auto", "install"):
-            receipt["stages"].append(install(apps, work, models_root, deadline=deadline, log=log))
+            receipt["stages"].append(install(apps, work, models_root, deadline=deadline,
+                                             log=log))
         if args.action == "auto":
             last = receipt["stages"][-1]
             receipt["ok"] = bool(last.get("ok"))
@@ -634,6 +783,9 @@ def main(argv: Optional[List[str]] = None) -> int:
             receipt = dict(start(apps, work, log=log), stages=receipt["stages"])
         elif args.action == "image":
             receipt = dict(_image_stage(apps, args, models_root, log), stages=receipt["stages"])
+        elif args.action == "wallpaper":
+            receipt = dict(_wallpaper_stage(apps, args, models_root, work, log),
+                           stages=receipt["stages"])
     except Exception as exc:                             # noqa: BLE001 - any crash
         error = str(exc) if isinstance(exc, ComfyError) \
             else "%s: %s" % (type(exc).__name__, exc)
@@ -654,6 +806,21 @@ def main(argv: Optional[List[str]] = None) -> int:
         sys.stdout.write(text + "\n")
     log(receipt["summary"])
     return 0 if receipt.get("ok") else 1
+
+
+def _wallpaper_stage(apps: Path, args, models_root: Path, work: Path, log) -> Dict[str, Any]:
+    outdir = Path(args.outdir) if args.outdir else apps / "preview"
+    items = ensure_wallpaper_models(models_root, work, log=log)
+    stuck = [item["name"] for item in items if item["status"] != "present"]
+    if stuck:
+        return {"schema": SCHEMA, "action": "wallpaper", "ok": False, "items": items,
+                "error": "models not ready: " + ", ".join(stuck),
+                "summary": "wallpaper: waiting for " + ", ".join(stuck)}
+    prompt = args.prompt if "wallpaper" in args.prompt.lower() else (
+        args.prompt + ", 4k wallpaper, ultra detailed, cinematic composition, "
+        "wide 16:9 framing")
+    return render_wallpaper(prompt, models_root, outdir, work, negative=args.negative,
+                            seed=args.seed, steps=args.steps or 28, log=log)
 
 
 def _image_stage(apps: Path, args, models_root: Path, log) -> Dict[str, Any]:
