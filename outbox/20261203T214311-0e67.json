@@ -1,0 +1,289 @@
+{
+    "schema":  "cgmd.mailbox.result.v1",
+    "id":  "20261203T214311-0e67",
+    "kind":  "comic",
+    "status":  "ok",
+    "summary":  "comic auto -\u003e ok: models-survey exit 0; comic-deploy exit 0; models-install exit 0; models-verify exit 0",
+    "detail":  {
+                   "action":  "auto",
+                   "status":  "ok",
+                   "python":  "py -3",
+                   "workdir":  "F:\\cgmd\\runs\\comic-20261204-070843",
+                   "model_root":  "F:\\cgmd\\models",
+                   "apps_root":  "F:\\apps",
+                   "only":  "core",
+                   "skip_toonflow":  true,
+                   "seconds":  5.6,
+                   "budget_s":  420,
+                   "steps":  [
+                                 {
+                                     "name":  "models-survey",
+                                     "status":  "ok",
+                                     "exit_code":  0,
+                                     "seconds":  2.2,
+                                     "command":  "py -3 \"C:\\cgmd\\0fuye\\skills\\cgmd-hub\\scripts\\deploy_models.py\" --action survey --out \"F:\\cgmd\\runs\\comic-20261204-070843\\models-survey.json\" --quiet",
+                                     "log":  "F:\\cgmd\\runs\\comic-20261204-070843\\models-survey.log",
+                                     "receipt":  {
+                                                     "schema":  "cgmd.models.v1",
+                                                     "action":  "survey",
+                                                     "root":  "F:\\cgmd\\models",
+                                                     "root_exists":  true,
+                                                     "free_bytes":  1286950584320,
+                                                     "free_human":  "1.2 TB",
+                                                     "python":  "3.12.10",
+                                                     "platform":  "win32",
+                                                     "git":  true,
+                                                     "time":  "2026-12-04T07:08:43+0800",
+                                                     "manifest_bytes":  4600000000,
+                                                     "manifest_human":  "4.3 GB",
+                                                     "expected_bytes":  13553508180,
+                                                     "expected_human":  "12.6 GB",
+                                                     "enough_space":  true,
+                                                     "hosts":  [
+                                                                   {
+                                                                       "url":  "https://huggingface.co/",
+                                                                       "status":  200,
+                                                                       "length":  180746,
+                                                                       "host":  "huggingface.co"
+                                                                   },
+                                                                   {
+                                                                       "url":  "https://hf-mirror.com/",
+                                                                       "status":  200,
+                                                                       "length":  18651,
+                                                                       "host":  "hf-mirror.com"
+                                                                   }
+                                                               ],
+                                                     "host_reachable":  [
+                                                                            "huggingface.co",
+                                                                            "hf-mirror.com"
+                                                                        ],
+                                                     "installed":  [
+                                                                       "sd15-base",
+                                                                       "animatediff-v2",
+                                                                       "vae-840000",
+                                                                       "sdxl-base"
+                                                                   ],
+                                                     "summary":  "survey: 1.2 TB free at F:\\cgmd\\models, manifest needs 4.3 GB, space ok=True, installed=4"
+                                                 }
+                                 },
+                                 {
+                                     "name":  "comic-deploy",
+                                     "status":  "ok",
+                                     "exit_code":  0,
+                                     "seconds":  1.9,
+                                     "command":  "py -3 \"C:\\cgmd\\0fuye\\skills\\cgmd-hub\\scripts\\deploy_comic.py\" --root \"F:\\apps\" --skip-toonflow",
+                                     "log":  "F:\\cgmd\\runs\\comic-20261204-070843\\comic-deploy.log",
+                                     "receipt":  {
+                                                     "schema":  "cgmd.comic.deploy.v1",
+                                                     "root":  "F:\\apps",
+                                                     "steps":  [
+                                                                   {
+                                                                       "step":  "environment",
+                                                                       "ok":  true,
+                                                                       "detail":  "1198.6 GB free"
+                                                                   },
+                                                                   {
+                                                                       "step":  "pillow",
+                                                                       "ok":  true,
+                                                                       "detail":  "already installed"
+                                                                   },
+                                                                   {
+                                                                       "step":  "leanrea",
+                                                                       "ok":  true,
+                                                                       "detail":  "F:\\apps\\healing-comic\\leanrea\\healing-comic"
+                                                                   },
+                                                                   {
+                                                                       "step":  "compose",
+                                                                       "ok":  true,
+                                                                       "detail":  "3 pages -\u003e F:\\apps\\healing-comic\\out"
+                                                                   },
+                                                                   {
+                                                                       "step":  "video",
+                                                                       "ok":  false,
+                                                                       "detail":  "not produced: ffmpeg is not installed"
+                                                                   }
+                                                               ],
+                                                     "environment":  {
+                                                                         "platform":  "Windows-10-10.0.19045-SP0",
+                                                                         "python":  "3.12.10",
+                                                                         "executable":  "C:\\Users\\BNI\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+                                                                         "root":  "F:\\apps",
+                                                                         "free_bytes":  1286950580224,
+                                                                         "git":  "F:\\Program Files\\Git\\cmd\\git.EXE",
+                                                                         "ffmpeg":  null,
+                                                                         "bun":  null,
+                                                                         "cjk_font":  "C:\\Windows\\Fonts\\msyh.ttc"
+                                                                     },
+                                                     "pages":  {
+                                                                   "count":  3,
+                                                                   "dir":  "F:\\apps\\healing-comic\\out"
+                                                               },
+                                                     "video":  null,
+                                                     "video_skipped_reason":  "ffmpeg is not installed",
+                                                     "ok":  true
+                                                 }
+                                 },
+                                 {
+                                     "name":  "models-install",
+                                     "status":  "ok",
+                                     "exit_code":  0,
+                                     "seconds":  1.1,
+                                     "command":  "py -3 \"C:\\cgmd\\0fuye\\skills\\cgmd-hub\\scripts\\deploy_models.py\" --action install --only core --root \"F:\\cgmd\\models\" --deadline-seconds 326 --out \"F:\\cgmd\\runs\\comic-20261204-070843\\models-install.json\" --quiet",
+                                     "log":  "F:\\cgmd\\runs\\comic-20261204-070843\\models-install.log",
+                                     "receipt":  {
+                                                     "schema":  "cgmd.models.v1",
+                                                     "action":  "install",
+                                                     "root":  "F:\\cgmd\\models",
+                                                     "only":  "core",
+                                                     "dry_run":  false,
+                                                     "ok":  true,
+                                                     "deferred":  [
+
+                                                                  ],
+                                                     "items":  [
+                                                                   {
+                                                                       "name":  "vae-840000",
+                                                                       "set":  "core",
+                                                                       "kind":  "vae",
+                                                                       "path":  "F:\\cgmd\\models\\ComfyUI\\models\\vae\\vae-ft-mse-840000-ema-pruned.safetensors",
+                                                                       "expected_bytes":  334643092,
+                                                                       "note":  "sharper faces/line art than the SD 1.5 stock VAE",
+                                                                       "status":  "present",
+                                                                       "verify":  {
+                                                                                      "tensors":  250,
+                                                                                      "dtypes":  [
+                                                                                                     "F32",
+                                                                                                     "I32"
+                                                                                                 ],
+                                                                                      "header_bytes":  25722,
+                                                                                      "bytes":  334641190,
+                                                                                      "metadata":  {
+                                                                                                       "format":  "pt"
+                                                                                                   },
+                                                                                      "format":  "safetensors"
+                                                                                  }
+                                                                   },
+                                                                   {
+                                                                       "name":  "animatediff-v2",
+                                                                       "set":  "core",
+                                                                       "kind":  "motion",
+                                                                       "path":  "F:\\cgmd\\models\\ComfyUI\\models\\animatediff_models\\mm_sd_v15_v2.ckpt",
+                                                                       "expected_bytes":  1676174818,
+                                                                       "note":  "AnimateDiff v2 motion module: turns stills into short clips",
+                                                                       "status":  "present",
+                                                                       "verify":  {
+                                                                                      "bytes":  1676174818,
+                                                                                      "format":  "torch-zip"
+                                                                                  }
+                                                                   },
+                                                                   {
+                                                                       "name":  "sd15-base",
+                                                                       "set":  "core",
+                                                                       "kind":  "checkpoint",
+                                                                       "path":  "F:\\cgmd\\models\\ComfyUI\\models\\checkpoints\\v1-5-pruned-emaonly.safetensors",
+                                                                       "expected_bytes":  4269265676,
+                                                                       "note":  "SD 1.5 base; anime checkpoints are drop-in replacements later",
+                                                                       "status":  "present",
+                                                                       "verify":  {
+                                                                                      "tensors":  1145,
+                                                                                      "dtypes":  [
+                                                                                                     "F32",
+                                                                                                     "I32",
+                                                                                                     "I64"
+                                                                                                 ],
+                                                                                      "header_bytes":  156444,
+                                                                                      "bytes":  4265146304,
+                                                                                      "metadata":  {
+                                                                                                       "format":  "pt"
+                                                                                                   },
+                                                                                      "format":  "safetensors"
+                                                                                  }
+                                                                   }
+                                                               ],
+                                                     "bytes_downloaded":  0,
+                                                     "bytes_remaining":  0,
+                                                     "time":  "2026-12-04T07:08:48+0800",
+                                                     "comfyui":  {
+                                                                     "status":  "present",
+                                                                     "path":  "F:\\cgmd\\models\\ComfyUI"
+                                                                 },
+                                                     "summary":  "install: 3/3 model(s) ready, 0.0 B downloaded"
+                                                 }
+                                 },
+                                 {
+                                     "name":  "models-verify",
+                                     "status":  "ok",
+                                     "exit_code":  0,
+                                     "seconds":  0.3,
+                                     "command":  "py -3 \"C:\\cgmd\\0fuye\\skills\\cgmd-hub\\scripts\\deploy_models.py\" --action verify --only core --root \"F:\\cgmd\\models\" --out \"F:\\cgmd\\runs\\comic-20261204-070843\\models-verify.json\" --quiet",
+                                     "log":  "F:\\cgmd\\runs\\comic-20261204-070843\\models-verify.log",
+                                     "receipt":  {
+                                                     "schema":  "cgmd.models.v1",
+                                                     "action":  "verify",
+                                                     "root":  "F:\\cgmd\\models",
+                                                     "ok":  true,
+                                                     "items":  [
+                                                                   {
+                                                                       "name":  "sd15-base",
+                                                                       "status":  "ok",
+                                                                       "path":  "F:\\cgmd\\models\\ComfyUI\\models\\checkpoints\\v1-5-pruned-emaonly.safetensors",
+                                                                       "verify":  {
+                                                                                      "tensors":  1145,
+                                                                                      "dtypes":  [
+                                                                                                     "F32",
+                                                                                                     "I32",
+                                                                                                     "I64"
+                                                                                                 ],
+                                                                                      "header_bytes":  156444,
+                                                                                      "bytes":  4265146304,
+                                                                                      "metadata":  {
+                                                                                                       "format":  "pt"
+                                                                                                   },
+                                                                                      "format":  "safetensors"
+                                                                                  }
+                                                                   },
+                                                                   {
+                                                                       "name":  "animatediff-v2",
+                                                                       "status":  "ok",
+                                                                       "path":  "F:\\cgmd\\models\\ComfyUI\\models\\animatediff_models\\mm_sd_v15_v2.ckpt",
+                                                                       "verify":  {
+                                                                                      "bytes":  1676174818,
+                                                                                      "format":  "torch-zip"
+                                                                                  }
+                                                                   },
+                                                                   {
+                                                                       "name":  "vae-840000",
+                                                                       "status":  "ok",
+                                                                       "path":  "F:\\cgmd\\models\\ComfyUI\\models\\vae\\vae-ft-mse-840000-ema-pruned.safetensors",
+                                                                       "verify":  {
+                                                                                      "tensors":  250,
+                                                                                      "dtypes":  [
+                                                                                                     "F32",
+                                                                                                     "I32"
+                                                                                                 ],
+                                                                                      "header_bytes":  25722,
+                                                                                      "bytes":  334641190,
+                                                                                      "metadata":  {
+                                                                                                       "format":  "pt"
+                                                                                                   },
+                                                                                      "format":  "safetensors"
+                                                                                  }
+                                                                   }
+                                                               ],
+                                                     "time":  "2026-12-04T07:08:48+0800",
+                                                     "summary":  "verify: 3/3 checkpoint(s) valid"
+                                                 }
+                                 }
+                             ]
+               },
+    "logs_tail":  [
+                      "CGMD_EXIT_CODE=0 "
+                  ],
+    "note":  "zero-touch auto from hukeying85-ux/0fuye@f9a6ffe",
+    "requested_by":  "runner",
+    "peer":  "hukeying85-ux/0fuye#arena/7ed6241a-0fuye",
+    "worker":  "DESKTOP-IEUDGS5",
+    "started_at":  "2026-12-04T07:08:42+08:00",
+    "finished_at":  "2026-12-04T07:08:48+08:00",
+    "seconds":  5.89
+}
