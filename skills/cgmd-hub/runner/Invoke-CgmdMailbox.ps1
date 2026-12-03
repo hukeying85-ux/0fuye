@@ -1405,6 +1405,7 @@ function Invoke-JobComfy {
         if ($wanted -notmatch '^[A-Za-z]:\\[A-Za-z0-9_ .\\-]*\.(png|jpg|jpeg|mp4)$') {
             return [ordered]@{ status = 'unsupported'; summary = ('comfy: invalid image path ' + $wanted) }
         }
+        $asJpeg = [bool](Get-Property $JobArgs 'to_jpeg' $false)
         $offset = [int](Get-Property $JobArgs 'offset' 0)
         $offset = [math]::Max(0, [math]::Min(40000000, $offset))
         $chunk = [int](Get-Property $JobArgs 'chunk_bytes' 4000000)
@@ -1412,6 +1413,7 @@ function Invoke-JobComfy {
         $line += ' --file ' + $quote + $wanted + $quote + ' --offset ' + [string]$offset
         $line += ' --chunk-bytes ' + [string]$chunk
         $line += ' --runs ' + $quote + $runRoot + $quote
+        if ($asJpeg) { $line += ' --to-jpeg' }
     }
     $line += ' --out ' + $quote + $receiptFile + $quote + ' --quiet'
     $step = Invoke-ComicStep -Name ('comfy-' + $action) -CommandLine $line -Log $logFile -Limit $limit -ReceiptFile $receiptFile -WorkingDirectory $rundir

@@ -844,8 +844,29 @@ def render_video(source: Path, outdir: Path, work: Path, crop: str = "",
 EMBED_SUFFIXES = (".png", ".jpg", ".jpeg", ".mp4")
 
 
+def jpeg_bytes(source: Path, work: Path, quality: int = 3) -> bytes:
+    """Re-encode a png as jpeg, on this box, before it is carried.
+
+    A 4K illustration is 9 MB of png, and 9 MB of png is three mailbox pushes.
+    The same picture as jpeg q3 is under 2 MB and one push - and a wallpaper is
+    not an archive: the pixels that survive are the ones a screen can show.
+    """
+    exe = ffmpeg_path(work)
+    if not exe:
+        raise ComfyError("ffmpeg is not available on this box")
+    done = subprocess.run([exe, "-hide_banner", "-loglevel", "error", "-i", str(source),
+                           "-q:v", str(int(quality)), "-f", "image2pipe",
+                           "-vcodec", "mjpeg", "-"],
+                          capture_output=True)
+    if done.returncode != 0 or not done.stdout:
+        raise ComfyError("ffmpeg could not re-encode %s: %s"
+                         % (source.name, (done.stderr or b"")[-200:].decode("utf-8", "replace")))
+    return done.stdout
+
+
 def embed(file: Path, runs_root: Path, max_bytes: int = 20_000_000,
-          offset: int = 0, chunk: int = 4_000_000) -> Dict[str, Any]:
+          offset: int = 0, chunk: int = 4_000_000, work: Optional[Path] = None,
+          to_jpeg: bool = False, quality: int = 3) -> Dict[str, Any]:
     """Carry a finished image back through the receipt, in slices.
 
     A 4K png is about 10 MB and a 6-second 4K clip about 17 MB, and base64 turns
@@ -861,14 +882,22 @@ def embed(file: Path, runs_root: Path, max_bytes: int = 20_000_000,
         raise ComfyError("refusing %s: not an image" % resolved.name)
     if not resolved.exists():
         raise ComfyError("%s does not exist" % resolved)
-    raw = resolved.read_bytes()
+    carried = resolved
+    if to_jpeg:
+        if resolved.suffix.lower() not in (".png", ".jpg", ".jpeg"):
+            raise ComfyError("refusing to re-encode %s" % resolved.name)
+        raw = jpeg_bytes(resolved, work or resolved.parent, quality=quality)
+        carried = resolved.with_suffix(".jpg")
+    else:
+        raw = resolved.read_bytes()
     if len(raw) > max_bytes:
         raise ComfyError("the image is %d bytes, over the %d byte cap" % (len(raw), max_bytes))
     start = max(0, min(int(offset), len(raw)))
     size = max(1, min(int(chunk), 8_000_000))
     part = raw[start:start + size]
     end = start + len(part)
-    return {"action": "embed", "ok": True, "path": str(resolved), "bytes": len(raw),
+    return {"action": "embed", "ok": True, "path": str(carried),
+            "source": str(resolved), "bytes": len(raw),
             "sha256": hashlib.sha256(raw).hexdigest(), "offset": start,
             "length": len(part), "complete": end == len(raw),
             "png_base64": base64.b64encode(part).decode("ascii"),
@@ -1118,6 +1147,9 @@ def main(argv: Optional[List[str]] = None) -> int:
     parser.add_argument("--crop", default="", help="W:H:X:Y, applied before upscaling")
     parser.add_argument("--fps", type=int, default=24)
     parser.add_argument("--count", type=int, default=3)
+    parser.add_argument("--to-jpeg", dest="to_jpeg", action="store_true",
+                        help="re-encode before carrying, so one push holds it")
+    parser.add_argument("--jpeg-quality", type=int, default=3)
     parser.add_argument("--chunk-bytes", type=int, default=4_000_000)
     parser.add_argument("--embed-max-bytes", type=int, default=20_000_000)
     parser.add_argument("--deadline-seconds", type=float, default=0)
@@ -1192,7 +1224,11 @@ def main(argv: Optional[List[str]] = None) -> int:
             receipt = dict(embed(Path(args.file), runs_root,
                                  max_bytes=max(1, min(40_000_000, args.embed_max_bytes)),
                                  offset=max(0, args.offset),
-                                 chunk=max(1, args.chunk_bytes)), stages=receipt["stages"])
+                                 chunk=max(1, args.chunk_bytes),
+                                 work=Path(args.work) if args.work else None,
+                                 to_jpeg=bool(args.to_jpeg),
+                                 quality=max(1, min(31, args.jpeg_quality))),
+                           stages=receipt["stages"])
         elif args.action == "wallpaper":
             receipt = dict(_wallpaper_stage(apps, args, models_root, work, log),
                            stages=receipt["stages"])

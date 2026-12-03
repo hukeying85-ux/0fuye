@@ -961,3 +961,33 @@ def test_scene_seeds_are_all_different_and_bounded():
     assert "$count = [math]::Max(1, [math]::Min(8, $count))" in worker
     source = (SCRIPTS / "deploy_comfy.py").read_text(encoding="utf-8")
     assert "max(1, min(8, args.count))" in source
+
+
+def test_embed_can_shrink_a_four_k_png_before_carrying_it(monkeypatch, tmp_path):
+    """A 9 MB png is three pushes; the same frame as jpeg is one.  Measured."""
+    runs = tmp_path / "runs"
+    runs.mkdir()
+    png = runs / "scene-01.png"
+    png.write_bytes(b"\x89PNG" + b"0" * 5000)
+    monkeypatch.setattr(comfy, "ffmpeg_path", lambda work: "ffmpeg")
+
+    class Done:
+        returncode = 0
+        stdout = b"\xff\xd8JPEGBODY"
+        stderr = b""
+
+    monkeypatch.setattr(comfy.subprocess, "run", lambda *a, **k: Done())
+    part = comfy.embed(png, runs, work=runs, to_jpeg=True)
+    assert part["bytes"] == len(b"\xff\xd8JPEGBODY")
+    assert part["path"].endswith(".jpg") and part["source"].endswith(".png")
+    assert part["complete"] is True
+
+
+def test_embed_refuses_to_re_encode_what_is_not_a_picture(tmp_path):
+    runs = tmp_path / "runs"
+    runs.mkdir()
+    clip = runs / "clip.mp4"
+    clip.write_bytes(b"mp4")
+    with pytest.raises(comfy.ComfyError) as caught:
+        comfy.embed(clip, runs, to_jpeg=True)
+    assert "refusing to re-encode" in str(caught.value)
