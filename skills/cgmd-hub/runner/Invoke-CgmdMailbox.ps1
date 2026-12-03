@@ -1397,8 +1397,8 @@ function Invoke-JobComfy {
             return [ordered]@{ status = 'unsupported'; summary = ('comfy: invalid video path ' + $wanted) }
         }
         $crop = [string](Get-Property $JobArgs 'crop' '')
-        if ($crop -and ($crop -notmatch '^[0-9]{1,5}x[0-9]{1,5}\+[0-9]{1,5}\+[0-9]{1,5}$')) {
-            return [ordered]@{ status = 'unsupported'; summary = 'comfy: crop must be WxH+X+Y' }
+        if ($crop -and ($crop -notmatch '^[0-9]{1,5}:[0-9]{1,5}:[0-9]{1,5}:[0-9]{1,5}$')) {
+            return [ordered]@{ status = 'unsupported'; summary = 'comfy: crop must be W:H:X:Y' }
         }
         $rate = [int](Get-Property $JobArgs 'fps' 24)
         $rate = [math]::Max(1, [math]::Min(60, $rate))
