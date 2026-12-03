@@ -98,7 +98,10 @@ __all__ = [
     "THRESHOLDS",
     "thresholds",
     "collect",
+    "build_report",
     "classify",
+    "needs_heal",
+    "failed_repairs",
     "build_report",
     "should_notify",
     "heal",
@@ -142,6 +145,8 @@ THRESHOLDS: Dict[str, float] = {
     "notify_cooldown": 360.0,
     # do not re-drop a heal request while the previous one is still pending
     "heal_request_cooldown": 60.0,
+    # a repair that ran and failed gets one retry at most this often
+    "retry_window": 60.0,
 }
 
 # How many queued jobs per ref to inspect (ids sort chronologically).
@@ -203,6 +208,8 @@ def thresholds(overrides: Optional[Dict[str, Any]] = None) -> Dict[str, float]:
     merged["notify_after"] = _env_float("CGMD_WATCHDOG_NOTIFY_AFTER_MIN", merged["notify_after"])
     merged["notify_cooldown"] = _env_float("CGMD_WATCHDOG_NOTIFY_COOLDOWN_MIN",
                                            merged["notify_cooldown"])
+    merged["retry_window"] = _env_float("CGMD_WATCHDOG_RETRY_WINDOW_MIN",
+                                        merged["retry_window"])
     for key, value in (overrides or {}).items():
         if value is not None and key in merged:
             merged[key] = float(value)
@@ -241,6 +248,43 @@ def _tip_epoch(repo: str, sha: str) -> Optional[int]:
     return int(out) if out.isdigit() else None
 
 
+def _receipt_at(repo: str, desk: Any, sha: str, job_id: str) -> Dict[str, Any]:
+    """The receipt for ``job_id`` at ``sha``, or ``{}``."""
+    return desk.read_json(repo, sha, "outbox/%s.json" % job_id) or {}
+
+
+def _answered_elsewhere(repo: str, desk: Any, rows: List[Tuple[str, str]],
+                        job_id: str, own_ref: str) -> bool:
+    """Has ``job_id`` been answered on any ref other than its own queue?
+
+    The mailbox worker answers on ``hub/mailbox``; the poll worker answers onto
+    the peer ref it was reached through, which is not always the ref the job sat
+    on. Both are evidence that somebody read the request.
+    """
+    for branch, sha in rows:
+        if branch == own_ref:
+            continue
+        if _receipt_at(repo, desk, sha, job_id):
+            return True
+    return False
+
+
+def _answered_at(desk: Any, repo: str, rows: List[Tuple[str, str]], job_id: str,
+                 own_ref: str = "") -> str:
+    """When ``job_id`` got a receipt, and on which ref - empty string if never.
+
+    The desk writes receipts to ``hub/mailbox``, but the *poll* worker writes to
+    its peer ref (``<peer>/<branch>``), so a receipt is looked for in both.
+    """
+    for branch, sha in rows:
+        if branch != desk.ANSWER_REF and not (own_ref and branch == own_ref):
+            continue
+        if desk.read_blob(repo, sha, "outbox/%s.json" % job_id):
+            receipt = desk.read_json(repo, sha, "outbox/%s.json" % job_id) or {}
+            return str(receipt.get("generated_at") or "")
+    return ""
+
+
 def unanswered_jobs(repo: str, desk: Any, rows: List[Tuple[str, str]],
                     limit: int = MAX_JOBS_PER_REF) -> List[Dict[str, Any]]:
     """Queued requests on every ``arena/*-jobs`` ref that have no receipt yet.
@@ -248,11 +292,6 @@ def unanswered_jobs(repo: str, desk: Any, rows: List[Tuple[str, str]],
     This is the part a heartbeat cannot tell you: the desk may be *up* and still
     not answering, because the job sat on a branch its loaded worker cannot see.
     """
-    mailbox_sha = ""
-    for branch, sha in rows:
-        if branch == desk.ANSWER_REF:
-            mailbox_sha = sha
-            break
     found: List[Dict[str, Any]] = []
     for branch, sha in rows:
         if not branch.endswith("-jobs"):
@@ -261,8 +300,7 @@ def unanswered_jobs(repo: str, desk: Any, rows: List[Tuple[str, str]],
                  if path.endswith(".json")][-limit:]
         for path in paths:
             job_id = os.path.basename(path)[:-5]
-            if mailbox_sha and desk.read_blob(repo, mailbox_sha,
-                                              "outbox/%s.json" % job_id):
+            if _answered_elsewhere(repo, desk, rows, job_id, branch):
                 continue
             request = desk.read_json(repo, sha, path) or {}
             found.append({
@@ -274,6 +312,49 @@ def unanswered_jobs(repo: str, desk: Any, rows: List[Tuple[str, str]],
                 "age_minutes": _age_minutes(request.get("created_at")),
             })
     return found
+
+
+def failed_repairs(repo: str, desk: Any, rows: List[Tuple[str, str]],
+                   limit: int = 5) -> List[Dict[str, Any]]:
+    """A repair job that *ran* and still failed: the desk is up, but unhealed.
+
+    Without this the watchdog would keep reporting ``alive`` while the panel is
+    still down, because a ``fail`` receipt is itself proof of life. Only ``deskfix``
+    counts: a rejected 4K render says nothing about the machine's health.
+    """
+    out: List[Dict[str, Any]] = []
+    for branch, sha in rows:
+        if not branch.endswith("-jobs"):
+            continue
+        paths = [path for path in sorted(desk.list_files(repo, sha, "inbox"))
+                 if path.endswith(".json")][-MAX_JOBS_PER_REF:]
+        for path in paths:
+            request = desk.read_json(repo, sha, path) or {}
+            if request.get("kind") != "deskfix":
+                continue
+            job_id = os.path.basename(path)[:-5]
+            # the mailbox worker answers on hub/mailbox, the poll worker on the
+            # peer ref it was reached through: read both before concluding that
+            # the repair was never attempted
+            receipt = {}
+            for _, answer_sha in rows:
+                receipt = _receipt_at(repo, desk, answer_sha, job_id)
+                if receipt:
+                    break
+            if not receipt:
+                continue
+            if str(receipt.get("status") or "").lower() not in ("fail", "error"):
+                continue
+            out.append({
+                "id": job_id,
+                "status": receipt.get("status"),
+                "summary": str(receipt.get("summary") or "")[:160],
+                "answered_at": receipt.get("generated_at", ""),
+                "branch": request.get("args", {}).get("branch", ""),
+                "age_minutes": _age_minutes(receipt.get("generated_at")),
+            })
+    out.sort(key=lambda item: item.get("answered_at") or "", reverse=True)
+    return out[:limit]
 
 
 def _read_state_at(repo: str, desk: Any, branch: str, sha: str) -> Dict[str, Any]:
@@ -379,6 +460,7 @@ def collect(repo: str, remote: str = "origin", fetch: bool = True,
                 state[key] = discovered[key]
     state["branches"] = rows
     state["unanswered"] = unanswered_jobs(repo, desk, rows)
+    state["failed_repairs"] = failed_repairs(repo, desk, rows)
     if not state.get("found"):
         return state
 
@@ -387,6 +469,10 @@ def collect(repo: str, remote: str = "origin", fetch: bool = True,
     evidence["freshest_age_minutes"] = silent
     state["verdict"] = verdict
     state["alive"] = verdict == "alive"
+    # A `deskfix` receipt that says `fail` is proof the worker is *alive* - and
+    # proof the panel is still down. Without this the watchdog would call the
+    # desk healthy forever while the machine it watches stays broken.
+    state["needs_retry"] = bool(state["failed_repairs"])
     return state
 
 
@@ -418,6 +504,7 @@ def build_report(state: Dict[str, Any], limits: Dict[str, float],
         "down_minutes": round(silent, 1) if silent is not None else None,
         "unanswered_jobs": state.get("unanswered") or [],
         "unanswered_count": len(state.get("unanswered") or []),
+        "failed_repairs": state.get("failed_repairs") or [],
         "thresholds": {key: limits[key] for key in ("stale", "down", "notify_after")
                        if key in limits},
         "heal": previous.get("heal") or {},
@@ -494,11 +581,41 @@ def _pending_heal_request(desk: Any, repo: str, branch: str,
     return request
 
 
+def needs_heal(report: Dict[str, Any],
+               limits: Optional[Dict[str, float]] = None) -> Tuple[bool, str]:
+    """Is there anything to do? A repair that ran and failed counts as work.
+
+    A ``deskfix`` receipt saying ``fail`` is evidence of two things at once: the
+    worker is alive (so liveness says nothing) and the machine is still broken.
+    Retrying is throttled by the same window as a pending heal request, so a
+    desk that cannot fix itself is asked at most once an hour.
+    """
+    limits = limits or thresholds()
+    verdict = report.get("verdict")
+    if verdict in ("stale", "down"):
+        return True, "verdict %s, silent %s min" % (verdict, report.get("down_minutes"))
+    if verdict == "unknown":
+        return True, "the desk is not discoverable: %s" % (report.get("reason") or "?")
+    repairs = report.get("failed_repairs") or []
+    if repairs:
+        newest = repairs[0]
+        age = _age_minutes(newest.get("answered_at"))
+        if age is not None and age < limits["retry_window"]:
+            return False, ("repair %s failed %s (%s); retry window has %.0f min left"
+                           % (newest.get("id"), newest.get("answered_at"),
+                              newest.get("summary"),
+                              limits["retry_window"] - age))
+        return True, "repair %s failed and was not retried: %s" % (
+            newest.get("id"), newest.get("summary") or "no summary")
+    return False, "the desk answered recently and every repair held"
+
+
 def heal(repo: str, report: Dict[str, Any], remote: str = "origin",
          queue_deskfix: bool = True, push_heal: bool = True,
          notify: bool = True, origin: str = "desk-watchdog",
          dry_run: bool = False, previous: Optional[Dict[str, Any]] = None,
          limits: Optional[Dict[str, float]] = None,
+         retry_job: Optional[Dict[str, Any]] = None,
          beacon: Optional[Beacon] = None) -> Dict[str, Any]:
     """Do everything that can be done from outside the machine."""
     desk = desk_module()
@@ -518,11 +635,20 @@ def heal(repo: str, report: Dict[str, Any], remote: str = "origin",
                                   % desk.job_ref_for(desk.head_branch(repo))})
     elif queue_deskfix:
         try:
+            # a retry has to name the branch that failed, or the desk would
+            # "fix" a branch that is not the one it was broken on
+            args = {}
+            if retry_job and retry_job.get("branch"):
+                args = {"branch": str(retry_job["branch"])}
             job_id, job_ref = desk.queue_job(
-                repo, "deskfix", args={}, note="desk watchdog: %s" % verdict,
+                repo, "deskfix", args=args,
+                note="desk watchdog: %s%s" % (verdict,
+                                              "" if not retry_job
+                                              else " retry of %s" % retry_job.get("id")),
                 timeout_s=900, remote=remote)
             actions.append({"action": "queue-deskfix", "status": "ok",
-                            "job_id": job_id, "ref": job_ref})
+                            "job_id": job_id, "ref": job_ref,
+                            "retry_of": (retry_job or {}).get("id")})
         except Exception as error:            # a 403 on somebody else's ref is normal
             actions.append({"action": "queue-deskfix", "status": "failed",
                             "detail": str(error)[:300]})
@@ -692,27 +818,45 @@ def cmd_check(args, repo: str) -> int:
 
 
 def cmd_heal(args, repo: str) -> int:
+    limits = _limits(args)
     state = collect(repo, args.remote, fetch=not args.no_fetch,
                     desk_branch=args.desk_branch)
     previous = read_report(repo, args.remote, fetch=False)
-    report = build_report(state, _limits(args), previous=previous)
+    report = build_report(state, limits, previous=previous)
     report["evidence"] = state.get("evidence") or {}
-    if report["verdict"] == "alive" and not args.force:
+    # A `fail` deskfix receipt is evidence of two things at once: the worker is
+    # alive, and the repair did not hold. Liveness alone must not end the chain.
+    do_retry = bool(report.get("failed_repairs"))
+    retry_ok, retry_why = needs_heal(report, limits)
+    if report["verdict"] == "alive" and not args.force and not do_retry:
         report["heal"] = {"at": beijing_iso(beijing_now()), "by": args.origin,
                           "verdict": "alive",
                           "actions": [{"action": "none", "status": "ok",
                                        "detail": "the desk answered recently"}]}
         publish_report(repo, report, args.remote, dry_run=args.dry_run)
         if args.json:
-            _print(report)
+            _print(dict(report, published=None))
         else:
             sys.stdout.write("desk is alive (%s @ %s); nothing to heal\n"
                              % (report.get("desk_branch"), report.get("desk_head")))
         return 0
+    if do_retry and not retry_ok:
+        report["heal"] = {"at": beijing_iso(beijing_now()), "by": args.origin,
+                          "verdict": report["verdict"], "retry": retry_why,
+                          "actions": [{"action": "none", "status": "skipped",
+                                       "detail": retry_why}]}
+        publish_report(repo, report, args.remote, dry_run=args.dry_run)
+        if args.json:
+            _print(dict(report, published=None))
+        else:
+            sys.stdout.write("desk is alive but the last repair failed (%s); waiting "
+                             "out the retry window\n" % retry_why)
+        return 0
     outcome = heal(repo, report, remote=args.remote,
                    queue_deskfix=not args.no_queue, push_heal=not args.no_push,
                    notify=not args.no_notify, origin=args.origin,
-                   dry_run=args.dry_run, previous=previous, limits=_limits(args))
+                   dry_run=args.dry_run, previous=previous, limits=limits,
+                   retry_job=(report.get("failed_repairs") or [None])[0])
     report = outcome["report"]
     commit = publish_report(repo, report, args.remote, dry_run=args.dry_run)
     if args.json:
@@ -727,16 +871,23 @@ def cmd_heal(args, repo: str) -> int:
                                 or item.get("job_id") or ""))
         if commit:
             sys.stdout.write("report published on %s @ %s\n" % (REPORT_REF, commit[:7]))
-    dispatched = any(item["action"] != "notify" and item["status"] == "ok"
+    # A dry run has nothing to dispatch, so "ok" would be a lie and "failed"
+    # would be noise: judge it by whether the actions it *would* take were refused.
+    dispatched = any(item["action"] != "notify"
+                     and item["status"] in ("ok", "dry-run")
                      for item in outcome["actions"])
-    attempted = any(item["action"] != "notify" and item["status"] == "failed"
-                    for item in outcome["actions"])
-    if report["verdict"] == "alive" or dispatched:
+    if report["verdict"] == "alive" or dispatched or not _refused(outcome):
         return 0
-    # every channel failed (no write access, git down): say so loudly
-    sys.stderr.write("desk watchdog: could not dispatch any heal action%s\r\n"
-                     % (" - see the report" if attempted else ""))
+    # every channel was refused (no write access, git down): say so loudly
+    sys.stderr.write("desk watchdog: could not dispatch any heal action - see the "
+                     "report\r\n")
     return 3
+
+
+def _refused(outcome: Dict[str, Any]) -> bool:
+    """Was every write channel refused? (403, no ref, git down.)"""
+    return any(item["action"] != "notify" and item["status"] == "failed"
+               for item in outcome.get("actions") or [])
 
 
 def cmd_show(args, repo: str) -> int:

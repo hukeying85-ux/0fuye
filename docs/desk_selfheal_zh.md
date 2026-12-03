@@ -146,7 +146,20 @@ desk DESKTOP-IEUDGS5 on arena/7a7d9004-0fuye @ 74357ec: stale (silent 127.4 min,
 | `hub/watchdog:results/status/desk_watchdog.json` | 只有仓库令牌 | ❌ | ✅ |
 
 会话跑 `heal` 时，写不动的通道会如实记成 `failed`/`skipped`，**已经排出去的工单不受影响**；
-`--dry-run` 保证一个字都不写（有单测）。
+`--dry-run` 保证一个字都不写（有单测），并且退出 0 —— 它什么都没写，报 3 是假警报
+（这条正是 dry run 自己抓出来的）。
+
+### 3.4 「活着但没修好」也要接着修（`failed_repairs`）
+
+2026-12-03 那两条 `deskfix` 回执是 `fail` —— **回执本身就是机器活着的证据**，
+所以只看 liveness 会永远报 `alive`，而面板一直挂着。于是 `collect` 额外扫
+`arena/*-jobs:inbox` 里的 `deskfix` 请求，去 `hub/mailbox:outbox` 和轮询 worker 的
+peer ref 找回执；状态是 `fail`/`error` 就记进 `failed_repairs`，并且：
+
+* `needs_heal()` 认为这仍是**待办**，但受 `retry_window`（默认 60 min，
+  `CGMD_WATCHDOG_RETRY_WINDOW_MIN`）节流 —— 修不好的机器最多每小时被问一次；
+* 重试工单会**带上当时那条 `branch`**（`args.branch`），否则等于把另一台机器修好；
+* 只有 `deskfix` 算数：一张 4K 渲染失败的回执说明不了机器健康（有单测）。
 
 ---
 
@@ -221,12 +234,13 @@ powercfg.exe /change standby-timeout-dc 0
 
 ```bash
 PYTHONPATH=.:code/cgmd:code/federation MPLBACKEND=Agg python -m pytest \
-    tests/test_desk_watchdog.py tests/test_desk_selfheal.py -q
+    tests/test_desk_watchdog.py tests/test_desk_selfheal.py -q     # 48 条，约 3 s
 ```
 
-* `test_desk_watchdog.py`（24 条）：判定纯函数、告警节流、报告与信件的 schema、
-  **真 git 远端**上的发现/未应答工单/回执去重、两条通道的派发与 403 兜底、
-  `--dry-run` 一字不写、退出码、以及「只准用标准库」。
+* `test_desk_watchdog.py`（31 条）：判定纯函数、告警节流、重试窗口、报告与信件的 schema、
+  **真 git 远端**上的发现/未应答工单/三处回执去重（信箱 ref、peer ref、队列 ref 自身）、
+  两条通道的派发与 403 兜底、`--dry-run` 一字不写且退出 0、
+  `fail` 回执既算活着也算待办、渲染失败不算机器坏、以及「只准用标准库」。
 * `test_desk_selfheal.py`（17 条）：新脚本存在且纯 ASCII、PowerShell 与 Python 两侧的
   schema 字符串一致、五种修复都在、轮询器**先自愈再叫 worker**（顺序断言）、
   注册器带 `AtLogOn`/`WakeToRun`/3650 天重复、`Restart-Panel` 必须留下原因、

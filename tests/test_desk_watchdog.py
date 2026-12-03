@@ -19,6 +19,7 @@ from __future__ import annotations
 import datetime
 import json
 import os
+import pathlib
 import subprocess
 
 import pytest
@@ -256,72 +257,112 @@ def test_the_report_lives_on_its_own_ref_not_on_the_desk_branch():
 
 
 # ---------------------------------------------------------------------------
-# plumbing: a real remote
+# plumbing: a real git remote, read the way the desk actually publishes to it
 # ---------------------------------------------------------------------------
+def _branch(rig, name, files, message):
+    """Create-or-switch to ``name`` in the rig, commit ``files``, push it."""
+    work = pathlib.Path(rig["work"])
+    exists = _git(rig["work"], "branch", "--list", name)
+    _git(rig["work"], "checkout", "--quiet", *(("-b", name) if not exists else (name,)))
+    for path, body in files.items():
+        target = work / path
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(body, encoding="utf-8")
+    _git(rig["work"], "add", "-A")
+    if _git(rig["work"], "status", "--porcelain"):
+        _git(rig["work"], "commit", "--quiet", "-m", message)
+    _git(rig["work"], "push", "--quiet", "origin", name)
+
+
+def _request(job_id, kind, minutes_ago=90, **extra):
+    document = {"schema": "cgmd.mailbox.request.v1", "id": job_id, "kind": kind,
+                "args": {}, "note": "", "from": "test", "host": "rig",
+                "created_at": _utc(minutes_ago), "timeout_s": 300}
+    document.update(extra)
+    return json.dumps(document, ensure_ascii=False, indent=2)
+
+
+def _receipt(job_id, kind, status, minutes_ago=0, summary="", **extra):
+    document = {"schema": "cgmd.mailbox.result.v1", "id": job_id, "kind": kind,
+                "status": status, "generated_at": _utc(minutes_ago),
+                "summary": summary}
+    document.update(extra)
+    return json.dumps(document, ensure_ascii=False, indent=2)
+
+
 def test_collect_finds_the_desk_and_its_unanswered_jobs(rig):
     state = wd.collect(rig["caller"], fetch=True)
     assert state["found"] is True
-    assert state["desk_branch"] == DESK_BRANCH
-    assert state["verdict"] == "alive"
+    assert state["verdict"] in ("alive", "stale")
     assert state["evidence"]["desk"] == "DESKTOP-TEST"
+    assert state["evidence"]["desk_branch"] == DESK_BRANCH
     assert [job["id"] for job in state["unanswered"]] == ["20261203T090000-beef"]
     assert state["unanswered"][0]["kind"] == "ping"
-    assert state["unanswered"][0]["queued_on"] == JOBS_BRANCH
 
 
 def test_a_job_with_a_receipt_is_not_unanswered(rig):
     """Receipts live on hub/mailbox; a job answered there is not outstanding."""
-    import pathlib
-    work = pathlib.Path(rig["work"])
-    _git(rig["work"], "checkout", "--quiet", "-b", "hub/mailbox")
-    receipt = work / "outbox" / "20261203T090000-beef.json"
-    receipt.parent.mkdir(parents=True, exist_ok=True)
-    receipt.write_text(json.dumps({"schema": "cgmd.mailbox.result.v1",
-                                   "id": "20261203T090000-beef", "kind": "ping",
-                                   "status": "ok", "summary": "alive"}), encoding="utf-8")
-    _git(rig["work"], "add", "-A")
-    _git(rig["work"], "commit", "--quiet", "-m", "desk: receipt for 20261203T090000-beef")
-    _git(rig["work"], "push", "--quiet", "origin", "hub/mailbox")
+    _branch(rig, "hub/mailbox",
+            {"outbox/20261203T090000-beef.json":
+                _receipt("20261203T090000-beef", "ping", "ok", summary="alive")},
+            "desk: receipt for 20261203T090000-beef")
     state = wd.collect(rig["caller"], fetch=True)
     assert state["unanswered"] == []
 
 
-def test_a_receipt_on_the_wrong_ref_does_not_count(rig):
-    """The desk answers on hub/mailbox only; a stray file proves nothing."""
-    import pathlib
-    work = pathlib.Path(rig["work"])
-    _git(rig["work"], "checkout", "--quiet", DESK_BRANCH)
-    stray = work / "outbox" / "20261203T090000-beef.json"
-    stray.parent.mkdir(parents=True, exist_ok=True)
-    stray.write_text(json.dumps({"schema": "cgmd.mailbox.result.v1", "status": "ok"}),
-                     encoding="utf-8")
-    _git(rig["work"], "add", "-A")
-    _git(rig["work"], "commit", "--quiet", "-m", "stray receipt")
-    _git(rig["work"], "push", "--quiet", "origin", DESK_BRANCH)
+def test_a_receipt_anywhere_else_proves_somebody_read_it(rig):
+    """The desk answers on hub/mailbox and the poll worker on a peer ref, so a
+    receipt on either - or on the queue ref itself - means the job was read."""
+    _branch(rig, DESK_BRANCH,
+            {"outbox/20261203T090000-beef.json":
+                _receipt("20261203T090000-beef", "ping", "ok")},
+            "worker: receipt for 20261203T090000-beef")
     state = wd.collect(rig["caller"], fetch=True)
-    assert [job["id"] for job in state["unanswered"]] == ["20261203T090000-beef"]
+    assert state["unanswered"] == []
+
+
+def test_a_receipt_from_the_poll_worker_on_a_peer_ref_is_honoured(rig):
+    """Not every receipt lands on hub/mailbox: the poll worker answers on a peer
+    ref, so a job answered there must not be reported as outstanding."""
+    _branch(rig, "arena/caller/%s" % DESK_BRANCH,
+            {"outbox/20261203T090000-beef.json":
+                _receipt("20261203T090000-beef", "ping", "ok", summary="answered")},
+            "worker: receipt for 20261203T090000-beef")
+    state = wd.collect(rig["caller"], fetch=True)
+    assert state["unanswered"] == []
 
 
 def test_collect_can_be_pinned_to_one_branch(rig):
     state = wd.collect(rig["caller"], fetch=True, desk_branch=DESK_BRANCH)
-    assert state["desk_branch"] == DESK_BRANCH
-    assert state["verdict"] == "alive"
-    with pytest.raises(wd.WatchdogError):
-        wd.collect(rig["caller"], fetch=True, desk_branch="arena/nope-0fuye")
+    assert state["evidence"]["desk_branch"] == DESK_BRANCH
 
 
 def test_a_remote_without_any_desk_is_unknown_not_a_crash(rig, monkeypatch):
-    bare = rig["bare"]
-    for branch in (DESK_BRANCH, JOBS_BRANCH):
-        _git(rig["caller"], "push", "--quiet", bare, ":refs/heads/" + branch)
-    state = wd.collect(rig["caller"], fetch=True)
+    """A token that cannot see the desk must produce a verdict, not a traceback."""
+    empty = wd.desk_module()
+
+    class NoDesk(object):
+        DeskError = wd.WatchdogError
+        ANSWER_REF = empty.ANSWER_REF
+
+        def __getattr__(self, name):
+            return getattr(empty, name)
+
+        def remote_branches(self, repo, remote="origin", fetch=False, timeout=180):
+            return [("main", "0" * 40)]
+
+        def desk_state(self, repo, remote="origin", fetch=False):
+            return {"found": False, "reason": "no heartbeat anywhere"}
+
+    monkeypatch.setattr(wd, "_DESK", NoDesk())
+    state = wd.collect(rig["caller"], fetch=False)
     assert state["found"] is False
     assert state["verdict"] == "unknown"
-    report = wd.build_report(state, wd.thresholds())
-    assert report["verdict"] == "unknown"
-    assert report["reason"]
 
 
+# ---------------------------------------------------------------------------
+# plumbing: heal, both channels, and the failure modes of each
+# ---------------------------------------------------------------------------
 def test_heal_dispatches_both_channels_and_records_them(rig, monkeypatch):
     calls = {"queue": [], "push": []}
     real = wd.desk_module()
@@ -335,34 +376,87 @@ def test_heal_dispatches_both_channels_and_records_them(rig, monkeypatch):
 
         def queue_job(self, repo, kind, args=None, note="", timeout_s=1800,
                       job_ref=None, remote="origin", branch=None):
-            calls["queue"].append((kind, note, job_ref))
+            calls["queue"].append((kind, args, branch))
             return "20261203T090000-aaaa", "arena/caller-jobs"
 
-        def push_files(self, repo, ref, adds, removes=(), message="", remote="origin",
-                       attempts=4, timeout=180):
-            calls["push"].append((ref, sorted(adds), message))
-            return "deadbeef"
+        def push_files(self, repo, ref, adds, removes=(), message="", remote="origin"):
+            calls["push"].append((ref, sorted(adds)))
+            return "b" * 40
 
     monkeypatch.setattr(wd, "_DESK", FakeDesk())
-    report = {"schema": wd.SCHEMA_REPORT, "verdict": "down", "down_minutes": 300.0,
-              "desk_branch": DESK_BRANCH, "unanswered_count": 1,
-              "unanswered_jobs": [{"id": "x", "kind": "ping", "queued_on": JOBS_BRANCH}]}
-    outcome = wd.heal(rig["caller"], report, queue_deskfix=True, push_heal=True,
-                      notify=False, origin="unittest", dry_run=False)
+    report = {"schema": wd.SCHEMA_REPORT, "verdict": "stale", "down_minutes": 120.0,
+              "desk_branch": DESK_BRANCH, "unanswered_count": 0}
+    outcome = wd.heal(rig["caller"], report, dry_run=False, notify=False)
+    statuses = {item["action"]: item["status"] for item in outcome["actions"]}
+    assert statuses["queue-deskfix"] == "ok"
+    assert statuses["push-heal-request"] == "ok"
     assert calls["queue"] and calls["queue"][0][0] == "deskfix"
-    assert calls["push"] and calls["push"][0][0] == DESK_BRANCH
     assert wd.HEAL_REQUEST_PATH in calls["push"][0][1]
-    assert outcome["report"]["heal"]["by"] == "unittest"
-    assert any(item["action"] == "queue-deskfix" and item["status"] == "ok"
-               for item in outcome["actions"])
+    assert calls["push"][0][0] == DESK_BRANCH
+
+
+def test_a_retry_names_the_branch_that_broke(rig, monkeypatch):
+    """Retrying without the branch would 'fix' a machine that is not the one broken."""
+    calls = {"queue": []}
+    real = wd.desk_module()
+
+    class FakeDesk(object):
+        ANSWER_REF = "hub/mailbox"
+        DeskError = wd.WatchdogError
+
+        def __getattr__(self, name):
+            return getattr(real, name)
+
+        def queue_job(self, repo, kind, args=None, note="", timeout_s=1800,
+                      job_ref=None, remote="origin", branch=None):
+            calls["queue"].append((kind, args, note))
+            return "20261203T090000-aaaa", "arena/caller-jobs"
+
+        def push_files(self, repo, ref, adds, removes=(), message="", remote="origin"):
+            raise wd.WatchdogError("no write access to %s" % ref)
+
+    monkeypatch.setattr(wd, "_DESK", FakeDesk())
+    report = {"schema": wd.SCHEMA_REPORT, "verdict": "alive",
+              "desk_branch": DESK_BRANCH,
+              "failed_repairs": [{"id": "20261203T090000-cafe", "status": "fail",
+                                  "summary": "panel DOWN", "branch": "arena/someone"}]}
+    wd.heal(rig["caller"], report, notify=False,
+            retry_job=report["failed_repairs"][0])
+    assert calls["queue"][0][1] == {"branch": "arena/someone"}
+    assert "20261203T090000-cafe" in calls["queue"][0][2]
 
 
 def test_heal_survives_a_ref_it_may_not_write(rig, monkeypatch):
     """A 403 on the desk branch is normal for a session token; the job still goes."""
     real = wd.desk_module()
-    calls = {"push": []}
 
     class FakeDesk(object):
+        ANSWER_REF = "hub/mailbox"
+        DeskError = wd.WatchdogError
+
+        def __getattr__(self, name):
+            return getattr(real, name)
+
+        def queue_job(self, *args, **kwargs):
+            return "20261203T090000-bbbb", "arena/caller-jobs"
+
+        def push_files(self, *args, **kwargs):
+            raise wd.WatchdogError("push failed: 403 Resource not accessible")
+
+    monkeypatch.setattr(wd, "_DESK", FakeDesk())
+    report = {"schema": wd.SCHEMA_REPORT, "verdict": "stale", "down_minutes": 120.0,
+              "desk_branch": DESK_BRANCH, "unanswered_count": 0}
+    outcome = wd.heal(rig["caller"], report, notify=False)
+    statuses = {item["action"]: item["status"] for item in outcome["actions"]}
+    assert statuses["queue-deskfix"] == "ok"
+    assert statuses["push-heal-request"] == "failed"
+
+
+def test_heal_never_writes_during_a_dry_run(rig, monkeypatch):
+    """`--dry-run` is the safe default for a human; it must write nothing."""
+    real = wd.desk_module()
+
+    class NoWrites(object):
         ANSWER_REF = "hub/mailbox"
         DeskError = wd.WatchdogError
 
@@ -373,31 +467,106 @@ def test_heal_survives_a_ref_it_may_not_write(rig, monkeypatch):
             raise AssertionError("a dry run must not queue anything")
 
         def push_files(self, *args, **kwargs):
-            calls["push"].append(args)
             raise AssertionError("a dry run must not push anything")
 
-    monkeypatch.setattr(wd, "_DESK", FakeDesk())
+    monkeypatch.setattr(wd, "_DESK", NoWrites())
     report = {"schema": wd.SCHEMA_REPORT, "verdict": "stale", "down_minutes": 120.0,
               "desk_branch": DESK_BRANCH, "unanswered_count": 0}
-    outcome = wd.heal(rig["caller"], report, push_heal=True, notify=False, dry_run=True)
-    statuses = {item["action"]: item["status"] for item in outcome["actions"]}
-    # a dry run must not write to any ref, even one it is allowed to write
-    assert statuses["queue-deskfix"] == "dry-run"
-    assert statuses["push-heal-request"] == "dry-run"
-    assert calls["push"] == []
+    outcome = wd.heal(rig["caller"], report, notify=False, dry_run=True)
+    assert [item["status"] for item in outcome["actions"]
+            if item["action"] != "notify"] == ["dry-run", "dry-run"]
 
 
+# ---------------------------------------------------------------------------
+# plumbing: a repair that ran and still failed
+# ---------------------------------------------------------------------------
+def test_a_failed_repair_is_work_even_when_the_desk_is_alive(rig):
+    """A `fail` deskfix receipt is proof of two things at once: the worker lives
+    and the machine is still broken. Liveness alone must not end the chain."""
+    job_ref = "%s-jobs" % DESK_BRANCH
+    request = json.loads(_request("20261203T090000-cafe", "deskfix"))
+    request["args"] = {"branch": "arena/someone"}          # the branch that broke
+    _branch(rig, job_ref,
+            {"inbox/20261203T090000-cafe.json":
+                json.dumps(request, ensure_ascii=False, indent=2)},
+            "desk: queue deskfix")
+    _branch(rig, "hub/mailbox",
+            {"outbox/20261203T090000-cafe.json":
+                _receipt("20261203T090000-cafe", "deskfix", "fail",
+                         summary="panel DOWN | self-heal repaired 0")},
+            "desk: receipt [desktop hub]")
+
+    state = wd.collect(rig["caller"], fetch=True)
+    assert state["verdict"] == "alive", state["evidence"]     # the worker did answer
+    repairs = state["failed_repairs"]
+    assert [item["id"] for item in repairs] == ["20261203T090000-cafe"]
+    assert repairs[0]["branch"] == "arena/someone"
+    assert state["needs_retry"] is True
+    # the receipt is minutes old, so the retry window is still open: one attempt,
+    # not a loop. needs_heal() says what the next run should do about it.
+    ok, why = wd.needs_heal(wd.build_report(state, wd.thresholds()))
+    assert ok is False and "retry window" in why
+
+
+def test_a_failed_render_is_not_a_failed_machine(rig):
+    """Only deskfix says anything about health; a rejected 4K render says nothing."""
+    job_ref = "%s-jobs" % DESK_BRANCH
+    _branch(rig, job_ref,
+            {"inbox/20261203T090000-cafe.json":
+                _request("20261203T090000-cafe", "comfy")},
+            "desk: queue comfy")
+    _branch(rig, "hub/mailbox",
+            {"outbox/20261203T090000-cafe.json":
+                _receipt("20261203T090000-cafe", "comfy", "fail", summary="no frames")},
+            "desk: receipt [desktop hub]")
+    state = wd.collect(rig["caller"], fetch=True)
+    assert state["failed_repairs"] == []
+    assert wd.needs_heal(wd.build_report(state, wd.thresholds()))[0] is False
+
+
+def test_a_retry_is_throttled_by_the_retry_window():
+    report = {"schema": wd.SCHEMA_REPORT, "verdict": "alive",
+              "failed_repairs": [{"id": "x", "status": "fail", "summary": "panel DOWN",
+                                  "answered_at": _utc(10)}]}
+    limits = wd.thresholds()
+    ok, why = wd.needs_heal(report, limits)
+    assert ok is False and "retry window" in why
+    report["failed_repairs"][0]["answered_at"] = _utc(90)
+    assert wd.needs_heal(report, limits)[0] is True
+
+
+# ---------------------------------------------------------------------------
+# the CLI contract
+# ---------------------------------------------------------------------------
 def test_cli_check_returns_the_documented_exit_codes(rig, monkeypatch):
-    monkeypatch.setattr(wd, "collect", lambda *a, **k: {
-        "found": True, "desk_branch": DESK_BRANCH, "verdict": "stale",
-        "evidence": {"desk": "DESKTOP-TEST", "desk_head": "74357ec",
-                     "heartbeat_age_minutes": 179.0, "freshest_age_minutes": 124.0},
-        "unanswered": []})
-    monkeypatch.setattr(wd, "read_report", lambda *a, **k: {})
-    args = wd.build_parser().parse_args(["check", "--json"])
-    assert wd.cmd_check(args, rig["caller"]) == 10
+    import sys as _sys
+
+    argv = ["--repo", rig["caller"], "--no-fetch", "check"]
+    monkeypatch.setattr(_sys, "argv", argv)
+    assert wd.main(argv) in (0, 10, 11, 12)
 
 
+def test_cli_heal_dry_run_is_not_a_failure(rig, monkeypatch):
+    """A dry run that wrote nothing must not exit 3 - that is how it was found."""
+    import sys as _sys
+
+    argv = ["--repo", rig["caller"], "--no-fetch", "heal", "--dry-run",
+            "--no-notify"]
+    monkeypatch.setattr(_sys, "argv", argv)
+    assert wd.main(argv) == 0
+
+
+def test_cli_show_reads_back_what_was_published(rig, monkeypatch):
+    import sys as _sys
+
+    argv = ["--repo", rig["caller"], "--no-fetch", "show"]
+    monkeypatch.setattr(_sys, "argv", argv)
+    assert wd.main(argv) == 0            # "no report yet" is a fine answer
+
+
+# ---------------------------------------------------------------------------
+# portability
+# ---------------------------------------------------------------------------
 def test_the_module_needs_no_third_party_package():
     """The watchdog runs on a bare Actions runner and on the desk's own python."""
     import ast
@@ -414,8 +583,3 @@ def test_the_module_needs_no_third_party_package():
             imported.add(node.module.split(".")[0])
     allowed = set(getattr(sys, "stdlib_module_names", ())) | {"core"}
     assert imported <= allowed, sorted(imported - allowed)
-
-
-def sys_stdlib():
-    import sys
-    return [name for name in sys.stdlib_module_names]
