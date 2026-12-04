@@ -1,0 +1,85 @@
+{
+    "schema":  "cgmd.mailbox.result.v1",
+    "id":  "20261203T224720-3ff7",
+    "kind":  "deskfix",
+    "status":  "fail",
+    "summary":  "panel DOWN | boot task trigger 1 | launched False | branch arena/7a7d9004-0fuye",
+    "detail":  {
+                   "desk_root":  "C:\\0apps\\ArenaDesk",
+                   "panel_up":  false,
+                   "launched":  false,
+                   "peer_repos":  [
+                                      "hukeying85-ux/JevHarness",
+                                      "hukeying85-ux/0fuye#arena/7ed6241a-0fuye"
+                                  ],
+                   "branch":  "arena/7a7d9004-0fuye",
+                   "tasks":  [
+                                 {
+                                     "name":  "arena-desk-boot-demo",
+                                     "exists":  true,
+                                     "state":  "Ready",
+                                     "last_result":  "0",
+                                     "last_run":  "2026-10-29 16:27:27",
+                                     "triggers":  [
+                                                      "MSFT_TaskLogonTrigger"
+                                                  ],
+                                     "actions":  [
+                                                     "C:\\0apps\\ArenaDesk\\ArenaDesk.exe --boot"
+                                                 ]
+                                 },
+                                 {
+                                     "name":  "arena-desk-open",
+                                     "exists":  true,
+                                     "state":  "Disabled",
+                                     "last_result":  "4294967295",
+                                     "last_run":  "2026-10-29 11:23:23",
+                                     "triggers":  [
+                                                      "MSFT_TaskLogonTrigger"
+                                                  ],
+                                     "actions":  [
+                                                     "C:\\0apps\\ArenaDesk\\ArenaDesk.exe"
+                                                 ]
+                                 },
+                                 {
+                                     "name":  "arena-desk-open-manual",
+                                     "exists":  true,
+                                     "state":  "Ready",
+                                     "last_result":  "267011",
+                                     "last_run":  "",
+                                     "triggers":  [
+                                                      "?"
+                                                  ],
+                                     "actions":  [
+                                                     "C:\\0apps\\ArenaDesk\\ArenaDesk.exe"
+                                                 ]
+                                 },
+                                 {
+                                     "name":  "arena-desk-panel",
+                                     "exists":  true,
+                                     "state":  "Ready",
+                                     "last_result":  "2",
+                                     "last_run":  "2026-12-04 08:25:25",
+                                     "triggers":  [
+                                                      "MSFT_TaskLogonTrigger"
+                                                  ],
+                                     "actions":  [
+                                                     "C:\\Users\\BNI\\AppData\\Local\\Programs\\Python\\Python312\\pythonw.exe \"C:\\0apps\\ArenaDesk\\server.py\""
+                                                 ]
+                                 }
+                             ],
+                   "notes":  [
+                                 "ArenaDesk.exe missing, falling back to launch_panel.ps1",
+                                 "panel was down, starting it"
+                             ]
+               },
+    "logs_tail":  [
+
+                  ],
+    "note":  "re-arm from hukeying85-ux/0fuye@c43bb32",
+    "requested_by":  "runner",
+    "peer":  "hukeying85-ux/0fuye#arena/7ed6241a-0fuye",
+    "worker":  "DESKTOP-IEUDGS5",
+    "started_at":  "2026-12-04T08:24:53+08:00",
+    "finished_at":  "2026-12-04T08:26:09+08:00",
+    "seconds":  75.32
+}
