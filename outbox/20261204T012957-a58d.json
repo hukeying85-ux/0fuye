@@ -1,0 +1,57 @@
+{
+    "schema":  "cgmd.mailbox.result.v1",
+    "id":  "20261204T012957-a58d",
+    "kind":  "comfy",
+    "status":  "ok",
+    "summary":  "comfy scene -\u003e ok: scene: 2 wallpapers at 3840x2160 (sd_xl_base_1.0.safetensors + 4x-UltraSharp.pth)",
+    "detail":  {
+                   "action":  "scene",
+                   "status":  "ok",
+                   "python":  "py -3",
+                   "rundir":  "F:\\cgmd\\runs\\comfy-20261204-093350",
+                   "apps_root":  "F:\\apps\\ComfyUI",
+                   "model_root":  "F:\\cgmd\\models\\ComfyUI\\models",
+                   "work":  "F:\\cgmd\\comfy",
+                   "prompt":  "two cute chibi bears, a round brown bear and a small white panda wearing a black bow tie, napping together in a sunny flower meadow, butterflies, soft spring light, flat vector cartoon style, soft pastel colours, clean line art, wide 16:9 desktop wallpaper, calm empty space on the left",
+                   "size":  512,
+                   "steps":  30,
+                   "seed":  4101,
+                   "seconds":  85.4,
+                   "budget_s":  300,
+                   "command":  "py -3 \"C:\\cgmd\\0fuye\\skills\\cgmd-hub\\scripts\\deploy_comfy.py\" --action scene --apps \"F:\\apps\\ComfyUI\" --work \"F:\\cgmd\\comfy\" --models \"F:\\cgmd\\models\\ComfyUI\\models\" --deadline-seconds 210 --size 512 --steps 30 --seed 4101 --prompt \"two cute chibi bears, a round brown bear and a small white panda wearing a black bow tie, napping together in a sunny flower meadow, butterflies, soft spring light, flat vector cartoon style, soft pastel colours, clean line art, wide 16:9 desktop wallpaper, calm empty space on the left\" --outdir \"F:\\cgmd\\runs\\comfy-20261204-093350\\preview\" --negative \"blurry, low quality, watermark, text, photo, 3d render, deformed, extra limbs, extra faces, duplicate\" --count 2 --out \"F:\\cgmd\\runs\\comfy-20261204-093350\\comfy-receipt.json\" --quiet",
+                   "receipt":  {
+                                   "action":  "scene",
+                                   "ok":  true,
+                                   "items":  [
+                                                 {
+                                                     "seed":  4101,
+                                                     "path":  "F:\\cgmd\\runs\\comfy-20261204-093350\\preview\\scene-01-seed4101.png",
+                                                     "bytes":  8476604
+                                                 },
+                                                 {
+                                                     "seed":  4202,
+                                                     "path":  "F:\\cgmd\\runs\\comfy-20261204-093350\\preview\\scene-02-seed4202.png",
+                                                     "bytes":  8528018
+                                                 }
+                                             ],
+                                   "count":  2,
+                                   "width":  3840,
+                                   "height":  2160,
+                                   "checkpoint":  "sd_xl_base_1.0.safetensors",
+                                   "summary":  "scene: 2 wallpapers at 3840x2160 (sd_xl_base_1.0.safetensors + 4x-UltraSharp.pth)",
+                                   "stages":  [
+
+                                              ]
+                               }
+               },
+    "logs_tail":  [
+                      "CGMD_EXIT_CODE=0 "
+                  ],
+    "note":  "scene B: flower meadow",
+    "requested_by":  "user",
+    "peer":  "hukeying85-ux/0fuye#arena/7ed6241a-0fuye",
+    "worker":  "DESKTOP-IEUDGS5",
+    "started_at":  "2026-12-04T09:33:50+08:00",
+    "finished_at":  "2026-12-04T09:35:16+08:00",
+    "seconds":  85.76
+}
