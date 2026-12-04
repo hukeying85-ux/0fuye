@@ -45,7 +45,13 @@ def test_it_also_runs_on_a_schedule_so_a_slow_link_finishes_itself(workflow):
     dispatch = [step for step in _steps(workflow)
                 if "desk.py run comic" in step.get("run", "")]
     assert dispatch
-    assert dispatch[0]["if"] == "github.event_name != 'workflow_dispatch' || inputs.dispatch"
+    # A cron that enqueued comic + deskfix every thirty minutes starved the desk's
+    # only slot (38 jobs waiting by morning).  Provisioning is a human decision now;
+    # the schedule may only poke, and the poke has to be idempotent.
+    assert dispatch[0]["if"] == "github.event_name == 'workflow_dispatch' && inputs.dispatch"
+    text = _runs(workflow)
+    assert "grep -q deskfix" in text          # never two fixes at once
+    assert "grep -q deskfix" in text and "not adding another" in text
 
 
 def test_it_can_write_and_says_so(workflow):
