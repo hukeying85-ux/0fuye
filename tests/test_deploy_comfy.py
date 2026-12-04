@@ -939,6 +939,21 @@ def test_the_scene_graph_is_wide_before_it_is_big():
     assert graph["11"]["inputs"]["width"] == 3840 and graph["11"]["inputs"]["height"] == 2160
 
 
+def test_the_hires_pass_refines_the_first_pass_and_not_empty_noise():
+    """Every 4K "wallpaper" this action produced was a flat grey field.
+
+    LatentUpscale was wired to node 4 - the empty latent - so the denoise-0.5
+    pass refined noise and the first pass landed nowhere.  The chain has to be
+    4 -> 6 -> 5 -> 7 -> 8: sample at 16:9, upscale that sample, refine it, decode it.
+    """
+    graph = comfy.SCENE_GRAPH
+    assert graph["5"]["inputs"]["samples"] == ["6", 0]
+    assert graph["6"]["inputs"]["latent_image"] == ["4", 0]
+    assert graph["7"]["inputs"]["latent_image"] == ["5", 0]
+    assert graph["8"]["inputs"]["samples"] == ["7", 0]
+    assert graph["12"]["inputs"]["images"] == ["11", 0]
+
+
 def test_render_scene_writes_one_file_per_seed(monkeypatch, tmp_path):
     models_root = tmp_path / "models"
     (models_root / "checkpoints").mkdir(parents=True)
