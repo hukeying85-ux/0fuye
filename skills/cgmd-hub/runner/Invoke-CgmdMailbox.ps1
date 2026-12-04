@@ -1410,10 +1410,14 @@ function Invoke-JobComfy {
         $offset = [math]::Max(0, [math]::Min(40000000, $offset))
         $chunk = [int](Get-Property $JobArgs 'chunk_bytes' 4000000)
         $chunk = [math]::Max(200000, [math]::Min(8000000, $chunk))
+        # q3 keeps a 4K frame under one push, but it stair-steps the flat gradients
+        # this artwork is made of.  The caller decides now, 1..31 as mjpeg uses it.
+        $quality = [int](Get-Property $JobArgs 'jpeg_quality' 3)
+        $quality = [math]::Max(1, [math]::Min(31, $quality))
         $line += ' --file ' + $quote + $wanted + $quote + ' --offset ' + [string]$offset
         $line += ' --chunk-bytes ' + [string]$chunk
         $line += ' --runs ' + $quote + $runRoot + $quote
-        if ($asJpeg) { $line += ' --to-jpeg' }
+        if ($asJpeg) { $line += ' --to-jpeg --jpeg-quality ' + [string]$quality }
     }
     $line += ' --out ' + $quote + $receiptFile + $quote + ' --quiet'
     $step = Invoke-ComicStep -Name ('comfy-' + $action) -CommandLine $line -Log $logFile -Limit $limit -ReceiptFile $receiptFile -WorkingDirectory $rundir
