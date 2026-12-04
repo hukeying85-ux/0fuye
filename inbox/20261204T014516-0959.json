@@ -1,0 +1,19 @@
+{
+  "args": {
+    "action": "image",
+    "count": 1,
+    "negative": "blurry, low quality, watermark, text",
+    "prompt": "two cute chibi bears, a round brown bear and a small white panda wearing a black bow tie, sitting on a beach at sunset, flat vector cartoon style, soft pastel colours",
+    "seed": 4001,
+    "size": 512,
+    "steps": 30
+  },
+  "created_at": "2026-12-04T01:45:16+00:00",
+  "from": "user",
+  "host": "e2b.local",
+  "id": "20261204T014516-0959",
+  "kind": "comfy",
+  "note": "image",
+  "schema": "cgmd.mailbox.request.v1",
+  "timeout_s": 1
+}
