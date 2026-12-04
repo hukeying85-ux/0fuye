@@ -1,6 +1,6 @@
 {
     "schema":  "cgmd.mailbox.worker.v1",
-    "generated_at":  "2026-12-04T10:38:04+08:00",
+    "generated_at":  "2026-12-04T10:40:05+08:00",
     "host":  "DESKTOP-IEUDGS5",
     "ref":  "hub/mailbox",
     "state":  "ran",
@@ -169,9 +169,6 @@
                      "selftest-20261203T132355":  1
                  },
     "log_tail":  [
-                     "2026-12-04 09:43:54 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261204T014044-f28a (comfy) -\u003e ok: comfy embed -\u003e ok: embed: scene-01-seed4001.png, 0..4000000 of 9050185 bytes, more to come",
-                     "2026-12-04 09:44:58 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-04 09:45:54 [INFO] job kind=comfy",
                      "2026-12-04 09:45:55 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261204T014102-1368 (comfy) -\u003e ok: comfy embed -\u003e ok: embed: scene-01-seed4001.png, 4000000..8000000 of 9050185 bytes, more to come",
                      "2026-12-04 09:46:57 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-04 09:47:53 [INFO] job kind=comfy",
@@ -228,7 +225,10 @@
                      "2026-12-04 10:33:58 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-04 10:36:00 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-04 10:37:02 [INFO] job kind=comfy",
-                     "2026-12-04 10:37:59 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261204T023534-1a28 (comfy) -\u003e ok: comfy scene -\u003e ok: scene: 1 wallpapers at 3840x2160 (sd_xl_base_1.0.safetensors + 4x-UltraSharp.pth)"
+                     "2026-12-04 10:37:59 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261204T023534-1a28 (comfy) -\u003e ok: comfy scene -\u003e ok: scene: 1 wallpapers at 3840x2160 (sd_xl_base_1.0.safetensors + 4x-UltraSharp.pth)",
+                     "2026-12-04 10:38:58 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-04 10:39:56 [INFO] job kind=comfy",
+                     "2026-12-04 10:39:58 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261204T023814-ffc3 (comfy) -\u003e ok: comfy embed -\u003e ok: embed: scene-01-seed5001.png, 0..989239 of 989239 bytes"
                  ],
     "call_tail":  [
 
@@ -277,13 +277,20 @@
               ],
     "processed":  [
                       {
-                          "id":  "20261204T023534-1a28",
+                          "id":  "20261204T023814-ffc3",
                           "kind":  "comfy",
                           "status":  "ok",
-                          "summary":  "comfy scene -\u003e ok: scene: 1 wallpapers at 3840x2160 (sd_xl_base_1.0.safetensors + 4x-UltraSharp.pth)"
+                          "summary":  "comfy embed -\u003e ok: embed: scene-01-seed5001.png, 0..989239 of 989239 bytes"
                       }
                   ],
     "recent":  [
+                   {
+                       "id":  "20261204T023814-ffc3",
+                       "kind":  "comfy",
+                       "status":  "ok",
+                       "summary":  "comfy embed -\u003e ok: embed: scene-01-seed5001.png, 0..989239 of 989239 bytes",
+                       "finished_at":  "2026-12-04T10:39:58+08:00"
+                   },
                    {
                        "id":  "20261204T023534-1a28",
                        "kind":  "comfy",
@@ -416,13 +423,6 @@
                        "status":  "ok",
                        "summary":  "comfy embed -\u003e ok: embed: scene-01-seed4101.png, 0..492445 of 492445 bytes",
                        "finished_at":  "2026-12-04T09:41:59+08:00"
-                   },
-                   {
-                       "id":  "20261204T013537-5273",
-                       "kind":  "comfy",
-                       "status":  "ok",
-                       "summary":  "comfy embed -\u003e ok: embed: scene-01-seed4001.png, 0..260147 of 260147 bytes",
-                       "finished_at":  "2026-12-04T09:39:58+08:00"
                    }
                ]
 }
