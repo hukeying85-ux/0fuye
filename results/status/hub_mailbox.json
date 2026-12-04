@@ -1,6 +1,6 @@
 {
     "schema":  "cgmd.mailbox.worker.v1",
-    "generated_at":  "2026-12-04T23:59:58+08:00",
+    "generated_at":  "2026-12-05T00:03:11+08:00",
     "host":  "DESKTOP-IEUDGS5",
     "ref":  "hub/mailbox",
     "state":  "ran",
@@ -169,66 +169,10 @@
                      "selftest-20261203T132355":  1
                  },
     "log_tail":  [
-                     "2026-12-04 22:03:56 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-04 22:05:57 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-04 22:07:56 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-04 22:09:56 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-04 22:11:58 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-04 22:13:57 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-04 22:15:57 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-04 22:17:56 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-04 22:19:57 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-04 22:21:56 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-04 22:23:56 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-04 22:25:56 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-04 22:27:56 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-04 22:29:57 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-04 22:31:57 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-04 22:33:57 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-04 22:35:57 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-04 22:37:57 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-04 22:39:57 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-04 22:41:57 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-04 22:43:57 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-04 22:45:57 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-04 22:47:57 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-04 22:50:57 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-04 22:52:57 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-04 22:54:57 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-04 22:56:57 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-04 22:58:57 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-04 23:00:57 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-04 23:02:55 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-04 23:04:55 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-04 23:06:55 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-04 23:08:55 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-04 23:10:55 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-04 23:12:55 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-04 23:14:57 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-04 23:16:55 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-04 23:18:55 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-04 23:20:55 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-04 23:22:55 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-04 23:24:55 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-04 23:26:55 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-04 23:28:55 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-04 23:30:55 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-04 23:32:55 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-04 23:34:55 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-04 23:36:55 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-04 23:38:55 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-04 23:40:56 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-04 23:42:55 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-04 23:44:57 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-04 23:46:55 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-04 23:48:54 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-04 23:50:54 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-04 23:52:54 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-04 23:54:54 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-04 23:56:54 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-04 23:58:55 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-04 23:59:48 [INFO] job kind=comic",
-                     "2026-12-04 23:59:54 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261204T155834-2fae (comic) -\u003e ok: comic auto -\u003e ok: models-survey exit 0; comic-deploy exit 0; models-install exit 0; models-verify exit 0"
+                     "2026-12-05 00:00:55 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-05 00:01:47 [INFO] job kind=deskfix",
+                     "2026-12-05 00:02:58 [WARN] panel did not come back on 18765 within 30 s",
+                     "2026-12-05 00:03:07 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261204T160009-8efa (deskfix) -\u003e fail: panel DOWN | boot task trigger 1 | launched False | branch arena/7a7d9004-0fuye"
                  ],
     "call_tail":  [
 
@@ -277,13 +221,20 @@
               ],
     "processed":  [
                       {
-                          "id":  "20261204T155834-2fae",
-                          "kind":  "comic",
-                          "status":  "ok",
-                          "summary":  "comic auto -\u003e ok: models-survey exit 0; comic-deploy exit 0; models-install exit 0; models-verify exit 0"
+                          "id":  "20261204T160009-8efa",
+                          "kind":  "deskfix",
+                          "status":  "fail",
+                          "summary":  "panel DOWN | boot task trigger 1 | launched False | branch arena/7a7d9004-0fuye"
                       }
                   ],
     "recent":  [
+                   {
+                       "id":  "20261204T160009-8efa",
+                       "kind":  "deskfix",
+                       "status":  "fail",
+                       "summary":  "panel DOWN | boot task trigger 1 | launched False | branch arena/7a7d9004-0fuye",
+                       "finished_at":  "2026-12-05T00:03:07+08:00"
+                   },
                    {
                        "id":  "20261204T155834-2fae",
                        "kind":  "comic",
@@ -416,13 +367,6 @@
                        "status":  "ok",
                        "summary":  "comfy survey -\u003e ok: comfy survey -\u003e ok",
                        "finished_at":  "2026-12-04T09:49:54+08:00"
-                   },
-                   {
-                       "id":  "20261204T014120-8c8b",
-                       "kind":  "comfy",
-                       "status":  "ok",
-                       "summary":  "comfy embed -\u003e ok: embed: scene-01-seed4001.png, 8000000..9050185 of 9050185 bytes",
-                       "finished_at":  "2026-12-04T09:47:53+08:00"
                    }
                ]
 }
