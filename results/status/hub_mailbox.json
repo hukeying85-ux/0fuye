@@ -1,6 +1,6 @@
 {
     "schema":  "cgmd.mailbox.worker.v1",
-    "generated_at":  "2026-12-04T09:50:00+08:00",
+    "generated_at":  "2026-12-04T09:52:15+08:00",
     "host":  "DESKTOP-IEUDGS5",
     "ref":  "hub/mailbox",
     "state":  "ran",
@@ -169,9 +169,6 @@
                      "selftest-20261203T132355":  1
                  },
     "log_tail":  [
-                     "2026-12-04 09:05:46 [INFO] job kind=comic",
-                     "2026-12-04 09:05:51 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261203T232309-d40b (comic) -\u003e ok: comic auto -\u003e ok: models-survey exit 0; comic-deploy exit 0; models-install exit 0; models-verify exit 0",
-                     "2026-12-04 09:06:54 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-04 09:07:45 [INFO] job kind=deskfix",
                      "2026-12-04 09:08:53 [WARN] panel did not come back on 18765 within 30 s",
                      "2026-12-04 09:09:01 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261203T232322-167b (deskfix) -\u003e fail: panel DOWN | boot task trigger 1 | launched False | branch arena/7a7d9004-0fuye",
@@ -228,7 +225,10 @@
                      "2026-12-04 09:47:54 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261204T014120-8c8b (comfy) -\u003e ok: comfy embed -\u003e ok: embed: scene-01-seed4001.png, 8000000..9050185 of 9050185 bytes",
                      "2026-12-04 09:48:57 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-04 09:49:53 [INFO] job kind=comfy",
-                     "2026-12-04 09:49:55 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261204T014458-b270 (comfy) -\u003e ok: comfy survey -\u003e ok: comfy survey -\u003e ok"
+                     "2026-12-04 09:49:55 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261204T014458-b270 (comfy) -\u003e ok: comfy survey -\u003e ok: comfy survey -\u003e ok",
+                     "2026-12-04 09:50:57 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-04 09:51:55 [INFO] job kind=comfy",
+                     "2026-12-04 09:52:10 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261204T014516-0959 (comfy) -\u003e ok: comfy image -\u003e ok: image: cgmd-test_00002_.png, 308414 bytes, 14.0 s (sd_xl_base_1.0.safetensors)"
                  ],
     "call_tail":  [
 
@@ -277,13 +277,20 @@
               ],
     "processed":  [
                       {
-                          "id":  "20261204T014458-b270",
+                          "id":  "20261204T014516-0959",
                           "kind":  "comfy",
                           "status":  "ok",
-                          "summary":  "comfy survey -\u003e ok: comfy survey -\u003e ok"
+                          "summary":  "comfy image -\u003e ok: image: cgmd-test_00002_.png, 308414 bytes, 14.0 s (sd_xl_base_1.0.safetensors)"
                       }
                   ],
     "recent":  [
+                   {
+                       "id":  "20261204T014516-0959",
+                       "kind":  "comfy",
+                       "status":  "ok",
+                       "summary":  "comfy image -\u003e ok: image: cgmd-test_00002_.png, 308414 bytes, 14.0 s (sd_xl_base_1.0.safetensors)",
+                       "finished_at":  "2026-12-04T09:52:09+08:00"
+                   },
                    {
                        "id":  "20261204T014458-b270",
                        "kind":  "comfy",
@@ -416,13 +423,6 @@
                        "status":  "fail",
                        "summary":  "panel DOWN | boot task trigger 1 | launched False | branch arena/7a7d9004-0fuye",
                        "finished_at":  "2026-12-04T09:03:59+08:00"
-                   },
-                   {
-                       "id":  "20261203T231815-2610",
-                       "kind":  "deskfix",
-                       "status":  "fail",
-                       "summary":  "panel DOWN | boot task trigger 1 | launched False | branch arena/7a7d9004-0fuye",
-                       "finished_at":  "2026-12-04T09:00:59+08:00"
                    }
                ]
 }
