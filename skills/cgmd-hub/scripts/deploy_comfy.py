@@ -616,11 +616,13 @@ SCENE_GRAPH = {
     "3": {"class_type": "CLIPTextEncode", "inputs": {"text": "__NEGATIVE__", "clip": ["1", 1]}},
     "4": {"class_type": "EmptyLatentImage",
           "inputs": {"width": SCENE_W, "height": SCENE_H, "batch_size": 1}},
-    # the hires pass must refine what the first sampler produced: upscaling node 4
+    # bislerp, not nearest-exact: a nearest latent upscale survives the whole
+    # chain as stair-steps - a 4K sun with a pixel staircase for an edge.
+    # The hires pass must also refine what the first sampler produced: upscaling node 4
     # (the empty latent) instead of node 6 fed pure noise into a denoise-0.5 pass,
     # and every "4K wallpaper" this action made was a flat grey field
     "5": {"class_type": "LatentUpscale",
-          "inputs": {"upscale_method": "nearest-exact", "width": "__UPW__", "height": "__UPH__",
+          "inputs": {"upscale_method": "bislerp", "width": "__UPW__", "height": "__UPH__",
                      "crop": "disabled", "samples": ["6", 0]}},
     "6": {"class_type": "KSampler",
           "inputs": {"seed": "__SEED__", "steps": "__STEPS1__", "cfg": 6.5,

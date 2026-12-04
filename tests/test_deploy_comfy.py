@@ -948,6 +948,8 @@ def test_the_hires_pass_refines_the_first_pass_and_not_empty_noise():
     """
     graph = comfy.SCENE_GRAPH
     assert graph["5"]["inputs"]["samples"] == ["6", 0]
+    # nearest-exact latents leave a staircase that the 4x model then amplifies
+    assert graph["5"]["inputs"]["upscale_method"] == "bislerp"
     assert graph["6"]["inputs"]["latent_image"] == ["4", 0]
     assert graph["7"]["inputs"]["latent_image"] == ["5", 0]
     assert graph["8"]["inputs"]["samples"] == ["7", 0]
