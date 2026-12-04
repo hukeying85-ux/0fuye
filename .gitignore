@@ -82,3 +82,7 @@ skills/cgmd-hub/runner/*.exe
 # rendered 4K deliverables live in the workspace and on Drive, not in git
 media/wallpapers_catmouse/*.jpg
 media/video/*.mp4
+# rendered 4K wallpapers live in the workspace and on Drive, not in git
+media/wallpaper-*.jpg
+media/wallpapers-*.png
+media/loop-contact.png
