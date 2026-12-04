@@ -1,6 +1,6 @@
 {
     "schema":  "cgmd.mailbox.worker.v1",
-    "generated_at":  "2026-12-04T10:29:25+08:00",
+    "generated_at":  "2026-12-04T10:38:04+08:00",
     "host":  "DESKTOP-IEUDGS5",
     "ref":  "hub/mailbox",
     "state":  "ran",
@@ -169,12 +169,6 @@
                      "selftest-20261203T132355":  1
                  },
     "log_tail":  [
-                     "2026-12-04 09:39:59 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261204T013537-5273 (comfy) -\u003e ok: comfy embed -\u003e ok: embed: scene-01-seed4001.png, 0..260147 of 260147 bytes",
-                     "2026-12-04 09:40:58 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-04 09:41:58 [INFO] job kind=comfy",
-                     "2026-12-04 09:41:59 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261204T013555-b0ed (comfy) -\u003e ok: comfy embed -\u003e ok: embed: scene-01-seed4101.png, 0..492445 of 492445 bytes",
-                     "2026-12-04 09:42:57 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-04 09:43:53 [INFO] job kind=comfy",
                      "2026-12-04 09:43:54 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261204T014044-f28a (comfy) -\u003e ok: comfy embed -\u003e ok: embed: scene-01-seed4001.png, 0..4000000 of 9050185 bytes, more to come",
                      "2026-12-04 09:44:58 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-04 09:45:54 [INFO] job kind=comfy",
@@ -228,7 +222,13 @@
                      "2026-12-04 10:26:58 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-04 10:28:01 [INFO] job kind=deskfix",
                      "2026-12-04 10:29:10 [WARN] panel did not come back on 18765 within 30 s",
-                     "2026-12-04 10:29:18 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261204T022233-318c (deskfix) -\u003e fail: panel DOWN | boot task trigger 1 | launched False | branch arena/7a7d9004-0fuye"
+                     "2026-12-04 10:29:18 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261204T022233-318c (deskfix) -\u003e fail: panel DOWN | boot task trigger 1 | launched False | branch arena/7a7d9004-0fuye",
+                     "2026-12-04 10:29:58 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-04 10:31:58 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-04 10:33:58 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-04 10:36:00 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-04 10:37:02 [INFO] job kind=comfy",
+                     "2026-12-04 10:37:59 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261204T023534-1a28 (comfy) -\u003e ok: comfy scene -\u003e ok: scene: 1 wallpapers at 3840x2160 (sd_xl_base_1.0.safetensors + 4x-UltraSharp.pth)"
                  ],
     "call_tail":  [
 
@@ -277,13 +277,20 @@
               ],
     "processed":  [
                       {
-                          "id":  "20261204T022233-318c",
-                          "kind":  "deskfix",
-                          "status":  "fail",
-                          "summary":  "panel DOWN | boot task trigger 1 | launched False | branch arena/7a7d9004-0fuye"
+                          "id":  "20261204T023534-1a28",
+                          "kind":  "comfy",
+                          "status":  "ok",
+                          "summary":  "comfy scene -\u003e ok: scene: 1 wallpapers at 3840x2160 (sd_xl_base_1.0.safetensors + 4x-UltraSharp.pth)"
                       }
                   ],
     "recent":  [
+                   {
+                       "id":  "20261204T023534-1a28",
+                       "kind":  "comfy",
+                       "status":  "ok",
+                       "summary":  "comfy scene -\u003e ok: scene: 1 wallpapers at 3840x2160 (sd_xl_base_1.0.safetensors + 4x-UltraSharp.pth)",
+                       "finished_at":  "2026-12-04T10:37:59+08:00"
+                   },
                    {
                        "id":  "20261204T022233-318c",
                        "kind":  "deskfix",
@@ -416,13 +423,6 @@
                        "status":  "ok",
                        "summary":  "comfy embed -\u003e ok: embed: scene-01-seed4001.png, 0..260147 of 260147 bytes",
                        "finished_at":  "2026-12-04T09:39:58+08:00"
-                   },
-                   {
-                       "id":  "20261204T013017-0b76",
-                       "kind":  "comfy",
-                       "status":  "ok",
-                       "summary":  "comfy scene -\u003e ok: scene: 2 wallpapers at 3840x2160 (sd_xl_base_1.0.safetensors + 4x-UltraSharp.pth)",
-                       "finished_at":  "2026-12-04T09:38:17+08:00"
                    }
                ]
 }
