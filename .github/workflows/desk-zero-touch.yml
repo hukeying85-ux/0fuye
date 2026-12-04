@@ -157,7 +157,10 @@ jobs:
           PY
 
       - name: queue the comic + model job and wait for the receipt
-        if: github.event_name != 'workflow_dispatch' || inputs.dispatch
+        # Provisioning is finished.  A cron that enqueued two jobs every thirty
+        # minutes starved the desk's single job slot: by morning it had 38 jobs
+        # waiting and was still working through deskfix attempts at 09:22.
+        if: github.event_name == 'workflow_dispatch' && inputs.dispatch
         # A dead desk must not hold the concurrency group for 90 minutes: holding it
         # is what kept every later push and every scheduled run from ever starting.
         timeout-minutes: 12
@@ -191,8 +194,14 @@ jobs:
           print('desk %s state=%s heartbeat=%s min' % (
               state.get('desk'), state.get('state'), state.get('heartbeat_age_minutes')))
           " || true
-          python3 tools/desk.py run deskfix --timeout 60 \
-            --note "re-arm from ${GITHUB_REPOSITORY}@${GITHUB_SHA::7}" || true
+          # Queue the fix only when nothing is waiting already: a pile of
+          # identical deskfix jobs is what kept the real work at the back.
+          if python3 tools/desk.py ls 2>/dev/null | grep -q deskfix; then
+            echo "a deskfix is already queued - not adding another"
+          else
+            python3 tools/desk.py run deskfix --timeout 60 \
+              --note "re-arm from ${GITHUB_REPOSITORY}@${GITHUB_SHA::7}" || true
+          fi
 
       - name: print the receipt into the run summary
         if: always()
