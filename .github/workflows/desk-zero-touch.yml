@@ -58,8 +58,12 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  # The branch the desk has in its cgmd_hub.local.json today.  `tools/desk.py
-  # upgrade` reads this from the heartbeat instead of trusting the default.
+  # Fallback only.  The real answer is read from the desk's own heartbeat in the
+  # step below, because a hardcoded name goes stale the moment the desk's
+  # cgmd_hub.local.json points at a newer branch - and then every deploy lands
+  # in a branch nobody polls.  That is exactly what happened: this file said
+  # arena/32cd826e-0fuye while the desk had moved to arena/4dd6f102-0fuye, so
+  # five hours of worker changes were pushed into a dead branch.
   DESK_BRANCH: arena/32cd826e-0fuye
   PYTHONUNBUFFERED: "1"
 
@@ -102,18 +106,56 @@ jobs:
               sys.exit("this commit has no comic kind - refusing to deploy it")
           PY
 
+      - name: find the branch the desk is actually polling
+        if: github.event_name == 'push' || inputs.deploy
+        run: |
+          set -euo pipefail
+          live=$(python3 tools/desk.py doctor 2>/dev/null | python3 -c '
+          import json, sys
+          try:
+              state = json.load(sys.stdin)
+          except Exception:
+              sys.exit(0)
+          print(state.get("desk_branch") or "")
+          ' || true)
+          if [ -z "${live:-}" ]; then
+            live="${DESK_BRANCH}"
+            echo "::warning::the heartbeat named no branch - falling back to ${DESK_BRANCH}"
+          fi
+          echo "DESK_BRANCH=${live}" >> "$GITHUB_ENV"
+          echo "the desk polls ${live}"
+
       - name: deploy to the branch the desk polls
         if: github.event_name == 'push' || inputs.deploy
         run: |
           set -euo pipefail
           git config user.name "arena-agent"
           git config user.email "297053741+arena-agent@users.noreply.github.com"
+          # Merge, never replace, and re-do it on every attempt: the desk publishes
+          # its own heartbeat commits to this branch every few minutes, so the ref
+          # moves under us.  A merge keeps the other session's commits as ancestors
+          # and lets this commit's files win where both sides touched one hunk,
+          # because this commit is the newer worker.
           for attempt in 1 2 3; do
-            if git push --force origin "HEAD:refs/heads/${DESK_BRANCH}"; then
+            if git fetch --no-tags --quiet origin "+refs/heads/${DESK_BRANCH}:refs/remotes/origin/desk-live"; then
+              live_head=$(git rev-parse refs/remotes/origin/desk-live)
+              if [ "${live_head}" != "$(git rev-parse HEAD)" ]; then
+                if git merge --no-edit -X ours "${live_head}"; then
+                  echo "merged $(git rev-parse --short "${live_head}") into this commit"
+                else
+                  git merge --abort || true
+                  echo "::warning::clean merge failed - deploying this commit unchanged"
+                fi
+              fi
+            else
+              echo "::warning::could not fetch ${DESK_BRANCH}; deploying without it"
+            fi
+            python3 -m pytest -q tests/test_comfy_kind.py tests/test_desk_any_branch.py
+            if git push origin "HEAD:refs/heads/${DESK_BRANCH}"; then
               echo "deployed $(git rev-parse --short HEAD) -> ${DESK_BRANCH}"
               exit 0
             fi
-            echo "push attempt ${attempt} failed; retrying in $((attempt * 10))s"
+            echo "push attempt ${attempt} rejected (the desk moved the ref); retrying in $((attempt * 10))s"
             sleep $((attempt * 10))
           done
           echo "::error::could not push to ${DESK_BRANCH}. If the job token is read-only, run this once from a clone that has push rights: python3 tools/desk.py upgrade --push --yes"

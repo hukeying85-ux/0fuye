@@ -60,9 +60,31 @@ def test_it_can_write_and_says_so(workflow):
 
 def test_it_deploys_by_pushing_the_commit_to_the_desk_branch(workflow):
     text = _runs(workflow)
-    assert 'git push --force origin "HEAD:refs/heads/${DESK_BRANCH}"' in text
+    assert 'git push origin "HEAD:refs/heads/${DESK_BRANCH}"' in text
     assert "DESK_BRANCH" in workflow["env"]
     assert workflow["env"]["DESK_BRANCH"].startswith("arena/")
+
+
+def test_it_reads_the_desk_branch_from_the_heartbeat_instead_of_trusting_the_env(workflow):
+    """A hardcoded desk branch goes stale, and then nothing reaches the desk.
+
+    This file said arena/32cd826e-0fuye while the desk had moved to
+    arena/4dd6f102-0fuye: five hours of worker changes were pushed into a branch
+    nobody polls, and the desk kept reporting "unknown action ipadapter".  The
+    answer has to come from the thing that actually knows - the heartbeat.
+    """
+    text = _runs(workflow)
+    assert "desk_branch" in text, "the deploy must read desk_branch from doctor"
+    assert 'DESK_BRANCH=${live}' in text or "DESK_BRANCH=${live}" in text
+    assert "GITHUB_ENV" in text, "later steps must inherit the resolved name"
+
+
+def test_it_merges_the_desk_branch_instead_of_replacing_it(workflow):
+    """Force-pushing deleted the other session's commits and started a branch war."""
+    text = _runs(workflow)
+    assert "git push --force" not in text
+    assert "merge --no-edit -X ours" in text
+    assert "merge --abort" in text, "a failed merge must not leave the tree half-merged"
 
 
 def test_it_refuses_to_deploy_a_worker_without_the_scan_or_the_comic_kind(workflow):
