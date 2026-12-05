@@ -122,3 +122,25 @@ desk.py run comfy --json '{"action":"ipadapter","timeout_s":3300}'
 台式机的轮询循环本来就是 `fetch → checkout --force → reset --hard` 之后再读 worker 脚本，
 所以**它醒来的第一次轮询就会自动换成这份代码**，不需要再发 `sync`。
 已经排好、等机器上线的四单：`comfy survey` → `video auto`（16 帧熊/熊猫）→ `ping` → `comfy ipadapter`。
+
+## 9. 第二次打通：为什么"部署成功"了台式机还是没变（2026-12-05 09:50 UTC）
+
+修好目标分支之后又踩了三层坑，全部记下来：
+
+1. **心跳会说谎**。`desk.py doctor` 读的是 `hub_heartbeat.json`，而它在我这条分支上还是最后一次
+   台式机轮询这条分支时写下的旧内容，于是唯一一次真正的部署被解析成"推给我自己"，
+   `git push` 退出码 0、看起来成功、什么都没发生。
+   → 改成**两个证据交叉**：心跳里的分支 + 台式机最后一次亲手发布的提交（它的提交以
+   `[desktop hub]` 结尾），组成目标列表，逐个部署。
+2. **`$GITHUB_ENV` 只吃 `KEY=VALUE`**。第一版把 `# deploy target: …` 打进 stdout，
+   整个步骤当场 `Invalid format` 失败。诊断信息现在全部走 stderr。
+3. **推给自己的分支等于没推**，而且退出码是 0。现在明确跳过源分支，只认真实目标。
+
+剩下的问题不是代码，是**两个会话抢同一条分支**：`arena/4dd6f102-0fuye` 每几分钟就被另一个
+会话（正在做同一个表情包动画功能）强推一次，我这边的合并推送五次全部被 ref 移动打回
+（run `deploy to the branch the desk polls` = failure）。所以台式机那次醒来时，拿到的会是
+对方那份：`animate` 有了，但**没有 `--image` 转发**——排队的 `20261205T092132-8ceb`
+会接受这个动作却按纯 prompt 渲染。
+
+验证办法不靠"ok"：等它跑完，看回执里的 `command` 字段有没有 `--image`。
+没有就是没吃图，不算成功。
