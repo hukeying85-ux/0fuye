@@ -1,6 +1,6 @@
 {
     "schema":  "cgmd.mailbox.worker.v1",
-    "generated_at":  "2026-12-05T11:16:13+08:00",
+    "generated_at":  "2026-12-05T11:18:03+08:00",
     "host":  "DESKTOP-IEUDGS5",
     "ref":  "hub/mailbox",
     "state":  "ran",
@@ -169,9 +169,6 @@
                      "selftest-20261203T132355":  1
                  },
     "log_tail":  [
-                     "2026-12-05 08:46:13 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-05 08:52:13 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-05 08:58:12 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-05 09:04:12 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-05 09:10:11 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-05 09:16:11 [INFO] mailbox: 0 queued, running at most 1",
@@ -228,7 +225,10 @@
                      "2026-12-05 11:13:59 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261205T031221-9a65 (comfy) -\u003e ok: comfy embed -\u003e ok: embed: scene-01-seed6001.png, 0..398928 of 398928 bytes",
                      "2026-12-05 11:15:05 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-05 11:16:06 [INFO] job kind=comfy",
-                     "2026-12-05 11:16:08 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261205T031239-e9c9 (comfy) -\u003e ok: comfy embed -\u003e ok: embed: scene-01-seed6101.png, 0..137528 of 137528 bytes"
+                     "2026-12-05 11:16:08 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261205T031239-e9c9 (comfy) -\u003e ok: comfy embed -\u003e ok: embed: scene-01-seed6101.png, 0..137528 of 137528 bytes",
+                     "2026-12-05 11:16:56 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-05 11:17:56 [INFO] job kind=comfy",
+                     "2026-12-05 11:17:58 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261205T031257-0013 (comfy) -\u003e ok: comfy embed -\u003e ok: embed: scene-01-seed6201.png, 0..469248 of 469248 bytes"
                  ],
     "call_tail":  [
 
@@ -277,13 +277,20 @@
               ],
     "processed":  [
                       {
-                          "id":  "20261205T031239-e9c9",
+                          "id":  "20261205T031257-0013",
                           "kind":  "comfy",
                           "status":  "ok",
-                          "summary":  "comfy embed -\u003e ok: embed: scene-01-seed6101.png, 0..137528 of 137528 bytes"
+                          "summary":  "comfy embed -\u003e ok: embed: scene-01-seed6201.png, 0..469248 of 469248 bytes"
                       }
                   ],
     "recent":  [
+                   {
+                       "id":  "20261205T031257-0013",
+                       "kind":  "comfy",
+                       "status":  "ok",
+                       "summary":  "comfy embed -\u003e ok: embed: scene-01-seed6201.png, 0..469248 of 469248 bytes",
+                       "finished_at":  "2026-12-05T11:17:58+08:00"
+                   },
                    {
                        "id":  "20261205T031239-e9c9",
                        "kind":  "comfy",
@@ -416,13 +423,6 @@
                        "status":  "ok",
                        "summary":  "comfy embed -\u003e ok: embed: scene-01-seed5201.png, 0..1041778 of 1041778 bytes",
                        "finished_at":  "2026-12-04T10:26:01+08:00"
-                   },
-                   {
-                       "id":  "20261204T022156-1a06",
-                       "kind":  "comfy",
-                       "status":  "ok",
-                       "summary":  "comfy embed -\u003e ok: embed: scene-01-seed5101.png, 0..1155320 of 1155320 bytes",
-                       "finished_at":  "2026-12-04T10:24:00+08:00"
                    }
                ]
 }
