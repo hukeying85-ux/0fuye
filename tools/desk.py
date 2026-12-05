@@ -70,12 +70,19 @@ STATUS_LOST = "lost"
 
 HEARTBEAT_PATH = "results/status/hub_heartbeat.json"
 WORKER_STATE_PATH = "results/status/hub_mailbox.json"
+SELFHEAL_PATH = "results/status/desk_selfheal.json"
 WORKER_SOURCES = (
     "skills/cgmd-hub/runner/Invoke-CgmdMailbox.ps1",
     "core/hub_mailbox.py",
 )
 # The single line that decides whether *this* branch can queue work at all.
 ARENA_SCAN_MARK = "refs/heads/arena/*"
+# Every commit the desk makes ends with this marker ("heartbeat: ... [desktop
+# hub]", "self-heal: ... [desktop hub]").  It is the only tip movement that
+# proves the machine is still polling: the branch tip also moves when a session
+# pushes, when zero-touch deploys, or when the watchdog writes - none of which
+# the desk did.  (core/desk_watchdog.py judges liveness by the same rule.)
+DESK_COMMIT_MARK = "[desktop hub]"
 
 
 class DeskError(RuntimeError):
@@ -435,6 +442,14 @@ def worker_caps(repo, commit):
     return caps
 
 
+def _desk_tip_epoch(repo, sha):
+    """Epoch of the newest commit *the desk itself* made on ``sha``, or None."""
+    code, out, _ = _run(repo, ["log", "-1", "--format=%ct", "--fixed-strings",
+                               "--grep=%s" % DESK_COMMIT_MARK, sha])
+    text = out.decode("utf-8", "replace").strip() if code == 0 else ""
+    return int(text) if text.isdigit() else None
+
+
 def desk_state(repo, remote=DEFAULT_REMOTE, fetch=False):
     """Find the desk from what it publishes, then read what it can actually do.
 
@@ -442,34 +457,45 @@ def desk_state(repo, remote=DEFAULT_REMOTE, fetch=False):
 
     * ``hub_heartbeat.json`` ``at``      - written at most every HeartbeatMinutes (60)
     * ``hub_mailbox.json`` ``generated_at`` - written whenever a poll changes it
-    * the branch tip's committer date    - moves whenever the desk publishes anything
+    * the newest commit carrying ``[desktop hub]`` - the desk's own handwriting
 
     A deployment replaces the first file with whatever the branch carried (the
     copy in this repository is from 2026-10-30), so a stale heartbeat is *not*
-    evidence of a dead desk: the tip and the worker report are.  Picking the
-    branch by heartbeat alone is how this once reported a live desk as dead.
+    evidence of a dead desk: the desk's own commits and the worker report are.
+    The raw branch tip is deliberately NOT a signal: it moves whenever *anybody*
+    pushes - a session, zero-touch, the watchdog - and counting it once reported
+    a desk that had been asleep for seven hours as "alive".
     """
     rows = remote_branches(repo, remote, fetch=fetch)
     candidates = []
     for branch, sha in rows:
         beat = read_json(repo, sha, HEARTBEAT_PATH)
         wstate = read_json(repo, sha, WORKER_STATE_PATH)
-        if not beat and not wstate:
+        heal = read_json(repo, sha, SELFHEAL_PATH)
+        if not beat and not wstate and not heal:
             continue
         stamps = [_parse_stamp((beat or {}).get("at")),
-                  _parse_stamp((wstate or {}).get("generated_at"))]
+                  _parse_stamp((wstate or {}).get("generated_at")),
+                  _parse_stamp((heal or {}).get("generated_at"))]
         stamps = [stamp for stamp in stamps if stamp]
         if not stamps:
             continue
         candidates.append({"stamp": max(stamps), "branch": branch, "sha": sha,
-                           "beat": beat or {}, "worker_state": wstate or {}})
+                           "beat": beat or {}, "worker_state": wstate or {},
+                           "heal": heal or {}})
     # A heartbeat names the branch it was written on ("branch": "arena/...#").
     # Every branch in this repository carries a copy of that file, so the copies
     # disagree with their own ref name - only the desk's live branch agrees with
     # itself.  Filtering on that agreement survives a fresh deployment, which
     # overwrites the desk's copy with the stale one from this repository.
+    # The self-heal report names its branch too, and it is usually the FRESHEST
+    # of the three (the watchdog rewrites it every pass): on 2026-12-05 the
+    # heartbeat everywhere still named arena/7a7d9004-0fuye while the desk had
+    # been polling arena/4dd6f102-0fuye for hours - only the self-heal report
+    # said so.  Either agreement counts; the newest stamp wins.
     consistent = [item for item in candidates
-                  if str(item["beat"].get("branch", "")) == item["branch"]]
+                  if str(item["beat"].get("branch", "")) == item["branch"]
+                  or str(item["heal"].get("branch", "")) == item["branch"]]
     pool = consistent or candidates
     best = max(pool, key=lambda item: item["stamp"]) if pool else None
     if best is None:
@@ -479,6 +505,9 @@ def desk_state(repo, remote=DEFAULT_REMOTE, fetch=False):
     code, out, _ = _run(repo, ["log", "-1", "--format=%ct", best["sha"]])
     tip_epoch = int(out.strip()) if code == 0 and out.strip().isdigit() else None
     commit_age = round((time.time() - tip_epoch) / 60.0, 1) if tip_epoch else None
+    desk_epoch = _desk_tip_epoch(repo, best["sha"])
+    desk_commit_age = (round((time.time() - desk_epoch) / 60.0, 1)
+                       if desk_epoch else None)
 
     state = {
         "found": True,
@@ -489,7 +518,9 @@ def desk_state(repo, remote=DEFAULT_REMOTE, fetch=False):
         "worker_state": best["worker_state"],
         "age_minutes": _age_minutes(best["beat"].get("at")),
         "report_age_minutes": _age_minutes(best["worker_state"].get("generated_at")),
+        "selfheal_age_minutes": _age_minutes(best["heal"].get("generated_at")),
         "commit_age_minutes": commit_age,
+        "desk_commit_age_minutes": desk_commit_age,
         "commit_at": (time.strftime("%Y-%m-%dT%H:%M:%S+00:00", time.gmtime(tip_epoch))
                       if tip_epoch else None),
     }
@@ -508,7 +539,7 @@ def desk_state(repo, remote=DEFAULT_REMOTE, fetch=False):
         "heartbeat": (state["age_minutes"] is not None and state["age_minutes"] < window),
         "worker report": (state["report_age_minutes"] is not None
                           and state["report_age_minutes"] < window),
-        "branch tip": (commit_age is not None and commit_age < window),
+        "desk commit": (desk_commit_age is not None and desk_commit_age < window),
     }
     state["liveness"] = next((name for name, ok in fresh.items() if ok), "none")
     state["alive"] = state["liveness"] != "none"
@@ -587,7 +618,9 @@ def cmd_doctor(args, repo):
         "heartbeat_at": beat.get("at"),
         "heartbeat_age_minutes": state["age_minutes"],
         "worker_report_age_minutes": state.get("report_age_minutes"),
+        "selfheal_age_minutes": state.get("selfheal_age_minutes"),
         "branch_tip_age_minutes": state.get("commit_age_minutes"),
+        "desk_commit_age_minutes": state.get("desk_commit_age_minutes"),
         "alive": state["alive"],
         "liveness_signal": state.get("liveness"),
         "worker_caps": caps,
@@ -600,8 +633,12 @@ def cmd_doctor(args, repo):
         "my_job_ref": job_ref_for(args.branch or head_branch(repo), args.job_ref),
     }
     if not state["alive"]:
-        report["verdict"] = ("desk is silent: the last heartbeat is %s minutes old; "
-                             "the scheduled task or the network is down" % state["age_minutes"])
+        report["verdict"] = (
+            "desk is silent (heartbeat %s min, worker report %s min, own commit %s min "
+            "ago). Queue with 'desk.py run <kind>' anyway - the job waits for the "
+            "wake - then see docs/desk_link_zh.md" % (
+                state["age_minutes"], state.get("report_age_minutes"),
+                state.get("desk_commit_age_minutes")))
     elif not caps["arena_scan"]:
         reachable = [p.split("#", 1)[1] for p in state["peer_repos"]
                      if p.split("#")[0] == state["origin_slug"] and "#" in p]

@@ -320,24 +320,46 @@ def test_doctor_calls_it_reachable_when_the_worker_has_the_scan(rig, monkeypatch
     assert state["all_branches"] is True
 
 
-def test_a_stale_heartbeat_on_a_fresh_tip_still_counts_as_alive(rig):
-    """A deployment overwrites hub_heartbeat.json; that is not a dead desk.
+def test_a_fresh_tip_moved_by_somebody_else_is_not_a_live_desk(rig):
+    """The tip moves on every push; only the desk's own commits prove polling.
 
-    The copy in this repository is from 2026-10-30, so the first deploy to the
-    desk branch makes the heartbeat look 47k minutes old while the desk is
-    committing every 60 s.  The tip and the worker report carry the truth.
+    Measured 2026-12-05: sessions kept pushing to arena/7a7d9004-0fuye while the
+    desk had been asleep for seven hours, and the old "branch tip" signal still
+    reported alive.  A fresh tip without a [desktop hub] commit is silence.
     """
     _publish(rig["seed"], "arena/desk-old", {
         WORKER_PATH: NEW_WORKER,
         "results/status/hub_heartbeat.json": json.dumps(
             {"schema": "cgmd.heartbeat.v1", "at": _stamp(600), "host": "FAKE-DESK",
              "branch": "arena/desk-old", "head": "0ldc0de", "state": "idle"}),
-    }, message="stale desk branch")
+    }, message="a session push, not the desk")
+    state = desk.desk_state(rig["agent"], fetch=True)
+    assert state["age_minutes"] > 500
+    assert state["commit_age_minutes"] < 20     # the tip is fresh ...
+    assert state["alive"] is False              # ... and the desk is still down
+    assert state["liveness"] == "none"
+    assert state["all_branches"] is False
+
+
+def test_a_stale_heartbeat_with_a_fresh_desk_commit_still_counts_as_alive(rig):
+    """A deployment overwrites hub_heartbeat.json; that is not a dead desk.
+
+    The copy in this repository is from 2026-10-30, so the first deploy to the
+    desk branch makes the heartbeat look 47k minutes old while the desk is
+    committing every 60 s.  The desk's own commits and the worker report carry
+    the truth - not the raw tip.
+    """
+    _publish(rig["seed"], "arena/desk-old", {
+        WORKER_PATH: NEW_WORKER,
+        "results/status/hub_heartbeat.json": json.dumps(
+            {"schema": "cgmd.heartbeat.v1", "at": _stamp(600), "host": "FAKE-DESK",
+             "branch": "arena/desk-old", "head": "0ldc0de", "state": "idle"}),
+    }, message="heartbeat: FAKE-DESK alive, state idle [desktop hub]")
     state = desk.desk_state(rig["agent"], fetch=True)
     assert state["age_minutes"] > 500
     assert state["alive"] is True
-    assert state["liveness"] == "branch tip"
-    assert state["commit_age_minutes"] < 20
+    assert state["liveness"] == "desk commit"
+    assert state["desk_commit_age_minutes"] < 20
 
 
 def test_a_heartbeat_that_names_another_branch_is_not_the_desk(rig):
@@ -356,6 +378,37 @@ def test_a_heartbeat_that_names_another_branch_is_not_the_desk(rig):
     }, message="the desk itself")
     state = desk.desk_state(rig["agent"], fetch=True)
     assert state["desk_branch"] == "arena/real-desk"
+
+
+def test_the_selfheal_report_names_the_branch_the_desk_is_really_on(rig):
+    """Merges copy the heartbeat everywhere; the self-heal report stays honest.
+
+    Measured 2026-12-05: every tip carried a heartbeat naming
+    arena/7a7d9004-0fuye (a stale copy from 10:11), while the desk had been
+    polling arena/4dd6f102-0fuye for hours.  Only the self-heal report
+    (rewritten every watchdog pass) named the real branch - so it votes too.
+    """
+    stale_beat = json.dumps(
+        {"schema": "cgmd.heartbeat.v1", "at": _stamp(400), "host": "FAKE-DESK",
+         "branch": "arena/ghost", "head": "0ldc0de", "state": "idle"})
+    _publish(rig["seed"], "arena/ghost", {
+        WORKER_PATH: NEW_WORKER,
+        "results/status/hub_heartbeat.json": stale_beat,
+        "results/status/desk_selfheal.json": json.dumps(
+            {"schema": "cgmd.desk.selfheal.v1", "generated_at": _stamp(400),
+             "host": "FAKE-DESK", "branch": "arena/ghost", "status": "healthy"}),
+    }, message="stale everything")
+    _publish(rig["seed"], "arena/real", {
+        WORKER_PATH: NEW_WORKER,
+        "results/status/hub_heartbeat.json": stale_beat,
+        "results/status/desk_selfheal.json": json.dumps(
+            {"schema": "cgmd.desk.selfheal.v1", "generated_at": _stamp(3),
+             "host": "FAKE-DESK", "branch": "arena/real", "status": "healthy"}),
+    }, message="fresh self-heal only [desktop hub]")
+    state = desk.desk_state(rig["agent"], fetch=True)
+    assert state["desk_branch"] == "arena/real"
+    assert state["selfheal_age_minutes"] < 20
+    assert state["alive"] is True
 
 
 def test_a_desk_that_stopped_committing_and_heartbeating_is_not_alive(rig):

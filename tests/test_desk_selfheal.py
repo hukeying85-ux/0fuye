@@ -31,6 +31,7 @@ RUNNER = os.path.join(REPO_ROOT, "skills", "cgmd-hub", "runner")
 WATCHDOG = os.path.join(RUNNER, "Invoke-CgmdWatchdog.ps1")
 VBS = os.path.join(RUNNER, "CgmdWatchdog.vbs")
 REGISTRAR = os.path.join(RUNNER, "Register-CgmdWatchdogTask.ps1")
+POLL_REGISTRAR = os.path.join(RUNNER, "Register-CgmdHubTask.ps1")
 POLL = os.path.join(RUNNER, "Invoke-CgmdPoll.ps1")
 MAILBOX = os.path.join(RUNNER, "Invoke-CgmdMailbox.ps1")
 BOOTSTRAP = os.path.join(REPO_ROOT, "skills", "cgmd-hub", "bootstrap_desktop.ps1")
@@ -135,6 +136,22 @@ def test_the_registrar_repeats_forever_and_survives_a_reboot():
     assert "$settings.WakeToRun = $true" in source
     # the action must stay windowless: wscript.exe (GUI) or the winexe wrapper
     assert "wscript.exe" in source or "$WscriptPath" in source
+    assert "Register-ScheduledTask -TaskName $TaskName -Action $action -Trigger $triggers" in source
+
+
+def test_the_poll_registrar_wakes_and_survives_a_reboot_like_the_watchdog():
+    """The poll is the product; the watchdog is only the healer.
+
+    Measured 2026-12-05: the desk went silent for 7+ hours and only the
+    watchdog task carried WakeToRun + AtLogOn.  The poll task needs both too,
+    or a sleeping/rebooted machine never polls again on its own.
+    """
+    source = _read(POLL_REGISTRAR)
+    source.encode("ascii")
+    assert "$TaskName = 'CGMD-Hub-Poll'" in source
+    assert "-RepetitionInterval" in source
+    assert "New-ScheduledTaskTrigger -AtLogOn" in source
+    assert "$settings.WakeToRun = $true" in source
     assert "Register-ScheduledTask -TaskName $TaskName -Action $action -Trigger $triggers" in source
 
 
