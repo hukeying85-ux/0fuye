@@ -1,9 +1,9 @@
 {
     "schema":  "cgmd.desk.selfheal.v1",
-    "generated_at":  "2026-12-05T13:25:54+08:00",
+    "generated_at":  "2026-12-05T13:31:54+08:00",
     "host":  "DESKTOP-IEUDGS5",
     "branch":  "arena/4dd6f102-0fuye",
-    "head":  "1ac8d77f",
+    "head":  "28af5720",
     "trigger":  "poll",
     "status":  "healthy",
     "repaired":  [
@@ -13,8 +13,8 @@
                    {
                        "name":  "poll-task",
                        "status":  "ok",
-                       "detail":  "Ready, last run 0.5 min ago (result 0)",
-                       "seconds":  1.94
+                       "detail":  "Ready, last run 0.4 min ago (result 0)",
+                       "seconds":  1.9
                    },
                    {
                        "name":  "watchdog-task",
@@ -25,7 +25,7 @@
                    {
                        "name":  "poll-lock",
                        "status":  "ok",
-                       "detail":  "holder pid 36356 alive=True, age 0.1 min",
+                       "detail":  "holder pid 20060 alive=True, age 0.1 min",
                        "seconds":  0.05
                    },
                    {
@@ -35,5 +35,5 @@
                        "seconds":  0
                    }
                ],
-    "signature":  "{\"schema\":\"cgmd.desk.selfheal.v1\",\"generated_at\":\"2026-12-05T13:25:54+08:00\",\"host\":\"DESKTOP-IEUDGS5\",\"branch\":\"arena/4dd6f102-0fuye\",\"head\":\"1ac8d77f\",\"trigger\":\"poll\",\"status\":\"healthy\",\"repaired\":[],\"checks\":[{\"name\":\"poll-task\",\"status\":\"ok\",\"detail\":\"Ready, last run 0.5 min ago (result 0)\",\"seconds\":1.94},{\"name\":\"watchdog-task\",\"status\":\"ok\",\"detail\":\"present, state Running\",\"seconds\":0.79},{\"name\":\"poll-lock\",\"status\":\"ok\",\"detail\":\"holder pid 36356 alive=True, age 0.1 min\",\"seconds\":0.05},{\"name\":\"mailbox\",\"status\":\"ok\",\"detail\":\"worker state ran, queued 0\",\"seconds\":0}]}"
+    "signature":  "{\"schema\":\"cgmd.desk.selfheal.v1\",\"generated_at\":\"2026-12-05T13:31:54+08:00\",\"host\":\"DESKTOP-IEUDGS5\",\"branch\":\"arena/4dd6f102-0fuye\",\"head\":\"28af5720\",\"trigger\":\"poll\",\"status\":\"healthy\",\"repaired\":[],\"checks\":[{\"name\":\"poll-task\",\"status\":\"ok\",\"detail\":\"Ready, last run 0.4 min ago (result 0)\",\"seconds\":1.9},{\"name\":\"watchdog-task\",\"status\":\"ok\",\"detail\":\"present, state Running\",\"seconds\":0.79},{\"name\":\"poll-lock\",\"status\":\"ok\",\"detail\":\"holder pid 20060 alive=True, age 0.1 min\",\"seconds\":0.05},{\"name\":\"mailbox\",\"status\":\"ok\",\"detail\":\"worker state ran, queued 0\",\"seconds\":0}]}"
 }
