@@ -1,0 +1,18 @@
+{
+    "schema":  "cgmd.mailbox.result.v1",
+    "id":  "20261205T031918-b78f",
+    "kind":  "comfy",
+    "status":  "unsupported",
+    "summary":  "comfy: unknown action \"ipadapter\" (auto|survey|install|start|restart|image|wallpaper|embed|video4k|scene)",
+    "detail":  null,
+    "logs_tail":  [
+
+                  ],
+    "note":  "",
+    "requested_by":  "user",
+    "peer":  "hukeying85-ux/0fuye#arena/7ed6241a-0fuye",
+    "worker":  "DESKTOP-IEUDGS5",
+    "started_at":  "2026-12-05T11:19:56+08:00",
+    "finished_at":  "2026-12-05T11:19:56+08:00",
+    "seconds":  0.05
+}
