@@ -30,7 +30,7 @@ def test_the_only_program_it_can_start_is_the_shipped_script(body):
     assert "deploy_comfy.py" in body
     assert "Invoke-Expression" not in body
     assert ("$known = @('auto', 'survey', 'install', 'start', 'restart', 'image', "
-            "'wallpaper', 'embed', 'video4k', 'scene')") in body
+            "'wallpaper', 'embed', 'video4k', 'scene', 'ipadapter')") in body
     assert "Get-ComicPython" in body
 
 
@@ -74,7 +74,11 @@ def test_the_script_only_ever_talks_to_localhost():
                "https://mirrors.aliyun.com/pypi", "https://mirrors.tuna.tsinghua.edu.cn/pypi",
                # weights are files, not services: SDXL and the 4x upscaler
                "https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0",
-               "https://huggingface.co/lokCX/4x-Ultrasharp")
+               "https://huggingface.co/lokCX/4x-Ultrasharp",
+               # the same two files on the mirror: one connection dies after a
+               # few MB, so a second host doubles the chance of finishing
+               "https://huggingface.co/h94/IP-Adapter",
+               "https://hf-mirror.com/h94/IP-Adapter")
     assert all(url.startswith(offline) for url in urls), urls
     for forbidden in ("api.openai", "fal.ai", "replicate", "anthropic", "stability.ai",
                       "huggingface.co/spaces"):

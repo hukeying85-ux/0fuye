@@ -1008,3 +1008,53 @@ def test_embed_refuses_to_re_encode_what_is_not_a_picture(tmp_path):
     with pytest.raises(comfy.ComfyError) as caught:
         comfy.embed(clip, runs, to_jpeg=True)
     assert "refusing to re-encode" in str(caught.value)
+
+
+def test_ipadapter_is_the_reference_implementation_and_needs_two_weights():
+    """Finding the right package on GitHub is the point of this action.
+
+    cubiq/ComfyUI_IPAdapter_plus is the reference implementation the ComfyUI
+    project links to; its SDXL "plus" model needs exactly two files, the adapter
+    and the ViT-H image encoder.  Training a LoRA would need a dataset this box
+    does not have, so image-prompt conditioning is the honest path to keeping
+    the same characters.
+    """
+    assert comfy.IPADAPTER_REPO == "https://github.com/cubiq/ComfyUI_IPAdapter_plus"
+    folders = [item[0] for item in comfy.IPADAPTER_FILES]
+    names = [item[1] for item in comfy.IPADAPTER_FILES]
+    assert folders == ["clip_vision", "ipadapter"]
+    assert "ip-adapter-plus_sdxl_vit-h.safetensors" in names
+    assert any(name.startswith("CLIP-ViT-H-14") for name in names)
+    for _folder, _name, urls in comfy.IPADAPTER_FILES:
+        assert urls[0].startswith("https://huggingface.co/h94/IP-Adapter/")
+        assert any("hf-mirror.com" in url for url in urls)   # the link here is flaky
+    assert comfy.IPADAPTER_FLOOR >= 40 * 1024 * 1024
+
+
+def test_ipadapter_leaves_a_weight_that_is_already_there(tmp_path, monkeypatch):
+    apps = tmp_path / "apps"
+    node = apps / "custom_nodes" / comfy.IPADAPTER_NODE
+    node.mkdir(parents=True)
+    (node / "__init__.py").write_text("")
+    models_root = tmp_path / "models"
+    for folder, name, _urls in comfy.IPADAPTER_FILES:
+        target = models_root / folder / name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(b"w" * (comfy.IPADAPTER_FLOOR + 1))
+    calls = []
+    monkeypatch.setattr(comfy, "ensure_file", lambda *a, **k: calls.append(a) or {"ok": False})
+    monkeypatch.setattr(comfy, "restart", lambda *a, **k: {"ok": True})
+    monkeypatch.setattr(comfy, "http_json", lambda *a, **k: {
+        "IPAdapterUnifiedLoader": {}, "IPAdapterAdvanced": {}, "IPAdapterModelLoader": {}})
+    receipt = comfy.ensure_ipadapter(apps, models_root, tmp_path / "work")
+    assert calls == []                       # nothing was re-downloaded
+    assert receipt["ok"] is True
+    assert receipt["classes"] == ["IPAdapterUnifiedLoader", "IPAdapterAdvanced",
+                                  "IPAdapterModelLoader"]
+    assert all(item["status"] in ("have", "fetched") for item in receipt["items"])
+
+
+def test_the_worker_accepts_the_ipadapter_action():
+    worker = (SCRIPTS.parent / "runner" / "Invoke-CgmdMailbox.ps1").read_text(encoding="utf-8")
+    assert "'ipadapter'" in worker
+    assert "video4k|scene|ipadapter" in worker

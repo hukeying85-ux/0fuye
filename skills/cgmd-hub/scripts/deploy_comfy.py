@@ -197,6 +197,14 @@ def expired(deadline: Optional[float]) -> bool:
     return deadline is not None and time.time() >= deadline
 
 
+def free_gb(path: Path) -> float:
+    """Gigabytes free on the volume that holds *path* - zero when it is unreadable."""
+    try:
+        return shutil.disk_usage(str(path)).free / 1e9
+    except OSError:
+        return 0.0
+
+
 def _item(name: str, status: str, **extra) -> Dict[str, Any]:
     item = {"name": name, "status": status}
     item.update(extra)
@@ -703,6 +711,81 @@ def render_scene(prompt: str, negative: str, seeds: List[int], models_root: Path
                        % (len(made), TARGET_W, TARGET_H, ckpt, UPSCALER_NAME)}
 
 
+# Character consistency, without training anything: IP-Adapter reads a reference
+# picture through CLIP-ViT-H and injects it into the SDXL cross-attention, so the
+# bears in a new scene keep the faces of the bears in the reference.  The node
+# pack is cubiq/ComfyUI_IPAdapter_plus (GPL-3.0, the reference implementation);
+# the two weights are the ones its README lists for the SDXL "plus" model.
+IPADAPTER_REPO = "https://github.com/cubiq/ComfyUI_IPAdapter_plus"
+IPADAPTER_NODE = "ComfyUI_IPAdapter_plus"
+IPADAPTER_FILES = (
+    ("clip_vision", "CLIP-ViT-H-14-laion2B-s32B-b79K.safetensors",
+     ("https://huggingface.co/h94/IP-Adapter/resolve/main/models/image_encoder/model.safetensors",
+      "https://hf-mirror.com/h94/IP-Adapter/resolve/main/models/image_encoder/model.safetensors")),
+    ("ipadapter", "ip-adapter-plus_sdxl_vit-h.safetensors",
+     ("https://huggingface.co/h94/IP-Adapter/resolve/main/sdxl_models/ip-adapter-plus_sdxl_vit-h.safetensors",
+      "https://hf-mirror.com/h94/IP-Adapter/resolve/main/sdxl_models/ip-adapter-plus_sdxl_vit-h.safetensors")),
+)
+# a file smaller than this is a truncated earlier attempt, not a weight
+IPADAPTER_FLOOR = 50 * 1024 * 1024
+
+
+def ensure_ipadapter(apps: Path, models_root: Path, work: Path, log=None,
+                     deadline: Optional[float] = None) -> Dict[str, Any]:
+    """Install the IP-Adapter node pack and its two SDXL weights.
+
+    Nothing here deletes a model: the desk has 1.29 TB free, so the only thing
+    worth spending is bandwidth - and a weight that is already the right size is
+    left alone rather than fetched again.
+    """
+    items: List[Dict[str, Any]] = []
+    node = apps / "custom_nodes" / IPADAPTER_NODE
+    if (node / "__init__.py").exists():
+        items.append(_item(IPADAPTER_NODE, "have", path=str(node)))
+    elif expired(deadline):
+        items.append(_item(IPADAPTER_NODE, "deferred"))
+    else:
+        if log:
+            log("cloning %s" % IPADAPTER_REPO)
+        done = _run(["git", "clone", "--depth", "1", IPADAPTER_REPO, str(node)],
+                    timeout=300, log=log)
+        ok = done.returncode == 0 and (node / "__init__.py").exists()
+        items.append(_item(IPADAPTER_NODE, "cloned" if ok else "error",
+                           **({} if ok else {"error": (done.stderr or "")[-200:]})))
+    for folder, name, urls in IPADAPTER_FILES:
+        target = models_root / folder / name
+        if target.exists() and target.stat().st_size >= IPADAPTER_FLOOR:
+            items.append(_item(name, "have", bytes=target.stat().st_size))
+            continue
+        if expired(deadline):
+            items.append(_item(name, "deferred"))
+            continue
+        last: Dict[str, Any] = {}
+        for url in urls:
+            last = ensure_file(url, target, log=log, deadline=deadline)
+            if last.get("ok"):
+                break
+        items.append(_item(name, "fetched" if last.get("ok") else "error",
+                           bytes=(target.stat().st_size if target.exists() else 0),
+                           **({} if last.get("ok") else {"error": (last.get("errors") or [""])[0][:160]})))
+    weights_ok = all(item["status"] in ("have", "fetched")
+                     for item in items if item["name"] != IPADAPTER_NODE)
+    node_ok = any(item["name"] == IPADAPTER_NODE and item["status"] in ("have", "cloned")
+                  for item in items)
+    classes: List[str] = []
+    if node_ok and weights_ok:
+        restart(apps, work, log=log, models_root=models_root)
+        info = http_json("/object_info", timeout=60) or {}
+        classes = [name for name in ("IPAdapterUnifiedLoader", "IPAdapterAdvanced",
+                                    "IPAdapterModelLoader") if name in info]
+    ok = bool(node_ok and weights_ok and classes)
+    return {"schema": SCHEMA, "action": "ipadapter", "apps": str(apps), "ok": ok,
+            "items": items, "classes": classes,
+            "summary": "ipadapter: node %s, weights %s, classes %s, %d GB free" % (
+                "yes" if node_ok else "no", "yes" if weights_ok else "no",
+                ",".join(classes) or "none", int(free_gb(models_root)))}
+
+
 VIDEO_GRAPH = {
     "1": {"class_type": "LoadImage", "inputs": {"image": "__FRAME__"}},
     "2": {"class_type": "UpscaleModelLoader", "inputs": {"model_name": "__UPSCALER__"}},
@@ -1131,7 +1214,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     parser = argparse.ArgumentParser(description="install, start and drive a local ComfyUI")
     parser.add_argument("--action", default="auto",
                         choices=["auto", "survey", "install", "start", "restart", "image",
-                                 "wallpaper", "embed", "video4k", "scene"])
+                                 "wallpaper", "embed", "video4k", "scene", "ipadapter"])
     parser.add_argument("--apps", default="")
     parser.add_argument("--work", default="")
     parser.add_argument("--models", default="")
@@ -1222,6 +1305,9 @@ def main(argv: Optional[List[str]] = None) -> int:
                                         width=args.width, height=args.height,
                                         fps=args.fps, log=log),
                            stages=receipt["stages"])
+        elif args.action == "ipadapter":
+            receipt = ensure_ipadapter(apps, models_root, work, log=log,
+                                       deadline=deadline)
         elif args.action == "embed":
             if not args.file:
                 raise ComfyError("embed needs --file")
