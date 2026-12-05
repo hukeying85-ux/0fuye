@@ -1,0 +1,52 @@
+{
+    "schema":  "cgmd.mailbox.result.v1",
+    "id":  "20261205T033924-c050",
+    "kind":  "comfy",
+    "status":  "ok",
+    "summary":  "comfy wallpaper -\u003e ok: wallpaper: 3840x2160, 7827893 bytes, 18.0 s (sd_xl_base_1.0.safetensors + 4x-UltraSharp.pth)",
+    "detail":  {
+                   "action":  "wallpaper",
+                   "status":  "ok",
+                   "python":  "py -3",
+                   "rundir":  "F:\\cgmd\\runs\\comfy-20261205-114354",
+                   "apps_root":  "F:\\apps\\ComfyUI",
+                   "model_root":  "F:\\cgmd\\models\\ComfyUI\\models",
+                   "work":  "F:\\cgmd\\comfy",
+                   "prompt":  "two cute chibi bears, one round chocolate-brown bear and one small white panda with black ears and a black bow tie, holding paws and smiling at each other under a blooming cherry blossom tree, pink petals falling, tiny hearts, soft spring light, flat vector cartoon style, soft pastel colours, clean line art, wide 16:9 desktop wallpaper, calm empty space on the left",
+                   "size":  512,
+                   "steps":  30,
+                   "seed":  7013,
+                   "seconds":  22,
+                   "budget_s":  300,
+                   "command":  "py -3 \"C:\\cgmd\\0fuye\\skills\\cgmd-hub\\scripts\\deploy_comfy.py\" --action wallpaper --apps \"F:\\apps\\ComfyUI\" --work \"F:\\cgmd\\comfy\" --models \"F:\\cgmd\\models\\ComfyUI\\models\" --deadline-seconds 210 --size 512 --steps 30 --seed 7013 --prompt \"two cute chibi bears, one round chocolate-brown bear and one small white panda with black ears and a black bow tie, holding paws and smiling at each other under a blooming cherry blossom tree, pink petals falling, tiny hearts, soft spring light, flat vector cartoon style, soft pastel colours, clean line art, wide 16:9 desktop wallpaper, calm empty space on the left\" --outdir \"F:\\cgmd\\runs\\comfy-20261205-114354\\preview\" --negative \"blurry, low quality, watermark, text, photo, 3d render, deformed, extra limbs, extra faces, duplicate, extra bears, crowd, penguin, birds, sad, checkerboard, grid\" --out \"F:\\cgmd\\runs\\comfy-20261205-114354\\comfy-receipt.json\" --quiet",
+                   "receipt":  {
+                                   "action":  "wallpaper",
+                                   "ok":  true,
+                                   "path":  "F:\\cgmd\\runs\\comfy-20261205-114354\\preview\\wallpaper_00005_.png",
+                                   "bytes":  7827893,
+                                   "checkpoint":  "sd_xl_base_1.0.safetensors",
+                                   "upscaler":  "4x-UltraSharp.pth",
+                                   "width":  3840,
+                                   "height":  2160,
+                                   "seed":  7013,
+                                   "steps":  30,
+                                   "prompt":  "two cute chibi bears, one round chocolate-brown bear and one small white panda with black ears and a black bow tie, holding paws and smiling at each other under a blooming cherry blossom tree, pink petals falling, tiny hearts, soft spring light, flat vector cartoon style, soft pastel colours, clean line art, wide 16:9 desktop wallpaper, calm empty space on the left",
+                                   "seconds":  18.0,
+                                   "png_base64":  "",
+                                   "summary":  "wallpaper: 3840x2160, 7827893 bytes, 18.0 s (sd_xl_base_1.0.safetensors + 4x-UltraSharp.pth)",
+                                   "stages":  [
+
+                                              ]
+                               }
+               },
+    "logs_tail":  [
+                      "CGMD_EXIT_CODE=0 "
+                  ],
+    "note":  "",
+    "requested_by":  "user",
+    "peer":  "hukeying85-ux/0fuye#arena/7ed6241a-0fuye",
+    "worker":  "DESKTOP-IEUDGS5",
+    "started_at":  "2026-12-05T11:43:54+08:00",
+    "finished_at":  "2026-12-05T11:44:16+08:00",
+    "seconds":  22.29
+}
