@@ -646,6 +646,16 @@ try {
         }
     }
 
+    # --- 1b-1. a deskfix job may have moved the hub to another branch -----
+    # The mailbox worker can switch the polled branch (it rewrites the config
+    # 'branch' value and does checkout + reset).  $branch was read once at the
+    # top of this cycle, so re-read it from disk now.  Without this, the
+    # Publish-Results calls below push this cycle's HEAD to the OLD branch
+    # name - the branch the desk just left - which corrupts that ref and makes
+    # the switch look like it never happened.
+    $cfg = Get-HubConfig -Path $ConfigPath
+    $branch = Get-Property $cfg 'branch' $branch
+
     # --- 1b-2. self-healing 100 ps schedule -------------------------------
     # The operator should never have to ask for the smoke test again: if the
     # last proof is missing, failed or older than smoke_interval_hours, queue
