@@ -222,6 +222,7 @@ python3 -m core.hub_mailbox run --kind deskfix --timeout 900 \
 | 能力 | 一句话 | 入口 |
 | --- | --- | --- |
 | 自愈值守 | 死锁自动破、100 ps 每 24 h 自动复验（失败 3 h 退避重试） | 无需操作，`Invoke-CgmdPoll.ps1` 每轮自检 |
+| 自愈三层链路 | 计划任务被删/被禁自动重注册、机器不许睡、面板四条路拉起、轮询器卡死也能收信 | 无需操作，见 [2.11](#211-自愈台式机自己修自己--机器外-watchdog--手机告警) 与 [`docs/desk_selfheal_zh.md`](docs/desk_selfheal_zh.md) |
 | 信箱总线 | 任何会话/分支/机器 → 台式机，走独立分支 `hub/mailbox`，**不碰调用方分支** | `python3 -m core.hub_mailbox run --kind smoke` |
 | 整条流水线 | `--kind pipeline`：原生 Python + 原生 gmx.exe 跑 Martini 3 全链路 | `python3 -m core.hub_mailbox run --kind pipeline` |
 | 切分支 | `--kind deskfix` 带 `branch`：写配置 + fetch/checkout/reset | `... run --kind deskfix --json-args '{"branch":"main"}'` |
@@ -285,6 +286,37 @@ GROMACS 2025.1 原生 CUDA / 轮询 60 s；Tailscale 节点地址 `100.84.137.11
 mp4 以 base64 塞进回执送回，台式机不需要任何云盘 Token。
 见 [`docs/video_stack_zh.md`](docs/video_stack_zh.md)。
 细节见 [`docs/comic_autopilot_zh.md`](docs/comic_autopilot_zh.md)。
+
+---
+
+## 2.11 自愈：台式机自己修自己 + 机器外 watchdog + 手机告警
+
+2026-12-03 台式机静默了 3 小时（心跳 179 min、worker report 151 min、**6 条工单无人应答**），
+而在此之前两条 `deskfix` 回执已经写明 `panel DOWN | launched False`——**没人读，也没有第二次尝试**。
+现在这条链路由三层组成，任何一层都不需要你在台式机上敲命令：
+
+| 层 | 谁 | 修什么 | 多久 |
+| --- | --- | --- | --- |
+| 一 | `CGMD-Hub-Watchdog`（独立计划任务，每 300 s，`WakeToRun` + `AtLogOn`） | 轮询任务被删/被禁/从未运行 → 重注册并启动；自愈任务自己不见 → 重注册；`poll.lock` 残留 → 破锁；**插电睡眠 → 改成永不睡**；面板 `:18765` → 四条路依次拉起 | ≤ 5 min |
+| 二 | 分支信 `results/status/desk_heal_request.json`（`cgmd.desk.heal.v1`） | **轮询器在叫信箱 worker 之前先读它**，所以 worker 卡死也送得到；应答写 `desk_heal_ack.json` + `desk_selfheal.json` 并删掉请求 | ≤ 60 s |
+| 三 | `core/desk_watchdog.py` + `.github/workflows/desk-watchdog.yml`（每 15 min） | 只读 git 就能判定 `alive/stale/down`、列出无人应答的工单、派 `deskfix`、写信、**静默 ≥ 120 min 才推手机（6 h 内最多一次）**、把证据留档在 `hub/watchdog` | ≤ 15 min 发现 |
+
+```bash
+python3 -m core.desk_watchdog check     # 只读判定 + 未应答工单（2026-12-03 实测输出见文档）
+python3 -m core.desk_watchdog heal      # 派单 + 写信 + 喊手机 + 留档（--dry-run 一字不写）
+python3 -m core.desk_watchdog show      # 读回 hub/watchdog 的上一次留档
+```
+
+判定只看三个**事件**：worker report（≤20 min）、**带 `[desktop hub]` 标记的提交**（≤10 min）、
+心跳（≤75 min）。分支 tip 动了不算数——部署、别的会话、watchdog 自己都会推提交；
+心跳旧也不算数——部署会用分支里的旧副本覆盖它。两者都有单测守着。
+
+> ⚠️ 仍然存在的坑：`desk-zero-touch.yml` 的 `env.DESK_BRANCH` 写死成 `arena/32cd826e-0fuye`，
+> 而台式机心跳里是 `arena/7a7d9004-0fuye`——**部署一直在推一条没人读的分支**。
+> 修好之前，让代码上机的可靠办法是让台式机跟着你那条分支走：
+> `python3 tools/desk.py run deskfix --timeout 900 --json '{"branch":"arena/<你的分支>"}'`。
+
+完整诊断、逐层边界（做不到什么也写清楚了）与验证方法：[`docs/desk_selfheal_zh.md`](docs/desk_selfheal_zh.md)。
 
 ---
 

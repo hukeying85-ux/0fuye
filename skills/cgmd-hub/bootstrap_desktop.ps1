@@ -464,6 +464,28 @@ if ($SkipTask) {
     }
 }
 
+# --- 6b. watchdog task (the reason the hub comes back by itself) -----------
+Write-Step 'Watchdog task (silent repair pass every 300 s)'
+
+if ($SkipTask) {
+    Write-Warn 'skipped (-SkipTask)'
+} else {
+    $watchdogRegistrar = Join-Path $script:RunnerDir 'Register-CgmdWatchdogTask.ps1'
+    try {
+        if (-not (Test-Path -LiteralPath $watchdogRegistrar)) {
+            Write-Warn 'Register-CgmdWatchdogTask.ps1 missing; the hub will not self-repair'
+        } elseif ($SkipFirstPoll) {
+            & $watchdogRegistrar -SkipFirstRun
+            Write-Ok 'watchdog task registered: CGMD-Hub-Watchdog'
+        } else {
+            & $watchdogRegistrar
+            Write-Ok 'watchdog task registered: CGMD-Hub-Watchdog (one validation pass launched)'
+        }
+    } catch {
+        Write-Warn ('watchdog registration failed: ' + $_.Exception.Message)
+    }
+}
+
 # --- 7. validation ---------------------------------------------------------
 Write-Step 'Validation'
 
