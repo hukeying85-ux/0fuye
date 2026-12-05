@@ -116,11 +116,17 @@ jobs:
           # nothing).  The second answer is where the desk itself last published:
           # its commits end in "[desktop hub]", so the newest such commit names
           # the branch it is really polling.
+          #
+          # Everything except KEY=VALUE goes to stderr: stdout is appended to
+          # $GITHUB_ENV, and a comment line there fails the whole step.
           python3 - "$DESK_BRANCH" <<'PY' >> "$GITHUB_ENV"
           import json, subprocess, sys
 
           fallback = sys.argv[1]
           targets = []
+
+          def note(message):
+              print(message, file=sys.stderr)
 
           def add(name):
               name = (name or "").strip()
@@ -134,8 +140,9 @@ jobs:
                                    capture_output=True, text=True, timeout=120).stdout
               add(json.loads(out).get("desk_branch"))
           except Exception as exc:
-              print("# doctor gave no branch: %s" % exc)
+              note("doctor gave no branch: %s" % exc)
 
+          published = None
           try:
               refs = subprocess.run(
                   ["git", "for-each-ref", "--sort=-committerdate",
@@ -145,17 +152,19 @@ jobs:
               for line in refs.splitlines():
                   ref, _, subject = line.partition("|")
                   if "[desktop hub]" in subject or subject.startswith("heartbeat:"):
-                      add(ref[len("refs/remotes/origin/"):])
+                      published = ref[len("refs/remotes/origin/"):]
+                      add(published)
                       break
           except Exception as exc:
-              print("# no desk-authored commit found: %s" % exc)
+              note("no desk-authored commit found: %s" % exc)
 
           add(fallback)
+          if not targets:
+              note("no candidate branch at all")
+              sys.exit(1)
+          note("deploy targets: " + ", ".join(targets))
           print("DESK_TARGETS=" + " ".join(targets))
-          if targets:
-              print("DESK_BRANCH=" + targets[0])
-          for name in targets:
-              print("# deploy target: %s" % name)
+          print("DESK_BRANCH=" + (published or targets[0]))
           PY
           echo "targets: ${DESK_TARGETS:-none}"
 

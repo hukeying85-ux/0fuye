@@ -90,7 +90,7 @@ def test_it_reads_the_desk_branch_from_the_heartbeat_instead_of_trusting_the_env
     text = _runs(workflow)
     assert "desk_branch" in text, "the deploy must read desk_branch from doctor"
     assert "GITHUB_ENV" in text, "later steps must inherit the resolved name"
-    assert 'print("DESK_BRANCH=" + targets[0])' in text
+    assert 'print("DESK_BRANCH=" + (published or targets[0]))' in text
 
 
 def test_it_merges_the_desk_branch_instead_of_replacing_it(workflow):
