@@ -97,3 +97,28 @@ desk.py run comfy --json '{"action":"ipadapter","timeout_s":3300}'
 
 台式机状态（2026-12-05 09:03 UTC 查）：`alive: false`，最后心跳 `15:05+08:00`，
 已 117 分钟没有上报。worker 是唯一通道，机器睡了就只能等它自己醒——这一次不是脚本的问题。
+
+## 8. 打通记录：代码一直没丢，只是被送到了一个没人看的地址（2026-12-05）
+
+`docs` 里那份零接触工作流（`.github/workflows/desk-zero-touch.yml`）负责把本分支推到
+台式机轮询的那个分支。它把目标分支**写死**成 `arena/32cd826e-0fuye`，
+而台式机的心跳早就是 `arena/4dd6f102-0fuye`——于是五次运行、五个提交，
+全部被 `--force` 推进了一个已经没人轮询的分支。
+
+这就是 `unknown action "ipadapter"` 和"scene 又渲出灰糊图"的真正原因：
+**代码没写错，是送到了错的地址。**
+
+修法（已提交 `d79cf6b`，并已实际跑通一次 workflow）：
+
+1. 目标分支改成**从台式机心跳里读**（`desk.py doctor` 的 `desk_branch`），环境变量只当兜底；
+2. 部署改成**合并**而不是 `--force` 覆盖，并且每次重试都重新拉取再合并——因为台式机自己
+   每几分钟就往那个分支推心跳提交，ref 一直在动。合并保留另一个会话的提交，冲突处以本提交为准。
+
+验证：`arena/4dd6f102-0fuye` 现在是 `6bd8222`（合并提交），树里
+`ensure_ipadapter` 在、`Invoke-CgmdMailbox.ps1` 里 `ipadapter` 在、
+`Restart-Panel` 与 `Invoke-JobComfy` 各只有一份（没有重复定义），
+场景图里 `nearest-exact` 只剩一行注释。
+
+台式机的轮询循环本来就是 `fetch → checkout --force → reset --hard` 之后再读 worker 脚本，
+所以**它醒来的第一次轮询就会自动换成这份代码**，不需要再发 `sync`。
+已经排好、等机器上线的四单：`comfy survey` → `video auto`（16 帧熊/熊猫）→ `ping` → `comfy ipadapter`。
