@@ -77,6 +77,7 @@ def test_it_cross_checks_the_branch_with_where_the_desk_last_published(workflow)
     assert "[desktop hub]" in text
     assert "DESK_TARGETS" in text
     assert "for target in ${DESK_TARGETS" in text
+    assert 'skipping ${target}' in text, "a no-op push must not count as a deploy"
 
 
 def test_it_reads_the_desk_branch_from_the_heartbeat_instead_of_trusting_the_env(workflow):

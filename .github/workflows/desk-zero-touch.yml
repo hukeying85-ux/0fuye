@@ -175,13 +175,21 @@ jobs:
           git config user.name "arena-agent"
           git config user.email "297053741+arena-agent@users.noreply.github.com"
           pushed=""
+          source="${{ github.ref_name }}"
           for target in ${DESK_TARGETS:-}; do
+            # Pushing this commit to the branch it came from is a no-op that
+            # still exits 0 - which is exactly how a failed desk push got
+            # reported as a successful deploy once already.
+            if [ "${target}" = "${source}" ]; then
+              echo "skipping ${target}: that is the branch this commit came from"
+              continue
+            fi
             # Merge, never replace, and re-do it on every attempt: the desk and the
             # other sessions push to that ref every few minutes, so it moves under
             # us.  A merge keeps their commits as ancestors and lets this commit's
             # files win where both sides touch one hunk, because this commit is the
             # newer worker.
-            for attempt in 1 2 3; do
+            for attempt in 1 2 3 4 5; do
               if git fetch --no-tags --quiet origin "+refs/heads/${target}:refs/remotes/origin/desk-live"; then
                 live_head=$(git rev-parse refs/remotes/origin/desk-live)
                 if [ "${live_head}" != "$(git rev-parse HEAD)" ]; then
