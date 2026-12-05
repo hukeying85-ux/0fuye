@@ -1,0 +1,52 @@
+{
+    "schema":  "cgmd.mailbox.result.v1",
+    "id":  "20261205T030028-79d0",
+    "kind":  "comfy",
+    "status":  "ok",
+    "summary":  "comfy scene -\u003e ok: scene: 1 wallpapers at 3840x2160 (sd_xl_base_1.0.safetensors + 4x-UltraSharp.pth)",
+    "detail":  {
+                   "action":  "scene",
+                   "status":  "ok",
+                   "python":  "py -3",
+                   "rundir":  "F:\\cgmd\\runs\\comfy-20261205-110158",
+                   "apps_root":  "F:\\apps\\ComfyUI",
+                   "model_root":  "F:\\cgmd\\models\\ComfyUI\\models",
+                   "work":  "F:\\cgmd\\comfy",
+                   "prompt":  "two cute chibi bears under a blooming cherry blossom tree, one round chocolate-brown bear and one small white panda with black ears and a black bow tie, holding paws and smiling at each other, pink petals falling, tiny hearts, soft spring light, flat vector cartoon style, soft pastel colours, clean line art, wide 16:9 desktop wallpaper, calm empty space on the left",
+                   "size":  512,
+                   "steps":  30,
+                   "seed":  6001,
+                   "seconds":  47,
+                   "budget_s":  300,
+                   "command":  "py -3 \"C:\\cgmd\\0fuye\\skills\\cgmd-hub\\scripts\\deploy_comfy.py\" --action scene --apps \"F:\\apps\\ComfyUI\" --work \"F:\\cgmd\\comfy\" --models \"F:\\cgmd\\models\\ComfyUI\\models\" --deadline-seconds 210 --size 512 --steps 30 --seed 6001 --prompt \"two cute chibi bears under a blooming cherry blossom tree, one round chocolate-brown bear and one small white panda with black ears and a black bow tie, holding paws and smiling at each other, pink petals falling, tiny hearts, soft spring light, flat vector cartoon style, soft pastel colours, clean line art, wide 16:9 desktop wallpaper, calm empty space on the left\" --outdir \"F:\\cgmd\\runs\\comfy-20261205-110158\\preview\" --negative \"blurry, low quality, watermark, text, photo, 3d render, deformed, extra limbs, extra faces, duplicate, extra bears, crowd, penguin, birds, sad\" --count 1 --out \"F:\\cgmd\\runs\\comfy-20261205-110158\\comfy-receipt.json\" --quiet",
+                   "receipt":  {
+                                   "action":  "scene",
+                                   "ok":  true,
+                                   "items":  [
+                                                 {
+                                                     "seed":  6001,
+                                                     "path":  "F:\\cgmd\\runs\\comfy-20261205-110158\\preview\\scene-01-seed6001.png",
+                                                     "bytes":  9050056
+                                                 }
+                                             ],
+                                   "count":  1,
+                                   "width":  3840,
+                                   "height":  2160,
+                                   "checkpoint":  "sd_xl_base_1.0.safetensors",
+                                   "summary":  "scene: 1 wallpapers at 3840x2160 (sd_xl_base_1.0.safetensors + 4x-UltraSharp.pth)",
+                                   "stages":  [
+
+                                              ]
+                               }
+               },
+    "logs_tail":  [
+                      "CGMD_EXIT_CODE=0 "
+                  ],
+    "note":  "romantic D: cherry blossom",
+    "requested_by":  "user",
+    "peer":  "hukeying85-ux/0fuye#arena/7ed6241a-0fuye",
+    "worker":  "DESKTOP-IEUDGS5",
+    "started_at":  "2026-12-05T11:01:58+08:00",
+    "finished_at":  "2026-12-05T11:02:45+08:00",
+    "seconds":  47.4
+}
