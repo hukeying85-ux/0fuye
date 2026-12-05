@@ -325,14 +325,16 @@ def test_a_fresh_tip_moved_by_somebody_else_is_not_a_live_desk(rig):
 
     Measured 2026-12-05: sessions kept pushing to arena/7a7d9004-0fuye while the
     desk had been asleep for seven hours, and the old "branch tip" signal still
-    reported alive.  A fresh tip without a [desktop hub] commit is silence.
+    reported alive.  A fresh tip without a [desktop hub] commit is silence -
+    even when the push *mentions* the marker mid-body (that false "wake" cost
+    one embarrassing heal the same day).
     """
     _publish(rig["seed"], "arena/desk-old", {
         WORKER_PATH: NEW_WORKER,
         "results/status/hub_heartbeat.json": json.dumps(
             {"schema": "cgmd.heartbeat.v1", "at": _stamp(600), "host": "FAKE-DESK",
              "branch": "arena/desk-old", "head": "0ldc0de", "state": "idle"}),
-    }, message="a session push, not the desk")
+    }, message="a session push mentioning [desktop hub] mid-body, not the desk")
     state = desk.desk_state(rig["agent"], fetch=True)
     assert state["age_minutes"] > 500
     assert state["commit_age_minutes"] < 20     # the tip is fresh ...

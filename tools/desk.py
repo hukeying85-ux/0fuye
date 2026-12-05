@@ -443,9 +443,14 @@ def worker_caps(repo, commit):
 
 
 def _desk_tip_epoch(repo, sha):
-    """Epoch of the newest commit *the desk itself* made on ``sha``, or None."""
-    code, out, _ = _run(repo, ["log", "-1", "--format=%ct", "--fixed-strings",
-                               "--grep=%s" % DESK_COMMIT_MARK, sha])
+    """Epoch of the newest commit *the desk itself* made on ``sha``, or None.
+
+    The marker must END a line: the desk's subjects all end with it
+    ("heartbeat: ... [desktop hub]"), while a session commit once mentioned
+    the marker mid-body and was then mistaken for the desk waking up.
+    """
+    code, out, _ = _run(repo, ["log", "-1", "--format=%ct",
+                               r"--grep=\[desktop hub\]$", sha])
     text = out.decode("utf-8", "replace").strip() if code == 0 else ""
     return int(text) if text.isdigit() else None
 
