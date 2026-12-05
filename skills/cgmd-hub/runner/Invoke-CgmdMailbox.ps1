@@ -829,37 +829,104 @@ function Invoke-JobSync {
     }
 }
 
+function Test-PanelPort {
+    param([int]$Port = 18765)
+    try {
+        $probe = Invoke-WebRequest -Uri ('http://127.0.0.1:' + $Port + '/api/state') -TimeoutSec 5 -UseBasicParsing -ErrorAction Stop
+        return ($probe.StatusCode -eq 200)
+    } catch {
+        return $false
+    }
+}
+
+function Wait-PanelPort {
+    param([int]$Port = 18765, [int]$Attempts = 12, [int]$SleepSeconds = 3)
+    for ($attempt = 1; $attempt -le $Attempts; $attempt++) {
+        Start-Sleep -Seconds $SleepSeconds
+        if (Test-PanelPort -Port $Port) { return $true }
+    }
+    return $false
+}
+
 function Restart-Panel {
-    # Stop the panel process and let the scheduled task bring it back, so the
-    # newly deployed server.py / app.js are actually loaded.
-    param([string]$DeskRoot)
+    # Stop the panel process and bring it back, so the newly deployed
+    # server.py / app.js are actually loaded.  Four ways in, because the desk has
+    # been seen with the task missing, the launcher missing, and the panel
+    # listening on nothing at all - and "panel DOWN" with no reason recorded is
+    # exactly what made this unfixable from a phone.  Every attempt is kept in
+    # $script:PanelAttempts and reported in the receipt.
+    param([string]$DeskRoot, [int]$Port = 18765)
+    $script:PanelAttempts = @()
+    if (Test-PanelPort -Port $Port) {
+        $script:PanelAttempts += 'already listening on ' + $Port
+        return $true
+    }
     try {
         $null = Invoke-Captured -CommandLine 'taskkill /F /IM ArenaDesk.exe /T' -TimeoutSeconds 60
+        $script:PanelAttempts += 'stopped any ArenaDesk.exe'
         $pythons = @(Get-CimInstance Win32_Process -Filter "Name='pythonw.exe' OR Name='python.exe'" -ErrorAction SilentlyContinue |
                      Where-Object { $_.CommandLine -match 'server\.py' -and $_.CommandLine -match 'ArenaDesk' })
         foreach ($proc in $pythons) {
             try { Stop-Process -Id $proc.ProcessId -Force -ErrorAction SilentlyContinue } catch { }
         }
+        if ($pythons.Count -gt 0) { $script:PanelAttempts += ('stopped ' + $pythons.Count + ' panel python process(es)') }
         Start-Sleep -Seconds 2
+
+        # 1. the scheduled task that owns the panel
         $task = Get-ScheduledTask -TaskName 'arena-desk-panel' -TaskPath '\' -ErrorAction SilentlyContinue
-        if ($task) { Start-ScheduledTask -TaskName 'arena-desk-panel' -TaskPath '\' -ErrorAction SilentlyContinue }
-        else {
-            $launcher = Join-Path $script:ScriptDir '..\..\..\code\panel\launch_panel.ps1'
-            if (Test-Path -LiteralPath $launcher) {
-                $null = Invoke-Captured -CommandLine ('powershell.exe -NoProfile -ExecutionPolicy Bypass -File "' + $launcher + '"') -TimeoutSeconds 60
-            }
-        }
-        # give the panel time to bind 18765 again
-        for ($attempt = 1; $attempt -le 15; $attempt++) {
-            Start-Sleep -Seconds 2
+        if ($null -ne $task) {
             try {
-                $probe = Invoke-WebRequest -Uri 'http://127.0.0.1:18765/api/state' -TimeoutSec 4 -UseBasicParsing -ErrorAction Stop
-                if ($probe.StatusCode -eq 200) { return $true }
-            } catch { }
+                Start-ScheduledTask -TaskName 'arena-desk-panel' -TaskPath '\' -ErrorAction Stop
+                $script:PanelAttempts += 'arena-desk-panel started'
+            } catch {
+                $script:PanelAttempts += ('arena-desk-panel start failed: ' + $_.Exception.Message)
+            }
+            if (Wait-PanelPort -Port $Port) { return $true }
+        } else {
+            $script:PanelAttempts += 'arena-desk-panel task missing'
         }
-        Write-Log 'panel did not come back on 18765 within 30 s' 'WARN'
+
+        # 2. the launcher the desk ships with
+        $launcher = Join-Path $script:ScriptDir '..\..\..\code\panel\launch_panel.ps1'
+        if (Test-Path -LiteralPath $launcher) {
+            $null = Invoke-Captured -CommandLine ('powershell.exe -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File "' + $launcher + '"') -TimeoutSeconds 90
+            $script:PanelAttempts += 'launch_panel.ps1 run'
+            if (Wait-PanelPort -Port $Port) { return $true }
+        } else {
+            $script:PanelAttempts += 'launch_panel.ps1 missing'
+        }
+
+        # 3. last resort: the server module itself, from the desk root
+        $server = $null
+        foreach ($root in @($DeskRoot, (Join-Path $script:ScriptDir '..\..\..\code\panel'))) {
+            if ($root -and (Test-Path -LiteralPath (Join-Path $root 'server.py'))) { $server = Join-Path $root 'server.py'; break }
+        }
+        if ($server) {
+            $python = 'pythonw.exe'
+            $found = Get-Command $python -ErrorAction SilentlyContinue
+            if ($null -eq $found) { $python = 'python.exe' }
+            $out = Join-Path $script:StateDir 'panel-direct.log'
+            $null = Invoke-Captured -CommandLine ('start "" /B "' + $python + '" "' + $server + '" --port ' + $Port) -OutFile $out -TimeoutSeconds 30
+            $script:PanelAttempts += ('direct ' + $python + ' server.py --port ' + $Port)
+            if (Wait-PanelPort -Port $Port -Attempts 8) { return $true }
+        } else {
+            $script:PanelAttempts += 'server.py not found in the desk root or code\panel'
+        }
+
+        # 4. say what is listening, so "DOWN" is never a bare word again
+        try {
+            $sockets = @(Get-NetTCPConnection -State Listen -ErrorAction Stop |
+                         Where-Object { $_.LocalPort -in @(18765, 8765) } |
+                         ForEach-Object { [string]$_.LocalAddress + ':' + [string]$_.LocalPort })
+            if ($sockets.Count) { $script:PanelAttempts += ('listening: ' + ($sockets -join ', ')) }
+            else { $script:PanelAttempts += 'nothing listening on 18765 or 8765' }
+        } catch {
+            $script:PanelAttempts += 'could not enumerate listeners'
+        }
+        Write-Log ('panel did not come back on ' + $Port + ': ' + ($script:PanelAttempts -join ' | ')) 'WARN'
         return $false
     } catch {
+        $script:PanelAttempts += ('exception: ' + $_.Exception.Message)
         Write-Log ('panel restart failed: ' + $_.Exception.Message) 'WARN'
         return $false
     }
@@ -1141,10 +1208,10 @@ function Invoke-JobVideo {
     # reach the checkout.
     param($JobArgs)
     $action = [string](Get-Property $JobArgs 'action' 'auto')
-    $known = @('auto', 'survey', 'install', 'render')
+    $known = @('auto', 'survey', 'install', 'render', 'animate')
     if ($known -notcontains $action) {
         return [ordered]@{ status = 'unsupported'
-                           summary = ('video: unknown action "' + $action + '" (auto|survey|install|render)') }
+                           summary = ('video: unknown action "' + $action + '" (auto|survey|install|render|animate)') }
     }
     $videoScript = Join-Path (Join-Path $RepoPath 'skills\cgmd-hub\scripts') 'deploy_video.py'
     if (-not (Test-Path -LiteralPath $videoScript)) {
@@ -1172,17 +1239,25 @@ function Invoke-JobVideo {
     $prompt = [string](Get-Property $JobArgs 'prompt' 'a paper boat drifting down a rainy street, cinematic')
     $prompt = ($prompt -replace '[\r\n"]', ' ').Trim()
     if ($prompt.Length -gt 300) { $prompt = $prompt.Substring(0, 300) }
+    $stepsDefault = 12
+    if ($action -eq 'animate') { $stepsDefault = 20 }
+    $embedDefault = 1200000
+    if ($action -eq 'animate') { $embedDefault = 3500000 }
     $frames = [int](Get-Property $JobArgs 'frames' 16)
-    $steps = [int](Get-Property $JobArgs 'steps' 12)
+    $steps = [int](Get-Property $JobArgs 'steps' $stepsDefault)
     $size = [int](Get-Property $JobArgs 'size' 512)
     $fps = [int](Get-Property $JobArgs 'fps' 8)
     $seed = [int](Get-Property $JobArgs 'seed' 42)
-    $embed = [int](Get-Property $JobArgs 'embed_max_bytes' 1200000)
+    $embed = [int](Get-Property $JobArgs 'embed_max_bytes' $embedDefault)
+    $strength = [double](Get-Property $JobArgs 'strength' 0.65)
+    $format = [string](Get-Property $JobArgs 'format' 'both')
+    $wanted = ''
     $frames = [math]::Max(8, [math]::Min(24, $frames))
     $steps = [math]::Max(4, [math]::Min(30, $steps))
     $size = [math]::Max(256, [math]::Min(640, $size))
     $fps = [math]::Max(6, [math]::Min(24, $fps))
     $embed = [math]::Max(0, [math]::Min(4000000, $embed))
+    $strength = [math]::Max(0.2, [math]::Min(0.9, $strength))
     $budget = [int](Get-Property $JobArgs 'timeout_s' $MaxJobSeconds)
     $budget = [math]::Max(300, [math]::Min($MaxJobSeconds, $budget))
     $receiptFile = Join-Path $rundir 'video-receipt.json'
@@ -1934,6 +2009,29 @@ function Invoke-JobDeskfix {
         } catch { $panelUp = $false }
     }
 
+    # --- the whole machine, not just the desk: one pass of the watchdog -----
+    # deskfix is what a remote session sends when the desk looks wrong, so it has
+    # to repair everything a dead-looking desk can be missing: the 60 s poll task,
+    # the 5 min watchdog task, the sleep settings that silence a healthy machine,
+    # and a stale poll lock.  Invoke-CgmdWatchdog.ps1 owns all of that; calling it
+    # here keeps one implementation and one report (results/status/desk_selfheal.json).
+    $selfHeal = $null
+    $watchdog = Join-Path $script:ScriptDir 'Invoke-CgmdWatchdog.ps1'
+    if (Test-Path -LiteralPath $watchdog) {
+        try {
+            $out = Join-Path $script:StateDir 'deskfix-selfheal.log'
+            $code = Invoke-Captured -CommandLine ('powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -File "' + $watchdog + '" -Force -Quiet') -OutFile $out -TimeoutSeconds 600
+            $stateFile = Join-Path $script:StateDir 'watchdog-state.json'
+            $selfHeal = Read-JsonFile -Path $stateFile
+            $notes += ('self-heal pass exit ' + $code + ' -> ' + [string](Get-Property $selfHeal 'status' 'unknown') +
+                       ' (repaired: ' + ((@(@(Get-Property $selfHeal 'repaired' @()) | ForEach-Object { [string]$_ })) -join ',') + ')')
+        } catch {
+            $notes += ('self-heal pass failed: ' + $_.Exception.Message)
+        }
+    } else {
+        $notes += 'Invoke-CgmdWatchdog.ps1 missing, skipped the self-heal pass'
+    }
+
     # --- show the animation now, so "did it work" is answerable ------------
     $launched = $false
     if ($bootRegistered -and $panelUp) {
@@ -1952,8 +2050,9 @@ function Invoke-JobDeskfix {
     Start-Sleep -Seconds 3
     $tasks = Get-DesktopTasks
     $boot = @($tasks | Where-Object { $_['name'] -eq 'arena-desk-boot-demo' })[0]
-    $summary = ('panel {0} | boot task trigger {1} | launched {2} | branch {3}' -f
+    $summary = ('panel {0} | boot task trigger {1} | launched {2} | self-heal {3} | branch {4}' -f
         $(if ($panelUp) { 'up' } else { 'DOWN' }), @($boot['triggers']).Count, $launched,
+        [string](Get-Property $selfHeal 'status' 'not-run'),
         [string](Get-Property $script:Config 'branch' $Branch))
     $status = 'ok'
     if (-not $panelUp) { $status = 'fail' }
@@ -1966,6 +2065,8 @@ function Invoke-JobDeskfix {
             desk_root = $deskRoot
             panel_up  = $panelUp
             launched  = $launched
+            panel_attempts = @($script:PanelAttempts)
+            selfheal  = $selfHeal
             peer_repos = @(Get-Property $script:Config 'peer_repos' @())
             branch    = [string](Get-Property $script:Config 'branch' $Branch)
             tasks     = $tasks

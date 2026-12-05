@@ -33,7 +33,7 @@ def test_the_only_program_it_can_start_is_the_shipped_script(body):
     assert "Invoke-Expression" not in body
     # no caller text reaches a command line: the script path is fixed, every
     # switch comes from a whitelist, and the path is validated
-    assert "$known = @('auto', 'survey', 'install', 'render')" in body
+    assert "$known = @('auto', 'survey', 'install', 'render', 'animate')" in body
     assert "$dirPath -notmatch" in body
     assert "Get-ComicPython" in body
 
