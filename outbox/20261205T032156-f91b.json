@@ -1,0 +1,21 @@
+{
+    "schema":  "cgmd.mailbox.result.v1",
+    "id":  "20261205T032156-f91b",
+    "kind":  "sync",
+    "status":  "fail",
+    "summary":  "sync exit 124",
+    "detail":  {
+                   "exit_code":  124,
+                   "panel_restarted":  false
+               },
+    "logs_tail":  [
+
+                  ],
+    "note":  "",
+    "requested_by":  "user",
+    "peer":  "hukeying85-ux/0fuye#arena/7ed6241a-0fuye",
+    "worker":  "DESKTOP-IEUDGS5",
+    "started_at":  "2026-12-05T11:23:53+08:00",
+    "finished_at":  "2026-12-05T11:23:55+08:00",
+    "seconds":  1.38
+}
