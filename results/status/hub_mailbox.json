@@ -1,6 +1,6 @@
 {
     "schema":  "cgmd.mailbox.worker.v1",
-    "generated_at":  "2026-12-05T10:57:10+08:00",
+    "generated_at":  "2026-12-05T11:00:12+08:00",
     "host":  "DESKTOP-IEUDGS5",
     "ref":  "hub/mailbox",
     "state":  "ran",
@@ -169,9 +169,6 @@
                      "selftest-20261203T132355":  1
                  },
     "log_tail":  [
-                     "2026-12-05 04:27:55 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-05 04:29:54 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-05 04:31:55 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-05 04:33:54 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-05 04:35:54 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-05 04:37:54 [INFO] mailbox: 0 queued, running at most 1",
@@ -228,7 +225,10 @@
                      "2026-12-05 10:54:57 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-05 10:55:44 [INFO] job kind=deskfix",
                      "2026-12-05 10:56:56 [WARN] panel did not come back on 18765 within 30 s",
-                     "2026-12-05 10:57:05 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/4dd6f102-0fuye-jobs] job 20261205T025455-769d (deskfix) -\u003e fail: panel DOWN | boot task trigger 1 | launched False | branch arena/4dd6f102-0fuye"
+                     "2026-12-05 10:57:05 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/4dd6f102-0fuye-jobs] job 20261205T025455-769d (deskfix) -\u003e fail: panel DOWN | boot task trigger 1 | launched False | branch arena/4dd6f102-0fuye",
+                     "2026-12-05 10:59:08 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-05 11:00:08 [INFO] job kind=ping",
+                     "2026-12-05 11:00:08 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261205T025629-88e6 (ping) -\u003e ok: DESKTOP-IEUDGS5 alive, gmx 2025.1, 1 gpu(s)"
                  ],
     "call_tail":  [
 
@@ -277,13 +277,20 @@
               ],
     "processed":  [
                       {
-                          "id":  "20261205T025455-769d",
-                          "kind":  "deskfix",
-                          "status":  "fail",
-                          "summary":  "panel DOWN | boot task trigger 1 | launched False | branch arena/4dd6f102-0fuye"
+                          "id":  "20261205T025629-88e6",
+                          "kind":  "ping",
+                          "status":  "ok",
+                          "summary":  "DESKTOP-IEUDGS5 alive, gmx 2025.1, 1 gpu(s)"
                       }
                   ],
     "recent":  [
+                   {
+                       "id":  "20261205T025629-88e6",
+                       "kind":  "ping",
+                       "status":  "ok",
+                       "summary":  "DESKTOP-IEUDGS5 alive, gmx 2025.1, 1 gpu(s)",
+                       "finished_at":  "2026-12-05T11:00:08+08:00"
+                   },
                    {
                        "id":  "20261205T025455-769d",
                        "kind":  "deskfix",
@@ -416,13 +423,6 @@
                        "status":  "ok",
                        "summary":  "comfy scene -\u003e ok: scene: 1 wallpapers at 3840x2160 (sd_xl_base_1.0.safetensors + 4x-UltraSharp.pth)",
                        "finished_at":  "2026-12-04T10:05:52+08:00"
-                   },
-                   {
-                       "id":  "20261204T020113-7f69",
-                       "kind":  "comfy",
-                       "status":  "ok",
-                       "summary":  "comfy embed -\u003e ok: embed: scene-01-seed4001.png, 0..726108 of 726108 bytes",
-                       "finished_at":  "2026-12-04T10:03:03+08:00"
                    }
                ]
 }
