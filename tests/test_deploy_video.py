@@ -667,6 +667,91 @@ def test_render_fails_loudly_when_the_pipeline_errors(monkeypatch, tmp_path):
 
 
 # ---------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
+# animate (image-to-video from the same weights)
+
+
+def test_animate_refuses_a_still_that_is_not_on_disk(monkeypatch, tmp_path):
+    root = _fake_weights(tmp_path)
+    monkeypatch.setattr(video, "gpu_info", lambda: {"torch": {"version": "2.5.1+cu121",
+                                                              "cuda": True}})
+    with pytest.raises(video.VideoError) as exc:
+        video.render(root, tmp_path / "out", "a sticker", image="stickers/nope.png")
+    assert "image not found" in str(exc.value)
+
+
+def test_render_refuses_an_unknown_format(monkeypatch, tmp_path):
+    root = _fake_weights(tmp_path)
+    monkeypatch.setattr(video, "gpu_info", lambda: {"torch": {"version": "2.5.1+cu121",
+                                                              "cuda": True}})
+    with pytest.raises(video.VideoError) as exc:
+        video.render(root, tmp_path / "out", "a boat", formats="avi")
+    assert "mp4, gif or both" in str(exc.value)
+
+
+def test_animate_reuses_the_same_stack_and_carries_mp4_plus_gif(monkeypatch, tmp_path):
+    root = _fake_weights(tmp_path)
+    monkeypatch.setattr(video, "gpu_info", lambda: {"torch": {"version": "2.5.1+cu121",
+                                                              "cuda": True}})
+    still = tmp_path / "s17.png"
+    still.write_bytes(b"PNG")
+    seen = {}
+
+    def fake_run(command, timeout=1800, log=None):
+        seen["script"] = command[2]
+        payload = json.loads(command[-1])
+        seen["payload"] = payload
+        pathlib.Path(payload["mp4"]).write_bytes(b"m" * 200)
+        pathlib.Path(payload["gif"]).write_bytes(b"g" * 300)
+        return {"command": command, "exit_code": 0, "seconds": 60.0,
+                "stdout_tail": [json.dumps({"frames": 16, "seconds": 61.0,
+                                            "peak_vram_gb": 8.0, "device": "A4000"})],
+                "stderr_tail": [""]}
+
+    monkeypatch.setattr(video, "_run", fake_run)
+    receipt = video.render(root, tmp_path / "out", "gentle bounce", frames=16,
+                           image=str(still), strength=0.6, formats="both")
+    assert seen["script"] == video.IMAGE_RENDER_SCRIPT
+    assert seen["payload"]["image"] == str(still)
+    assert seen["payload"]["strength"] == 0.6
+    assert receipt["action"] == "animate"
+    assert receipt["ok"] is True
+    assert receipt["embedded"] is True
+    assert "animate:" in receipt["summary"]
+    import base64
+    assert base64.b64decode(receipt["mp4_base64"]) == b"m" * 200
+    assert base64.b64decode(receipt["gif_base64"]) == b"g" * 300
+    assert receipt["gif_bytes"] == 300
+
+
+def test_main_animate_needs_an_image(tmp_path):
+    out = tmp_path / "receipt.json"
+    code = video.main(["--action", "animate", "--root", str(tmp_path / "r"),
+                       "--work", str(tmp_path / "w"), "--out", str(out), "--quiet"])
+    assert code == 1
+    receipt = json.loads(out.read_text(encoding="utf-8"))
+    assert "needs --image" in receipt["error"]
+
+
+def test_main_animate_installs_the_runtime_before_the_first_render(monkeypatch, tmp_path):
+    monkeypatch.setattr(video, "gpu_info", lambda: {"torch": {"version": "2.5.1",
+                                                              "cuda": False}})
+    monkeypatch.setattr(video, "render",
+                        lambda *a, **k: pytest.fail("no render before install"))
+    monkeypatch.setattr(video, "install",
+                        lambda *a, **k: {"action": "install", "ok": True,
+                                         "items": [], "summary": "install ok"})
+    still = tmp_path / "s.png"
+    still.write_bytes(b"x")
+    out = tmp_path / "receipt.json"
+    code = video.main(["--action", "animate", "--image", str(still),
+                       "--root", str(tmp_path / "r"), "--work", str(tmp_path / "w"),
+                       "--out", str(out), "--quiet"])
+    assert code == 0
+    receipt = json.loads(out.read_text(encoding="utf-8"))
+    assert "re-run animate" in receipt["note"]
+
+
 # survey / summary
 # ---------------------------------------------------------------------------
 def test_survey_says_what_is_missing_without_guessing(monkeypatch, tmp_path):

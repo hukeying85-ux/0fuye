@@ -1208,10 +1208,10 @@ function Invoke-JobVideo {
     # reach the checkout.
     param($JobArgs)
     $action = [string](Get-Property $JobArgs 'action' 'auto')
-    $known = @('auto', 'survey', 'install', 'render')
+    $known = @('auto', 'survey', 'install', 'render', 'animate')
     if ($known -notcontains $action) {
         return [ordered]@{ status = 'unsupported'
-                           summary = ('video: unknown action "' + $action + '" (auto|survey|install|render)') }
+                           summary = ('video: unknown action "' + $action + '" (auto|survey|install|render|animate)') }
     }
     $videoScript = Join-Path (Join-Path $RepoPath 'skills\cgmd-hub\scripts') 'deploy_video.py'
     if (-not (Test-Path -LiteralPath $videoScript)) {
@@ -1239,17 +1239,25 @@ function Invoke-JobVideo {
     $prompt = [string](Get-Property $JobArgs 'prompt' 'a paper boat drifting down a rainy street, cinematic')
     $prompt = ($prompt -replace '[\r\n"]', ' ').Trim()
     if ($prompt.Length -gt 300) { $prompt = $prompt.Substring(0, 300) }
+    $stepsDefault = 12
+    if ($action -eq 'animate') { $stepsDefault = 20 }
+    $embedDefault = 1200000
+    if ($action -eq 'animate') { $embedDefault = 3500000 }
     $frames = [int](Get-Property $JobArgs 'frames' 16)
-    $steps = [int](Get-Property $JobArgs 'steps' 12)
+    $steps = [int](Get-Property $JobArgs 'steps' $stepsDefault)
     $size = [int](Get-Property $JobArgs 'size' 512)
     $fps = [int](Get-Property $JobArgs 'fps' 8)
     $seed = [int](Get-Property $JobArgs 'seed' 42)
-    $embed = [int](Get-Property $JobArgs 'embed_max_bytes' 1200000)
+    $embed = [int](Get-Property $JobArgs 'embed_max_bytes' $embedDefault)
+    $strength = [double](Get-Property $JobArgs 'strength' 0.65)
+    $format = [string](Get-Property $JobArgs 'format' 'both')
+    $wanted = ''
     $frames = [math]::Max(8, [math]::Min(24, $frames))
     $steps = [math]::Max(4, [math]::Min(30, $steps))
     $size = [math]::Max(256, [math]::Min(640, $size))
     $fps = [math]::Max(6, [math]::Min(24, $fps))
     $embed = [math]::Max(0, [math]::Min(4000000, $embed))
+    $strength = [math]::Max(0.2, [math]::Min(0.9, $strength))
     $budget = [int](Get-Property $JobArgs 'timeout_s' $MaxJobSeconds)
     $budget = [math]::Max(300, [math]::Min($MaxJobSeconds, $budget))
     $receiptFile = Join-Path $rundir 'video-receipt.json'

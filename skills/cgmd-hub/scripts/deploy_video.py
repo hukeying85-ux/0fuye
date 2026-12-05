@@ -1,6 +1,10 @@
 #!/usr/bin/env python3
 """Install a text-to-video stack on this box and render one test clip.
 
+The ``animate`` action reuses the same weights for image-to-video: a still is
+VAE-encoded, noised, and denoised jointly across frames, and the clip comes
+back as mp4 and/or gif inside the receipt.
+
 Why this shape:
 
 * The desktop already holds SD 1.5 (4.27 GB), the AnimateDiff v2 motion module
@@ -576,11 +580,110 @@ print(json.dumps({"frames": len(frames), "seconds": round(time.time() - started,
 '''
 
 
+IMAGE_RENDER_SCRIPT = r'''
+import json, sys, time, traceback
+import numpy as np
+import torch
+from diffusers import AnimateDiffPipeline, DDIMScheduler, MotionAdapter, StableDiffusionPipeline
+from diffusers.utils import export_to_video
+from PIL import Image
+
+args = json.loads(sys.argv[1])
+started = time.time()
+if args.get("adapter_dir"):
+    adapter = MotionAdapter.from_pretrained(args["adapter_dir"], torch_dtype=torch.float16)
+else:
+    try:
+        adapter = MotionAdapter.from_single_file(args["motion"], torch_dtype=torch.float16)
+    except Exception:
+        print(json.dumps({"stage": "adapter", "error": traceback.format_exc()[-1500:]}))
+        raise
+base = StableDiffusionPipeline.from_single_file(args["checkpoint"], torch_dtype=torch.float16,
+                                               use_safetensors=True)
+pipe = AnimateDiffPipeline.from_pipe(base, motion_adapter=adapter)
+pipe.scheduler = DDIMScheduler.from_config(
+    pipe.scheduler.config, beta_schedule="linear", clip_sample=False,
+    timestep_spacing="linspace", steps_offset=1)
+if args.get("vae"):
+    from diffusers import AutoencoderKL
+    pipe.vae = AutoencoderKL.from_single_file(args["vae"], torch_dtype=torch.float16)
+pipe.to("cuda")
+pipe.enable_vae_slicing()
+device = pipe.device
+unet_dtype = pipe.unet.dtype
+# the VAE encodes and decodes in fp32: fp16 latents overflow on flat cartoon
+# fills and come back with neon blotches
+pipe.vae.to(torch.float32)
+
+size = int(args["size"])
+init = Image.open(args["image"]).convert("RGB").resize((size, size), Image.LANCZOS)
+px = (torch.from_numpy(np.asarray(init)).float() / 127.5 - 1.0).permute(2, 0, 1)
+px = px.unsqueeze(0).to(device, torch.float32)
+with torch.no_grad():
+    init_latent = pipe.vae.encode(px).latent_dist.mode() * pipe.vae.config.scaling_factor
+frames_n = int(args["frames"])
+latents = init_latent.unsqueeze(2).repeat(1, 1, frames_n, 1, 1).to(unet_dtype)
+
+strength = min(0.9, max(0.2, float(args.get("strength", 0.65))))
+steps = int(args["steps"])
+pipe.scheduler.set_timesteps(steps, device=device)
+timesteps = pipe.scheduler.timesteps
+start_idx = min(max(int(round((1.0 - strength) * steps)), 0), steps - 1)
+t0 = timesteps[start_idx]
+alpha = pipe.scheduler.alphas_cumprod[t0].to(device, unet_dtype)
+gen = torch.Generator(device="cuda").manual_seed(int(args["seed"]))
+shape = latents.shape
+shared = torch.randn((shape[0], shape[1], 1, shape[3], shape[4]),
+                     generator=gen, device=device, dtype=unet_dtype)
+jitter = torch.randn(shape, generator=gen, device=device, dtype=unet_dtype)
+noise = shared * 0.82 + jitter * 0.18
+latents = latents * alpha.sqrt() + noise * (1.0 - alpha).sqrt()
+
+enc = pipe.encode_prompt(args["prompt"], device, 1, True,
+                         negative_prompt=args.get("negative", ""))
+prompt_embeds = torch.cat([enc[1], enc[0]])
+guidance = float(args["guidance"])
+with torch.no_grad():
+    for t in timesteps[start_idx:]:
+        model_in = torch.cat([latents, latents])
+        model_in = pipe.scheduler.scale_model_input(model_in, t)
+        pred = pipe.unet(model_in, t, encoder_hidden_states=prompt_embeds,
+                         return_dict=False)[0]
+        n_uncond, n_text = pred.chunk(2)
+        pred = n_uncond + guidance * (n_text - n_uncond)
+        latents = pipe.scheduler.step(pred, t, latents, return_dict=False)[0]
+frames = []
+scale = pipe.vae.config.scaling_factor
+with torch.no_grad():
+    for index in range(frames_n):
+        sample = pipe.vae.decode(latents[:, :, index].float() / scale).sample
+        arr = ((sample.clamp(-1, 1) + 1) / 2 * 255).round().byte()
+        frames.append(Image.fromarray(arr[0].cpu().permute(1, 2, 0).numpy()))
+if args.get("mp4"):
+    export_to_video(frames, args["mp4"], fps=int(args["fps"]))
+if args.get("gif"):
+    frames[0].save(args["gif"], save_all=True, append_images=frames[1:],
+                   duration=int(1000 / int(args["fps"])), loop=0)
+peak = torch.cuda.max_memory_allocated() / (1024.0 ** 3)
+print(json.dumps({"frames": len(frames), "seconds": round(time.time() - started, 1),
+                  "peak_vram_gb": round(peak, 2),
+                  "device": torch.cuda.get_device_name(0)}))
+'''
+
+
 def render(root: Path, outdir: Path, prompt: str, frames: int = 16, steps: int = 12,
            size: int = 512, fps: int = 8, seed: int = 42, guidance: float = 7.5,
            embed_max_bytes: int = 1200000, timeout: int = 1800, threads: int = 6,
-           deadline: Optional[float] = None, log=None) -> Dict[str, Any]:
-    """Run one AnimateDiff clip from the weights already on this box."""
+           deadline: Optional[float] = None, log=None, image: Optional[str] = None,
+           strength: float = 0.65, formats: str = "mp4",
+           label: str = "render") -> Dict[str, Any]:
+    """Run one AnimateDiff clip from the weights already on this box.
+
+    With ``image`` set, the clip is animated *from* that still: the still is
+    VAE-encoded, noised up to ``strength``, and denoised jointly across frames
+    so the motion module moves the given character instead of inventing a new
+    one.  No extra weights are needed beyond the t2v stack.
+    """
     paths = model_paths(root)
     missing = [name for name, path in paths.items() if not path.exists()]
     if missing:
@@ -589,21 +692,49 @@ def render(root: Path, outdir: Path, prompt: str, frames: int = 16, steps: int =
     torch_info = gpu_info().get("torch") or {}
     if not torch_info.get("cuda"):
         raise VideoError("torch is not installed with CUDA (run this job's install action)")
+    if formats not in ("mp4", "gif", "both"):
+        raise VideoError("formats must be mp4, gif or both")
+    image_path = ""
+    if image:
+        candidate = Path(image)
+        if not candidate.is_absolute():
+            # the mailbox passes repo-relative sticker paths (stickers/...);
+            # resolve them against the cwd as well as this checkout
+            for base in (Path.cwd(), HERE.parents[2]):
+                probe = base / candidate
+                if probe.exists():
+                    candidate = probe
+                    break
+        if not candidate.exists():
+            raise VideoError("image not found: %s" % image)
+        image_path = str(candidate)
+        label = "animate"
     outdir.mkdir(parents=True, exist_ok=True)
     mp4 = outdir / "test-clip.mp4"
+    gif = outdir / "test-clip.gif"
+    mp4_wanted = (not image_path) or formats in ("mp4", "both")
+    gif_wanted = bool(image_path) and formats in ("gif", "both")
     attempts = []
 
-    def once(adapter_dir: str, label: str) -> Dict[str, Any]:
+    def _made() -> bool:
+        return ((not mp4_wanted or mp4.exists())
+                and (not gif_wanted or gif.exists()))
+
+    def once(adapter_dir: str, tag: str) -> Dict[str, Any]:
         payload = {"checkpoint": str(paths["sd15-base"]), "motion": str(paths["animatediff-v2"]),
                    "vae": str(paths["vae-840000"]) if paths["vae-840000"].exists() else "",
                    "adapter_dir": adapter_dir,
                    "prompt": prompt, "frames": frames, "steps": steps, "size": size,
-                   "fps": fps, "seed": seed, "guidance": guidance, "mp4": str(mp4)}
-        run = _run([sys.executable, "-c", RENDER_SCRIPT, json.dumps(payload)],
+                   "fps": fps, "seed": seed, "guidance": guidance,
+                   "mp4": str(mp4) if mp4_wanted else "",
+                   "gif": str(gif) if gif_wanted else "",
+                   "image": image_path, "strength": strength}
+        script = IMAGE_RENDER_SCRIPT if image_path else RENDER_SCRIPT
+        run = _run([sys.executable, "-c", script, json.dumps(payload)],
                    timeout=timeout, log=log)
-        attempts.append({"adapter": label, "exit_code": run["exit_code"],
+        attempts.append({"adapter": tag, "exit_code": run["exit_code"],
                          "stderr_tail": run["stderr_tail"][-6:]})
-        run["label"] = label
+        run["label"] = tag
         return run
 
     if adapter_ready(root):
@@ -619,18 +750,16 @@ def render(root: Path, outdir: Path, prompt: str, frames: int = 16, steps: int =
                 log("the .ckpt would not load; fetching the diffusers-format adapter")
             fetched = ensure_adapter_dir(root, threads=threads, deadline=deadline, log=log)
             run = once(str(fetched), "diffusers-format")
-    if run["exit_code"] != 0 or not mp4.exists():
-        raise VideoError("render failed (exit %s, %d attempt(s)): %s"
-                         % (run["exit_code"], len(attempts),
+    if run["exit_code"] != 0 or not _made():
+        raise VideoError("%s failed (exit %s, %d attempt(s)): %s"
+                         % (label, run["exit_code"], len(attempts),
                             " | ".join("; ".join(item["stderr_tail"][-3:]) for item in attempts)[-700:]))
     meta = {}
     try:
         meta = json.loads(run["stdout_tail"][-1])
     except (ValueError, IndexError):
         meta = {}
-    raw = mp4.read_bytes()
-    receipt = {"schema": SCHEMA, "action": "render", "ok": True, "path": str(mp4),
-               "bytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest(),
+    receipt = {"schema": SCHEMA, "action": label, "ok": True,
                "prompt": prompt, "frames": meta.get("frames", frames),
                "fps": fps, "size": size, "steps": steps, "seed": seed,
                "seconds": meta.get("seconds"), "peak_vram_gb": meta.get("peak_vram_gb"),
@@ -640,17 +769,40 @@ def render(root: Path, outdir: Path, prompt: str, frames: int = 16, steps: int =
                "attempts": [{"adapter": item["adapter"], "exit_code": item["exit_code"]}
                             for item in attempts],
                "time": time.strftime("%Y-%m-%dT%H:%M:%S%z")}
-    if len(raw) <= embed_max_bytes:
-        # the desk can only publish text; a small base64 copy rides along in the
-        # receipt so the clip reaches the operator without touching the checkout
-        receipt["mp4_base64"] = base64.b64encode(raw).decode("ascii")
-        receipt["embedded"] = True
-    else:
-        receipt["embedded"] = False
-        receipt["embed_note"] = ("clip is %s, larger than the %s the receipt may carry"
-                                 % (models.human(len(raw)), models.human(embed_max_bytes)))
-    receipt["summary"] = ("render: %s, %d frames, %.1fs, peak %.1f GB VRAM%s"
-                          % (models.human(len(raw)), receipt["frames"],
+    if image_path:
+        receipt["image"] = image_path
+        receipt["strength"] = strength
+    parts = []
+
+    def _carry(path: Path, key: str, blob_key: str) -> None:
+        blob = path.read_bytes()
+        parts.append("%s %s" % (key, models.human(len(blob))))
+        receipt[key + "_path" if key == "gif" else "path"] = str(path)
+        if key == "mp4":
+            receipt["bytes"] = len(blob)
+            receipt["sha256"] = hashlib.sha256(blob).hexdigest()
+        else:
+            receipt["gif_bytes"] = len(blob)
+            receipt["gif_sha256"] = hashlib.sha256(blob).hexdigest()
+        if len(blob) <= embed_max_bytes:
+            # the desk can only publish text; a small base64 copy rides along
+            # in the receipt so the clip reaches the operator untouched
+            receipt[blob_key] = base64.b64encode(blob).decode("ascii")
+            receipt["embedded"] = True
+        else:
+            receipt.setdefault("embedded", False)
+            receipt.setdefault("embed_note",
+                               ("%s is %s, larger than the %s the receipt may carry"
+                                % (key, models.human(len(blob)),
+                                   models.human(embed_max_bytes))))
+
+    receipt["embedded"] = False
+    if mp4_wanted:
+        _carry(mp4, "mp4", "mp4_base64")
+    if gif_wanted and gif.exists():
+        _carry(gif, "gif", "gif_base64")
+    receipt["summary"] = ("%s: %s, %d frames, %.1fs, peak %.1f GB VRAM%s"
+                          % (label, ", ".join(parts) or "no output", receipt["frames"],
                              receipt["seconds"] or 0, receipt["peak_vram_gb"] or 0,
                              "" if receipt["embedded"] else " (not embedded)"))
     return receipt
@@ -700,7 +852,13 @@ def summarise(receipt: Dict[str, Any]) -> str:
 def main(argv: Optional[List[str]] = None) -> int:
     parser = argparse.ArgumentParser(description="install a t2v stack and render a clip")
     parser.add_argument("--action", default="auto",
-                        choices=["auto", "survey", "install", "render"])
+                        choices=["auto", "survey", "install", "render", "animate"])
+    parser.add_argument("--image", default="",
+                        help="still to animate (repo-relative stickers/... or absolute)")
+    parser.add_argument("--strength", type=float, default=0.65,
+                        help="how far the still is noised before denoising (0.2-0.9)")
+    parser.add_argument("--format", default="mp4", choices=["mp4", "gif", "both"],
+                        help="clip container(s); animate usually wants both")
     parser.add_argument("--root", default="", help="model root (F:\\cgmd\\models)")
     parser.add_argument("--work", default="", help="scratch dir for wheels and renders")
     parser.add_argument("--out", default="", help="write the JSON receipt here")
@@ -766,6 +924,23 @@ def main(argv: Optional[List[str]] = None) -> int:
                              args.prompt, frames=args.frames, steps=args.steps, size=args.size,
                              fps=args.fps, seed=args.seed,
                              embed_max_bytes=args.embed_max_bytes, log=log)
+        if args.action == "animate":
+            if not args.image:
+                raise VideoError("animate needs --image <sticker file>")
+            torch_info = gpu_info().get("torch") or {}
+            if not torch_info.get("cuda"):
+                # a first animate on a fresh box: install the runtime now and
+                # let the next run do the render, like install's deferred items
+                receipt = install(work, deadline_seconds=args.deadline_seconds,
+                                  threads=args.threads, log=log)
+                receipt["note"] = "runtime installed; re-run animate to render"
+            else:
+                receipt = render(root, work / ("render-" + time.strftime("%Y%m%d-%H%M%S")),
+                                 args.prompt, frames=args.frames, steps=args.steps,
+                                 size=args.size, fps=args.fps, seed=args.seed,
+                                 embed_max_bytes=args.embed_max_bytes, log=log,
+                                 image=args.image, strength=args.strength,
+                                 formats=args.format)
     except Exception as exc:                             # noqa: BLE001 - any crash
         # (a SyntaxError in a subprocess, an UnboundLocalError here) must leave a
         # receipt saying which stage died, not just a traceback in video.log
