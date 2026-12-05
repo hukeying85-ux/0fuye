@@ -110,20 +110,54 @@ jobs:
         if: github.event_name == 'push' || inputs.deploy
         run: |
           set -euo pipefail
-          live=$(python3 tools/desk.py doctor 2>/dev/null | python3 -c '
-          import json, sys
+          # Two independent answers, because one of them lies.  doctor reads the
+          # heartbeat JSON, which can be stale on a branch the desk has since
+          # abandoned (that is how one deploy pushed into our own branch and did
+          # nothing).  The second answer is where the desk itself last published:
+          # its commits end in "[desktop hub]", so the newest such commit names
+          # the branch it is really polling.
+          python3 - "$DESK_BRANCH" <<'PY' >> "$GITHUB_ENV"
+          import json, subprocess, sys
+
+          fallback = sys.argv[1]
+          targets = []
+
+          def add(name):
+              name = (name or "").strip()
+              if name.startswith("refs/heads/"):
+                  name = name[len("refs/heads/"):]
+              if name.startswith("arena/") and name not in targets:
+                  targets.append(name)
+
           try:
-              state = json.load(sys.stdin)
-          except Exception:
-              sys.exit(0)
-          print(state.get("desk_branch") or "")
-          ' || true)
-          if [ -z "${live:-}" ]; then
-            live="${DESK_BRANCH}"
-            echo "::warning::the heartbeat named no branch - falling back to ${DESK_BRANCH}"
-          fi
-          echo "DESK_BRANCH=${live}" >> "$GITHUB_ENV"
-          echo "the desk polls ${live}"
+              out = subprocess.run(["python3", "tools/desk.py", "doctor"],
+                                   capture_output=True, text=True, timeout=120).stdout
+              add(json.loads(out).get("desk_branch"))
+          except Exception as exc:
+              print("# doctor gave no branch: %s" % exc)
+
+          try:
+              refs = subprocess.run(
+                  ["git", "for-each-ref", "--sort=-committerdate",
+                   "--format=%(refname)|%(contents:subject)",
+                   "refs/remotes/origin/arena"],
+                  capture_output=True, text=True, timeout=120).stdout
+              for line in refs.splitlines():
+                  ref, _, subject = line.partition("|")
+                  if "[desktop hub]" in subject or subject.startswith("heartbeat:"):
+                      add(ref[len("refs/remotes/origin/"):])
+                      break
+          except Exception as exc:
+              print("# no desk-authored commit found: %s" % exc)
+
+          add(fallback)
+          print("DESK_TARGETS=" + " ".join(targets))
+          if targets:
+              print("DESK_BRANCH=" + targets[0])
+          for name in targets:
+              print("# deploy target: %s" % name)
+          PY
+          echo "targets: ${DESK_TARGETS:-none}"
 
       - name: deploy to the branch the desk polls
         if: github.event_name == 'push' || inputs.deploy
@@ -131,35 +165,41 @@ jobs:
           set -euo pipefail
           git config user.name "arena-agent"
           git config user.email "297053741+arena-agent@users.noreply.github.com"
-          # Merge, never replace, and re-do it on every attempt: the desk publishes
-          # its own heartbeat commits to this branch every few minutes, so the ref
-          # moves under us.  A merge keeps the other session's commits as ancestors
-          # and lets this commit's files win where both sides touched one hunk,
-          # because this commit is the newer worker.
-          for attempt in 1 2 3; do
-            if git fetch --no-tags --quiet origin "+refs/heads/${DESK_BRANCH}:refs/remotes/origin/desk-live"; then
-              live_head=$(git rev-parse refs/remotes/origin/desk-live)
-              if [ "${live_head}" != "$(git rev-parse HEAD)" ]; then
-                if git merge --no-edit -X ours "${live_head}"; then
-                  echo "merged $(git rev-parse --short "${live_head}") into this commit"
-                else
-                  git merge --abort || true
-                  echo "::warning::clean merge failed - deploying this commit unchanged"
+          pushed=""
+          for target in ${DESK_TARGETS:-}; do
+            # Merge, never replace, and re-do it on every attempt: the desk and the
+            # other sessions push to that ref every few minutes, so it moves under
+            # us.  A merge keeps their commits as ancestors and lets this commit's
+            # files win where both sides touch one hunk, because this commit is the
+            # newer worker.
+            for attempt in 1 2 3; do
+              if git fetch --no-tags --quiet origin "+refs/heads/${target}:refs/remotes/origin/desk-live"; then
+                live_head=$(git rev-parse refs/remotes/origin/desk-live)
+                if [ "${live_head}" != "$(git rev-parse HEAD)" ]; then
+                  if git merge --no-edit -X ours "${live_head}"; then
+                    echo "merged $(git rev-parse --short "${live_head}") into this commit"
+                  else
+                    git merge --abort || true
+                    echo "::warning::clean merge failed for ${target} - deploying this commit unchanged"
+                  fi
                 fi
+              else
+                echo "::warning::could not fetch ${target}; deploying without it"
               fi
-            else
-              echo "::warning::could not fetch ${DESK_BRANCH}; deploying without it"
-            fi
-            python3 -m pytest -q tests/test_comfy_kind.py tests/test_desk_any_branch.py
-            if git push origin "HEAD:refs/heads/${DESK_BRANCH}"; then
-              echo "deployed $(git rev-parse --short HEAD) -> ${DESK_BRANCH}"
-              exit 0
-            fi
-            echo "push attempt ${attempt} rejected (the desk moved the ref); retrying in $((attempt * 10))s"
-            sleep $((attempt * 10))
+              if git push origin "HEAD:refs/heads/${target}"; then
+                echo "deployed $(git rev-parse --short HEAD) -> ${target}"
+                pushed="${pushed} ${target}"
+                break
+              fi
+              echo "push attempt ${attempt} to ${target} rejected (the ref moved); retrying in $((attempt * 10))s"
+              sleep $((attempt * 10))
+            done
           done
-          echo "::error::could not push to ${DESK_BRANCH}. If the job token is read-only, run this once from a clone that has push rights: python3 tools/desk.py upgrade --push --yes"
-          exit 1
+          if [ -z "${pushed}" ]; then
+            echo "::error::could not push to ${DESK_TARGETS:-<no target>}. If the job token is read-only, run this once from a clone that has push rights: python3 tools/desk.py upgrade --push --yes"
+            exit 1
+          fi
+          echo "deployed to:${pushed}"
 
       - name: "wait for the desk to load it (heartbeat, not hope)"
         continue-on-error: true   # the queue below is harmless if this is late

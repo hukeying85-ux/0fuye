@@ -60,9 +60,23 @@ def test_it_can_write_and_says_so(workflow):
 
 def test_it_deploys_by_pushing_the_commit_to_the_desk_branch(workflow):
     text = _runs(workflow)
-    assert 'git push origin "HEAD:refs/heads/${DESK_BRANCH}"' in text
+    assert 'git push origin "HEAD:refs/heads/${target}"' in text
     assert "DESK_BRANCH" in workflow["env"]
     assert workflow["env"]["DESK_BRANCH"].startswith("arena/")
+
+
+def test_it_cross_checks_the_branch_with_where_the_desk_last_published(workflow):
+    """The heartbeat alone sent one deploy into our own branch, which did nothing.
+
+    The desk signs every commit it makes with "[desktop hub]", so the newest such
+    commit names the branch it is really polling.  Both answers are merged into a
+    target list, and a target list means one dead branch cannot swallow the
+    deploy.
+    """
+    text = _runs(workflow)
+    assert "[desktop hub]" in text
+    assert "DESK_TARGETS" in text
+    assert "for target in ${DESK_TARGETS" in text
 
 
 def test_it_reads_the_desk_branch_from_the_heartbeat_instead_of_trusting_the_env(workflow):
@@ -75,8 +89,8 @@ def test_it_reads_the_desk_branch_from_the_heartbeat_instead_of_trusting_the_env
     """
     text = _runs(workflow)
     assert "desk_branch" in text, "the deploy must read desk_branch from doctor"
-    assert 'DESK_BRANCH=${live}' in text or "DESK_BRANCH=${live}" in text
     assert "GITHUB_ENV" in text, "later steps must inherit the resolved name"
+    assert 'print("DESK_BRANCH=" + targets[0])' in text
 
 
 def test_it_merges_the_desk_branch_instead_of_replacing_it(workflow):
