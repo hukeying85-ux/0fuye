@@ -74,3 +74,19 @@ def test_the_clip_comes_back_inside_the_receipt(body):
     # the desk can only publish text, so the receipt is the transport
     assert "receipt   = $receipt" in body
     assert "--embed-max-bytes" in body
+
+
+def test_animate_actually_hands_the_still_to_the_script(body):
+    """The action was accepted before this, and then rendered from the prompt.
+
+    A sticker job that silently ignores the sticker is worse than a refusal: it
+    looks like the feature works.  The still has to reach the command line, with
+    a shape that cannot escape the checkout.
+    """
+    assert "' --image '" in body
+    assert "Get-Property $JobArgs 'image'" in body
+    assert "--strength" in body
+    assert "--format" in body
+    assert "stickers/" in body, "repo-relative sticker paths must be allowed"
+    assert "Contains('..')" in body, "a .. in the path must be refused"
+    assert "animate needs args.image" in body

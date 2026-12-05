@@ -1272,6 +1272,28 @@ function Invoke-JobVideo {
     $line += ' --deadline-seconds ' + [string]$soft + ' --frames ' + [string]$frames
     $line += ' --steps ' + [string]$steps + ' --size ' + [string]$size + ' --fps ' + [string]$fps
     $line += ' --seed ' + [string]$seed + ' --embed-max-bytes ' + [string]$embed
+    # animate is the only action that reads a still, and until this line existed
+    # the worker accepted the action and then rendered from the prompt alone -
+    # a sticker job that quietly ignored the sticker.  Two shapes are allowed:
+    # an absolute path on that box, or a repo-relative stickers/... path that the
+    # script resolves under the checkout it already has.
+    if ($action -eq 'animate') {
+        $wanted = [string](Get-Property $JobArgs 'image' '')
+        if (-not $wanted) {
+            return [ordered]@{ status = 'unsupported'
+                               summary = 'video: animate needs args.image (a still to animate)' }
+        }
+        $absolute = $wanted -match '^[A-Za-z]:\\[A-Za-z0-9_ .\\-]*\.(png|jpg|jpeg)$'
+        $relative = $wanted -match '^stickers/[A-Za-z0-9_./-]*\.(png|jpg|jpeg)$'
+        if (-not ($absolute -or $relative) -or $wanted.Contains('..')) {
+            return [ordered]@{ status = 'unsupported'; summary = ('video: invalid image path ' + $wanted) }
+        }
+        if ($format -notin @('both', 'gif', 'mp4')) {
+            return [ordered]@{ status = 'unsupported'; summary = ('video: format must be both|gif|mp4, not ' + $format) }
+        }
+        $line += ' --image ' + $quote + $wanted + $quote
+        $line += ' --strength ' + [string]$strength + ' --format ' + $format
+    }
     $line += ' --prompt ' + $quote + $prompt + $quote
     $line += ' --out ' + $quote + $receiptFile + $quote + ' --quiet'
     $step = Invoke-ComicStep -Name ('video-' + $action) -CommandLine $line -Log $logFile -Limit $limit -ReceiptFile $receiptFile -WorkingDirectory $rundir
