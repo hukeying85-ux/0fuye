@@ -80,3 +80,20 @@ desk.py run comfy --json '{"action":"ipadapter","timeout_s":3300}'
 
 第 3 步的 `tooncrafter` action 还没有写——在能真正跑之前不写空壳动作，
 免得又多一个"白名单里有、机器上跑不了"的名字。
+
+## 7. 「图片转 GIF」能力测试（2026-12-05 实测）
+
+| 问题 | 答案 | 证据 |
+|---|---|---|
+| 已部署的东西能把图片编码成 GIF 吗 | **能**，而且不需要 GPU：Pillow / ImageMagick 直接出多帧 GIF | `media/test-still-to-gif.gif`（512 测试图 → 18 帧呼吸+轻微横移，1.8 MB） |
+| 这种 GIF 是"角色动"吗 | **不是**。整张图做缩放/裁切/混合，角色本体一像素没变——就是用户拒绝的"贴图微动" | 同上，手、头发、表情都没动 |
+| 台式机上有没有真·动画模型 | **有，但是文生视频**：`deploy_video.py` = SD1.5 + AnimateDiff v2 + ft-MSE VAE，16 帧 @8 fps、512，`docs/video_stack_zh.md` 记录了实跑与踩坑 | `video --action render` |
+| 它能把表情包 PNG 当首帧吗 | **不能**。`render()` 只有 prompt，没有 init image；图生视频要另装 ToonCrafter / AnimateAnything / SVD | `deploy_video.py` 的 `render(prompt, frames, steps, size, fps, seed, guidance)` |
+
+排队中、等台式机上线就跑的两单：
+
+- `20261205T084611-38aa` — `comfy survey`（确认已装模型清单）
+- `20261205T090202-7751` — `video auto`，熊+熊猫 16 帧 @8 fps，验证 AnimateDiff 这条唯一能出真动作的链路
+
+台式机状态（2026-12-05 09:03 UTC 查）：`alive: false`，最后心跳 `15:05+08:00`，
+已 117 分钟没有上报。worker 是唯一通道，机器睡了就只能等它自己醒——这一次不是脚本的问题。
