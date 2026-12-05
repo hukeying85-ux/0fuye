@@ -1,0 +1,21 @@
+{
+  "args": {
+    "action": "auto",
+    "embed_max_bytes": 4000000,
+    "fps": 8,
+    "frames": 16,
+    "prompt": "two cute chibi bears, one round chocolate-brown bear and one small white panda with black ears, holding paws and smiling, flat vector cartoon style, soft pastel colours, clean line art, gentle swaying, cherry blossom petals falling",
+    "seed": 4242,
+    "size": 512,
+    "steps": 12,
+    "timeout_s": 1800
+  },
+  "created_at": "2026-12-05T09:02:02+00:00",
+  "from": "user",
+  "host": "e2b.local",
+  "id": "20261205T090202-7751",
+  "kind": "video",
+  "note": "",
+  "schema": "cgmd.mailbox.request.v1",
+  "timeout_s": 1
+}
