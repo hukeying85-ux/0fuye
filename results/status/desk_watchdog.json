@@ -1,0 +1,181 @@
+{
+  "branch_tip_age_minutes": 0.1,
+  "desk": "DESKTOP-IEUDGS5",
+  "desk_branch": "arena/4dd6f102-0fuye",
+  "desk_head": "05ee8ee",
+  "desk_tip_age_minutes": 0.1,
+  "down_minutes": 0.1,
+  "evidence": {
+    "branch_tip_age_minutes": 0.1,
+    "desk": "DESKTOP-IEUDGS5",
+    "desk_branch": "arena/4dd6f102-0fuye",
+    "desk_head": "05ee8ee",
+    "desk_tip_age_minutes": 0.1,
+    "freshest_age_minutes": 0.1,
+    "heartbeat_age_minutes": 432.3,
+    "heartbeat_at": "2026-12-05T10:11:51+08:00",
+    "last_processed": [
+      {
+        "id": "20261204T232435-7388",
+        "kind": "deskfix",
+        "status": "fail",
+        "summary": "panel DOWN | boot task trigger 1 | launched False | branch arena/7a7d9004-0fuye"
+      },
+      {
+        "id": "20261204T231726-5fd2",
+        "kind": "comic",
+        "status": "ok",
+        "summary": "comic auto -> ok: models-survey exit 0; comic-deploy exit 0; models-install exit 0; models-verify exit 0"
+      },
+      {
+        "id": "20261204T160009-8efa",
+        "kind": "deskfix",
+        "status": "fail",
+        "summary": "panel DOWN | boot task trigger 1 | launched False | branch arena/7a7d9004-0fuye"
+      },
+      {
+        "id": "20261204T155834-2fae",
+        "kind": "comic",
+        "status": "ok",
+        "summary": "comic auto -> ok: models-survey exit 0; comic-deploy exit 0; models-install exit 0; models-verify exit 0"
+      },
+      {
+        "id": "20261204T070816-57ad",
+        "kind": "deskfix",
+        "status": "fail",
+        "summary": "panel DOWN | boot task trigger 1 | launched False | branch arena/7a7d9004-0fuye"
+      }
+    ],
+    "poll_count": 63,
+    "report_age_minutes": 550.8,
+    "worker_generated_at": "2026-12-05T08:13:23+08:00",
+    "worker_queued": 0,
+    "worker_state": "ran"
+  },
+  "failed_repairs": [
+    {
+      "age_minutes": null,
+      "answered_at": "",
+      "branch": "arena/4dd6f102-0fuye",
+      "id": "20261203T093808-d57b",
+      "status": "fail",
+      "summary": "panel DOWN | boot task trigger 1 | launched False | branch arena/4dd6f102-0fuye"
+    },
+    {
+      "age_minutes": null,
+      "answered_at": "",
+      "branch": "arena/4dd6f102-0fuye",
+      "id": "20261205T025455-769d",
+      "status": "fail",
+      "summary": "panel DOWN | boot task trigger 1 | launched False | branch arena/4dd6f102-0fuye"
+    },
+    {
+      "age_minutes": null,
+      "answered_at": "",
+      "branch": "",
+      "id": "20261205T041804-473c",
+      "status": "fail",
+      "summary": "panel DOWN | boot task trigger 1 | launched False | self-heal broken | branch arena/4dd6f102-0fuye"
+    }
+  ],
+  "generated_at": "2026-12-05T17:24:11+08:00",
+  "heal": {
+    "actions": [
+      {
+        "action": "queue-deskfix",
+        "job_id": "20261205T092411-af71",
+        "ref": "arena/4dd6f102-0fuye-jobs",
+        "retry_of": "20261203T093808-d57b",
+        "status": "ok"
+      },
+      {
+        "action": "push-heal-request",
+        "commit": "122d64d",
+        "id": "heal-20261205T092413",
+        "ref": "arena/4dd6f102-0fuye",
+        "status": "ok"
+      },
+      {
+        "action": "notify",
+        "detail": "the desk answered; no escalation",
+        "status": "skipped"
+      }
+    ],
+    "at": "2026-12-05T17:24:15+08:00",
+    "by": "desk-watchdog",
+    "notified_at": null,
+    "verdict": "alive"
+  },
+  "heartbeat_age_minutes": 432.3,
+  "heartbeat_at": "2026-12-05T10:11:51+08:00",
+  "history": [
+    {
+      "at": "2026-12-05T17:24:11+08:00",
+      "silent_minutes": 0.1,
+      "unanswered": 6,
+      "verdict": "alive"
+    }
+  ],
+  "poll_count": 63,
+  "report_age_minutes": 550.8,
+  "schema": "cgmd.deskwatchdog.v1",
+  "silent_minutes": 0.1,
+  "thresholds": {
+    "down": 240.0,
+    "notify_after": 120.0,
+    "stale": 75.0
+  },
+  "unanswered_count": 6,
+  "unanswered_jobs": [
+    {
+      "age_minutes": 9.8,
+      "id": "20261205T091426-ce26",
+      "kind": "video",
+      "note": "AI animate test: s17 palms (AnimateDiff img2video)",
+      "queued_at": "2026-12-05T09:14:26+00:00",
+      "queued_on": "arena/4dd6f102-0fuye-jobs"
+    },
+    {
+      "age_minutes": 38.0,
+      "id": "20261205T084611-38aa",
+      "kind": "comfy",
+      "note": "",
+      "queued_at": "2026-12-05T08:46:11+00:00",
+      "queued_on": "arena/7a7d9004-0fuye-jobs"
+    },
+    {
+      "age_minutes": 22.2,
+      "id": "20261205T090202-7751",
+      "kind": "video",
+      "note": "",
+      "queued_at": "2026-12-05T09:02:02+00:00",
+      "queued_on": "arena/7a7d9004-0fuye-jobs"
+    },
+    {
+      "age_minutes": 17.3,
+      "id": "20261205T090656-def0",
+      "kind": "ping",
+      "note": "",
+      "queued_at": "2026-12-05T09:06:56+00:00",
+      "queued_on": "arena/7a7d9004-0fuye-jobs"
+    },
+    {
+      "age_minutes": 11.5,
+      "id": "20261205T091243-1a6b",
+      "kind": "comfy",
+      "note": "",
+      "queued_at": "2026-12-05T09:12:43+00:00",
+      "queued_on": "arena/7a7d9004-0fuye-jobs"
+    },
+    {
+      "age_minutes": 2.7,
+      "id": "20261205T092132-8ceb",
+      "kind": "video",
+      "note": "",
+      "queued_at": "2026-12-05T09:21:32+00:00",
+      "queued_on": "arena/7a7d9004-0fuye-jobs"
+    }
+  ],
+  "verdict": "alive",
+  "worker_state": "ran"
+}
