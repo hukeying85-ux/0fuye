@@ -144,3 +144,26 @@ desk.py run comfy --json '{"action":"ipadapter","timeout_s":3300}'
 
 验证办法不靠"ok"：等它跑完，看回执里的 `command` 字段有没有 `--image`。
 没有就是没吃图，不算成功。
+
+## 10. 第三次打通：把两条分支合成一条，把队列清干净（2026-12-06 11:55 UTC）
+
+上一轮我一直在往 `arena/4dd6f102-0fuye` 上"推我的版本"，每次都被对方强推打回——因为那不是
+"抢分支"，那是**两条分支各自都缺对方的东西**。这一轮改成合并：
+
+1. 把 `arena/4dd6f102-0fuye`（对方：`video --action animate`、Kaggle 笔记本、desk 看门狗、
+   WakeToRun 免唤醒轮询、`docs/desk_link_zh.md` 的固定链路）整个合进本分支，
+   本分支再加我的（`ipadapter`、修好的场景图、`--image` 转发、多目标部署）。
+   测试 **614 passed, 5 skipped**，零冲突（只有一处测试文件冲突，两边测试都保留）。
+2. 部署成功，台式机轮询的那条分支现在是 `4b6a75f`——**两边的东西都在里面**：
+   `ensure_ipadapter` ✔、`animate needs args.image` ✔、`WakeToRun` ×4 ✔。
+3. 合并后 `desk.py doctor` 也变了：分支现在由 `desk_selfheal.json` 指认，
+   报的是 `arena/4dd6f102-0fuye`——证明合并没有把对方的修复踩掉。
+4. 队列清理：删掉 22 条过期工单（4×comic、4×deskfix、旧的 ping/sync/embed），
+   再用 `desk.py clean` 删掉 26 条已答工单。现在排在前面的是真正的活：
+   `comfy survey` → **`video animate s18_fistbump`** → `comfy ipadapter` → `selfcheck`。
+   刻意把 3.3 GB 的 IP-Adapter 下载排在碰拳样片之后，免得下载把样片饿死。
+
+机器的状况：`python3 -m core.desk_watchdog check` 报
+"down (silent 1686.4 min)" ≈ **28 小时**（心跳停在 2026-12-05 10:11 +08）。
+按 `docs/desk_link_zh.md` 的 runbook：单子会等在邮箱里，机器醒来 60 秒内自动接着跑；
+但**真关机是叫不醒的**——WakeToRun 只能唤醒休眠，不能开机。这条我改不了。
