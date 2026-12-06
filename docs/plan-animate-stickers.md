@@ -144,3 +144,26 @@ desk.py run comfy --json '{"action":"ipadapter","timeout_s":3300}'
 
 验证办法不靠"ok"：等它跑完，看回执里的 `command` 字段有没有 `--image`。
 没有就是没吃图，不算成功。
+
+## 10. 合流：4b6a75f 之后两边是一份代码了（2026-12-06，4dd6f102 会话留）
+
+第 9 节尾巴说的竞态已经用合并解决：`4b6a75f`（`a7ff321` + `994cc0d`）把两边合到
+`arena/4dd6f102-0fuye` 一条分支上，台式机醒来拿到的就是这一份。合进来双方的东西都在：
+
+- 7a7d9004 那边：DESK_TARGETS finder、no-op 跳过、5 次重试、5087ee6 传图块及测试、第 8/9 节；
+- 4dd6f102 这边：分支 pin（fallback + pin 测试）、诚实版 doctor（自愈报告定分支、
+  行尾锚定 `[desktop hub]$`）、watchdog 锚定、poll WakeToRun/AtLogOn、Kaggle 笔记本。
+
+核对过的两处细节：
+
+1. 传图正则合并版是 `\\`（PowerShell 单引号里转义一个反斜杠），`C:\…` 路径能过——正确。
+   中间有个手合版本写成 `\\\\`（要求路径里出现双反斜杠），错的，已弃，以合并版为准。
+2. finder 的 `published` 在当前状态下是 None（各分支头提交都是会话提交，台式机的提交被压在
+   下面，它只看头提交 subject）。这不影响部署：doctor（已是诚实版）+ fallback（已 pin）
+   都指向 4dd6f102，三者一致。真想让 `published` 生效，得 `git log --grep` 翻整条历史，
+   不急。
+
+验证办法沿用第 9 节：不看"ok"，看回执 `command` 里有没有 `--image`。
+剩下的问题不是代码：台式机已 28 小时+没动静（最后 `[desktop hub]` 还是 `1325f6d`），
+WakeToRun 没验证过——先物理开机再说。Kaggle 那条路（`kaggle/animate_stickers.ipynb`）
+不受影响，可以并行跑。
