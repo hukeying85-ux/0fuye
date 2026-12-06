@@ -80,6 +80,16 @@ def test_it_cross_checks_the_branch_with_where_the_desk_last_published(workflow)
     assert 'skipping ${target}' in text, "a no-op push must not count as a deploy"
 
 
+def test_the_fallback_is_the_pinned_desk_branch(workflow):
+    """The desk polls ONE branch forever; the fallback must name it.
+
+    docs/desk_link_zh.md pins DESKTOP-IEUDGS5 to arena/4dd6f102-0fuye.  If the
+    heartbeat ever names nothing (fresh clone, git down), the deploy must still
+    land where the desk polls - not on a branch from a previous incident.
+    """
+    assert workflow["env"]["DESK_BRANCH"] == "arena/4dd6f102-0fuye"
+
+
 def test_it_reads_the_desk_branch_from_the_heartbeat_instead_of_trusting_the_env(workflow):
     """A hardcoded desk branch goes stale, and then nothing reaches the desk.
 

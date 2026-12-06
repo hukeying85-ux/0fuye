@@ -237,9 +237,14 @@ def _age_minutes(stamp: Any, now: Optional[float] = None) -> Optional[float]:
 # 1. collect the evidence
 # ---------------------------------------------------------------------------
 def _desk_tip_epoch(repo: str, sha: str) -> Optional[int]:
-    """Epoch of the newest commit *the desk itself* made, or None."""
-    out = _git_text(repo, ["log", "-1", "--format=%ct", "--fixed-strings",
-                           "--grep=%s" % DESK_COMMIT_MARK, sha])
+    """Epoch of the newest commit *the desk itself* made, or None.
+
+    The marker must END a line: the desk's subjects all end with it
+    ("heartbeat: ... [desktop hub]"), while a session commit once mentioned
+    the marker mid-body and was then mistaken for the desk waking up.
+    """
+    out = _git_text(repo, ["log", "-1", "--format=%ct",
+                           r"--grep=\[desktop hub\]$", sha])
     return int(out) if out.isdigit() else None
 
 

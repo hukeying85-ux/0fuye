@@ -61,10 +61,16 @@ env:
   # Fallback only.  The real answer is read from the desk's own heartbeat in the
   # step below, because a hardcoded name goes stale the moment the desk's
   # cgmd_hub.local.json points at a newer branch - and then every deploy lands
-  # in a branch nobody polls.  That is exactly what happened: this file said
-  # arena/32cd826e-0fuye while the desk had moved to arena/4dd6f102-0fuye, so
-  # five hours of worker changes were pushed into a dead branch.
-  DESK_BRANCH: arena/32cd826e-0fuye
+  # in a branch nobody polls.  That is exactly what happened before: this file
+  # said arena/32cd826e-0fuye while the desk had moved on, so hours of worker
+  # changes were pushed into a dead branch.
+  #
+  # The desk branch is PINNED: DESKTOP-IEUDGS5 polls arena/4dd6f102-0fuye and
+  # nothing else (see docs/desk_link_zh.md; proven by the desk's own self-heal
+  # report, not by the stale heartbeat copies).  Sessions never switch it with
+  # a deskfix branch move; they push their own branch and this workflow deploys
+  # the worker to the pinned branch.  Keep this fallback == the pinned branch.
+  DESK_BRANCH: arena/4dd6f102-0fuye
   PYTHONUNBUFFERED: "1"
 
 jobs:
