@@ -284,6 +284,13 @@ function Fetch-PeerRef {
         # a second chance with whatever helper the machine already has.
         $anon = Invoke-Git -Directory $RepoPath -GitArgs ((@('-c', 'credential.helper=') + $guard + $common) + $specs)
         if ($anon.Code -eq 0) { return $anon }
+        $plain = @('fetch', '--quiet', '--no-tags', '--depth', '1', $Url)
+        if ([string]$anon.Output -match 'filter') {
+            # Server without uploadpack.allowFilter: keep the shallow part, which
+            # is the part that actually bounds the download.
+            Write-Log ('peer {0}: server rejected --filter, retrying shallow only' -f $Url) 'WARN'
+            return (Invoke-Git -Directory $RepoPath -GitArgs (($guard + $plain) + $specs))
+        }
         return (Invoke-Git -Directory $RepoPath -GitArgs (($guard + $common) + $specs))
     } finally {
         $env:GIT_TERMINAL_PROMPT = $previous
