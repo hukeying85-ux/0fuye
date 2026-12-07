@@ -1,6 +1,6 @@
 {
     "schema":  "cgmd.mailbox.worker.v1",
-    "generated_at":  "2026-12-07T09:12:07+08:00",
+    "generated_at":  "2026-12-07T09:15:44+08:00",
     "host":  "DESKTOP-IEUDGS5",
     "ref":  "hub/mailbox",
     "state":  "ran",
@@ -181,7 +181,10 @@
                      "2026-12-07 09:09:09 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/696fc06f-0fuye-jobs] job 20261207T010258-af90 (ping) -\u003e ok: DESKTOP-IEUDGS5 alive, gmx 2025.1, 1 gpu(s)",
                      "2026-12-07 09:10:28 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-07 09:11:22 [INFO] job kind=selfcheck",
-                     "2026-12-07 09:12:02 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/696fc06f-0fuye-jobs] job 20261207T010921-d4dc (selfcheck) -\u003e fail: selfcheck: 13 pass / 5 warn / 0 fail"
+                     "2026-12-07 09:12:02 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/696fc06f-0fuye-jobs] job 20261207T010921-d4dc (selfcheck) -\u003e fail: selfcheck: 13 pass / 5 warn / 0 fail",
+                     "2026-12-07 09:13:17 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-07 09:14:21 [INFO] job kind=sync",
+                     "2026-12-07 09:15:39 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/696fc06f-0fuye-jobs] job 20261207T011226-ef9f (sync) -\u003e ok: sync exit 6 | panel restarted"
                  ],
     "call_tail":  [
 
@@ -231,13 +234,20 @@
               ],
     "processed":  [
                       {
-                          "id":  "20261207T010921-d4dc",
-                          "kind":  "selfcheck",
-                          "status":  "fail",
-                          "summary":  "selfcheck: 13 pass / 5 warn / 0 fail"
+                          "id":  "20261207T011226-ef9f",
+                          "kind":  "sync",
+                          "status":  "ok",
+                          "summary":  "sync exit 6 | panel restarted"
                       }
                   ],
     "recent":  [
+                   {
+                       "id":  "20261207T011226-ef9f",
+                       "kind":  "sync",
+                       "status":  "ok",
+                       "summary":  "sync exit 6 | panel restarted",
+                       "finished_at":  "2026-12-07T09:15:39+08:00"
+                   },
                    {
                        "id":  "20261207T010921-d4dc",
                        "kind":  "selfcheck",
@@ -370,13 +380,6 @@
                        "status":  "fail",
                        "summary":  "sync exit 124",
                        "finished_at":  "2026-12-05T11:23:55+08:00"
-                   },
-                   {
-                       "id":  "20261205T031936-4912",
-                       "kind":  "comfy",
-                       "status":  "ok",
-                       "summary":  "comfy embed -\u003e ok: embed: scene-01-seed6001.png, 0..8000000 of 9050056 bytes, more to come",
-                       "finished_at":  "2026-12-05T11:22:07+08:00"
                    }
                ]
 }
