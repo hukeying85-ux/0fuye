@@ -57,12 +57,15 @@ python3 tools/desk.py run <kind> --json '{...}' --timeout 1800   # 派真正的�
 2. 看桌面那台：任务计划里 `CGMD-Hub-Poll` 的"上次运行时间"是不是空的 / 状态"就绪"但从未跑过。
 3. 若确实是"没登录"：在机器上跑一次下面这条，把轮询改成 **S4U + 开机触发**，从此开机就轮询，不需要有人登录：
 
-```powershell
+```
 cd C:\cgmd\0fuye
-git fetch origin arena/4dd6f102-0fuye -q
-git stash -u -q; git reset --hard FETCH_HEAD
+git fetch origin arena/4dd6f102-0fuye
+git reset --hard FETCH_HEAD
 powershell -NoProfile -ExecutionPolicy Bypass -File .\skills\cgmd-hub\runner\Register-CgmdHubTask.ps1 -RunWithoutLogon -SkipFirstRun
 ```
+
+**一行一条，不要用 `;`**（cmd 里 `;` 不是分隔符，会把 `;` 当成参数传给 git）。要替换掉本机改动时才加 `git stash -u` 一条。
+S4U 需要管理员 PowerShell；注册失败会自动退回 Interactive（老任务不会被先删掉，`-Force` 一次替换），日志 `skills\cgmd-hub\logs\register-*.log` 里能看到 `poll runs as: 机器名\用户` 和最终用的 logon type。
 
 `-RunWithoutLogon` 只换这台机器的计划任务，默认行为（Interactive）不变；代价是 S4U 任务看不到
 用户登录会话里的凭据管理器和映射盘，git 若靠凭据管理器取 token，要先确认 `C:\cgmd\0fuye` 的 remote 能免交互推（常用做法：token 写在 remote URL 或 credential store 文件里）。

@@ -274,6 +274,20 @@ def test_the_poll_can_be_registered_to_run_without_a_logged_on_user():
     assert "[switch]$RunWithoutLogon" in source
     assert "$logonType = 'S4U'" in source
     assert "New-ScheduledTaskTrigger -AtStartup" in source
-    assert "logon type S4U" in source
+    assert "registered with S4U" in source
     # the default must not change silently
     assert "$logonType = 'Interactive'" in source
+
+
+def test_registering_the_poll_task_can_never_leave_the_machine_without_one():
+    """2026-12-07: the re-registration failed on WORKGROUP\\bni (0x80070534) and
+    the machine was left with no CGMD-Hub-Poll task at all, because the old task
+    had been unregistered first.  Replace in one call, resolve the account from
+    the token, and fall back to the logon type that used to work."""
+    source = open(POLL_REGISTRAR, encoding="utf-8").read()
+    assert "Unregister-ScheduledTask" not in source
+    assert "-Force | Out-Null" in source
+    assert "WindowsIdentity]::GetCurrent().Name" in source
+    assert "$effectiveLogon -ne 'S4U'" in source
+    assert "falling back to Interactive" in source
+    assert "is not registered after two attempts" in source

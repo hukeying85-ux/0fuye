@@ -112,14 +112,20 @@ try {
     Write-RegLog ('WakeToRun not applied: ' + $_.Exception.Message)
 }
 
-$pollUser = ("{0}\{1}" -f $env:USERDOMAIN, $env:USERNAME)
+# Resolve the account the way Task Scheduler wants it.  $env:USERDOMAIN is
+# "WORKGROUP" on some machines (it is a NetBIOS domain name, not the computer
+# name), and "WORKGROUP\bni" does not resolve: registering with it fails with
+# HRESULT 0x80070534 ("no mapping between account names and security IDs was
+# done").  The token knows the answer.
+$pollUser = $null
+try { $pollUser = [System.Security.Principal.WindowsIdentity]::GetCurrent().Name } catch { }
+if (-not $pollUser -or ($pollUser -notmatch '\\')) {
+    $pollUser = ("{0}\{1}" -f $env:COMPUTERNAME, $env:USERNAME)
+}
+Write-RegLog ('poll runs as: {0}' -f $pollUser)
+
 $logonType = 'Interactive'
 if ($RunWithoutLogon) { $logonType = 'S4U' }
-$principal = New-ScheduledTaskPrincipal -UserId $pollUser `
-    -LogonType $logonType -RunLevel Limited
-if ($RunWithoutLogon) {
-    Write-RegLog 'logon type S4U: the poll runs with nobody logged on'
-}
 
 $triggers = @($trigger)
 if ($RunWithoutLogon) {
@@ -139,15 +145,37 @@ try {
 
 $description = 'CGMD-Engine desktop hub: silent git poll every {0}s, GPU task execution in WSL2, phone beacon.' -f $IntervalSeconds
 
-if (Get-ScheduledTask -TaskName $TaskName -ErrorAction SilentlyContinue) {
-    Write-RegLog ("existing task '{0}' found, replacing" -f $TaskName)
-    Unregister-ScheduledTask -TaskName $TaskName -Confirm:$false
+# -Force replaces the task in one call.  Never unregister first: if the new
+# registration then fails, the machine is left with no poll task at all, which
+# is how a machine that is switched on stops polling for hours unnoticed.
+function Set-PollTask {
+    param([string]$LogonType)
+    $principal = New-ScheduledTaskPrincipal -UserId $pollUser -LogonType $LogonType -RunLevel Limited
+    Register-ScheduledTask -TaskName $TaskName -Action $action -Trigger $triggers `
+        -Settings $settings -Principal $principal -Description $description -Force | Out-Null
 }
 
-Register-ScheduledTask -TaskName $TaskName -Action $action -Trigger $triggers -Settings $settings `
-    -Principal $principal -Description $description | Out-Null
+$effectiveLogon = 'Interactive'
+if ($RunWithoutLogon) {
+    try {
+        Set-PollTask -LogonType 'S4U'
+        $effectiveLogon = 'S4U'
+        Write-RegLog 'registered with S4U: the poll runs with nobody logged on'
+    } catch {
+        Write-RegLog ('S4U registration failed ({0}) - falling back to Interactive so the machine still polls after a login' -f $_.Exception.Message)
+    }
+}
+if ($effectiveLogon -ne 'S4U') {
+    Set-PollTask -LogonType 'Interactive'
+    Write-RegLog 'registered with Interactive (needs a logged-on session)'
+}
 
-Write-RegLog ("registered task '{0}' (every {1}s, AtLogOn + repetition, WakeToRun, logon type {2}, run level Limited)" -f $TaskName, $IntervalSeconds, $logonType)
+$check = Get-ScheduledTask -TaskName $TaskName -ErrorAction SilentlyContinue
+if (-not $check) {
+    throw ("task '{0}' is not registered after two attempts - the desk will not poll" -f $TaskName)
+}
+
+Write-RegLog ("registered task '{0}' (every {1}s, AtLogOn + repetition, WakeToRun, logon type {2}, run level Limited)" -f $TaskName, $IntervalSeconds, $effectiveLogon)
 
 # --- immediate validation run (hidden) --------------------------------------
 if (-not $SkipFirstRun) {
