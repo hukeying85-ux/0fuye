@@ -1,6 +1,6 @@
 {
     "schema":  "cgmd.mailbox.worker.v1",
-    "generated_at":  "2026-12-05T08:13:23+08:00",
+    "generated_at":  "2026-12-07T09:02:34+08:00",
     "host":  "DESKTOP-IEUDGS5",
     "ref":  "hub/mailbox",
     "state":  "ran",
@@ -169,66 +169,10 @@
                      "selftest-20261203T132355":  1
                  },
     "log_tail":  [
-                     "2026-12-05 03:05:54 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-05 03:07:54 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-05 03:09:54 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-05 03:11:54 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-05 03:13:55 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-05 03:15:55 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-05 03:17:55 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-05 03:19:55 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-05 03:21:55 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-05 03:23:55 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-05 03:25:55 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-05 03:27:55 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-05 03:29:54 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-05 03:31:55 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-05 03:33:55 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-05 03:35:55 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-05 03:37:55 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-05 03:39:55 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-05 03:41:55 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-05 03:43:56 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-05 03:45:55 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-05 03:47:55 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-05 03:49:55 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-05 03:51:55 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-05 03:53:55 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-05 03:55:55 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-05 03:57:55 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-05 03:59:55 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-05 04:01:55 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-05 04:03:55 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-05 04:05:54 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-05 04:07:54 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-05 04:09:54 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-05 04:11:54 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-05 04:13:54 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-05 04:15:54 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-05 04:17:54 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-05 04:19:54 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-05 04:21:54 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-05 04:23:54 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-05 04:25:54 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-05 04:27:55 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-05 04:29:54 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-05 04:31:55 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-05 04:33:54 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-05 04:35:54 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-05 04:37:54 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-05 04:39:54 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-05 04:41:54 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-05 04:43:54 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-05 04:45:54 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-05 04:47:54 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-05 04:49:54 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-05 08:00:47 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-05 08:05:28 [INFO] job kind=comic",
-                     "2026-12-05 08:05:42 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261204T231726-5fd2 (comic) -\u003e ok: comic auto -\u003e ok: models-survey exit 0; comic-deploy exit 0; models-install exit 0; models-verify exit 0",
-                     "2026-12-05 08:07:14 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-05 08:11:55 [INFO] job kind=deskfix",
-                     "2026-12-05 08:13:03 [WARN] panel did not come back on 18765 within 30 s",
-                     "2026-12-05 08:13:12 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261204T232435-7388 (deskfix) -\u003e fail: panel DOWN | boot task trigger 1 | launched False | branch arena/7a7d9004-0fuye"
+                     "2026-12-07 08:57:34 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-07 08:58:23 [INFO] job kind=deskfix",
+                     "2026-12-07 09:02:15 [WARN] panel did not come back on 18765: stopped any ArenaDesk.exe | arena-desk-panel started | launch_panel.ps1 run | direct pythonw.exe server.py --port 18765 | nothing listening on 18765 or 8765",
+                     "2026-12-07 09:02:27 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/4dd6f102-0fuye-jobs] job 20261205T092411-af71 (deskfix) -\u003e fail: panel DOWN | boot task trigger 1 | launched False | self-heal broken | branch arena/4dd6f102-0fuye"
                  ],
     "call_tail":  [
 
@@ -277,152 +221,152 @@
               ],
     "processed":  [
                       {
-                          "id":  "20261204T232435-7388",
+                          "id":  "20261205T092411-af71",
                           "kind":  "deskfix",
                           "status":  "fail",
-                          "summary":  "panel DOWN | boot task trigger 1 | launched False | branch arena/7a7d9004-0fuye"
+                          "summary":  "panel DOWN | boot task trigger 1 | launched False | self-heal broken | branch arena/4dd6f102-0fuye"
                       }
                   ],
     "recent":  [
                    {
-                       "id":  "20261204T232435-7388",
+                       "id":  "20261205T092411-af71",
                        "kind":  "deskfix",
                        "status":  "fail",
-                       "summary":  "panel DOWN | boot task trigger 1 | launched False | branch arena/7a7d9004-0fuye",
-                       "finished_at":  "2026-12-05T08:13:12+08:00"
+                       "summary":  "panel DOWN | boot task trigger 1 | launched False | self-heal broken | branch arena/4dd6f102-0fuye",
+                       "finished_at":  "2026-12-07T09:02:27+08:00"
                    },
                    {
-                       "id":  "20261204T231726-5fd2",
+                       "id":  "20261205T041804-473c",
+                       "kind":  "deskfix",
+                       "status":  "fail",
+                       "summary":  "panel DOWN | boot task trigger 1 | launched False | self-heal broken | branch arena/4dd6f102-0fuye",
+                       "finished_at":  "2026-12-05T12:25:24+08:00"
+                   },
+                   {
+                       "id":  "20261205T041701-b95e",
                        "kind":  "comic",
                        "status":  "ok",
                        "summary":  "comic auto -\u003e ok: models-survey exit 0; comic-deploy exit 0; models-install exit 0; models-verify exit 0",
-                       "finished_at":  "2026-12-05T08:05:42+08:00"
+                       "finished_at":  "2026-12-05T12:17:54+08:00"
                    },
                    {
-                       "id":  "20261204T160009-8efa",
-                       "kind":  "deskfix",
+                       "id":  "20261205T035013-0f31",
+                       "kind":  "comfy",
+                       "status":  "unsupported",
+                       "summary":  "comfy: unknown action \"ipadapter\" (auto|survey|install|start|restart|image|wallpaper|embed|video4k|scene)",
+                       "finished_at":  "2026-12-05T11:53:55+08:00"
+                   },
+                   {
+                       "id":  "20261205T034955-80c5",
+                       "kind":  "sync",
                        "status":  "fail",
-                       "summary":  "panel DOWN | boot task trigger 1 | launched False | branch arena/7a7d9004-0fuye",
-                       "finished_at":  "2026-12-05T00:03:07+08:00"
+                       "summary":  "sync exit 124",
+                       "finished_at":  "2026-12-05T11:52:04+08:00"
                    },
                    {
-                       "id":  "20261204T155834-2fae",
-                       "kind":  "comic",
+                       "id":  "20261205T034604-8bd1",
+                       "kind":  "comfy",
                        "status":  "ok",
-                       "summary":  "comic auto -\u003e ok: models-survey exit 0; comic-deploy exit 0; models-install exit 0; models-verify exit 0",
-                       "finished_at":  "2026-12-04T23:59:54+08:00"
+                       "summary":  "comfy embed -\u003e ok: embed: wallpaper_00005_.png, 0..561681 of 561681 bytes",
+                       "finished_at":  "2026-12-05T11:46:08+08:00"
                    },
                    {
-                       "id":  "20261204T070816-57ad",
-                       "kind":  "deskfix",
+                       "id":  "20261205T033924-c050",
+                       "kind":  "comfy",
+                       "status":  "ok",
+                       "summary":  "comfy wallpaper -\u003e ok: wallpaper: 3840x2160, 7827893 bytes, 18.0 s (sd_xl_base_1.0.safetensors + 4x-UltraSharp.pth)",
+                       "finished_at":  "2026-12-05T11:44:16+08:00"
+                   },
+                   {
+                       "id":  "20261205T033906-fcfb",
+                       "kind":  "comfy",
+                       "status":  "ok",
+                       "summary":  "comfy embed -\u003e ok: embed: wallpaper_00004_.png, 0..592405 of 592405 bytes",
+                       "finished_at":  "2026-12-05T11:41:55+08:00"
+                   },
+                   {
+                       "id":  "20261205T033848-5f19",
+                       "kind":  "comfy",
+                       "status":  "ok",
+                       "summary":  "comfy embed -\u003e ok: embed: wallpaper_00003_.png, 0..794778 of 794778 bytes",
+                       "finished_at":  "2026-12-05T11:40:06+08:00"
+                   },
+                   {
+                       "id":  "20261205T033355-076f",
+                       "kind":  "comfy",
+                       "status":  "ok",
+                       "summary":  "comfy embed -\u003e ok: embed: wallpaper_00002_.png, 0..567907 of 567907 bytes",
+                       "finished_at":  "2026-12-05T11:37:56+08:00"
+                   },
+                   {
+                       "id":  "20261205T033216-0a7d",
+                       "kind":  "comfy",
+                       "status":  "ok",
+                       "summary":  "comfy wallpaper -\u003e ok: wallpaper: 3840x2160, 8373138 bytes, 15.4 s (sd_xl_base_1.0.safetensors + 4x-UltraSharp.pth)",
+                       "finished_at":  "2026-12-05T11:36:13+08:00"
+                   },
+                   {
+                       "id":  "20261205T033159-e65d",
+                       "kind":  "comfy",
+                       "status":  "ok",
+                       "summary":  "comfy wallpaper -\u003e ok: wallpaper: 3840x2160, 10452976 bytes, 18.1 s (sd_xl_base_1.0.safetensors + 4x-UltraSharp.pth)",
+                       "finished_at":  "2026-12-05T11:34:31+08:00"
+                   },
+                   {
+                       "id":  "20261205T033141-cf98",
+                       "kind":  "comfy",
+                       "status":  "ok",
+                       "summary":  "comfy wallpaper -\u003e ok: wallpaper: 3840x2160, 9332601 bytes, 22.9 s (sd_xl_base_1.0.safetensors + 4x-UltraSharp.pth)",
+                       "finished_at":  "2026-12-05T11:32:26+08:00"
+                   },
+                   {
+                       "id":  "20261205T032818-590b",
+                       "kind":  "shell",
+                       "status":  "unsupported",
+                       "summary":  "shell jobs are disabled; start Invoke-CgmdMailbox.ps1 with -AllowShell",
+                       "finished_at":  "2026-12-05T11:29:56+08:00"
+                   },
+                   {
+                       "id":  "20261205T032453-ee00",
+                       "kind":  "comfy",
+                       "status":  "ok",
+                       "summary":  "comfy embed -\u003e ok: embed: scene-01-seed6001.png, 8000000..9050056 of 9050056 bytes",
+                       "finished_at":  "2026-12-05T11:25:59+08:00"
+                   },
+                   {
+                       "id":  "20261205T032156-f91b",
+                       "kind":  "sync",
                        "status":  "fail",
-                       "summary":  "panel DOWN | boot task trigger 1 | launched False | branch arena/7a7d9004-0fuye",
-                       "finished_at":  "2026-12-04T15:11:23+08:00"
+                       "summary":  "sync exit 124",
+                       "finished_at":  "2026-12-05T11:23:55+08:00"
                    },
                    {
-                       "id":  "20261204T070712-31b8",
-                       "kind":  "comic",
-                       "status":  "ok",
-                       "summary":  "comic auto -\u003e ok: models-survey exit 0; comic-deploy exit 0; models-install exit 0; models-verify exit 0",
-                       "finished_at":  "2026-12-04T15:08:06+08:00"
-                   },
-                   {
-                       "id":  "20261204T023814-ffc3",
+                       "id":  "20261205T031936-4912",
                        "kind":  "comfy",
                        "status":  "ok",
-                       "summary":  "comfy embed -\u003e ok: embed: scene-01-seed5001.png, 0..989239 of 989239 bytes",
-                       "finished_at":  "2026-12-04T10:39:58+08:00"
+                       "summary":  "comfy embed -\u003e ok: embed: scene-01-seed6001.png, 0..8000000 of 9050056 bytes, more to come",
+                       "finished_at":  "2026-12-05T11:22:07+08:00"
                    },
                    {
-                       "id":  "20261204T023534-1a28",
+                       "id":  "20261205T031918-b78f",
+                       "kind":  "comfy",
+                       "status":  "unsupported",
+                       "summary":  "comfy: unknown action \"ipadapter\" (auto|survey|install|start|restart|image|wallpaper|embed|video4k|scene)",
+                       "finished_at":  "2026-12-05T11:19:56+08:00"
+                   },
+                   {
+                       "id":  "20261205T031257-0013",
                        "kind":  "comfy",
                        "status":  "ok",
-                       "summary":  "comfy scene -\u003e ok: scene: 1 wallpapers at 3840x2160 (sd_xl_base_1.0.safetensors + 4x-UltraSharp.pth)",
-                       "finished_at":  "2026-12-04T10:37:59+08:00"
+                       "summary":  "comfy embed -\u003e ok: embed: scene-01-seed6201.png, 0..469248 of 469248 bytes",
+                       "finished_at":  "2026-12-05T11:17:58+08:00"
                    },
                    {
-                       "id":  "20261204T022233-318c",
-                       "kind":  "deskfix",
-                       "status":  "fail",
-                       "summary":  "panel DOWN | boot task trigger 1 | launched False | branch arena/7a7d9004-0fuye",
-                       "finished_at":  "2026-12-04T10:29:18+08:00"
-                   },
-                   {
-                       "id":  "20261204T022215-22b4",
+                       "id":  "20261205T031239-e9c9",
                        "kind":  "comfy",
                        "status":  "ok",
-                       "summary":  "comfy embed -\u003e ok: embed: scene-01-seed5201.png, 0..1041778 of 1041778 bytes",
-                       "finished_at":  "2026-12-04T10:26:01+08:00"
-                   },
-                   {
-                       "id":  "20261204T022156-1a06",
-                       "kind":  "comfy",
-                       "status":  "ok",
-                       "summary":  "comfy embed -\u003e ok: embed: scene-01-seed5101.png, 0..1155320 of 1155320 bytes",
-                       "finished_at":  "2026-12-04T10:24:00+08:00"
-                   },
-                   {
-                       "id":  "20261204T022138-a57f",
-                       "kind":  "comfy",
-                       "status":  "ok",
-                       "summary":  "comfy embed -\u003e ok: embed: scene-01-seed5001.png, 0..883952 of 883952 bytes",
-                       "finished_at":  "2026-12-04T10:22:04+08:00"
-                   },
-                   {
-                       "id":  "20261204T021611-5bf9",
-                       "kind":  "comfy",
-                       "status":  "ok",
-                       "summary":  "comfy embed -\u003e ok: embed: scene-01-seed5201.png, 0..783393 of 783393 bytes",
-                       "finished_at":  "2026-12-04T10:18:00+08:00"
-                   },
-                   {
-                       "id":  "20261204T021031-6836",
-                       "kind":  "comfy",
-                       "status":  "ok",
-                       "summary":  "comfy embed -\u003e ok: embed: scene-01-seed5101.png, 0..847717 of 847717 bytes",
-                       "finished_at":  "2026-12-04T10:16:02+08:00"
-                   },
-                   {
-                       "id":  "20261204T021013-f1ad",
-                       "kind":  "comfy",
-                       "status":  "ok",
-                       "summary":  "comfy embed -\u003e ok: embed: scene-01-seed5001.png, 0..660132 of 660132 bytes",
-                       "finished_at":  "2026-12-04T10:14:02+08:00"
-                   },
-                   {
-                       "id":  "20261204T020409-40b5",
-                       "kind":  "comfy",
-                       "status":  "ok",
-                       "summary":  "comfy scene -\u003e ok: scene: 1 wallpapers at 3840x2160 (sd_xl_base_1.0.safetensors + 4x-UltraSharp.pth)",
-                       "finished_at":  "2026-12-04T10:11:55+08:00"
-                   },
-                   {
-                       "id":  "20261204T020351-5ea0",
-                       "kind":  "comfy",
-                       "status":  "ok",
-                       "summary":  "comfy scene -\u003e ok: scene: 1 wallpapers at 3840x2160 (sd_xl_base_1.0.safetensors + 4x-UltraSharp.pth)",
-                       "finished_at":  "2026-12-04T10:08:52+08:00"
-                   },
-                   {
-                       "id":  "20261204T020333-075f",
-                       "kind":  "comfy",
-                       "status":  "ok",
-                       "summary":  "comfy scene -\u003e ok: scene: 1 wallpapers at 3840x2160 (sd_xl_base_1.0.safetensors + 4x-UltraSharp.pth)",
-                       "finished_at":  "2026-12-04T10:05:52+08:00"
-                   },
-                   {
-                       "id":  "20261204T020113-7f69",
-                       "kind":  "comfy",
-                       "status":  "ok",
-                       "summary":  "comfy embed -\u003e ok: embed: scene-01-seed4001.png, 0..726108 of 726108 bytes",
-                       "finished_at":  "2026-12-04T10:03:03+08:00"
-                   },
-                   {
-                       "id":  "20261204T015935-3e9e",
-                       "kind":  "comfy",
-                       "status":  "ok",
-                       "summary":  "comfy scene -\u003e ok: scene: 1 wallpapers at 3840x2160 (sd_xl_base_1.0.safetensors + 4x-UltraSharp.pth)",
-                       "finished_at":  "2026-12-04T10:00:57+08:00"
+                       "summary":  "comfy embed -\u003e ok: embed: scene-01-seed6101.png, 0..137528 of 137528 bytes",
+                       "finished_at":  "2026-12-05T11:16:08+08:00"
                    }
                ]
 }
