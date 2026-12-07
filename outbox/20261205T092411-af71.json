@@ -1,0 +1,147 @@
+{
+    "schema":  "cgmd.mailbox.result.v1",
+    "id":  "20261205T092411-af71",
+    "kind":  "deskfix",
+    "status":  "fail",
+    "summary":  "panel DOWN | boot task trigger 1 | launched False | self-heal broken | branch arena/4dd6f102-0fuye",
+    "detail":  {
+                   "desk_root":  "C:\\0apps\\ArenaDesk",
+                   "panel_up":  false,
+                   "launched":  false,
+                   "panel_attempts":  [
+                                          "stopped any ArenaDesk.exe",
+                                          "arena-desk-panel started",
+                                          "launch_panel.ps1 run",
+                                          "direct pythonw.exe server.py --port 18765",
+                                          "nothing listening on 18765 or 8765"
+                                      ],
+                   "selfheal":  {
+                                    "schema":  "cgmd.desk.selfheal.state.v1",
+                                    "generated_at":  "2026-12-07T08:30:17+08:00",
+                                    "host":  "DESKTOP-IEUDGS5",
+                                    "branch":  "arena/4dd6f102-0fuye",
+                                    "trigger":  "scheduled",
+                                    "status":  "broken",
+                                    "repaired":  [
+                                                     "poll-task",
+                                                     "poll-lock",
+                                                     "power"
+                                                 ],
+                                    "checks":  [
+                                                   {
+                                                       "name":  "poll-task",
+                                                       "status":  "repaired",
+                                                       "detail":  "last run 2,445.0 min ago (result 0), started now",
+                                                       "seconds":  2.45
+                                                   },
+                                                   {
+                                                       "name":  "watchdog-task",
+                                                       "status":  "ok",
+                                                       "detail":  "present, state Ready",
+                                                       "seconds":  1.4
+                                                   },
+                                                   {
+                                                       "name":  "poll-lock",
+                                                       "status":  "repaired",
+                                                       "detail":  "holder pid 30452 is gone, lock was 2,444.9 min old, removed",
+                                                       "seconds":  0.2
+                                                   },
+                                                   {
+                                                       "name":  "mailbox",
+                                                       "status":  "ok",
+                                                       "detail":  "worker state ran, queued 0",
+                                                       "seconds":  0.02
+                                                   },
+                                                   {
+                                                       "name":  "power",
+                                                       "status":  "repaired",
+                                                       "detail":  "standby/hibernate timeouts on AC and DC set to 0 (never); a sleeping desk is a silent desk",
+                                                       "seconds":  0.4
+                                                   },
+                                                   {
+                                                       "name":  "panel",
+                                                       "status":  "broken",
+                                                       "detail":  "127.0.0.1:18765 still closed | arena-desk-panel started; launch_panel.ps1 run",
+                                                       "seconds":  92.5
+                                                   }
+                                               ],
+                                    "seconds":  98
+                                },
+                   "peer_repos":  [
+                                      "hukeying85-ux/JevHarness",
+                                      "hukeying85-ux/0fuye#arena/7ed6241a-0fuye"
+                                  ],
+                   "branch":  "arena/4dd6f102-0fuye",
+                   "tasks":  [
+                                 {
+                                     "name":  "arena-desk-boot-demo",
+                                     "exists":  true,
+                                     "state":  "Ready",
+                                     "last_result":  "2147942402",
+                                     "last_run":  "2026-12-07 08:59:59",
+                                     "triggers":  [
+                                                      "MSFT_TaskLogonTrigger"
+                                                  ],
+                                     "actions":  [
+                                                     "C:\\0apps\\ArenaDesk\\ArenaDesk.exe --boot"
+                                                 ]
+                                 },
+                                 {
+                                     "name":  "arena-desk-open",
+                                     "exists":  true,
+                                     "state":  "Disabled",
+                                     "last_result":  "4294967295",
+                                     "last_run":  "2026-10-29 11:23:23",
+                                     "triggers":  [
+                                                      "MSFT_TaskLogonTrigger"
+                                                  ],
+                                     "actions":  [
+                                                     "C:\\0apps\\ArenaDesk\\ArenaDesk.exe"
+                                                 ]
+                                 },
+                                 {
+                                     "name":  "arena-desk-open-manual",
+                                     "exists":  true,
+                                     "state":  "Ready",
+                                     "last_result":  "267011",
+                                     "last_run":  "",
+                                     "triggers":  [
+                                                      "?"
+                                                  ],
+                                     "actions":  [
+                                                     "C:\\0apps\\ArenaDesk\\ArenaDesk.exe"
+                                                 ]
+                                 },
+                                 {
+                                     "name":  "arena-desk-panel",
+                                     "exists":  true,
+                                     "state":  "Ready",
+                                     "last_result":  "2",
+                                     "last_run":  "2026-12-07 09:02:02",
+                                     "triggers":  [
+                                                      "MSFT_TaskLogonTrigger"
+                                                  ],
+                                     "actions":  [
+                                                     "C:\\Users\\BNI\\AppData\\Local\\Programs\\Python\\Python312\\pythonw.exe \"C:\\0apps\\ArenaDesk\\server.py\""
+                                                 ]
+                                 }
+                             ],
+                   "notes":  [
+                                 "branch -\u003e arena/4dd6f102-0fuye in C:\\cgmd\\0fuye\\skills\\cgmd-hub\\config\\cgmd_hub.local.json",
+                                 "checkout reset to origin/arena/4dd6f102-0fuye @ 2a57a8a0",
+                                 "ArenaDesk.exe missing, falling back to launch_panel.ps1",
+                                 "panel was down, starting it",
+                                 "self-heal pass exit 0 -\u003e broken (repaired: poll-task,poll-lock,power)"
+                             ]
+               },
+    "logs_tail":  [
+
+                  ],
+    "note":  "desk watchdog: alive retry of 20261203T093808-d57b",
+    "requested_by":  "user",
+    "peer":  "hukeying85-ux/0fuye#arena/7ed6241a-0fuye",
+    "worker":  "DESKTOP-IEUDGS5",
+    "started_at":  "2026-12-07T08:58:23+08:00",
+    "finished_at":  "2026-12-07T09:02:27+08:00",
+    "seconds":  244.1
+}
