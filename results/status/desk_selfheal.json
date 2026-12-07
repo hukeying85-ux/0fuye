@@ -1,9 +1,9 @@
 {
     "schema":  "cgmd.desk.selfheal.v1",
-    "generated_at":  "2026-12-07T13:57:06+08:00",
+    "generated_at":  "2026-12-07T14:02:05+08:00",
     "host":  "DESKTOP-IEUDGS5",
     "branch":  "arena/4dd6f102-0fuye",
-    "head":  "bbf153d0e",
+    "head":  "3948ea81f",
     "trigger":  "scheduled",
     "status":  "repaired",
     "repaired":  [
@@ -13,8 +13,8 @@
                    {
                        "name":  "poll-task",
                        "status":  "ok",
-                       "detail":  "Ready, last run 0.1 min ago (result 0)",
-                       "seconds":  1.39
+                       "detail":  "Ready, last run 1.0 min ago (result 0)",
+                       "seconds":  1.43
                    },
                    {
                        "name":  "watchdog-task",
@@ -25,8 +25,8 @@
                    {
                        "name":  "poll-lock",
                        "status":  "repaired",
-                       "detail":  "holder pid 0 is gone, lock was 46.9 min old, removed",
-                       "seconds":  0.08
+                       "detail":  "holder pid 0 is gone, lock was 51.9 min old, removed",
+                       "seconds":  0.07
                    },
                    {
                        "name":  "mailbox",
@@ -37,15 +37,15 @@
                    {
                        "name":  "power",
                        "status":  "ok",
-                       "detail":  "checked 20 min ago, AC sleep stays off",
+                       "detail":  "checked 25 min ago, AC sleep stays off",
                        "seconds":  0.05
                    },
                    {
                        "name":  "panel",
                        "status":  "ok",
                        "detail":  "127.0.0.1:18765 answering",
-                       "seconds":  4.22
+                       "seconds":  3.4
                    }
                ],
-    "signature":  "{\"schema\":\"cgmd.desk.selfheal.v1\",\"generated_at\":\"2026-12-07T13:57:06+08:00\",\"host\":\"DESKTOP-IEUDGS5\",\"branch\":\"arena/4dd6f102-0fuye\",\"head\":\"bbf153d0e\",\"trigger\":\"scheduled\",\"status\":\"repaired\",\"repaired\":[\"poll-lock\"],\"checks\":[{\"name\":\"poll-task\",\"status\":\"ok\",\"detail\":\"Ready, last run 0.1 min ago (result 0)\",\"seconds\":1.39},{\"name\":\"watchdog-task\",\"status\":\"ok\",\"detail\":\"present, state Ready\",\"seconds\":0.78},{\"name\":\"poll-lock\",\"status\":\"repaired\",\"detail\":\"holder pid 0 is gone, lock was 46.9 min old, removed\",\"seconds\":0.08},{\"name\":\"mailbox\",\"status\":\"ok\",\"detail\":\"worker state ran, queued 0\",\"seconds\":0.01},{\"name\":\"power\",\"status\":\"ok\",\"detail\":\"checked 20 min ago, AC sleep stays off\",\"seconds\":0.05},{\"name\":\"panel\",\"status\":\"ok\",\"detail\":\"127.0.0.1:18765 answering\",\"seconds\":4.22}]}"
+    "signature":  "{\"schema\":\"cgmd.desk.selfheal.v1\",\"generated_at\":\"2026-12-07T14:02:05+08:00\",\"host\":\"DESKTOP-IEUDGS5\",\"branch\":\"arena/4dd6f102-0fuye\",\"head\":\"3948ea81f\",\"trigger\":\"scheduled\",\"status\":\"repaired\",\"repaired\":[\"poll-lock\"],\"checks\":[{\"name\":\"poll-task\",\"status\":\"ok\",\"detail\":\"Ready, last run 1.0 min ago (result 0)\",\"seconds\":1.43},{\"name\":\"watchdog-task\",\"status\":\"ok\",\"detail\":\"present, state Ready\",\"seconds\":0.78},{\"name\":\"poll-lock\",\"status\":\"repaired\",\"detail\":\"holder pid 0 is gone, lock was 51.9 min old, removed\",\"seconds\":0.07},{\"name\":\"mailbox\",\"status\":\"ok\",\"detail\":\"worker state ran, queued 0\",\"seconds\":0.01},{\"name\":\"power\",\"status\":\"ok\",\"detail\":\"checked 25 min ago, AC sleep stays off\",\"seconds\":0.05},{\"name\":\"panel\",\"status\":\"ok\",\"detail\":\"127.0.0.1:18765 answering\",\"seconds\":3.4}]}"
 }
