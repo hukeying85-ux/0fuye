@@ -194,6 +194,75 @@ function Test-SmokeDue {
     }
 }
 
+function Invoke-SelfHeal {
+    # The desk repairs itself, from two directions at once:
+    #
+    #   * every -IntervalMinutes, hand the work to Invoke-CgmdWatchdog.ps1
+    #     (-FromPoll), which checks that CGMD-Hub-Poll still exists / is enabled /
+    #     has actually run, breaks a poll lock left by a killed poll, and makes
+    #     sure the *watchdog's own* scheduled task is still registered;
+    #   * whenever results/status/desk_heal_request.json appears on the branch,
+    #     answer it in full (-Force) and publish the ack.  That file is the one
+    #     channel that works when the mailbox worker is the broken part, so it is
+    #     read BEFORE the worker is ever called.
+    #
+    # Nothing here may stop the poll: a failed repair is logged and reported,
+    # never fatal.
+    param([string]$Repo, [string]$Branch, [int]$IntervalMinutes = 5)
+    $watchdog = Join-Path $PSScriptRoot 'Invoke-CgmdWatchdog.ps1'
+    if (-not (Test-Path -LiteralPath $watchdog)) {
+        Write-HubLog 'self-heal: Invoke-CgmdWatchdog.ps1 is missing from the tree' 'WARN'
+        return
+    }
+    $healFile = Join-Path $Repo 'results\status\desk_heal_request.json'
+    $ackFile = Join-Path $Repo 'results\status\desk_heal_ack.json'
+    $stamp = Join-Path $script:StateDir 'selfheal-last.txt'
+    $hasRequest = Test-Path -LiteralPath $healFile
+    if (-not $hasRequest -and (Test-Path -LiteralPath $stamp)) {
+        $text = ''
+        try { $text = [System.IO.File]::ReadAllText($stamp).Trim() } catch { }
+        $last = [datetime]::MinValue
+        if ($text -and [datetime]::TryParse($text, [ref]$last)) {
+            if (((Get-Date) - $last).TotalMinutes -lt $IntervalMinutes) { return }
+        }
+    }
+    try {
+        [System.IO.File]::WriteAllText($stamp, (Get-Date).ToString('yyyy-MM-dd HH:mm:ss'),
+                                       (New-Object System.Text.UTF8Encoding($false)))
+    } catch { }
+
+    $arguments = '-NoProfile -NonInteractive -ExecutionPolicy Bypass -File "' + $watchdog + '" -Quiet'
+    if ($hasRequest) {
+        $arguments += ' -Force -HealRequestPath "' + $healFile + '" -AckPath "' + $ackFile + '"'
+        Write-HubLog 'self-heal: a heal request arrived on the branch, answering it now'
+    } else {
+        $arguments += ' -FromPoll'
+    }
+    $log = Join-Path $script:StateDir 'selfheal-call.log'
+    $code = Invoke-Captured -CommandLine ('powershell.exe ' + $arguments) -OutFile $log -TimeoutSeconds 600
+    Write-HubLog ('self-heal pass finished with exit code ' + $code)
+    if (Test-Path -LiteralPath $log) {
+        try {
+            $tail = ([System.IO.File]::ReadAllLines($log, [System.Text.Encoding]::UTF8) | Select-Object -Last 12) -join [Environment]::NewLine
+            if ($tail) { Write-HubLog ('self-heal output (tail):' + [Environment]::NewLine + $tail) }
+        } catch { }
+    }
+    $report = Read-JsonFile -Path (Join-Path $Repo 'results\status\desk_selfheal.json')
+    $status = [string](Get-Property $report 'status' 'unknown')
+    $repaired = @(@(Get-Property $report 'repaired' @()) | ForEach-Object { [string]$_ }) -join ','
+    if ($code -eq 7) {
+        Send-Beacon -Title '[CGMD] self-heal: still broken' `
+            -Message ('watchdog could not repair everything on ' + $env:COMPUTERNAME + ': ' + $status) `
+            -Tags @('rotating_light')
+    } elseif ($repaired) {
+        Send-Beacon -Title '[CGMD] self-heal: repaired' `
+            -Message ($env:COMPUTERNAME + ' repaired: ' + $repaired) -Tags @('wrench')
+    }
+    if (-not $NoPublish -and ($hasRequest -or $repaired -or $code -eq 7)) {
+        $null = Publish-Results -Repo $Repo -Branch $Branch -Message ('self-heal: ' + $status + ' [desktop hub]')
+    }
+}
+
 function Invoke-MailboxOnce {
     # Runs the worker in its own process so a broken job cannot take the poll
     # down, then copies its ledger into results/status for remote inspection.
@@ -551,6 +620,17 @@ try {
         Write-HubLog ('status repair failed: ' + $_.Exception.Message) 'WARN'
     }
 
+    # --- 1a-2. self-heal: keep the watch alive, answer a heal request -------
+    # Before the mailbox worker is called, on purpose: a worker that is wedged,
+    # crashed or stuck inside a job must not be the reason the desk cannot repair
+    # itself.  A heal request on the branch is honoured here, every cycle.
+    try {
+        Invoke-SelfHeal -Repo $repo -Branch $branch `
+            -IntervalMinutes ([int](Get-Property $cfg 'watchdog_interval_minutes' 5))
+    } catch {
+        Write-HubLog ('self-heal step failed: ' + $_.Exception.Message) 'WARN'
+    }
+
     # --- 1b. mailbox bus: any session, any branch -> this workstation -----
     # Work is queued on a dedicated ref (default hub/mailbox), so a caller
     # never commits to its own branch: the rebase conflicts that used to cost
@@ -565,6 +645,16 @@ try {
             Write-HubLog ('mailbox step failed: ' + $_.Exception.Message) 'WARN'
         }
     }
+
+    # --- 1b-1. a deskfix job may have moved the hub to another branch -----
+    # The mailbox worker can switch the polled branch (it rewrites the config
+    # 'branch' value and does checkout + reset).  $branch was read once at the
+    # top of this cycle, so re-read it from disk now.  Without this, the
+    # Publish-Results calls below push this cycle's HEAD to the OLD branch
+    # name - the branch the desk just left - which corrupts that ref and makes
+    # the switch look like it never happened.
+    $cfg = Get-HubConfig -Path $ConfigPath
+    $branch = Get-Property $cfg 'branch' $branch
 
     # --- 1b-2. self-healing 100 ps schedule -------------------------------
     # The operator should never have to ask for the smoke test again: if the

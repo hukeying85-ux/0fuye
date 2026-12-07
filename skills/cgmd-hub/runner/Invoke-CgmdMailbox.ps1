@@ -17,9 +17,10 @@
     runs it here on the Windows GROMACS / GPU, and publishes the answer back.
     Nothing is ever written to the caller's branch, so no rebase conflicts.
 
-    Supported kinds: ping, selfcheck, smoke, sync, gmx, pipeline, files, deskdiag,
-    deskfix, shell (opt-in).  pipeline runs the whole Martini 3 chain with the
-    NATIVE Windows python + gmx.exe (no WSL).
+    Supported kinds: ping, selfcheck, smoke, sync, gmx, pipeline, files, comic, video,
+    deskdiag, deskfix, shell (opt-in).  pipeline runs the whole Martini 3 chain with
+    the NATIVE Windows python + gmx.exe (no WSL).  comic deploys the comic
+    pipelines and provisions the local diffusion models, never a free-form shell.
 
 .PARAMETER RepoPath
     Checkout of the hub (default C:\cgmd\0fuye from the config).
@@ -828,37 +829,104 @@ function Invoke-JobSync {
     }
 }
 
+function Test-PanelPort {
+    param([int]$Port = 18765)
+    try {
+        $probe = Invoke-WebRequest -Uri ('http://127.0.0.1:' + $Port + '/api/state') -TimeoutSec 5 -UseBasicParsing -ErrorAction Stop
+        return ($probe.StatusCode -eq 200)
+    } catch {
+        return $false
+    }
+}
+
+function Wait-PanelPort {
+    param([int]$Port = 18765, [int]$Attempts = 12, [int]$SleepSeconds = 3)
+    for ($attempt = 1; $attempt -le $Attempts; $attempt++) {
+        Start-Sleep -Seconds $SleepSeconds
+        if (Test-PanelPort -Port $Port) { return $true }
+    }
+    return $false
+}
+
 function Restart-Panel {
-    # Stop the panel process and let the scheduled task bring it back, so the
-    # newly deployed server.py / app.js are actually loaded.
-    param([string]$DeskRoot)
+    # Stop the panel process and bring it back, so the newly deployed
+    # server.py / app.js are actually loaded.  Four ways in, because the desk has
+    # been seen with the task missing, the launcher missing, and the panel
+    # listening on nothing at all - and "panel DOWN" with no reason recorded is
+    # exactly what made this unfixable from a phone.  Every attempt is kept in
+    # $script:PanelAttempts and reported in the receipt.
+    param([string]$DeskRoot, [int]$Port = 18765)
+    $script:PanelAttempts = @()
+    if (Test-PanelPort -Port $Port) {
+        $script:PanelAttempts += 'already listening on ' + $Port
+        return $true
+    }
     try {
         $null = Invoke-Captured -CommandLine 'taskkill /F /IM ArenaDesk.exe /T' -TimeoutSeconds 60
+        $script:PanelAttempts += 'stopped any ArenaDesk.exe'
         $pythons = @(Get-CimInstance Win32_Process -Filter "Name='pythonw.exe' OR Name='python.exe'" -ErrorAction SilentlyContinue |
                      Where-Object { $_.CommandLine -match 'server\.py' -and $_.CommandLine -match 'ArenaDesk' })
         foreach ($proc in $pythons) {
             try { Stop-Process -Id $proc.ProcessId -Force -ErrorAction SilentlyContinue } catch { }
         }
+        if ($pythons.Count -gt 0) { $script:PanelAttempts += ('stopped ' + $pythons.Count + ' panel python process(es)') }
         Start-Sleep -Seconds 2
+
+        # 1. the scheduled task that owns the panel
         $task = Get-ScheduledTask -TaskName 'arena-desk-panel' -TaskPath '\' -ErrorAction SilentlyContinue
-        if ($task) { Start-ScheduledTask -TaskName 'arena-desk-panel' -TaskPath '\' -ErrorAction SilentlyContinue }
-        else {
-            $launcher = Join-Path $script:ScriptDir '..\..\..\code\panel\launch_panel.ps1'
-            if (Test-Path -LiteralPath $launcher) {
-                $null = Invoke-Captured -CommandLine ('powershell.exe -NoProfile -ExecutionPolicy Bypass -File "' + $launcher + '"') -TimeoutSeconds 60
-            }
-        }
-        # give the panel time to bind 18765 again
-        for ($attempt = 1; $attempt -le 15; $attempt++) {
-            Start-Sleep -Seconds 2
+        if ($null -ne $task) {
             try {
-                $probe = Invoke-WebRequest -Uri 'http://127.0.0.1:18765/api/state' -TimeoutSec 4 -UseBasicParsing -ErrorAction Stop
-                if ($probe.StatusCode -eq 200) { return $true }
-            } catch { }
+                Start-ScheduledTask -TaskName 'arena-desk-panel' -TaskPath '\' -ErrorAction Stop
+                $script:PanelAttempts += 'arena-desk-panel started'
+            } catch {
+                $script:PanelAttempts += ('arena-desk-panel start failed: ' + $_.Exception.Message)
+            }
+            if (Wait-PanelPort -Port $Port) { return $true }
+        } else {
+            $script:PanelAttempts += 'arena-desk-panel task missing'
         }
-        Write-Log 'panel did not come back on 18765 within 30 s' 'WARN'
+
+        # 2. the launcher the desk ships with
+        $launcher = Join-Path $script:ScriptDir '..\..\..\code\panel\launch_panel.ps1'
+        if (Test-Path -LiteralPath $launcher) {
+            $null = Invoke-Captured -CommandLine ('powershell.exe -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File "' + $launcher + '"') -TimeoutSeconds 90
+            $script:PanelAttempts += 'launch_panel.ps1 run'
+            if (Wait-PanelPort -Port $Port) { return $true }
+        } else {
+            $script:PanelAttempts += 'launch_panel.ps1 missing'
+        }
+
+        # 3. last resort: the server module itself, from the desk root
+        $server = $null
+        foreach ($root in @($DeskRoot, (Join-Path $script:ScriptDir '..\..\..\code\panel'))) {
+            if ($root -and (Test-Path -LiteralPath (Join-Path $root 'server.py'))) { $server = Join-Path $root 'server.py'; break }
+        }
+        if ($server) {
+            $python = 'pythonw.exe'
+            $found = Get-Command $python -ErrorAction SilentlyContinue
+            if ($null -eq $found) { $python = 'python.exe' }
+            $out = Join-Path $script:StateDir 'panel-direct.log'
+            $null = Invoke-Captured -CommandLine ('start "" /B "' + $python + '" "' + $server + '" --port ' + $Port) -OutFile $out -TimeoutSeconds 30
+            $script:PanelAttempts += ('direct ' + $python + ' server.py --port ' + $Port)
+            if (Wait-PanelPort -Port $Port -Attempts 8) { return $true }
+        } else {
+            $script:PanelAttempts += 'server.py not found in the desk root or code\panel'
+        }
+
+        # 4. say what is listening, so "DOWN" is never a bare word again
+        try {
+            $sockets = @(Get-NetTCPConnection -State Listen -ErrorAction Stop |
+                         Where-Object { $_.LocalPort -in @(18765, 8765) } |
+                         ForEach-Object { [string]$_.LocalAddress + ':' + [string]$_.LocalPort })
+            if ($sockets.Count) { $script:PanelAttempts += ('listening: ' + ($sockets -join ', ')) }
+            else { $script:PanelAttempts += 'nothing listening on 18765 or 8765' }
+        } catch {
+            $script:PanelAttempts += 'could not enumerate listeners'
+        }
+        Write-Log ('panel did not come back on ' + $Port + ': ' + ($script:PanelAttempts -join ' | ')) 'WARN'
         return $false
     } catch {
+        $script:PanelAttempts += ('exception: ' + $_.Exception.Message)
         Write-Log ('panel restart failed: ' + $_.Exception.Message) 'WARN'
         return $false
     }
@@ -969,6 +1037,516 @@ function Invoke-JobGmx {
         summary   = ('gmx {0} exit {1}: {2}' -f ($argv -join ' '), $code, $headline)
         detail    = [ordered]@{ exit_code = $code; argv = $argv; workdir = $scratch; gmx = $gmx; stdin_supplied = [bool]$stdinText; output_log = $out }
         logs_tail = $tail
+    }
+}
+
+function Get-ComicPython {
+    # A native CPython >= 3.8 as a command prefix ("py -3", "python", ...).  The
+    # box still answers "python" with 2.7 in some shells, so the version is
+    # checked instead of assumed: that mistake cost a whole round trip before.
+    foreach ($prefix in @('py -3', 'python', 'python3')) {
+        $exe = ($prefix -split ' ')[0]
+        if (-not (Get-Command $exe -ErrorAction SilentlyContinue)) { continue }
+        $probe = Join-Path $script:StateDir ('python-probe-{0}.txt' -f ([guid]::NewGuid().ToString('N').Substring(0, 6)))
+        $code = Invoke-Captured -CommandLine ($prefix + ' -c "import sys;print(sys.version_info[0],sys.version_info[1])"') -OutFile $probe -TimeoutSeconds 30
+        if ($code -ne 0) { continue }
+        $text = ''
+        try { $text = [string](Get-Content -LiteralPath $probe -Raw -ErrorAction SilentlyContinue) } catch { }
+        $match = [regex]::Match($text, '(\d+)\s+(\d+)')
+        if (-not $match.Success) { continue }
+        if ([int]$match.Groups[1].Value -eq 3 -and [int]$match.Groups[2].Value -ge 8) { return $prefix }
+    }
+    return ''
+}
+
+function Invoke-ComicStep {
+    # One captured command: exit code, wall clock, log path and (when the script
+    # wrote one) its JSON receipt.  Never throws: a crashed step is data.
+    param([string]$Name, [string]$CommandLine, [string]$Log, [int]$Limit,
+          [string]$ReceiptFile = '', [string]$WorkingDirectory = '')
+    $watch = [System.Diagnostics.Stopwatch]::StartNew()
+    $code = Invoke-Captured -CommandLine $CommandLine -OutFile $Log -TimeoutSeconds $Limit -WorkingDirectory $WorkingDirectory
+    $watch.Stop()
+    $state = 'ok'
+    if ($code -eq 124) { $state = 'timeout' }
+    elseif ($code -ne 0) { $state = 'fail' }
+    $document = $null
+    if ($ReceiptFile -and (Test-Path -LiteralPath $ReceiptFile)) {
+        $document = Read-JsonFile -Path $ReceiptFile
+    }
+    return [ordered]@{
+        name      = $Name
+        status    = $state
+        exit_code = $code
+        seconds   = [math]::Round($watch.Elapsed.TotalSeconds, 1)
+        command   = $CommandLine
+        log       = $Log
+        receipt   = $document
+    }
+}
+
+function Invoke-JobComic {
+    # Deploy the comic pipelines and provision the local models on this box.
+    # This kind is deliberately NOT a shell: the only programs it can start are
+    # the two scripts shipped in this repository, with arguments from a
+    # whitelist, and every artefact lands under run_root\comic-<stamp> so
+    # nothing large can reach the checkout.
+    param($JobArgs)
+    $action = [string](Get-Property $JobArgs 'action' 'auto')
+    $known = @('auto', 'survey', 'deploy', 'models', 'verify')
+    if ($known -notcontains $action) {
+        return [ordered]@{ status = 'unsupported'
+                           summary = ('comic: unknown action "' + $action + '" (auto|survey|deploy|models|verify)') }
+    }
+    $scripts = Join-Path $RepoPath 'skills\cgmd-hub\scripts'
+    $comicScript = Join-Path $scripts 'deploy_comic.py'
+    $modelScript = Join-Path $scripts 'deploy_models.py'
+    foreach ($file in @($comicScript, $modelScript)) {
+        if (-not (Test-Path -LiteralPath $file)) {
+            return [ordered]@{ status = 'unsupported'; summary = ('comic: missing ' + $file) }
+        }
+    }
+    $python = Get-ComicPython
+    if (-not $python) {
+        return [ordered]@{ status = 'unsupported'
+                           summary = 'comic: no native Python >= 3.8 (tried py -3, python, python3)' }
+    }
+    $only = [string](Get-Property $JobArgs 'only' 'core')
+    if ($only -notmatch '^[A-Za-z0-9_,+-]+$') {
+        return [ordered]@{ status = 'unsupported'; summary = 'comic: invalid "only" value' }
+    }
+    $appsRoot = [string](Get-Property $JobArgs 'apps_root' 'F:\apps')
+    $modelRoot = [string](Get-Property $JobArgs 'model_root' '')
+    $runRoot = Get-CgmdRoot -Name 'run_root' -Default 'F:\cgmd\runs'
+    if (-not $modelRoot) { $modelRoot = Join-Path (Split-Path -Parent $runRoot) 'models' }
+    foreach ($dirPath in @($appsRoot, $modelRoot)) {
+        if ($dirPath -notmatch '^[A-Za-z]:\\[A-Za-z0-9_ .:\\-]*$') {
+            return [ordered]@{ status = 'unsupported'; summary = ('comic: invalid path ' + $dirPath) }
+        }
+    }
+    $stamp = Get-Date -Format 'yyyyMMdd-HHmmss'
+    $workdir = Join-Path $runRoot ('comic-' + $stamp)
+    foreach ($dir in @($workdir, $modelRoot)) {
+        if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }
+    }
+    $budget = [int](Get-Property $JobArgs 'timeout_s' $MaxJobSeconds)
+    $budget = [math]::Max(300, [math]::Min($MaxJobSeconds, $budget))
+    $skipToonflow = [bool](Get-Property $JobArgs 'skip_toonflow' $true)
+    $surveyFile = Join-Path $workdir 'models-survey.json'
+    $installFile = Join-Path $workdir 'models-install.json'
+    $verifyFile = Join-Path $workdir 'models-verify.json'
+    $comicReceipt = Join-Path $appsRoot '_receipt.json'
+    $steps = New-Object System.Collections.ArrayList
+    $watch = [System.Diagnostics.Stopwatch]::StartNew()
+    $quote = '"'
+
+    if ($action -eq 'auto' -or $action -eq 'survey') {
+        $limit = [int][math]::Max(60, [math]::Min(900, $budget - $watch.Elapsed.TotalSeconds))
+        $line = $python + ' ' + $quote + $modelScript + $quote + ' --action survey --out ' + $quote + $surveyFile + $quote + ' --quiet'
+        [void]$steps.Add((Invoke-ComicStep -Name 'models-survey' -CommandLine $line -Log (Join-Path $workdir 'models-survey.log') -Limit $limit -ReceiptFile $surveyFile -WorkingDirectory $workdir))
+    }
+    if ($action -eq 'auto' -or $action -eq 'deploy') {
+        $limit = [int][math]::Max(60, [math]::Min(2400, $budget - $watch.Elapsed.TotalSeconds))
+        $line = $python + ' ' + $quote + $comicScript + $quote + ' --root ' + $quote + $appsRoot + $quote
+        if ($skipToonflow) { $line += ' --skip-toonflow' }
+        [void]$steps.Add((Invoke-ComicStep -Name 'comic-deploy' -CommandLine $line -Log (Join-Path $workdir 'comic-deploy.log') -Limit $limit -ReceiptFile $comicReceipt -WorkingDirectory $workdir))
+    }
+    if ($action -eq 'auto' -or $action -eq 'models') {
+        $limit = [int][math]::Max(60, [math]::Min(3600, $budget - $watch.Elapsed.TotalSeconds))
+        $soft = [int][math]::Max(60, $budget - $watch.Elapsed.TotalSeconds - 90)
+        $line = $python + ' ' + $quote + $modelScript + $quote + ' --action install --only ' + $only + ' --root ' + $quote + $modelRoot + $quote + ' --deadline-seconds ' + $soft + ' --out ' + $quote + $installFile + $quote + ' --quiet'
+        [void]$steps.Add((Invoke-ComicStep -Name 'models-install' -CommandLine $line -Log (Join-Path $workdir 'models-install.log') -Limit $limit -ReceiptFile $installFile -WorkingDirectory $workdir))
+    }
+    if ($action -eq 'auto' -or $action -eq 'verify' -or $action -eq 'models') {
+        $limit = [int][math]::Max(60, [math]::Min(600, $budget - $watch.Elapsed.TotalSeconds))
+        $line = $python + ' ' + $quote + $modelScript + $quote + ' --action verify --only ' + $only + ' --root ' + $quote + $modelRoot + $quote + ' --out ' + $quote + $verifyFile + $quote + ' --quiet'
+        [void]$steps.Add((Invoke-ComicStep -Name 'models-verify' -CommandLine $line -Log (Join-Path $workdir 'models-verify.log') -Limit $limit -ReceiptFile $verifyFile -WorkingDirectory $workdir))
+    }
+    $watch.Stop()
+
+    $states = @()
+    $bits = @()
+    foreach ($step in $steps) {
+        $states += [string]$step['status']
+        $text = ''
+        if ($step['receipt'] -and $step['receipt']['summary']) { $text = [string]$step['receipt']['summary'] }
+        else { $text = ($step['name'] + ' exit ' + [string]$step['exit_code']) }
+        $bits += $text
+    }
+    $status = 'ok'
+    if ($states -contains 'fail') { $status = 'fail' }
+    elseif ($states -contains 'timeout') { $status = 'timeout' }
+    $summary = 'comic ' + $action + ' -> ' + $status + ': ' + ($bits -join '; ')
+    $lastLog = ''
+    foreach ($step in $steps) { if ($step['log']) { $lastLog = [string]$step['log'] } }
+    return [ordered]@{
+        status    = $status
+        summary   = $summary
+        detail    = [ordered]@{
+            action        = $action
+            status        = $status
+            python        = $python
+            workdir       = $workdir
+            model_root    = $modelRoot
+            apps_root     = $appsRoot
+            only          = $only
+            skip_toonflow = $skipToonflow
+            seconds       = [math]::Round($watch.Elapsed.TotalSeconds, 1)
+            budget_s      = $budget
+            steps         = @($steps)
+        }
+        logs_tail = @(Get-Tail -Path $lastLog -Count 40)
+    }
+}
+
+function Invoke-JobVideo {
+    # Install the text-to-video stack and render one clip from the weights this
+    # box already holds (SD 1.5 + AnimateDiff v2 + the ft-MSE VAE).  Same
+    # contract as Invoke-JobComic: NOT a shell - the only program it may start is
+    # deploy_video.py from this repository, every argument comes from a
+    # whitelist, and wheels and clips stay under run_root so nothing large can
+    # reach the checkout.
+    param($JobArgs)
+    $action = [string](Get-Property $JobArgs 'action' 'auto')
+    $known = @('auto', 'survey', 'install', 'render', 'animate')
+    if ($known -notcontains $action) {
+        return [ordered]@{ status = 'unsupported'
+                           summary = ('video: unknown action "' + $action + '" (auto|survey|install|render|animate)') }
+    }
+    $videoScript = Join-Path (Join-Path $RepoPath 'skills\cgmd-hub\scripts') 'deploy_video.py'
+    if (-not (Test-Path -LiteralPath $videoScript)) {
+        return [ordered]@{ status = 'unsupported'; summary = ('video: missing ' + $videoScript) }
+    }
+    $python = Get-ComicPython
+    if (-not $python) {
+        return [ordered]@{ status = 'unsupported'
+                           summary = 'video: no native Python >= 3.8 (tried py -3, python, python3)' }
+    }
+    $runRoot = Get-CgmdRoot -Name 'run_root' -Default 'F:\cgmd\runs'
+    $modelRoot = [string](Get-Property $JobArgs 'model_root' '')
+    if (-not $modelRoot) { $modelRoot = Join-Path (Split-Path -Parent $runRoot) 'models' }
+    $workRoot = Join-Path (Split-Path -Parent $runRoot) 'video'
+    foreach ($dirPath in @($modelRoot, $workRoot)) {
+        if ($dirPath -notmatch '^[A-Za-z]:\\[A-Za-z0-9_ .:\\-]*$') {
+            return [ordered]@{ status = 'unsupported'; summary = ('video: invalid path ' + $dirPath) }
+        }
+    }
+    $stamp = Get-Date -Format 'yyyyMMdd-HHmmss'
+    $rundir = Join-Path $runRoot ('video-' + $stamp)
+    foreach ($dir in @($rundir, $workRoot, $modelRoot)) {
+        if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }
+    }
+    $prompt = [string](Get-Property $JobArgs 'prompt' 'a paper boat drifting down a rainy street, cinematic')
+    $prompt = ($prompt -replace '[\r\n"]', ' ').Trim()
+    if ($prompt.Length -gt 300) { $prompt = $prompt.Substring(0, 300) }
+    $stepsDefault = 12
+    if ($action -eq 'animate') { $stepsDefault = 20 }
+    $embedDefault = 1200000
+    if ($action -eq 'animate') { $embedDefault = 3500000 }
+    $frames = [int](Get-Property $JobArgs 'frames' 16)
+    $steps = [int](Get-Property $JobArgs 'steps' $stepsDefault)
+    $size = [int](Get-Property $JobArgs 'size' 512)
+    $fps = [int](Get-Property $JobArgs 'fps' 8)
+    $seed = [int](Get-Property $JobArgs 'seed' 42)
+    $embed = [int](Get-Property $JobArgs 'embed_max_bytes' $embedDefault)
+    $strength = [double](Get-Property $JobArgs 'strength' 0.65)
+    $format = [string](Get-Property $JobArgs 'format' 'both')
+    $wanted = ''
+    $frames = [math]::Max(8, [math]::Min(24, $frames))
+    $steps = [math]::Max(4, [math]::Min(30, $steps))
+    $size = [math]::Max(256, [math]::Min(640, $size))
+    $fps = [math]::Max(6, [math]::Min(24, $fps))
+    $embed = [math]::Max(0, [math]::Min(4000000, $embed))
+    $strength = [math]::Max(0.2, [math]::Min(0.9, $strength))
+    $budget = [int](Get-Property $JobArgs 'timeout_s' $MaxJobSeconds)
+    $budget = [math]::Max(300, [math]::Min($MaxJobSeconds, $budget))
+    $receiptFile = Join-Path $rundir 'video-receipt.json'
+    $logFile = Join-Path $rundir 'video.log'
+    $watch = [System.Diagnostics.Stopwatch]::StartNew()
+    $quote = '"'
+    # stop well before the runner's own ceiling so the receipt is written
+    $soft = [int][math]::Max(60, $budget - $watch.Elapsed.TotalSeconds - 90)
+    $limit = [int][math]::Max(120, $budget - $watch.Elapsed.TotalSeconds - 30)
+    $line = $python + ' ' + $quote + $videoScript + $quote + ' --action ' + $action
+    $line += ' --root ' + $quote + $modelRoot + $quote + ' --work ' + $quote + $workRoot + $quote
+    $line += ' --deadline-seconds ' + [string]$soft + ' --frames ' + [string]$frames
+    $line += ' --steps ' + [string]$steps + ' --size ' + [string]$size + ' --fps ' + [string]$fps
+    $line += ' --seed ' + [string]$seed + ' --embed-max-bytes ' + [string]$embed
+    # animate is the only action that reads a still, and until this line existed
+    # the worker accepted the action and then rendered from the prompt alone -
+    # a sticker job that quietly ignored the sticker.  Two shapes are allowed:
+    # an absolute path on that box, or a repo-relative stickers/... path that the
+    # script resolves under the checkout it already has.
+    if ($action -eq 'animate') {
+        $wanted = [string](Get-Property $JobArgs 'image' '')
+        if (-not $wanted) {
+            return [ordered]@{ status = 'unsupported'
+                               summary = 'video: animate needs args.image (a still to animate)' }
+        }
+        $absolute = $wanted -match '^[A-Za-z]:\\[A-Za-z0-9_ .\\-]*\.(png|jpg|jpeg)$'
+        $relative = $wanted -match '^stickers/[A-Za-z0-9_./-]*\.(png|jpg|jpeg)$'
+        if (-not ($absolute -or $relative) -or $wanted.Contains('..')) {
+            return [ordered]@{ status = 'unsupported'; summary = ('video: invalid image path ' + $wanted) }
+        }
+        if ($format -notin @('both', 'gif', 'mp4')) {
+            return [ordered]@{ status = 'unsupported'; summary = ('video: format must be both|gif|mp4, not ' + $format) }
+        }
+        $line += ' --image ' + $quote + $wanted + $quote
+        $line += ' --strength ' + [string]$strength + ' --format ' + $format
+    }
+    $line += ' --prompt ' + $quote + $prompt + $quote
+    $line += ' --out ' + $quote + $receiptFile + $quote + ' --quiet'
+    $step = Invoke-ComicStep -Name ('video-' + $action) -CommandLine $line -Log $logFile -Limit $limit -ReceiptFile $receiptFile -WorkingDirectory $rundir
+    $watch.Stop()
+    $status = [string]$step['status']
+    $receipt = $step['receipt']
+    $text = 'video ' + $action + ' exit ' + [string]$step['exit_code']
+    $carried = [string](Get-Property $receipt 'summary' '')
+    if ($carried) { $text = $carried }
+    # a receipt that says "deferred" is progress, not a failure: the next run of
+    # the schedule picks the wheel up where this one stopped
+    $waiting = @(Get-Property $receipt 'deferred' @())
+    if ($waiting.Count -gt 0) { $status = 'ok' }
+    return [ordered]@{
+        status    = $status
+        summary   = ('video ' + $action + ' -> ' + $status + ': ' + $text)
+        detail    = [ordered]@{
+            action    = $action
+            status    = $status
+            python    = $python
+            rundir    = $rundir
+            work      = $workRoot
+            model_root = $modelRoot
+            prompt    = $prompt
+            frames    = $frames
+            steps     = $steps
+            size      = $size
+            fps       = $fps
+            seed      = $seed
+            seconds   = [math]::Round($watch.Elapsed.TotalSeconds, 1)
+            budget_s  = $budget
+            command   = $line
+            receipt   = $receipt
+        }
+        logs_tail = @(Get-Tail -Path $logFile -Count 40)
+    }
+}
+
+function Invoke-JobToonflow {
+    # Install and start Toonflow (the 23k-star AI short-drama studio) on this box.
+    # Same contract as Invoke-JobVideo: NOT a shell - the only program it may
+    # start is deploy_toonflow.py from this repository, every argument comes
+    # from a whitelist, and the repo, tools, logs and data all stay under
+    # apps_root so nothing large can reach the checkout.
+    param($JobArgs)
+    $action = [string](Get-Property $JobArgs 'action' 'auto')
+    $known = @('auto', 'survey', 'install', 'start')
+    if ($known -notcontains $action) {
+        return [ordered]@{ status = 'unsupported'
+                           summary = ('toonflow: unknown action "' + $action + '" (auto|survey|install|start)') }
+    }
+    $scriptFile = Join-Path (Join-Path $RepoPath 'skills\cgmd-hub\scripts') 'deploy_toonflow.py'
+    if (-not (Test-Path -LiteralPath $scriptFile)) {
+        return [ordered]@{ status = 'unsupported'; summary = ('toonflow: missing ' + $scriptFile) }
+    }
+    $python = Get-ComicPython
+    if (-not $python) {
+        return [ordered]@{ status = 'unsupported'
+                           summary = 'toonflow: no native Python >= 3.8 (tried py -3, python, python3)' }
+    }
+    $runRoot = Get-CgmdRoot -Name 'run_root' -Default 'F:\cgmd\runs'
+    $appsRoot = [string](Get-Property $JobArgs 'apps_root' '')
+    if (-not $appsRoot) { $appsRoot = 'F:\apps\Toonflow' }
+    $workRoot = Join-Path (Split-Path -Parent $runRoot) 'toonflow'
+    foreach ($dirPath in @($appsRoot, $workRoot)) {
+        if ($dirPath -notmatch '^[A-Za-z]:\\[A-Za-z0-9_ .:\\-]*$') {
+            return [ordered]@{ status = 'unsupported'; summary = ('toonflow: invalid path ' + $dirPath) }
+        }
+    }
+    $stamp = Get-Date -Format 'yyyyMMdd-HHmmss'
+    $rundir = Join-Path $runRoot ('toonflow-' + $stamp)
+    foreach ($dir in @($rundir, $workRoot, $appsRoot)) {
+        if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }
+    }
+    $budget = [int](Get-Property $JobArgs 'timeout_s' $MaxJobSeconds)
+    $budget = [math]::Max(300, [math]::Min($MaxJobSeconds, $budget))
+    $receiptFile = Join-Path $rundir 'toonflow-receipt.json'
+    $logFile = Join-Path $rundir 'toonflow.log'
+    $watch = [System.Diagnostics.Stopwatch]::StartNew()
+    $quote = '"'
+    # stop well before the runner's own ceiling so the receipt is written
+    $soft = [int][math]::Max(60, $budget - $watch.Elapsed.TotalSeconds - 90)
+    $limit = [int][math]::Max(120, $budget - $watch.Elapsed.TotalSeconds - 30)
+    $line = $python + ' ' + $quote + $scriptFile + $quote + ' --action ' + $action
+    $line += ' --apps ' + $quote + $appsRoot + $quote + ' --work ' + $quote + $workRoot + $quote
+    $line += ' --deadline-seconds ' + [string]$soft
+    $line += ' --out ' + $quote + $receiptFile + $quote + ' --quiet'
+    $step = Invoke-ComicStep -Name ('toonflow-' + $action) -CommandLine $line -Log $logFile -Limit $limit -ReceiptFile $receiptFile -WorkingDirectory $rundir
+    $watch.Stop()
+    $status = [string]$step['status']
+    $receipt = $step['receipt']
+    $text = 'toonflow ' + $action + ' exit ' + [string]$step['exit_code']
+    $carried = [string](Get-Property $receipt 'summary' '')
+    if ($carried) { $text = $carried }
+    # a receipt that says "deferred" is progress: the next dispatch continues
+    $waiting = @(Get-Property $receipt 'deferred' @())
+    if ($waiting.Count -gt 0) { $status = 'ok' }
+    return [ordered]@{
+        status    = $status
+        summary   = ('toonflow ' + $action + ' -> ' + $status + ': ' + $text)
+        detail    = [ordered]@{
+            action    = $action
+            status    = $status
+            python    = $python
+            rundir    = $rundir
+            apps_root = $appsRoot
+            work      = $workRoot
+            seconds   = [math]::Round($watch.Elapsed.TotalSeconds, 1)
+            budget_s  = $budget
+            command   = $line
+            receipt   = $receipt
+        }
+        logs_tail = @(Get-Tail -Path $logFile -Count 40)
+    }
+}
+
+function Invoke-JobComfy {
+    # A local ComfyUI is the generator Toonflow draws from, so this kind exists
+    # to stand one up without a cloud account.  Same contract as the others:
+    # NOT a shell - the only program it may start is deploy_comfy.py from this
+    # repository, every number and string is clamped first, and the weights stay
+    # where they already are (models_root) instead of being copied into apps.
+    param($JobArgs)
+    $action = [string](Get-Property $JobArgs 'action' 'auto')
+    $known = @('auto', 'survey', 'install', 'start', 'restart', 'image', 'wallpaper', 'embed', 'video4k', 'scene', 'ipadapter')
+    if ($known -notcontains $action) {
+        return [ordered]@{ status = 'unsupported'
+                           summary = ('comfy: unknown action "' + $action + '" (auto|survey|install|start|restart|image|wallpaper|embed|video4k|scene|ipadapter)') }
+    }
+    $scriptFile = Join-Path (Join-Path $RepoPath 'skills\cgmd-hub\scripts') 'deploy_comfy.py'
+    if (-not (Test-Path -LiteralPath $scriptFile)) {
+        return [ordered]@{ status = 'unsupported'; summary = ('comfy: missing ' + $scriptFile) }
+    }
+    $python = Get-ComicPython
+    if (-not $python) {
+        return [ordered]@{ status = 'unsupported'
+                           summary = 'comfy: no native Python >= 3.8 (tried py -3, python, python3)' }
+    }
+    $runRoot = Get-CgmdRoot -Name 'run_root' -Default 'F:\cgmd\runs'
+    $modelRoot = [string](Get-Property $JobArgs 'model_root' '')
+    if (-not $modelRoot) { $modelRoot = Join-Path (Split-Path -Parent $runRoot) 'models\ComfyUI\models' }
+    $appsRoot = [string](Get-Property $JobArgs 'apps_root' '')
+    if (-not $appsRoot) { $appsRoot = 'F:\apps\ComfyUI' }
+    $workRoot = Join-Path (Split-Path -Parent $runRoot) 'comfy'
+    foreach ($dirPath in @($appsRoot, $workRoot, $modelRoot)) {
+        if ($dirPath -notmatch '^[A-Za-z]:\\[A-Za-z0-9_ .:\\-]*$') {
+            return [ordered]@{ status = 'unsupported'; summary = ('comfy: invalid path ' + $dirPath) }
+        }
+    }
+    $stamp = Get-Date -Format 'yyyyMMdd-HHmmss'
+    $rundir = Join-Path $runRoot ('comfy-' + $stamp)
+    foreach ($dir in @($rundir, $workRoot, $appsRoot)) {
+        if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }
+    }
+    $prompt = [string](Get-Property $JobArgs 'prompt' 'anime style, a high school girl by the window, cel shading, soft light')
+    $prompt = ($prompt -replace '[\r\n"]', ' ').Trim()
+    if ($prompt.Length -gt 400) { $prompt = $prompt.Substring(0, 400) }
+    $negative = [string](Get-Property $JobArgs 'negative' '')
+    $negative = ($negative -replace '[\r\n"]', ' ').Trim()
+    if ($negative.Length -gt 300) { $negative = $negative.Substring(0, 300) }
+    $size = [int](Get-Property $JobArgs 'size' 512)
+    $steps = [int](Get-Property $JobArgs 'steps' 12)
+    $seed = [int](Get-Property $JobArgs 'seed' 42)
+    $size = [math]::Max(384, [math]::Min(768, $size))
+    $steps = [math]::Max(4, [math]::Min(30, $steps))
+    $seed = [math]::Max(0, [math]::Min(2147483647, $seed))
+    $budget = [int](Get-Property $JobArgs 'timeout_s' $MaxJobSeconds)
+    $budget = [math]::Max(300, [math]::Min($MaxJobSeconds, $budget))
+    $receiptFile = Join-Path $rundir 'comfy-receipt.json'
+    $logFile = Join-Path $rundir 'comfy.log'
+    $watch = [System.Diagnostics.Stopwatch]::StartNew()
+    $quote = '"'
+    $soft = [int][math]::Max(60, $budget - $watch.Elapsed.TotalSeconds - 90)
+    $limit = [int][math]::Max(120, $budget - $watch.Elapsed.TotalSeconds - 30)
+    $line = $python + ' ' + $quote + $scriptFile + $quote + ' --action ' + $action
+    $line += ' --apps ' + $quote + $appsRoot + $quote + ' --work ' + $quote + $workRoot + $quote
+    $line += ' --models ' + $quote + $modelRoot + $quote
+    $line += ' --deadline-seconds ' + [string]$soft
+    $line += ' --size ' + [string]$size + ' --steps ' + [string]$steps + ' --seed ' + [string]$seed
+    $line += ' --prompt ' + $quote + $prompt + $quote
+    $line += ' --outdir ' + $quote + (Join-Path $rundir 'preview') + $quote
+    if ($negative) { $line += ' --negative ' + $quote + $negative + $quote }
+    if ($action -eq 'scene') {
+        $count = [int](Get-Property $JobArgs 'count' 3)
+        $count = [math]::Max(1, [math]::Min(8, $count))
+        $line += ' --count ' + [string]$count
+    }
+    if ($action -eq 'video4k') {
+        # an absolute path only: the clip has to already live on this machine,
+        # and nothing here resolves a path on the caller's behalf
+        $wanted = [string](Get-Property $JobArgs 'file' '')
+        if ($wanted -notmatch '^[A-Za-z]:\\[A-Za-z0-9_ .\\-]*\.mp4$') {
+            return [ordered]@{ status = 'unsupported'; summary = ('comfy: invalid video path ' + $wanted) }
+        }
+        $crop = [string](Get-Property $JobArgs 'crop' '')
+        if ($crop -and ($crop -notmatch '^[0-9]{1,5}:[0-9]{1,5}:[0-9]{1,5}:[0-9]{1,5}$')) {
+            return [ordered]@{ status = 'unsupported'; summary = 'comfy: crop must be W:H:X:Y' }
+        }
+        $rate = [int](Get-Property $JobArgs 'fps' 24)
+        $rate = [math]::Max(1, [math]::Min(60, $rate))
+        $line += ' --file ' + $quote + $wanted + $quote + ' --fps ' + [string]$rate
+        if ($crop) { $line += ' --crop ' + $quote + $crop + $quote }
+    }
+    if ($action -eq 'embed') {
+        $wanted = [string](Get-Property $JobArgs 'file' '')
+        if ($wanted -notmatch '^[A-Za-z]:\\[A-Za-z0-9_ .\\-]*\.(png|jpg|jpeg|mp4)$') {
+            return [ordered]@{ status = 'unsupported'; summary = ('comfy: invalid image path ' + $wanted) }
+        }
+        $asJpeg = [bool](Get-Property $JobArgs 'to_jpeg' $false)
+        $offset = [int](Get-Property $JobArgs 'offset' 0)
+        $offset = [math]::Max(0, [math]::Min(40000000, $offset))
+        $chunk = [int](Get-Property $JobArgs 'chunk_bytes' 4000000)
+        $chunk = [math]::Max(200000, [math]::Min(8000000, $chunk))
+        # q3 keeps a 4K frame under one push, but it stair-steps the flat gradients
+        # this artwork is made of.  The caller decides now, 1..31 as mjpeg uses it.
+        $quality = [int](Get-Property $JobArgs 'jpeg_quality' 3)
+        $quality = [math]::Max(1, [math]::Min(31, $quality))
+        $line += ' --file ' + $quote + $wanted + $quote + ' --offset ' + [string]$offset
+        $line += ' --chunk-bytes ' + [string]$chunk
+        $line += ' --runs ' + $quote + $runRoot + $quote
+        if ($asJpeg) { $line += ' --to-jpeg --jpeg-quality ' + [string]$quality }
+    }
+    $line += ' --out ' + $quote + $receiptFile + $quote + ' --quiet'
+    $step = Invoke-ComicStep -Name ('comfy-' + $action) -CommandLine $line -Log $logFile -Limit $limit -ReceiptFile $receiptFile -WorkingDirectory $rundir
+    $watch.Stop()
+    $status = [string]$step['status']
+    $receipt = $step['receipt']
+    $text = 'comfy ' + $action + ' exit ' + [string]$step['exit_code']
+    $carried = [string](Get-Property $receipt 'summary' '')
+    if ($carried) { $text = $carried }
+    $waiting = @(Get-Property $receipt 'deferred' @())
+    if ($waiting.Count -gt 0) { $status = 'ok' }
+    return [ordered]@{
+        status    = $status
+        summary   = ('comfy ' + $action + ' -> ' + $status + ': ' + $text)
+        detail    = [ordered]@{
+            action    = $action
+            status    = $status
+            python    = $python
+            rundir    = $rundir
+            apps_root = $appsRoot
+            model_root = $modelRoot
+            work      = $workRoot
+            prompt    = $prompt
+            size      = $size
+            steps     = $steps
+            seed      = $seed
+            seconds   = [math]::Round($watch.Elapsed.TotalSeconds, 1)
+            budget_s  = $budget
+            command   = $line
+            receipt   = $receipt
+        }
+        logs_tail = @(Get-Tail -Path $logFile -Count 40)
     }
 }
 
@@ -1453,6 +2031,29 @@ function Invoke-JobDeskfix {
         } catch { $panelUp = $false }
     }
 
+    # --- the whole machine, not just the desk: one pass of the watchdog -----
+    # deskfix is what a remote session sends when the desk looks wrong, so it has
+    # to repair everything a dead-looking desk can be missing: the 60 s poll task,
+    # the 5 min watchdog task, the sleep settings that silence a healthy machine,
+    # and a stale poll lock.  Invoke-CgmdWatchdog.ps1 owns all of that; calling it
+    # here keeps one implementation and one report (results/status/desk_selfheal.json).
+    $selfHeal = $null
+    $watchdog = Join-Path $script:ScriptDir 'Invoke-CgmdWatchdog.ps1'
+    if (Test-Path -LiteralPath $watchdog) {
+        try {
+            $out = Join-Path $script:StateDir 'deskfix-selfheal.log'
+            $code = Invoke-Captured -CommandLine ('powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -File "' + $watchdog + '" -Force -Quiet') -OutFile $out -TimeoutSeconds 600
+            $stateFile = Join-Path $script:StateDir 'watchdog-state.json'
+            $selfHeal = Read-JsonFile -Path $stateFile
+            $notes += ('self-heal pass exit ' + $code + ' -> ' + [string](Get-Property $selfHeal 'status' 'unknown') +
+                       ' (repaired: ' + ((@(@(Get-Property $selfHeal 'repaired' @()) | ForEach-Object { [string]$_ })) -join ',') + ')')
+        } catch {
+            $notes += ('self-heal pass failed: ' + $_.Exception.Message)
+        }
+    } else {
+        $notes += 'Invoke-CgmdWatchdog.ps1 missing, skipped the self-heal pass'
+    }
+
     # --- show the animation now, so "did it work" is answerable ------------
     $launched = $false
     if ($bootRegistered -and $panelUp) {
@@ -1471,8 +2072,9 @@ function Invoke-JobDeskfix {
     Start-Sleep -Seconds 3
     $tasks = Get-DesktopTasks
     $boot = @($tasks | Where-Object { $_['name'] -eq 'arena-desk-boot-demo' })[0]
-    $summary = ('panel {0} | boot task trigger {1} | launched {2} | branch {3}' -f
+    $summary = ('panel {0} | boot task trigger {1} | launched {2} | self-heal {3} | branch {4}' -f
         $(if ($panelUp) { 'up' } else { 'DOWN' }), @($boot['triggers']).Count, $launched,
+        [string](Get-Property $selfHeal 'status' 'not-run'),
         [string](Get-Property $script:Config 'branch' $Branch))
     $status = 'ok'
     if (-not $panelUp) { $status = 'fail' }
@@ -1485,6 +2087,8 @@ function Invoke-JobDeskfix {
             desk_root = $deskRoot
             panel_up  = $panelUp
             launched  = $launched
+            panel_attempts = @($script:PanelAttempts)
+            selfheal  = $selfHeal
             peer_repos = @(Get-Property $script:Config 'peer_repos' @())
             branch    = [string](Get-Property $script:Config 'branch' $Branch)
             tasks     = $tasks
@@ -1529,6 +2133,10 @@ function Invoke-Job {
         'deskfix'   { return Invoke-JobDeskfix -JobArgs $jobArgs }
         'shell'     { return Invoke-JobShell -JobArgs $jobArgs }
         'pipeline'  { return Invoke-JobPipeline -JobArgs $jobArgs }
+        'comic'     { return Invoke-JobComic -JobArgs $jobArgs }
+        'video'     { return Invoke-JobVideo -JobArgs $jobArgs }
+        'toonflow'  { return Invoke-JobToonflow -JobArgs $jobArgs }
+        'comfy'     { return Invoke-JobComfy -JobArgs $jobArgs }
         'files'     { return Invoke-JobFiles -JobArgs $jobArgs }
         default     { return [ordered]@{ status = 'unsupported'; summary = ('unknown kind: ' + $kind) } }
     }

@@ -10,11 +10,19 @@
 
     Settings applied on purpose:
       * repetition every -IntervalSeconds forever (default 60 s)
+      * AtLogOn trigger             - a rebooted machine polls from the first login
       * StartWhenAvailable          - catch up after sleep / reboot
       * MultipleInstances = Ignore  - overlapping runs are already locked out
       * ExecutionTimeLimit = 0      - a microsecond run may take days
+      * WakeToRun = true            - a scheduled wake still gets a poll pass
       * DisallowStartIfOnBatteries = false, StopIfGoingOnBatteries = false
       * RunLevel = Limited          - no UAC prompt, no elevation needed
+
+    With -RunWithoutLogon the logon type becomes S4U and an AtStartup trigger is
+    added, so the poll runs on a machine that is switched on but sitting at the
+    lock screen (or whose display is broken).  The default stays Interactive:
+    that is what the pinned desk link was verified with, and S4U tasks cannot see
+    the user's mapped drives or credential-manager entries.
 
 .PARAMETER TaskName
     Scheduled task name, default CGMD-Hub-Poll.
@@ -34,7 +42,8 @@ param(
     [int]$IntervalSeconds = 60,
     [switch]$UseWrapperExe,
     [string]$WscriptPath = '',
-    [switch]$SkipFirstRun
+    [switch]$SkipFirstRun,
+    [switch]$RunWithoutLogon
 )
 
 $ErrorActionPreference = 'Stop'
@@ -94,9 +103,39 @@ $settings = New-ScheduledTaskSettingsSet -AllowStartIfOnBatteries -DontStopIfGoi
     -RestartCount 3 -RestartInterval (New-TimeSpan -Minutes 5)
 $settings.DisallowStartIfOnBatteries = $false
 $settings.StopIfGoingOnBatteries = $false
+try {
+    # A sleeping desk is a silent desk: allow the timer to wake the machine.
+    # (Same line as Register-CgmdWatchdogTask.ps1; the poll is the product,
+    # so it needs the wake even more than the healer does.)
+    $settings.WakeToRun = $true
+} catch {
+    Write-RegLog ('WakeToRun not applied: ' + $_.Exception.Message)
+}
 
-$principal = New-ScheduledTaskPrincipal -UserId ("{0}\{1}" -f $env:USERDOMAIN, $env:USERNAME) `
-    -LogonType Interactive -RunLevel Limited
+$pollUser = ("{0}\{1}" -f $env:USERDOMAIN, $env:USERNAME)
+$logonType = 'Interactive'
+if ($RunWithoutLogon) { $logonType = 'S4U' }
+$principal = New-ScheduledTaskPrincipal -UserId $pollUser `
+    -LogonType $logonType -RunLevel Limited
+if ($RunWithoutLogon) {
+    Write-RegLog 'logon type S4U: the poll runs with nobody logged on'
+}
+
+$triggers = @($trigger)
+if ($RunWithoutLogon) {
+    try {
+        $triggers += ,(New-ScheduledTaskTrigger -AtStartup)
+        Write-RegLog 'AtStartup trigger added (a powered-on machine polls before anyone logs in)'
+    } catch {
+        Write-RegLog ('AtStartup trigger not applied: ' + $_.Exception.Message)
+    }
+}
+try {
+    $triggers += ,(New-ScheduledTaskTrigger -AtLogOn -User $pollUser)
+    Write-RegLog 'AtLogOn trigger added (a rebooted machine polls from the first login)'
+} catch {
+    Write-RegLog ('AtLogOn trigger not applied: ' + $_.Exception.Message)
+}
 
 $description = 'CGMD-Engine desktop hub: silent git poll every {0}s, GPU task execution in WSL2, phone beacon.' -f $IntervalSeconds
 
@@ -105,10 +144,10 @@ if (Get-ScheduledTask -TaskName $TaskName -ErrorAction SilentlyContinue) {
     Unregister-ScheduledTask -TaskName $TaskName -Confirm:$false
 }
 
-Register-ScheduledTask -TaskName $TaskName -Action $action -Trigger $trigger -Settings $settings `
+Register-ScheduledTask -TaskName $TaskName -Action $action -Trigger $triggers -Settings $settings `
     -Principal $principal -Description $description | Out-Null
 
-Write-RegLog ("registered task '{0}' (every {1}s, logon type Interactive, run level Limited)" -f $TaskName, $IntervalSeconds)
+Write-RegLog ("registered task '{0}' (every {1}s, AtLogOn + repetition, WakeToRun, logon type {2}, run level Limited)" -f $TaskName, $IntervalSeconds, $logonType)
 
 # --- immediate validation run (hidden) --------------------------------------
 if (-not $SkipFirstRun) {
