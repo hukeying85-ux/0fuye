@@ -1,6 +1,6 @@
 {
     "schema":  "cgmd.mailbox.worker.v1",
-    "generated_at":  "2026-12-07T09:02:34+08:00",
+    "generated_at":  "2026-12-07T09:07:13+08:00",
     "host":  "DESKTOP-IEUDGS5",
     "ref":  "hub/mailbox",
     "state":  "ran",
@@ -172,7 +172,10 @@
                      "2026-12-07 08:57:34 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-07 08:58:23 [INFO] job kind=deskfix",
                      "2026-12-07 09:02:15 [WARN] panel did not come back on 18765: stopped any ArenaDesk.exe | arena-desk-panel started | launch_panel.ps1 run | direct pythonw.exe server.py --port 18765 | nothing listening on 18765 or 8765",
-                     "2026-12-07 09:02:27 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/4dd6f102-0fuye-jobs] job 20261205T092411-af71 (deskfix) -\u003e fail: panel DOWN | boot task trigger 1 | launched False | self-heal broken | branch arena/4dd6f102-0fuye"
+                     "2026-12-07 09:02:27 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/4dd6f102-0fuye-jobs] job 20261205T092411-af71 (deskfix) -\u003e fail: panel DOWN | boot task trigger 1 | launched False | self-heal broken | branch arena/4dd6f102-0fuye",
+                     "2026-12-07 09:06:17 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-07 09:07:00 [INFO] job kind=deskdiag",
+                     "2026-12-07 09:07:08 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/4dd6f102-0fuye-jobs] job 20261207T003346-b1c5 (deskdiag) -\u003e drift: desk C:\\0apps\\ArenaDesk | drift 5 | served boot-fallback False | tasks 4"
                  ],
     "call_tail":  [
 
@@ -200,7 +203,7 @@
                       "peer":  "hukeying85-ux/0fuye#arena/7ed6241a-0fuye",
                       "status":  "ran",
                       "ran":  1,
-                      "note":  "14 branch(es) scanned",
+                      "note":  "15 branch(es) scanned",
                       "refs":  [
                                    "arena/7ed6241a-0fuye",
                                    "arena/32cd826e-0fuye",
@@ -210,6 +213,7 @@
                                    "arena/4dd6f102-0fuye",
                                    "arena/4dd6f102-0fuye-jobs",
                                    "arena/5308c7fc-0fuye",
+                                   "arena/696fc06f-0fuye-jobs",
                                    "arena/6d1134b9-0fuye",
                                    "arena/7a7d9004-0fuye",
                                    "arena/7a7d9004-0fuye-jobs",
@@ -221,13 +225,20 @@
               ],
     "processed":  [
                       {
-                          "id":  "20261205T092411-af71",
-                          "kind":  "deskfix",
-                          "status":  "fail",
-                          "summary":  "panel DOWN | boot task trigger 1 | launched False | self-heal broken | branch arena/4dd6f102-0fuye"
+                          "id":  "20261207T003346-b1c5",
+                          "kind":  "deskdiag",
+                          "status":  "drift",
+                          "summary":  "desk C:\\0apps\\ArenaDesk | drift 5 | served boot-fallback False | tasks 4"
                       }
                   ],
     "recent":  [
+                   {
+                       "id":  "20261207T003346-b1c5",
+                       "kind":  "deskdiag",
+                       "status":  "drift",
+                       "summary":  "desk C:\\0apps\\ArenaDesk | drift 5 | served boot-fallback False | tasks 4",
+                       "finished_at":  "2026-12-07T09:07:08+08:00"
+                   },
                    {
                        "id":  "20261205T092411-af71",
                        "kind":  "deskfix",
@@ -360,13 +371,6 @@
                        "status":  "ok",
                        "summary":  "comfy embed -\u003e ok: embed: scene-01-seed6201.png, 0..469248 of 469248 bytes",
                        "finished_at":  "2026-12-05T11:17:58+08:00"
-                   },
-                   {
-                       "id":  "20261205T031239-e9c9",
-                       "kind":  "comfy",
-                       "status":  "ok",
-                       "summary":  "comfy embed -\u003e ok: embed: scene-01-seed6101.png, 0..137528 of 137528 bytes",
-                       "finished_at":  "2026-12-05T11:16:08+08:00"
                    }
                ]
 }
