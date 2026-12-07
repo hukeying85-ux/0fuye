@@ -1,12 +1,12 @@
 {
     "schema":  "cgmd.heartbeat.v1",
-    "at":  "2026-12-07T12:43:23+08:00",
+    "at":  "2026-12-07T14:45:22+08:00",
     "host":  "DESKTOP-IEUDGS5",
     "branch":  "arena/4dd6f102-0fuye",
-    "head":  "bbe81dca",
+    "head":  "36759783d",
     "state":  "idle",
     "task_id":  "idle",
     "interval_s":  60,
-    "poll_count":  67,
+    "poll_count":  68,
     "launcher":  "wscript -\u003e CGMDHub.exe (winexe) -\u003e powershell hidden"
 }
