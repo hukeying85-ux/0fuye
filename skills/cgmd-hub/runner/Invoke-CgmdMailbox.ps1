@@ -342,8 +342,9 @@ function Get-PeerRefs {
         # simply not listed, instead of poisoning the fetch below.
         $patterns = @('refs/heads/arena/*')
         if ($configured) { $patterns += ('refs/heads/' + $configured) }
-        $heads = Invoke-Git -Directory $RepoPath -GitArgs ((@('-c', 'credential.helper=', 'ls-remote',
-            '--heads', $Peer.Url)) + $patterns)
+        $heads = Invoke-Git -Directory $RepoPath -GitArgs ((@('-c', 'credential.helper=',
+            '-c', 'http.lowSpeedLimit=1024', '-c', 'http.lowSpeedTime=30',
+            'ls-remote', '--heads', $Peer.Url)) + $patterns)
         if ($heads.Code -eq 0) {
             $seen = $true
             if ($heads.Output) {
@@ -468,8 +469,27 @@ function Invoke-PeerCycle {
     if (-not (Test-Path -LiteralPath $outboxDir)) {
         New-Item -ItemType Directory -Path $outboxDir -Force | Out-Null
     }
+    # A peer on a bad link must never be able to eat the whole poll cycle (that
+    # is exactly how the desk went silent for 95 minutes on 2026-12-07).  Peers
+    # are visited least-recently-scanned first and the scan stops when the
+    # budget is spent; whoever is left over is simply first in line next poll.
+    $rotationPath = Join-Path $script:StateDir 'peer-rotation.json'
+    $rotation = Read-JsonFile -Path $rotationPath
+    $seenAt = @{}
+    if ($null -ne $rotation) {
+        foreach ($prop in $rotation.PSObject.Properties) { $seenAt[$prop.Name] = [string]$prop.Value }
+    }
+    $stableIndex = @{}
+    for ($i = 0; $i -lt $peers.Count; $i++) { $stableIndex[[string]$peers[$i].Label] = ($i + 1) }
+    $ordered = @($peers | Sort-Object -Property @{ Expression = {
+        $key = [string]$_.Label
+        if ($seenAt.ContainsKey($key)) { $seenAt[$key] } else { '' }
+    } })
+    # 0 or less disables the budget (old behaviour, one very patient pass).
+    $budgetSeconds = [int](Get-Property $script:Config 'peer_cycle_seconds' 120)
+    $clock = [Diagnostics.Stopwatch]::StartNew()
     $index = 0
-    foreach ($peer in $peers) {
+    foreach ($peer in $ordered) {
         $index++
         $label = [string]$peer.Label
         $entry = [ordered]@{ peer = $label; status = 'skipped'; ran = 0; note = ''; refs = @() }
@@ -478,9 +498,20 @@ function Invoke-PeerCycle {
             $script:PeerInfo += $entry
             continue
         }
+        if ($budgetSeconds -gt 0 -and $clock.Elapsed.TotalSeconds -ge $budgetSeconds) {
+            $entry.status = 'deferred'
+            $entry.note = ('cycle budget of {0} s spent, first in line next poll' -f $budgetSeconds)
+            $script:PeerInfo += $entry
+            continue
+        }
+        $seenAt[$label] = (Get-Date).ToUniversalTime().ToString('o')
         $refs = @(Get-PeerRefs -Peer $peer)
         $entry['refs'] = @($refs)
-        $tracking = ('refs/remotes/peer-{0}' -f $index)
+        # Stable per peer: rotation must not move a peer onto another tracking
+        # ref, or every cycle would refetch what the last one already had.
+        $slot = [int]$stableIndex[$label]
+        if ($slot -le 0) { $slot = $index }
+        $tracking = ('refs/remotes/peer-{0}' -f $slot)
         $fetch = Fetch-PeerRef -Url $peer.Url -Wanted $refs -Tracking $tracking
         if ($fetch.Code -ne 0) {
             $entry.status = 'unreachable'
@@ -529,6 +560,11 @@ function Invoke-PeerCycle {
         }
         $script:PeerInfo += $entry
     }
+    try {
+        $dict = [ordered]@{}
+        foreach ($key in $seenAt.Keys) { $dict[$key] = $seenAt[$key] }
+        Write-JsonFile -Path $rotationPath -Data $dict
+    } catch { }
     return @($script:PeerAnswers)
 }
 
