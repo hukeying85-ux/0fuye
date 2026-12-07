@@ -1,6 +1,6 @@
 {
     "schema":  "cgmd.mailbox.worker.v1",
-    "generated_at":  "2026-12-07T18:31:03+08:00",
+    "generated_at":  "2026-12-07T18:34:57+08:00",
     "host":  "DESKTOP-IEUDGS5",
     "ref":  "hub/mailbox",
     "state":  "ran",
@@ -169,10 +169,6 @@
                      "selftest-20261203T132355":  1
                  },
     "log_tail":  [
-                     "2026-12-07 17:20:16 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-07 17:22:29 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-07 17:24:17 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-07 17:25:17 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-07 17:26:16 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-07 17:28:29 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-07 17:30:16 [INFO] mailbox: 0 queued, running at most 1",
@@ -228,7 +224,11 @@
                      "2026-12-07 18:28:16 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-07 18:29:15 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-07 18:30:16 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-07 18:30:42 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261207T103019-97a2 (unknown) -\u003e error: peer request JSON could not be parsed"
+                     "2026-12-07 18:30:42 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261207T103019-97a2 (unknown) -\u003e error: peer request JSON could not be parsed",
+                     "2026-12-07 18:32:35 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-07 18:33:05 [INFO] job kind=deskfix",
+                     "2026-12-07 18:33:31 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261207T103108-cd8e (deskfix) -\u003e ok: panel up | boot task trigger 1 | launched True | self-heal repaired | branch arena/4dd6f102-0fuye",
+                     "2026-12-07 18:34:16 [INFO] mailbox: 0 queued, running at most 1"
                  ],
     "call_tail":  [
 
@@ -286,8 +286,8 @@
                   },
                   {
                       "peer":  "hukeying85-ux/0fuye#arena/7ed6241a-0fuye",
-                      "status":  "ran",
-                      "ran":  1,
+                      "status":  "empty",
+                      "ran":  0,
                       "note":  "16 branch(es) scanned",
                       "refs":  [
                                    "arena/32cd826e-0fuye",
@@ -369,14 +369,16 @@
                   }
               ],
     "processed":  [
-                      {
-                          "id":  "20261207T103019-97a2",
-                          "kind":  "unknown",
-                          "status":  "error",
-                          "summary":  "peer request JSON could not be parsed"
-                      }
+
                   ],
     "recent":  [
+                   {
+                       "id":  "20261207T103108-cd8e",
+                       "kind":  "deskfix",
+                       "status":  "ok",
+                       "summary":  "panel up | boot task trigger 1 | launched True | self-heal repaired | branch arena/4dd6f102-0fuye",
+                       "finished_at":  "2026-12-07T18:33:31+08:00"
+                   },
                    {
                        "id":  "20261207T103019-97a2",
                        "kind":  "unknown",
@@ -509,13 +511,6 @@
                        "status":  "fail",
                        "summary":  "panel DOWN | boot task trigger 1 | launched False | self-heal broken | branch arena/4dd6f102-0fuye",
                        "finished_at":  "2026-12-05T12:25:24+08:00"
-                   },
-                   {
-                       "id":  "20261205T041701-b95e",
-                       "kind":  "comic",
-                       "status":  "ok",
-                       "summary":  "comic auto -\u003e ok: models-survey exit 0; comic-deploy exit 0; models-install exit 0; models-verify exit 0",
-                       "finished_at":  "2026-12-05T12:17:54+08:00"
                    }
                ]
 }
