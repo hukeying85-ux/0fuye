@@ -1,0 +1,21 @@
+{
+    "schema":  "cgmd.mailbox.result.v1",
+    "id":  "20261207T011226-ef9f",
+    "kind":  "sync",
+    "status":  "ok",
+    "summary":  "sync exit 6 | panel restarted",
+    "detail":  {
+                   "exit_code":  6,
+                   "panel_restarted":  true
+               },
+    "logs_tail":  [
+                      "CGMD_EXIT_CODE=6 "
+                  ],
+    "note":  "redeploy Arena Desk after reboot, fix drift + panel DOWN",
+    "requested_by":  "user",
+    "peer":  "hukeying85-ux/0fuye#arena/7ed6241a-0fuye",
+    "worker":  "DESKTOP-IEUDGS5",
+    "started_at":  "2026-12-07T09:14:21+08:00",
+    "finished_at":  "2026-12-07T09:15:39+08:00",
+    "seconds":  77.1
+}
