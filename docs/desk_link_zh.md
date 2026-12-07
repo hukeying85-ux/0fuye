@@ -45,6 +45,28 @@ python3 tools/desk.py run <kind> --json '{...}' --timeout 1800   # 派真正的�
   任务是 Interactive 类型，停在登录界面时不跑——所以这台机器需要**自动登录 + 不关机**。
 - 面板 `:18765` 只是本机看的，沙箱连不上是正常的，不影响 git 邮箱通道。
 
+## 开机了但一条 `ping` 都没回：先查"在不在轮询"
+
+2026-12-07 的事实：机器被开机，`doctor` 仍显示 `alive false`、心跳停在 46 小时前、分支头一动没动。
+原因不在网络，也不在 GitHub —— 轮询计划任务 `CGMD-Hub-Poll` 是 **logon type = Interactive**：
+它只在**有人登录桌面之后**才启动。停在登录界面（或显示器花屏、根本登不进去）时，机器开着也不会轮询。
+
+判断顺序（由便宜到贵）：
+
+1. `python3 tools/desk.py doctor` —— `heartbeat_age_minutes` 是不是还在涨、`desk_head` 是不是没动。
+2. 看桌面那台：任务计划里 `CGMD-Hub-Poll` 的"上次运行时间"是不是空的 / 状态"就绪"但从未跑过。
+3. 若确实是"没登录"：在机器上跑一次下面这条，把轮询改成 **S4U + 开机触发**，从此开机就轮询，不需要有人登录：
+
+```powershell
+cd C:\cgmd\0fuye
+git fetch origin arena/4dd6f102-0fuye -q
+git stash -u -q; git reset --hard FETCH_HEAD
+powershell -NoProfile -ExecutionPolicy Bypass -File .\skills\cgmd-hub\runner\Register-CgmdHubTask.ps1 -RunWithoutLogon -SkipFirstRun
+```
+
+`-RunWithoutLogon` 只换这台机器的计划任务，默认行为（Interactive）不变；代价是 S4U 任务看不到
+用户登录会话里的凭据管理器和映射盘，git 若靠凭据管理器取 token，要先确认 `C:\cgmd\0fuye` 的 remote 能免交互推（常用做法：token 写在 remote URL 或 credential store 文件里）。
+
 ## 证据链（排查时看这些，不用猜）
 
 | 看什么 | 在哪 | 说明 |
