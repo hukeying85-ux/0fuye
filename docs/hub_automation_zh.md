@@ -298,7 +298,9 @@ python3 -m core.hub_mailbox caps
 26 个分支实测 **390 KB / 1 s**；分支清单另按 `peer_refresh_minutes`（默认 5）缓存，
 免得 8 个 `ls-remote` 吃掉 60 s 轮询；本分支自己的回执在扫对端**之前**就推送，
 再大的对端仓库也拖不慢本分支的回执。同一次事故的教训：`git fetch` 一定要带
-`http.lowSpeedTime` 兜底，否则慢链路上会无限期挂着。
+`http.lowSpeedTime` 兜底，否则慢链路上会无限期挂着。第二轮修复给整轮
+扫描加了 `peer_cycle_seconds`（默认 120）预算：最久没扫的仓库先扫，预算
+用完剩下的记 `deferred` 排到下一轮 —— 一个坏对端再也不能让台式机静默 95 分钟。
 
 **实测（2026-10-29 16:2x–16:3x，真机）：**
 

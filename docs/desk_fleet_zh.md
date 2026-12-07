@@ -86,7 +86,9 @@
 | `inbox/*.json` 用到时懒加载单个 blob | 只下载真正要看的那几 KB |
 | 分支清单按 `peer_refresh_minutes`（默认 5）缓存 | 8 个 `ls-remote` 不再吃掉 60 s 轮询 |
 | 本分支回执在扫对端**之前**先推送 | 对端再大也拖不慢本分支的回执 |
-| `-c http.lowSpeedTime=30` | 慢链路直接超时失败，而不是挂死整个周期 |
+| `-c http.lowSpeedTime=30`（`fetch` 与 `ls-remote` 都带） | 慢链路直接超时失败，而不是挂死整个周期 |
+| `peer_cycle_seconds`（默认 120）整轮预算 + 轮转 | 最久没扫的仓库先扫，预算用完剩下的记为 `deferred` 排到下一轮 |
+| tracking ref 用配置里的稳定序号 | 轮转不会把对端换到另一个 ref 上重复下载 |
 
 ## 五、其他仓库怎么"用起来"
 
