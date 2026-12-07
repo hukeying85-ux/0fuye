@@ -1,0 +1,141 @@
+{
+    "schema":  "cgmd.mailbox.result.v1",
+    "id":  "20261206T192150-35ac",
+    "kind":  "deskfix",
+    "status":  "ok",
+    "summary":  "panel up | boot task trigger 1 | launched True | self-heal healthy | branch arena/4dd6f102-0fuye",
+    "detail":  {
+                   "desk_root":  "C:\\0apps\\ArenaDesk",
+                   "panel_up":  true,
+                   "launched":  true,
+                   "panel_attempts":  [
+                                          null
+                                      ],
+                   "selfheal":  {
+                                    "schema":  "cgmd.desk.selfheal.state.v1",
+                                    "generated_at":  "2026-12-07T09:25:40+08:00",
+                                    "host":  "DESKTOP-IEUDGS5",
+                                    "branch":  "arena/4dd6f102-0fuye",
+                                    "trigger":  "scheduled",
+                                    "status":  "healthy",
+                                    "repaired":  [
+
+                                                 ],
+                                    "checks":  [
+                                                   {
+                                                       "name":  "poll-task",
+                                                       "status":  "ok",
+                                                       "detail":  "Ready, last run 0.2 min ago (result 0)",
+                                                       "seconds":  2.29
+                                                   },
+                                                   {
+                                                       "name":  "watchdog-task",
+                                                       "status":  "ok",
+                                                       "detail":  "present, state Ready",
+                                                       "seconds":  0.89
+                                                   },
+                                                   {
+                                                       "name":  "poll-lock",
+                                                       "status":  "ok",
+                                                       "detail":  "holder pid 0 alive=False, age 1.5 min",
+                                                       "seconds":  0.01
+                                                   },
+                                                   {
+                                                       "name":  "mailbox",
+                                                       "status":  "ok",
+                                                       "detail":  "worker state ran, queued 0",
+                                                       "seconds":  0.01
+                                                   },
+                                                   {
+                                                       "name":  "power",
+                                                       "status":  "ok",
+                                                       "detail":  "checked 57 min ago, AC sleep stays off",
+                                                       "seconds":  0.06
+                                                   },
+                                                   {
+                                                       "name":  "panel",
+                                                       "status":  "ok",
+                                                       "detail":  "127.0.0.1:18765 answering",
+                                                       "seconds":  3.7
+                                                   }
+                                               ],
+                                    "seconds":  7.5
+                                },
+                   "peer_repos":  [
+                                      "hukeying85-ux/JevHarness",
+                                      "hukeying85-ux/0fuye#arena/7ed6241a-0fuye"
+                                  ],
+                   "branch":  "arena/4dd6f102-0fuye",
+                   "tasks":  [
+                                 {
+                                     "name":  "arena-desk-boot-demo",
+                                     "exists":  true,
+                                     "state":  "Running",
+                                     "last_result":  "2147946720",
+                                     "last_run":  "2026-12-07 09:25:25",
+                                     "triggers":  [
+                                                      "MSFT_TaskLogonTrigger"
+                                                  ],
+                                     "actions":  [
+                                                     "C:\\0apps\\ArenaDesk\\ArenaDesk.exe --boot"
+                                                 ]
+                                 },
+                                 {
+                                     "name":  "arena-desk-open",
+                                     "exists":  true,
+                                     "state":  "Disabled",
+                                     "last_result":  "4294967295",
+                                     "last_run":  "2026-10-29 11:23:23",
+                                     "triggers":  [
+                                                      "MSFT_TaskLogonTrigger"
+                                                  ],
+                                     "actions":  [
+                                                     "C:\\0apps\\ArenaDesk\\ArenaDesk.exe"
+                                                 ]
+                                 },
+                                 {
+                                     "name":  "arena-desk-open-manual",
+                                     "exists":  true,
+                                     "state":  "Ready",
+                                     "last_result":  "267011",
+                                     "last_run":  "",
+                                     "triggers":  [
+                                                      "?"
+                                                  ],
+                                     "actions":  [
+                                                     "C:\\0apps\\ArenaDesk\\ArenaDesk.exe"
+                                                 ]
+                                 },
+                                 {
+                                     "name":  "arena-desk-panel",
+                                     "exists":  true,
+                                     "state":  "Running",
+                                     "last_result":  "267009",
+                                     "last_run":  "2026-12-07 09:14:14",
+                                     "triggers":  [
+                                                      "MSFT_TaskLogonTrigger"
+                                                  ],
+                                     "actions":  [
+                                                     "C:\\Users\\BNI\\AppData\\Local\\Programs\\Python\\Python312\\pythonw.exe \"C:\\0apps\\ArenaDesk\\server.py\""
+                                                 ]
+                                 }
+                             ],
+                   "notes":  [
+                                 "arena-desk-boot-demo re-registered WITH an AtLogOn trigger",
+                                 "arena-desk-open disabled at logon (the animation task opens the window instead)",
+                                 "arena-desk-open-manual registered (no trigger, for \"skip the animation\")",
+                                 "self-heal pass exit 0 -\u003e healthy (repaired: )",
+                                 "arena-desk-boot-demo started now"
+                             ]
+               },
+    "logs_tail":  [
+
+                  ],
+    "note":  "re-arm from hukeying85-ux/0fuye@544e475",
+    "requested_by":  "runner",
+    "peer":  "hukeying85-ux/0fuye#arena/7ed6241a-0fuye",
+    "worker":  "DESKTOP-IEUDGS5",
+    "started_at":  "2026-12-07T09:25:24+08:00",
+    "finished_at":  "2026-12-07T09:25:52+08:00",
+    "seconds":  27.15
+}
