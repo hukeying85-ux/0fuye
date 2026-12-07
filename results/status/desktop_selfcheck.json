@@ -1,6 +1,6 @@
 {
     "schema":  "cgmd.selfcheck.v1",
-    "checked_at":  "2026-12-07T09:15:27+08:00",
+    "checked_at":  "2026-12-07T09:18:02+08:00",
     "overall":  "warn",
     "exit_code":  6,
     "config":  "C:\\cgmd\\0fuye\\skills\\cgmd-hub\\config\\cgmd_hub.local.json",
@@ -37,7 +37,7 @@
                     "passed":  15,
                     "warnings":  3,
                     "failed":  0,
-                    "seconds":  31.9
+                    "seconds":  31.7
                 },
     "checks":  [
                    {
@@ -45,35 +45,35 @@
                        "title":  "repository clone",
                        "status":  "pass",
                        "detail":  "C:\\cgmd\\0fuye",
-                       "seconds":  0.04
+                       "seconds":  0.09
                    },
                    {
                        "id":  "origin",
                        "title":  "origin lock",
                        "status":  "pass",
                        "detail":  "https://github.com/hukeying85-ux/0fuye.git",
-                       "seconds":  0.05
+                       "seconds":  0.13
                    },
                    {
                        "id":  "branch",
                        "title":  "branch synchronisation",
                        "status":  "pass",
-                       "detail":  "arena/4dd6f102-0fuye @ e40b8671 (ahead 0, behind 0)",
-                       "seconds":  1.91
+                       "detail":  "arena/4dd6f102-0fuye @ 950be1b6 (ahead 0, behind 0)",
+                       "seconds":  2.16
                    },
                    {
                        "id":  "creds",
                        "title":  "git credentials",
                        "status":  "pass",
                        "detail":  "hukeying85-ux / store --file=C:/cgmd/0fuye/skills/cgmd-hub/state/git-credentials",
-                       "seconds":  0.09
+                       "seconds":  0.1
                    },
                    {
                        "id":  "wsl",
                        "title":  "WSL2 distro",
                        "status":  "pass",
                        "detail":  "Ubuntu-18.04 | Ubuntu 18.04.6 LTS | 48 cores | 31.2 GB RAM",
-                       "seconds":  20.89
+                       "seconds":  21
                    },
                    {
                        "id":  "gpu",
@@ -156,7 +156,7 @@
                        "id":  "task",
                        "title":  "poll task",
                        "status":  "pass",
-                       "detail":  "CGMD-Hub-Poll | state Ready | last run 12/07/2026 09:15:15 | result 0",
+                       "detail":  "CGMD-Hub-Poll | state Ready | last run 12/07/2026 09:17:17 | result 0",
                        "seconds":  0
                    },
                    {
@@ -164,7 +164,7 @@
                        "title":  "phone beacon",
                        "status":  "pass",
                        "detail":  "POST https://ntfy.sh/arena-beacon-95bc796a66",
-                       "seconds":  2.57
+                       "seconds":  2.43
                    }
                ]
 }
