@@ -241,18 +241,23 @@ function Get-PeerRepos {
     foreach ($item in @($value)) {
         $text = [string]$item
         if (-not $text) { continue }
-        $ref = $Ref
+        # Not $ref: PowerShell variable names are case-insensitive, so a local
+        # named $ref *is* the script's $Ref and the value leaked from one peer
+        # entry into the next.  On 2026-12-07 every peer after
+        # "0fuye#arena/7ed6241a-0fuye" inherited that ref and the whole scan died
+        # with "couldn't find remote ref refs/heads/arena/7ed6241a-0fuye".
+        $peerRef = [string]$Ref
         $base = $text
         if ($text.Contains('#')) {
             $parts = $text.Split('#')
             $base = $parts[0]
-            if ($parts.Count -gt 1 -and $parts[1]) { $ref = $parts[1] }
+            if ($parts.Count -gt 1 -and $parts[1]) { $peerRef = [string]$parts[1] }
         }
         $url = $base
         if ($base -notmatch '^[a-zA-Z][a-zA-Z0-9+.-]*://' -and $base -match '^[^/]+/[^/]+$') {
             $url = 'https://github.com/' + $base + '.git'
         }
-        $out += [pscustomobject]@{ Label = $text; Url = $url; Ref = $ref }
+        $out += [pscustomobject]@{ Label = $text; Url = $url; Ref = $peerRef }
     }
     return $out
 }
@@ -308,7 +313,6 @@ function Get-PeerRefs {
     param($Peer)
     $refs = @()
     $configured = [string]$Peer.Ref
-    if ($configured) { $refs += $configured }
     $cachePath = Join-Path $script:StateDir 'peer-refs.json'
     $cache = Read-JsonFile -Path $cachePath
     $cached = $null
@@ -334,8 +338,12 @@ function Get-PeerRefs {
     $found = @()
     $seen = $false
     try {
-        $heads = Invoke-Git -Directory $RepoPath -GitArgs @('-c', 'credential.helper=', 'ls-remote',
-            '--heads', $Peer.Url, 'refs/heads/arena/*')
+        # One call for both patterns; a configured ref that no longer exists is
+        # simply not listed, instead of poisoning the fetch below.
+        $patterns = @('refs/heads/arena/*')
+        if ($configured) { $patterns += ('refs/heads/' + $configured) }
+        $heads = Invoke-Git -Directory $RepoPath -GitArgs ((@('-c', 'credential.helper=', 'ls-remote',
+            '--heads', $Peer.Url)) + $patterns)
         if ($heads.Code -eq 0) {
             $seen = $true
             if ($heads.Output) {
