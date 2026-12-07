@@ -1,6 +1,6 @@
 {
     "schema":  "cgmd.mailbox.worker.v1",
-    "generated_at":  "2026-12-07T16:45:24+08:00",
+    "generated_at":  "2026-12-07T18:31:03+08:00",
     "host":  "DESKTOP-IEUDGS5",
     "ref":  "hub/mailbox",
     "state":  "ran",
@@ -169,66 +169,66 @@
                      "selftest-20261203T132355":  1
                  },
     "log_tail":  [
-                     "所在位置 C:\\cgmd\\0fuye\\skills\\cgmd-hub\\runner\\Invoke-CgmdMailbox.ps1:1 | arena/a323fe7e-leanrea: git.exe : error: RPC failed; curl 56 schannel: server closed abruptly (missing close_notify)",
-                     "所在位置 C:\\cgmd\\0fuye\\skills\\cgmd-hub\\runner\\Invoke-CgmdMailbox.ps1:1 | arena/ab98b92a-leanrea: git.exe : error: RPC failed; curl 56 schannel: server closed abruptly (missing close_notify)",
-                     "所在位置 C:\\cgmd\\0fuye\\skills\\cgmd-hub\\runner\\Invoke-CgmdMailbox.ps1:1",
-                     "2026-12-07 13:04:27 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-07 13:08:43 [WARN] peer hukeying85-ux/leanrea unreachable: arena/7ed6241a-0fuye: branch not published yet | arena/065d5f74-leanrea: git.exe : error: RPC failed; curl 56 schannel: server closed abruptly (missing close_notify)",
-                     "所在位置 C:\\cgmd\\0fuye\\skills\\cgmd-hub\\runner\\Invoke-CgmdMailbox.ps1:1 | arena/090752b9-leanrea: git.exe : error: RPC failed; curl 56 schannel: server closed abruptly (missing close_notify)",
-                     "所在位置 C:\\cgmd\\0fuye\\skills\\cgmd-hub\\runner\\Invoke-CgmdMailbox.ps1:1 | arena/3ebcddc4-leanrea: git.exe : error: RPC failed; curl 56 schannel: server closed abruptly (missing close_notify)",
-                     "所在位置 C:\\cgmd\\0fuye\\skills\\cgmd-hub\\runner\\Invoke-CgmdMailbox.ps1:1 | arena/7779dfa9-leanrea: git.exe : error: RPC failed; curl 56 schannel: server closed abruptly (missing close_notify)",
-                     "所在位置 C:\\cgmd\\0fuye\\skills\\cgmd-hub\\runner\\Invoke-CgmdMailbox.ps1:1 | arena/a323fe7e-leanrea: git.exe : error: RPC failed; curl 56 schannel: server closed abruptly (missing close_notify)",
-                     "所在位置 C:\\cgmd\\0fuye\\skills\\cgmd-hub\\runner\\Invoke-CgmdMailbox.ps1:1 | arena/ab98b92a-leanrea: git.exe : error: RPC failed; curl 56 schannel: server closed abruptly (missing close_notify)",
-                     "所在位置 C:\\cgmd\\0fuye\\skills\\cgmd-hub\\runner\\Invoke-CgmdMailbox.ps1:1",
-                     "2026-12-07 13:10:28 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-07 14:46:29 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-07 14:52:22 [WARN] peer hukeying85-ux/leanrea unreachable: arena/7ed6241a-0fuye: branch not published yet | arena/065d5f74-leanrea: git.exe : error: RPC failed; curl 56 schannel: server closed abruptly (missing close_notify)",
-                     "所在位置 C:\\cgmd\\0fuye\\skills\\cgmd-hub\\runner\\Invoke-CgmdMailbox.ps1:1 | arena/090752b9-leanrea: git.exe : error: RPC failed; curl 56 schannel: server closed abruptly (missing close_notify)",
-                     "所在位置 C:\\cgmd\\0fuye\\skills\\cgmd-hub\\runner\\Invoke-CgmdMailbox.ps1:1 | arena/3ebcddc4-leanrea: git.exe : error: RPC failed; curl 56 schannel: server closed abruptly (missing close_notify)",
-                     "所在位置 C:\\cgmd\\0fuye\\skills\\cgmd-hub\\runner\\Invoke-CgmdMailbox.ps1:1 | arena/7779dfa9-leanrea: git.exe : error: RPC failed; curl 56 schannel: server closed abruptly (missing close_notify)",
-                     "所在位置 C:\\cgmd\\0fuye\\skills\\cgmd-hub\\runner\\Invoke-CgmdMailbox.ps1:1 | arena/a323fe7e-leanrea: git.exe : error: RPC failed; curl 56 schannel: server closed abruptly (missing close_notify)",
-                     "所在位置 C:\\cgmd\\0fuye\\skills\\cgmd-hub\\runner\\Invoke-CgmdMailbox.ps1:1 | arena/ab98b92a-leanrea: git.exe : error: RPC failed; curl 56 schannel: server closed abruptly (missing close_notify)",
-                     "所在位置 C:\\cgmd\\0fuye\\skills\\cgmd-hub\\runner\\Invoke-CgmdMailbox.ps1:1",
-                     "2026-12-07 14:54:30 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-07 14:55:46 [WARN] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye unreachable: arena/47e29393-0fuye: git.exe : fatal: unable to access \u0027https://github.com/hukeying85-ux/0fuye.git/\u0027: Empty reply from server",
-                     "所在位置 C:\\cgmd\\0fuye\\skills\\cgmd-hub\\runner\\Invoke-CgmdM",
-                     "2026-12-07 14:59:43 [WARN] peer hukeying85-ux/leanrea unreachable: arena/7ed6241a-0fuye: branch not published yet | arena/065d5f74-leanrea: git.exe : error: RPC failed; curl 56 schannel: server closed abruptly (missing close_notify)",
-                     "所在位置 C:\\cgmd\\0fuye\\skills\\cgmd-hub\\runner\\Invoke-CgmdMailbox.ps1:1 | arena/090752b9-leanrea: git.exe : error: RPC failed; curl 56 schannel: server closed abruptly (missing close_notify)",
-                     "所在位置 C:\\cgmd\\0fuye\\skills\\cgmd-hub\\runner\\Invoke-CgmdMailbox.ps1:1 | arena/3ebcddc4-leanrea: git.exe : error: RPC failed; curl 56 schannel: server closed abruptly (missing close_notify)",
-                     "所在位置 C:\\cgmd\\0fuye\\skills\\cgmd-hub\\runner\\Invoke-CgmdMailbox.ps1:1 | arena/7779dfa9-leanrea: git.exe : error: RPC failed; curl 56 schannel: server closed abruptly (missing close_notify)",
-                     "所在位置 C:\\cgmd\\0fuye\\skills\\cgmd-hub\\runner\\Invoke-CgmdMailbox.ps1:1 | arena/a323fe7e-leanrea: git.exe : error: RPC failed; curl 56 schannel: server closed abruptly (missing close_notify)",
-                     "所在位置 C:\\cgmd\\0fuye\\skills\\cgmd-hub\\runner\\Invoke-CgmdMailbox.ps1:1 | arena/ab98b92a-leanrea: git.exe : error: RPC failed; curl 56 schannel: server closed abruptly (missing close_notify)",
-                     "所在位置 C:\\cgmd\\0fuye\\skills\\cgmd-hub\\runner\\Invoke-CgmdMailbox.ps1:1",
-                     "2026-12-07 15:01:27 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-07 15:06:35 [WARN] peer hukeying85-ux/leanrea unreachable: arena/7ed6241a-0fuye: branch not published yet | arena/065d5f74-leanrea: git.exe : error: RPC failed; curl 56 schannel: server closed abruptly (missing close_notify)",
-                     "所在位置 C:\\cgmd\\0fuye\\skills\\cgmd-hub\\runner\\Invoke-CgmdMailbox.ps1:1 | arena/090752b9-leanrea: git.exe : error: RPC failed; curl 56 schannel: server closed abruptly (missing close_notify)",
-                     "所在位置 C:\\cgmd\\0fuye\\skills\\cgmd-hub\\runner\\Invoke-CgmdMailbox.ps1:1 | arena/3ebcddc4-leanrea: git.exe : error: RPC failed; curl 56 schannel: server closed abruptly (missing close_notify)",
-                     "所在位置 C:\\cgmd\\0fuye\\skills\\cgmd-hub\\runner\\Invoke-CgmdMailbox.ps1:1 | arena/7779dfa9-leanrea: git.exe : error: RPC failed; curl 56 schannel: server closed abruptly (missing close_notify)",
-                     "所在位置 C:\\cgmd\\0fuye\\skills\\cgmd-hub\\runner\\Invoke-CgmdMailbox.ps1:1 | arena/a323fe7e-leanrea: git.exe : error: RPC failed; curl 56 schannel: server closed abruptly (missing close_notify)",
-                     "所在位置 C:\\cgmd\\0fuye\\skills\\cgmd-hub\\runner\\Invoke-CgmdMailbox.ps1:1 | arena/ab98b92a-leanrea: git.exe : error: RPC failed; curl 56 schannel: server closed abruptly (missing close_notify)",
-                     "所在位置 C:\\cgmd\\0fuye\\skills\\cgmd-hub\\runner\\Invoke-CgmdMailbox.ps1:1",
-                     "2026-12-07 15:08:26 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-07 16:44:31 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-07 16:44:45 [INFO] job kind=deskdiag",
-                     "2026-12-07 16:44:49 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/696fc06f-0fuye-jobs] job 20261207T074724-c679 (deskdiag) -\u003e ok: desk C:\\0apps\\ArenaDesk | drift 0 | served boot-fallback True | tasks 4",
-                     "2026-12-07 16:44:54 [WARN] peer hukeying85-ux/leanrea unreachable: git.exe : fatal: couldn\u0027t find remote ref refs/heads/arena/7ed6241a-0fuye",
-                     "所在位置 C:\\cgmd\\0fuye\\skills\\cgmd-hub\\runner\\Invoke-CgmdMailbox.ps1:145 字符: 19",
-                     "+       ",
-                     "2026-12-07 16:44:58 [WARN] peer hukeying85-ux/EAgentX unreachable: git.exe : fatal: couldn\u0027t find remote ref refs/heads/arena/7ed6241a-0fuye",
-                     "所在位置 C:\\cgmd\\0fuye\\skills\\cgmd-hub\\runner\\Invoke-CgmdMailbox.ps1:145 字符: 19",
-                     "+       ",
-                     "2026-12-07 16:45:05 [WARN] peer hukeying85-ux/FDE-the-Guidance-Book-of-Forward-Deployed-Engineer unreachable: git.exe : fatal: couldn\u0027t find remote ref refs/heads/arena/7ed6241a-0fuye",
-                     "所在位置 C:\\cgmd\\0fuye\\skills\\cgmd-hub\\runner\\Invoke-CgmdMailbox.ps1:145 字符: 19",
-                     "+       ",
-                     "2026-12-07 16:45:09 [WARN] peer hukeying85-ux/skills unreachable: git.exe : fatal: couldn\u0027t find remote ref refs/heads/arena/7ed6241a-0fuye",
-                     "所在位置 C:\\cgmd\\0fuye\\skills\\cgmd-hub\\runner\\Invoke-CgmdMailbox.ps1:145 字符: 19",
-                     "+       ",
-                     "2026-12-07 16:45:14 [WARN] peer hukeying85-ux/mu unreachable: git.exe : fatal: couldn\u0027t find remote ref refs/heads/arena/7ed6241a-0fuye",
-                     "所在位置 C:\\cgmd\\0fuye\\skills\\cgmd-hub\\runner\\Invoke-CgmdMailbox.ps1:145 字符: 19",
-                     "+       ",
-                     "2026-12-07 16:45:19 [WARN] peer hukeying85-ux/AgentArena unreachable: git.exe : fatal: couldn\u0027t find remote ref refs/heads/arena/7ed6241a-0fuye",
-                     "所在位置 C:\\cgmd\\0fuye\\skills\\cgmd-hub\\runner\\Invoke-CgmdMailbox.ps1:145 字符: 19",
-                     "+       "
+                     "2026-12-07 17:20:16 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-07 17:22:29 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-07 17:24:17 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-07 17:25:17 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-07 17:26:16 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-07 17:28:29 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-07 17:30:16 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-07 17:31:16 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-07 17:32:21 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-07 17:34:28 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-07 17:35:15 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-07 17:36:15 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-07 17:37:15 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-07 17:38:15 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-07 17:39:28 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-07 17:40:15 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-07 17:41:15 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-07 17:42:15 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-07 17:43:16 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-07 17:44:15 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-07 17:45:28 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-07 17:46:15 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-07 17:47:15 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-07 17:48:15 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-07 17:49:15 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-07 17:50:15 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-07 17:51:28 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-07 17:52:15 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-07 17:53:16 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-07 17:54:15 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-07 17:55:15 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-07 17:56:28 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-07 17:58:15 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-07 17:59:16 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-07 18:00:15 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-07 18:01:26 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-07 18:02:20 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-07 18:04:16 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-07 18:05:16 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-07 18:06:15 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-07 18:07:25 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-07 18:09:16 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-07 18:10:15 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-07 18:11:16 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-07 18:12:27 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-07 18:14:17 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-07 18:15:15 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-07 18:16:16 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-07 18:17:28 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-07 18:19:16 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-07 18:20:16 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-07 18:21:17 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-07 18:22:28 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-07 18:24:16 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-07 18:25:16 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-07 18:27:29 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-07 18:28:16 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-07 18:29:15 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-07 18:30:16 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-07 18:30:42 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261207T103019-97a2 (unknown) -\u003e error: peer request JSON could not be parsed"
                  ],
     "call_tail":  [
 
@@ -245,17 +245,43 @@
                    ],
     "peers":  [
                   {
-                      "peer":  "hukeying85-ux/JevHarness",
+                      "peer":  "hukeying85-ux/skills",
                       "status":  "empty",
                       "ran":  0,
-                      "note":  "6 branch(es) scanned",
+                      "note":  "2 branch(es) scanned",
                       "refs":  [
-                                   "hub/mailbox",
-                                   "arena/03860148-jevharness",
-                                   "arena/80c9d20f-jevharness",
-                                   "arena/a68e89ca-jevharness",
-                                   "arena/dbb45ab5-jevharness",
-                                   "arena/f5038599-jevharness"
+                                   "arena/8aa53e4c-skills",
+                                   "arena/d0c000c7-skills"
+                               ]
+                  },
+                  {
+                      "peer":  "hukeying85-ux/FDE-the-Guidance-Book-of-Forward-Deployed-Engineer",
+                      "status":  "empty",
+                      "ran":  0,
+                      "note":  "1 branch(es) scanned",
+                      "refs":  [
+                                   "arena/e6ffa903-fde-the-guidance-book-of-forwa"
+                               ]
+                  },
+                  {
+                      "peer":  "hukeying85-ux/AgentArena",
+                      "status":  "empty",
+                      "ran":  0,
+                      "note":  "4 branch(es) scanned",
+                      "refs":  [
+                                   "arena/01a090f5-agentarena",
+                                   "arena/01a09141-agentarena",
+                                   "arena/01a094c1-agentarena",
+                                   "arena/amp-prediction"
+                               ]
+                  },
+                  {
+                      "peer":  "hukeying85-ux/mu",
+                      "status":  "empty",
+                      "ran":  0,
+                      "note":  "1 branch(es) scanned",
+                      "refs":  [
+                                   "arena/ff671749-mu"
                                ]
                   },
                   {
@@ -264,7 +290,6 @@
                       "ran":  1,
                       "note":  "16 branch(es) scanned",
                       "refs":  [
-                                   "arena/7ed6241a-0fuye",
                                    "arena/32cd826e-0fuye",
                                    "arena/3a8e0140-0fuye",
                                    "arena/41f575b6-0fuye",
@@ -277,18 +302,43 @@
                                    "arena/6d1134b9-0fuye",
                                    "arena/7a7d9004-0fuye",
                                    "arena/7a7d9004-0fuye-jobs",
+                                   "arena/7ed6241a-0fuye",
                                    "arena/88ba3795-0fuye",
                                    "arena/e0596827-0fuye",
                                    "arena/e45a6b66-0fuye"
                                ]
                   },
                   {
-                      "peer":  "hukeying85-ux/leanrea",
-                      "status":  "unreachable",
+                      "peer":  "hukeying85-ux/JevHarness",
+                      "status":  "empty",
                       "ran":  0,
-                      "note":  "git.exe : fatal: couldn\u0027t find remote ref refs/heads/arena/7ed6241a-0fuye\r\n所在位置 C:\\cgmd\\0fuye\\skills\\cgmd-hub\\runner\\Invoke-CgmdMailbox.ps1:145 字符: 19\r\n+       ",
+                      "note":  "6 branch(es) scanned",
                       "refs":  [
-                                   "arena/7ed6241a-0fuye",
+                                   "arena/03860148-jevharness",
+                                   "arena/80c9d20f-jevharness",
+                                   "arena/a68e89ca-jevharness",
+                                   "arena/dbb45ab5-jevharness",
+                                   "arena/f5038599-jevharness",
+                                   "hub/mailbox"
+                               ]
+                  },
+                  {
+                      "peer":  "hukeying85-ux/EAgentX",
+                      "status":  "empty",
+                      "ran":  0,
+                      "note":  "3 branch(es) scanned",
+                      "refs":  [
+                                   "arena/0808b701-eagentx",
+                                   "arena/94e0e2ce-eagentx",
+                                   "arena/d9e40fd0-eagentx"
+                               ]
+                  },
+                  {
+                      "peer":  "hukeying85-ux/leanrea",
+                      "status":  "empty",
+                      "ran":  0,
+                      "note":  "26 branch(es) scanned",
+                      "refs":  [
                                    "arena/05f05bf8-leanrea",
                                    "arena/065d5f74-leanrea",
                                    "arena/06f0f224-leanrea",
@@ -316,73 +366,24 @@
                                    "arena/de28dcec-leanrea",
                                    "arena/ed6c462d-leanrea"
                                ]
-                  },
-                  {
-                      "peer":  "hukeying85-ux/EAgentX",
-                      "status":  "unreachable",
-                      "ran":  0,
-                      "note":  "git.exe : fatal: couldn\u0027t find remote ref refs/heads/arena/7ed6241a-0fuye\r\n所在位置 C:\\cgmd\\0fuye\\skills\\cgmd-hub\\runner\\Invoke-CgmdMailbox.ps1:145 字符: 19\r\n+       ",
-                      "refs":  [
-                                   "arena/7ed6241a-0fuye",
-                                   "arena/0808b701-eagentx",
-                                   "arena/94e0e2ce-eagentx",
-                                   "arena/d9e40fd0-eagentx"
-                               ]
-                  },
-                  {
-                      "peer":  "hukeying85-ux/FDE-the-Guidance-Book-of-Forward-Deployed-Engineer",
-                      "status":  "unreachable",
-                      "ran":  0,
-                      "note":  "git.exe : fatal: couldn\u0027t find remote ref refs/heads/arena/7ed6241a-0fuye\r\n所在位置 C:\\cgmd\\0fuye\\skills\\cgmd-hub\\runner\\Invoke-CgmdMailbox.ps1:145 字符: 19\r\n+       ",
-                      "refs":  [
-                                   "arena/7ed6241a-0fuye",
-                                   "arena/e6ffa903-fde-the-guidance-book-of-forwa"
-                               ]
-                  },
-                  {
-                      "peer":  "hukeying85-ux/skills",
-                      "status":  "unreachable",
-                      "ran":  0,
-                      "note":  "git.exe : fatal: couldn\u0027t find remote ref refs/heads/arena/7ed6241a-0fuye\r\n所在位置 C:\\cgmd\\0fuye\\skills\\cgmd-hub\\runner\\Invoke-CgmdMailbox.ps1:145 字符: 19\r\n+       ",
-                      "refs":  [
-                                   "arena/7ed6241a-0fuye",
-                                   "arena/8aa53e4c-skills",
-                                   "arena/d0c000c7-skills"
-                               ]
-                  },
-                  {
-                      "peer":  "hukeying85-ux/mu",
-                      "status":  "unreachable",
-                      "ran":  0,
-                      "note":  "git.exe : fatal: couldn\u0027t find remote ref refs/heads/arena/7ed6241a-0fuye\r\n所在位置 C:\\cgmd\\0fuye\\skills\\cgmd-hub\\runner\\Invoke-CgmdMailbox.ps1:145 字符: 19\r\n+       ",
-                      "refs":  [
-                                   "arena/7ed6241a-0fuye",
-                                   "arena/ff671749-mu"
-                               ]
-                  },
-                  {
-                      "peer":  "hukeying85-ux/AgentArena",
-                      "status":  "unreachable",
-                      "ran":  0,
-                      "note":  "git.exe : fatal: couldn\u0027t find remote ref refs/heads/arena/7ed6241a-0fuye\r\n所在位置 C:\\cgmd\\0fuye\\skills\\cgmd-hub\\runner\\Invoke-CgmdMailbox.ps1:145 字符: 19\r\n+       ",
-                      "refs":  [
-                                   "arena/7ed6241a-0fuye",
-                                   "arena/01a090f5-agentarena",
-                                   "arena/01a09141-agentarena",
-                                   "arena/01a094c1-agentarena",
-                                   "arena/amp-prediction"
-                               ]
                   }
               ],
     "processed":  [
                       {
-                          "id":  "20261207T074724-c679",
-                          "kind":  "deskdiag",
-                          "status":  "ok",
-                          "summary":  "desk C:\\0apps\\ArenaDesk | drift 0 | served boot-fallback True | tasks 4"
+                          "id":  "20261207T103019-97a2",
+                          "kind":  "unknown",
+                          "status":  "error",
+                          "summary":  "peer request JSON could not be parsed"
                       }
                   ],
     "recent":  [
+                   {
+                       "id":  "20261207T103019-97a2",
+                       "kind":  "unknown",
+                       "status":  "error",
+                       "summary":  "peer request JSON could not be parsed",
+                       "finished_at":  "2026-12-07T18:30:42+08:00"
+                   },
                    {
                        "id":  "20261207T074724-c679",
                        "kind":  "deskdiag",
@@ -515,13 +516,6 @@
                        "status":  "ok",
                        "summary":  "comic auto -\u003e ok: models-survey exit 0; comic-deploy exit 0; models-install exit 0; models-verify exit 0",
                        "finished_at":  "2026-12-05T12:17:54+08:00"
-                   },
-                   {
-                       "id":  "20261205T035013-0f31",
-                       "kind":  "comfy",
-                       "status":  "unsupported",
-                       "summary":  "comfy: unknown action \"ipadapter\" (auto|survey|install|start|restart|image|wallpaper|embed|video4k|scene)",
-                       "finished_at":  "2026-12-05T11:53:55+08:00"
                    }
                ]
 }
