@@ -1,6 +1,6 @@
 {
     "schema":  "cgmd.mailbox.worker.v1",
-    "generated_at":  "2026-12-07T09:18:08+08:00",
+    "generated_at":  "2026-12-07T09:20:32+08:00",
     "host":  "DESKTOP-IEUDGS5",
     "ref":  "hub/mailbox",
     "state":  "ran",
@@ -187,7 +187,10 @@
                      "2026-12-07 09:15:39 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/696fc06f-0fuye-jobs] job 20261207T011226-ef9f (sync) -\u003e ok: sync exit 6 | panel restarted",
                      "2026-12-07 09:16:31 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-07 09:17:28 [INFO] job kind=selfcheck",
-                     "2026-12-07 09:18:03 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/696fc06f-0fuye-jobs] job 20261207T011549-227b (selfcheck) -\u003e fail: selfcheck: 15 pass / 3 warn / 0 fail"
+                     "2026-12-07 09:18:03 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/696fc06f-0fuye-jobs] job 20261207T011549-227b (selfcheck) -\u003e fail: selfcheck: 15 pass / 3 warn / 0 fail",
+                     "2026-12-07 09:19:18 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-07 09:20:26 [INFO] job kind=selfcheck",
+                     "2026-12-07 09:20:27 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261206T114944-7eb3 (selfcheck) -\u003e fail: selfcheck: 15 pass / 3 warn / 0 fail"
                  ],
     "call_tail":  [
 
@@ -237,13 +240,20 @@
               ],
     "processed":  [
                       {
-                          "id":  "20261207T011549-227b",
+                          "id":  "20261206T114944-7eb3",
                           "kind":  "selfcheck",
                           "status":  "fail",
                           "summary":  "selfcheck: 15 pass / 3 warn / 0 fail"
                       }
                   ],
     "recent":  [
+                   {
+                       "id":  "20261206T114944-7eb3",
+                       "kind":  "selfcheck",
+                       "status":  "fail",
+                       "summary":  "selfcheck: 15 pass / 3 warn / 0 fail",
+                       "finished_at":  "2026-12-07T09:20:27+08:00"
+                   },
                    {
                        "id":  "20261207T011549-227b",
                        "kind":  "selfcheck",
@@ -376,13 +386,6 @@
                        "status":  "unsupported",
                        "summary":  "shell jobs are disabled; start Invoke-CgmdMailbox.ps1 with -AllowShell",
                        "finished_at":  "2026-12-05T11:29:56+08:00"
-                   },
-                   {
-                       "id":  "20261205T032453-ee00",
-                       "kind":  "comfy",
-                       "status":  "ok",
-                       "summary":  "comfy embed -\u003e ok: embed: scene-01-seed6001.png, 8000000..9050056 of 9050056 bytes",
-                       "finished_at":  "2026-12-05T11:25:59+08:00"
                    }
                ]
 }
