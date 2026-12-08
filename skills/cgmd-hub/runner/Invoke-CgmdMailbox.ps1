@@ -1550,6 +1550,79 @@ function Invoke-JobComfy {
     }
 }
 
+function Invoke-JobDouyin {
+    # Fetching the original photos of a Douyin image post is the first step of
+    # a douyin replication delivery: nothing downstream is honest unless the
+    # bytes on disk are the untouched uploads.  This is deliberately NOT a
+    # shell - the only program it may start is fetch_douyin.py from this
+    # repository, the link must be a plain http(s) URL, and the files land
+    # under results\cgmd\douyin\<stamp> so the normal publish step carries them
+    # back to the branch the caller reads.
+    param($JobArgs)
+    $url = [string](Get-Property $JobArgs 'url' '')
+    if (-not $url) {
+        return [ordered]@{ status = 'unsupported'; summary = 'douyin needs args.url (a v.douyin.com or iesdouyin link)' }
+    }
+    if ($url -notmatch '^https?://[A-Za-z0-9._~:/?#\[\]@!$&''()*+,;=%-]+$') {
+        return [ordered]@{ status = 'unsupported'; summary = 'douyin: url must be a plain http(s) link' }
+    }
+    $engine = ([string](Get-Property $JobArgs 'engine' 'auto')).ToLowerInvariant()
+    if (@('auto', 'http', 'playwright') -notcontains $engine) {
+        return [ordered]@{ status = 'unsupported'; summary = ('douyin: engine must be auto|http|playwright, got ' + $engine) }
+    }
+    $max = [int](Get-Property $JobArgs 'max' 0)
+    $max = [math]::Max(0, [math]::Min(60, $max))
+
+    $scriptFile = Join-Path (Join-Path $RepoPath 'skills\cgmd-hub\scripts') 'fetch_douyin.py'
+    if (-not (Test-Path -LiteralPath $scriptFile)) {
+        return [ordered]@{ status = 'unsupported'; summary = ('douyin: missing ' + $scriptFile) }
+    }
+    $python = Get-ComicPython
+    if (-not $python) {
+        return [ordered]@{ status = 'unsupported'
+                           summary = 'douyin: no native Python >= 3.8 (tried py -3, python, python3)' }
+    }
+
+    $stamp = Get-Date -Format 'yyyyMMdd-HHmmss'
+    $outRoot = Join-Path (Join-Path (Join-Path $RepoPath 'results') 'cgmd\douyin') $stamp
+    if (-not (Test-Path -LiteralPath $outRoot)) { New-Item -ItemType Directory -Path $outRoot -Force | Out-Null }
+    $receiptFile = Join-Path $outRoot 'receipt.json'
+    $logFile = Join-Path $script:StateDir ('douyin-' + $stamp + '.log')
+
+    $quote = '"'
+    $line = $python + ' ' + $quote + $scriptFile + $quote
+    $line += ' --url ' + $quote + $url + $quote
+    $line += ' --outdir ' + $quote + $outRoot + $quote
+    $line += ' --out ' + $quote + $receiptFile + $quote
+    $line += ' --engine ' + $engine + ' --max ' + [string]$max + ' --quiet'
+    $limit = [math]::Min($MaxJobSeconds, [int](Get-Property $JobArgs 'timeout_s' 900))
+    $limit = [math]::Max(120, $limit)
+
+    $watch = [System.Diagnostics.Stopwatch]::StartNew()
+    $code = Invoke-Captured -CommandLine $line -OutFile $logFile -TimeoutSeconds $limit -WorkingDirectory $outRoot
+    $watch.Stop()
+    $receipt = Read-JsonFile -Path $receiptFile
+    $status = $(if ($code -eq 124) { 'timeout' } elseif ($code -eq 0) { 'ok' } else { 'fail' })
+    if ($null -ne $receipt -and -not [bool](Get-Property $receipt 'ok' $false)) { $status = 'fail' }
+    $summary = $(if ($null -ne $receipt) { [string](Get-Property $receipt 'summary' '') } else { '' })
+    if (-not $summary) { $summary = ('douyin fetch exit ' + $code) }
+    return [ordered]@{
+        status    = $status
+        summary   = ('douyin -> ' + $status + ': ' + $summary)
+        detail    = [ordered]@{
+            url       = $url
+            engine    = $engine
+            python    = $python
+            outdir    = $outRoot
+            seconds   = [math]::Round($watch.Elapsed.TotalSeconds, 1)
+            exit_code = $code
+            command   = $line
+            receipt   = $receipt
+        }
+        logs_tail = @(Get-Tail -Path $logFile -Count 40)
+    }
+}
+
 function Invoke-JobPipeline {
     # The whole Martini 3 chain (structure -> martinize2 -> insane -> topology ->
     # EM -> eq -> production -> analysis) executed by the NATIVE Windows python
@@ -2134,6 +2207,7 @@ function Invoke-Job {
         'shell'     { return Invoke-JobShell -JobArgs $jobArgs }
         'pipeline'  { return Invoke-JobPipeline -JobArgs $jobArgs }
         'comic'     { return Invoke-JobComic -JobArgs $jobArgs }
+        'douyin'    { return Invoke-JobDouyin -JobArgs $jobArgs }
         'video'     { return Invoke-JobVideo -JobArgs $jobArgs }
         'toonflow'  { return Invoke-JobToonflow -JobArgs $jobArgs }
         'comfy'     { return Invoke-JobComfy -JobArgs $jobArgs }

@@ -1,0 +1,149 @@
+"""The Douyin original-fetch step of a 抖音复刻 delivery.
+
+The delivery claims "原始字节，未压缩未裁剪" - so the one thing these tests pin
+down is that the *template suffix* is what turns an original into a preview and
+that its removal, plus reading the real pixel size back out of the bytes, is
+what produces `原片_NN_宽x高.webp`.
+"""
+
+import json
+import os
+import struct
+import sys
+
+import pytest
+
+SCRIPTS = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                       "skills", "cgmd-hub", "scripts")
+if SCRIPTS not in sys.path:
+    sys.path.insert(0, SCRIPTS)
+
+import fetch_douyin as fd  # noqa: E402
+
+
+def _vp8x(width, height):
+    """Minimal RIFF/WEBP container with a VP8X header carrying real dims."""
+    payload = b"VP8X" + struct.pack("<I", 10) + b"\x00\x00\x00\x00"
+    payload += (width - 1).to_bytes(3, "little") + (height - 1).to_bytes(3, "little")
+    body = b"WEBP" + payload
+    return b"RIFF" + struct.pack("<I", len(body)) + body
+
+
+NOTE_HTML = """<!doctype html><html><head><title>note</title></head><body>
+<script>window._CATEGORY_DATA = {}</script>
+<script>window._ROUTER_DATA = {
+  "loaderData": {
+    "note_(7677156289239059746)/page": {
+      "videoInfoRes": {
+        "item_list": [
+          {
+            "desc": "少女的心事是不融的雪 #胡桃 #原神",
+            "author": {"nickname": "不吃苹果"},
+            "images": [
+              {"uri": "a", "url_list": [
+                "https://p3.douyinpic.com/tos-cn-i-0813/AAA~tplv-dy-aweme-images:q75.webp?biz_tag=1&x=2"]},
+              {"uri": "b", "url_list": [
+                "https://p6.douyinpic.com/tos-cn-i-0813/BBB~tplv-dy-aweme-images:q75.webp"]},
+              {"uri": "a", "url_list": [
+                "https://p3.douyinpic.com/tos-cn-i-0813/AAA~tplv-dy-aweme-images:q75.webp?biz_tag=1"]}
+            ],
+            "video": {"cover": {"url_list": [
+              "https://p3.douyinpic.com/obj/cover~tplv-dy-aweme-images:q75.jpeg"]}}
+          }
+        ]
+      }
+    }
+  }
+};</script>
+</body></html>"""
+
+
+def test_a_webp_header_is_read_without_any_imaging_library():
+    assert fd.webp_size(_vp8x(3296, 5888)) == (3296, 5888)
+    assert fd.webp_size(b"not an image at all, definitely not") is None
+    assert fd.webp_size(b"RIFF\0\0\0\0WEBP???") is None
+
+
+def test_the_router_blob_is_cut_out_of_the_page():
+    router = fd.extract_router_json(NOTE_HTML)
+    assert router is not None
+    assert "loaderData" in router
+
+
+def test_a_missing_router_blob_is_not_a_crash():
+    assert fd.extract_router_json("<html><body>challenge</body></html>") is None
+
+
+def test_the_template_suffix_is_what_makes_a_preview():
+    assert fd.original_url(
+        "https://p3.douyinpic.com/tos-cn-i-0813/AAA~tplv-dy-aweme-images:q75.webp?biz_tag=1&x=2"
+    ) == "https://p3.douyinpic.com/tos-cn-i-0813/AAA"
+
+
+def test_images_keep_page_order_and_drop_duplicates():
+    urls = fd.image_urls(fd.extract_router_json(NOTE_HTML))
+    assert urls == [
+        "https://p3.douyinpic.com/tos-cn-i-0813/AAA",
+        "https://p6.douyinpic.com/tos-cn-i-0813/BBB",
+    ]
+
+
+def test_title_and_author_come_from_the_post_not_from_the_page_title():
+    title, author = fd.title_and_author(fd.extract_router_json(NOTE_HTML))
+    assert "少女的心事" in title
+    assert author == "不吃苹果"
+
+
+def test_fetching_writes_named_originals_and_a_manifest(tmp_path, monkeypatch):
+    image = _vp8x(3296, 5888)
+    calls = []
+
+    def fake_get(url, timeout, referer=""):
+        calls.append(url)
+        if url.endswith(("/AAA", "/BBB")):
+            return image
+        return NOTE_HTML.encode("utf-8")
+
+    monkeypatch.setattr(fd, "http_get", fake_get)
+    monkeypatch.setattr(fd, "http_final_url",
+                        lambda url, timeout: "https://www.iesdouyin.com/share/note/7677156289239059746/")
+
+    outdir = tmp_path / "out"
+    args = type("A", (), {"url": "https://v.douyin.com/so93kOotUVg/", "outdir": str(outdir),
+                          "engine": "auto", "timeout": 5, "max": 0})()
+    receipt = fd.run(args)
+
+    assert receipt["ok"] is True
+    assert receipt["count"] == 2
+    names = sorted(os.listdir(outdir))
+    assert "原片_01_3296x5888.webp" in names
+    assert "原片_02_3296x5888.webp" in names
+    assert "原片清单.md" in names
+    manifest = (outdir / "原片清单.md").read_text(encoding="utf-8")
+    assert "3296x5888" in manifest
+    assert "不吃苹果" in manifest
+
+
+def test_a_challenge_page_fails_with_a_receipt_instead_of_a_traceback(tmp_path, monkeypatch):
+    monkeypatch.setattr(fd, "http_get", lambda url, timeout, referer="": b"<html>verify</html>")
+    monkeypatch.setattr(fd, "http_final_url", lambda url, timeout: url)
+    args = type("A", (), {"url": "https://v.douyin.com/x/", "outdir": str(tmp_path / "o"),
+                          "engine": "http", "timeout": 2, "max": 0})()
+    receipt = fd.run(args)
+    assert receipt["ok"] is False
+    assert receipt["stage"] == "parse"
+
+
+def test_the_mailbox_knows_the_douyin_kind_and_runs_only_that_script():
+    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    source = open(os.path.join(root, "skills", "cgmd-hub", "runner", "Invoke-CgmdMailbox.ps1"),
+                  encoding="utf-8").read()
+    assert "'douyin'    { return Invoke-JobDouyin" in source
+    assert "fetch_douyin.py" in source
+    # the URL is validated, never interpolated raw
+    assert "url must be a plain http(s) link" in source
+    # images land where the publish step already looks
+    assert "results\\cgmd\\douyin" in source
+
+    desk = open(os.path.join(root, "tools", "desk.py"), encoding="utf-8").read()
+    assert '"douyin"' in desk
