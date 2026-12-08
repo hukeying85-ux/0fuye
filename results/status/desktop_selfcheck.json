@@ -1,6 +1,6 @@
 {
     "schema":  "cgmd.selfcheck.v1",
-    "checked_at":  "2026-12-08T14:47:52+08:00",
+    "checked_at":  "2026-12-08T15:17:02+08:00",
     "overall":  "warn",
     "exit_code":  6,
     "config":  "C:\\cgmd\\0fuye\\skills\\cgmd-hub\\config\\cgmd_hub.local.json",
@@ -37,7 +37,7 @@
                     "passed":  15,
                     "warnings":  3,
                     "failed":  0,
-                    "seconds":  30.9
+                    "seconds":  29.4
                 },
     "checks":  [
                    {
@@ -45,21 +45,21 @@
                        "title":  "repository clone",
                        "status":  "pass",
                        "detail":  "C:\\cgmd\\0fuye",
-                       "seconds":  0.05
+                       "seconds":  0.06
                    },
                    {
                        "id":  "origin",
                        "title":  "origin lock",
                        "status":  "pass",
                        "detail":  "https://github.com/hukeying85-ux/0fuye.git",
-                       "seconds":  0.11
+                       "seconds":  0.12
                    },
                    {
                        "id":  "branch",
                        "title":  "branch synchronisation",
                        "status":  "pass",
-                       "detail":  "arena/4dd6f102-0fuye @ 67d8e2b61 (ahead 0, behind 0)",
-                       "seconds":  1.87
+                       "detail":  "arena/4dd6f102-0fuye @ 0fb480abd (ahead 0, behind 0)",
+                       "seconds":  1.96
                    },
                    {
                        "id":  "creds",
@@ -73,7 +73,7 @@
                        "title":  "WSL2 distro",
                        "status":  "pass",
                        "detail":  "Ubuntu-18.04 | Ubuntu 18.04.6 LTS | 48 cores | 31.2 GB RAM",
-                       "seconds":  21.37
+                       "seconds":  19.18
                    },
                    {
                        "id":  "gpu",
@@ -114,7 +114,7 @@
                        "id":  "disk",
                        "title":  "free space",
                        "status":  "pass",
-                       "detail":  "855.6 GB free in WSL home (workdir ~/cgmd-runs)",
+                       "detail":  "855.5 GB free in WSL home (workdir ~/cgmd-runs)",
                        "seconds":  0
                    },
                    {
@@ -156,7 +156,7 @@
                        "id":  "task",
                        "title":  "poll task",
                        "status":  "pass",
-                       "detail":  "CGMD-Hub-Poll | state Ready | last run 12/08/2026 14:47:47 | result 0",
+                       "detail":  "CGMD-Hub-Poll | state Ready | last run 12/08/2026 15:16:16 | result 0",
                        "seconds":  0
                    },
                    {
@@ -164,7 +164,7 @@
                        "title":  "phone beacon",
                        "status":  "pass",
                        "detail":  "POST https://ntfy.sh/arena-beacon-95bc796a66",
-                       "seconds":  2.31
+                       "seconds":  2.46
                    }
                ]
 }
