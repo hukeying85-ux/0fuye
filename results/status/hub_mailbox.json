@@ -1,6 +1,6 @@
 {
     "schema":  "cgmd.mailbox.worker.v1",
-    "generated_at":  "2026-12-08T14:50:20+08:00",
+    "generated_at":  "2026-12-08T14:52:28+08:00",
     "host":  "DESKTOP-IEUDGS5",
     "ref":  "hub/mailbox",
     "state":  "ran",
@@ -11,7 +11,7 @@
     "max_jobs":  1,
     "allow_shell":  false,
     "inbox":  [
-                  "20261208T064652-c742.json"
+                  "20261208T064949-8a94.json"
               ],
     "attempts":  {
                      "20261029T063704-9a27":  1,
@@ -170,12 +170,10 @@
                      "20261208T064014-7e37":  1,
                      "20261208T064308-fa56":  1,
                      "20261208T064455-16a7":  1,
-                     "20261208T064652-c742":  1
+                     "20261208T064652-c742":  1,
+                     "20261208T064949-8a94":  1
                  },
     "log_tail":  [
-                     "2026-12-08 14:43:30 [WARN] mailbox push rejected (attempt 1): git.exe : fatal: Cannot prompt because user interactivity has been disabled.",
-                     "所在位置 C:\\cgmd\\0fuye\\skills\\cgmd-hub\\runner\\Invoke-CgmdMailbox.ps1:145 字符: 19",
-                     "+         $output = \u0026 git -C $Directory @GitArgs 2\u003e\u00261 | Out-String",
                      "+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
                      "    + CategoryInfo          : NotSpecified: (fatal: Cannot p... been disabled.:String) [], RemoteException",
                      "    + FullyQualifiedErrorId : NativeCommandError",
@@ -232,7 +230,10 @@
                      "hint: See the \u0027Note about fast-forwards\u0027 in \u0027git push --help\u0027 for details.",
                      "2026-12-08 14:49:14 [INFO] mailbox: 1 queued, running at most 1",
                      "2026-12-08 14:49:14 [INFO] job kind=files",
-                     "2026-12-08 14:49:24 [INFO] job 20261208T064652-c742 (files) -\u003e ok: F: watcher task staged and left disabled; legacy watcher unchanged; backups in F:\\cgmd\\results\\legacy-cgmd-100ns-20261030\\scheduled-task-backups"
+                     "2026-12-08 14:49:24 [INFO] job 20261208T064652-c742 (files) -\u003e ok: F: watcher task staged and left disabled; legacy watcher unchanged; backups in F:\\cgmd\\results\\legacy-cgmd-100ns-20261030\\scheduled-task-backups",
+                     "2026-12-08 14:51:27 [INFO] mailbox: 1 queued, running at most 1",
+                     "2026-12-08 14:51:27 [INFO] job kind=files",
+                     "2026-12-08 14:51:35 [INFO] job 20261208T064949-8a94 (files) -\u003e ok: F: watcher enabled and legacy watcher disabled; current running poll was not stopped"
                  ],
     "call_tail":  [
 
@@ -374,13 +375,20 @@
               ],
     "processed":  [
                       {
-                          "id":  "20261208T064652-c742",
+                          "id":  "20261208T064949-8a94",
                           "kind":  "files",
                           "status":  "ok",
-                          "summary":  "F: watcher task staged and left disabled; legacy watcher unchanged; backups in F:\\cgmd\\results\\legacy-cgmd-100ns-20261030\\scheduled-task-backups"
+                          "summary":  "F: watcher enabled and legacy watcher disabled; current running poll was not stopped"
                       }
                   ],
     "recent":  [
+                   {
+                       "id":  "20261208T064949-8a94",
+                       "kind":  "files",
+                       "status":  "ok",
+                       "summary":  "F: watcher enabled and legacy watcher disabled; current running poll was not stopped",
+                       "finished_at":  "2026-12-08T14:51:35+08:00"
+                   },
                    {
                        "id":  "20261208T064652-c742",
                        "kind":  "files",
@@ -513,13 +521,6 @@
                        "status":  "ok",
                        "summary":  "panel up | boot task trigger 1 | launched True | self-heal repaired | branch arena/4dd6f102-0fuye",
                        "finished_at":  "2026-12-07T09:35:50+08:00"
-                   },
-                   {
-                       "id":  "20261207T012903-210a",
-                       "kind":  "comic",
-                       "status":  "ok",
-                       "summary":  "comic auto -\u003e ok: models-survey exit 0; comic-deploy exit 0; models-install exit 0; models-verify exit 0",
-                       "finished_at":  "2026-12-07T09:33:45+08:00"
                    }
                ]
 }
