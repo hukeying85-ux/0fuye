@@ -1,6 +1,6 @@
 {
     "schema":  "cgmd.mailbox.worker.v1",
-    "generated_at":  "2026-12-08T15:37:47+08:00",
+    "generated_at":  "2026-12-08T15:46:35+08:00",
     "host":  "DESKTOP-IEUDGS5",
     "ref":  "hub/mailbox",
     "state":  "ran",
@@ -177,14 +177,6 @@
                      "20261208T065542-765c":  1
                  },
     "log_tail":  [
-                     "    + FullyQualifiedErrorId : NativeCommandError",
-                     " ",
-                     "To https://github.com/hukeying85-ux/0fuye.git",
-                     " ! [rejected]            HEAD -\u003e hub/mailbox (fetch first)",
-                     "error: failed to push some refs to \u0027https://github.com/hukeying85-ux/0fuye.git\u0027",
-                     "hint: Updates were rejected because the remote contains work that you do not",
-                     "hint: have locally. This is usually caused by another repository pushing to",
-                     "hint: the same ref. If you want to integrate the remote changes, use",
                      "hint: \u0027git pull\u0027 before pushing again.",
                      "hint: See the \u0027Note about fast-forwards\u0027 in \u0027git push --help\u0027 for details.",
                      "2026-12-08 14:57:30 [INFO] mailbox: 1 queued, running at most 1",
@@ -236,7 +228,15 @@
                      "2026-12-08 15:31:17 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-08 15:33:29 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-08 15:34:31 [INFO] job kind=douyin",
-                     "2026-12-08 15:37:43 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261208T073318-71ba (douyin) -\u003e ok: douyin -\u003e ok: 3 张原片 -\u003e C:\\cgmd\\0fuye\\results\\cgmd\\douyin\\20261208-153431"
+                     "2026-12-08 15:37:43 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261208T073318-71ba (douyin) -\u003e ok: douyin -\u003e ok: 3 张原片 -\u003e C:\\cgmd\\0fuye\\results\\cgmd\\douyin\\20261208-153431",
+                     "2026-12-08 15:38:26 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-08 15:40:20 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-08 15:42:16 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-08 15:43:03 [INFO] job kind=comfy",
+                     "2026-12-08 15:43:03 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261208T074221-be7d (comfy) -\u003e unsupported: comfy: unknown action \"browser\" (auto|survey|install|start|restart|image|wallpaper|embed|video4k|scene|ipadapter)",
+                     "2026-12-08 15:45:27 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-08 15:46:26 [INFO] job kind=comfy",
+                     "2026-12-08 15:46:30 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261208T074459-5f9d (comfy) -\u003e fail: comfy browser -\u003e fail: browser: ModuleNotFoundError: No module named \u0027playwright\u0027"
                  ],
     "call_tail":  [
 
@@ -378,13 +378,27 @@
               ],
     "processed":  [
                       {
-                          "id":  "20261208T073318-71ba",
-                          "kind":  "douyin",
-                          "status":  "ok",
-                          "summary":  "douyin -\u003e ok: 3 张原片 -\u003e C:\\cgmd\\0fuye\\results\\cgmd\\douyin\\20261208-153431"
+                          "id":  "20261208T074459-5f9d",
+                          "kind":  "comfy",
+                          "status":  "fail",
+                          "summary":  "comfy browser -\u003e fail: browser: ModuleNotFoundError: No module named \u0027playwright\u0027"
                       }
                   ],
     "recent":  [
+                   {
+                       "id":  "20261208T074459-5f9d",
+                       "kind":  "comfy",
+                       "status":  "fail",
+                       "summary":  "comfy browser -\u003e fail: browser: ModuleNotFoundError: No module named \u0027playwright\u0027",
+                       "finished_at":  "2026-12-08T15:46:30+08:00"
+                   },
+                   {
+                       "id":  "20261208T074221-be7d",
+                       "kind":  "comfy",
+                       "status":  "unsupported",
+                       "summary":  "comfy: unknown action \"browser\" (auto|survey|install|start|restart|image|wallpaper|embed|video4k|scene|ipadapter)",
+                       "finished_at":  "2026-12-08T15:43:03+08:00"
+                   },
                    {
                        "id":  "20261208T073318-71ba",
                        "kind":  "douyin",
@@ -510,20 +524,6 @@
                        "status":  "unsupported",
                        "summary":  "python 3.12.10 is missing: vermouth, insane (rerun with install=true)",
                        "finished_at":  "2026-12-08T14:55:19+08:00"
-                   },
-                   {
-                       "id":  "20261208T065335-655b",
-                       "kind":  "selfcheck",
-                       "status":  "fail",
-                       "summary":  "selfcheck: 15 pass / 3 warn / 0 fail",
-                       "finished_at":  "2026-12-08T14:55:54+08:00"
-                   },
-                   {
-                       "id":  "20261208T065506-4ab7",
-                       "kind":  "pipeline",
-                       "status":  "unsupported",
-                       "summary":  "python 3.12.10 is missing: vermouth, insane (rerun with install=true)",
-                       "finished_at":  "2026-12-08T14:55:59+08:00"
                    }
                ]
 }
