@@ -1,0 +1,377 @@
+{
+    "schema":  "cgmd.mailbox.result.v1",
+    "id":  "20261208T065159-6297",
+    "kind":  "files",
+    "status":  "ok",
+    "summary":  "status: script C:\\cgmd\\0fuye\\skills\\cgmd-hub\\runner\\Invoke-CgmdFiles.ps1; state C:\\cgmd\\0fuye\\skills\\cgmd-hub\\state; F deployment ready False",
+    "detail":  {
+                   "action":  "status",
+                   "worker":  "DESKTOP-IEUDGS5",
+                   "script":  "C:\\cgmd\\0fuye\\skills\\cgmd-hub\\runner\\Invoke-CgmdFiles.ps1",
+                   "hub_root":  "C:\\cgmd\\0fuye\\skills\\cgmd-hub",
+                   "state_dir":  "C:\\cgmd\\0fuye\\skills\\cgmd-hub\\state",
+                   "log_dir":  "C:\\cgmd\\0fuye\\skills\\cgmd-hub\\logs",
+                   "repo_path":  "C:\\cgmd\\0fuye",
+                   "config_path":  "C:\\cgmd\\0fuye\\skills\\cgmd-hub\\config\\cgmd_hub.local.json",
+                   "branch":  "arena/4dd6f102-0fuye",
+                   "source_dir":  "C:\\cgmd\\0fuye\\skills\\cgmd-hub\\state",
+                   "target_repo":  "F:\\cgmd\\0fuye",
+                   "run_root":  "F:\\cgmd\\runs",
+                   "result_root":  "F:\\cgmd\\results",
+                   "task_id":  "legacy-cgmd-100ns-20261030",
+                   "target_run_dir":  "F:\\cgmd\\runs\\legacy-cgmd-100ns-20261030",
+                   "target_result_dir":  "F:\\cgmd\\results\\legacy-cgmd-100ns-20261030",
+                   "old_task_name":  "CGMD-Hub-Poll",
+                   "new_task_name":  "CGMD-Hub-Poll-F",
+                   "drives":  {
+                                  "C":  {
+                                            "root":  "C:\\",
+                                            "ready":  true,
+                                            "total_bytes":  510811594752,
+                                            "free_bytes":  241500655616,
+                                            "total_gb":  475.73,
+                                            "free_gb":  224.915,
+                                            "format":  "NTFS",
+                                            "label":  ""
+                                        },
+                                  "F":  {
+                                            "root":  "F:\\",
+                                            "ready":  true,
+                                            "total_bytes":  4000768323584,
+                                            "free_bytes":  1286399062016,
+                                            "total_gb":  3726.006,
+                                            "free_gb":  1198.052,
+                                            "format":  "NTFS",
+                                            "label":  "新加卷"
+                                        }
+                              },
+                   "layout":  {
+                                  "source_dir_exists":  true,
+                                  "target_repo_exists":  true,
+                                  "target_repo_is_git":  true,
+                                  "run_root_exists":  true,
+                                  "result_root_exists":  true,
+                                  "target_run_dir_exists":  true,
+                                  "target_result_dir_exists":  true
+                              },
+                   "tasks":  {
+                                 "legacy":  {
+                                                "name":  "CGMD-Hub-Poll",
+                                                "exists":  true,
+                                                "state":  "Ready",
+                                                "actions":  [
+                                                                "C:\\WINDOWS\\System32\\wscript.exe \"C:\\cgmd\\0fuye\\skills\\cgmd-hub\\runner\\CgmdPoll.vbs\""
+                                                            ],
+                                                "triggers":  [
+                                                                 "MSFT_TaskTimeTrigger",
+                                                                 "MSFT_TaskLogonTrigger"
+                                                             ],
+                                                "last_result":  "0",
+                                                "last_run":  "2026-12-08 14:53:53",
+                                                "next_run":  "2026-12-08 14:54:54"
+                                            },
+                                 "f_drive":  {
+                                                 "name":  "CGMD-Hub-Poll-F",
+                                                 "exists":  true,
+                                                 "state":  "Ready",
+                                                 "actions":  [
+                                                                 "F:\\cgmd\\0fuye\\skills\\cgmd-hub\\runner\\CGMDHub.exe --script \"F:\\cgmd\\0fuye\\skills\\cgmd-hub\\runner\\Invoke-CgmdPoll.ps1\""
+                                                             ],
+                                                 "triggers":  [
+                                                                  "MSFT_TaskTimeTrigger"
+                                                              ],
+                                                 "last_result":  "0",
+                                                 "last_run":  "2026-12-08 14:52:52",
+                                                 "next_run":  "2026-12-08 14:53:53"
+                                             }
+                             },
+                   "source_retained":  true,
+                   "notes":  [
+
+                             ],
+                   "inventory":  {
+                                     "source_dir":  "C:\\cgmd\\0fuye\\skills\\cgmd-hub\\state",
+                                     "source_prefix":  "cgmd_100ns",
+                                     "target_dir":  "F:\\cgmd\\runs\\legacy-cgmd-100ns-20261030",
+                                     "files":  [
+                                                   {
+                                                       "name":  "cgmd_100ns_em.edr",
+                                                       "source":  "C:\\cgmd\\0fuye\\skills\\cgmd-hub\\state\\cgmd_100ns_em.edr",
+                                                       "target":  "F:\\cgmd\\runs\\legacy-cgmd-100ns-20261030\\cgmd_100ns_em.edr",
+                                                       "bytes":  745352,
+                                                       "sha256":  "",
+                                                       "target_exists":  true,
+                                                       "target_bytes":  745352,
+                                                       "target_sha256":  "",
+                                                       "target_matches":  false
+                                                   },
+                                                   {
+                                                       "name":  "cgmd_100ns_em.gro",
+                                                       "source":  "C:\\cgmd\\0fuye\\skills\\cgmd-hub\\state\\cgmd_100ns_em.gro",
+                                                       "target":  "F:\\cgmd\\runs\\legacy-cgmd-100ns-20261030\\cgmd_100ns_em.gro",
+                                                       "bytes":  429993,
+                                                       "sha256":  "",
+                                                       "target_exists":  true,
+                                                       "target_bytes":  429993,
+                                                       "target_sha256":  "",
+                                                       "target_matches":  false
+                                                   },
+                                                   {
+                                                       "name":  "cgmd_100ns_em.log",
+                                                       "source":  "C:\\cgmd\\0fuye\\skills\\cgmd-hub\\state\\cgmd_100ns_em.log",
+                                                       "target":  "F:\\cgmd\\runs\\legacy-cgmd-100ns-20261030\\cgmd_100ns_em.log",
+                                                       "bytes":  1545013,
+                                                       "sha256":  "",
+                                                       "target_exists":  true,
+                                                       "target_bytes":  1545013,
+                                                       "target_sha256":  "",
+                                                       "target_matches":  false
+                                                   },
+                                                   {
+                                                       "name":  "cgmd_100ns_em.tpr",
+                                                       "source":  "C:\\cgmd\\0fuye\\skills\\cgmd-hub\\state\\cgmd_100ns_em.tpr",
+                                                       "target":  "F:\\cgmd\\runs\\legacy-cgmd-100ns-20261030\\cgmd_100ns_em.tpr",
+                                                       "bytes":  140476,
+                                                       "sha256":  "",
+                                                       "target_exists":  true,
+                                                       "target_bytes":  140476,
+                                                       "target_sha256":  "",
+                                                       "target_matches":  false
+                                                   },
+                                                   {
+                                                       "name":  "cgmd_100ns_em.trr",
+                                                       "source":  "C:\\cgmd\\0fuye\\skills\\cgmd-hub\\state\\cgmd_100ns_em.trr",
+                                                       "target":  "F:\\cgmd\\runs\\legacy-cgmd-100ns-20261030\\cgmd_100ns_em.trr",
+                                                       "bytes":  112272,
+                                                       "sha256":  "",
+                                                       "target_exists":  true,
+                                                       "target_bytes":  112272,
+                                                       "target_sha256":  "",
+                                                       "target_matches":  false
+                                                   },
+                                                   {
+                                                       "name":  "cgmd_100ns_em2.edr",
+                                                       "source":  "C:\\cgmd\\0fuye\\skills\\cgmd-hub\\state\\cgmd_100ns_em2.edr",
+                                                       "target":  "F:\\cgmd\\runs\\legacy-cgmd-100ns-20261030\\cgmd_100ns_em2.edr",
+                                                       "bytes":  1862072,
+                                                       "sha256":  "",
+                                                       "target_exists":  true,
+                                                       "target_bytes":  1862072,
+                                                       "target_sha256":  "",
+                                                       "target_matches":  false
+                                                   },
+                                                   {
+                                                       "name":  "cgmd_100ns_em2.gro",
+                                                       "source":  "C:\\cgmd\\0fuye\\skills\\cgmd-hub\\state\\cgmd_100ns_em2.gro",
+                                                       "target":  "F:\\cgmd\\runs\\legacy-cgmd-100ns-20261030\\cgmd_100ns_em2.gro",
+                                                       "bytes":  429993,
+                                                       "sha256":  "",
+                                                       "target_exists":  true,
+                                                       "target_bytes":  429993,
+                                                       "target_sha256":  "",
+                                                       "target_matches":  false
+                                                   },
+                                                   {
+                                                       "name":  "cgmd_100ns_em2.log",
+                                                       "source":  "C:\\cgmd\\0fuye\\skills\\cgmd-hub\\state\\cgmd_100ns_em2.log",
+                                                       "target":  "F:\\cgmd\\runs\\legacy-cgmd-100ns-20261030\\cgmd_100ns_em2.log",
+                                                       "bytes":  3835404,
+                                                       "sha256":  "",
+                                                       "target_exists":  true,
+                                                       "target_bytes":  3835404,
+                                                       "target_sha256":  "",
+                                                       "target_matches":  false
+                                                   },
+                                                   {
+                                                       "name":  "cgmd_100ns_em2.tpr",
+                                                       "source":  "C:\\cgmd\\0fuye\\skills\\cgmd-hub\\state\\cgmd_100ns_em2.tpr",
+                                                       "target":  "F:\\cgmd\\runs\\legacy-cgmd-100ns-20261030\\cgmd_100ns_em2.tpr",
+                                                       "bytes":  140476,
+                                                       "sha256":  "",
+                                                       "target_exists":  true,
+                                                       "target_bytes":  140476,
+                                                       "target_sha256":  "",
+                                                       "target_matches":  false
+                                                   },
+                                                   {
+                                                       "name":  "cgmd_100ns_em2.trr",
+                                                       "source":  "C:\\cgmd\\0fuye\\skills\\cgmd-hub\\state\\cgmd_100ns_em2.trr",
+                                                       "target":  "F:\\cgmd\\runs\\legacy-cgmd-100ns-20261030\\cgmd_100ns_em2.trr",
+                                                       "bytes":  112272,
+                                                       "sha256":  "",
+                                                       "target_exists":  true,
+                                                       "target_bytes":  112272,
+                                                       "target_sha256":  "",
+                                                       "target_matches":  false
+                                                   },
+                                                   {
+                                                       "name":  "cgmd_100ns_eq.cpt",
+                                                       "source":  "C:\\cgmd\\0fuye\\skills\\cgmd-hub\\state\\cgmd_100ns_eq.cpt",
+                                                       "target":  "F:\\cgmd\\runs\\legacy-cgmd-100ns-20261030\\cgmd_100ns_eq.cpt",
+                                                       "bytes":  226368,
+                                                       "sha256":  "",
+                                                       "target_exists":  true,
+                                                       "target_bytes":  226368,
+                                                       "target_sha256":  "",
+                                                       "target_matches":  false
+                                                   },
+                                                   {
+                                                       "name":  "cgmd_100ns_eq.edr",
+                                                       "source":  "C:\\cgmd\\0fuye\\skills\\cgmd-hub\\state\\cgmd_100ns_eq.edr",
+                                                       "target":  "F:\\cgmd\\runs\\legacy-cgmd-100ns-20261030\\cgmd_100ns_eq.edr",
+                                                       "bytes":  58836,
+                                                       "sha256":  "",
+                                                       "target_exists":  true,
+                                                       "target_bytes":  58836,
+                                                       "target_sha256":  "",
+                                                       "target_matches":  false
+                                                   },
+                                                   {
+                                                       "name":  "cgmd_100ns_eq.gro",
+                                                       "source":  "C:\\cgmd\\0fuye\\skills\\cgmd-hub\\state\\cgmd_100ns_eq.gro",
+                                                       "target":  "F:\\cgmd\\runs\\legacy-cgmd-100ns-20261030\\cgmd_100ns_eq.gro",
+                                                       "bytes":  654297,
+                                                       "sha256":  "",
+                                                       "target_exists":  true,
+                                                       "target_bytes":  654297,
+                                                       "target_sha256":  "",
+                                                       "target_matches":  false
+                                                   },
+                                                   {
+                                                       "name":  "cgmd_100ns_eq.log",
+                                                       "source":  "C:\\cgmd\\0fuye\\skills\\cgmd-hub\\state\\cgmd_100ns_eq.log",
+                                                       "target":  "F:\\cgmd\\runs\\legacy-cgmd-100ns-20261030\\cgmd_100ns_eq.log",
+                                                       "bytes":  77534,
+                                                       "sha256":  "",
+                                                       "target_exists":  true,
+                                                       "target_bytes":  77534,
+                                                       "target_sha256":  "",
+                                                       "target_matches":  false
+                                                   },
+                                                   {
+                                                       "name":  "cgmd_100ns_eq.tpr",
+                                                       "source":  "C:\\cgmd\\0fuye\\skills\\cgmd-hub\\state\\cgmd_100ns_eq.tpr",
+                                                       "target":  "F:\\cgmd\\runs\\legacy-cgmd-100ns-20261030\\cgmd_100ns_eq.tpr",
+                                                       "bytes":  255328,
+                                                       "sha256":  "",
+                                                       "target_exists":  true,
+                                                       "target_bytes":  255328,
+                                                       "target_sha256":  "",
+                                                       "target_matches":  false
+                                                   },
+                                                   {
+                                                       "name":  "cgmd_100ns_eq.xtc",
+                                                       "source":  "C:\\cgmd\\0fuye\\skills\\cgmd-hub\\state\\cgmd_100ns_eq.xtc",
+                                                       "target":  "F:\\cgmd\\runs\\legacy-cgmd-100ns-20261030\\cgmd_100ns_eq.xtc",
+                                                       "bytes":  486348,
+                                                       "sha256":  "",
+                                                       "target_exists":  true,
+                                                       "target_bytes":  486348,
+                                                       "target_sha256":  "",
+                                                       "target_matches":  false
+                                                   },
+                                                   {
+                                                       "name":  "cgmd_100ns_prod.cpt",
+                                                       "source":  "C:\\cgmd\\0fuye\\skills\\cgmd-hub\\state\\cgmd_100ns_prod.cpt",
+                                                       "target":  "F:\\cgmd\\runs\\legacy-cgmd-100ns-20261030\\cgmd_100ns_prod.cpt",
+                                                       "bytes":  226488,
+                                                       "sha256":  "",
+                                                       "target_exists":  true,
+                                                       "target_bytes":  226488,
+                                                       "target_sha256":  "",
+                                                       "target_matches":  false
+                                                   },
+                                                   {
+                                                       "name":  "cgmd_100ns_prod.edr",
+                                                       "source":  "C:\\cgmd\\0fuye\\skills\\cgmd-hub\\state\\cgmd_100ns_prod.edr",
+                                                       "target":  "F:\\cgmd\\runs\\legacy-cgmd-100ns-20261030\\cgmd_100ns_prod.edr",
+                                                       "bytes":  601296,
+                                                       "sha256":  "",
+                                                       "target_exists":  true,
+                                                       "target_bytes":  601296,
+                                                       "target_sha256":  "",
+                                                       "target_matches":  false
+                                                   },
+                                                   {
+                                                       "name":  "cgmd_100ns_prod.gro",
+                                                       "source":  "C:\\cgmd\\0fuye\\skills\\cgmd-hub\\state\\cgmd_100ns_prod.gro",
+                                                       "target":  "F:\\cgmd\\runs\\legacy-cgmd-100ns-20261030\\cgmd_100ns_prod.gro",
+                                                       "bytes":  654297,
+                                                       "sha256":  "",
+                                                       "target_exists":  true,
+                                                       "target_bytes":  654297,
+                                                       "target_sha256":  "",
+                                                       "target_matches":  false
+                                                   },
+                                                   {
+                                                       "name":  "cgmd_100ns_prod.log",
+                                                       "source":  "C:\\cgmd\\0fuye\\skills\\cgmd-hub\\state\\cgmd_100ns_prod.log",
+                                                       "target":  "F:\\cgmd\\runs\\legacy-cgmd-100ns-20261030\\cgmd_100ns_prod.log",
+                                                       "bytes":  521860,
+                                                       "sha256":  "",
+                                                       "target_exists":  true,
+                                                       "target_bytes":  521860,
+                                                       "target_sha256":  "",
+                                                       "target_matches":  false
+                                                   },
+                                                   {
+                                                       "name":  "cgmd_100ns_prod.tpr",
+                                                       "source":  "C:\\cgmd\\0fuye\\skills\\cgmd-hub\\state\\cgmd_100ns_prod.tpr",
+                                                       "target":  "F:\\cgmd\\runs\\legacy-cgmd-100ns-20261030\\cgmd_100ns_prod.tpr",
+                                                       "bytes":  252628,
+                                                       "sha256":  "",
+                                                       "target_exists":  true,
+                                                       "target_bytes":  252628,
+                                                       "target_sha256":  "",
+                                                       "target_matches":  false
+                                                   },
+                                                   {
+                                                       "name":  "cgmd_100ns_prod.xtc",
+                                                       "source":  "C:\\cgmd\\0fuye\\skills\\cgmd-hub\\state\\cgmd_100ns_prod.xtc",
+                                                       "target":  "F:\\cgmd\\runs\\legacy-cgmd-100ns-20261030\\cgmd_100ns_prod.xtc",
+                                                       "bytes":  17707108,
+                                                       "sha256":  "",
+                                                       "target_exists":  true,
+                                                       "target_bytes":  17707108,
+                                                       "target_sha256":  "",
+                                                       "target_matches":  false
+                                                   },
+                                                   {
+                                                       "name":  "cgmd_100ns_prod_prev.cpt",
+                                                       "source":  "C:\\cgmd\\0fuye\\skills\\cgmd-hub\\state\\cgmd_100ns_prod_prev.cpt",
+                                                       "target":  "F:\\cgmd\\runs\\legacy-cgmd-100ns-20261030\\cgmd_100ns_prod_prev.cpt",
+                                                       "bytes":  226488,
+                                                       "sha256":  "",
+                                                       "target_exists":  true,
+                                                       "target_bytes":  226488,
+                                                       "target_sha256":  "",
+                                                       "target_matches":  false
+                                                   }
+                                               ],
+                                     "file_count":  23,
+                                     "total_bytes":  31302199,
+                                     "total_mb":  29.852
+                                 },
+                   "deployment":  {
+                                      "repo_exists":  true,
+                                      "config_exists":  true,
+                                      "config_repo_matches":  true,
+                                      "config_branch":  "arena/88ba3795-0fuye",
+                                      "poll_script":  true,
+                                      "mailbox_script":  true,
+                                      "files_script":  true,
+                                      "register_script":  true,
+                                      "build_script":  true,
+                                      "ready":  false
+                                  }
+               },
+    "logs_tail":  [
+
+                  ],
+    "note":  "verify F-drive watcher fully loaded",
+    "requested_by":  "user",
+    "started_at":  "2026-12-08T14:53:16+08:00",
+    "finished_at":  "2026-12-08T14:53:20+08:00",
+    "seconds":  4.45,
+    "worker":  "DESKTOP-IEUDGS5"
+}
