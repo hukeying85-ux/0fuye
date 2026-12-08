@@ -1232,8 +1232,22 @@ def browser_stage(deadline: float = 0.0, log=None) -> Dict[str, Any]:
             return False
 
     if not have("playwright"):
-        items.append(_run([python, "-m", "pip", "install", "--disable-pip-version-check",
-                           "--no-input", "playwright"], timeout=900, log=log))
+        # The desk's pip.conf points at a mirror that does not carry playwright
+        # (2026-12-08: "from versions: none"), so the official index and two
+        # mirrors are tried in turn and the receipt says which one answered.
+        indexes = ("", "https://pypi.org/simple",
+                   "https://mirrors.aliyun.com/pypi/simple",
+                   "https://pypi.tuna.tsinghua.edu.cn/simple")
+        for index in indexes:
+            command = [python, "-m", "pip", "install", "--disable-pip-version-check",
+                       "--no-input", "playwright"]
+            if index:
+                command += ["--index-url", index]
+            step = _run(command, timeout=900, log=log)
+            step["index_url"] = index or "(default)"
+            items.append(step)
+            if step.get("exit_code") == 0 and have("playwright"):
+                break
     else:
         items.append({"command": ["import", "playwright"], "exit_code": 0,
                       "stdout_tail": ["already installed"]})
