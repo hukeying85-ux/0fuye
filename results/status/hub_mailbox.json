@@ -1,6 +1,6 @@
 {
     "schema":  "cgmd.mailbox.worker.v1",
-    "generated_at":  "2026-12-08T16:14:25+08:00",
+    "generated_at":  "2026-12-08T16:17:01+08:00",
     "host":  "DESKTOP-IEUDGS5",
     "ref":  "hub/mailbox",
     "state":  "ran",
@@ -177,9 +177,6 @@
                      "20261208T065542-765c":  1
                  },
     "log_tail":  [
-                     "2026-12-08 15:11:20 [INFO] peer hukeying85-ux/JevHarness [hub/mailbox] job 20261208T071117-1481 (gmx) -\u003e ok: gmx --version exit 0: CGMD_EXIT_CODE=0 ",
-                     "2026-12-08 15:14:17 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-08 15:14:22 [INFO] job kind=cgmd",
                      "2026-12-08 15:14:22 [INFO] peer hukeying85-ux/JevHarness [hub/mailbox] job 20261208T071224-535f (cgmd) -\u003e unsupported: unknown kind: cgmd",
                      "2026-12-08 15:15:25 [INFO] job kind=douyin",
                      "2026-12-08 15:15:40 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261208T071327-5090 (douyin) -\u003e fail: douyin -\u003e fail: 0 张原片 -\u003e C:\\cgmd\\0fuye\\results\\cgmd\\douyin\\20261208-151525",
@@ -236,7 +233,10 @@
                      "2026-12-08 16:07:45 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261208T080525-2dc1 (douyin) -\u003e fail: douyin -\u003e fail: 0 张原片 -\u003e C:\\cgmd\\0fuye\\results\\cgmd\\douyin\\20261208-160727",
                      "2026-12-08 16:08:33 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-08 16:09:30 [INFO] job kind=douyin",
-                     "2026-12-08 16:14:17 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261208T080812-7470 (douyin) -\u003e ok: douyin -\u003e ok: 3 张原片 -\u003e C:\\cgmd\\0fuye\\results\\cgmd\\douyin\\20261208-160930"
+                     "2026-12-08 16:14:17 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261208T080812-7470 (douyin) -\u003e ok: douyin -\u003e ok: 3 张原片 -\u003e C:\\cgmd\\0fuye\\results\\cgmd\\douyin\\20261208-160930",
+                     "2026-12-08 16:15:38 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-08 16:16:53 [INFO] job kind=ping",
+                     "2026-12-08 16:16:54 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/e4e7e264-0fuye-jobs] job 20261208T080228-adce (ping) -\u003e ok: DESKTOP-IEUDGS5 alive, gmx 2025.1, 1 gpu(s)"
                  ],
     "call_tail":  [
 
@@ -379,13 +379,20 @@
               ],
     "processed":  [
                       {
-                          "id":  "20261208T080812-7470",
-                          "kind":  "douyin",
+                          "id":  "20261208T080228-adce",
+                          "kind":  "ping",
                           "status":  "ok",
-                          "summary":  "douyin -\u003e ok: 3 张原片 -\u003e C:\\cgmd\\0fuye\\results\\cgmd\\douyin\\20261208-160930"
+                          "summary":  "DESKTOP-IEUDGS5 alive, gmx 2025.1, 1 gpu(s)"
                       }
                   ],
     "recent":  [
+                   {
+                       "id":  "20261208T080228-adce",
+                       "kind":  "ping",
+                       "status":  "ok",
+                       "summary":  "DESKTOP-IEUDGS5 alive, gmx 2025.1, 1 gpu(s)",
+                       "finished_at":  "2026-12-08T16:16:54+08:00"
+                   },
                    {
                        "id":  "20261208T080812-7470",
                        "kind":  "douyin",
@@ -518,13 +525,6 @@
                        "status":  "fail",
                        "summary":  "douyin -\u003e fail: 0 张原片 -\u003e C:\\cgmd\\0fuye\\results\\cgmd\\douyin\\20261208-150528",
                        "finished_at":  "2026-12-08T15:05:32+08:00"
-                   },
-                   {
-                       "id":  "20261208T070117-af29",
-                       "kind":  "douyin",
-                       "status":  "fail",
-                       "summary":  "douyin -\u003e fail: 0 张原片 -\u003e C:\\cgmd\\0fuye\\results\\cgmd\\douyin\\20261208-150147",
-                       "finished_at":  "2026-12-08T15:01:53+08:00"
                    }
                ]
 }
