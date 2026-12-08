@@ -82,7 +82,7 @@ def test_apply_never_stretches_and_verify_passes():
 
 
 def test_powershell_scripts_are_pure_ascii():
-    for name in ("wake_laptop.ps1", "muse_bridge.ps1"):
+    for name in ("wake_desktop.ps1", "muse_bridge.ps1"):
         with open(os.path.join(DESK, "scripts", name), "rb") as fh:
             raw = fh.read()
         bad = [i for i, line in enumerate(raw.splitlines(), 1)
@@ -113,11 +113,31 @@ def test_prompt_ledger_has_repro_commands():
 def test_workbench_html_renders_every_tab():
     page = workbench.html()
     assert page.lstrip().startswith("<!doctype html")
-    for label in ("总览", "对话台账", "提示词", "台式机 · Muse", "硬盘整理",
+    for label in ("对话存档", "总览", "工单台账", "提示词", "台式机 · Muse", "硬盘整理",
                   "尺寸规矩", "台式机空间", "Skills"):
         assert label in page, label
     for banned in ("cdn.", "unpkg", "googleapis", "jsdelivr"):
         assert banned not in page, banned
+
+
+def test_chat_archive_round_trip():
+    original = workbench.CHAT_DIR
+    with tempfile.TemporaryDirectory() as tmp:
+        workbench.CHAT_DIR = tmp
+        try:
+            chat = workbench.save_chat({"title": "t", "tags": ["a"],
+                                        "messages": [{"role": "user", "text": "hi"}]})
+            assert chat["schema"] == "arena.chat.v1"
+            assert re.match(r"^\d{8}T\d{6}-[0-9a-f]{4}$", chat["id"])
+            listed = workbench.list_chats()
+            assert len(listed) == 1 and listed[0]["messages"] == 1
+            assert workbench.read_chat(chat["id"])["messages"][0]["text"] == "hi"
+            # a bad id must never reach the filesystem
+            assert workbench.read_chat("../../etc/passwd") is None
+            assert workbench.delete_chat(chat["id"]) is True
+            assert workbench.list_chats() == []
+        finally:
+            workbench.CHAT_DIR = original
 
 
 def test_workbench_state_is_rendered_from_files_not_guessed():

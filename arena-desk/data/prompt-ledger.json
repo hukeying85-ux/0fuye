@@ -1,6 +1,6 @@
 {
   "schema": "arena.prompts.v1",
-  "generated_at": "2026-12-08T08:17:41.647627+00:00",
+  "generated_at": "2026-12-08T08:33:05.712482+00:00",
   "items": [
     {
       "id": "p1",
@@ -31,11 +31,11 @@
     },
     {
       "id": "p4",
-      "ask": "重启或断联了能一键重新唤醒笔记本这边，方便 arena 打通",
-      "intent": "开机/断网后不需要人登录桌面、不需要粘命令，自己回到轮询环路",
-      "status": "已完成（脚本 + 计划任务注册 + 三证据验活）",
-      "evidence": "arena-desk/scripts/wake_laptop.ps1 / wake_laptop.sh / desk_wake.py",
-      "repro": "powershell -File arena-desk\\scripts\\wake_laptop.ps1 -Status",
+      "ask": "重启或断联了能一键重新唤醒（台式机），方便 arena 打通",
+      "intent": "台式机睡了要能用一条命令叫醒，并且用心跳证明它真醒了",
+      "status": "已完成（wake_desktop.ps1；实测推翻「只在登录后跑」的旧猜测）",
+      "evidence": "wake_desktop.ps1: 魔术包 + 等 heartbeat 变新鲜 + 醒了自动派 ping；files survey 证明任务是 TimeTrigger+LogonTrigger，不需要人登录",
+      "repro": "powershell -File arena-desk\\scripts\\wake_desktop.ps1 -Action status",
       "skill": "desk-wake-on-demand"
     },
     {
@@ -58,19 +58,19 @@
     },
     {
       "id": "p7",
-      "ask": "arena desk 工作台之前的不要开机自启了；这是新的工作台",
-      "intent": "旧 ArenaDesk 去掉开机自启，新工作台按需启动",
-      "status": "已给命令（需要你在台式机执行一次，脚本已备好）",
-      "evidence": "scripts/wake_laptop.ps1 -DisableOldAutostart",
-      "repro": "powershell -File arena-desk\\scripts\\wake_laptop.ps1 -DisableOldAutostart",
+      "ask": "不能用原来的工作台，原来的取消开机自启；要你自己新建一个工作台存放对话",
+      "intent": "旧 ArenaDesk 只停机不自启；新工作台自己存对话，并能提交进仓库给下一个会话读",
+      "status": "已完成（新工作台 data/chats + 对话存档 tab + 一键提交）",
+      "evidence": "wake_desktop.ps1 -DisableOldDesk 清三处；workbench.py v1.1.0 有 /api/chat/save 与 /api/chat/commit",
+      "repro": "powershell -File arena-desk\\scripts\\wake_desktop.ps1 -DisableOldDesk -Action status && python3 arena-desk/workbench.py --allow-commit",
       "skill": "desk-wake-on-demand"
     },
     {
       "id": "p8",
-      "ask": "看看哪些大文件可以安全删除，想释放台式机的一些空间",
-      "intent": "只读盘点 -> 分级（安全删 / 可归档 / 别碰），不直接删",
-      "status": "已给方案 + 一键盘点命令（实跑需台式机在线时）",
-      "evidence": "docs/DISK-RECLAIM-zh.md，desk.py run files --json '{\"action\":\"survey\"}'",
+      "ask": "看看哪些大文件可以安全删除，想释放台式机的一些空间（你自己去跑）",
+      "intent": "只读盘点 -> 真实余量 + 分级（安全删 / 可归档 / 别碰），绝不直接删",
+      "status": "已实跑（files survey a3aa + selfcheck 6db0）",
+      "evidence": "C: 236.7/475.7 GB、F: 1260.6/3726.0 GB、WSL 855.5 GB 空闲，都不紧张；C: state 里 23 个 MD 文件在 F: 已各有副本（29.9 MB）；Playwright 已损坏可重装",
       "repro": "python3 tools/desk.py run files --timeout 600 --json '{\"action\":\"survey\"}'",
       "skill": "disk-reclaim"
     }

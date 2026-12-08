@@ -20,6 +20,7 @@ Tabs: 总览 / 对话 / 提示词 / 台式机 / 硬盘 / 尺寸规矩 / 空间 /
 """
 
 import argparse
+import datetime
 import json
 import os
 import re
@@ -32,7 +33,8 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, ".."))
 DATA = os.path.join(HERE, "data")
-VERSION = "1.0.0"
+VERSION = "1.1.0"
+args_allow_commit = False
 
 
 # --------------------------------------------------------------------- data
@@ -127,6 +129,149 @@ def doctor():
         return {"ok": False, "error": str(exc)[:400]}
 
 
+CHAT_DIR = os.path.join(DATA, "chats")
+
+
+def _now():
+    return datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds")
+
+
+def _chat_path(chat_id):
+    """Only ids this module generated are accepted; no path ever comes from a URL."""
+    if not re.match(r"^[0-9]{8}T[0-9]{6}-[0-9a-f]{4}$", chat_id or ""):
+        return None
+    return os.path.join(CHAT_DIR, chat_id + ".json")
+
+
+def list_chats():
+    if not os.path.isdir(CHAT_DIR):
+        return []
+    out = []
+    for name in sorted(os.listdir(CHAT_DIR), reverse=True):
+        if not name.endswith(".json"):
+            continue
+        full = os.path.join(CHAT_DIR, name)
+        try:
+            with open(full, encoding="utf-8") as fh:
+                chat = json.load(fh)
+        except (OSError, ValueError):
+            continue
+        messages = chat.get("messages") or []
+        out.append({
+            "id": chat.get("id"),
+            "title": chat.get("title") or "(untitled)",
+            "tags": chat.get("tags") or [],
+            "created_at": chat.get("created_at"),
+            "updated_at": chat.get("updated_at"),
+            "messages": len(messages),
+            "committed": bool(chat.get("git_commit")),
+            "preview": (messages[0].get("text", "")[:160] if messages else ""),
+        })
+    return out
+
+
+def read_chat(chat_id):
+    path = _chat_path(chat_id)
+    if not path or not os.path.exists(path):
+        return None
+    try:
+        with open(path, encoding="utf-8") as fh:
+            return json.load(fh)
+    except (OSError, ValueError):
+        return None
+
+
+def save_chat(payload):
+    """Create or update one chat. Everything is stored as data, never executed."""
+    chat_id = payload.get("id") or datetime.datetime.now(
+        datetime.timezone.utc).strftime("%Y%m%dT%H%M%S-") + os.urandom(2).hex()
+    path = _chat_path(chat_id)
+    if path is None:
+        raise ValueError("bad chat id")
+    os.makedirs(CHAT_DIR, exist_ok=True)
+    existing = read_chat(chat_id) or {}
+    messages = payload.get("messages")
+    if messages is None:
+        messages = existing.get("messages") or []
+    if not isinstance(messages, list):
+        raise ValueError("messages must be a list")
+    clean = []
+    for msg in messages[:400]:
+        if not isinstance(msg, dict):
+            continue
+        text = str(msg.get("text") or "")[:40000]
+        if not text.strip() and not msg.get("attachments"):
+            continue
+        clean.append({
+            "role": str(msg.get("role") or "user")[:20],
+            "text": text,
+            "at": str(msg.get("at") or _now())[:40],
+        })
+    chat = {
+        "schema": "arena.chat.v1",
+        "id": chat_id,
+        "title": str(payload.get("title") or existing.get("title") or "(untitled)")[:200],
+        "tags": [str(t)[:40] for t in (payload.get("tags") or existing.get("tags") or [])][:12],
+        "created_at": existing.get("created_at") or _now(),
+        "updated_at": _now(),
+        "git_commit": existing.get("git_commit"),
+        "messages": clean,
+    }
+    tmp = path + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as fh:
+        json.dump(chat, fh, ensure_ascii=False, indent=2)
+        fh.write("\n")
+    os.replace(tmp, path)
+    return chat
+
+
+def delete_chat(chat_id):
+    path = _chat_path(chat_id)
+    if not path or not os.path.exists(path):
+        return False
+    os.remove(path)
+    return True
+
+
+def commit_chats():
+    """Put the local chats into this branch so the next session can read them.
+
+    Only arena-desk/data/chats is staged: the workbench never does `git add -A`
+    on a tree that may hold somebody else's work in progress.
+    """
+    def run(*args):
+        return subprocess.run(("git",) + args, cwd=ROOT, capture_output=True, text=True,
+                              timeout=120)
+    add = run("add", "--", "arena-desk/data/chats")
+    if add.returncode != 0:
+        return {"ok": False, "step": "add", "detail": (add.stderr or add.stdout)[-400:]}
+    diff = run("diff", "--cached", "--quiet", "--", "arena-desk/data/chats")
+    if diff.returncode == 0:
+        return {"ok": True, "detail": "no changes to commit", "committed": []}
+    names = run("diff", "--cached", "--name-only", "--", "arena-desk/data/chats").stdout.split()
+    stamp = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
+    msg = "arena-desk: chat archive %s (%d file(s))" % (stamp, len(names))
+    c = run("-c", "user.name=arena-desk", "-c", "user.email=arena-desktop@users.noreply.github.com",
+            "commit", "-m", msg, "--", "arena-desk/data/chats")
+    if c.returncode != 0:
+        return {"ok": False, "step": "commit", "detail": (c.stderr or c.stdout)[-400:]}
+    sha = run("rev-parse", "--short", "HEAD").stdout.strip()
+    p = run("push", "origin", "HEAD")
+    pushed = p.returncode == 0
+    for name in names:
+        chat_id = os.path.basename(name)[:-5]
+        path = _chat_path(chat_id)
+        if path and os.path.exists(path):
+            chat = read_chat(chat_id)
+            if chat:
+                chat["git_commit"] = sha
+                with open(path, "w", encoding="utf-8") as fh:
+                    json.dump(chat, fh, ensure_ascii=False, indent=2)
+                    fh.write("\n")
+    return {"ok": True, "sha": sha, "pushed": pushed, "files": names,
+            "push_detail": "" if pushed else (p.stderr or p.stdout)[-400:]}
+
+
 # --------------------------------------------------------------------- API
 def api_state():
     conv = load("conversations.json", {"summary": {}, "sessions": []})
@@ -139,9 +284,12 @@ def api_state():
         "drive_source": load("drive-root-20261208.json", {"items": []}),
         "repos": load("repos.json", {"items": []}),
         "disk": load("disk-reclaim.json", {"items": []}),
+        "disk_facts": load("disk-facts.json", {}),
         "skills": [{k: v for k, v in s.items() if k != "body"} for s in skills()],
         "spec_md": read_text("docs/SIZE-RULES-zh.md"),
         "sheet": _sheet_url(),
+        "chats": list_chats(),
+        "chat_dir": CHAT_DIR,
     }
 
 
@@ -243,9 +391,9 @@ footer{color:var(--dim);font-size:12px;padding:26px 20px;text-align:center}
 <main id="main"></main>
 <footer>数据全部来自 git 信箱回执与 Google Drive 连接器；未知的数字一律标「未验证」，不猜。</footer>
 <script>
-const S = {state:null, tab:'overview'};
+const S = {state:null, tab:'chat', draft:null, open:null};
 const TABS = [
-  ['overview','总览'],['conv','对话台账'],['prompt','提示词'],
+  ['chat','对话存档'],['overview','总览'],['conv','工单台账'],['prompt','提示词'],
   ['desk','台式机 · Muse'],['drive','硬盘整理'],['spec','尺寸规矩'],
   ['disk','台式机空间'],['skill','Skills']
 ];
@@ -294,6 +442,102 @@ function render(){
   const fn={overview:renderOverview,conv:renderConv,prompt:renderPrompt,desk:renderDeskTab,
     drive:renderDrive,spec:renderSpec,disk:renderDisk,skill:renderSkill}[S.tab];
   fn(m);
+}
+/* ---------------- chat archive (this workbench's own storage) ---------------- */
+function renderChat(m){
+  const chats=S.state.chats||[];
+  m.appendChild(el('h2',null,'对话存档 · 存在这个工作台里，也能提交进仓库给下一个会话读'));
+  m.appendChild(el('p','muted','这里存的是「对话内容」：一轮提问 + 我的回复摘要 + 结论 + 命令。'+
+    '存盘是本地的，点“提交到仓库”才会写进 <code>arena-desk/data/chats/</code>；'+
+    '下一个会话打开工作台就能看到，不需要你复述。'));
+
+  const bar=el('div','row');
+  const newBtn=el('button','act','＋ 新建对话');
+  newBtn.onclick=()=>{S.draft={title:'',tags:[],messages:[{role:'user',text:'',at:new Date().toISOString()}]};render();};
+  const commitBtn=el('button','ghost','提交到仓库');
+  commitBtn.onclick=async()=>{
+    commitBtn.disabled=true; commitBtn.textContent='提交中…';
+    const r=await (await fetch('/api/chat/commit',{method:'POST',headers:{'content-type':'application/json'},body:'{}'})).json();
+    commitBtn.disabled=false; commitBtn.textContent='提交到仓库';
+    alert(r.ok?('已提交 '+r.sha+ (r.pushed?'（已推送）':'（未推送：'+r.push_detail+'）')):('失败：'+JSON.stringify(r)));
+    load(true);
+  };
+  bar.append(newBtn,commitBtn);
+  m.appendChild(bar);
+
+  if(S.draft) m.appendChild(chatEditor(S.draft));
+
+  m.appendChild(el('h2',null,'已存 '+chats.length+' 段'));
+  if(!chats.length){
+    m.appendChild(el('div','card','<p style="margin:0" class="muted">还没有存档。点“＋ 新建对话”，'+
+      '把这一轮的提问与结论贴进去；或者以后每轮结束顺手存一条。</p>'));
+  }
+  chats.forEach(c=>{
+    const box=el('div','card');
+    box.innerHTML='<div class="row"><b>'+esc(c.title)+'</b>'+
+      (c.tags||[]).map(t=>'<span class="pill">'+esc(t)+'</span>').join('')+
+      '<span class="pill">'+c.messages+' 条</span>'+
+      '<span class="pill '+(c.committed?'ok':'warn')+'">'+(c.committed?'已提交':'仅本地')+'</span>'+
+      '<span style="flex:1"></span><span class="tag">'+esc((c.updated_at||'').slice(0,19).replace('T',' '))+'</span></div>'+
+      '<p class="muted" style="margin:8px 0">'+esc(c.preview||'')+'</p>';
+    const row=el('div','row');
+    const open=el('button','ghost','打开');
+    open.onclick=async()=>{
+      const r=await (await fetch('/api/chat?id='+encodeURIComponent(c.id))).json();
+      S.draft=JSON.parse(JSON.stringify(r)); S.draft.id=r.id; render();
+    };
+    const del=el('button','ghost','删除');
+    del.onclick=async()=>{
+      if(!confirm('删除这段存档？（本地文件，不进回收站）')) return;
+      await fetch('/api/chat/delete',{method:'POST',headers:{'content-type':'application/json'},
+        body:JSON.stringify({id:c.id})});
+      load(true);
+    };
+    row.append(open,del); box.appendChild(row); m.appendChild(box);
+  });
+}
+function chatEditor(d){
+  const wrap=el('div','card');
+  wrap.innerHTML='<div class="row"><span class="lbl">标题</span></div>';
+  const title=el('input'); title.value=d.title||''; title.placeholder='例：打通台式机 + 新建工作台';
+  title.style.cssText='width:100%;padding:8px 10px;border-radius:9px;border:1px solid var(--line);background:var(--bg2);color:var(--ink)';
+  wrap.appendChild(title);
+  const tags=el('input'); tags.value=(d.tags||[]).join(', '); tags.placeholder='标签，逗号分隔';
+  tags.style.cssText=title.style.cssText+' ;margin-top:8px';
+  wrap.appendChild(tags);
+
+  const list=el('div'); wrap.appendChild(list);
+  d.messages.forEach((msg,i)=>{
+    const row=el('div'); row.style.marginTop='10px';
+    const head=el('div','row','<span class="pill">'+esc(msg.role)+'</span>'+
+      '<span class="tag">'+esc(String(msg.at||'').slice(0,19))+'</span>');
+    const ta=el('textarea'); ta.value=msg.text||'';
+    ta.style.cssText='width:100%;min-height:110px;padding:10px;border-radius:9px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);font-family:var(--mono);font-size:12px';
+    ta.oninput=()=>{d.messages[i].text=ta.value;};
+    row.append(head,ta); list.appendChild(row);
+  });
+
+  const tools=el('div','row'); tools.style.marginTop='12px';
+  const addU=el('button','ghost','＋ 我的提问'), addA=el('button','ghost','＋ 回复/结论');
+  const save=el('button','act','保存'), cancel=el('button','ghost','取消');
+  const copy=el('button','ghost','生成可粘贴文本');
+  addU.onclick=()=>{d.messages.push({role:'user',text:'',at:new Date().toISOString()});render();};
+  addA.onclick=()=>{d.messages.push({role:'assistant',text:'',at:new Date().toISOString()});render();};
+  cancel.onclick=()=>{S.draft=null;render();};
+  copy.onclick=()=>{
+    const text=(title.value||'(untitled)')+'\n\n'+d.messages.map(x=>'['+x.role+']\n'+x.text).join('\n\n');
+    navigator.clipboard.writeText(text).then(()=>alert('已复制到剪贴板'),()=>alert('复制失败，请手动选中'));
+  };
+  save.onclick=async()=>{
+    const payload={id:d.id,title:title.value,tags:tags.value.split(',').map(x=>x.trim()).filter(Boolean),
+      messages:d.messages};
+    const r=await (await fetch('/api/chat/save',{method:'POST',headers:{'content-type':'application/json'},
+      body:JSON.stringify(payload)})).json();
+    if(r.ok){S.draft=null;load(true);} else alert('保存失败：'+JSON.stringify(r));
+  };
+  tools.append(addU,addA,save,cancel,copy);
+  wrap.appendChild(tools);
+  return wrap;
 }
 /* ---------------- overview ---------------- */
 function renderOverview(m){
@@ -425,13 +669,15 @@ function renderDesk(d,m){
     '<p class="muted" style="margin:8px 0 0">云端沙箱出网只放行 github/pypi/npm，'+
     '所以这个通道必须在台式机 / 笔记本本机跑，不能从这个网页里打。</p>'));
 
-  m.appendChild(el('h2',null,'断联/重启后一键唤醒笔记本'));
+  m.appendChild(el('h2',null,'一键唤醒台式机（不是笔记本）'));
   m.appendChild(el('div','card',
-    '<pre>powershell -NoProfile -ExecutionPolicy Bypass -File arena-desk\\\\scripts\\\\wake_laptop.ps1 -Status\\n'+
-    'powershell -NoProfile -ExecutionPolicy Bypass -File arena-desk\\\\scripts\\\\wake_laptop.ps1\\n'+
-    'powershell -NoProfile -ExecutionPolicy Bypass -File arena-desk\\\\scripts\\\\wake_laptop.ps1 -DisableOldAutostart</pre>'+
-    '<p class="muted" style="margin:8px 0 0">第三条关掉旧 Arena Desk 的开机自启（注册表 Run、启动文件夹、'+
-    'ArenaDesk 计划任务三处都清）；新工作台<b>故意不注册自启</b>，需要时再开。</p>'));
+    '<pre>powershell -File arena-desk\\scripts\\wake_desktop.ps1 -Action status\n'+
+    'powershell -File arena-desk\\scripts\\wake_desktop.ps1 -Action wake -Mac <网卡MAC>\n'+
+    'powershell -File arena-desk\\scripts\\wake_desktop.ps1 -DisableOldDesk -Action status</pre>'+
+    '<p class="muted" style="margin:8px 0 0">魔术包发完不算完：脚本会等 <b>heartbeat 变新鲜</b> 才报成功，'+
+    '失败会直说「WOL 没开或路由器丢了 ARP」，而不会假装它醒了。'+
+    '<br>第三条只关旧 Arena Desk 的自启（注册表 Run、启动文件夹、计划任务三处），'+
+    '新工作台<b>故意不注册自启</b>。</p>'));
 }
 /* ---------------- drive ---------------- */
 function renderDrive(m){
@@ -477,20 +723,60 @@ function renderSpec(m){
 }
 /* ---------------- disk ---------------- */
 function renderDisk(m){
-  const items=(S.state.disk||{}).items||[];
-  m.appendChild(el('h2',null,'台式机空间：可安全回收清单'));
-  if(!items.length){
-    m.appendChild(el('div','card','<p style="margin:0">还没有实跑数据。台式机在线时执行：</p>'+
-      '<pre>python3 tools/desk.py run files --timeout 600 --json \\'{"action":"survey"}\\'</pre>'+
-      '<p class="muted" style="margin:8px 0 0">分级规则见 docs/DISK-RECLAIM-zh.md：'+
-      '<b>安全删</b>（可重建缓存）/ <b>先归档再删</b>（权重、轨迹）/ <b>别碰</b>（结果、凭据）。</p>'));
-    return;
+  const f=S.state.disk_facts||{}, items=(S.state.disk||{}).items||[];
+  m.appendChild(el('h2',null,'台式机真实盘余量（来自 files survey 回执）'));
+  if(f.generated_at){
+    const g=el('div','grid');
+    Object.entries(f.drives||{}).forEach(([k,d])=>{
+      const pct=Math.round(100*d.free_gb/d.total_gb);
+      g.appendChild(el('div','card','<div class="lbl">'+k+': '+esc(d.format||'')+' '+
+        esc(d.label||'')+'</div><div class="kpi '+(pct>25?'ok':'warn')+'">'+
+        d.free_gb.toFixed(1)+' GB 空闲</div><div class="muted">共 '+
+        d.total_gb.toFixed(1)+' GB（空闲 '+pct+'%）</div>'));
+    });
+    if(f.selfcheck){
+      g.appendChild(el('div','card','<div class="lbl">WSL home 空闲</div><div class="kpi ok">'+
+        f.selfcheck.wsl_home_free_gb+' GB</div><div class="muted">'+esc(f.selfcheck.wsl_detail||'')+'</div>'));
+      g.appendChild(el('div','card','<div class="lbl">18 项自检</div><div class="kpi">'+
+        esc(f.selfcheck.summary)+'</div><div class="muted">'+esc(f.selfcheck.job)+'</div>'));
+    }
+    m.appendChild(g);
+    m.appendChild(el('p','muted','<b>结论：</b>'+(f.verdict
+      ? esc(f.verdict.C)+'；'+esc(f.verdict.F)+'。'+esc(f.verdict.note) : '')));
+  } else {
+    m.appendChild(el('div','card','<p style="margin:0">还没有实跑数据：'+
+      '<pre>python3 tools/desk.py run files --timeout 600 --json \'{"action":"survey"}\'</pre></p>'));
   }
-  const t=el('table','','<tr><th>路径</th><th>大小</th><th>分级</th><th>理由</th></tr>');
-  items.forEach(i=>t.appendChild(el('tr',null,'<td class="mono">'+esc(i.path)+'</td><td>'+esc(i.size)+
-    '</td><td><span class="pill '+(i.level==='safe'?'ok':(i.level==='archive'?'warn':'bad'))+'">'+
-    esc(i.level)+'</span></td><td class="muted">'+esc(i.why)+'</td>')));
+
+  m.appendChild(el('h2',null,'两个轮询任务同时在跑（需要你决定保留哪一个）'));
+  const t2=el('table','','<tr><th>任务</th><th>状态</th><th>动作</th><th>上次运行</th></tr>');
+  Object.entries((f.tasks||{})).forEach(([k,t])=>t2.appendChild(el('tr',null,
+    '<td><code>'+esc(t.name)+'</code><div class="tag">'+esc(k)+'</div></td>'+
+    '<td><span class="pill ok">'+esc(t.state)+'</span><div class="tag">'+esc(t.last_result)+'</div></td>'+
+    '<td class="mono" style="font-size:11px">'+esc((t.actions||[]).join(' '))+'</td>'+
+    '<td>'+esc(t.last_run||'')+'</td>')));
+  m.appendChild(t2);
+  m.appendChild(el('p','muted','两个任务在同一个 60 秒周期里同时触发（16:29:29）。'+
+    '这会抢单、互盖心跳，是协议里明令禁止的「多 worker」。保留 F: 那份、停掉 C: 那份的触发即可。'));
+
+  m.appendChild(el('h2',null,'可回收清单（分级）'));
+  if(!items.length){ m.appendChild(el('p','muted','无数据')); return; }
+  const t=el('table','','<tr><th>路径</th><th>大小</th><th>分级</th><th>为什么</th></tr>');
+  items.forEach(i=>{
+    const cls=i.level==='safe'?'ok':(i.level==='archive'?'warn':'bad');
+    t.appendChild(el('tr',null,'<td class="mono" style="font-size:11px">'+esc(i.path)+'</td>'+
+      '<td>'+esc(i.size)+'</td><td><span class="pill '+cls+'">'+esc(i.level)+'</span></td>'+
+      '<td class="muted">'+esc(i.why)+'<div class="tag">重建：'+esc(i.rebuild||'—')+'</div></td>'));
+  });
   m.appendChild(t);
+
+  m.appendChild(el('h2',null,'一键唤醒台式机（不是笔记本）'));
+  m.appendChild(el('div','card',
+    '<pre>powershell -File arena-desk\\scripts\\wake_desktop.ps1 -Action status\n'+
+    'powershell -File arena-desk\\scripts\\wake_desktop.ps1 -Action wake -Mac <台式机网卡MAC>\n'+
+    'powershell -File arena-desk\\scripts\\wake_desktop.ps1 -DisableOldDesk -Action status</pre>'+
+    '<p class="muted" style="margin:8px 0 0">Wake-on-LAN 只在「网卡开了 WOL 且路由器还留着 ARP」时有效；'+
+    '脚本会在发完魔术包后<b>等心跳变新鲜</b>来证明它真醒了，而不是说一句“应该醒了”。</p>'));
 }
 /* ---------------- skills ---------------- */
 function renderSkill(m){
@@ -559,6 +845,15 @@ class Handler(BaseHTTPRequestHandler):
                     return self._send(200, json.dumps({"name": name, "body": sk["body"]},
                                                       ensure_ascii=False))
             return self._send(404, json.dumps({"error": "no such skill"}))
+        if path == "/api/chat":
+            chat_id = ""
+            for part in query.split("&"):
+                if part.startswith("id="):
+                    chat_id = part[3:]
+            chat = read_chat(chat_id)
+            if chat is None:
+                return self._send(404, json.dumps({"error": "no such chat"}))
+            return self._send(200, json.dumps(chat, ensure_ascii=False))
         if path.startswith("/files/"):
             rel = path[len("/files/"):]
             full = os.path.abspath(os.path.join(HERE, rel))
@@ -571,16 +866,35 @@ class Handler(BaseHTTPRequestHandler):
         return self._send(404, json.dumps({"error": "not found"}))
 
     def do_POST(self):
-        if self.path.split("?")[0] != "/api/dispatch":
-            return self._send(404, json.dumps({"error": "not found"}))
-        if not self.allow_dispatch:
-            return self._send(403, json.dumps({
-                "error": "read-only mode: restart with --allow-dispatch to queue real jobs"}))
+        route = self.path.split("?")[0]
         length = int(self.headers.get("content-length") or 0)
         try:
             body = json.loads(self.rfile.read(length) or b"{}")
         except ValueError:
             return self._send(400, json.dumps({"error": "bad json"}))
+
+        # Chat archiving is local-only and data-only: it is safe read/write on
+        # the loopback interface, and it is the whole point of this workbench.
+        if route == "/api/chat/save":
+            try:
+                chat = save_chat(body)
+            except ValueError as exc:
+                return self._send(400, json.dumps({"error": str(exc)}))
+            return self._send(200, json.dumps({"ok": True, "chat": chat}, ensure_ascii=False))
+        if route == "/api/chat/delete":
+            return self._send(200, json.dumps(
+                {"ok": delete_chat(str(body.get("id") or ""))}))
+        if route == "/api/chat/commit":
+            if not args_allow_commit:
+                return self._send(403, json.dumps({
+                    "error": "committing is off: restart with --allow-commit"}))
+            return self._send(200, json.dumps(commit_chats(), ensure_ascii=False))
+
+        if route != "/api/dispatch":
+            return self._send(404, json.dumps({"error": "not found"}))
+        if not self.allow_dispatch:
+            return self._send(403, json.dumps({
+                "error": "read-only mode: restart with --allow-dispatch to queue real jobs"}))
         kind = str(body.get("kind") or "ping")
         if not re.match(r"^[a-z]{2,12}$", kind):
             return self._send(400, json.dumps({"error": "bad kind"}))
@@ -595,6 +909,8 @@ def main(argv=None):
     ap.add_argument("--open", action="store_true", help="open a browser tab")
     ap.add_argument("--allow-dispatch", action="store_true",
                     help="enable POST /api/dispatch (queues real mailbox jobs)")
+    ap.add_argument("--allow-commit", action="store_true",
+                    help="enable POST /api/chat/commit (commits arena-desk/data/chats)")
     ap.add_argument("--refresh", action="store_true", help="rebuild the git ledger first")
     args = ap.parse_args(argv)
 
@@ -602,7 +918,9 @@ def main(argv=None):
         script = os.path.join(HERE, "scripts", "build_ledger.py")
         subprocess.run([sys.executable, script], cwd=ROOT, check=False)
 
+    global args_allow_commit
     Handler.allow_dispatch = args.allow_dispatch
+    args_allow_commit = args.allow_commit
     httpd = ThreadingHTTPServer((args.host, args.port), Handler)
     url = "http://%s:%d/" % ("127.0.0.1" if args.host in ("0.0.0.0", "") else args.host,
                              args.port)
@@ -611,7 +929,11 @@ def main(argv=None):
     if args.allow_dispatch:
         print("  dispatch ENABLED - POST /api/dispatch queues real jobs")
     else:
-        print("  read-only (pass --allow-dispatch to let the UI queue jobs)")
+        print("  dispatch off (pass --allow-dispatch to let the UI queue jobs)")
+    if args.allow_commit:
+        print("  chat commit ENABLED - POST /api/chat/commit stages data/chats and pushes")
+    else:
+        print("  chat commit off (pass --allow-commit to let the UI save chats to git)")
     if args.open:
         threading.Timer(1.0, lambda: webbrowser.open(url)).start()
     try:

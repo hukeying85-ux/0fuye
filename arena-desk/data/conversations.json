@@ -2,25 +2,26 @@
   "schema": "arena.ledger.v1",
   "note": "每一行来自 git：arena/<id>-0fuye-jobs 的 inbox + hub/mailbox 的 outbox",
   "summary": {
-    "generated_at": "2026-12-08T08:17:41.647627+00:00",
+    "generated_at": "2026-12-08T08:33:05.712482+00:00",
     "sessions": 14,
-    "jobs": 35,
-    "receipts_in_mailbox": 705,
+    "jobs": 37,
+    "receipts_in_mailbox": 707,
     "orphan_receipts": 670,
     "by_kind": {
       "deskfix": 8,
       "douyin": 8,
+      "selfcheck": 4,
       "comfy": 4,
       "deskdiag": 3,
-      "selfcheck": 3,
       "comic": 3,
       "browser": 3,
       "ping": 2,
-      "gmx": 1
+      "gmx": 1,
+      "files": 1
     },
     "by_status": {
-      "ok": 18,
-      "fail": 13,
+      "ok": 19,
+      "fail": 14,
       "unsupported": 2,
       "drift": 1,
       "error": 1
@@ -48,13 +49,14 @@
       },
       "2026-12-08": {
         "douyin": 8,
+        "selfcheck": 3,
         "comfy": 3,
         "browser": 3,
-        "selfcheck": 2,
         "comic": 1,
         "deskfix": 1,
         "deskdiag": 1,
-        "ping": 1
+        "ping": 1,
+        "files": 1
       }
     }
   },
@@ -714,13 +716,15 @@
     {
       "session": "e4e7e264",
       "branch": "arena/e4e7e264-0fuye-jobs",
-      "job_count": 1,
-      "answered": 1,
-      "failed": 0,
+      "job_count": 3,
+      "answered": 3,
+      "failed": 1,
       "first_seen": "2026-12-08T08:02:28+00:00",
-      "last_seen": "2026-12-08T08:02:28+00:00",
+      "last_seen": "2026-12-08T08:28:56+00:00",
       "kinds": [
-        "ping"
+        "files",
+        "ping",
+        "selfcheck"
       ],
       "jobs": [
         {
@@ -734,6 +738,32 @@
           "summary": "DESKTOP-IEUDGS5 alive, gmx 2025.1, 1 gpu(s)",
           "seconds": 0.58,
           "finished_at": "2026-12-08T16:16:54+08:00"
+        },
+        {
+          "id": "20261208T082853-a3aa",
+          "kind": "files",
+          "kind_zh": "F 盘迁移/归档",
+          "note": "disk reclaim: real free space on C:/F:",
+          "created_at": "2026-12-08T08:28:53+00:00",
+          "args": {
+            "action": "survey"
+          },
+          "status": "ok",
+          "summary": "survey: 23 source file(s), 31302199 bytes; F ready True; target conflicts 0",
+          "seconds": 6.76,
+          "finished_at": "2026-12-08T16:29:48+08:00"
+        },
+        {
+          "id": "20261208T082856-6db0",
+          "kind": "selfcheck",
+          "kind_zh": "18 项自检",
+          "note": "disk reclaim: 18-item check incl disk",
+          "created_at": "2026-12-08T08:28:56+00:00",
+          "args": {},
+          "status": "fail",
+          "summary": "selfcheck: 14 pass / 4 warn / 0 fail",
+          "seconds": 30.83,
+          "finished_at": "2026-12-08T16:31:42+08:00"
         }
       ]
     }

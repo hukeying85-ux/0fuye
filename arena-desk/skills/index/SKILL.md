@@ -27,7 +27,7 @@ python3 arena-desk/scripts/build_ledger.py
 
 | skill | 什么时候用 | 入口 |
 |---|---|---|
-| `desk-wake-on-demand` | 重启/断联/换网后，要把笔记本重新接回轮询环路；也要关掉旧 Arena Desk 的开机自启 | `scripts/wake_laptop.ps1` |
+| `desk-wake-on-demand` | 台式机睡了要一键唤醒（WOL + 心跳证据）；也要关掉旧 Arena Desk 的开机自启 | `scripts/wake_desktop.ps1` |
 | `muse-tailscale-bridge` | 想让 Muse（同一 tailnet，现登录在手机）与台式机互相叫醒 | `scripts/muse_bridge.ps1` / `.sh` |
 | `drive-organizer-monthly` | Drive 根目录又摊平了，要按 `YYYY-MM/桶/原名` 归档 | `scripts/plan_drive.py` |
 | `wallpaper-4k-16x9` | 出一批 4K 桌面壁纸（3840×2160）+ 总预览图 + 上传 | `scripts/imagespec.py --kind wallpaper` |

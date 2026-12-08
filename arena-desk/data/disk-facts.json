@@ -1,0 +1,184 @@
+{
+  "schema": "arena.disk.v1",
+  "generated_at": "2026-12-08T16:29:48+08:00",
+  "source_job": "20261208T082853-a3aa",
+  "source_kind": "files survey + selfcheck",
+  "verified": true,
+  "drives": {
+    "C": {
+      "root": "C:\\",
+      "ready": true,
+      "total_bytes": 510811594752,
+      "free_bytes": 254116876288,
+      "total_gb": 475.73,
+      "free_gb": 236.665,
+      "format": "NTFS",
+      "label": ""
+    },
+    "F": {
+      "root": "F:\\",
+      "ready": true,
+      "total_bytes": 4000768323584,
+      "free_bytes": 1353562902528,
+      "total_gb": 3726.006,
+      "free_gb": 1260.604,
+      "format": "NTFS",
+      "label": "新加卷"
+    }
+  },
+  "tasks": {
+    "legacy": {
+      "name": "CGMD-Hub-Poll",
+      "exists": true,
+      "state": "Ready",
+      "actions": [
+        "C:\\WINDOWS\\System32\\wscript.exe \"C:\\cgmd\\0fuye\\skills\\cgmd-hub\\runner\\CgmdPoll.vbs\""
+      ],
+      "triggers": [
+        "MSFT_TaskTimeTrigger",
+        "MSFT_TaskLogonTrigger"
+      ],
+      "last_result": "0",
+      "last_run": "2026-12-08 16:29:29",
+      "next_run": "2026-12-08 16:30:30"
+    },
+    "f_drive": {
+      "name": "CGMD-Hub-Poll-F",
+      "exists": true,
+      "state": "Ready",
+      "actions": [
+        "F:\\cgmd\\0fuye\\skills\\cgmd-hub\\runner\\CGMDHub.exe --script \"F:\\cgmd\\0fuye\\skills\\cgmd-hub\\runner\\Invoke-CgmdPoll.ps1\""
+      ],
+      "triggers": [
+        "MSFT_TaskTimeTrigger"
+      ],
+      "last_result": "0",
+      "last_run": "2026-12-08 16:29:29",
+      "next_run": "2026-12-08 16:30:30"
+    }
+  },
+  "inventory": {
+    "source_dir": "C:\\cgmd\\0fuye\\skills\\cgmd-hub\\state",
+    "file_count": 23,
+    "total_bytes": 31302199,
+    "total_mb": 29.852,
+    "files": [
+      {
+        "name": "cgmd_100ns_em.edr",
+        "bytes": 745352
+      },
+      {
+        "name": "cgmd_100ns_em.gro",
+        "bytes": 429993
+      },
+      {
+        "name": "cgmd_100ns_em.log",
+        "bytes": 1545013
+      },
+      {
+        "name": "cgmd_100ns_em.tpr",
+        "bytes": 140476
+      },
+      {
+        "name": "cgmd_100ns_em.trr",
+        "bytes": 112272
+      },
+      {
+        "name": "cgmd_100ns_em2.edr",
+        "bytes": 1862072
+      },
+      {
+        "name": "cgmd_100ns_em2.gro",
+        "bytes": 429993
+      },
+      {
+        "name": "cgmd_100ns_em2.log",
+        "bytes": 3835404
+      },
+      {
+        "name": "cgmd_100ns_em2.tpr",
+        "bytes": 140476
+      },
+      {
+        "name": "cgmd_100ns_em2.trr",
+        "bytes": 112272
+      },
+      {
+        "name": "cgmd_100ns_eq.cpt",
+        "bytes": 226368
+      },
+      {
+        "name": "cgmd_100ns_eq.edr",
+        "bytes": 58836
+      },
+      {
+        "name": "cgmd_100ns_eq.gro",
+        "bytes": 654297
+      },
+      {
+        "name": "cgmd_100ns_eq.log",
+        "bytes": 77534
+      },
+      {
+        "name": "cgmd_100ns_eq.tpr",
+        "bytes": 255328
+      },
+      {
+        "name": "cgmd_100ns_eq.xtc",
+        "bytes": 486348
+      },
+      {
+        "name": "cgmd_100ns_prod.cpt",
+        "bytes": 226488
+      },
+      {
+        "name": "cgmd_100ns_prod.edr",
+        "bytes": 601296
+      },
+      {
+        "name": "cgmd_100ns_prod.gro",
+        "bytes": 654297
+      },
+      {
+        "name": "cgmd_100ns_prod.log",
+        "bytes": 521860
+      },
+      {
+        "name": "cgmd_100ns_prod.tpr",
+        "bytes": 252628
+      },
+      {
+        "name": "cgmd_100ns_prod.xtc",
+        "bytes": 17707108
+      },
+      {
+        "name": "cgmd_100ns_prod_prev.cpt",
+        "bytes": 226488
+      }
+    ]
+  },
+  "selfcheck": {
+    "job": "20261208T082856-6db0",
+    "overall": "warn",
+    "summary": {
+      "checks": 18,
+      "passed": 14,
+      "warnings": 4,
+      "failed": 0,
+      "seconds": 28
+    },
+    "wsl_home_free_gb": 855.5,
+    "wsl_detail": "855.5 GB free in WSL home (workdir ~/cgmd-runs)",
+    "warn": {
+      "martini3": "martini_v3.0.0.itp not found; pip install martini-forcefields or set CGMD_MARTINI3_DIR",
+      "python": "missing: vermouth, insane, MDAnalysis, matplotlib | bash code/cgmd/setup_env.sh --install --yes | only the Martini pipeline needs these",
+      "tools": "neither on PATH | only the Martini pipeline needs them; the native GROMACS path does not",
+      "desk-http": "no answer on 127.0.0.1:18765 | start it with code/panel/launch_panel.ps1"
+    }
+  },
+  "verdict": {
+    "C": "236.7 GB free of 475.7 GB (49.7%) - healthy",
+    "F": "1260.6 GB free of 3726.0 GB (33.8%) - healthy",
+    "note": "No EMERGENCY. Reclaim is optional housekeeping, not a rescue."
+  }
+}

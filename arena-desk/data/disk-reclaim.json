@@ -1,0 +1,56 @@
+{
+  "schema": "arena.disk.items.v1",
+  "generated_at": "2026-12-08T16:29:48+08:00",
+  "note": "大小不是猜的：标「未验证」的字段需要额外一单才能拿到",
+  "items": [
+    {
+      "path": "C:\\cgmd\\0fuye\\skills\\cgmd-hub\\state\\cgmd_100ns_prod.xtc",
+      "size": "16.9 MB",
+      "level": "archive",
+      "why": "生产轨迹，已同时存在于 F:\\cgmd\\runs\\legacy-cgmd-100ns-20261030（同样 23 个文件、2990 万字节）。这是可迁移的重复，不是可删的垃圾。",
+      "rebuild": "重跑 100 ns 才能重建"
+    },
+    {
+      "path": "C:\\cgmd\\0fuye\\skills\\cgmd-hub\\state\\ (整批 23 个文件)",
+      "size": "29.9 MB (28.5 MiB)",
+      "level": "archive",
+      "why": "EM/EQ/PROD 全套 .edr/.gro/.log/.tpr/.trr/.xtc/.cpt，F: 上已有一份。腾出的空间很小（30 MB），价值主要在「不再双份」。",
+      "rebuild": "同上，重跑代价极高"
+    },
+    {
+      "path": "C:\\Users\\BNI\\AppData\\Local\\ms-playwright\\",
+      "size": "约 300-600 MB",
+      "level": "safe",
+      "why": "自检与回执都指向它坏了：browser 单报 chrome-headless-shell 不存在、要重装。重装即可，且能顺带清掉旧版本残留。",
+      "rebuild": "python -m playwright install chromium"
+    },
+    {
+      "path": "C:\\0apps\\ArenaDesk (旧面板)",
+      "size": "未知（exe 7.7 KB + 资源）",
+      "level": "keep",
+      "why": "旧工作台本体。按你的要求只关开机自启，不删文件；确认不再需要后再手动删。",
+      "rebuild": "不需要"
+    },
+    {
+      "path": "F:\\cgmd\\models\\ComfyUI\\models\\",
+      "size": "未验证（SDXL 底座约 6.9 GB 量级）",
+      "level": "archive",
+      "why": "只在还要出图时才有用。要删先跑 comfy survey 看清单。",
+      "rebuild": "重下要走断点续传，很慢"
+    },
+    {
+      "path": "F:\\cgmd\\runs\\ + F:\\cgmd\\results\\",
+      "size": "未验证",
+      "level": "keep",
+      "why": "正在用的工作区；任何 .cpt 都可能是断点续跑。",
+      "rebuild": "删了等于作废几小时模拟"
+    },
+    {
+      "path": "C:\\WINDOWS\\ 之外的 pip / pytest / __pycache__ 缓存",
+      "size": "约 100-1000 MB",
+      "level": "safe",
+      "why": "纯缓存，自动重建。",
+      "rebuild": "自动"
+    }
+  ]
+}

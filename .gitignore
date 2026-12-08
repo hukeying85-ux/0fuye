@@ -1,3 +1,6 @@
 
 # workbench local venv (Pillow only)
 .venv/
+
+# python caches
+__pycache__/

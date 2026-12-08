@@ -29,7 +29,7 @@ arena-desk/
     build_ledger.py            从 git 信箱重建台账（--check 可做 CI）
     plan_drive.py              Drive 快照 → 月份归档方案
     imagespec.py               壁纸/表情包尺寸规矩的可执行版本 + 总预览图
-    wake_laptop.ps1 / .sh      断联后一键唤醒 + 关旧自启
+    wake_desktop.ps1           一键唤醒台式机（WOL + 心跳证据）+ 关旧自启
     muse_bridge.ps1 / .sh      Muse ↔ 台式机 Tailscale 门铃
   skills/                      6 份 SKILL.md（新对话复制即用）
   docs/                        尺寸规矩 / 空间回收 / 唤醒 / Muse 四份说明
@@ -52,15 +52,18 @@ arena-desk/
 ## 已验证的部分（2026-12-08）
 
 - `desk.py doctor`：`alive: true`，16 种 kind，心跳 12.3 min，worker 报告 0.5 min。
+- `files survey`（工单 `20260828/…a3aa`）：C: 236.7/475.7 GB、F: 1260.6/3726.0 GB 空闲；
+  `CGMD-Hub-Poll` 与 `CGMD-Hub-Poll-F` **同一秒触发**（多 worker，需要停一个）。
+- `selfcheck`（工单 `…6db0`）：14 pass / 4 warn / 0 fail，WSL home 855.5 GB 空闲。
 - 派单实测：`20261208T080228-adce`（ping）由 `DESKTOP-IEUDGS5` 在 16:16:54 回执 `ok`，
   0.58 s，`gmx 2025.1`、`RTX A4000 16 GB`，`lan` 里含 tailnet `100.84.137.117`。
 - `imagespec.py demo`：6 张不同比例素材 → 全部精确 3840×2160，`verify` ok，预览图生成。
-- `wake_laptop.sh --status`：在本沙箱实跑通过（git + github 可达 + desk alive）。
+- `wake_desktop.ps1 -Action status` 依赖的 doctor / ARP / WOL 逻辑在沙箱内无法执行 Windows 分支，只做了纯 ASCII 与配平检查。
 - `workbench.py`：8 个 tab 的 API 全部 200，预览图可访问。
 
 ## 没有验证的部分（不许当成已完成）
 
-- `wake_laptop.ps1`、`muse_bridge.ps1`：**没有 Windows 机器可跑**，只做了纯 ASCII 与花括号
+- `wake_desktop.ps1`、`muse_bridge.ps1`：**没有 Windows 机器可跑**，只做了纯 ASCII 与花括号
   配平检查。第一次在你的笔记本上跑请先用 `-Status`。
 - 台式机空间盘点：需要台式机在线时执行 `files survey`，本文档里的体积是历史记录的估计。
 - Drive 归档：按你的要求**只出方案，没有搬动任何文件**。
