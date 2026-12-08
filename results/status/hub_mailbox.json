@@ -1,6 +1,6 @@
 {
     "schema":  "cgmd.mailbox.worker.v1",
-    "generated_at":  "2026-12-08T15:02:16+08:00",
+    "generated_at":  "2026-12-08T15:07:23+08:00",
     "host":  "DESKTOP-IEUDGS5",
     "ref":  "hub/mailbox",
     "state":  "ran",
@@ -177,12 +177,6 @@
                      "20261208T065542-765c":  1
                  },
     "log_tail":  [
-                     "2026-12-08 14:51:27 [INFO] mailbox: 1 queued, running at most 1",
-                     "2026-12-08 14:51:27 [INFO] job kind=files",
-                     "2026-12-08 14:51:35 [INFO] job 20261208T064949-8a94 (files) -\u003e ok: F: watcher enabled and legacy watcher disabled; current running poll was not stopped",
-                     "2026-12-08 14:53:16 [INFO] mailbox: 1 queued, running at most 1",
-                     "2026-12-08 14:53:16 [INFO] job kind=files",
-                     "2026-12-08 14:53:20 [INFO] job 20261208T065159-6297 (files) -\u003e ok: status: script C:\\cgmd\\0fuye\\skills\\cgmd-hub\\runner\\Invoke-CgmdFiles.ps1; state C:\\cgmd\\0fuye\\skills\\cgmd-hub\\state; F deployment ready False",
                      "2026-12-08 14:54:07 [INFO] job kind=comfy",
                      "2026-12-08 14:54:10 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261208T065318-6406 (comfy) -\u003e ok: comfy survey -\u003e ok: comfy survey -\u003e ok",
                      "2026-12-08 14:54:17 [INFO] job kind=smoke",
@@ -236,7 +230,13 @@
                      "2026-12-08 15:01:47 [INFO] job kind=douyin",
                      "2026-12-08 15:01:53 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261208T070117-af29 (douyin) -\u003e fail: douyin -\u003e fail: 0 张原片 -\u003e C:\\cgmd\\0fuye\\results\\cgmd\\douyin\\20261208-150147",
                      "2026-12-08 15:01:57 [INFO] job kind=gmx",
-                     "2026-12-08 15:01:57 [INFO] peer hukeying85-ux/JevHarness [hub/mailbox] job 20261208T070046-e3a4 (gmx) -\u003e fail: gmx check -s cgmd_100ns_prod.tpr exit 1: CGMD_EXIT_CODE=1 "
+                     "2026-12-08 15:01:57 [INFO] peer hukeying85-ux/JevHarness [hub/mailbox] job 20261208T070046-e3a4 (gmx) -\u003e fail: gmx check -s cgmd_100ns_prod.tpr exit 1: CGMD_EXIT_CODE=1 ",
+                     "2026-12-08 15:03:26 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-08 15:05:28 [INFO] job kind=douyin",
+                     "2026-12-08 15:05:32 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261208T070338-6622 (douyin) -\u003e fail: douyin -\u003e fail: 0 张原片 -\u003e C:\\cgmd\\0fuye\\results\\cgmd\\douyin\\20261208-150528",
+                     "2026-12-08 15:06:16 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-08 15:06:21 [INFO] job kind=gmx",
+                     "2026-12-08 15:06:22 [INFO] peer hukeying85-ux/JevHarness [hub/mailbox] job 20261208T070238-3695 (gmx) -\u003e fail: gmx mdrun -s cgmd_100ns_prod.tpr -nsteps 100 -deffnm deskprobe -ntmpi 1 -ntomp 12 -nb gpu -pme gpu -bonded gpu exit 1: CGMD_EXIT_CODE=1 "
                  ],
     "call_tail":  [
 
@@ -252,70 +252,6 @@
                        "hukeying85-ux/AgentArena"
                    ],
     "peers":  [
-                  {
-                      "peer":  "hukeying85-ux/skills",
-                      "status":  "empty",
-                      "ran":  0,
-                      "note":  "2 branch(es) scanned",
-                      "refs":  [
-                                   "arena/8aa53e4c-skills",
-                                   "arena/d0c000c7-skills"
-                               ]
-                  },
-                  {
-                      "peer":  "hukeying85-ux/FDE-the-Guidance-Book-of-Forward-Deployed-Engineer",
-                      "status":  "empty",
-                      "ran":  0,
-                      "note":  "1 branch(es) scanned",
-                      "refs":  [
-                                   "arena/e6ffa903-fde-the-guidance-book-of-forwa"
-                               ]
-                  },
-                  {
-                      "peer":  "hukeying85-ux/AgentArena",
-                      "status":  "empty",
-                      "ran":  0,
-                      "note":  "4 branch(es) scanned",
-                      "refs":  [
-                                   "arena/01a090f5-agentarena",
-                                   "arena/01a09141-agentarena",
-                                   "arena/01a094c1-agentarena",
-                                   "arena/amp-prediction"
-                               ]
-                  },
-                  {
-                      "peer":  "hukeying85-ux/mu",
-                      "status":  "empty",
-                      "ran":  0,
-                      "note":  "1 branch(es) scanned",
-                      "refs":  [
-                                   "arena/ff671749-mu"
-                               ]
-                  },
-                  {
-                      "peer":  "hukeying85-ux/0fuye#arena/7ed6241a-0fuye",
-                      "status":  "ran",
-                      "ran":  1,
-                      "note":  "16 branch(es) scanned",
-                      "refs":  [
-                                   "arena/32cd826e-0fuye",
-                                   "arena/3a8e0140-0fuye",
-                                   "arena/41f575b6-0fuye",
-                                   "arena/47e29393-0fuye",
-                                   "arena/4dd6f102-0fuye",
-                                   "arena/4dd6f102-0fuye-jobs",
-                                   "arena/5308c7fc-0fuye",
-                                   "arena/696fc06f-0fuye",
-                                   "arena/696fc06f-0fuye-jobs",
-                                   "arena/6d1134b9-0fuye",
-                                   "arena/7a7d9004-0fuye",
-                                   "arena/7a7d9004-0fuye-jobs",
-                                   "arena/7ed6241a-0fuye",
-                                   "arena/88ba3795-0fuye",
-                                   "arena/e0596827-0fuye",
-                                   "arena/e45a6b66-0fuye"
-                               ]
-                  },
                   {
                       "peer":  "hukeying85-ux/JevHarness",
                       "status":  "ran",
@@ -374,23 +310,95 @@
                                    "arena/de28dcec-leanrea",
                                    "arena/ed6c462d-leanrea"
                                ]
+                  },
+                  {
+                      "peer":  "hukeying85-ux/skills",
+                      "status":  "empty",
+                      "ran":  0,
+                      "note":  "2 branch(es) scanned",
+                      "refs":  [
+                                   "arena/8aa53e4c-skills",
+                                   "arena/d0c000c7-skills"
+                               ]
+                  },
+                  {
+                      "peer":  "hukeying85-ux/FDE-the-Guidance-Book-of-Forward-Deployed-Engineer",
+                      "status":  "empty",
+                      "ran":  0,
+                      "note":  "1 branch(es) scanned",
+                      "refs":  [
+                                   "arena/e6ffa903-fde-the-guidance-book-of-forwa"
+                               ]
+                  },
+                  {
+                      "peer":  "hukeying85-ux/AgentArena",
+                      "status":  "empty",
+                      "ran":  0,
+                      "note":  "4 branch(es) scanned",
+                      "refs":  [
+                                   "arena/01a090f5-agentarena",
+                                   "arena/01a09141-agentarena",
+                                   "arena/01a094c1-agentarena",
+                                   "arena/amp-prediction"
+                               ]
+                  },
+                  {
+                      "peer":  "hukeying85-ux/mu",
+                      "status":  "empty",
+                      "ran":  0,
+                      "note":  "1 branch(es) scanned",
+                      "refs":  [
+                                   "arena/ff671749-mu"
+                               ]
+                  },
+                  {
+                      "peer":  "hukeying85-ux/0fuye#arena/7ed6241a-0fuye",
+                      "status":  "empty",
+                      "ran":  0,
+                      "note":  "16 branch(es) scanned",
+                      "refs":  [
+                                   "arena/32cd826e-0fuye",
+                                   "arena/3a8e0140-0fuye",
+                                   "arena/41f575b6-0fuye",
+                                   "arena/47e29393-0fuye",
+                                   "arena/4dd6f102-0fuye",
+                                   "arena/4dd6f102-0fuye-jobs",
+                                   "arena/5308c7fc-0fuye",
+                                   "arena/696fc06f-0fuye",
+                                   "arena/696fc06f-0fuye-jobs",
+                                   "arena/6d1134b9-0fuye",
+                                   "arena/7a7d9004-0fuye",
+                                   "arena/7a7d9004-0fuye-jobs",
+                                   "arena/7ed6241a-0fuye",
+                                   "arena/88ba3795-0fuye",
+                                   "arena/e0596827-0fuye",
+                                   "arena/e45a6b66-0fuye"
+                               ]
                   }
               ],
     "processed":  [
                       {
-                          "id":  "20261208T070117-af29",
-                          "kind":  "douyin",
-                          "status":  "fail",
-                          "summary":  "douyin -\u003e fail: 0 张原片 -\u003e C:\\cgmd\\0fuye\\results\\cgmd\\douyin\\20261208-150147"
-                      },
-                      {
-                          "id":  "20261208T070046-e3a4",
+                          "id":  "20261208T070238-3695",
                           "kind":  "gmx",
                           "status":  "fail",
-                          "summary":  "gmx check -s cgmd_100ns_prod.tpr exit 1: CGMD_EXIT_CODE=1 "
+                          "summary":  "gmx mdrun -s cgmd_100ns_prod.tpr -nsteps 100 -deffnm deskprobe -ntmpi 1 -ntomp 12 -nb gpu -pme gpu -bonded gpu exit 1: CGMD_EXIT_CODE=1 "
                       }
                   ],
     "recent":  [
+                   {
+                       "id":  "20261208T070238-3695",
+                       "kind":  "gmx",
+                       "status":  "fail",
+                       "summary":  "gmx mdrun -s cgmd_100ns_prod.tpr -nsteps 100 -deffnm deskprobe -ntmpi 1 -ntomp 12 -nb gpu -pme gpu -bonded gpu exit 1: CGMD_EXIT_CODE=1 ",
+                       "finished_at":  "2026-12-08T15:06:22+08:00"
+                   },
+                   {
+                       "id":  "20261208T070338-6622",
+                       "kind":  "douyin",
+                       "status":  "fail",
+                       "summary":  "douyin -\u003e fail: 0 张原片 -\u003e C:\\cgmd\\0fuye\\results\\cgmd\\douyin\\20261208-150528",
+                       "finished_at":  "2026-12-08T15:05:32+08:00"
+                   },
                    {
                        "id":  "20261208T070117-af29",
                        "kind":  "douyin",
@@ -516,20 +524,6 @@
                        "status":  "unsupported",
                        "summary":  "unknown kind: cgmd",
                        "finished_at":  "2026-12-08T14:45:01+08:00"
-                   },
-                   {
-                       "id":  "20261208T064014-7e37",
-                       "kind":  "files",
-                       "status":  "ok",
-                       "summary":  "survey: 23 source file(s), 31302199 bytes; F ready True; target conflicts 0",
-                       "finished_at":  "2026-12-08T14:42:22+08:00"
-                   },
-                   {
-                       "id":  "20261208T064219-179d",
-                       "kind":  "deskdiag",
-                       "status":  "ok",
-                       "summary":  "desk C:\\0apps\\ArenaDesk | drift 0 | served boot-fallback True | tasks 4",
-                       "finished_at":  "2026-12-08T14:43:01+08:00"
                    }
                ]
 }
