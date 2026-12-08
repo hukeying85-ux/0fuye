@@ -1,0 +1,122 @@
+{
+    "schema":  "cgmd.mailbox.result.v1",
+    "id":  "20261208T080200-61ff",
+    "kind":  "browser",
+    "status":  "ok",
+    "summary":  "browser -\u003e ok: browser: chromium 159.0.8154.6 ready",
+    "detail":  {
+                   "python":  "py -3",
+                   "check_only":  false,
+                   "outdir":  "C:\\cgmd\\0fuye\\results\\cgmd\\browser\\20261208-160315",
+                   "seconds":  106.3,
+                   "exit_code":  0,
+                   "command":  "py -3 \"C:\\cgmd\\0fuye\\skills\\cgmd-hub\\scripts\\install_browser.py\" --out \"C:\\cgmd\\0fuye\\results\\cgmd\\browser\\20261208-160315\\receipt.json\" --quiet",
+                   "receipt":  {
+                                   "schema":  "cgmd.browser.v1",
+                                   "action":  "browser",
+                                   "mode":  "install",
+                                   "ok":  true,
+                                   "version":  "159.0.8154.6",
+                                   "error":  "",
+                                   "items":  [
+                                                 {
+                                                     "command":  [
+                                                                     "import",
+                                                                     "playwright"
+                                                                 ],
+                                                     "exit_code":  0,
+                                                     "stdout_tail":  [
+                                                                         "already installed"
+                                                                     ],
+                                                     "index":  "(cached)"
+                                                 },
+                                                 {
+                                                     "command":  [
+                                                                     "C:\\Users\\BNI\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+                                                                     "-m",
+                                                                     "playwright",
+                                                                     "install",
+                                                                     "chromium"
+                                                                 ],
+                                                     "exit_code":  1,
+                                                     "seconds":  69.5,
+                                                     "stdout_tail":  [
+                                                                         "Error: Download failure, code=1",
+                                                                         "    at ChildProcess.\u003canonymous\u003e (C:\\Users\\BNI\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\playwright\\driver\\package\\lib\\coreBundle.js:34127:32)",
+                                                                         "    at ChildProcess.emit (node:events:514:20)",
+                                                                         "    at ChildProcess._handle.onexit (node:internal/child_process:324:12)"
+                                                                     ],
+                                                     "stderr_tail":  [
+                                                                         "    at emitErrorCloseNT (node:internal/streams/destroy:129:3)",
+                                                                         "    at process.processTicksAndRejections (node:internal/process/task_queues:90:21)",
+                                                                         "Error: Download failed: server closed connection. URL: https://cdn.playwright.dev/builds/cft/159.0.8154.6/win64/chrome-win64.zip",
+                                                                         "    at IncomingMessage.\u003canonymous\u003e (C:\\Users\\BNI\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\playwright\\driver\\package\\lib\\coreBundle.js:34278:24)",
+                                                                         "    at IncomingMessage.emit (node:events:514:20)",
+                                                                         "    at emitErrorNT (node:internal/streams/destroy:170:8)",
+                                                                         "    at emitErrorCloseNT (node:internal/streams/destroy:129:3)",
+                                                                         "    at process.processTicksAndRejections (node:internal/process/task_queues:90:21)"
+                                                                     ],
+                                                     "host":  "default",
+                                                     "target":  "chromium"
+                                                 },
+                                                 {
+                                                     "command":  [
+                                                                     "C:\\Users\\BNI\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+                                                                     "-m",
+                                                                     "playwright",
+                                                                     "install",
+                                                                     "chromium-headless-shell"
+                                                                 ],
+                                                     "exit_code":  0,
+                                                     "seconds":  35.2,
+                                                     "stdout_tail":  [
+                                                                         "|鈻犫枲鈻犫枲鈻犫枲鈻犫枲鈻犫枲鈻犫枲鈻犫枲鈻犫枲鈻犫枲鈻犫枲鈻犫枲鈻犫枲鈻犫枲鈻犫枲鈻犫枲鈻犫枲鈻犫枲鈻犫枲鈻犫枲鈻犫枲鈻犫枲鈻犫枲鈻犫枲鈻犫枲鈻犫枲鈻犫枲鈻犫枲鈻犫枲                        |  70% of 0.1 MiB",
+                                                                         "|鈻犫枲鈻犫枲鈻犫枲鈻犫枲鈻犫枲鈻犫枲鈻犫枲鈻犫枲鈻犫枲鈻犫枲鈻犫枲鈻犫枲鈻犫枲鈻犫枲鈻犫枲鈻犫枲鈻犫枲鈻犫枲鈻犫枲鈻犫枲鈻犫枲鈻犫枲鈻犫枲鈻犫枲鈻犫枲鈻犫枲鈻犫枲鈻犫枲鈻犫枲鈻犫枲鈻犫枲鈻犫枲                |  82% of 0.1 MiB",
+                                                                         "|鈻犫枲鈻犫枲鈻犫枲鈻犫枲鈻犫枲鈻犫枲鈻犫枲鈻犫枲鈻犫枲鈻犫枲鈻犫枲鈻犫枲鈻犫枲鈻犫枲鈻犫枲鈻犫枲鈻犫枲鈻犫枲鈻犫枲鈻犫枲鈻犫枲鈻犫枲鈻犫枲鈻犫枲鈻犫枲鈻犫枲鈻犫枲鈻犫枲鈻犫枲鈻犫枲鈻犫枲鈻犫枲鈻犫枲鈻犫枲鈻犫枲鈻犫枲鈻犫枲鈻犫枲鈻犫枲鈻犫枲| 100% of 0.1 MiB",
+                                                                         "Winldd (playwright winldd v1007) downloaded to C:\\Users\\BNI\\AppData\\Local\\ms-playwright\\winldd-1007"
+                                                                     ],
+                                                     "stderr_tail":  [
+                                                                         ""
+                                                                     ],
+                                                     "host":  "default",
+                                                     "target":  "chromium-headless-shell"
+                                                 },
+                                                 {
+                                                     "command":  [
+                                                                     "C:\\Users\\BNI\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+                                                                     "-m",
+                                                                     "playwright",
+                                                                     "install",
+                                                                     "chromium-headless-shell"
+                                                                 ],
+                                                     "exit_code":  0,
+                                                     "seconds":  35.2,
+                                                     "stdout_tail":  [
+                                                                         "|鈻犫枲鈻犫枲鈻犫枲鈻犫枲鈻犫枲鈻犫枲鈻犫枲鈻犫枲鈻犫枲鈻犫枲鈻犫枲鈻犫枲鈻犫枲鈻犫枲鈻犫枲鈻犫枲鈻犫枲鈻犫枲鈻犫枲鈻犫枲鈻犫枲鈻犫枲鈻犫枲鈻犫枲鈻犫枲鈻犫枲鈻犫枲鈻犫枲                        |  70% of 0.1 MiB",
+                                                                         "|鈻犫枲鈻犫枲鈻犫枲鈻犫枲鈻犫枲鈻犫枲鈻犫枲鈻犫枲鈻犫枲鈻犫枲鈻犫枲鈻犫枲鈻犫枲鈻犫枲鈻犫枲鈻犫枲鈻犫枲鈻犫枲鈻犫枲鈻犫枲鈻犫枲鈻犫枲鈻犫枲鈻犫枲鈻犫枲鈻犫枲鈻犫枲鈻犫枲鈻犫枲鈻犫枲鈻犫枲鈻犫枲                |  82% of 0.1 MiB",
+                                                                         "|鈻犫枲鈻犫枲鈻犫枲鈻犫枲鈻犫枲鈻犫枲鈻犫枲鈻犫枲鈻犫枲鈻犫枲鈻犫枲鈻犫枲鈻犫枲鈻犫枲鈻犫枲鈻犫枲鈻犫枲鈻犫枲鈻犫枲鈻犫枲鈻犫枲鈻犫枲鈻犫枲鈻犫枲鈻犫枲鈻犫枲鈻犫枲鈻犫枲鈻犫枲鈻犫枲鈻犫枲鈻犫枲鈻犫枲鈻犫枲鈻犫枲鈻犫枲鈻犫枲鈻犫枲鈻犫枲鈻犫枲| 100% of 0.1 MiB",
+                                                                         "Winldd (playwright winldd v1007) downloaded to C:\\Users\\BNI\\AppData\\Local\\ms-playwright\\winldd-1007"
+                                                                     ],
+                                                     "stderr_tail":  [
+                                                                         ""
+                                                                     ],
+                                                     "host":  "default",
+                                                     "target":  "chromium-headless-shell"
+                                                 }
+                                             ],
+                                   "python":  "C:\\Users\\BNI\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+                                   "seconds":  106.0,
+                                   "summary":  "browser: chromium 159.0.8154.6 ready"
+                               }
+               },
+    "logs_tail":  [
+                      "CGMD_EXIT_CODE=0 "
+                  ],
+    "note":  "",
+    "requested_by":  "user",
+    "peer":  "hukeying85-ux/0fuye#arena/7ed6241a-0fuye",
+    "worker":  "DESKTOP-IEUDGS5",
+    "started_at":  "2026-12-08T16:03:15+08:00",
+    "finished_at":  "2026-12-08T16:05:01+08:00",
+    "seconds":  106.63
+}
