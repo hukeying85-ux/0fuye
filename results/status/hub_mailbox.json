@@ -1,6 +1,6 @@
 {
     "schema":  "cgmd.mailbox.worker.v1",
-    "generated_at":  "2026-12-08T15:17:55+08:00",
+    "generated_at":  "2026-12-08T15:23:35+08:00",
     "host":  "DESKTOP-IEUDGS5",
     "ref":  "hub/mailbox",
     "state":  "ran",
@@ -177,12 +177,6 @@
                      "20261208T065542-765c":  1
                  },
     "log_tail":  [
-                     "hint: the same ref. If you want to integrate the remote changes, use",
-                     "hint: \u0027git pull\u0027 before pushing again.",
-                     "hint: See the \u0027Note about fast-forwards\u0027 in \u0027git push --help\u0027 for details.",
-                     "2026-12-08 14:55:15 [INFO] mailbox: 1 queued, running at most 1",
-                     "2026-12-08 14:55:15 [INFO] job kind=pipeline",
-                     "2026-12-08 14:55:19 [INFO] job 20261208T065348-9441 (pipeline) -\u003e unsupported: python 3.12.10 is missing: vermouth, insane (rerun with install=true)",
                      "2026-12-08 14:55:52 [INFO] job kind=selfcheck",
                      "2026-12-08 14:55:54 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261208T065335-655b (selfcheck) -\u003e fail: selfcheck: 15 pass / 3 warn / 0 fail",
                      "2026-12-08 14:55:57 [INFO] job kind=pipeline",
@@ -236,7 +230,13 @@
                      "2026-12-08 15:15:40 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261208T071327-5090 (douyin) -\u003e fail: douyin -\u003e fail: 0 张原片 -\u003e C:\\cgmd\\0fuye\\results\\cgmd\\douyin\\20261208-151525",
                      "2026-12-08 15:16:28 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-08 15:16:31 [INFO] job kind=selfcheck",
-                     "2026-12-08 15:17:03 [INFO] peer hukeying85-ux/JevHarness [hub/mailbox] job 20261208T071550-445b (selfcheck) -\u003e fail: selfcheck: 15 pass / 3 warn / 0 fail"
+                     "2026-12-08 15:17:03 [INFO] peer hukeying85-ux/JevHarness [hub/mailbox] job 20261208T071550-445b (selfcheck) -\u003e fail: selfcheck: 15 pass / 3 warn / 0 fail",
+                     "2026-12-08 15:18:16 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-08 15:21:33 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-08 15:21:42 [INFO] job kind=cgmd",
+                     "2026-12-08 15:21:42 [INFO] peer hukeying85-ux/JevHarness [hub/mailbox] job 20261208T071821-1c9e (cgmd) -\u003e unsupported: unknown kind: cgmd",
+                     "2026-12-08 15:22:51 [INFO] job kind=douyin",
+                     "2026-12-08 15:23:29 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261208T072014-6728 (douyin) -\u003e ok: douyin -\u003e ok: 3 张原片 -\u003e C:\\cgmd\\0fuye\\results\\cgmd\\douyin\\20261208-152251"
                  ],
     "call_tail":  [
 
@@ -353,8 +353,8 @@
                   },
                   {
                       "peer":  "hukeying85-ux/0fuye#arena/7ed6241a-0fuye",
-                      "status":  "empty",
-                      "ran":  0,
+                      "status":  "ran",
+                      "ran":  1,
                       "note":  "16 branch(es) scanned",
                       "refs":  [
                                    "arena/32cd826e-0fuye",
@@ -378,13 +378,33 @@
               ],
     "processed":  [
                       {
-                          "id":  "20261208T071550-445b",
-                          "kind":  "selfcheck",
-                          "status":  "fail",
-                          "summary":  "selfcheck: 15 pass / 3 warn / 0 fail"
+                          "id":  "20261208T071821-1c9e",
+                          "kind":  "cgmd",
+                          "status":  "unsupported",
+                          "summary":  "unknown kind: cgmd"
+                      },
+                      {
+                          "id":  "20261208T072014-6728",
+                          "kind":  "douyin",
+                          "status":  "ok",
+                          "summary":  "douyin -\u003e ok: 3 张原片 -\u003e C:\\cgmd\\0fuye\\results\\cgmd\\douyin\\20261208-152251"
                       }
                   ],
     "recent":  [
+                   {
+                       "id":  "20261208T071821-1c9e",
+                       "kind":  "cgmd",
+                       "status":  "unsupported",
+                       "summary":  "unknown kind: cgmd",
+                       "finished_at":  "2026-12-08T15:21:42+08:00"
+                   },
+                   {
+                       "id":  "20261208T072014-6728",
+                       "kind":  "douyin",
+                       "status":  "ok",
+                       "summary":  "douyin -\u003e ok: 3 张原片 -\u003e C:\\cgmd\\0fuye\\results\\cgmd\\douyin\\20261208-152251",
+                       "finished_at":  "2026-12-08T15:23:29+08:00"
+                   },
                    {
                        "id":  "20261208T071550-445b",
                        "kind":  "selfcheck",
@@ -510,20 +530,6 @@
                        "status":  "ok",
                        "summary":  "comfy survey -\u003e ok: comfy survey -\u003e ok",
                        "finished_at":  "2026-12-08T14:54:10+08:00"
-                   },
-                   {
-                       "id":  "20261208T065258-6b7f",
-                       "kind":  "smoke",
-                       "status":  "ok",
-                       "summary":  "gmx 2025.1: 100 ps integrated on gpu",
-                       "finished_at":  "2026-12-08T14:54:18+08:00"
-                   },
-                   {
-                       "id":  "20261208T064949-8a94",
-                       "kind":  "files",
-                       "status":  "ok",
-                       "summary":  "F: watcher enabled and legacy watcher disabled; current running poll was not stopped",
-                       "finished_at":  "2026-12-08T14:51:35+08:00"
                    }
                ]
 }
