@@ -1,6 +1,6 @@
 {
     "schema":  "cgmd.mailbox.worker.v1",
-    "generated_at":  "2026-12-08T14:54:51+08:00",
+    "generated_at":  "2026-12-08T14:56:27+08:00",
     "host":  "DESKTOP-IEUDGS5",
     "ref":  "hub/mailbox",
     "state":  "ran",
@@ -11,7 +11,7 @@
     "max_jobs":  1,
     "allow_shell":  false,
     "inbox":  [
-                  "20261208T065159-6297.json"
+                  "20261208T065348-9441.json"
               ],
     "attempts":  {
                      "20261029T063704-9a27":  1,
@@ -172,31 +172,10 @@
                      "20261208T064455-16a7":  1,
                      "20261208T064652-c742":  1,
                      "20261208T064949-8a94":  1,
-                     "20261208T065159-6297":  1
+                     "20261208T065159-6297":  1,
+                     "20261208T065348-9441":  1
                  },
     "log_tail":  [
-                     "+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
-                     "    + CategoryInfo          : NotSpecified: (fatal: Cannot p... been disabled.:String) [], RemoteException",
-                     "    + FullyQualifiedErrorId : NativeCommandError",
-                     " ",
-                     "To https://github.com/hukeying85-ux/0fuye.git",
-                     " ! [rejected]            HEAD -\u003e hub/mailbox (fetch first)",
-                     "error: failed to push some refs to \u0027https://github.com/hukeying85-ux/0fuye.git\u0027",
-                     "hint: Updates were rejected because the remote contains work that you do not",
-                     "hint: have locally. This is usually caused by another repository pushing to",
-                     "hint: the same ref. If you want to integrate the remote changes, use",
-                     "hint: \u0027git pull\u0027 before pushing again.",
-                     "hint: See the \u0027Note about fast-forwards\u0027 in \u0027git push --help\u0027 for details.",
-                     "2026-12-08 14:46:26 [INFO] mailbox: 1 queued, running at most 1",
-                     "2026-12-08 14:46:26 [INFO] job kind=files",
-                     "2026-12-08 14:46:35 [INFO] job 20261208T064455-16a7 (files) -\u003e ok: deployed locked repository at F:\\cgmd\\0fuye on arena/88ba3795-0fuye / 2cc819dc5ffcc2c23d6ed2460a8545f3452fc3eb",
-                     "2026-12-08 14:47:20 [INFO] job kind=selfcheck",
-                     "2026-12-08 14:47:53 [INFO] peer hukeying85-ux/JevHarness [hub/mailbox] job 20261208T064602-4ca9 (selfcheck) -\u003e fail: selfcheck: 15 pass / 3 warn / 0 fail",
-                     "2026-12-08 14:48:17 [WARN] mailbox push rejected (attempt 1): git.exe : fatal: Cannot prompt because user interactivity has been disabled.",
-                     "所在位置 C:\\cgmd\\0fuye\\skills\\cgmd-hub\\runner\\Invoke-CgmdMailbox.ps1:145 字符: 19",
-                     "+         $output = \u0026 git -C $Directory @GitArgs 2\u003e\u00261 | Out-String",
-                     "+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
-                     "    + CategoryInfo          : NotSpecified: (fatal: Cannot p... been disabled.:String) [], RemoteException",
                      "    + FullyQualifiedErrorId : NativeCommandError",
                      " ",
                      "To https://github.com/hukeying85-ux/0fuye.git",
@@ -221,6 +200,28 @@
                      "2026-12-08 14:54:17 [INFO] job kind=smoke",
                      "2026-12-08 14:54:18 [INFO] peer hukeying85-ux/JevHarness [hub/mailbox] job 20261208T065258-6b7f (smoke) -\u003e ok: gmx 2025.1: 100 ps integrated on gpu",
                      "2026-12-08 14:54:42 [WARN] mailbox push rejected (attempt 1): git.exe : fatal: Cannot prompt because user interactivity has been disabled.",
+                     "所在位置 C:\\cgmd\\0fuye\\skills\\cgmd-hub\\runner\\Invoke-CgmdMailbox.ps1:145 字符: 19",
+                     "+         $output = \u0026 git -C $Directory @GitArgs 2\u003e\u00261 | Out-String",
+                     "+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+                     "    + CategoryInfo          : NotSpecified: (fatal: Cannot p... been disabled.:String) [], RemoteException",
+                     "    + FullyQualifiedErrorId : NativeCommandError",
+                     " ",
+                     "To https://github.com/hukeying85-ux/0fuye.git",
+                     " ! [rejected]            HEAD -\u003e hub/mailbox (fetch first)",
+                     "error: failed to push some refs to \u0027https://github.com/hukeying85-ux/0fuye.git\u0027",
+                     "hint: Updates were rejected because the remote contains work that you do not",
+                     "hint: have locally. This is usually caused by another repository pushing to",
+                     "hint: the same ref. If you want to integrate the remote changes, use",
+                     "hint: \u0027git pull\u0027 before pushing again.",
+                     "hint: See the \u0027Note about fast-forwards\u0027 in \u0027git push --help\u0027 for details.",
+                     "2026-12-08 14:55:15 [INFO] mailbox: 1 queued, running at most 1",
+                     "2026-12-08 14:55:15 [INFO] job kind=pipeline",
+                     "2026-12-08 14:55:19 [INFO] job 20261208T065348-9441 (pipeline) -\u003e unsupported: python 3.12.10 is missing: vermouth, insane (rerun with install=true)",
+                     "2026-12-08 14:55:52 [INFO] job kind=selfcheck",
+                     "2026-12-08 14:55:54 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261208T065335-655b (selfcheck) -\u003e fail: selfcheck: 15 pass / 3 warn / 0 fail",
+                     "2026-12-08 14:55:57 [INFO] job kind=pipeline",
+                     "2026-12-08 14:55:59 [INFO] peer hukeying85-ux/JevHarness [hub/mailbox] job 20261208T065506-4ab7 (pipeline) -\u003e unsupported: python 3.12.10 is missing: vermouth, insane (rerun with install=true)",
+                     "2026-12-08 14:56:18 [WARN] mailbox push rejected (attempt 1): git.exe : fatal: Cannot prompt because user interactivity has been disabled.",
                      "所在位置 C:\\cgmd\\0fuye\\skills\\cgmd-hub\\runner\\Invoke-CgmdMailbox.ps1:145 字符: 19",
                      "+         $output = \u0026 git -C $Directory @GitArgs 2\u003e\u00261 | Out-String",
                      "+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
@@ -376,25 +377,46 @@
               ],
     "processed":  [
                       {
-                          "id":  "20261208T065159-6297",
-                          "kind":  "files",
-                          "status":  "ok",
-                          "summary":  "status: script C:\\cgmd\\0fuye\\skills\\cgmd-hub\\runner\\Invoke-CgmdFiles.ps1; state C:\\cgmd\\0fuye\\skills\\cgmd-hub\\state; F deployment ready False"
+                          "id":  "20261208T065348-9441",
+                          "kind":  "pipeline",
+                          "status":  "unsupported",
+                          "summary":  "python 3.12.10 is missing: vermouth, insane (rerun with install=true)"
                       },
                       {
-                          "id":  "20261208T065318-6406",
-                          "kind":  "comfy",
-                          "status":  "ok",
-                          "summary":  "comfy survey -\u003e ok: comfy survey -\u003e ok"
+                          "id":  "20261208T065335-655b",
+                          "kind":  "selfcheck",
+                          "status":  "fail",
+                          "summary":  "selfcheck: 15 pass / 3 warn / 0 fail"
                       },
                       {
-                          "id":  "20261208T065258-6b7f",
-                          "kind":  "smoke",
-                          "status":  "ok",
-                          "summary":  "gmx 2025.1: 100 ps integrated on gpu"
+                          "id":  "20261208T065506-4ab7",
+                          "kind":  "pipeline",
+                          "status":  "unsupported",
+                          "summary":  "python 3.12.10 is missing: vermouth, insane (rerun with install=true)"
                       }
                   ],
     "recent":  [
+                   {
+                       "id":  "20261208T065348-9441",
+                       "kind":  "pipeline",
+                       "status":  "unsupported",
+                       "summary":  "python 3.12.10 is missing: vermouth, insane (rerun with install=true)",
+                       "finished_at":  "2026-12-08T14:55:19+08:00"
+                   },
+                   {
+                       "id":  "20261208T065335-655b",
+                       "kind":  "selfcheck",
+                       "status":  "fail",
+                       "summary":  "selfcheck: 15 pass / 3 warn / 0 fail",
+                       "finished_at":  "2026-12-08T14:55:54+08:00"
+                   },
+                   {
+                       "id":  "20261208T065506-4ab7",
+                       "kind":  "pipeline",
+                       "status":  "unsupported",
+                       "summary":  "python 3.12.10 is missing: vermouth, insane (rerun with install=true)",
+                       "finished_at":  "2026-12-08T14:55:59+08:00"
+                   },
                    {
                        "id":  "20261208T065159-6297",
                        "kind":  "files",
@@ -513,27 +535,6 @@
                        "status":  "ok",
                        "summary":  "comic auto -\u003e ok: models-survey exit 0; comic-deploy exit 0; models-install exit 0; models-verify exit 0",
                        "finished_at":  "2026-12-08T08:01:42+08:00"
-                   },
-                   {
-                       "id":  "20261207T103108-cd8e",
-                       "kind":  "deskfix",
-                       "status":  "ok",
-                       "summary":  "panel up | boot task trigger 1 | launched True | self-heal repaired | branch arena/4dd6f102-0fuye",
-                       "finished_at":  "2026-12-07T18:33:31+08:00"
-                   },
-                   {
-                       "id":  "20261207T103019-97a2",
-                       "kind":  "unknown",
-                       "status":  "error",
-                       "summary":  "peer request JSON could not be parsed",
-                       "finished_at":  "2026-12-07T18:30:42+08:00"
-                   },
-                   {
-                       "id":  "20261207T074724-c679",
-                       "kind":  "deskdiag",
-                       "status":  "ok",
-                       "summary":  "desk C:\\0apps\\ArenaDesk | drift 0 | served boot-fallback True | tasks 4",
-                       "finished_at":  "2026-12-07T16:44:49+08:00"
                    }
                ]
 }
