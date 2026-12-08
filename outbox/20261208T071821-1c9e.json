@@ -1,0 +1,18 @@
+{
+    "schema":  "cgmd.mailbox.result.v1",
+    "id":  "20261208T071821-1c9e",
+    "kind":  "cgmd",
+    "status":  "unsupported",
+    "summary":  "unknown kind: cgmd",
+    "detail":  null,
+    "logs_tail":  [
+
+                  ],
+    "note":  "agent doctor",
+    "requested_by":  "user",
+    "peer":  "hukeying85-ux/JevHarness",
+    "worker":  "DESKTOP-IEUDGS5",
+    "started_at":  "2026-12-08T15:21:42+08:00",
+    "finished_at":  "2026-12-08T15:21:42+08:00",
+    "seconds":  0.03
+}
