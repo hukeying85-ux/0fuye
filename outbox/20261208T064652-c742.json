@@ -1,0 +1,160 @@
+{
+    "schema":  "cgmd.mailbox.result.v1",
+    "id":  "20261208T064652-c742",
+    "kind":  "files",
+    "status":  "ok",
+    "summary":  "F: watcher task staged and left disabled; legacy watcher unchanged; backups in F:\\cgmd\\results\\legacy-cgmd-100ns-20261030\\scheduled-task-backups",
+    "detail":  {
+                   "action":  "handover_stage",
+                   "worker":  "DESKTOP-IEUDGS5",
+                   "script":  "C:\\cgmd\\0fuye\\skills\\cgmd-hub\\runner\\Invoke-CgmdFiles.ps1",
+                   "hub_root":  "C:\\cgmd\\0fuye\\skills\\cgmd-hub",
+                   "state_dir":  "C:\\cgmd\\0fuye\\skills\\cgmd-hub\\state",
+                   "log_dir":  "C:\\cgmd\\0fuye\\skills\\cgmd-hub\\logs",
+                   "repo_path":  "C:\\cgmd\\0fuye",
+                   "config_path":  "C:\\cgmd\\0fuye\\skills\\cgmd-hub\\config\\cgmd_hub.local.json",
+                   "branch":  "arena/88ba3795-0fuye",
+                   "source_dir":  "C:\\cgmd\\0fuye\\skills\\cgmd-hub\\state",
+                   "target_repo":  "F:\\cgmd\\0fuye",
+                   "run_root":  "F:\\cgmd\\runs",
+                   "result_root":  "F:\\cgmd\\results",
+                   "task_id":  "legacy-cgmd-100ns-20261030",
+                   "target_run_dir":  "F:\\cgmd\\runs\\legacy-cgmd-100ns-20261030",
+                   "target_result_dir":  "F:\\cgmd\\results\\legacy-cgmd-100ns-20261030",
+                   "old_task_name":  "CGMD-Hub-Poll",
+                   "new_task_name":  "CGMD-Hub-Poll-F",
+                   "drives":  {
+                                  "C":  {
+                                            "root":  "C:\\",
+                                            "ready":  true,
+                                            "total_bytes":  510811594752,
+                                            "free_bytes":  241502502912,
+                                            "total_gb":  475.73,
+                                            "free_gb":  224.917,
+                                            "format":  "NTFS",
+                                            "label":  ""
+                                        },
+                                  "F":  {
+                                            "root":  "F:\\",
+                                            "ready":  true,
+                                            "total_bytes":  4000768323584,
+                                            "free_bytes":  1286619406336,
+                                            "total_gb":  3726.006,
+                                            "free_gb":  1198.258,
+                                            "format":  "NTFS",
+                                            "label":  "新加卷"
+                                        }
+                              },
+                   "layout":  {
+                                  "source_dir_exists":  true,
+                                  "target_repo_exists":  true,
+                                  "target_repo_is_git":  true,
+                                  "run_root_exists":  true,
+                                  "result_root_exists":  true,
+                                  "target_run_dir_exists":  true,
+                                  "target_result_dir_exists":  true
+                              },
+                   "tasks":  {
+                                 "legacy":  {
+                                                "name":  "CGMD-Hub-Poll",
+                                                "exists":  true,
+                                                "state":  "Ready",
+                                                "actions":  [
+                                                                "C:\\WINDOWS\\System32\\wscript.exe \"C:\\cgmd\\0fuye\\skills\\cgmd-hub\\runner\\CgmdPoll.vbs\""
+                                                            ],
+                                                "triggers":  [
+                                                                 "MSFT_TaskTimeTrigger",
+                                                                 "MSFT_TaskLogonTrigger"
+                                                             ],
+                                                "last_result":  "0",
+                                                "last_run":  "2026-12-08 14:49:49",
+                                                "next_run":  "2026-12-08 14:50:50"
+                                            },
+                                 "f_drive":  {
+                                                 "name":  "CGMD-Hub-Poll-F",
+                                                 "exists":  false,
+                                                 "state":  "",
+                                                 "actions":  [
+
+                                                             ],
+                                                 "triggers":  [
+
+                                                              ],
+                                                 "last_result":  "",
+                                                 "last_run":  "",
+                                                 "next_run":  "",
+                                                 "error":  " CIM 服务器上的 Root/Microsoft/Windows/TaskScheduler/MSFT_ScheduledTask 类实例的 CIM 查询: SELECT * FROM MSFT_ScheduledTask  WHERE ((TaskName LIKE \u0027CGMD-Hub-Poll-F\u0027)) AND ((TaskPath LIKE \u0027\\\\\u0027)) 找不到任何匹配的 MSFT_ScheduledTask 对象。请验证查询参数，然后重试。"
+                                             }
+                             },
+                   "source_retained":  true,
+                   "notes":  [
+                                 "silent launcher ready: F:\\cgmd\\0fuye\\skills\\cgmd-hub\\runner\\CGMDHub.exe"
+                             ],
+                   "deployment_before":  {
+                                             "repo_exists":  true,
+                                             "config_exists":  true,
+                                             "config_repo_matches":  true,
+                                             "config_branch":  "arena/88ba3795-0fuye",
+                                             "poll_script":  true,
+                                             "mailbox_script":  true,
+                                             "files_script":  true,
+                                             "register_script":  true,
+                                             "build_script":  true,
+                                             "ready":  true
+                                         },
+                   "task_backups":  [
+                                        {
+                                            "name":  "CGMD-Hub-Poll",
+                                            "exists":  true,
+                                            "backup":  "F:\\cgmd\\results\\legacy-cgmd-100ns-20261030\\scheduled-task-backups\\20261208-144918-CGMD-Hub-Poll.xml"
+                                        },
+                                        {
+                                            "name":  "CGMD-Hub-Poll-F",
+                                            "exists":  false,
+                                            "backup":  "",
+                                            "error":  " CIM 服务器上的 Root/Microsoft/Windows/TaskScheduler/MSFT_ScheduledTask 类实例的 CIM 查询: SELECT * FROM MSFT_ScheduledTask  WHERE ((TaskName LIKE \u0027CGMD-Hub-Poll-F\u0027)) AND ((TaskPath LIKE \u0027\\\\\u0027)) 找不到任何匹配的 MSFT_ScheduledTask 对象。请验证查询参数，然后重试。"
+                                        }
+                                    ],
+                   "tasks_after":  {
+                                       "legacy":  {
+                                                      "name":  "CGMD-Hub-Poll",
+                                                      "exists":  true,
+                                                      "state":  "Ready",
+                                                      "actions":  [
+                                                                      "C:\\WINDOWS\\System32\\wscript.exe \"C:\\cgmd\\0fuye\\skills\\cgmd-hub\\runner\\CgmdPoll.vbs\""
+                                                                  ],
+                                                      "triggers":  [
+                                                                       "MSFT_TaskTimeTrigger",
+                                                                       "MSFT_TaskLogonTrigger"
+                                                                   ],
+                                                      "last_result":  "0",
+                                                      "last_run":  "2026-12-08 14:49:49",
+                                                      "next_run":  "2026-12-08 14:50:50"
+                                                  },
+                                       "f_drive":  {
+                                                       "name":  "CGMD-Hub-Poll-F",
+                                                       "exists":  true,
+                                                       "state":  "Disabled",
+                                                       "actions":  [
+                                                                       "F:\\cgmd\\0fuye\\skills\\cgmd-hub\\runner\\CGMDHub.exe --script \"F:\\cgmd\\0fuye\\skills\\cgmd-hub\\runner\\Invoke-CgmdPoll.ps1\""
+                                                                   ],
+                                                       "triggers":  [
+                                                                        "MSFT_TaskTimeTrigger"
+                                                                    ],
+                                                       "last_result":  "267011",
+                                                       "last_run":  "",
+                                                       "next_run":  "2026-12-08 14:50:50"
+                                                   }
+                                   },
+                   "new_task_action_matches_target":  true
+               },
+    "logs_tail":  [
+
+                  ],
+    "note":  "stage F-drive watcher handover (register disabled)",
+    "requested_by":  "user",
+    "started_at":  "2026-12-08T14:49:14+08:00",
+    "finished_at":  "2026-12-08T14:49:24+08:00",
+    "seconds":  9.16,
+    "worker":  "DESKTOP-IEUDGS5"
+}
