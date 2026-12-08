@@ -1,17 +1,17 @@
 {
     "schema":  "cgmd.mailbox.worker.v1",
-    "generated_at":  "2026-12-08T14:41:02+08:00",
+    "generated_at":  "2026-12-08T14:45:28+08:00",
     "host":  "DESKTOP-IEUDGS5",
     "ref":  "hub/mailbox",
     "state":  "ran",
     "branch_created":  false,
     "init_note":  "",
     "worktree":  "C:\\cgmd\\0fuye\\skills\\cgmd-hub\\state\\mailbox",
-    "queued":  0,
+    "queued":  1,
     "max_jobs":  1,
     "allow_shell":  false,
     "inbox":  [
-
+                  "20261208T064308-fa56.json"
               ],
     "attempts":  {
                      "20261029T063704-9a27":  1,
@@ -166,55 +166,57 @@
                      "20261130T092420-951b":  1,
                      "20261201T015748-02ce":  1,
                      "20261201T015824-c776":  1,
-                     "selftest-20261203T132355":  1
+                     "selftest-20261203T132355":  1,
+                     "20261208T064014-7e37":  1,
+                     "20261208T064308-fa56":  1
                  },
     "log_tail":  [
-                     "2026-12-08 13:34:25 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-08 13:36:15 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-08 13:37:15 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-08 13:38:14 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-08 13:40:25 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-08 13:42:14 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-08 13:43:15 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-08 13:44:15 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-08 13:46:27 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-08 13:48:16 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-08 13:49:14 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-08 13:50:14 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-08 13:52:25 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-08 13:54:15 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-08 13:55:14 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-08 13:56:15 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-08 13:58:26 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-08 14:00:15 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-08 14:01:16 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-08 14:02:15 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-08 14:04:25 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-08 14:06:15 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-08 14:08:15 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-08 14:10:24 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-08 14:12:15 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-08 14:13:15 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-08 14:14:15 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-08 14:16:26 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-08 14:18:16 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-08 14:19:15 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-08 14:21:26 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-08 14:23:16 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-08 14:24:15 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-08 14:25:15 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-08 14:26:27 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-08 14:28:15 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-08 14:30:14 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-08 14:31:14 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-08 14:33:25 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-08 14:35:14 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-08 14:37:14 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-08 14:37:48 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/696fc06f-0fuye-jobs] job 20261208T063728-02a8 (unknown) -\u003e error: peer request JSON could not be parsed",
-                     "2026-12-08 14:39:42 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-08 14:40:19 [INFO] job kind=deskdiag",
                      "2026-12-08 14:40:23 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261208T063801-6abb (deskdiag) -\u003e ok: desk C:\\0apps\\ArenaDesk | drift 0 | served boot-fallback True | tasks 4",
                      "2026-12-08 14:40:53 [WARN] mailbox push rejected (attempt 1): git.exe : fatal: Cannot prompt because user interactivity has been disabled.",
+                     "所在位置 C:\\cgmd\\0fuye\\skills\\cgmd-hub\\runner\\Invoke-CgmdMailbox.ps1:145 字符: 19",
+                     "+         $output = \u0026 git -C $Directory @GitArgs 2\u003e\u00261 | Out-String",
+                     "+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+                     "    + CategoryInfo          : NotSpecified: (fatal: Cannot p... been disabled.:String) [], RemoteException",
+                     "    + FullyQualifiedErrorId : NativeCommandError",
+                     " ",
+                     "To https://github.com/hukeying85-ux/0fuye.git",
+                     " ! [rejected]            HEAD -\u003e hub/mailbox (fetch first)",
+                     "error: failed to push some refs to \u0027https://github.com/hukeying85-ux/0fuye.git\u0027",
+                     "hint: Updates were rejected because the remote contains work that you do not",
+                     "hint: have locally. This is usually caused by another repository pushing to",
+                     "hint: the same ref. If you want to integrate the remote changes, use",
+                     "hint: \u0027git pull\u0027 before pushing again.",
+                     "hint: See the \u0027Note about fast-forwards\u0027 in \u0027git push --help\u0027 for details.",
+                     "2026-12-08 14:42:16 [INFO] mailbox: 1 queued, running at most 1",
+                     "2026-12-08 14:42:16 [INFO] job kind=files",
+                     "2026-12-08 14:42:22 [INFO] job 20261208T064014-7e37 (files) -\u003e ok: survey: 23 source file(s), 31302199 bytes; F ready True; target conflicts 0",
+                     "2026-12-08 14:42:57 [INFO] job kind=deskdiag",
+                     "2026-12-08 14:43:01 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/696fc06f-0fuye-jobs] job 20261208T064219-179d (deskdiag) -\u003e ok: desk C:\\0apps\\ArenaDesk | drift 0 | served boot-fallback True | tasks 4",
+                     "2026-12-08 14:43:07 [INFO] job kind=ping",
+                     "2026-12-08 14:43:08 [INFO] peer hukeying85-ux/JevHarness [hub/mailbox] job 20261208T064030-6f1e (ping) -\u003e ok: DESKTOP-IEUDGS5 alive, gmx 2025.1, 1 gpu(s)",
+                     "2026-12-08 14:43:30 [WARN] mailbox push rejected (attempt 1): git.exe : fatal: Cannot prompt because user interactivity has been disabled.",
+                     "所在位置 C:\\cgmd\\0fuye\\skills\\cgmd-hub\\runner\\Invoke-CgmdMailbox.ps1:145 字符: 19",
+                     "+         $output = \u0026 git -C $Directory @GitArgs 2\u003e\u00261 | Out-String",
+                     "+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+                     "    + CategoryInfo          : NotSpecified: (fatal: Cannot p... been disabled.:String) [], RemoteException",
+                     "    + FullyQualifiedErrorId : NativeCommandError",
+                     " ",
+                     "To https://github.com/hukeying85-ux/0fuye.git",
+                     " ! [rejected]            HEAD -\u003e hub/mailbox (fetch first)",
+                     "error: failed to push some refs to \u0027https://github.com/hukeying85-ux/0fuye.git\u0027",
+                     "hint: Updates were rejected because the remote contains work that you do not",
+                     "hint: have locally. This is usually caused by another repository pushing to",
+                     "hint: the same ref. If you want to integrate the remote changes, use",
+                     "hint: \u0027git pull\u0027 before pushing again.",
+                     "hint: See the \u0027Note about fast-forwards\u0027 in \u0027git push --help\u0027 for details.",
+                     "2026-12-08 14:44:15 [INFO] mailbox: 1 queued, running at most 1",
+                     "2026-12-08 14:44:15 [INFO] job kind=files",
+                     "2026-12-08 14:44:21 [INFO] job 20261208T064308-fa56 (files) -\u003e ok: migrated and SHA-256 verified 23 file(s), 31302199 bytes to F:\\cgmd\\runs\\legacy-cgmd-100ns-20261030; C: originals retained",
+                     "2026-12-08 14:44:57 [INFO] job kind=selfcheck",
+                     "2026-12-08 14:44:58 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261208T063818-5303 (selfcheck) -\u003e fail: selfcheck: 15 pass / 3 warn / 0 fail",
+                     "2026-12-08 14:45:01 [INFO] job kind=cgmd",
+                     "2026-12-08 14:45:01 [INFO] peer hukeying85-ux/JevHarness [hub/mailbox] job 20261208T064428-807f (cgmd) -\u003e unsupported: unknown kind: cgmd",
+                     "2026-12-08 14:45:20 [WARN] mailbox push rejected (attempt 1): git.exe : fatal: Cannot prompt because user interactivity has been disabled.",
                      "所在位置 C:\\cgmd\\0fuye\\skills\\cgmd-hub\\runner\\Invoke-CgmdMailbox.ps1:145 字符: 19",
                      "+         $output = \u0026 git -C $Directory @GitArgs 2\u003e\u00261 | Out-String",
                      "+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
@@ -310,8 +312,8 @@
                   },
                   {
                       "peer":  "hukeying85-ux/JevHarness",
-                      "status":  "empty",
-                      "ran":  0,
+                      "status":  "ran",
+                      "ran":  1,
                       "note":  "6 branch(es) scanned",
                       "refs":  [
                                    "arena/03860148-jevharness",
@@ -370,13 +372,67 @@
               ],
     "processed":  [
                       {
-                          "id":  "20261208T063801-6abb",
-                          "kind":  "deskdiag",
+                          "id":  "20261208T064308-fa56",
+                          "kind":  "files",
                           "status":  "ok",
-                          "summary":  "desk C:\\0apps\\ArenaDesk | drift 0 | served boot-fallback True | tasks 4"
+                          "summary":  "migrated and SHA-256 verified 23 file(s), 31302199 bytes to F:\\cgmd\\runs\\legacy-cgmd-100ns-20261030; C: originals retained"
+                      },
+                      {
+                          "id":  "20261208T063818-5303",
+                          "kind":  "selfcheck",
+                          "status":  "fail",
+                          "summary":  "selfcheck: 15 pass / 3 warn / 0 fail"
+                      },
+                      {
+                          "id":  "20261208T064428-807f",
+                          "kind":  "cgmd",
+                          "status":  "unsupported",
+                          "summary":  "unknown kind: cgmd"
                       }
                   ],
     "recent":  [
+                   {
+                       "id":  "20261208T064308-fa56",
+                       "kind":  "files",
+                       "status":  "ok",
+                       "summary":  "migrated and SHA-256 verified 23 file(s), 31302199 bytes to F:\\cgmd\\runs\\legacy-cgmd-100ns-20261030; C: originals retained",
+                       "finished_at":  "2026-12-08T14:44:21+08:00"
+                   },
+                   {
+                       "id":  "20261208T063818-5303",
+                       "kind":  "selfcheck",
+                       "status":  "fail",
+                       "summary":  "selfcheck: 15 pass / 3 warn / 0 fail",
+                       "finished_at":  "2026-12-08T14:44:58+08:00"
+                   },
+                   {
+                       "id":  "20261208T064428-807f",
+                       "kind":  "cgmd",
+                       "status":  "unsupported",
+                       "summary":  "unknown kind: cgmd",
+                       "finished_at":  "2026-12-08T14:45:01+08:00"
+                   },
+                   {
+                       "id":  "20261208T064014-7e37",
+                       "kind":  "files",
+                       "status":  "ok",
+                       "summary":  "survey: 23 source file(s), 31302199 bytes; F ready True; target conflicts 0",
+                       "finished_at":  "2026-12-08T14:42:22+08:00"
+                   },
+                   {
+                       "id":  "20261208T064219-179d",
+                       "kind":  "deskdiag",
+                       "status":  "ok",
+                       "summary":  "desk C:\\0apps\\ArenaDesk | drift 0 | served boot-fallback True | tasks 4",
+                       "finished_at":  "2026-12-08T14:43:01+08:00"
+                   },
+                   {
+                       "id":  "20261208T064030-6f1e",
+                       "kind":  "ping",
+                       "status":  "ok",
+                       "summary":  "DESKTOP-IEUDGS5 alive, gmx 2025.1, 1 gpu(s)",
+                       "finished_at":  "2026-12-08T14:43:08+08:00"
+                   },
                    {
                        "id":  "20261208T063801-6abb",
                        "kind":  "deskdiag",
@@ -474,48 +530,6 @@
                        "status":  "ok",
                        "summary":  "DESKTOP-IEUDGS5 alive, gmx 2025.1, 1 gpu(s)",
                        "finished_at":  "2026-12-07T09:27:40+08:00"
-                   },
-                   {
-                       "id":  "20261206T192150-35ac",
-                       "kind":  "deskfix",
-                       "status":  "ok",
-                       "summary":  "panel up | boot task trigger 1 | launched True | self-heal healthy | branch arena/4dd6f102-0fuye",
-                       "finished_at":  "2026-12-07T09:25:52+08:00"
-                   },
-                   {
-                       "id":  "20261206T114950-cd46",
-                       "kind":  "deskfix",
-                       "status":  "ok",
-                       "summary":  "panel up | boot task trigger 1 | launched True | self-heal healthy | branch arena/4dd6f102-0fuye",
-                       "finished_at":  "2026-12-07T09:23:04+08:00"
-                   },
-                   {
-                       "id":  "20261206T114944-7eb3",
-                       "kind":  "selfcheck",
-                       "status":  "fail",
-                       "summary":  "selfcheck: 15 pass / 3 warn / 0 fail",
-                       "finished_at":  "2026-12-07T09:20:27+08:00"
-                   },
-                   {
-                       "id":  "20261207T011549-227b",
-                       "kind":  "selfcheck",
-                       "status":  "fail",
-                       "summary":  "selfcheck: 15 pass / 3 warn / 0 fail",
-                       "finished_at":  "2026-12-07T09:18:03+08:00"
-                   },
-                   {
-                       "id":  "20261207T011226-ef9f",
-                       "kind":  "sync",
-                       "status":  "ok",
-                       "summary":  "sync exit 6 | panel restarted",
-                       "finished_at":  "2026-12-07T09:15:39+08:00"
-                   },
-                   {
-                       "id":  "20261207T010921-d4dc",
-                       "kind":  "selfcheck",
-                       "status":  "fail",
-                       "summary":  "selfcheck: 13 pass / 5 warn / 0 fail",
-                       "finished_at":  "2026-12-07T09:12:02+08:00"
                    }
                ]
 }
