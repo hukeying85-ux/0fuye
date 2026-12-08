@@ -1,6 +1,6 @@
 {
     "schema":  "cgmd.mailbox.worker.v1",
-    "generated_at":  "2026-12-08T14:45:28+08:00",
+    "generated_at":  "2026-12-08T14:48:25+08:00",
     "host":  "DESKTOP-IEUDGS5",
     "ref":  "hub/mailbox",
     "state":  "ran",
@@ -11,7 +11,7 @@
     "max_jobs":  1,
     "allow_shell":  false,
     "inbox":  [
-                  "20261208T064308-fa56.json"
+                  "20261208T064455-16a7.json"
               ],
     "attempts":  {
                      "20261029T063704-9a27":  1,
@@ -168,29 +168,10 @@
                      "20261201T015824-c776":  1,
                      "selftest-20261203T132355":  1,
                      "20261208T064014-7e37":  1,
-                     "20261208T064308-fa56":  1
+                     "20261208T064308-fa56":  1,
+                     "20261208T064455-16a7":  1
                  },
     "log_tail":  [
-                     "2026-12-08 14:40:23 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261208T063801-6abb (deskdiag) -\u003e ok: desk C:\\0apps\\ArenaDesk | drift 0 | served boot-fallback True | tasks 4",
-                     "2026-12-08 14:40:53 [WARN] mailbox push rejected (attempt 1): git.exe : fatal: Cannot prompt because user interactivity has been disabled.",
-                     "所在位置 C:\\cgmd\\0fuye\\skills\\cgmd-hub\\runner\\Invoke-CgmdMailbox.ps1:145 字符: 19",
-                     "+         $output = \u0026 git -C $Directory @GitArgs 2\u003e\u00261 | Out-String",
-                     "+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
-                     "    + CategoryInfo          : NotSpecified: (fatal: Cannot p... been disabled.:String) [], RemoteException",
-                     "    + FullyQualifiedErrorId : NativeCommandError",
-                     " ",
-                     "To https://github.com/hukeying85-ux/0fuye.git",
-                     " ! [rejected]            HEAD -\u003e hub/mailbox (fetch first)",
-                     "error: failed to push some refs to \u0027https://github.com/hukeying85-ux/0fuye.git\u0027",
-                     "hint: Updates were rejected because the remote contains work that you do not",
-                     "hint: have locally. This is usually caused by another repository pushing to",
-                     "hint: the same ref. If you want to integrate the remote changes, use",
-                     "hint: \u0027git pull\u0027 before pushing again.",
-                     "hint: See the \u0027Note about fast-forwards\u0027 in \u0027git push --help\u0027 for details.",
-                     "2026-12-08 14:42:16 [INFO] mailbox: 1 queued, running at most 1",
-                     "2026-12-08 14:42:16 [INFO] job kind=files",
-                     "2026-12-08 14:42:22 [INFO] job 20261208T064014-7e37 (files) -\u003e ok: survey: 23 source file(s), 31302199 bytes; F ready True; target conflicts 0",
-                     "2026-12-08 14:42:57 [INFO] job kind=deskdiag",
                      "2026-12-08 14:43:01 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/696fc06f-0fuye-jobs] job 20261208T064219-179d (deskdiag) -\u003e ok: desk C:\\0apps\\ArenaDesk | drift 0 | served boot-fallback True | tasks 4",
                      "2026-12-08 14:43:07 [INFO] job kind=ping",
                      "2026-12-08 14:43:08 [INFO] peer hukeying85-ux/JevHarness [hub/mailbox] job 20261208T064030-6f1e (ping) -\u003e ok: DESKTOP-IEUDGS5 alive, gmx 2025.1, 1 gpu(s)",
@@ -217,6 +198,26 @@
                      "2026-12-08 14:45:01 [INFO] job kind=cgmd",
                      "2026-12-08 14:45:01 [INFO] peer hukeying85-ux/JevHarness [hub/mailbox] job 20261208T064428-807f (cgmd) -\u003e unsupported: unknown kind: cgmd",
                      "2026-12-08 14:45:20 [WARN] mailbox push rejected (attempt 1): git.exe : fatal: Cannot prompt because user interactivity has been disabled.",
+                     "所在位置 C:\\cgmd\\0fuye\\skills\\cgmd-hub\\runner\\Invoke-CgmdMailbox.ps1:145 字符: 19",
+                     "+         $output = \u0026 git -C $Directory @GitArgs 2\u003e\u00261 | Out-String",
+                     "+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+                     "    + CategoryInfo          : NotSpecified: (fatal: Cannot p... been disabled.:String) [], RemoteException",
+                     "    + FullyQualifiedErrorId : NativeCommandError",
+                     " ",
+                     "To https://github.com/hukeying85-ux/0fuye.git",
+                     " ! [rejected]            HEAD -\u003e hub/mailbox (fetch first)",
+                     "error: failed to push some refs to \u0027https://github.com/hukeying85-ux/0fuye.git\u0027",
+                     "hint: Updates were rejected because the remote contains work that you do not",
+                     "hint: have locally. This is usually caused by another repository pushing to",
+                     "hint: the same ref. If you want to integrate the remote changes, use",
+                     "hint: \u0027git pull\u0027 before pushing again.",
+                     "hint: See the \u0027Note about fast-forwards\u0027 in \u0027git push --help\u0027 for details.",
+                     "2026-12-08 14:46:26 [INFO] mailbox: 1 queued, running at most 1",
+                     "2026-12-08 14:46:26 [INFO] job kind=files",
+                     "2026-12-08 14:46:35 [INFO] job 20261208T064455-16a7 (files) -\u003e ok: deployed locked repository at F:\\cgmd\\0fuye on arena/88ba3795-0fuye / 2cc819dc5ffcc2c23d6ed2460a8545f3452fc3eb",
+                     "2026-12-08 14:47:20 [INFO] job kind=selfcheck",
+                     "2026-12-08 14:47:53 [INFO] peer hukeying85-ux/JevHarness [hub/mailbox] job 20261208T064602-4ca9 (selfcheck) -\u003e fail: selfcheck: 15 pass / 3 warn / 0 fail",
+                     "2026-12-08 14:48:17 [WARN] mailbox push rejected (attempt 1): git.exe : fatal: Cannot prompt because user interactivity has been disabled.",
                      "所在位置 C:\\cgmd\\0fuye\\skills\\cgmd-hub\\runner\\Invoke-CgmdMailbox.ps1:145 字符: 19",
                      "+         $output = \u0026 git -C $Directory @GitArgs 2\u003e\u00261 | Out-String",
                      "+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
@@ -288,8 +289,8 @@
                   },
                   {
                       "peer":  "hukeying85-ux/0fuye#arena/7ed6241a-0fuye",
-                      "status":  "ran",
-                      "ran":  1,
+                      "status":  "empty",
+                      "ran":  0,
                       "note":  "16 branch(es) scanned",
                       "refs":  [
                                    "arena/32cd826e-0fuye",
@@ -372,25 +373,33 @@
               ],
     "processed":  [
                       {
-                          "id":  "20261208T064308-fa56",
+                          "id":  "20261208T064455-16a7",
                           "kind":  "files",
                           "status":  "ok",
-                          "summary":  "migrated and SHA-256 verified 23 file(s), 31302199 bytes to F:\\cgmd\\runs\\legacy-cgmd-100ns-20261030; C: originals retained"
+                          "summary":  "deployed locked repository at F:\\cgmd\\0fuye on arena/88ba3795-0fuye / 2cc819dc5ffcc2c23d6ed2460a8545f3452fc3eb"
                       },
                       {
-                          "id":  "20261208T063818-5303",
+                          "id":  "20261208T064602-4ca9",
                           "kind":  "selfcheck",
                           "status":  "fail",
                           "summary":  "selfcheck: 15 pass / 3 warn / 0 fail"
-                      },
-                      {
-                          "id":  "20261208T064428-807f",
-                          "kind":  "cgmd",
-                          "status":  "unsupported",
-                          "summary":  "unknown kind: cgmd"
                       }
                   ],
     "recent":  [
+                   {
+                       "id":  "20261208T064455-16a7",
+                       "kind":  "files",
+                       "status":  "ok",
+                       "summary":  "deployed locked repository at F:\\cgmd\\0fuye on arena/88ba3795-0fuye / 2cc819dc5ffcc2c23d6ed2460a8545f3452fc3eb",
+                       "finished_at":  "2026-12-08T14:46:35+08:00"
+                   },
+                   {
+                       "id":  "20261208T064602-4ca9",
+                       "kind":  "selfcheck",
+                       "status":  "fail",
+                       "summary":  "selfcheck: 15 pass / 3 warn / 0 fail",
+                       "finished_at":  "2026-12-08T14:47:53+08:00"
+                   },
                    {
                        "id":  "20261208T064308-fa56",
                        "kind":  "files",
@@ -516,20 +525,6 @@
                        "status":  "ok",
                        "summary":  "desk C:\\0apps\\ArenaDesk | drift 0 | served boot-fallback True | tasks 4",
                        "finished_at":  "2026-12-07T09:31:29+08:00"
-                   },
-                   {
-                       "id":  "20261207T003844-d6a9",
-                       "kind":  "comfy",
-                       "status":  "ok",
-                       "summary":  "comfy survey -\u003e ok: comfy survey -\u003e ok",
-                       "finished_at":  "2026-12-07T09:29:27+08:00"
-                   },
-                   {
-                       "id":  "20261207T003502-7e96",
-                       "kind":  "ping",
-                       "status":  "ok",
-                       "summary":  "DESKTOP-IEUDGS5 alive, gmx 2025.1, 1 gpu(s)",
-                       "finished_at":  "2026-12-07T09:27:40+08:00"
                    }
                ]
 }
