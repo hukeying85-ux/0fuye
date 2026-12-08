@@ -1,0 +1,435 @@
+{
+    "schema":  "cgmd.mailbox.result.v1",
+    "id":  "20261208T070923-7593",
+    "kind":  "douyin",
+    "status":  "fail",
+    "summary":  "douyin -\u003e fail: 0 张原片 -\u003e C:\\cgmd\\0fuye\\results\\cgmd\\douyin\\20261208-151027",
+    "detail":  {
+                   "url":  "https://v.douyin.com/so93kOotUVg/",
+                   "engine":  "auto",
+                   "python":  "py -3",
+                   "outdir":  "C:\\cgmd\\0fuye\\results\\cgmd\\douyin\\20261208-151027",
+                   "seconds":  4.9,
+                   "exit_code":  1,
+                   "command":  "py -3 \"C:\\cgmd\\0fuye\\skills\\cgmd-hub\\scripts\\fetch_douyin.py\" --url \"https://v.douyin.com/so93kOotUVg/\" --outdir \"C:\\cgmd\\0fuye\\results\\cgmd\\douyin\\20261208-151027\" --out \"C:\\cgmd\\0fuye\\results\\cgmd\\douyin\\20261208-151027\\receipt.json\" --engine auto --max 0 --quiet",
+                   "receipt":  {
+                                   "ok":  false,
+                                   "schema":  "cgmd.douyin.v1",
+                                   "action":  "note",
+                                   "note_id":  "7709428439875227240",
+                                   "title":  "",
+                                   "author":  "",
+                                   "final_url":  "https://www.iesdouyin.com/share/note/7709428439875227240/?from_ssr=1\u0026video_share_track_ver=\u0026did=MS4wLjABAAAAYe19KxLn30xW_4AE1gqq56SBTm6RIblbwRFEvG-M3EU\u0026mid=7691968789462173736\u0026ts=1796712718\u0026share_track_info=%7B%22link_description_type%22:%22%22%7D\u0026region=CN\u0026share_sign=QibexLDjt0ZZRYFykwfD8ZH6LRV6oo4UjVRZNAT9gaI-\u0026tt_from=copy\u0026with_sec_did=1\u0026from_aid=1128\u0026titleType=title\u0026utm_source=copy\u0026utm_medium=ios\u0026activity_info=%7B%22social_share_time%22:%221796712723%22,%22social_author_id%22:%227703136776281785381%22,%22social_share_id%22:%221414446414568560_1796712723%22,%22social_share_user_id%22:%221414446414568560%22%7D\u0026timestamp=1796712724\u0026share_version=410100\u0026ug_share_id=c968c2c99777_1796712727105\u0026u_code=1b36l197cbf1\u0026iid=MS4wLjABAAAA6N_Dz-DI4v-DAjW9UZ6to6AWuYg77vSysGCiXifZzCVuj6QOWaDG09T7zFYhT6k3\u0026utm_campaign=client_share\u0026app=aweme\u0026schema_type=37",
+                                   "outdir":  "C:\\cgmd\\0fuye\\results\\cgmd\\douyin\\20261208-151027",
+                                   "count":  0,
+                                   "manifest":  "C:\\cgmd\\0fuye\\results\\cgmd\\douyin\\20261208-151027\\原片清单.md",
+                                   "attempts":  [
+                                                    {
+                                                        "engine":  "http",
+                                                        "html_bytes":  74829,
+                                                        "router":  true,
+                                                        "photos_in_router":  0
+                                                    },
+                                                    {
+                                                        "engine":  "playwright",
+                                                        "error":  "No module named \u0027playwright\u0027"
+                                                    }
+                                                ],
+                                   "shape":  [
+                                                 {
+                                                     "path":  "$.loaderData",
+                                                     "kind":  "dict",
+                                                     "len":  2,
+                                                     "first_url":  "",
+                                                     "urls":  0
+                                                 },
+                                                 {
+                                                     "path":  "$.loaderData.note_layout",
+                                                     "kind":  "NoneType",
+                                                     "len":  0,
+                                                     "first_url":  "",
+                                                     "urls":  0
+                                                 },
+                                                 {
+                                                     "path":  "$.loaderData.note_(id)/page",
+                                                     "kind":  "dict",
+                                                     "len":  18,
+                                                     "first_url":  "",
+                                                     "urls":  0
+                                                 },
+                                                 {
+                                                     "path":  "$.loaderData.note_(id)/page.ua",
+                                                     "kind":  "str",
+                                                     "len":  135,
+                                                     "first_url":  "",
+                                                     "urls":  0
+                                                 },
+                                                 {
+                                                     "path":  "$.loaderData.note_(id)/page.isSpider",
+                                                     "kind":  "bool",
+                                                     "len":  0,
+                                                     "first_url":  "",
+                                                     "urls":  0
+                                                 },
+                                                 {
+                                                     "path":  "$.loaderData.note_(id)/page.webId",
+                                                     "kind":  "str",
+                                                     "len":  19,
+                                                     "first_url":  "",
+                                                     "urls":  0
+                                                 },
+                                                 {
+                                                     "path":  "$.loaderData.note_(id)/page.query",
+                                                     "kind":  "dict",
+                                                     "len":  23,
+                                                     "first_url":  "",
+                                                     "urls":  0
+                                                 },
+                                                 {
+                                                     "path":  "$.loaderData.note_(id)/page.query.from_ssr",
+                                                     "kind":  "str",
+                                                     "len":  1,
+                                                     "first_url":  "",
+                                                     "urls":  0
+                                                 },
+                                                 {
+                                                     "path":  "$.loaderData.note_(id)/page.query.video_share_track_ver",
+                                                     "kind":  "str",
+                                                     "len":  0,
+                                                     "first_url":  "",
+                                                     "urls":  0
+                                                 },
+                                                 {
+                                                     "path":  "$.loaderData.note_(id)/page.query.did",
+                                                     "kind":  "str",
+                                                     "len":  55,
+                                                     "first_url":  "",
+                                                     "urls":  0
+                                                 },
+                                                 {
+                                                     "path":  "$.loaderData.note_(id)/page.query.mid",
+                                                     "kind":  "str",
+                                                     "len":  19,
+                                                     "first_url":  "",
+                                                     "urls":  0
+                                                 },
+                                                 {
+                                                     "path":  "$.loaderData.note_(id)/page.query.ts",
+                                                     "kind":  "str",
+                                                     "len":  10,
+                                                     "first_url":  "",
+                                                     "urls":  0
+                                                 },
+                                                 {
+                                                     "path":  "$.loaderData.note_(id)/page.query.share_track_info",
+                                                     "kind":  "str",
+                                                     "len":  28,
+                                                     "first_url":  "",
+                                                     "urls":  0
+                                                 },
+                                                 {
+                                                     "path":  "$.loaderData.note_(id)/page.query.region",
+                                                     "kind":  "str",
+                                                     "len":  2,
+                                                     "first_url":  "",
+                                                     "urls":  0
+                                                 },
+                                                 {
+                                                     "path":  "$.loaderData.note_(id)/page.query.share_sign",
+                                                     "kind":  "str",
+                                                     "len":  44,
+                                                     "first_url":  "",
+                                                     "urls":  0
+                                                 },
+                                                 {
+                                                     "path":  "$.loaderData.note_(id)/page.query.tt_from",
+                                                     "kind":  "str",
+                                                     "len":  4,
+                                                     "first_url":  "",
+                                                     "urls":  0
+                                                 },
+                                                 {
+                                                     "path":  "$.loaderData.note_(id)/page.query.with_sec_did",
+                                                     "kind":  "str",
+                                                     "len":  1,
+                                                     "first_url":  "",
+                                                     "urls":  0
+                                                 },
+                                                 {
+                                                     "path":  "$.loaderData.note_(id)/page.query.from_aid",
+                                                     "kind":  "str",
+                                                     "len":  4,
+                                                     "first_url":  "",
+                                                     "urls":  0
+                                                 },
+                                                 {
+                                                     "path":  "$.loaderData.note_(id)/page.query.titleType",
+                                                     "kind":  "str",
+                                                     "len":  5,
+                                                     "first_url":  "",
+                                                     "urls":  0
+                                                 },
+                                                 {
+                                                     "path":  "$.loaderData.note_(id)/page.query.utm_source",
+                                                     "kind":  "str",
+                                                     "len":  4,
+                                                     "first_url":  "",
+                                                     "urls":  0
+                                                 },
+                                                 {
+                                                     "path":  "$.loaderData.note_(id)/page.query.utm_medium",
+                                                     "kind":  "str",
+                                                     "len":  3,
+                                                     "first_url":  "",
+                                                     "urls":  0
+                                                 },
+                                                 {
+                                                     "path":  "$.loaderData.note_(id)/page.query.activity_info",
+                                                     "kind":  "str",
+                                                     "len":  165,
+                                                     "first_url":  "",
+                                                     "urls":  0
+                                                 },
+                                                 {
+                                                     "path":  "$.loaderData.note_(id)/page.query.timestamp",
+                                                     "kind":  "str",
+                                                     "len":  10,
+                                                     "first_url":  "",
+                                                     "urls":  0
+                                                 },
+                                                 {
+                                                     "path":  "$.loaderData.note_(id)/page.query.share_version",
+                                                     "kind":  "str",
+                                                     "len":  6,
+                                                     "first_url":  "",
+                                                     "urls":  0
+                                                 },
+                                                 {
+                                                     "path":  "$.loaderData.note_(id)/page.query.ug_share_id",
+                                                     "kind":  "str",
+                                                     "len":  26,
+                                                     "first_url":  "",
+                                                     "urls":  0
+                                                 },
+                                                 {
+                                                     "path":  "$.loaderData.note_(id)/page.query.u_code",
+                                                     "kind":  "str",
+                                                     "len":  12,
+                                                     "first_url":  "",
+                                                     "urls":  0
+                                                 },
+                                                 {
+                                                     "path":  "$.loaderData.note_(id)/page.query.iid",
+                                                     "kind":  "str",
+                                                     "len":  76,
+                                                     "first_url":  "",
+                                                     "urls":  0
+                                                 },
+                                                 {
+                                                     "path":  "$.loaderData.note_(id)/page.query.utm_campaign",
+                                                     "kind":  "str",
+                                                     "len":  12,
+                                                     "first_url":  "",
+                                                     "urls":  0
+                                                 },
+                                                 {
+                                                     "path":  "$.loaderData.note_(id)/page.query.app",
+                                                     "kind":  "str",
+                                                     "len":  5,
+                                                     "first_url":  "",
+                                                     "urls":  0
+                                                 },
+                                                 {
+                                                     "path":  "$.loaderData.note_(id)/page.query.schema_type",
+                                                     "kind":  "str",
+                                                     "len":  2,
+                                                     "first_url":  "",
+                                                     "urls":  0
+                                                 },
+                                                 {
+                                                     "path":  "$.loaderData.note_(id)/page.renderInSSR",
+                                                     "kind":  "int",
+                                                     "len":  0,
+                                                     "first_url":  "",
+                                                     "urls":  0
+                                                 },
+                                                 {
+                                                     "path":  "$.loaderData.note_(id)/page.lastPath",
+                                                     "kind":  "str",
+                                                     "len":  19,
+                                                     "first_url":  "",
+                                                     "urls":  0
+                                                 },
+                                                 {
+                                                     "path":  "$.loaderData.note_(id)/page.appName",
+                                                     "kind":  "str",
+                                                     "len":  6,
+                                                     "first_url":  "",
+                                                     "urls":  0
+                                                 },
+                                                 {
+                                                     "path":  "$.loaderData.note_(id)/page.host",
+                                                     "kind":  "str",
+                                                     "len":  17,
+                                                     "first_url":  "",
+                                                     "urls":  0
+                                                 },
+                                                 {
+                                                     "path":  "$.loaderData.note_(id)/page.isNotSupportWebp",
+                                                     "kind":  "bool",
+                                                     "len":  0,
+                                                     "first_url":  "",
+                                                     "urls":  0
+                                                 },
+                                                 {
+                                                     "path":  "$.loaderData.note_(id)/page.commonContext",
+                                                     "kind":  "dict",
+                                                     "len":  9,
+                                                     "first_url":  "",
+                                                     "urls":  0
+                                                 },
+                                                 {
+                                                     "path":  "$.loaderData.note_(id)/page.commonContext.ua",
+                                                     "kind":  "str",
+                                                     "len":  135,
+                                                     "first_url":  "",
+                                                     "urls":  0
+                                                 },
+                                                 {
+                                                     "path":  "$.loaderData.note_(id)/page.commonContext.isSpider",
+                                                     "kind":  "bool",
+                                                     "len":  0,
+                                                     "first_url":  "",
+                                                     "urls":  0
+                                                 },
+                                                 {
+                                                     "path":  "$.loaderData.note_(id)/page.commonContext.webId",
+                                                     "kind":  "str",
+                                                     "len":  19,
+                                                     "first_url":  "",
+                                                     "urls":  0
+                                                 },
+                                                 {
+                                                     "path":  "$.loaderData.note_(id)/page.commonContext.query",
+                                                     "kind":  "dict",
+                                                     "len":  23,
+                                                     "first_url":  "",
+                                                     "urls":  0
+                                                 },
+                                                 {
+                                                     "path":  "$.loaderData.note_(id)/page.commonContext.renderInSSR",
+                                                     "kind":  "int",
+                                                     "len":  0,
+                                                     "first_url":  "",
+                                                     "urls":  0
+                                                 },
+                                                 {
+                                                     "path":  "$.loaderData.note_(id)/page.commonContext.lastPath",
+                                                     "kind":  "str",
+                                                     "len":  19,
+                                                     "first_url":  "",
+                                                     "urls":  0
+                                                 },
+                                                 {
+                                                     "path":  "$.loaderData.note_(id)/page.commonContext.appName",
+                                                     "kind":  "str",
+                                                     "len":  6,
+                                                     "first_url":  "",
+                                                     "urls":  0
+                                                 },
+                                                 {
+                                                     "path":  "$.loaderData.note_(id)/page.commonContext.host",
+                                                     "kind":  "str",
+                                                     "len":  17,
+                                                     "first_url":  "",
+                                                     "urls":  0
+                                                 },
+                                                 {
+                                                     "path":  "$.loaderData.note_(id)/page.commonContext.isNotSupportWebp",
+                                                     "kind":  "bool",
+                                                     "len":  0,
+                                                     "first_url":  "",
+                                                     "urls":  0
+                                                 },
+                                                 {
+                                                     "path":  "$.loaderData.note_(id)/page.itemId",
+                                                     "kind":  "str",
+                                                     "len":  19,
+                                                     "first_url":  "",
+                                                     "urls":  0
+                                                 },
+                                                 {
+                                                     "path":  "$.loaderData.note_(id)/page.openDirectGroup",
+                                                     "kind":  "str",
+                                                     "len":  1,
+                                                     "first_url":  "",
+                                                     "urls":  0
+                                                 },
+                                                 {
+                                                     "path":  "$.loaderData.note_(id)/page.isButtonOptimize",
+                                                     "kind":  "bool",
+                                                     "len":  0,
+                                                     "first_url":  "",
+                                                     "urls":  0
+                                                 },
+                                                 {
+                                                     "path":  "$.loaderData.note_(id)/page.isNoteStyleOptimize",
+                                                     "kind":  "bool",
+                                                     "len":  0,
+                                                     "first_url":  "",
+                                                     "urls":  0
+                                                 },
+                                                 {
+                                                     "path":  "$.loaderData.note_(id)/page.isShowScrollToast",
+                                                     "kind":  "bool",
+                                                     "len":  0,
+                                                     "first_url":  "",
+                                                     "urls":  0
+                                                 },
+                                                 {
+                                                     "path":  "$.loaderData.note_(id)/page.isAutoOpenApp",
+                                                     "kind":  "bool",
+                                                     "len":  0,
+                                                     "first_url":  "",
+                                                     "urls":  0
+                                                 },
+                                                 {
+                                                     "path":  "$.loaderData.note_(id)/page.darkModeAdaptation",
+                                                     "kind":  "bool",
+                                                     "len":  0,
+                                                     "first_url":  "",
+                                                     "urls":  0
+                                                 },
+                                                 {
+                                                     "path":  "$.loaderData.note_(id)/page.abParams",
+                                                     "kind":  "dict",
+                                                     "len":  11,
+                                                     "first_url":  "",
+                                                     "urls":  0
+                                                 },
+                                                 {
+                                                     "path":  "$.errors",
+                                                     "kind":  "NoneType",
+                                                     "len":  0,
+                                                     "first_url":  "",
+                                                     "urls":  0
+                                                 }
+                                             ],
+                                   "seconds":  4.6,
+                                   "files":  [
+
+                                             ],
+                                   "summary":  "0 张原片 -\u003e C:\\cgmd\\0fuye\\results\\cgmd\\douyin\\20261208-151027"
+                               }
+               },
+    "logs_tail":  [
+                      "CGMD_EXIT_CODE=1 "
+                  ],
+    "note":  "",
+    "requested_by":  "user",
+    "peer":  "hukeying85-ux/0fuye#arena/7ed6241a-0fuye",
+    "worker":  "DESKTOP-IEUDGS5",
+    "started_at":  "2026-12-08T15:10:27+08:00",
+    "finished_at":  "2026-12-08T15:10:32+08:00",
+    "seconds":  5.09
+}
