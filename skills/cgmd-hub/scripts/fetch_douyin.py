@@ -268,32 +268,45 @@ def image_urls(router_json) -> list:
 
 
 def image_sources(router_json):
-    """[(original_with_template, stripped_base)] for the post's photos."""
+    """[(index, [candidate urls])] for the post's photos.
+
+    A photo's `url_list` carries several URLs - previews, an `.image` variant,
+    sometimes a download_url_list - and they do not all resolve to the same
+    pixels.  All of them are kept so the downloader can ask for each and keep
+    the largest answer, instead of trusting the first entry to be the original.
+    """
     arrays = images_arrays(router_json)
     if arrays:
         ranked = sorted(
             arrays,
             key=lambda pair: (1 if "image_post_info" in pair[0] else 0, len(pair[1])),
             reverse=True)
-        raw = []
-        for _, items in [ranked[0]]:
-            for item in items:
-                urls = item.get("download_url_list") or item.get("url_list") or []
-                urls = [u for u in urls if isinstance(u, str) and u.startswith("http")]
-                if urls:
-                    raw.append(urls[0])
+        items = ranked[0][1]
     else:
         raw = []
         _walk_url_lists(router_json, raw)
-        raw = [u for u in raw if _looks_like_photo(u)]
+        items = [{"url_list": [u]} for u in raw if _looks_like_photo(u)]
 
-    out, seen = [], set()
-    for url in raw:
-        base = original_url(url)
-        if not base or base in seen:
+    out = []
+    keys = set()
+    for item in items:
+        seen = set()
+        candidates = []
+        for key in ("download_url_list", "url_list"):
+            for url in (item.get(key) or []):
+                if not isinstance(url, str) or not url.startswith("http"):
+                    continue
+                if url in seen:
+                    continue
+                seen.add(url)
+                candidates.append(url)
+        if not candidates:
             continue
-        seen.add(base)
-        out.append((url, base))
+        key = original_url(candidates[0])
+        if key in keys:
+            continue
+        keys.add(key)
+        out.append((len(out) + 1, candidates))
     return out
 
 
@@ -413,15 +426,20 @@ def collect_http(url: str, timeout: float, attempts=None):
         candidates.append("https://www.iesdouyin.com/share/video/%s/" % nid)
     html = ""
     used = ""
+    best = (0, "", "")
     for candidate in candidates:
         try:
-            html = http_get(candidate, timeout).decode("utf-8", "replace")
-            used = candidate
-            if image_urls(parse_payload(html)):
-                return used, html
+            body = http_get(candidate, timeout).decode("utf-8", "replace")
         except Exception as exc:
             attempts.append({"engine": "page", "url": candidate[:80], "error": str(exc)})
             continue
+        photos = len(image_sources(parse_payload(body)))
+        attempts.append({"engine": "page", "url": candidate[:80], "photos": photos})
+        if photos > best[0]:
+            best = (photos, candidate, body)
+    if best[0]:
+        return best[1], best[2]
+    html, used = best[2], best[1]
 
     if nid:
         for template in API_TEMPLATES:
@@ -431,12 +449,12 @@ def collect_http(url: str, timeout: float, attempts=None):
             except Exception as exc:
                 attempts.append({"engine": "api", "url": api[:80], "error": str(exc)[:120]})
                 continue
-            photos = len(image_urls(parse_payload(body)))
+            photos = len(image_sources(parse_payload(body)))
             attempts.append({"engine": "api", "url": api[:80],
                              "bytes": len(body), "photos": photos})
-            if photos:
-                return api, body
-    return used, html
+            if photos > best[0]:
+                best = (photos, api, body)
+    return best[1] or used, best[2] or html
 
 
 def collect_playwright(url: str, timeout: float):
@@ -576,46 +594,44 @@ def run(args) -> dict:
         urls = urls[:args.max]
 
     sources = image_sources(router)
-    if not sources:
-        sources = [(u, u) for u in urls]
     if args.max and len(sources) > args.max:
         sources = sources[:args.max]
 
     files = []
-    for index, (template_url, base_url) in enumerate(sources, 1):
-        data = None
+    for index, candidates in sources:
+        best = None
         variant = ""
         last_error = ""
-        # The CDN answers 403 to a bare request even though the URL is right:
-        # it wants the douyin referer and, for the stripped object, the desktop
-        # UA.  So the ladder is (url shape) x (referer) and the receipt records
-        # which rung worked instead of hiding it.
-        ladder = (
-            ("stripped+site-referer", base_url, "https://www.douyin.com/", ""),
-            ("template+site-referer", template_url, "https://www.douyin.com/", ""),
-            ("stripped+page-referer", base_url, final_url or url, ""),
-            ("template+page-referer", template_url, final_url or url, ""),
-            ("template+site-referer+desktop-ua", template_url, "https://www.douyin.com/",
-             "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
-             "(KHTML, like Gecko) Chrome/124.0 Safari/537.36"),
-        )
-        for name, candidate_url, referer, ua in ladder:
-            try:
-                data = http_get(candidate_url, args.timeout, referer=referer, ua=ua)
-                # a challenge page can answer 200 with HTML; the bytes have to
-                # look like an image before this counts as a download
-                if looks_like_image(data):
-                    variant = name
-                    break
-                data = None
-            except Exception as exc:
-                last_error = "%s: %s" % (name, exc)
-                data = None
-        if not data:
-            files.append({"index": index, "url": base_url, "template": template_url,
-                          "error": last_error or "empty response"})
+        for candidate_url in candidates:
+            base_url = original_url(candidate_url)
+            ladder = (
+                ("stripped", base_url, "https://www.douyin.com/", ""),
+                ("template", candidate_url, "https://www.douyin.com/", ""),
+                ("stripped+desktop", base_url, "https://www.douyin.com/",
+                 "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+                 "(KHTML, like Gecko) Chrome/124.0 Safari/537.36"),
+            )
+            for name, url_to_try, referer, ua in ladder:
+                try:
+                    data = http_get(url_to_try, args.timeout, referer=referer, ua=ua)
+                except Exception as exc:
+                    last_error = "%s: %s" % (name, exc)
+                    continue
+                if not looks_like_image(data):
+                    last_error = "%s: not an image" % name
+                    continue
+                size = webp_size(data)
+                area = (size[0] * size[1]) if size else len(data)
+                if best is None or area > best[0]:
+                    best = (area, data, size, name, base_url)
+                if size and size[0] >= 2000:
+                    break  # already an original-sized frame
+            if best is not None and best[0] >= 2000 * 2000:
+                break
+        if best is None:
+            files.append({"index": index, "url": candidates[0], "error": last_error or "no image"})
             continue
-        size = webp_size(data)
+        _, data, size, variant, base_url = best
         ext = ".webp"
         if data[:2] == b"\xff\xd8":
             ext = ".jpg"
@@ -632,7 +648,7 @@ def run(args) -> dict:
             "index": index, "name": name, "path": path, "variant": variant,
             "bytes": len(data), "sha256": hashlib.sha256(data).hexdigest()[:16],
             "width": size[0] if size else None, "height": size[1] if size else None,
-            "source": base_url,
+            "source": base_url, "candidates": len(candidates),
         })
 
     manifest = os.path.join(outdir, "原片清单.md")
