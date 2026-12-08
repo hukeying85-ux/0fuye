@@ -1,6 +1,6 @@
 {
     "schema":  "cgmd.selfcheck.v1",
-    "checked_at":  "2026-10-30T10:15:23+08:00",
+    "checked_at":  "2026-12-08T15:24:50+08:00",
     "overall":  "warn",
     "exit_code":  6,
     "config":  "C:\\cgmd\\0fuye\\skills\\cgmd-hub\\config\\cgmd_hub.local.json",
@@ -10,7 +10,7 @@
                  "powershell":  "5.1.19041.6456",
                  "os":  "Microsoft Windows 10 专业版",
                  "repo":  "C:\\cgmd\\0fuye",
-                 "branch":  "arena/32cd826e-0fuye",
+                 "branch":  "arena/4dd6f102-0fuye",
                  "wsl_distro":  "Ubuntu-18.04",
                  "gpu_id":  0
              },
@@ -37,7 +37,7 @@
                     "passed":  15,
                     "warnings":  3,
                     "failed":  0,
-                    "seconds":  24.7
+                    "seconds":  29.8
                 },
     "checks":  [
                    {
@@ -45,21 +45,21 @@
                        "title":  "repository clone",
                        "status":  "pass",
                        "detail":  "C:\\cgmd\\0fuye",
-                       "seconds":  0.06
+                       "seconds":  0.07
                    },
                    {
                        "id":  "origin",
                        "title":  "origin lock",
                        "status":  "pass",
                        "detail":  "https://github.com/hukeying85-ux/0fuye.git",
-                       "seconds":  0.11
+                       "seconds":  0.12
                    },
                    {
                        "id":  "branch",
                        "title":  "branch synchronisation",
                        "status":  "pass",
-                       "detail":  "arena/32cd826e-0fuye @ f30e11a (ahead 0, behind 0)",
-                       "seconds":  1.5
+                       "detail":  "arena/4dd6f102-0fuye @ 9b5bb1c76 (ahead 0, behind 0)",
+                       "seconds":  2.05
                    },
                    {
                        "id":  "creds",
@@ -73,7 +73,7 @@
                        "title":  "WSL2 distro",
                        "status":  "pass",
                        "detail":  "Ubuntu-18.04 | Ubuntu 18.04.6 LTS | 48 cores | 31.2 GB RAM",
-                       "seconds":  16.54
+                       "seconds":  19.68
                    },
                    {
                        "id":  "gpu",
@@ -114,7 +114,7 @@
                        "id":  "disk",
                        "title":  "free space",
                        "status":  "pass",
-                       "detail":  "855.6 GB free in WSL home (workdir ~/cgmd-runs)",
+                       "detail":  "855.5 GB free in WSL home (workdir ~/cgmd-runs)",
                        "seconds":  0
                    },
                    {
@@ -149,14 +149,14 @@
                        "id":  "gmxrun",
                        "title":  "last 100 ps mdrun",
                        "status":  "pass",
-                       "detail":  "ok | gmx 2025.1 | 100 ps | 2026-10-30T10:07:59+08:00",
+                       "detail":  "ok | gmx 2025.1 | 100 ps | 2026-12-08T09:02:58+08:00",
                        "seconds":  0
                    },
                    {
                        "id":  "task",
                        "title":  "poll task",
                        "status":  "pass",
-                       "detail":  "CGMD-Hub-Poll | state Ready | last run 10/30/2026 10:14:14 | result 0",
+                       "detail":  "CGMD-Hub-Poll | state Ready | last run 12/08/2026 15:24:24 | result 0",
                        "seconds":  0
                    },
                    {
@@ -164,7 +164,7 @@
                        "title":  "phone beacon",
                        "status":  "pass",
                        "detail":  "POST https://ntfy.sh/arena-beacon-95bc796a66",
-                       "seconds":  1.91
+                       "seconds":  2.73
                    }
                ]
 }
