@@ -1,0 +1,24 @@
+{
+    "schema":  "cgmd.mailbox.result.v1",
+    "id":  "20261208T065348-9441",
+    "kind":  "pipeline",
+    "status":  "unsupported",
+    "summary":  "python 3.12.10 is missing: vermouth, insane (rerun with install=true)",
+    "detail":  {
+                   "python":  "C:\\Users\\BNI\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+                   "version":  "3.12.10",
+                   "missing":  [
+                                   "vermouth",
+                                   "insane"
+                               ]
+               },
+    "logs_tail":  [
+
+                  ],
+    "note":  "native Martini 3 Magainin-2 100 ns on F drive",
+    "requested_by":  "user",
+    "started_at":  "2026-12-08T14:55:15+08:00",
+    "finished_at":  "2026-12-08T14:55:19+08:00",
+    "seconds":  3.6,
+    "worker":  "DESKTOP-IEUDGS5"
+}
