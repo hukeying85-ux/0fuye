@@ -1,0 +1,382 @@
+{
+    "schema":  "cgmd.mailbox.result.v1",
+    "id":  "20261208T080812-7470",
+    "kind":  "douyin",
+    "status":  "ok",
+    "summary":  "douyin -\u003e ok: 3 张原片 -\u003e C:\\cgmd\\0fuye\\results\\cgmd\\douyin\\20261208-160930",
+    "detail":  {
+                   "url":  "https://www.douyin.com/note/7709428439875227240",
+                   "engine":  "playwright",
+                   "python":  "py -3",
+                   "outdir":  "C:\\cgmd\\0fuye\\results\\cgmd\\douyin\\20261208-160930",
+                   "seconds":  286.6,
+                   "exit_code":  0,
+                   "command":  "py -3 \"C:\\cgmd\\0fuye\\skills\\cgmd-hub\\scripts\\fetch_douyin.py\" --url \"https://www.douyin.com/note/7709428439875227240\" --outdir \"C:\\cgmd\\0fuye\\results\\cgmd\\douyin\\20261208-160930\" --out \"C:\\cgmd\\0fuye\\results\\cgmd\\douyin\\20261208-160930\\receipt.json\" --engine playwright --max 0 --quiet",
+                   "receipt":  {
+                                   "ok":  true,
+                                   "schema":  "cgmd.douyin.v1",
+                                   "action":  "note",
+                                   "note_id":  "7709428439875227240",
+                                   "title":  "少女的心事是不融的雪。#胡桃 #原神 #原神胡桃 #插画 #壁纸",
+                                   "author":  "不吃苹果",
+                                   "final_url":  "https://m.douyin.com/share/note/7709428439875227240",
+                                   "outdir":  "C:\\cgmd\\0fuye\\results\\cgmd\\douyin\\20261208-160930",
+                                   "count":  3,
+                                   "manifest":  "C:\\cgmd\\0fuye\\results\\cgmd\\douyin\\20261208-160930\\原片清单.md",
+                                   "attempts":  [
+                                                    {
+                                                        "engine":  "playwright",
+                                                        "html_bytes":  237819,
+                                                        "router":  true,
+                                                        "dom_images":  85,
+                                                        "photos_in_payload":  3
+                                                    }
+                                                ],
+                                   "shape":  [
+                                                 {
+                                                     "path":  "$.loaderData.note_(id)/page.videoInfoRes.item_list[0].author.avatar_thumb",
+                                                     "keys":  [
+                                                                  "height",
+                                                                  "uri",
+                                                                  "url_list",
+                                                                  "width"
+                                                              ],
+                                                     "first_url":  "https://p26.douyinpic.com/aweme/100x100/aweme-avatar/tos-cn-avt-0015_3bbf8413a9d2da2c8c1c2ddb788771e1.jpeg?from=327834062",
+                                                     "urls":  3
+                                                 },
+                                                 {
+                                                     "path":  "$.loaderData.note_(id)/page.videoInfoRes.item_list[0].author.avatar_medium",
+                                                     "keys":  [
+                                                                  "height",
+                                                                  "uri",
+                                                                  "url_list",
+                                                                  "width"
+                                                              ],
+                                                     "first_url":  "https://p26.douyinpic.com/aweme/100x100/aweme-avatar/tos-cn-avt-0015_3bbf8413a9d2da2c8c1c2ddb788771e1.jpeg?from=327834062",
+                                                     "urls":  3
+                                                 },
+                                                 {
+                                                     "path":  "$.loaderData.note_(id)/page.videoInfoRes.item_list[0].music.cover_hd",
+                                                     "keys":  [
+                                                                  "height",
+                                                                  "uri",
+                                                                  "url_list",
+                                                                  "width"
+                                                              ],
+                                                     "first_url":  "https://p3.douyinpic.com/aweme/1080x1080/tos-cn-v-2774c002/okemI12NszV9FA3fHdEtIYeXAALsCqKrfwG0AI.jpeg",
+                                                     "urls":  2
+                                                 },
+                                                 {
+                                                     "path":  "$.loaderData.note_(id)/page.videoInfoRes.item_list[0].music.cover_large",
+                                                     "keys":  [
+                                                                  "height",
+                                                                  "uri",
+                                                                  "url_list",
+                                                                  "width"
+                                                              ],
+                                                     "first_url":  "https://p3.douyinpic.com/aweme/720x720/tos-cn-v-2774c002/okemI12NszV9FA3fHdEtIYeXAALsCqKrfwG0AI.jpeg",
+                                                     "urls":  2
+                                                 },
+                                                 {
+                                                     "path":  "$.loaderData.note_(id)/page.videoInfoRes.item_list[0].music.cover_medium",
+                                                     "keys":  [
+                                                                  "height",
+                                                                  "uri",
+                                                                  "url_list",
+                                                                  "width"
+                                                              ],
+                                                     "first_url":  "https://p3.douyinpic.com/aweme/200x200/tos-cn-v-2774c002/okemI12NszV9FA3fHdEtIYeXAALsCqKrfwG0AI.jpeg",
+                                                     "urls":  2
+                                                 },
+                                                 {
+                                                     "path":  "$.loaderData.note_(id)/page.videoInfoRes.item_list[0].music.cover_thumb",
+                                                     "keys":  [
+                                                                  "height",
+                                                                  "uri",
+                                                                  "url_list",
+                                                                  "width"
+                                                              ],
+                                                     "first_url":  "https://p3.douyinpic.com/aweme/100x100/tos-cn-v-2774c002/okemI12NszV9FA3fHdEtIYeXAALsCqKrfwG0AI.jpeg",
+                                                     "urls":  2
+                                                 },
+                                                 {
+                                                     "path":  "$.loaderData.note_(id)/page.videoInfoRes.item_list[0].video.play_addr",
+                                                     "keys":  [
+                                                                  "uri",
+                                                                  "url_list"
+                                                              ],
+                                                     "first_url":  "https://aweme.snssdk.com/aweme/v1/playwm/?video_id=https://sf6-cdn-tos.douyinstatic.com/obj/tos-cn-ve-2774/oYFwQ0QM4e8C3VrgXqrf1deYiDXv3mKfMvE6OA\u0026ratio=720p\u0026lin",
+                                                     "urls":  1
+                                                 },
+                                                 {
+                                                     "path":  "$.loaderData.note_(id)/page.videoInfoRes.item_list[0].video.cover",
+                                                     "keys":  [
+                                                                  "height",
+                                                                  "uri",
+                                                                  "url_list",
+                                                                  "width"
+                                                              ],
+                                                     "first_url":  "https://p5-ex-gddgtc-sign.douyinpic.com/tos-cn-i-0813/ogWQEaIq8DADZAAxAWFwB7VADBeAlEEfI8fV9E~tplv-dy-resize-walign-adapt-aq:540:q75.webp?lk3s=138a59ce\u0026x-expires",
+                                                     "urls":  4
+                                                 },
+                                                 {
+                                                     "path":  "$.loaderData.note_(id)/page.videoInfoRes.item_list[0].images[0]",
+                                                     "keys":  [
+                                                                  "download_url_list",
+                                                                  "height",
+                                                                  "uri",
+                                                                  "url_list",
+                                                                  "width"
+                                                              ],
+                                                     "first_url":  "https://p5-ex-gddgtc-sign.douyinpic.com/tos-cn-i-0813/ogWQEaIq8DADZAAxAWFwB7VADBeAlEEfI8fV9E~tplv-dy-lqen-new-water:1440:1632:5oqW6Z-z5Y-377yaOTEyODgwMzc4NDY=:q",
+                                                     "urls":  4
+                                                 },
+                                                 {
+                                                     "path":  "$.loaderData.note_(id)/page.videoInfoRes.item_list[0].images[1]",
+                                                     "keys":  [
+                                                                  "download_url_list",
+                                                                  "height",
+                                                                  "uri",
+                                                                  "url_list",
+                                                                  "width"
+                                                              ],
+                                                     "first_url":  "https://p9-sign.douyinpic.com/tos-cn-i-0813/oYSQPAaDVEywKy9FEAAWfAIqBB86fflAA7QHH8~tplv-dy-lqen-new-water:1440:1632:5oqW6Z-z5Y-377yaOTEyODgwMzc4NDY=:q80.webp?lk",
+                                                     "urls":  4
+                                                 },
+                                                 {
+                                                     "path":  "$.loaderData.note_(id)/page.videoInfoRes.item_list[0].images[2]",
+                                                     "keys":  [
+                                                                  "download_url_list",
+                                                                  "height",
+                                                                  "uri",
+                                                                  "url_list",
+                                                                  "width"
+                                                              ],
+                                                     "first_url":  "https://p11-sign.douyinpic.com/tos-cn-i-0813/ooaDUACAEHbAQHFAViKA8yWfqQw7E8Bf6IBeA9~tplv-dy-lqen-new-water:2541:1440:5oqW6Z-z5Y-377yaOTEyODgwMzc4NDY=:q80.webp?l",
+                                                     "urls":  4
+                                                 },
+                                                 {
+                                                     "path":  "$.loaderData.note_(id)/page.videoInfoRes.item_list[0].img_bitrate[0].images[0]",
+                                                     "keys":  [
+                                                                  "download_url_list",
+                                                                  "height",
+                                                                  "uri",
+                                                                  "url_list",
+                                                                  "width"
+                                                              ],
+                                                     "first_url":  "https://p5-ex-gddgtc-sign.douyinpic.com/tos-cn-i-0813/ogWQEaIq8DADZAAxAWFwB7VADBeAlEEfI8fV9E~tplv-dy-shrink:480:544.webp?lk3s=138a59ce\u0026x-expires=1799308800\u0026x-si",
+                                                     "urls":  5
+                                                 },
+                                                 {
+                                                     "path":  "$.loaderData.note_(id)/page.videoInfoRes.item_list[0].img_bitrate[0].images[1]",
+                                                     "keys":  [
+                                                                  "download_url_list",
+                                                                  "height",
+                                                                  "uri",
+                                                                  "url_list",
+                                                                  "width"
+                                                              ],
+                                                     "first_url":  "https://p9-sign.douyinpic.com/tos-cn-i-0813/oYSQPAaDVEywKy9FEAAWfAIqBB86fflAA7QHH8~tplv-dy-shrink:480:544.webp?lk3s=138a59ce\u0026x-expires=1799308800\u0026x-signature=%2",
+                                                     "urls":  5
+                                                 },
+                                                 {
+                                                     "path":  "$.loaderData.note_(id)/page.videoInfoRes.item_list[0].img_bitrate[0].images[2]",
+                                                     "keys":  [
+                                                                  "download_url_list",
+                                                                  "height",
+                                                                  "uri",
+                                                                  "url_list",
+                                                                  "width"
+                                                              ],
+                                                     "first_url":  "https://p11-sign.douyinpic.com/tos-cn-i-0813/ooaDUACAEHbAQHFAViKA8yWfqQw7E8Bf6IBeA9~tplv-dy-shrink:640:362.webp?lk3s=138a59ce\u0026x-expires=1799308800\u0026x-signature=g",
+                                                     "urls":  5
+                                                 },
+                                                 {
+                                                     "path":  "$.loaderData.note_(id)/page.videoInfoRes.item_list[0].img_bitrate[1].images[0]",
+                                                     "keys":  [
+                                                                  "download_url_list",
+                                                                  "height",
+                                                                  "uri",
+                                                                  "url_list",
+                                                                  "width"
+                                                              ],
+                                                     "first_url":  "https://p5-ex-gddgtc-sign.douyinpic.com/tos-cn-i-0813/ogWQEaIq8DADZAAxAWFwB7VADBeAlEEfI8fV9E~tplv-dy-shrink:960:1088.webp?lk3s=138a59ce\u0026x-expires=1799308800\u0026x-s",
+                                                     "urls":  5
+                                                 },
+                                                 {
+                                                     "path":  "$.loaderData.note_(id)/page.videoInfoRes.item_list[0].img_bitrate[1].images[1]",
+                                                     "keys":  [
+                                                                  "download_url_list",
+                                                                  "height",
+                                                                  "uri",
+                                                                  "url_list",
+                                                                  "width"
+                                                              ],
+                                                     "first_url":  "https://p9-sign.douyinpic.com/tos-cn-i-0813/oYSQPAaDVEywKy9FEAAWfAIqBB86fflAA7QHH8~tplv-dy-shrink:960:1088.webp?lk3s=138a59ce\u0026x-expires=1799308800\u0026x-signature=m",
+                                                     "urls":  5
+                                                 },
+                                                 {
+                                                     "path":  "$.loaderData.note_(id)/page.videoInfoRes.item_list[0].img_bitrate[1].images[2]",
+                                                     "keys":  [
+                                                                  "download_url_list",
+                                                                  "height",
+                                                                  "uri",
+                                                                  "url_list",
+                                                                  "width"
+                                                              ],
+                                                     "first_url":  "https://p11-sign.douyinpic.com/tos-cn-i-0813/ooaDUACAEHbAQHFAViKA8yWfqQw7E8Bf6IBeA9~tplv-dy-shrink:1280:725.webp?lk3s=138a59ce\u0026x-expires=1799308800\u0026x-signature=",
+                                                     "urls":  5
+                                                 },
+                                                 {
+                                                     "path":  "$.loaderData.note_(id)/page.commentListData.comments[0].user.avatar_thumb",
+                                                     "keys":  [
+                                                                  "height",
+                                                                  "uri",
+                                                                  "url_list",
+                                                                  "width"
+                                                              ],
+                                                     "first_url":  "https://p11.douyinpic.com/aweme/100x100/aweme-avatar/tos-cn-i-0813c001_oszmAAYB7QfAuae8TFIAkmMVA6eWQBv8EAp7zc.jpeg?from=2956013662",
+                                                     "urls":  3
+                                                 },
+                                                 {
+                                                     "path":  "$.loaderData.note_(id)/page.commentListData.comments[0].user.avatar_medium",
+                                                     "keys":  [
+                                                                  "height",
+                                                                  "uri",
+                                                                  "url_list",
+                                                                  "width"
+                                                              ],
+                                                     "first_url":  "https://p11.douyinpic.com/aweme/100x100/aweme-avatar/tos-cn-i-0813c001_oszmAAYB7QfAuae8TFIAkmMVA6eWQBv8EAp7zc.jpeg?from=2956013662",
+                                                     "urls":  3
+                                                 },
+                                                 {
+                                                     "path":  "$.loaderData.note_(id)/page.commentListData.comments[0].user.cover_url[0]",
+                                                     "keys":  [
+                                                                  "height",
+                                                                  "uri",
+                                                                  "url_list",
+                                                                  "width"
+                                                              ],
+                                                     "first_url":  "https://p26-sign.douyinpic.com/obj/c8510002be9a3a61aad2?lk3s=b031305e\u0026x-expires=1797926400\u0026x-signature=Mtxb%2FNhquWF0qapKO%2FYRz6YPUG8%3D\u0026from=2956013662",
+                                                     "urls":  3
+                                                 },
+                                                 {
+                                                     "path":  "$.loaderData.note_(id)/page.commentListData.comments[1].user.avatar_thumb",
+                                                     "keys":  [
+                                                                  "height",
+                                                                  "uri",
+                                                                  "url_list",
+                                                                  "width"
+                                                              ],
+                                                     "first_url":  "https://p11.douyinpic.com/aweme/100x100/aweme-avatar/tos-cn-i-0813c000-ce_ooEfYA9AIEAfhQGRAqAwwszSeEFUoyyDOIYPw9.jpeg?from=2956013662",
+                                                     "urls":  3
+                                                 },
+                                                 {
+                                                     "path":  "$.loaderData.note_(id)/page.commentListData.comments[1].user.avatar_medium",
+                                                     "keys":  [
+                                                                  "height",
+                                                                  "uri",
+                                                                  "url_list",
+                                                                  "width"
+                                                              ],
+                                                     "first_url":  "https://p11.douyinpic.com/aweme/100x100/aweme-avatar/tos-cn-i-0813c000-ce_ooEfYA9AIEAfhQGRAqAwwszSeEFUoyyDOIYPw9.jpeg?from=2956013662",
+                                                     "urls":  3
+                                                 },
+                                                 {
+                                                     "path":  "$.loaderData.note_(id)/page.commentListData.comments[1].user.cover_url[0]",
+                                                     "keys":  [
+                                                                  "height",
+                                                                  "uri",
+                                                                  "url_list",
+                                                                  "width"
+                                                              ],
+                                                     "first_url":  "https://p26-sign.douyinpic.com/obj/c8510002be9a3a61aad2?lk3s=b031305e\u0026x-expires=1797926400\u0026x-signature=Mtxb%2FNhquWF0qapKO%2FYRz6YPUG8%3D\u0026from=2956013662",
+                                                     "urls":  3
+                                                 },
+                                                 {
+                                                     "path":  "$.loaderData.note_(id)/page.commentListData.comments[2].user.avatar_thumb",
+                                                     "keys":  [
+                                                                  "height",
+                                                                  "uri",
+                                                                  "url_list",
+                                                                  "width"
+                                                              ],
+                                                     "first_url":  "https://p11.douyinpic.com/aweme/100x100/aweme-avatar/tos-cn-avt-0015_7fef7127f29049fbb94d3ea12f105269.jpeg?from=2956013662",
+                                                     "urls":  3
+                                                 },
+                                                 {
+                                                     "path":  "$.loaderData.note_(id)/page.commentListData.comments[2].user.avatar_medium",
+                                                     "keys":  [
+                                                                  "height",
+                                                                  "uri",
+                                                                  "url_list",
+                                                                  "width"
+                                                              ],
+                                                     "first_url":  "https://p11.douyinpic.com/aweme/100x100/aweme-avatar/tos-cn-avt-0015_7fef7127f29049fbb94d3ea12f105269.jpeg?from=2956013662",
+                                                     "urls":  3
+                                                 },
+                                                 {
+                                                     "path":  "$.loaderData.note_(id)/page.commentListData.comments[2].user.cover_url[0]",
+                                                     "keys":  [
+                                                                  "height",
+                                                                  "uri",
+                                                                  "url_list",
+                                                                  "width"
+                                                              ],
+                                                     "first_url":  "https://p26-sign.douyinpic.com/obj/c8510002be9a3a61aad2?lk3s=b031305e\u0026x-expires=1797926400\u0026x-signature=Mtxb%2FNhquWF0qapKO%2FYRz6YPUG8%3D\u0026from=2956013662",
+                                                     "urls":  3
+                                                 }
+                                             ],
+                                   "seconds":  286.1,
+                                   "files":  [
+                                                 {
+                                                     "index":  1,
+                                                     "name":  "原片_01_1440x1632.webp",
+                                                     "path":  "C:\\cgmd\\0fuye\\results\\cgmd\\douyin\\20261208-160930\\原片_01_1440x1632.webp",
+                                                     "variant":  "template",
+                                                     "bytes":  219964,
+                                                     "sha256":  "05c8830caaa2ff10",
+                                                     "width":  1440,
+                                                     "height":  1632,
+                                                     "source":  "https://p5-ex-gddgtc-sign.douyinpic.com/tos-cn-i-0813/ogWQEaIq8DADZAAxAWFwB7VADBeAlEEfI8fV9E",
+                                                     "candidates":  8
+                                                 },
+                                                 {
+                                                     "index":  2,
+                                                     "name":  "原片_02_1440x1632.webp",
+                                                     "path":  "C:\\cgmd\\0fuye\\results\\cgmd\\douyin\\20261208-160930\\原片_02_1440x1632.webp",
+                                                     "variant":  "template",
+                                                     "bytes":  157056,
+                                                     "sha256":  "27a8ac7b9e5c61f6",
+                                                     "width":  1440,
+                                                     "height":  1632,
+                                                     "source":  "https://p9-sign.douyinpic.com/tos-cn-i-0813/oYSQPAaDVEywKy9FEAAWfAIqBB86fflAA7QHH8",
+                                                     "candidates":  8
+                                                 },
+                                                 {
+                                                     "index":  3,
+                                                     "name":  "原片_03_2541x1440.webp",
+                                                     "path":  "C:\\cgmd\\0fuye\\results\\cgmd\\douyin\\20261208-160930\\原片_03_2541x1440.webp",
+                                                     "variant":  "template",
+                                                     "bytes":  309526,
+                                                     "sha256":  "493b2930fd8b7f62",
+                                                     "width":  2541,
+                                                     "height":  1440,
+                                                     "source":  "https://p11-sign.douyinpic.com/tos-cn-i-0813/ooaDUACAEHbAQHFAViKA8yWfqQw7E8Bf6IBeA9",
+                                                     "candidates":  8
+                                                 }
+                                             ],
+                                   "summary":  "3 张原片 -\u003e C:\\cgmd\\0fuye\\results\\cgmd\\douyin\\20261208-160930"
+                               }
+               },
+    "logs_tail":  [
+                      "CGMD_EXIT_CODE=0 "
+                  ],
+    "note":  "",
+    "requested_by":  "user",
+    "peer":  "hukeying85-ux/0fuye#arena/7ed6241a-0fuye",
+    "worker":  "DESKTOP-IEUDGS5",
+    "started_at":  "2026-12-08T16:09:30+08:00",
+    "finished_at":  "2026-12-08T16:14:17+08:00",
+    "seconds":  286.97
+}
