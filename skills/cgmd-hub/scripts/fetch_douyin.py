@@ -238,17 +238,50 @@ def image_urls(router_json) -> list:
     return out
 
 
+def describe_router(router_json, limit=40):
+    """A bounded shape report: which key paths carry url_list, and what the
+    first URL of each looks like.  When a page's layout moves, this is what
+    tells us where - a receipt that says "0 张原片" alone says nothing."""
+    found = []
+
+    def walk(node, path):
+        if len(found) >= limit:
+            return
+        if isinstance(node, dict):
+            if "url_list" in node or "download_url_list" in node:
+                urls = node.get("download_url_list") or node.get("url_list") or []
+                found.append({
+                    "path": path,
+                    "keys": sorted(list(node.keys()))[:12],
+                    "first_url": (urls[0][:160] if urls and isinstance(urls[0], str) else ""),
+                    "urls": len(urls),
+                })
+                return
+            for key, value in node.items():
+                walk(value, path + "." + str(key))
+        elif isinstance(node, list):
+            for index, item in enumerate(node[:3]):
+                walk(item, path + "[%d]" % index)
+
+    walk(router_json, "$")
+    return found
+
+
 def title_and_author(router_json):
     title = ""
     author = ""
     try:
         blob = json.dumps(router_json, ensure_ascii=False)
-        m = re.search(r'"desc"\s*:\s*"(.{0,120}?)"', blob)
-        if m:
-            title = m.group(1)
-        m = re.search(r'"nickname"\s*:\s*"(.{0,40}?)"', blob)
-        if m:
-            author = m.group(1)
+        for key in ("desc", "title", "preview_title", "content"):
+            m = re.search(r'"%s"\s*:\s*"(.{0,120}?)"' % key, blob)
+            if m:
+                title = m.group(1)
+                break
+        for key in ("nickname", "nick_name", "unique_id", "author_name"):
+            m = re.search(r'"%s"\s*:\s*"(.{0,40}?)"' % key, blob)
+            if m:
+                author = m.group(1)
+                break
     except Exception:
         pass
     return title, author
@@ -402,6 +435,7 @@ def run(args) -> dict:
                 item["index"], item["name"], item["width"], item["height"], item["bytes"]))
 
     good = [f for f in files if "error" not in f]
+    shape = describe_router(router)
     return {
         "ok": bool(good),
         "schema": "cgmd.douyin.v1",
@@ -414,6 +448,7 @@ def run(args) -> dict:
         "count": len(good),
         "manifest": manifest,
         "attempts": attempts,
+        "shape": shape,
         "seconds": round(time.time() - started, 1),
         "files": files,
         "summary": "%d 张原片 -> %s" % (len(good), outdir),
