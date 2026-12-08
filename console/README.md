@@ -35,6 +35,11 @@ python3 console/tests.py                    # 10 个测试
 | `GET /api/bundle` | `arena.skills.bundle.v1`：全部技能全文 + 提示词台账 |
 | `GET /api/bundle?name=x` | 单个 SKILL.md 的原始 markdown |
 | `GET /api/open` | 「说过没做完」清单，从台账与未回执工单推导 |
+| `GET /api/receipts` | 711 条回执索引（可按 kind/status 过滤） |
+| `GET /api/last-success` | 每类任务最后一次成功 / 失败 —— 判断「坏了多久」 |
+| `GET /api/repair-plan` | 把坏掉的东西排成修复队列 |
+| `GET /api/grants` | 当前有效的遥控票据（可过期） |
+| `GET /api/procedure?name=remote-fix` | 远程修复模块全文 |
 | `GET /api/sessions` `/api/prompts` | 原始台账 |
 
 ## 为什么技能要跨分支扫
@@ -47,6 +52,15 @@ python3 console/tests.py                    # 10 个测试
 
 `data.collect_skills()` 用 `git ls-tree` + `git log -1 --format=%cs` 逐分支取最新一份，
 所以页面上每张卡都带日期和 commit，可以追溯它从哪来。
+
+## 回执索引
+
+`arena-desk/data/receipts-index.json`（296 KB，711 条）由
+`python3 arena-desk/scripts/index_receipts.py` 从 `hub/mailbox` 生成。
+回执正文含 `logs_tail`，单条可到 100 KB，全量入库会把仓库撑爆，所以只索引
+「做成了没有」需要的字段；要看细节用 `git show origin/hub/mailbox:outbox/<id>.json`。
+
+`python3 arena-desk/scripts/last_success.py` 是同一份数据的表格视图。
 
 ## 红线
 

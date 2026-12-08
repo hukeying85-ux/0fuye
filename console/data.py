@@ -40,6 +40,80 @@ def disk_facts():
     return _read_json(os.path.join(DATA, "disk-facts.json"), {})
 
 
+def receipts():
+    return _read_json(os.path.join(DATA, "receipts-index.json"),
+                      {"receipts": [], "count": 0, "by_status": {}, "by_kind": {}})
+
+
+def last_success():
+    """每类任务最后一次成功 / 最后一次失败：判断「坏了多久」。"""
+    out = {}
+    for r in receipts().get("receipts", []):
+        k = r.get("kind") or "unknown"
+        slot = out.setdefault(k, {"ok": 0, "fail": 0, "last_ok": None, "last_fail": None,
+                                 "last_ok_id": None, "last_error": ""})
+        stamp = r.get("finished") or r.get("started") or ""
+        if r.get("status") == "ok":
+            slot["ok"] += 1
+            if not slot["last_ok"] or stamp > slot["last_ok"]:
+                slot["last_ok"], slot["last_ok_id"] = stamp, r.get("id")
+        elif r.get("status") in ("fail", "error", "timeout"):
+            slot["fail"] += 1
+            if not slot["last_fail"] or stamp > slot["last_fail"]:
+                slot["last_fail"] = stamp
+                slot["last_error"] = (r.get("summary") or "")[:160]
+    return dict(sorted(out.items(), key=lambda kv: -(kv[1]["ok"] + kv[1]["fail"])))
+
+
+def grants():
+    return _read_json(os.path.join(ROOT, "skills", "cgmd-hub", "config", "cgmd_hub_allow.json"),
+                      {"grants": []})
+
+
+def repair_plan():
+    """把「坏了很久的东西」变成一条条可执行的修复项，按可远程修复排序。"""
+    plan = []
+    ls = last_success()
+    dfx = ls.get("deskfix") or {}
+    if (dfx.get("fail") or 0) > (dfx.get("ok") or 0):
+        plan.append({
+            "id": "panel",
+            "title": "Arena Desk 面板起不来（近 260 次 deskfix 都挂在同一处）",
+            "evidence": "最后一次失败 %s：%s" % (dfx.get("last_fail") or "—",
+                                              dfx.get("last_error") or ""),
+            "why": "panel_attempts 的最后一句是 nothing listening on 18765 or 8765 —— pythonw 起了但进程立刻退出。",
+            "steps": [
+                "deskdiag 拿 tasks / session / desk_root 现状",
+                "shell: 在 18765 端口上启动并记录 stderr（pythonw 没有窗口，必须落日志）",
+            ],
+            "auto": False,
+        })
+    sc = ls.get("selfcheck") or {}
+    if not sc.get("last_ok"):
+        plan.append({
+            "id": "selfcheck",
+            "title": "selfcheck 从没被记成 ok（18 次全是 fail，但摘要写的是 0 fail）",
+            "evidence": "最后一次 %s：%s" % (sc.get("last_fail") or "—", sc.get("last_error") or ""),
+            "why": "这是判据不一致，不是机器坏了：有 warn 就返回 fail。要先改判据，否则永远红。",
+            "steps": ["把 warn 与 fail 分开计：0 fail 即 ok，warn 单独报"],
+            "auto": False,
+        })
+    br = ls.get("browser") or {}
+    if br.get("fail"):
+        plan.append({
+            "id": "browser",
+            "title": "Playwright 浏览器装不上（抖音/小红书抓取全卡在这）",
+            "evidence": br.get("last_error") or "",
+            "why": "cdn.playwright.dev 下载被断；Playwright 1.49+ 支持 PLAYWRIGHT_DOWNLOAD_HOST 走镜像。",
+            "steps": [
+                "shell: 设 PLAYWRIGHT_DOWNLOAD_HOST 指向 npmmirror 镜像后 pip install playwright + install chromium",
+                "shell: 用 --with-deps 的等价物检查 ms-playwright 目录里是否出现 chromium-*",
+            ],
+            "auto": False,
+        })
+    return plan
+
+
 def drive_plan():
     return _read_json(os.path.join(DATA, "drive-plan.json"), {})
 
@@ -148,7 +222,10 @@ def overview():
         "generated_at": dt.datetime.now().astimezone().isoformat(timespec="seconds"),
         "sessions": len(sessions),
         "jobs": len(jobs),
-        "receipts": conv.get("summary", {}).get("receipts_in_mailbox"),
+        "receipts": receipts().get("count") or conv.get("summary", {}).get("receipts_in_mailbox"),
+        "receipt_kinds": receipts().get("by_kind") or {},
+        "receipt_status": receipts().get("by_status") or {},
+        "receipt_span": [receipts().get("first"), receipts().get("last")],
         "prompts": len(prompts().get("items", [])),
         "skills": len(skills),
         "skill_branches": len({s["branch"] for s in skills}),

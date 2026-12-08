@@ -42,6 +42,56 @@ class DataTests(unittest.TestCase):
             self.assertTrue(it.get("ask"), it.get("id"))
             self.assertTrue(it.get("repro"), it.get("id"))
 
+    def test_receipts_index_is_complete(self):
+        doc = data.receipts()
+        self.assertGreater(doc["count"], 500)
+        self.assertEqual(len(doc["receipts"]), doc["count"])
+        self.assertTrue(doc.get("first") and doc.get("last"))
+
+    def test_last_success_separates_ok_from_fail(self):
+        ls = data.last_success()
+        self.assertIn("ping", ls)
+        self.assertEqual(ls["ping"]["fail"], 0, "ping 一直是成功的")
+        self.assertIn("deskfix", ls)
+
+    def test_repair_plan_flags_the_panel(self):
+        ids = {p["id"] for p in data.repair_plan()}
+        self.assertIn("panel", ids, "panel 起不来是最大的一块失败")
+
+    def test_grants_are_revocable_and_expire(self):
+        grants = data.grants().get("grants") or []
+        self.assertTrue(grants)
+        for g in grants:
+            self.assertIn("key", g)
+            self.assertRegex(g["until"], r"^\d{4}-\d{2}-\d{2}T")
+
+    def test_allow_shell_is_off_in_the_template(self):
+        """模板里必须保持 false；开关只走可过期的票据。"""
+        import json, os
+        path = os.path.join(data.ROOT, "skills", "cgmd-hub", "config", "cgmd_hub.json")
+        with open(path, encoding="utf-8") as fh:
+            cfg = json.load(fh)
+        self.assertFalse(cfg["allow_shell"])
+
+    def test_worker_honours_tickets_and_normalises_shell(self):
+        import os
+        path = os.path.join(data.ROOT, "skills", "cgmd-hub", "runner", "Invoke-CgmdMailbox.ps1")
+        with open(path, encoding="utf-8") as fh:
+            body = fh.read()
+        self.assertIn("cgmd_hub_allow.json", body)
+        self.assertIn("MailboxProcs", body)
+        self.assertIn("$command = $command.Replace('\"', '')", body)
+
+    def test_remote_fix_is_ascii_and_balanced(self):
+        import os
+        path = os.path.join(data.ROOT, "skills", "cgmd-hub", "procedures", "remote-fix.ps1")
+        raw = open(path, "rb").read()
+        self.assertEqual([b for b in raw if b > 127], [], "ps1 必须纯 ASCII")
+        text = raw.decode("ascii")
+        self.assertEqual(text.count("{"), text.count("}"))
+        self.assertEqual(text.count("("), text.count(")"))
+        self.assertNotIn('Write-Output $rd.key', text, "绝不能打印密码")
+
     def test_open_questions_is_derived_not_hardcoded(self):
         rows = data.open_questions()
         self.assertIsInstance(rows, list)
@@ -64,7 +114,9 @@ class ApiTests(unittest.TestCase):
 
     def test_every_endpoint(self):
         for path in ("/api/health", "/api/overview", "/api/skills", "/api/open",
-                     "/api/sessions", "/api/prompts", "/api/bundle", "/"):
+                     "/api/sessions", "/api/prompts", "/api/bundle", "/api/receipts",
+                     "/api/last-success", "/api/repair-plan", "/api/grants",
+                     "/api/procedure?name=remote-fix", "/"):
             code, body = _get(self.port, path)
             self.assertEqual(code, 200, path)
             self.assertTrue(body.strip(), path)

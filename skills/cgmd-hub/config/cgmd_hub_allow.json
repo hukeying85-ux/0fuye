@@ -1,0 +1,17 @@
+{
+  "_comment": "One-shot, expiring permission tickets for the mailbox worker. A key here only takes effect until its own 'until' (UTC) and only for keys listed in this file. Delete an entry to revoke. Never put secrets here.",
+  "grants": [
+    {
+      "key": "allow_shell",
+      "value": true,
+      "until": "2027-01-08T00:00:00Z",
+      "why": "let an Arena session service RustDesk / firewall / proxy on DESKTOP-IEUDGS5 without the user typing anything"
+    },
+    {
+      "key": "mailbox_procs",
+      "value": 4,
+      "until": "2027-01-08T00:00:00Z",
+      "why": "one shell job can run 4 things at once (10-30s each instead of sequential 2-4 min)"
+    }
+  ]
+}

@@ -92,6 +92,34 @@ class Handler(BaseHTTPRequestHandler):
                 if s["name"] == name:
                     return _text(self, s["body"], "text/markdown; charset=utf-8")
             return _json(self, {"error": "no such skill"}, 404)
+        if path == "/api/receipts":
+            doc = data.receipts()
+            kind = (query.get("kind") or [""])[0]
+            status = (query.get("status") or [""])[0]
+            limit = int((query.get("limit") or ["120"])[0])
+            rows = [r for r in doc.get("receipts", [])
+                    if (not kind or r.get("kind") == kind)
+                    and (not status or r.get("status") == status)]
+            rows = rows[-limit:][::-1]
+            return _json(self, {"count": doc.get("count"), "by_status": doc.get("by_status"),
+                                "by_kind": doc.get("by_kind"), "rows": rows})
+        if path == "/api/last-success":
+            return _json(self, {"kinds": data.last_success()})
+        if path == "/api/repair-plan":
+            return _json(self, {"items": data.repair_plan()})
+        if path == "/api/grants":
+            g = data.grants()
+            return _json(self, {"grants": g.get("grants", []), "comment": g.get("_comment", "")})
+        if path == "/api/procedure":
+            # 远程修复模块的原文，供工作台展示与复制
+            name = (query.get("name") or ["remote-fix"])[0]
+            if not name.replace("-", "").isalnum():
+                return _json(self, {"error": "bad name"}, 400)
+            target = os.path.join(data.ROOT, "skills", "cgmd-hub", "procedures", name + ".ps1")
+            if not os.path.isfile(target):
+                return _json(self, {"error": "no such procedure"}, 404)
+            with open(target, encoding="utf-8") as fh:
+                return _json(self, {"name": name, "body": fh.read()})
         if path == "/api/health":
             return _json(self, {"ok": True, "port": self.server.server_address[1],
                                 "lan": lan_ip()})

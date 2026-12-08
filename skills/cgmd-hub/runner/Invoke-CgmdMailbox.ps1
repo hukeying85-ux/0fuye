@@ -1,0 +1,2747 @@
+#Requires -Version 5.1
+<#
+.SYNOPSIS
+    Claim jobs from the git mailbox and answer them on this workstation.
+
+.DESCRIPTION
+    The mailbox is a dedicated branch (default hub/mailbox) with
+
+        inbox/<id>.json    request  (cgmd.mailbox.request.v1)
+        outbox/<id>.json   result   (cgmd.mailbox.result.v1)
+
+    Any agent session, on any branch, from any machine, can queue work with
+
+        python3 -m core.hub_mailbox send --kind smoke --wait
+
+    and this script (called by Invoke-CgmdPoll.ps1 every cycle) claims the job,
+    runs it here on the Windows GROMACS / GPU, and publishes the answer back.
+    Nothing is ever written to the caller's branch, so no rebase conflicts.
+
+    Supported kinds: ping, selfcheck, smoke, sync, gmx, pipeline, files, comic, video,
+    deskdiag, deskfix, shell (opt-in).  pipeline runs the whole Martini 3 chain with
+    the NATIVE Windows python + gmx.exe (no WSL).  comic deploys the comic
+    pipelines and provisions the local diffusion models, never a free-form shell.
+
+.PARAMETER RepoPath
+    Checkout of the hub (default C:\cgmd\0fuye from the config).
+
+.PARAMETER Ref
+    Mailbox branch, default hub/mailbox.
+
+.PARAMETER MaxJobs
+    How many jobs to run in this cycle (default 1: keep the poll responsive).
+
+.PARAMETER MaxJobSeconds
+    Hard ceiling per job; the request may ask for less, never for more.
+
+.PARAMETER AllowShell
+    Permit the shell kind.  Off by default: it is a remote code execution
+    feature and has to be switched on deliberately.
+
+.EXAMPLE
+    powershell -NoProfile -ExecutionPolicy Bypass -File Invoke-CgmdMailbox.ps1 -MaxJobs 2
+#>
+[CmdletBinding()]
+param(
+    [string]$RepoPath = '',
+    [string]$Branch = '',
+    [string]$ConfigPath = '',
+    [string]$Ref = '',
+    [int]$MaxJobs = 1,
+    [int]$MaxJobSeconds = 5400,
+    [switch]$AllowShell,
+    [switch]$Quiet
+)
+
+$ErrorActionPreference = 'Stop'
+$ProgressPreference = 'SilentlyContinue'
+$script:HubRoot = Split-Path -Parent $PSScriptRoot
+$script:StateDir = Join-Path $script:HubRoot 'state'
+$script:MailboxProcs = 0
+$script:LogDir = Join-Path $script:HubRoot 'logs'
+$script:ScriptDir = $PSScriptRoot
+$script:Worktree = Join-Path $script:StateDir 'mailbox'
+$script:LedgerPath = Join-Path $script:StateDir 'mailbox-ledger.json'
+$script:AttemptsPath = Join-Path $script:StateDir 'mailbox-attempts.json'
+$script:MaxAttempts = 3
+$script:LastPath = Join-Path $script:StateDir 'mailbox-last.json'
+$script:Stopped = $false
+$script:PeerJobs = @()
+$script:PeerAnswers = @()
+$script:PeerInfo = @()
+
+foreach ($dir in @($script:StateDir, $script:LogDir)) {
+    if (-not (Test-Path -LiteralPath $dir)) {
+        New-Item -ItemType Directory -Path $dir -Force | Out-Null
+    }
+}
+
+function Get-BeijingStamp {
+    $utc = [DateTime]::UtcNow
+    foreach ($id in @('China Standard Time', 'Asia/Shanghai')) {
+        try {
+            $tz = [System.TimeZoneInfo]::FindSystemTimeZoneById($id)
+            return [System.TimeZoneInfo]::ConvertTimeFromUtc($utc, $tz).ToString('yyyy-MM-ddTHH:mm:sszzz')
+        } catch { continue }
+    }
+    return $utc.AddHours(8).ToString('yyyy-MM-ddTHH:mm:ss') + '+08:00'
+}
+
+function Write-Log {
+    param([string]$Message, [string]$Level = 'INFO')
+    $line = '{0} [{1}] {2}' -f (Get-Date -Format 'yyyy-MM-dd HH:mm:ss'), $Level, $Message
+    try {
+        $file = Join-Path $script:LogDir ('mailbox-{0}.log' -f (Get-Date -Format 'yyyyMMdd'))
+        [System.IO.File]::AppendAllText($file, $line + [Environment]::NewLine, (New-Object System.Text.UTF8Encoding($false)))
+    } catch { }
+    if (-not $Quiet) { Write-Host $line }
+}
+
+function Read-JsonFile {
+    param([string]$Path)
+    if (-not (Test-Path -LiteralPath $Path)) { return $null }
+    $raw = [System.IO.File]::ReadAllText($Path, [System.Text.Encoding]::UTF8)
+    if ([string]::IsNullOrWhiteSpace($raw)) { return $null }
+    try {
+        return ($raw | ConvertFrom-Json)
+    } catch {
+        # Not JSON (a literal "False" once landed in results/status and made
+        # every reader throw).  Treat it as missing, never as fatal.
+        Write-Log ('ignoring a status file that is not JSON: ' + $Path) 'WARN'
+        return $null
+    }
+}
+
+function Write-JsonFile {
+    param([string]$Path, $Data)
+    $dir = Split-Path -Parent $Path
+    if ($dir -and -not (Test-Path -LiteralPath $dir)) {
+        New-Item -ItemType Directory -Path $dir -Force | Out-Null
+    }
+    [System.IO.File]::WriteAllText($Path, ($Data | ConvertTo-Json -Depth 10), (New-Object System.Text.UTF8Encoding($false)))
+}
+
+function Get-Property {
+    param($Object, [string]$Name, $Default = $null)
+    if ($null -eq $Object) { return $Default }
+    if ($Object -is [System.Collections.IDictionary]) {
+        if ($Object.Contains($Name)) {
+            $value = $Object[$Name]
+            if ($null -eq $value) { return $Default }
+            return $value
+        }
+        return $Default
+    }
+    $prop = $Object.PSObject.Properties[$Name]
+    if ($null -eq $prop) { return $Default }
+    if ($null -eq $prop.Value) { return $Default }
+    return $prop.Value
+}
+
+function Invoke-Git {
+    param([string]$Directory, [string[]]$GitArgs)
+    $previous = $ErrorActionPreference
+    $ErrorActionPreference = 'Continue'
+    try {
+        $output = & git -C $Directory @GitArgs 2>&1 | Out-String
+        $code = $LASTEXITCODE
+    } finally {
+        $ErrorActionPreference = $previous
+    }
+    return [pscustomobject]@{ Code = $code; Output = $output.Trim() }
+}
+
+function Get-HubConfig {
+    $candidates = @()
+    if ($ConfigPath) { $candidates += $ConfigPath }
+    $candidates += (Join-Path $script:HubRoot 'config\cgmd_hub.local.json')
+    $candidates += (Join-Path $script:HubRoot 'config\cgmd_hub.json')
+    foreach ($candidate in $candidates) {
+        if (Test-Path -LiteralPath $candidate) { return (Read-JsonFile -Path $candidate) }
+    }
+    return $null
+}
+
+function Get-HubConfigPath {
+    $candidates = @()
+    if ($ConfigPath) { $candidates += $ConfigPath }
+    $candidates += (Join-Path $script:HubRoot 'config\cgmd_hub.local.json')
+    $candidates += (Join-Path $script:HubRoot 'config\cgmd_hub.json')
+    foreach ($candidate in $candidates) {
+        if (Test-Path -LiteralPath $candidate) { return $candidate }
+    }
+    return (Join-Path $script:HubRoot 'config\cgmd_hub.local.json')
+}
+
+function Set-HubConfigValue {
+    param([string]$Name, $Value)
+    $path = Get-HubConfigPath
+    $data = Read-JsonFile -Path $path
+    $dict = [ordered]@{}
+    if ($null -ne $data) {
+        if ($data -is [System.Collections.IDictionary]) {
+            foreach ($key in $data.Keys) { $dict[$key] = $data[$key] }
+        } else {
+            foreach ($prop in $data.PSObject.Properties) { $dict[$prop.Name] = $prop.Value }
+        }
+    }
+    $dict[$Name] = $Value
+    Write-JsonFile -Path $path -Data $dict
+    return $path
+}
+
+function Resolve-FullPath {
+    param([string]$Path)
+    if (-not $Path) { return '' }
+    try { return [System.IO.Path]::GetFullPath($Path) } catch { return $Path }
+}
+
+function Test-PathUnderRoot {
+    param([string]$Path, [string]$Root)
+    if (-not $Path -or -not $Root) { return $false }
+    $full = (Resolve-FullPath -Path $Path).TrimEnd('\')
+    $rootFull = (Resolve-FullPath -Path $Root).TrimEnd('\')
+    if ($full.Equals($rootFull, [System.StringComparison]::OrdinalIgnoreCase)) { return $true }
+    return $full.StartsWith(($rootFull + '\'), [System.StringComparison]::OrdinalIgnoreCase)
+}
+
+function Get-CgmdRoot {
+    param([string]$Name, [string]$Default)
+    $value = [string](Get-Property $script:Config $Name '')
+    if (-not $value) { $value = $Default }
+    return (Resolve-FullPath -Path $value)
+}
+
+function ConvertTo-StdinText {
+    param($Value)
+    if ($null -eq $Value) { return '' }
+    $lines = @()
+    if ($Value -is [string]) {
+        $lines = @(([string]$Value) -split "`r?`n")
+    } else {
+        foreach ($item in @($Value)) { $lines += [string]$item }
+    }
+    if ($lines.Count -eq 0) { return '' }
+    foreach ($line in $lines) {
+        foreach ($character in $line.ToCharArray()) {
+            if ([int]$character -gt 127 -or [int]$character -eq 0) {
+                throw 'stdin_text must contain printable ASCII only'
+            }
+        }
+    }
+    return (($lines -join [Environment]::NewLine) + [Environment]::NewLine)
+}
+
+# Other projects cannot push into this repo's mailbox: an Arena session token is
+# scoped to the one repository the session belongs to (403 for every other repo).
+# So the desk pulls *their* mailbox anonymously and answers into its own outbox.
+# A peer is "owner/repo" or "owner/repo#ref" (default ref hub/mailbox).
+function Get-PeerRepos {
+    $value = Get-Property $script:Config 'peer_repos' @()
+    $out = @()
+    foreach ($item in @($value)) {
+        $text = [string]$item
+        if (-not $text) { continue }
+        # Not $ref: PowerShell variable names are case-insensitive, so a local
+        # named $ref *is* the script's $Ref and the value leaked from one peer
+        # entry into the next.  On 2026-12-07 every peer after
+        # "0fuye#arena/7ed6241a-0fuye" inherited that ref and the whole scan died
+        # with "couldn't find remote ref refs/heads/arena/7ed6241a-0fuye".
+        $peerRef = [string]$Ref
+        $base = $text
+        if ($text.Contains('#')) {
+            $parts = $text.Split('#')
+            $base = $parts[0]
+            if ($parts.Count -gt 1 -and $parts[1]) { $peerRef = [string]$parts[1] }
+        }
+        $url = $base
+        if ($base -notmatch '^[a-zA-Z][a-zA-Z0-9+.-]*://' -and $base -match '^[^/]+/[^/]+$') {
+            $url = 'https://github.com/' + $base + '.git'
+        }
+        $out += [pscustomobject]@{ Label = $text; Url = $url; Ref = $peerRef }
+    }
+    return $out
+}
+
+function Fetch-PeerRef {
+    # One fetch per peer for *all* wanted refs, and only their tip commit.
+    # A per-branch full fetch is what wedged the desk on 2026-12-07: leanrea is
+    # 3.6 GB across 28 arena branches, so scanning it downloaded the history
+    # dozens of times and no receipt was published for 20 minutes.  Depth 1 is
+    # enough because the inbox is read from the tip tree only.
+    param([string]$Url, [string[]]$Wanted, [string]$Tracking)
+    $previous = $env:GIT_TERMINAL_PROMPT
+    $env:GIT_TERMINAL_PROMPT = '0'
+    try {
+        $specs = @()
+        foreach ($ref in @($Wanted)) {
+            if (-not $ref) { continue }
+            $specs += ('+refs/heads/{0}:{1}/{0}' -f $ref, $Tracking)
+        }
+        if ($specs.Count -eq 0) { return [pscustomobject]@{ Code = 0; Output = '' } }
+        # A stalled transfer must fail instead of hanging the whole poll cycle.
+        $guard = @('-c', 'http.lowSpeedLimit=1024', '-c', 'http.lowSpeedTime=30')
+        # Bounding the download is what makes this affordable: leanrea's branch
+        # tips alone are ~289 MB each (26 branches = 7.5 GB), while commits+trees
+        # are ~1 MB.  blob:none was one step too far - it also skips the few-KB
+        # inbox JSON, and a fetch-by-URL has no promisor remote, so `git show`
+        # could not recover them ("peer request JSON could not be parsed",
+        # 2026-12-08 14:37).  blob:limit keeps every small file, which is exactly
+        # the request payload, and drops the model-sized blobs.
+        $blobKb = [int](Get-Property $script:Config 'peer_blob_limit_kb' 4)
+        if ($blobKb -le 0) { $filterArg = '--filter=blob:none' }
+        else { $filterArg = ('--filter=blob:limit={0}k' -f $blobKb) }
+        $common = @('fetch', '--quiet', '--no-tags', '--depth', '1', $filterArg, $Url)
+        # Anonymous first: every peer repository is public, and the desk's own
+        # stored credential belongs to one repo only.  A private peer then gets
+        # a second chance with whatever helper the machine already has.
+        $anon = Invoke-Git -Directory $RepoPath -GitArgs ((@('-c', 'credential.helper=') + $guard + $common) + $specs)
+        if ($anon.Code -eq 0) { return $anon }
+        $plain = @('fetch', '--quiet', '--no-tags', '--depth', '1', $Url)
+        if ([string]$anon.Output -match 'filter') {
+            # Server without uploadpack.allowFilter: keep the shallow part, which
+            # is the part that actually bounds the download.
+            Write-Log ('peer {0}: server rejected --filter, retrying shallow only' -f $Url) 'WARN'
+            return (Invoke-Git -Directory $RepoPath -GitArgs (($guard + $plain) + $specs))
+        }
+        return (Invoke-Git -Directory $RepoPath -GitArgs (($guard + $common) + $specs))
+    } finally {
+        $env:GIT_TERMINAL_PROMPT = $previous
+    }
+}
+
+function Get-PeerRefs {
+    # A peer is "owner/repo" or "owner/repo#ref".  Besides its configured ref the
+    # desk also scans every arena/* branch of that repository: an Arena session
+    # can only push to the branch its own session owns, so a session that cannot
+    # use hub/mailbox still gets served by queueing on its arena/<id> branch.
+    # The branch *list* is cached for peer_refresh_minutes: one ls-remote per
+    # peer per minute times eight peers ate most of the 60 s poll interval, and
+    # a brand new arena branch is worth discovering a few minutes late.
+    param($Peer)
+    $refs = @()
+    $configured = [string]$Peer.Ref
+    $cachePath = Join-Path $script:StateDir 'peer-refs.json'
+    $cache = Read-JsonFile -Path $cachePath
+    $cached = $null
+    if ($null -ne $cache) { $cached = Get-Property $cache ([string]$Peer.Label) $null }
+    $ttl = [int](Get-Property $script:Config 'peer_refresh_minutes' 5)
+    if ($null -ne $cached) {
+        $at = [string](Get-Property $cached 'at' '')
+        $fresh = $false
+        if ($at) {
+            try {
+                $age = ((Get-Date).ToUniversalTime() - ([datetime]::Parse($at)).ToUniversalTime()).TotalMinutes
+                $fresh = ($age -ge 0 -and $age -lt $ttl)
+            } catch { $fresh = $false }
+        }
+        if ($fresh) {
+            foreach ($ref in @(Get-Property $cached 'refs' @())) {
+                $name = [string]$ref
+                if ($name -and $refs -notcontains $name) { $refs += $name }
+            }
+            return $refs
+        }
+    }
+    $found = @()
+    $seen = $false
+    try {
+        # One call for both patterns; a configured ref that no longer exists is
+        # simply not listed, instead of poisoning the fetch below.
+        $patterns = @('refs/heads/arena/*')
+        if ($configured) { $patterns += ('refs/heads/' + $configured) }
+        $heads = Invoke-Git -Directory $RepoPath -GitArgs ((@('-c', 'credential.helper=',
+            '-c', 'http.lowSpeedLimit=1024', '-c', 'http.lowSpeedTime=30',
+            'ls-remote', '--heads', $Peer.Url)) + $patterns)
+        if ($heads.Code -eq 0) {
+            $seen = $true
+            if ($heads.Output) {
+                foreach ($line in @($heads.Output -split "`r?`n")) {
+                    $match = [regex]::Match([string]$line, 'refs/heads/(\S+)$')
+                    if ($match.Success) {
+                        $name = [string]$match.Groups[1].Value
+                        $found += $name
+                        if ($refs -notcontains $name) { $refs += $name }
+                    }
+                }
+            }
+        }
+    } catch { }
+    if (-not $seen) {
+        # GitHub hiccup: keep serving the branches we already know about.
+        if ($null -ne $cached) {
+            foreach ($ref in @(Get-Property $cached 'refs' @())) {
+                $name = [string]$ref
+                if ($name -and $refs -notcontains $name) { $refs += $name }
+            }
+        }
+        return $refs
+    }
+    try {
+        $dict = [ordered]@{}
+        if ($null -ne $cache) {
+            foreach ($prop in $cache.PSObject.Properties) { $dict[$prop.Name] = $prop.Value }
+        }
+        $dict[[string]$Peer.Label] = [ordered]@{
+            at   = (Get-Date).ToUniversalTime().ToString('o')
+            refs = @($found)
+        }
+        Write-JsonFile -Path $cachePath -Data $dict
+    } catch { }
+    return $refs
+}
+
+function Receive-PeerRefJobs {
+    # Claim (at most $Budget) requests from one peer branch and publish the
+    # answers onto our own mailbox outbox, so the caller reads them by job id.
+    # The ref is already local (Fetch-PeerRef ran once for the whole peer), so
+    # this function never touches the network.
+    param([string]$RefPath, [string]$PeerRef, [string]$Label,
+          [int]$Budget = 1, $Ledger = $null, [string]$OutboxDir)
+
+    $result = [ordered]@{ ran = 0; status = 'skipped'; note = ''; empty = $false; waiting = $false }
+    $tree = Invoke-Git -Directory $RepoPath -GitArgs @('ls-tree', '-r', '--name-only', $RefPath, 'inbox/')
+    if ($tree.Code -ne 0) {
+        $result.status = 'waiting'
+        $result.note = 'branch not published yet'
+        $result.waiting = $true
+        return $result
+    }
+    $names = @()
+    if ($tree.Code -eq 0 -and $tree.Output) {
+        $names = @(($tree.Output -split "`r?`n") | Where-Object { $_ -match '^inbox/.+\.json$' } | Sort-Object)
+    }
+    if ($names.Count -eq 0) {
+        $result.status = 'empty'
+        $result.empty = $true
+        return $result
+    }
+    foreach ($name in $names) {
+        if ($result.ran -ge $Budget) { break }
+        $jobId = [System.IO.Path]::GetFileNameWithoutExtension($name)
+        $answerPath = Join-Path $OutboxDir ($jobId + '.json')
+        if (Test-Path -LiteralPath $answerPath) { continue }
+        if ($null -ne $Ledger -and $Ledger.Contains($jobId)) { continue }
+        $raw = Invoke-Git -Directory $RepoPath -GitArgs @('show', ($refPath + ':' + $name))
+        $request = $null
+        $readError = ''
+        if ($raw.Code -ne 0) {
+            # Skipping silently left the caller waiting for its own timeout; an
+            # explicit error receipt is worth more than a clean log line.
+            $readError = ('git show failed: ' + ([string]$raw.Output).Trim())
+            if ($readError.Length -gt 200) { $readError = $readError.Substring(0, 200) }
+        } else {
+            try { $request = $raw.Output | ConvertFrom-Json } catch { $readError = 'request is not valid JSON' }
+        }
+        $started = Get-Date
+        $outcome = $null
+        try {
+            if ($null -eq $request) {
+                $outcome = [ordered]@{ status = 'error'; summary = ('could not read peer request: ' + $readError) }
+            } else {
+                $outcome = Invoke-Job -Request $request
+            }
+        } catch {
+            $outcome = [ordered]@{ status = 'error'; summary = ('peer job crashed: ' + $_.Exception.Message) }
+        }
+        $finished = Get-Date
+        $answer = [ordered]@{
+            schema       = 'cgmd.mailbox.result.v1'
+            id           = $jobId
+            kind         = [string](Get-Property $request 'kind' 'unknown')
+            status       = [string](Get-Property $outcome 'status' 'error')
+            summary      = [string](Get-Property $outcome 'summary' '')
+            detail       = Get-Property $outcome 'detail' $null
+            logs_tail    = @(Get-Property $outcome 'logs_tail' @())
+            note         = [string](Get-Property $request 'note' '')
+            requested_by = [string](Get-Property $request 'from' 'peer')
+            peer         = $Label
+            worker       = $env:COMPUTERNAME
+            started_at   = $started.ToUniversalTime().AddHours(8).ToString('yyyy-MM-ddTHH:mm:ss') + '+08:00'
+            finished_at  = $finished.ToUniversalTime().AddHours(8).ToString('yyyy-MM-ddTHH:mm:ss') + '+08:00'
+            seconds      = [math]::Round(($finished - $started).TotalSeconds, 2)
+        }
+        Write-JsonFile -Path $answerPath -Data $answer
+        $script:PeerAnswers += $answer
+        $result.ran = $result.ran + 1
+        Write-Log ('peer {0} [{1}] job {2} ({3}) -> {4}: {5}' -f $Label, $PeerRef, $jobId,
+            $answer['kind'], $answer['status'], $answer['summary'])
+        if ($null -ne $Ledger) {
+            $Ledger[$jobId] = [ordered]@{ kind = $answer['kind']; status = $answer['status'];
+                                          finished_at = $answer['finished_at']; summary = $answer['summary'] }
+        }
+    }
+    if ($result.ran -gt 0) { $result.status = 'ran' }
+    return $result
+}
+
+function Invoke-PeerCycle {
+    param([int]$Budget = 1, $Ledger = $null)
+    $script:PeerAnswers = @()
+    $peers = @(Get-PeerRepos)
+    if ($peers.Count -eq 0) { return @() }
+    $outboxDir = Join-Path $script:Worktree 'outbox'
+    if (-not (Test-Path -LiteralPath $outboxDir)) {
+        New-Item -ItemType Directory -Path $outboxDir -Force | Out-Null
+    }
+    # A peer on a bad link must never be able to eat the whole poll cycle (that
+    # is exactly how the desk went silent for 95 minutes on 2026-12-07).  Peers
+    # are visited least-recently-scanned first and the scan stops when the
+    # budget is spent; whoever is left over is simply first in line next poll.
+    $rotationPath = Join-Path $script:StateDir 'peer-rotation.json'
+    $rotation = Read-JsonFile -Path $rotationPath
+    $seenAt = @{}
+    if ($null -ne $rotation) {
+        foreach ($prop in $rotation.PSObject.Properties) { $seenAt[$prop.Name] = [string]$prop.Value }
+    }
+    $stableIndex = @{}
+    for ($i = 0; $i -lt $peers.Count; $i++) { $stableIndex[[string]$peers[$i].Label] = ($i + 1) }
+    $ordered = @($peers | Sort-Object -Property @{ Expression = {
+        $key = [string]$_.Label
+        if ($seenAt.ContainsKey($key)) { $seenAt[$key] } else { '' }
+    } })
+    # 0 or less disables the budget (old behaviour, one very patient pass).
+    $budgetSeconds = [int](Get-Property $script:Config 'peer_cycle_seconds' 120)
+    $clock = [Diagnostics.Stopwatch]::StartNew()
+    $index = 0
+    foreach ($peer in $ordered) {
+        $index++
+        $label = [string]$peer.Label
+        $entry = [ordered]@{ peer = $label; status = 'skipped'; ran = 0; note = ''; refs = @() }
+        $remaining = $Budget - $entry.ran
+        if ($remaining -le 0) {
+            $script:PeerInfo += $entry
+            continue
+        }
+        if ($budgetSeconds -gt 0 -and $clock.Elapsed.TotalSeconds -ge $budgetSeconds) {
+            $entry.status = 'deferred'
+            $entry.note = ('cycle budget of {0} s spent, first in line next poll' -f $budgetSeconds)
+            $script:PeerInfo += $entry
+            continue
+        }
+        $seenAt[$label] = (Get-Date).ToUniversalTime().ToString('o')
+        $refs = @(Get-PeerRefs -Peer $peer)
+        $entry['refs'] = @($refs)
+        # Stable per peer: rotation must not move a peer onto another tracking
+        # ref, or every cycle would refetch what the last one already had.
+        $slot = [int]$stableIndex[$label]
+        if ($slot -le 0) { $slot = $index }
+        $tracking = ('refs/remotes/peer-{0}' -f $slot)
+        $fetch = Fetch-PeerRef -Url $peer.Url -Wanted $refs -Tracking $tracking
+        if ($fetch.Code -ne 0) {
+            $entry.status = 'unreachable'
+            $note = ([string]$fetch.Output).Trim()
+            if ($note.Length -gt 160) { $note = $note.Substring(0, 160) }
+            $entry.note = $note
+            Write-Log ('peer {0} unreachable: {1}' -f $label, $note) 'WARN'
+            $script:PeerInfo += $entry
+            continue
+        }
+        $statuses = @()
+        $notes = @()
+        try {
+            foreach ($ref in $refs) {
+                if ($entry.ran -ge $Budget) { break }
+                $outcome = Receive-PeerRefJobs -RefPath ($tracking + '/' + $ref) -PeerRef $ref -Label $label `
+                    -Budget ($Budget - $entry.ran) -Ledger $Ledger -OutboxDir $outboxDir
+                $entry.ran = $entry.ran + [int]$outcome.ran
+                $statuses += [string]$outcome.status
+                if ($outcome.note) {
+                    $note = [string]$outcome.note
+                    if ($note.Length -gt 160) { $note = $note.Substring(0, 160) }
+                    $notes += ($ref + ': ' + $note)
+                }
+            }
+            if ($entry.ran -gt 0) {
+                $entry.status = 'ran'
+            } elseif ($statuses -contains 'unreachable') {
+                $entry.status = 'unreachable'
+                Write-Log ('peer {0} unreachable: {1}' -f $label, ($notes -join ' | ')) 'WARN'
+            } elseif ($statuses -contains 'waiting') {
+                $entry.status = 'waiting'
+            } elseif ($statuses -contains 'empty') {
+                $entry.status = 'empty'
+            } else {
+                $entry.status = 'idle'
+            }
+            $entry.note = ($notes -join ' | ')
+            if (-not $entry.note) {
+                $entry.note = ('{0} branch(es) scanned' -f @($refs).Count)
+            }
+        } catch {
+            $entry.status = 'error'
+            $entry.note = $_.Exception.Message
+            Write-Log ('peer {0} cycle failed: {1}' -f $label, $_.Exception.Message) 'WARN'
+        }
+        $script:PeerInfo += $entry
+    }
+    try {
+        $dict = [ordered]@{}
+        foreach ($key in $seenAt.Keys) { $dict[$key] = $seenAt[$key] }
+        Write-JsonFile -Path $rotationPath -Data $dict
+    } catch { }
+    return @($script:PeerAnswers)
+}
+
+function Invoke-Captured {
+    param([string]$CommandLine, [string]$OutFile = '', [int]$TimeoutSeconds = 600, [string]$WorkingDirectory = '',
+          [string]$StdinText = '')
+    if (-not $OutFile) {
+        $OutFile = Join-Path $script:StateDir ('mailbox-{0}.log' -f ([guid]::NewGuid().ToString('N').Substring(0, 8)))
+    }
+    $cmdFile = [System.IO.Path]::ChangeExtension($OutFile, '.cmd')
+    $effectiveCommand = $CommandLine
+    if ($StdinText) {
+        $stdinFile = [System.IO.Path]::ChangeExtension($OutFile, '.stdin')
+        [System.IO.File]::WriteAllText($stdinFile, $StdinText, [System.Text.Encoding]::ASCII)
+        $effectiveCommand = $CommandLine + ' < "' + $stdinFile + '"'
+    }
+    $body = '@echo off' + [Environment]::NewLine + $effectiveCommand + ' > "' + $OutFile + '" 2>&1' + [Environment]::NewLine +
+            ('echo CGMD_EXIT_CODE=%ERRORLEVEL% >> "' + $OutFile + '"')
+    [System.IO.File]::WriteAllText($cmdFile, $body, [System.Text.Encoding]::ASCII)
+    $working = $WorkingDirectory
+    if (-not $working) { $working = $script:StateDir }
+    $proc = Start-Process -FilePath $env:ComSpec -ArgumentList ('/d /c "{0}"' -f $cmdFile) `
+        -NoNewWindow -PassThru -WorkingDirectory $working
+    if (-not $proc.WaitForExit($TimeoutSeconds * 1000)) {
+        & taskkill.exe /F /T /PID $proc.Id 2>&1 | Out-Null
+        return 124
+    }
+    $text = ''
+    try { $text = [System.IO.File]::ReadAllText($OutFile, [System.Text.Encoding]::UTF8) } catch { }
+    $match = [regex]::Match($text, 'CGMD_EXIT_CODE=(-?\d+)')
+    $code = 0
+    if ($match.Success) { $code = [int]$match.Groups[1].Value }
+    elseif ($text -match 'Fatal error|error:') { $code = 1 }
+    return $code
+}
+
+function Get-Tail {
+    param([string]$Path, [int]$Count = 20)
+    if (-not (Test-Path -LiteralPath $Path)) { return @() }
+    try {
+        return @([System.IO.File]::ReadAllLines($Path, [System.Text.Encoding]::UTF8) |
+                 Where-Object { $_ -ne '' } | Select-Object -Last $Count)
+    } catch {
+        return @()
+    }
+}
+
+# ---------------------------------------------------------------------------
+# the mailbox worktree (a real checkout of the mailbox branch, so the same
+# UTF-8 helpers as the rest of the hub can be used)
+# ---------------------------------------------------------------------------
+function Initialize-Mailbox {
+    $fetch = Invoke-Git -Directory $RepoPath -GitArgs @('fetch', '--quiet', 'origin',
+        ('+refs/heads/{0}:refs/remotes/origin/{0}' -f $Ref))
+    if ($fetch.Code -ne 0) {
+        if (-not (Test-Path -LiteralPath (Join-Path $script:Worktree '.git'))) {
+            $script:InitNote = 'branch does not exist'
+            Write-Log ('mailbox branch {0} does not exist yet, nothing to do' -f $Ref)
+            return $false
+        }
+        $script:InitNote = ('fetch failed: ' + $fetch.Output)
+        Write-Log ('mailbox fetch failed: ' + $fetch.Output) 'WARN'
+        return $false
+    }
+    $tracking = 'origin/' + $Ref
+    if (Test-Path -LiteralPath (Join-Path $script:Worktree '.git')) {
+        $null = Invoke-Git -Directory $script:Worktree -GitArgs @('fetch', '--quiet', 'origin')
+        $reset = Invoke-Git -Directory $script:Worktree -GitArgs @('reset', '--hard', '--quiet', $tracking)
+        if ($reset.Code -ne 0) {
+            Write-Log ('mailbox worktree reset failed: ' + $reset.Output) 'WARN'
+        }
+        return $true
+    }
+    if (Test-Path -LiteralPath $script:Worktree) {
+        Remove-Item -LiteralPath $script:Worktree -Recurse -Force -ErrorAction SilentlyContinue
+    }
+    # A half-finished earlier attempt leaves a registration behind and every
+    # later add then fails with "missing but already registered worktree".
+    $null = Invoke-Git -Directory $RepoPath -GitArgs @('worktree', 'remove', '--force', $script:Worktree)
+    $null = Invoke-Git -Directory $RepoPath -GitArgs @('worktree', 'prune')
+    $add = Invoke-Git -Directory $RepoPath -GitArgs @('worktree', 'add', '--force', '-B', 'hub-mailbox',
+        $script:Worktree, $tracking)
+    if ($add.Code -ne 0) {
+        $script:InitNote = ('worktree add failed: ' + $add.Output)
+        Write-Log ('mailbox worktree add failed: ' + $add.Output) 'ERROR'
+        return $false
+    }
+    Write-Log ('mailbox worktree ready at ' + $script:Worktree)
+    return $true
+}
+
+function New-MailboxBranch {
+    param([switch]$Force)
+    # Nobody has queued anything yet, so open the queue ourselves.  Without
+    # this the branch only appears after the first client, and a client that
+    # cannot push (read-only token, CI, a phone) could never start.
+    $readme = @(
+        '# CGMD mailbox',
+        '',
+        'Queue work for the workstation from any session, branch or machine:',
+        '',
+        '    python3 -m core.hub_mailbox run --kind smoke --timeout 1800',
+        '',
+        '* inbox/<id>.json   request  (cgmd.mailbox.request.v1)',
+        '* outbox/<id>.json  result   (cgmd.mailbox.result.v1)',
+        '',
+        'The desk claims at most mailbox_jobs_per_poll jobs per cycle (60 s),',
+        'answers them here and never touches the caller branch.',
+        ''
+    ) -join [Environment]::NewLine
+    $temp = Join-Path $script:StateDir 'mailbox-README.md'
+    [System.IO.File]::WriteAllText($temp, $readme, (New-Object System.Text.UTF8Encoding($false)))
+    $blob = (Invoke-Git -Directory $RepoPath -GitArgs @('hash-object', '-w', $temp)).Output
+    if (-not $blob) { return $false }
+    # mktree is fed from a file with LF endings: piping a string through
+    # PowerShell 5.1 appends CR and produced a file literally called
+    # "README.md`r" the first time this ran.
+    $entryFile = Join-Path $script:StateDir 'mailbox-mktree.txt'
+    $entry = '100644 blob ' + $blob + "`tREADME.md`n"
+    [System.IO.File]::WriteAllText($entryFile, $entry, (New-Object System.Text.ASCIIEncoding))
+    $treeOut = Join-Path $script:StateDir 'mailbox-mktree.out'
+    $cmd = 'git -C "' + $RepoPath + '" mktree < "' + $entryFile + '"'
+    $null = Invoke-Captured -CommandLine $cmd -OutFile $treeOut -TimeoutSeconds 60
+    $tree = ''
+    try {
+        $lines = @([System.IO.File]::ReadAllLines($treeOut, [System.Text.Encoding]::UTF8))
+        if ($lines.Count -gt 0) { $tree = $lines[0].Trim() }
+    } catch { }
+    if (-not $tree -or $tree.Length -lt 8) { Write-Log ('mktree failed: ' + $tree) 'WARN'; return $false }
+    $commit = (Invoke-Git -Directory $RepoPath -GitArgs @('-c', 'user.name=CGMD-Desk',
+        '-c', 'user.email=hukeying85-ux@users.noreply.github.com',
+        'commit-tree', $tree, '-m', 'mailbox: open the queue')).Output
+    if (-not $commit) { return $false }
+    $pushArgs = @('push', '--quiet')
+    if ($Force) { $pushArgs += '--force' }
+    $pushArgs += @('origin', ($commit + ':refs/heads/' + $Ref))
+    $push = Invoke-Git -Directory $RepoPath -GitArgs $pushArgs
+    if ($push.Code -ne 0) {
+        $script:InitNote = 'branch push failed: ' + $push.Output
+        Write-Log ('mailbox branch creation failed: ' + $push.Output) 'WARN'
+        return $false
+    }
+    Write-Log ('created the mailbox branch ' + $Ref + ' (' + $commit.Substring(0, 8) + ')')
+    return $true
+}
+
+function Get-MailboxBranchExists {
+    $remote = Invoke-Git -Directory $RepoPath -GitArgs @('ls-remote', '--heads', 'origin', $Ref)
+    if ($remote.Code -ne 0) { return $false }
+    return ($remote.Output -match [regex]::Escape('refs/heads/' + $Ref))
+}
+
+function Add-SelfTestRequest {
+    # Weekly proof that the bus works end to end on this machine, with nobody
+    # asking for it: queue a ping from the desk itself and let the normal path
+    # answer it.
+    $marker = Join-Path $script:StateDir 'mailbox-selftest.json'
+    $previous = Read-JsonFile -Path $marker
+    if ($null -ne $previous) {
+        $stamp = [string](Get-Property $previous 'last_at' '')
+        if ($stamp) {
+            try {
+                if (([datetimeoffset]::Now - [datetimeoffset]::Parse($stamp)).TotalDays -lt 7) { return $false }
+            } catch { }
+        }
+    }
+    $inbox = Join-Path $script:Worktree 'inbox'
+    if (-not (Test-Path -LiteralPath $inbox)) { New-Item -ItemType Directory -Path $inbox -Force | Out-Null }
+    $jobId = 'selftest-' + (Get-Date -Format 'yyyyMMddTHHmmss')
+    $request = [ordered]@{
+        schema     = 'cgmd.mailbox.request.v1'
+        id         = $jobId
+        kind       = 'ping'
+        args       = [ordered]@{ selftest = $true }
+        note       = 'weekly self test of the mailbox bus'
+        from       = 'desk-self-test'
+        host       = $env:COMPUTERNAME
+        created_at = Get-BeijingStamp
+        timeout_s  = 120
+    }
+    Write-JsonFile -Path (Join-Path $inbox ($jobId + '.json')) -Data $request
+    Write-JsonFile -Path $marker -Data ([ordered]@{ last_at = Get-BeijingStamp; last_id = $jobId })
+    Write-Log ('queued a mailbox self test: ' + $jobId)
+    return $true
+}
+
+function Repair-MailboxLayout {
+    # First run created a file called "README.md`r" (see New-MailboxBranch), and
+    # an empty queue needs an inbox/ and outbox/ directory to exist.  Both are
+    # repaired here instead of asking a human to clean up.
+    $changed = $false
+    $bad = @(Get-ChildItem -LiteralPath $script:Worktree -Recurse -File -ErrorAction SilentlyContinue |
+             Where-Object { $_.Name -match "`r" })
+    foreach ($item in $bad) {
+        try {
+            Remove-Item -LiteralPath $item.FullName -Force
+            Write-Log ('repaired mailbox: removed a file with an embedded CR in its name') 'WARN'
+            $changed = $true
+        } catch { }
+    }
+    $readme = Join-Path $script:Worktree 'README.md'
+    if (-not (Test-Path -LiteralPath $readme)) {
+        $text = @(
+            '# CGMD mailbox',
+            '',
+            'Queue work for the workstation from any session, branch or machine:',
+            '',
+            '    python3 -m core.hub_mailbox run --kind smoke --timeout 1800',
+            '',
+            '* inbox/<id>.json   request  (cgmd.mailbox.request.v1)',
+            '* outbox/<id>.json  result   (cgmd.mailbox.result.v1)',
+            ''
+        ) -join [Environment]::NewLine
+        [System.IO.File]::WriteAllText($readme, $text, (New-Object System.Text.UTF8Encoding($false)))
+        $changed = $true
+    }
+    return $changed
+}
+
+function Publish-MailboxChanges {
+    param([string]$Message)
+    $add = Invoke-Git -Directory $script:Worktree -GitArgs @('add', '-A')
+    if ($add.Code -ne 0) { Write-Log ('mailbox add failed: ' + $add.Output) 'WARN' }
+    $commit = Invoke-Git -Directory $script:Worktree -GitArgs @('-c', 'user.name=CGMD-Desk',
+        '-c', 'user.email=hukeying85-ux@users.noreply.github.com',
+        'commit', '--quiet', '-m', $Message)
+    if ($commit.Code -ne 0) {
+        if ($commit.Output -match 'nothing to commit') { return $true }
+        Write-Log ('mailbox commit failed: ' + $commit.Output) 'WARN'
+        return $false
+    }
+    for ($attempt = 1; $attempt -le 3; $attempt++) {
+        $push = Invoke-Git -Directory $script:Worktree -GitArgs @('push', '--quiet', 'origin', ('HEAD:refs/heads/' + $Ref))
+        if ($push.Code -eq 0) { return $true }
+        Write-Log ('mailbox push rejected (attempt {0}): {1}' -f $attempt, $push.Output) 'WARN'
+        $null = Invoke-Git -Directory $script:Worktree -GitArgs @('fetch', '--quiet', 'origin')
+        $rebase = Invoke-Git -Directory $script:Worktree -GitArgs @('pull', '--rebase', '--autostash', '--quiet',
+            'origin', $Ref)
+        if ($rebase.Code -ne 0) {
+            Write-Log ('mailbox rebase failed: ' + $rebase.Output) 'WARN'
+            $null = Invoke-Git -Directory $script:Worktree -GitArgs @('rebase', '--abort')
+            $null = Invoke-Git -Directory $script:Worktree -GitArgs @('reset', '--hard', '--quiet', ('origin/' + $Ref))
+            return $false
+        }
+    }
+    return $false
+}
+
+# ---------------------------------------------------------------------------
+# job kinds
+# ---------------------------------------------------------------------------
+function Get-GmxBinary {
+    foreach ($name in @('gmx.exe', 'gmx')) {
+        $found = Get-Command $name -ErrorAction SilentlyContinue
+        if ($null -ne $found) { return $found.Source }
+    }
+    return $null
+}
+
+function Get-QuickInventory {
+    $gmx = Get-GmxBinary
+    $version = $null
+    if ($gmx) {
+        $out = Join-Path $script:StateDir 'mailbox-gmx-version.txt'
+        $null = Invoke-Captured -CommandLine ('"' + $gmx + '" --version') -OutFile $out -TimeoutSeconds 60
+        $text = ''
+        try { $text = [System.IO.File]::ReadAllText($out, [System.Text.Encoding]::UTF8) } catch { }
+        $match = [regex]::Match($text, 'GROMACS version:\s*(\S+)')
+        if ($match.Success) { $version = $match.Groups[1].Value }
+    }
+    $gpus = @()
+    $smi = Get-Command 'nvidia-smi' -ErrorAction SilentlyContinue
+    if ($smi) {
+        try {
+            $lines = & $smi.Source '--query-gpu=name,driver_version,memory.total' '--format=csv,noheader'
+            foreach ($line in @($lines)) {
+                if ($line -and $line.Trim()) { $gpus += $line.Trim() }
+            }
+        } catch { }
+    }
+    $lan = @()
+    try {
+        foreach ($nic in [System.Net.NetworkInformation.NetworkInterface]::GetAllNetworkInterfaces()) {
+            if ($nic.OperationalStatus -ne 'Up') { continue }
+            foreach ($info in $nic.GetIPProperties().UnicastAddresses) {
+                if ($info.Address.AddressFamily -ne [System.Net.Sockets.AddressFamily]::InterNetwork) { continue }
+                if ([System.Net.IPAddress]::IsLoopback($info.Address)) { continue }
+                if ($info.Address.GetAddressBytes()[0] -in @(169)) { continue }
+                $lan += $info.Address.ToString()
+            }
+        }
+    } catch { }
+    return [ordered]@{
+        host        = $env:COMPUTERNAME
+        user        = $env:USERNAME
+        gmx         = $gmx
+        version     = $version
+        gpus        = $gpus
+        cpus        = [Environment]::ProcessorCount
+        lan         = $lan
+        bridge_port = [int](Get-Property $script:Config 'bridge_port' 8765)
+        bridge_hint = 'python3 -m core.desk_bridge ping --host <lan address above>'
+    }
+}
+
+function Invoke-JobPing {
+    $inventory = Get-QuickInventory
+    $inventory['time'] = Get-BeijingStamp
+    $inventory['ready'] = [bool]$inventory['gmx']
+    return [ordered]@{
+        status  = 'ok'
+        summary = ('{0} alive, gmx {1}, {2} gpu(s)' -f $env:COMPUTERNAME, $inventory['version'], @($inventory['gpus']).Count)
+        detail  = $inventory
+    }
+}
+
+function Invoke-JobSelfcheck {
+    $script = Join-Path $script:ScriptDir 'Test-CgmdHub.ps1'
+    if (-not (Test-Path -LiteralPath $script)) {
+        return [ordered]@{ status = 'unsupported'; summary = 'Test-CgmdHub.ps1 is missing' }
+    }
+    $out = Join-Path $script:StateDir 'mailbox-selfcheck.log'
+    $line = 'powershell.exe -NoProfile -ExecutionPolicy Bypass -File "' + $script + '" -Quiet'
+    if ($RepoPath) { $line += ' -RepoPath "' + $RepoPath + '"' }
+    if ($Branch) { $line += ' -Branch "' + $Branch + '"' }
+    $code = Invoke-Captured -CommandLine $line -OutFile $out -TimeoutSeconds ([math]::Min($MaxJobSeconds, 900))
+    $report = Read-JsonFile -Path (Join-Path $RepoPath 'results\status\desktop_selfcheck.json')
+    $summary = 'selfcheck exit ' + $code
+    if ($null -ne $report) {
+        $summary = ('selfcheck: {0} pass / {1} warn / {2} fail' -f
+            (Get-Property (Get-Property $report 'summary' $null) 'passed' 0),
+            (Get-Property (Get-Property $report 'summary' $null) 'warnings' 0),
+            (Get-Property (Get-Property $report 'summary' $null) 'failed' 0))
+    }
+    return [ordered]@{
+        status  = $(if ($code -eq 0) { 'ok' } else { 'fail' })
+        summary = $summary
+        detail  = [ordered]@{ exit_code = $code; report = $report }
+        logs_tail = @(Get-Tail -Path $out -Count 25)
+    }
+}
+
+function Invoke-JobSync {
+    param($JobArgs)
+    $script = Join-Path $script:ScriptDir 'Sync-Desktop.ps1'
+    if (-not (Test-Path -LiteralPath $script)) {
+        return [ordered]@{ status = 'unsupported'; summary = 'Sync-Desktop.ps1 is missing' }
+    }
+    $out = Join-Path $script:StateDir 'mailbox-sync.log'
+    $line = 'powershell.exe -NoProfile -ExecutionPolicy Bypass -File "' + $script + '" -Quiet'
+    if ($RepoPath) { $line += ' -RepoPath "' + $RepoPath + '"' }
+    if ($Branch) { $line += ' -Branch "' + $Branch + '"' }
+    # args.desk=true redeploys the Arena Desk panel itself (needed whenever the
+    # panel's own html/js/css change, not just the hub scripts).
+    if ([bool](Get-Property $JobArgs 'desk' $false)) { $line += ' -Desk -Force' }
+    $code = Invoke-Captured -CommandLine $line -OutFile $out -TimeoutSeconds ([math]::Min($MaxJobSeconds, 900))
+
+    # A redeployed panel keeps running the *old* python if the process is not
+    # restarted, which is how a fixed server.py kept answering 404 on /mobile.
+    $restarted = $false
+    if ([bool](Get-Property $JobArgs 'desk' $false)) {
+        $restarted = Restart-Panel -DeskRoot ([string](Get-Property $script:Config 'desk_root' 'C:\0apps\ArenaDesk'))
+    }
+    $summary = 'sync exit ' + $code
+    if ([bool](Get-Property $JobArgs 'desk' $false)) {
+        $summary += $(if ($restarted) { ' | panel restarted' } else { ' | panel restart failed' })
+    }
+    return [ordered]@{
+        status    = $(if ($code -eq 0 -or $code -eq 6) { 'ok' } else { 'fail' })
+        summary   = $summary
+        detail    = [ordered]@{ exit_code = $code; panel_restarted = $restarted }
+        logs_tail = @(Get-Tail -Path $out -Count 25)
+    }
+}
+
+function Test-PanelPort {
+    param([int]$Port = 18765)
+    try {
+        $probe = Invoke-WebRequest -Uri ('http://127.0.0.1:' + $Port + '/api/state') -TimeoutSec 5 -UseBasicParsing -ErrorAction Stop
+        return ($probe.StatusCode -eq 200)
+    } catch {
+        return $false
+    }
+}
+
+function Wait-PanelPort {
+    param([int]$Port = 18765, [int]$Attempts = 12, [int]$SleepSeconds = 3)
+    for ($attempt = 1; $attempt -le $Attempts; $attempt++) {
+        Start-Sleep -Seconds $SleepSeconds
+        if (Test-PanelPort -Port $Port) { return $true }
+    }
+    return $false
+}
+
+function Restart-Panel {
+    # Stop the panel process and bring it back, so the newly deployed
+    # server.py / app.js are actually loaded.  Four ways in, because the desk has
+    # been seen with the task missing, the launcher missing, and the panel
+    # listening on nothing at all - and "panel DOWN" with no reason recorded is
+    # exactly what made this unfixable from a phone.  Every attempt is kept in
+    # $script:PanelAttempts and reported in the receipt.
+    param([string]$DeskRoot, [int]$Port = 18765)
+    $script:PanelAttempts = @()
+    if (Test-PanelPort -Port $Port) {
+        $script:PanelAttempts += 'already listening on ' + $Port
+        return $true
+    }
+    try {
+        $null = Invoke-Captured -CommandLine 'taskkill /F /IM ArenaDesk.exe /T' -TimeoutSeconds 60
+        $script:PanelAttempts += 'stopped any ArenaDesk.exe'
+        $pythons = @(Get-CimInstance Win32_Process -Filter "Name='pythonw.exe' OR Name='python.exe'" -ErrorAction SilentlyContinue |
+                     Where-Object { $_.CommandLine -match 'server\.py' -and $_.CommandLine -match 'ArenaDesk' })
+        foreach ($proc in $pythons) {
+            try { Stop-Process -Id $proc.ProcessId -Force -ErrorAction SilentlyContinue } catch { }
+        }
+        if ($pythons.Count -gt 0) { $script:PanelAttempts += ('stopped ' + $pythons.Count + ' panel python process(es)') }
+        Start-Sleep -Seconds 2
+
+        # 1. the scheduled task that owns the panel
+        $task = Get-ScheduledTask -TaskName 'arena-desk-panel' -TaskPath '\' -ErrorAction SilentlyContinue
+        if ($null -ne $task) {
+            try {
+                Start-ScheduledTask -TaskName 'arena-desk-panel' -TaskPath '\' -ErrorAction Stop
+                $script:PanelAttempts += 'arena-desk-panel started'
+            } catch {
+                $script:PanelAttempts += ('arena-desk-panel start failed: ' + $_.Exception.Message)
+            }
+            if (Wait-PanelPort -Port $Port) { return $true }
+        } else {
+            $script:PanelAttempts += 'arena-desk-panel task missing'
+        }
+
+        # 2. the launcher the desk ships with
+        $launcher = Join-Path $script:ScriptDir '..\..\..\code\panel\launch_panel.ps1'
+        if (Test-Path -LiteralPath $launcher) {
+            $null = Invoke-Captured -CommandLine ('powershell.exe -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File "' + $launcher + '"') -TimeoutSeconds 90
+            $script:PanelAttempts += 'launch_panel.ps1 run'
+            if (Wait-PanelPort -Port $Port) { return $true }
+        } else {
+            $script:PanelAttempts += 'launch_panel.ps1 missing'
+        }
+
+        # 3. last resort: the server module itself, from the desk root
+        $server = $null
+        foreach ($root in @($DeskRoot, (Join-Path $script:ScriptDir '..\..\..\code\panel'))) {
+            if ($root -and (Test-Path -LiteralPath (Join-Path $root 'server.py'))) { $server = Join-Path $root 'server.py'; break }
+        }
+        if ($server) {
+            $python = 'pythonw.exe'
+            $found = Get-Command $python -ErrorAction SilentlyContinue
+            if ($null -eq $found) { $python = 'python.exe' }
+            $out = Join-Path $script:StateDir 'panel-direct.log'
+            $null = Invoke-Captured -CommandLine ('start "" /B "' + $python + '" "' + $server + '" --port ' + $Port) -OutFile $out -TimeoutSeconds 30
+            $script:PanelAttempts += ('direct ' + $python + ' server.py --port ' + $Port)
+            if (Wait-PanelPort -Port $Port -Attempts 8) { return $true }
+        } else {
+            $script:PanelAttempts += 'server.py not found in the desk root or code\panel'
+        }
+
+        # 4. say what is listening, so "DOWN" is never a bare word again
+        try {
+            $sockets = @(Get-NetTCPConnection -State Listen -ErrorAction Stop |
+                         Where-Object { $_.LocalPort -in @(18765, 8765) } |
+                         ForEach-Object { [string]$_.LocalAddress + ':' + [string]$_.LocalPort })
+            if ($sockets.Count) { $script:PanelAttempts += ('listening: ' + ($sockets -join ', ')) }
+            else { $script:PanelAttempts += 'nothing listening on 18765 or 8765' }
+        } catch {
+            $script:PanelAttempts += 'could not enumerate listeners'
+        }
+        Write-Log ('panel did not come back on ' + $Port + ': ' + ($script:PanelAttempts -join ' | ')) 'WARN'
+        return $false
+    } catch {
+        $script:PanelAttempts += ('exception: ' + $_.Exception.Message)
+        Write-Log ('panel restart failed: ' + $_.Exception.Message) 'WARN'
+        return $false
+    }
+}
+
+function Invoke-JobSmoke {
+    param($JobArgs)
+    $script = Join-Path $script:ScriptDir 'Run-Gmx-Native.ps1'
+    $wantedPs = [double](Get-Property $JobArgs 'ps' 100)
+    $gpuId = [int](Get-Property $JobArgs 'gpu_id' 0)
+    if (-not (Test-Path -LiteralPath $script)) {
+        return [ordered]@{ status = 'unsupported'; summary = 'Run-Gmx-Native.ps1 is missing' }
+    }
+    $out = Join-Path $script:StateDir 'mailbox-smoke.log'
+    $line = 'powershell.exe -NoProfile -ExecutionPolicy Bypass -File "' + $script + '"'
+    $line += ' -Ps ' + $wantedPs + ' -GpuId ' + $gpuId + ' -Quiet'
+    if ($RepoPath) { $line += ' -RepoPath "' + $RepoPath + '"' }
+    if ($Branch) { $line += ' -Branch "' + $Branch + '"' }
+    $limit = [math]::Min($MaxJobSeconds, 2400)
+    $code = Invoke-Captured -CommandLine $line -OutFile $out -TimeoutSeconds $limit
+    $report = Read-JsonFile -Path (Join-Path $RepoPath 'results\status\gmx_smoke.json')
+    $status = $(if ($code -eq 0) { 'ok' } else { 'fail' })
+    $summary = 'smoke exit ' + $code
+    $detail = [ordered]@{ exit_code = $code }
+    if ($null -ne $report) {
+        $version = ''
+        $software = Get-Property $report 'software' $null
+        if ($null -ne $software) {
+            $block = Get-Property $software 'gromacs' $null
+            if ($null -ne $block) { $version = [string](Get-Property $block 'version' '') }
+        }
+        $psDone = Get-Property $report 'ps_completed' 0
+        $status = [string](Get-Property $report 'status' $status)
+        $summary = ('gmx {0}: {1} ps integrated on {2}' -f $version, $psDone, (Get-Property $report 'accelerator' '?'))
+        $detail['report'] = $report
+        $detail['artifact'] = 'results/status/gmx_smoke.json'
+    }
+    return [ordered]@{
+        status    = $status
+        summary   = $summary
+        detail    = $detail
+        logs_tail = @(Get-Tail -Path $out -Count 30)
+    }
+}
+
+$script:GmxAllowList = @(
+    '--version', '-version', 'solvate', 'grompp', 'mdrun', 'editconf', 'genion', 'insert-molecules',
+    'energy', 'traj', 'check', 'dump', 'select', 'rms', 'distance', 'gyrate', 'make_ndx', 'pdb2gmx',
+    'trjconv', 'trjcat', 'convert-tpr', 'genrestr', 'wham', 'do_dssp', 'sasa', 'hbond', 'density',
+    'potential', 'bar', 'enemat', 'covar', 'anaeig', 'filter', 'helix', 'sorient', 'order', 'polystat',
+    'ram', 'sans', 'sham', 'spatial', 'wheel', 'xpm2ps', 'view', 'nmens', 'cluster'
+)
+
+function Invoke-JobGmx {
+    param($JobArgs)
+    $argv = @(Get-Property $JobArgs 'argv' @())
+    if ($argv.Count -eq 0) {
+        return [ordered]@{ status = 'unsupported'; summary = 'gmx needs args.argv, e.g. ["--version"]' }
+    }
+    $first = [string]$argv[0]
+    if ($script:GmxAllowList -notcontains $first) {
+        return [ordered]@{ status = 'unsupported'; summary = ('gmx subcommand not allowed: ' + $first) }
+    }
+    foreach ($word in $argv) {
+        if ($word -match '[;&|<>`]' -or $word -match '\$\(') {
+            return [ordered]@{ status = 'unsupported'; summary = 'shell metacharacters are not allowed in gmx args' }
+        }
+    }
+    $gmx = Get-GmxBinary
+    if (-not $gmx) { return [ordered]@{ status = 'fail'; summary = 'gmx.exe not found on this workstation' } }
+    $stdinText = ''
+    try {
+        $stdinText = ConvertTo-StdinText -Value (Get-Property $JobArgs 'stdin_text' $null)
+    } catch {
+        return [ordered]@{ status = 'unsupported'; summary = $_.Exception.Message }
+    }
+    $runRoot = Get-CgmdRoot -Name 'run_root' -Default 'F:\cgmd\runs'
+    $resultRoot = Get-CgmdRoot -Name 'result_root' -Default 'F:\cgmd\results'
+    $requestedWorkdir = [string](Get-Property $JobArgs 'workdir' '')
+    if ($requestedWorkdir) {
+        $scratch = Resolve-FullPath -Path $requestedWorkdir
+        if (-not ((Test-PathUnderRoot -Path $scratch -Root $runRoot) -or
+                  (Test-PathUnderRoot -Path $scratch -Root $resultRoot))) {
+            return [ordered]@{ status = 'unsupported'; summary = 'gmx workdir must be under run_root or result_root' }
+        }
+        $out = Join-Path $scratch ('gmx-output-' + (Get-Date -Format 'yyyyMMdd-HHmmss') + '.log')
+    } else {
+        $scratch = Join-Path $script:StateDir ('gmx-job-' + (Get-Date -Format 'yyyyMMdd-HHmmss'))
+        $out = Join-Path $scratch 'output.log'
+    }
+    if (-not (Test-Path -LiteralPath $scratch)) { New-Item -ItemType Directory -Path $scratch -Force | Out-Null }
+    $quoted = @()
+    foreach ($word in $argv) {
+        if ($word -match '\s') { $quoted += ('"' + $word + '"') } else { $quoted += $word }
+    }
+    $line = '"' + $gmx + '" ' + ($quoted -join ' ')
+    $limit = [math]::Min($MaxJobSeconds, [int](Get-Property $JobArgs 'timeout_s' 900))
+    $code = Invoke-Captured -CommandLine $line -OutFile $out -TimeoutSeconds $limit -WorkingDirectory $scratch -StdinText $stdinText
+    $tail = @(Get-Tail -Path $out -Count 40)
+    $status = $(if ($code -eq 0) { 'ok' } elseif ($code -eq 124) { 'timeout' } else { 'fail' })
+    $headline = ''
+    foreach ($candidate in $tail) {
+        if ($candidate -match 'Fatal error') { $headline = $candidate.Trim(); break }
+    }
+    if (-not $headline -and $tail.Count -gt 0) { $headline = [string]$tail[$tail.Count - 1] }
+    return [ordered]@{
+        status    = $status
+        summary   = ('gmx {0} exit {1}: {2}' -f ($argv -join ' '), $code, $headline)
+        detail    = [ordered]@{ exit_code = $code; argv = $argv; workdir = $scratch; gmx = $gmx; stdin_supplied = [bool]$stdinText; output_log = $out }
+        logs_tail = $tail
+    }
+}
+
+function Get-ComicPython {
+    # A native CPython >= 3.8 as a command prefix ("py -3", "python", ...).  The
+    # box still answers "python" with 2.7 in some shells, so the version is
+    # checked instead of assumed: that mistake cost a whole round trip before.
+    foreach ($prefix in @('py -3', 'python', 'python3')) {
+        $exe = ($prefix -split ' ')[0]
+        if (-not (Get-Command $exe -ErrorAction SilentlyContinue)) { continue }
+        $probe = Join-Path $script:StateDir ('python-probe-{0}.txt' -f ([guid]::NewGuid().ToString('N').Substring(0, 6)))
+        $code = Invoke-Captured -CommandLine ($prefix + ' -c "import sys;print(sys.version_info[0],sys.version_info[1])"') -OutFile $probe -TimeoutSeconds 30
+        if ($code -ne 0) { continue }
+        $text = ''
+        try { $text = [string](Get-Content -LiteralPath $probe -Raw -ErrorAction SilentlyContinue) } catch { }
+        $match = [regex]::Match($text, '(\d+)\s+(\d+)')
+        if (-not $match.Success) { continue }
+        if ([int]$match.Groups[1].Value -eq 3 -and [int]$match.Groups[2].Value -ge 8) { return $prefix }
+    }
+    return ''
+}
+
+function Invoke-ComicStep {
+    # One captured command: exit code, wall clock, log path and (when the script
+    # wrote one) its JSON receipt.  Never throws: a crashed step is data.
+    param([string]$Name, [string]$CommandLine, [string]$Log, [int]$Limit,
+          [string]$ReceiptFile = '', [string]$WorkingDirectory = '')
+    $watch = [System.Diagnostics.Stopwatch]::StartNew()
+    $code = Invoke-Captured -CommandLine $CommandLine -OutFile $Log -TimeoutSeconds $Limit -WorkingDirectory $WorkingDirectory
+    $watch.Stop()
+    $state = 'ok'
+    if ($code -eq 124) { $state = 'timeout' }
+    elseif ($code -ne 0) { $state = 'fail' }
+    $document = $null
+    if ($ReceiptFile -and (Test-Path -LiteralPath $ReceiptFile)) {
+        $document = Read-JsonFile -Path $ReceiptFile
+    }
+    return [ordered]@{
+        name      = $Name
+        status    = $state
+        exit_code = $code
+        seconds   = [math]::Round($watch.Elapsed.TotalSeconds, 1)
+        command   = $CommandLine
+        log       = $Log
+        receipt   = $document
+    }
+}
+
+function Invoke-JobComic {
+    # Deploy the comic pipelines and provision the local models on this box.
+    # This kind is deliberately NOT a shell: the only programs it can start are
+    # the two scripts shipped in this repository, with arguments from a
+    # whitelist, and every artefact lands under run_root\comic-<stamp> so
+    # nothing large can reach the checkout.
+    param($JobArgs)
+    $action = [string](Get-Property $JobArgs 'action' 'auto')
+    $known = @('auto', 'survey', 'deploy', 'models', 'verify')
+    if ($known -notcontains $action) {
+        return [ordered]@{ status = 'unsupported'
+                           summary = ('comic: unknown action "' + $action + '" (auto|survey|deploy|models|verify)') }
+    }
+    $scripts = Join-Path $RepoPath 'skills\cgmd-hub\scripts'
+    $comicScript = Join-Path $scripts 'deploy_comic.py'
+    $modelScript = Join-Path $scripts 'deploy_models.py'
+    foreach ($file in @($comicScript, $modelScript)) {
+        if (-not (Test-Path -LiteralPath $file)) {
+            return [ordered]@{ status = 'unsupported'; summary = ('comic: missing ' + $file) }
+        }
+    }
+    $python = Get-ComicPython
+    if (-not $python) {
+        return [ordered]@{ status = 'unsupported'
+                           summary = 'comic: no native Python >= 3.8 (tried py -3, python, python3)' }
+    }
+    $only = [string](Get-Property $JobArgs 'only' 'core')
+    if ($only -notmatch '^[A-Za-z0-9_,+-]+$') {
+        return [ordered]@{ status = 'unsupported'; summary = 'comic: invalid "only" value' }
+    }
+    $appsRoot = [string](Get-Property $JobArgs 'apps_root' 'F:\apps')
+    $modelRoot = [string](Get-Property $JobArgs 'model_root' '')
+    $runRoot = Get-CgmdRoot -Name 'run_root' -Default 'F:\cgmd\runs'
+    if (-not $modelRoot) { $modelRoot = Join-Path (Split-Path -Parent $runRoot) 'models' }
+    foreach ($dirPath in @($appsRoot, $modelRoot)) {
+        if ($dirPath -notmatch '^[A-Za-z]:\\[A-Za-z0-9_ .:\\-]*$') {
+            return [ordered]@{ status = 'unsupported'; summary = ('comic: invalid path ' + $dirPath) }
+        }
+    }
+    $stamp = Get-Date -Format 'yyyyMMdd-HHmmss'
+    $workdir = Join-Path $runRoot ('comic-' + $stamp)
+    foreach ($dir in @($workdir, $modelRoot)) {
+        if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }
+    }
+    $budget = [int](Get-Property $JobArgs 'timeout_s' $MaxJobSeconds)
+    $budget = [math]::Max(300, [math]::Min($MaxJobSeconds, $budget))
+    $skipToonflow = [bool](Get-Property $JobArgs 'skip_toonflow' $true)
+    $surveyFile = Join-Path $workdir 'models-survey.json'
+    $installFile = Join-Path $workdir 'models-install.json'
+    $verifyFile = Join-Path $workdir 'models-verify.json'
+    $comicReceipt = Join-Path $appsRoot '_receipt.json'
+    $steps = New-Object System.Collections.ArrayList
+    $watch = [System.Diagnostics.Stopwatch]::StartNew()
+    $quote = '"'
+
+    if ($action -eq 'auto' -or $action -eq 'survey') {
+        $limit = [int][math]::Max(60, [math]::Min(900, $budget - $watch.Elapsed.TotalSeconds))
+        $line = $python + ' ' + $quote + $modelScript + $quote + ' --action survey --out ' + $quote + $surveyFile + $quote + ' --quiet'
+        [void]$steps.Add((Invoke-ComicStep -Name 'models-survey' -CommandLine $line -Log (Join-Path $workdir 'models-survey.log') -Limit $limit -ReceiptFile $surveyFile -WorkingDirectory $workdir))
+    }
+    if ($action -eq 'auto' -or $action -eq 'deploy') {
+        $limit = [int][math]::Max(60, [math]::Min(2400, $budget - $watch.Elapsed.TotalSeconds))
+        $line = $python + ' ' + $quote + $comicScript + $quote + ' --root ' + $quote + $appsRoot + $quote
+        if ($skipToonflow) { $line += ' --skip-toonflow' }
+        [void]$steps.Add((Invoke-ComicStep -Name 'comic-deploy' -CommandLine $line -Log (Join-Path $workdir 'comic-deploy.log') -Limit $limit -ReceiptFile $comicReceipt -WorkingDirectory $workdir))
+    }
+    if ($action -eq 'auto' -or $action -eq 'models') {
+        $limit = [int][math]::Max(60, [math]::Min(3600, $budget - $watch.Elapsed.TotalSeconds))
+        $soft = [int][math]::Max(60, $budget - $watch.Elapsed.TotalSeconds - 90)
+        $line = $python + ' ' + $quote + $modelScript + $quote + ' --action install --only ' + $only + ' --root ' + $quote + $modelRoot + $quote + ' --deadline-seconds ' + $soft + ' --out ' + $quote + $installFile + $quote + ' --quiet'
+        [void]$steps.Add((Invoke-ComicStep -Name 'models-install' -CommandLine $line -Log (Join-Path $workdir 'models-install.log') -Limit $limit -ReceiptFile $installFile -WorkingDirectory $workdir))
+    }
+    if ($action -eq 'auto' -or $action -eq 'verify' -or $action -eq 'models') {
+        $limit = [int][math]::Max(60, [math]::Min(600, $budget - $watch.Elapsed.TotalSeconds))
+        $line = $python + ' ' + $quote + $modelScript + $quote + ' --action verify --only ' + $only + ' --root ' + $quote + $modelRoot + $quote + ' --out ' + $quote + $verifyFile + $quote + ' --quiet'
+        [void]$steps.Add((Invoke-ComicStep -Name 'models-verify' -CommandLine $line -Log (Join-Path $workdir 'models-verify.log') -Limit $limit -ReceiptFile $verifyFile -WorkingDirectory $workdir))
+    }
+    $watch.Stop()
+
+    $states = @()
+    $bits = @()
+    foreach ($step in $steps) {
+        $states += [string]$step['status']
+        $text = ''
+        if ($step['receipt'] -and $step['receipt']['summary']) { $text = [string]$step['receipt']['summary'] }
+        else { $text = ($step['name'] + ' exit ' + [string]$step['exit_code']) }
+        $bits += $text
+    }
+    $status = 'ok'
+    if ($states -contains 'fail') { $status = 'fail' }
+    elseif ($states -contains 'timeout') { $status = 'timeout' }
+    $summary = 'comic ' + $action + ' -> ' + $status + ': ' + ($bits -join '; ')
+    $lastLog = ''
+    foreach ($step in $steps) { if ($step['log']) { $lastLog = [string]$step['log'] } }
+    return [ordered]@{
+        status    = $status
+        summary   = $summary
+        detail    = [ordered]@{
+            action        = $action
+            status        = $status
+            python        = $python
+            workdir       = $workdir
+            model_root    = $modelRoot
+            apps_root     = $appsRoot
+            only          = $only
+            skip_toonflow = $skipToonflow
+            seconds       = [math]::Round($watch.Elapsed.TotalSeconds, 1)
+            budget_s      = $budget
+            steps         = @($steps)
+        }
+        logs_tail = @(Get-Tail -Path $lastLog -Count 40)
+    }
+}
+
+function Invoke-JobVideo {
+    # Install the text-to-video stack and render one clip from the weights this
+    # box already holds (SD 1.5 + AnimateDiff v2 + the ft-MSE VAE).  Same
+    # contract as Invoke-JobComic: NOT a shell - the only program it may start is
+    # deploy_video.py from this repository, every argument comes from a
+    # whitelist, and wheels and clips stay under run_root so nothing large can
+    # reach the checkout.
+    param($JobArgs)
+    $action = [string](Get-Property $JobArgs 'action' 'auto')
+    $known = @('auto', 'survey', 'install', 'render', 'animate')
+    if ($known -notcontains $action) {
+        return [ordered]@{ status = 'unsupported'
+                           summary = ('video: unknown action "' + $action + '" (auto|survey|install|render|animate)') }
+    }
+    $videoScript = Join-Path (Join-Path $RepoPath 'skills\cgmd-hub\scripts') 'deploy_video.py'
+    if (-not (Test-Path -LiteralPath $videoScript)) {
+        return [ordered]@{ status = 'unsupported'; summary = ('video: missing ' + $videoScript) }
+    }
+    $python = Get-ComicPython
+    if (-not $python) {
+        return [ordered]@{ status = 'unsupported'
+                           summary = 'video: no native Python >= 3.8 (tried py -3, python, python3)' }
+    }
+    $runRoot = Get-CgmdRoot -Name 'run_root' -Default 'F:\cgmd\runs'
+    $modelRoot = [string](Get-Property $JobArgs 'model_root' '')
+    if (-not $modelRoot) { $modelRoot = Join-Path (Split-Path -Parent $runRoot) 'models' }
+    $workRoot = Join-Path (Split-Path -Parent $runRoot) 'video'
+    foreach ($dirPath in @($modelRoot, $workRoot)) {
+        if ($dirPath -notmatch '^[A-Za-z]:\\[A-Za-z0-9_ .:\\-]*$') {
+            return [ordered]@{ status = 'unsupported'; summary = ('video: invalid path ' + $dirPath) }
+        }
+    }
+    $stamp = Get-Date -Format 'yyyyMMdd-HHmmss'
+    $rundir = Join-Path $runRoot ('video-' + $stamp)
+    foreach ($dir in @($rundir, $workRoot, $modelRoot)) {
+        if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }
+    }
+    $prompt = [string](Get-Property $JobArgs 'prompt' 'a paper boat drifting down a rainy street, cinematic')
+    $prompt = ($prompt -replace '[\r\n"]', ' ').Trim()
+    if ($prompt.Length -gt 300) { $prompt = $prompt.Substring(0, 300) }
+    $stepsDefault = 12
+    if ($action -eq 'animate') { $stepsDefault = 20 }
+    $embedDefault = 1200000
+    if ($action -eq 'animate') { $embedDefault = 3500000 }
+    $frames = [int](Get-Property $JobArgs 'frames' 16)
+    $steps = [int](Get-Property $JobArgs 'steps' $stepsDefault)
+    $size = [int](Get-Property $JobArgs 'size' 512)
+    $fps = [int](Get-Property $JobArgs 'fps' 8)
+    $seed = [int](Get-Property $JobArgs 'seed' 42)
+    $embed = [int](Get-Property $JobArgs 'embed_max_bytes' $embedDefault)
+    $strength = [double](Get-Property $JobArgs 'strength' 0.65)
+    $format = [string](Get-Property $JobArgs 'format' 'both')
+    $wanted = ''
+    $frames = [math]::Max(8, [math]::Min(24, $frames))
+    $steps = [math]::Max(4, [math]::Min(30, $steps))
+    $size = [math]::Max(256, [math]::Min(640, $size))
+    $fps = [math]::Max(6, [math]::Min(24, $fps))
+    $embed = [math]::Max(0, [math]::Min(4000000, $embed))
+    $strength = [math]::Max(0.2, [math]::Min(0.9, $strength))
+    $budget = [int](Get-Property $JobArgs 'timeout_s' $MaxJobSeconds)
+    $budget = [math]::Max(300, [math]::Min($MaxJobSeconds, $budget))
+    $receiptFile = Join-Path $rundir 'video-receipt.json'
+    $logFile = Join-Path $rundir 'video.log'
+    $watch = [System.Diagnostics.Stopwatch]::StartNew()
+    $quote = '"'
+    # stop well before the runner's own ceiling so the receipt is written
+    $soft = [int][math]::Max(60, $budget - $watch.Elapsed.TotalSeconds - 90)
+    $limit = [int][math]::Max(120, $budget - $watch.Elapsed.TotalSeconds - 30)
+    $line = $python + ' ' + $quote + $videoScript + $quote + ' --action ' + $action
+    $line += ' --root ' + $quote + $modelRoot + $quote + ' --work ' + $quote + $workRoot + $quote
+    $line += ' --deadline-seconds ' + [string]$soft + ' --frames ' + [string]$frames
+    $line += ' --steps ' + [string]$steps + ' --size ' + [string]$size + ' --fps ' + [string]$fps
+    $line += ' --seed ' + [string]$seed + ' --embed-max-bytes ' + [string]$embed
+    # animate is the only action that reads a still, and until this line existed
+    # the worker accepted the action and then rendered from the prompt alone -
+    # a sticker job that quietly ignored the sticker.  Two shapes are allowed:
+    # an absolute path on that box, or a repo-relative stickers/... path that the
+    # script resolves under the checkout it already has.
+    if ($action -eq 'animate') {
+        $wanted = [string](Get-Property $JobArgs 'image' '')
+        if (-not $wanted) {
+            return [ordered]@{ status = 'unsupported'
+                               summary = 'video: animate needs args.image (a still to animate)' }
+        }
+        $absolute = $wanted -match '^[A-Za-z]:\\[A-Za-z0-9_ .\\-]*\.(png|jpg|jpeg)$'
+        $relative = $wanted -match '^stickers/[A-Za-z0-9_./-]*\.(png|jpg|jpeg)$'
+        if (-not ($absolute -or $relative) -or $wanted.Contains('..')) {
+            return [ordered]@{ status = 'unsupported'; summary = ('video: invalid image path ' + $wanted) }
+        }
+        if ($format -notin @('both', 'gif', 'mp4')) {
+            return [ordered]@{ status = 'unsupported'; summary = ('video: format must be both|gif|mp4, not ' + $format) }
+        }
+        $line += ' --image ' + $quote + $wanted + $quote
+        $line += ' --strength ' + [string]$strength + ' --format ' + $format
+    }
+    $line += ' --prompt ' + $quote + $prompt + $quote
+    $line += ' --out ' + $quote + $receiptFile + $quote + ' --quiet'
+    $step = Invoke-ComicStep -Name ('video-' + $action) -CommandLine $line -Log $logFile -Limit $limit -ReceiptFile $receiptFile -WorkingDirectory $rundir
+    $watch.Stop()
+    $status = [string]$step['status']
+    $receipt = $step['receipt']
+    $text = 'video ' + $action + ' exit ' + [string]$step['exit_code']
+    $carried = [string](Get-Property $receipt 'summary' '')
+    if ($carried) { $text = $carried }
+    # a receipt that says "deferred" is progress, not a failure: the next run of
+    # the schedule picks the wheel up where this one stopped
+    $waiting = @(Get-Property $receipt 'deferred' @())
+    if ($waiting.Count -gt 0) { $status = 'ok' }
+    return [ordered]@{
+        status    = $status
+        summary   = ('video ' + $action + ' -> ' + $status + ': ' + $text)
+        detail    = [ordered]@{
+            action    = $action
+            status    = $status
+            python    = $python
+            rundir    = $rundir
+            work      = $workRoot
+            model_root = $modelRoot
+            prompt    = $prompt
+            frames    = $frames
+            steps     = $steps
+            size      = $size
+            fps       = $fps
+            seed      = $seed
+            seconds   = [math]::Round($watch.Elapsed.TotalSeconds, 1)
+            budget_s  = $budget
+            command   = $line
+            receipt   = $receipt
+        }
+        logs_tail = @(Get-Tail -Path $logFile -Count 40)
+    }
+}
+
+function Invoke-JobToonflow {
+    # Install and start Toonflow (the 23k-star AI short-drama studio) on this box.
+    # Same contract as Invoke-JobVideo: NOT a shell - the only program it may
+    # start is deploy_toonflow.py from this repository, every argument comes
+    # from a whitelist, and the repo, tools, logs and data all stay under
+    # apps_root so nothing large can reach the checkout.
+    param($JobArgs)
+    $action = [string](Get-Property $JobArgs 'action' 'auto')
+    $known = @('auto', 'survey', 'install', 'start')
+    if ($known -notcontains $action) {
+        return [ordered]@{ status = 'unsupported'
+                           summary = ('toonflow: unknown action "' + $action + '" (auto|survey|install|start)') }
+    }
+    $scriptFile = Join-Path (Join-Path $RepoPath 'skills\cgmd-hub\scripts') 'deploy_toonflow.py'
+    if (-not (Test-Path -LiteralPath $scriptFile)) {
+        return [ordered]@{ status = 'unsupported'; summary = ('toonflow: missing ' + $scriptFile) }
+    }
+    $python = Get-ComicPython
+    if (-not $python) {
+        return [ordered]@{ status = 'unsupported'
+                           summary = 'toonflow: no native Python >= 3.8 (tried py -3, python, python3)' }
+    }
+    $runRoot = Get-CgmdRoot -Name 'run_root' -Default 'F:\cgmd\runs'
+    $appsRoot = [string](Get-Property $JobArgs 'apps_root' '')
+    if (-not $appsRoot) { $appsRoot = 'F:\apps\Toonflow' }
+    $workRoot = Join-Path (Split-Path -Parent $runRoot) 'toonflow'
+    foreach ($dirPath in @($appsRoot, $workRoot)) {
+        if ($dirPath -notmatch '^[A-Za-z]:\\[A-Za-z0-9_ .:\\-]*$') {
+            return [ordered]@{ status = 'unsupported'; summary = ('toonflow: invalid path ' + $dirPath) }
+        }
+    }
+    $stamp = Get-Date -Format 'yyyyMMdd-HHmmss'
+    $rundir = Join-Path $runRoot ('toonflow-' + $stamp)
+    foreach ($dir in @($rundir, $workRoot, $appsRoot)) {
+        if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }
+    }
+    $budget = [int](Get-Property $JobArgs 'timeout_s' $MaxJobSeconds)
+    $budget = [math]::Max(300, [math]::Min($MaxJobSeconds, $budget))
+    $receiptFile = Join-Path $rundir 'toonflow-receipt.json'
+    $logFile = Join-Path $rundir 'toonflow.log'
+    $watch = [System.Diagnostics.Stopwatch]::StartNew()
+    $quote = '"'
+    # stop well before the runner's own ceiling so the receipt is written
+    $soft = [int][math]::Max(60, $budget - $watch.Elapsed.TotalSeconds - 90)
+    $limit = [int][math]::Max(120, $budget - $watch.Elapsed.TotalSeconds - 30)
+    $line = $python + ' ' + $quote + $scriptFile + $quote + ' --action ' + $action
+    $line += ' --apps ' + $quote + $appsRoot + $quote + ' --work ' + $quote + $workRoot + $quote
+    $line += ' --deadline-seconds ' + [string]$soft
+    $line += ' --out ' + $quote + $receiptFile + $quote + ' --quiet'
+    $step = Invoke-ComicStep -Name ('toonflow-' + $action) -CommandLine $line -Log $logFile -Limit $limit -ReceiptFile $receiptFile -WorkingDirectory $rundir
+    $watch.Stop()
+    $status = [string]$step['status']
+    $receipt = $step['receipt']
+    $text = 'toonflow ' + $action + ' exit ' + [string]$step['exit_code']
+    $carried = [string](Get-Property $receipt 'summary' '')
+    if ($carried) { $text = $carried }
+    # a receipt that says "deferred" is progress: the next dispatch continues
+    $waiting = @(Get-Property $receipt 'deferred' @())
+    if ($waiting.Count -gt 0) { $status = 'ok' }
+    return [ordered]@{
+        status    = $status
+        summary   = ('toonflow ' + $action + ' -> ' + $status + ': ' + $text)
+        detail    = [ordered]@{
+            action    = $action
+            status    = $status
+            python    = $python
+            rundir    = $rundir
+            apps_root = $appsRoot
+            work      = $workRoot
+            seconds   = [math]::Round($watch.Elapsed.TotalSeconds, 1)
+            budget_s  = $budget
+            command   = $line
+            receipt   = $receipt
+        }
+        logs_tail = @(Get-Tail -Path $logFile -Count 40)
+    }
+}
+
+function Invoke-JobComfy {
+    # A local ComfyUI is the generator Toonflow draws from, so this kind exists
+    # to stand one up without a cloud account.  Same contract as the others:
+    # NOT a shell - the only program it may start is deploy_comfy.py from this
+    # repository, every number and string is clamped first, and the weights stay
+    # where they already are (models_root) instead of being copied into apps.
+    param($JobArgs)
+    $action = [string](Get-Property $JobArgs 'action' 'auto')
+    $known = @('auto', 'survey', 'install', 'start', 'restart', 'image', 'wallpaper', 'embed', 'video4k', 'scene', 'ipadapter')
+    if ($known -notcontains $action) {
+        return [ordered]@{ status = 'unsupported'
+                           summary = ('comfy: unknown action "' + $action + '" (auto|survey|install|start|restart|image|wallpaper|embed|video4k|scene|ipadapter|browser)') }
+    }
+    $scriptFile = Join-Path (Join-Path $RepoPath 'skills\cgmd-hub\scripts') 'deploy_comfy.py'
+    if (-not (Test-Path -LiteralPath $scriptFile)) {
+        return [ordered]@{ status = 'unsupported'; summary = ('comfy: missing ' + $scriptFile) }
+    }
+    $python = Get-ComicPython
+    if (-not $python) {
+        return [ordered]@{ status = 'unsupported'
+                           summary = 'comfy: no native Python >= 3.8 (tried py -3, python, python3)' }
+    }
+    $runRoot = Get-CgmdRoot -Name 'run_root' -Default 'F:\cgmd\runs'
+    $modelRoot = [string](Get-Property $JobArgs 'model_root' '')
+    if (-not $modelRoot) { $modelRoot = Join-Path (Split-Path -Parent $runRoot) 'models\ComfyUI\models' }
+    $appsRoot = [string](Get-Property $JobArgs 'apps_root' '')
+    if (-not $appsRoot) { $appsRoot = 'F:\apps\ComfyUI' }
+    $workRoot = Join-Path (Split-Path -Parent $runRoot) 'comfy'
+    foreach ($dirPath in @($appsRoot, $workRoot, $modelRoot)) {
+        if ($dirPath -notmatch '^[A-Za-z]:\\[A-Za-z0-9_ .:\\-]*$') {
+            return [ordered]@{ status = 'unsupported'; summary = ('comfy: invalid path ' + $dirPath) }
+        }
+    }
+    $stamp = Get-Date -Format 'yyyyMMdd-HHmmss'
+    $rundir = Join-Path $runRoot ('comfy-' + $stamp)
+    foreach ($dir in @($rundir, $workRoot, $appsRoot)) {
+        if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }
+    }
+    $prompt = [string](Get-Property $JobArgs 'prompt' 'anime style, a high school girl by the window, cel shading, soft light')
+    $prompt = ($prompt -replace '[\r\n"]', ' ').Trim()
+    if ($prompt.Length -gt 400) { $prompt = $prompt.Substring(0, 400) }
+    $negative = [string](Get-Property $JobArgs 'negative' '')
+    $negative = ($negative -replace '[\r\n"]', ' ').Trim()
+    if ($negative.Length -gt 300) { $negative = $negative.Substring(0, 300) }
+    $size = [int](Get-Property $JobArgs 'size' 512)
+    $steps = [int](Get-Property $JobArgs 'steps' 12)
+    $seed = [int](Get-Property $JobArgs 'seed' 42)
+    $size = [math]::Max(384, [math]::Min(768, $size))
+    $steps = [math]::Max(4, [math]::Min(30, $steps))
+    $seed = [math]::Max(0, [math]::Min(2147483647, $seed))
+    $budget = [int](Get-Property $JobArgs 'timeout_s' $MaxJobSeconds)
+    $budget = [math]::Max(300, [math]::Min($MaxJobSeconds, $budget))
+    $receiptFile = Join-Path $rundir 'comfy-receipt.json'
+    $logFile = Join-Path $rundir 'comfy.log'
+    $watch = [System.Diagnostics.Stopwatch]::StartNew()
+    $quote = '"'
+    $soft = [int][math]::Max(60, $budget - $watch.Elapsed.TotalSeconds - 90)
+    $limit = [int][math]::Max(120, $budget - $watch.Elapsed.TotalSeconds - 30)
+    $line = $python + ' ' + $quote + $scriptFile + $quote + ' --action ' + $action
+    $line += ' --apps ' + $quote + $appsRoot + $quote + ' --work ' + $quote + $workRoot + $quote
+    $line += ' --models ' + $quote + $modelRoot + $quote
+    $line += ' --deadline-seconds ' + [string]$soft
+    $line += ' --size ' + [string]$size + ' --steps ' + [string]$steps + ' --seed ' + [string]$seed
+    $line += ' --prompt ' + $quote + $prompt + $quote
+    $line += ' --outdir ' + $quote + (Join-Path $rundir 'preview') + $quote
+    if ($negative) { $line += ' --negative ' + $quote + $negative + $quote }
+    if ($action -eq 'scene') {
+        $count = [int](Get-Property $JobArgs 'count' 3)
+        $count = [math]::Max(1, [math]::Min(8, $count))
+        $line += ' --count ' + [string]$count
+    }
+    if ($action -eq 'video4k') {
+        # an absolute path only: the clip has to already live on this machine,
+        # and nothing here resolves a path on the caller's behalf
+        $wanted = [string](Get-Property $JobArgs 'file' '')
+        if ($wanted -notmatch '^[A-Za-z]:\\[A-Za-z0-9_ .\\-]*\.mp4$') {
+            return [ordered]@{ status = 'unsupported'; summary = ('comfy: invalid video path ' + $wanted) }
+        }
+        $crop = [string](Get-Property $JobArgs 'crop' '')
+        if ($crop -and ($crop -notmatch '^[0-9]{1,5}:[0-9]{1,5}:[0-9]{1,5}:[0-9]{1,5}$')) {
+            return [ordered]@{ status = 'unsupported'; summary = 'comfy: crop must be W:H:X:Y' }
+        }
+        $rate = [int](Get-Property $JobArgs 'fps' 24)
+        $rate = [math]::Max(1, [math]::Min(60, $rate))
+        $line += ' --file ' + $quote + $wanted + $quote + ' --fps ' + [string]$rate
+        if ($crop) { $line += ' --crop ' + $quote + $crop + $quote }
+    }
+    if ($action -eq 'embed') {
+        $wanted = [string](Get-Property $JobArgs 'file' '')
+        if ($wanted -notmatch '^[A-Za-z]:\\[A-Za-z0-9_ .\\-]*\.(png|jpg|jpeg|mp4)$') {
+            return [ordered]@{ status = 'unsupported'; summary = ('comfy: invalid image path ' + $wanted) }
+        }
+        $asJpeg = [bool](Get-Property $JobArgs 'to_jpeg' $false)
+        $offset = [int](Get-Property $JobArgs 'offset' 0)
+        $offset = [math]::Max(0, [math]::Min(40000000, $offset))
+        $chunk = [int](Get-Property $JobArgs 'chunk_bytes' 4000000)
+        $chunk = [math]::Max(200000, [math]::Min(8000000, $chunk))
+        # q3 keeps a 4K frame under one push, but it stair-steps the flat gradients
+        # this artwork is made of.  The caller decides now, 1..31 as mjpeg uses it.
+        $quality = [int](Get-Property $JobArgs 'jpeg_quality' 3)
+        $quality = [math]::Max(1, [math]::Min(31, $quality))
+        $line += ' --file ' + $quote + $wanted + $quote + ' --offset ' + [string]$offset
+        $line += ' --chunk-bytes ' + [string]$chunk
+        $line += ' --runs ' + $quote + $runRoot + $quote
+        if ($asJpeg) { $line += ' --to-jpeg --jpeg-quality ' + [string]$quality }
+    }
+    $line += ' --out ' + $quote + $receiptFile + $quote + ' --quiet'
+    $step = Invoke-ComicStep -Name ('comfy-' + $action) -CommandLine $line -Log $logFile -Limit $limit -ReceiptFile $receiptFile -WorkingDirectory $rundir
+    $watch.Stop()
+    $status = [string]$step['status']
+    $receipt = $step['receipt']
+    $text = 'comfy ' + $action + ' exit ' + [string]$step['exit_code']
+    $carried = [string](Get-Property $receipt 'summary' '')
+    if ($carried) { $text = $carried }
+    $waiting = @(Get-Property $receipt 'deferred' @())
+    if ($waiting.Count -gt 0) { $status = 'ok' }
+    return [ordered]@{
+        status    = $status
+        summary   = ('comfy ' + $action + ' -> ' + $status + ': ' + $text)
+        detail    = [ordered]@{
+            action    = $action
+            status    = $status
+            python    = $python
+            rundir    = $rundir
+            apps_root = $appsRoot
+            model_root = $modelRoot
+            work      = $workRoot
+            prompt    = $prompt
+            size      = $size
+            steps     = $steps
+            seed      = $seed
+            seconds   = [math]::Round($watch.Elapsed.TotalSeconds, 1)
+            budget_s  = $budget
+            command   = $line
+            receipt   = $receipt
+        }
+        logs_tail = @(Get-Tail -Path $logFile -Count 40)
+    }
+}
+
+function Invoke-JobDouyin {
+    # Fetching the original photos of a Douyin image post is the first step of
+    # a douyin replication delivery: nothing downstream is honest unless the
+    # bytes on disk are the untouched uploads.  This is deliberately NOT a
+    # shell - the only program it may start is fetch_douyin.py from this
+    # repository, the link must be a plain http(s) URL, and the files land
+    # under results\cgmd\douyin\<stamp> so the normal publish step carries them
+    # back to the branch the caller reads.
+    param($JobArgs)
+    $url = [string](Get-Property $JobArgs 'url' '')
+    if (-not $url) {
+        return [ordered]@{ status = 'unsupported'; summary = 'douyin needs args.url (a v.douyin.com or iesdouyin link)' }
+    }
+    if ($url -notmatch '^https?://[A-Za-z0-9._~:/?#\[\]@!$&''()*+,;=%-]+$') {
+        return [ordered]@{ status = 'unsupported'; summary = 'douyin: url must be a plain http(s) link' }
+    }
+    $engine = ([string](Get-Property $JobArgs 'engine' 'auto')).ToLowerInvariant()
+    if (@('auto', 'http', 'playwright') -notcontains $engine) {
+        return [ordered]@{ status = 'unsupported'; summary = ('douyin: engine must be auto|http|playwright, got ' + $engine) }
+    }
+    $max = [int](Get-Property $JobArgs 'max' 0)
+    $max = [math]::Max(0, [math]::Min(60, $max))
+
+    $scriptFile = Join-Path (Join-Path $RepoPath 'skills\cgmd-hub\scripts') 'fetch_douyin.py'
+    if (-not (Test-Path -LiteralPath $scriptFile)) {
+        return [ordered]@{ status = 'unsupported'; summary = ('douyin: missing ' + $scriptFile) }
+    }
+    $python = Get-ComicPython
+    if (-not $python) {
+        return [ordered]@{ status = 'unsupported'
+                           summary = 'douyin: no native Python >= 3.8 (tried py -3, python, python3)' }
+    }
+
+    $stamp = Get-Date -Format 'yyyyMMdd-HHmmss'
+    $outRoot = Join-Path (Join-Path (Join-Path $RepoPath 'results') 'cgmd\douyin') $stamp
+    if (-not (Test-Path -LiteralPath $outRoot)) { New-Item -ItemType Directory -Path $outRoot -Force | Out-Null }
+    $receiptFile = Join-Path $outRoot 'receipt.json'
+    $logFile = Join-Path $script:StateDir ('douyin-' + $stamp + '.log')
+
+    $quote = '"'
+    $line = $python + ' ' + $quote + $scriptFile + $quote
+    $line += ' --url ' + $quote + $url + $quote
+    $line += ' --outdir ' + $quote + $outRoot + $quote
+    $line += ' --out ' + $quote + $receiptFile + $quote
+    $line += ' --engine ' + $engine + ' --max ' + [string]$max + ' --quiet'
+    $limit = [math]::Min($MaxJobSeconds, [int](Get-Property $JobArgs 'timeout_s' 900))
+    $limit = [math]::Max(120, $limit)
+
+    $watch = [System.Diagnostics.Stopwatch]::StartNew()
+    $code = Invoke-Captured -CommandLine $line -OutFile $logFile -TimeoutSeconds $limit -WorkingDirectory $outRoot
+    $watch.Stop()
+    $receipt = Read-JsonFile -Path $receiptFile
+    $status = $(if ($code -eq 124) { 'timeout' } elseif ($code -eq 0) { 'ok' } else { 'fail' })
+    if ($null -ne $receipt -and -not [bool](Get-Property $receipt 'ok' $false)) { $status = 'fail' }
+    $summary = $(if ($null -ne $receipt) { [string](Get-Property $receipt 'summary' '') } else { '' })
+    if (-not $summary) { $summary = ('douyin fetch exit ' + $code) }
+    return [ordered]@{
+        status    = $status
+        summary   = ('douyin -> ' + $status + ': ' + $summary)
+        detail    = [ordered]@{
+            url       = $url
+            engine    = $engine
+            python    = $python
+            outdir    = $outRoot
+            seconds   = [math]::Round($watch.Elapsed.TotalSeconds, 1)
+            exit_code = $code
+            command   = $line
+            receipt   = $receipt
+        }
+        logs_tail = @(Get-Tail -Path $logFile -Count 40)
+    }
+}
+
+function Invoke-JobBrowser {
+    # A driveable browser is what a Douyin share page needs (it renders the post
+    # only after load, so the photo URLs exist in the network responses and
+    # nowhere else) and what the panel's computer-use work needs.  Installing it
+    # is the one thing an agent cannot do from outside, so it is a job.
+    # Bounded like every other kind: the only program it may start is
+    # install_browser.py from this repository, and it only ever installs
+    # playwright + its chromium build.
+    param($JobArgs)
+    $scriptFile = Join-Path (Join-Path $RepoPath 'skills\cgmd-hub\scripts') 'install_browser.py'
+    if (-not (Test-Path -LiteralPath $scriptFile)) {
+        return [ordered]@{ status = 'unsupported'; summary = ('browser: missing ' + $scriptFile) }
+    }
+    $python = Get-ComicPython
+    if (-not $python) {
+        return [ordered]@{ status = 'unsupported'
+                           summary = 'browser: no native Python >= 3.8 (tried py -3, python, python3)' }
+    }
+    $checkOnly = [bool](Get-Property $JobArgs 'check_only' $false)
+
+    $stamp = Get-Date -Format 'yyyyMMdd-HHmmss'
+    $outRoot = Join-Path (Join-Path (Join-Path $RepoPath 'results') 'cgmd\browser') $stamp
+    if (-not (Test-Path -LiteralPath $outRoot)) { New-Item -ItemType Directory -Path $outRoot -Force | Out-Null }
+    $receiptFile = Join-Path $outRoot 'receipt.json'
+    $logFile = Join-Path $script:StateDir ('browser-' + $stamp + '.log')
+
+    $quote = '"'
+    $line = $python + ' ' + $quote + $scriptFile + $quote
+    $line += ' --out ' + $quote + $receiptFile + $quote + ' --quiet'
+    if ($checkOnly) { $line += ' --check-only' }
+    $limit = [math]::Min($MaxJobSeconds, [int](Get-Property $JobArgs 'timeout_s' 1800))
+    $limit = [math]::Max(120, $limit)
+
+    $watch = [System.Diagnostics.Stopwatch]::StartNew()
+    $code = Invoke-Captured -CommandLine $line -OutFile $logFile -TimeoutSeconds $limit -WorkingDirectory $outRoot
+    $watch.Stop()
+    $receipt = Read-JsonFile -Path $receiptFile
+    $status = $(if ($code -eq 124) { 'timeout' } elseif ($code -eq 0) { 'ok' } else { 'fail' })
+    $summary = $(if ($null -ne $receipt) { [string](Get-Property $receipt 'summary' '') } else { '' })
+    if (-not $summary) { $summary = ('browser install exit ' + $code) }
+    return [ordered]@{
+        status    = $status
+        summary   = ('browser -> ' + $status + ': ' + $summary)
+        detail    = [ordered]@{
+            python    = $python
+            check_only = $checkOnly
+            outdir    = $outRoot
+            seconds   = [math]::Round($watch.Elapsed.TotalSeconds, 1)
+            exit_code = $code
+            command   = $line
+            receipt   = $receipt
+        }
+        logs_tail = @(Get-Tail -Path $logFile -Count 40)
+    }
+}
+
+function Invoke-JobKrea2 {
+    param($JobArgs)
+    $action = [string](Get-Property $JobArgs 'action' 'survey')
+    if (@('survey', 'weights') -notcontains $action) {
+        return [ordered]@{ status = 'unsupported'; summary = 'krea2: action must be survey or weights' }
+    }
+    $python = Get-ComicPython
+    $scriptFile = Join-Path (Join-Path $RepoPath 'skills\cgmd-hub\scripts') 'deploy_krea2.py'
+    if (-not $python -or -not (Test-Path -LiteralPath $scriptFile)) {
+        return [ordered]@{ status = 'unsupported'; summary = 'krea2: Python or script missing' }
+    }
+    $stamp = Get-Date -Format 'yyyyMMdd-HHmmss'
+    $outRoot = Join-Path (Join-Path (Join-Path $RepoPath 'results') 'cgmd\krea2') $stamp
+    New-Item -ItemType Directory -Path $outRoot -Force | Out-Null
+    $receiptFile = Join-Path $outRoot 'receipt.json'
+    $logFile = Join-Path $script:StateDir ('krea2-' + $stamp + '.log')
+    $limit = [math]::Max(120, [math]::Min($MaxJobSeconds, [int](Get-Property $JobArgs 'timeout_s' 1800)))
+    $line = $python + ' "' + $scriptFile + '" --action ' + $action + ' --budget ' + [string]$limit + ' --out "' + $receiptFile + '"'
+    $watch = [System.Diagnostics.Stopwatch]::StartNew()
+    $code = Invoke-Captured -CommandLine $line -OutFile $logFile -TimeoutSeconds $limit -WorkingDirectory $outRoot
+    $watch.Stop()
+    $receipt = Read-JsonFile -Path $receiptFile
+    $status = $(if ($code -eq 124) { 'timeout' } elseif ($code -eq 0) { 'ok' } else { 'fail' })
+    return [ordered]@{ status = $status; summary = ('krea2 ' + $action + ' -> ' + $status); detail = [ordered]@{ receipt = $receipt; exit_code = $code; seconds = $watch.Elapsed.TotalSeconds }; logs_tail = @(Get-Tail -Path $logFile -Count 40) }
+}
+
+function Invoke-JobPipeline {
+    # The whole Martini 3 chain (structure -> martinize2 -> insane -> topology ->
+    # EM -> eq -> production -> analysis) executed by the NATIVE Windows python
+    # and the NATIVE gmx.exe.  WSL is never involved.  Heavy artefacts are
+    # confined to run_root/<task> and small outputs to result_root/<task> so
+    # nothing large can ever reach the repository or the legacy C: state.
+    param($JobArgs)
+    $runner = Join-Path $script:ScriptDir 'Invoke-CgmdPipeline.ps1'
+    if (-not (Test-Path -LiteralPath $runner)) {
+        return [ordered]@{ status = 'unsupported'; summary = 'Invoke-CgmdPipeline.ps1 is missing' }
+    }
+    $sequence = [string](Get-Property $JobArgs 'sequence' '')
+    if (-not $sequence) {
+        return [ordered]@{ status = 'unsupported'; summary = 'pipeline needs args.sequence (one-letter peptide)' }
+    }
+    $taskId = [string](Get-Property $JobArgs 'task_id' '')
+    if (-not $taskId) { $taskId = 'cgmd-' + (Get-Date -Format 'yyyyMMdd-HHmmss') }
+    # These values are interpolated into cmd.exe below. Restrict them before
+    # constructing the command, including the task id used in local paths.
+    $name = [string](Get-Property $JobArgs 'name' 'peptide')
+    if ($sequence -notmatch '^[ACDEFGHIKLMNPQRSTVWY]+$' -or
+        $taskId -notmatch '^[A-Za-z0-9_-]+$' -or $name -notmatch '^[A-Za-z0-9_. -]+$') {
+        return [ordered]@{ status = 'unsupported'; summary = 'invalid pipeline sequence, task_id or name' }
+    }
+    foreach ($key in @('workdir', 'outdir')) {
+        $value = [string](Get-Property $JobArgs $key '')
+        if ($value -and $value -notmatch '^[A-Za-z0-9_ .:\\/-]+$') {
+            return [ordered]@{ status = 'unsupported'; summary = ('invalid pipeline path: ' + $key) }
+        }
+    }
+    $runRoot = Get-CgmdRoot -Name 'run_root' -Default 'F:\cgmd\runs'
+    $resultRoot = Get-CgmdRoot -Name 'result_root' -Default 'F:\cgmd\results'
+    $workdir = [string](Get-Property $JobArgs 'workdir' '')
+    if (-not $workdir) { $workdir = Join-Path $runRoot $taskId }
+    $workdir = Resolve-FullPath -Path $workdir
+    $outdir = [string](Get-Property $JobArgs 'outdir' '')
+    if (-not $outdir) { $outdir = Join-Path $resultRoot $taskId }
+    $outdir = Resolve-FullPath -Path $outdir
+    if (-not (Test-PathUnderRoot -Path $workdir -Root $runRoot)) {
+        return [ordered]@{ status = 'unsupported'; summary = 'pipeline workdir must be under run_root' }
+    }
+    if (-not (Test-PathUnderRoot -Path $outdir -Root $resultRoot)) {
+        return [ordered]@{ status = 'unsupported'; summary = 'pipeline outdir must be under result_root' }
+    }
+    foreach ($dir in @($workdir, $outdir)) {
+        if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }
+    }
+    $resultFile = Join-Path $outdir 'pipeline-result.json'
+    $out = Join-Path $outdir 'mailbox-pipeline.log'
+    $line = 'powershell.exe -NoProfile -ExecutionPolicy Bypass -File "' + $runner + '"'
+    $line += ' -Sequence "' + $sequence + '"'
+    $line += ' -Name "' + $name + '"'
+    $line += ' -ProductionNs ' + [double](Get-Property $JobArgs 'production_ns' 100)
+    $line += ' -EquilibrationNs ' + [double](Get-Property $JobArgs 'equilibration_ns' 10)
+    $line += ' -GpuId ' + [int](Get-Property $JobArgs 'gpu_id' 0)
+    $line += ' -TaskId "' + $taskId + '"'
+    $line += ' -ResultFile "' + $resultFile + '"'
+    if ($RepoPath) { $line += ' -RepoPath "' + $RepoPath + '"' }
+    foreach ($pair in @(@('box_xy_nm', 'BoxXyNm'), @('box_z_nm', 'BoxZNm'),
+                        @('maxh_hours', 'Maxh'), @('segment_ns', 'SegmentNs'))) {
+        $value = Get-Property $JobArgs $pair[0] $null
+        if ($null -ne $value) { $line += (' -' + $pair[1] + ' ' + [double]$value) }
+    }
+    $salt = Get-Property $JobArgs 'salt_M' $null
+    if ($null -eq $salt) { $salt = Get-Property $JobArgs 'salt_m' $null }
+    if ($null -ne $salt) { $line += (' -SaltM ' + [double]$salt) }
+    $temperature = Get-Property $JobArgs 'temperature_K' $null
+    if ($null -eq $temperature) { $temperature = Get-Property $JobArgs 'temperature_k' $null }
+    if ($null -ne $temperature) { $line += (' -TemperatureK ' + [double]$temperature) }
+    $lipids = Get-Property $JobArgs 'lipids' $null
+    if ($null -ne $lipids) {
+        if ($lipids -is [string]) {
+            if ($lipids -notmatch '^[A-Za-z0-9_:., -]+$') {
+                return [ordered]@{ status = 'unsupported'; summary = 'invalid lipid specification' }
+            }
+            $line += (' -Lipids "' + [string]$lipids + '"')
+        } else {
+            $pairs = @()
+            foreach ($prop in $lipids.PSObject.Properties) {
+                if ($prop.Name -notmatch '^[A-Za-z0-9_]+$') { return [ordered]@{ status = 'unsupported'; summary = 'invalid lipid name' } }
+                $pairs += ($prop.Name + ':' + [double]$prop.Value)
+            }
+            if ($pairs.Count -gt 0) { $line += (' -Lipids "' + ($pairs -join ',') + '"') }
+        }
+    }
+    $line += ' -WorkDir "' + $workdir + '"'
+    $line += ' -OutDir "' + $outdir + '"'
+    if ([bool](Get-Property $JobArgs 'install' $false)) { $line += ' -Install' }
+    if ([bool](Get-Property $JobArgs 'no_fetch_ff' $false)) { $line += ' -NoFetchForcefield' }
+    if ($script:Config) {
+        $ff = [string](Get-Property $script:Config 'martini3_dir' '')
+        if ($ff) { $line += ' -Martini3Dir "' + $ff + '"' }
+        $gmxConfigured = [string](Get-Property $script:Config 'gmx_binary' '')
+        if ($gmxConfigured) { $line += ' -Gmx "' + $gmxConfigured + '"' }
+    }
+    $requested = [int](Get-Property $JobArgs 'timeout_s' $MaxJobSeconds)
+    $limit = [math]::Max(120, [math]::Min($MaxJobSeconds, $requested) - 60)
+    $code = Invoke-Captured -CommandLine $line -OutFile $out -TimeoutSeconds $limit -WorkingDirectory $workdir
+    $answer = Read-JsonFile -Path $resultFile
+    if ($null -eq $answer) {
+        return [ordered]@{
+            status    = $(if ($code -eq 124) { 'timeout' } else { 'fail' })
+            summary   = ('pipeline runner exit {0} without a result file' -f $code)
+            detail    = [ordered]@{ exit_code = $code; task_id = $taskId; runner = $runner; workdir = $workdir; outdir = $outdir }
+            logs_tail = @(Get-Tail -Path $out -Count 40)
+        }
+    }
+    $detail = Get-Property $answer 'detail' ([ordered]@{})
+    try { $detail['exit_code'] = $code } catch { }
+    return [ordered]@{
+        status    = [string](Get-Property $answer 'status' 'fail')
+        summary   = [string](Get-Property $answer 'summary' '')
+        detail    = $detail
+        logs_tail = @(Get-Property $answer 'logs_tail' @(Get-Tail -Path $out -Count 30))
+    }
+}
+
+function Invoke-JobFiles {
+    # Fixed-path F-drive operations.  This deliberately is not a generic file
+    # API: the child script only surveys, copies one validated legacy prefix,
+    # deploys the locked repository to F:\cgmd\0fuye, or performs a staged and
+    # reversible watcher handover.
+    param($JobArgs)
+    $runner = Join-Path $script:ScriptDir 'Invoke-CgmdFiles.ps1'
+    if (-not (Test-Path -LiteralPath $runner)) {
+        return [ordered]@{ status = 'unsupported'; summary = 'Invoke-CgmdFiles.ps1 is missing' }
+    }
+    $action = ([string](Get-Property $JobArgs 'action' 'survey')).ToLowerInvariant()
+    $allowedActions = @('survey', 'migrate', 'deploy', 'handover_stage',
+                        'handover_enable', 'handover_rollback', 'status')
+    if ($allowedActions -notcontains $action) {
+        return [ordered]@{ status = 'unsupported'; summary = ('invalid files action: ' + $action) }
+    }
+    $taskId = [string](Get-Property $JobArgs 'task_id' 'legacy-cgmd-100ns-20261030')
+    $sourcePrefix = [string](Get-Property $JobArgs 'source_prefix' 'cgmd_100ns')
+    $requestedBranch = [string](Get-Property $JobArgs 'branch' $Branch)
+    $confirmText = [string](Get-Property $JobArgs 'confirm' '')
+    $oldTaskName = [string](Get-Property $JobArgs 'old_task_name' '')
+    $newTaskName = [string](Get-Property $JobArgs 'new_task_name' '')
+    if ($taskId -notmatch '^[A-Za-z0-9_-]+$' -or
+        $sourcePrefix -notmatch '^[A-Za-z0-9_.-]+$' -or
+        ($requestedBranch -and ($requestedBranch -notmatch '^[A-Za-z0-9_./-]+$' -or
+         $requestedBranch.Contains('..') -or $requestedBranch.StartsWith('-'))) -or
+        ($confirmText -and $confirmText -notmatch '^[A-Za-z0-9_ -]+$') -or
+        ($oldTaskName -and $oldTaskName -notmatch '^[A-Za-z0-9_ -]+$') -or
+        ($newTaskName -and $newTaskName -notmatch '^[A-Za-z0-9_ -]+$')) {
+        return [ordered]@{ status = 'unsupported'; summary = 'invalid files task_id, source_prefix, branch, confirmation or task name' }
+    }
+    $stamp = Get-Date -Format 'yyyyMMdd-HHmmss'
+    $resultFile = Join-Path $script:StateDir ('files-' + $stamp + '.json')
+    $out = Join-Path $script:StateDir ('mailbox-files-' + $stamp + '.log')
+    $line = 'powershell.exe -NoProfile -ExecutionPolicy Bypass -File "' + $runner + '"'
+    $line += ' -Action "' + $action + '"'
+    $line += ' -TaskId "' + $taskId + '"'
+    $line += ' -SourcePrefix "' + $sourcePrefix + '"'
+    $line += ' -ResultFile "' + $resultFile + '" -Quiet'
+    if ($RepoPath) { $line += ' -RepoPath "' + $RepoPath + '"' }
+    if ($requestedBranch) { $line += ' -Branch "' + $requestedBranch + '"' }
+    $configFile = Get-HubConfigPath
+    if ($configFile) { $line += ' -ConfigPath "' + $configFile + '"' }
+    if ($confirmText) { $line += ' -ConfirmText "' + $confirmText + '"' }
+    if ($oldTaskName) { $line += ' -OldTaskName "' + $oldTaskName + '"' }
+    if ($newTaskName) { $line += ' -NewTaskName "' + $newTaskName + '"' }
+    if ([bool](Get-Property $JobArgs 'copy_credentials' $false)) { $line += ' -CopyCredentials' }
+    $limit = [math]::Min($MaxJobSeconds, [int](Get-Property $JobArgs 'timeout_s' 1800))
+    $code = Invoke-Captured -CommandLine $line -OutFile $out -TimeoutSeconds $limit -WorkingDirectory $script:StateDir
+    $answer = Read-JsonFile -Path $resultFile
+    if ($null -eq $answer) {
+        return [ordered]@{
+            status    = $(if ($code -eq 124) { 'timeout' } else { 'fail' })
+            summary   = ('files runner exit {0} without a result file' -f $code)
+            detail    = [ordered]@{ exit_code = $code; action = $action; task_id = $taskId; runner = $runner }
+            logs_tail = @(Get-Tail -Path $out -Count 40)
+        }
+    }
+    $detail = Get-Property $answer 'detail' ([ordered]@{})
+    try { $detail['exit_code'] = $code } catch { }
+    return [ordered]@{
+        status    = [string](Get-Property $answer 'status' 'fail')
+        summary   = [string](Get-Property $answer 'summary' '')
+        detail    = $detail
+        logs_tail = @(Get-Property $answer 'logs_tail' @(Get-Tail -Path $out -Count 30))
+    }
+}
+
+function Get-FileHashShort {
+    param([string]$Path)
+    if (-not $Path -or -not (Test-Path -LiteralPath $Path)) { return '' }
+    try {
+        return (Get-FileHash -LiteralPath $Path -Algorithm SHA256).Hash.Substring(0, 12).ToLower()
+    } catch { return '' }
+}
+
+function Find-DeskRoot {
+    # Where Arena Desk is actually deployed (any drive - this box has no E:).
+    $candidates = @()
+    if ($script:Config) {
+        $configured = [string](Get-Property $script:Config 'desk_root' '')
+        if ($configured) { $candidates += $configured }
+    }
+    foreach ($drv in @('C:\', 'D:\', 'E:\', 'F:\', 'G:\')) {
+        if (-not (Test-Path -LiteralPath $drv)) { continue }
+        $candidates += (Join-Path $drv '0apps\ArenaDesk')
+    }
+    foreach ($candidate in $candidates) {
+        if (Test-Path -LiteralPath (Join-Path $candidate 'server.py')) { return $candidate }
+    }
+    foreach ($candidate in $candidates) {
+        if (Test-Path -LiteralPath $candidate) { return $candidate }
+    }
+    return ''
+}
+
+function Invoke-JobDeskdiag {
+    # Ground truth, not inference: what is on disk, what is served, and whether
+    # the boot animation task exists.  Every "the desk is still broken" report so
+    # far came from comparing the repo against something nobody measured.
+    $repoPanel = Join-Path $RepoPath 'code\panel'
+    $deskRoot = Find-DeskRoot
+    $files = @('index.html', 'app.js', 'style.css', 'server.py', 'desktop_ops.py')
+    $drift = @()
+    $rows = [ordered]@{}
+    foreach ($name in $files) {
+        $repoPath = Join-Path $repoPanel $name
+        $deskPath = ''
+        if ($deskRoot) { $deskPath = Join-Path $deskRoot $name }
+        $repoHash = Get-FileHashShort -Path $repoPath
+        $deskHash = Get-FileHashShort -Path $deskPath
+        $rows[$name] = [ordered]@{
+            repo = $repoHash
+            desk = $deskHash
+            same = ($repoHash -ne '' -and $repoHash -eq $deskHash)
+            desk_path = $deskPath
+        }
+        if ($repoHash -and $deskHash -and $repoHash -ne $deskHash) { $drift += $name }
+        if ($repoHash -and -not $deskHash) { $drift += ($name + ' (missing)') }
+    }
+
+    # what the browser is actually being served right now
+    $served = [ordered]@{ ok = $false; has_boot_fallback = $false; has_boot_fallback_css = $false;
+                          has_app_js_fallback = $false; bytes = 0; status = 0 }
+    try {
+        $response = Invoke-WebRequest -Uri 'http://127.0.0.1:18765/' -TimeoutSec 8 -UseBasicParsing -ErrorAction Stop
+        $body = [string]$response.Content
+        $served['ok'] = $true
+        $served['status'] = [int]$response.StatusCode
+        $served['bytes'] = $body.Length
+        $served['has_boot_fallback'] = ($body -match 'id="boot-fallback"')
+        $js = ''
+        try {
+            $js = [string](Invoke-WebRequest -Uri 'http://127.0.0.1:18765/app.js' -TimeoutSec 8 -UseBasicParsing -ErrorAction Stop).Content
+        } catch { }
+        $served['has_app_js_fallback'] = ($js -match 'showBootFallback')
+        $css = ''
+        try {
+            $css = [string](Invoke-WebRequest -Uri 'http://127.0.0.1:18765/style.css' -TimeoutSec 8 -UseBasicParsing -ErrorAction Stop).Content
+        } catch { }
+        $served['has_boot_fallback_css'] = ($css -match 'dsvs-boot-fallback')
+    } catch {
+        $served['error'] = $_.Exception.Message
+    }
+
+    # the clips the overlay wants, on disk
+    $clips = [ordered]@{}
+    foreach ($clip in @('dsh-boot.mp4', 'dsh-bg.mp4', 'boot-mascot.jpg', 'wallpaper-anime.jpg')) {
+        $here = Join-Path $repoPanel ('assets\' + $clip)
+        $there = ''
+        if ($deskRoot) { $there = Join-Path $deskRoot ('assets\' + $clip) }
+        $clips[$clip] = [ordered]@{
+            repo = (Test-Path -LiteralPath $here)
+            desk = $(if ($there) { Test-Path -LiteralPath $there } else { $false })
+        }
+    }
+
+    # boot animation plumbing: the scheduled tasks and the preference file
+    $tasks = @(Get-DesktopTasks)
+
+    # A locked or disconnected console explains a hidden browser window, and a
+    # hidden window is why an animation can look like "nothing happened".
+    $session = [ordered]@{ user = $env:USERNAME; session_id = 0; locked = $false; logonui = $false }
+    try { $session['session_id'] = (Get-Process -Id $PID).SessionId } catch { }
+    try {
+        $logon = @(Get-Process -Name 'LogonUI' -ErrorAction SilentlyContinue)
+        $session['logonui'] = ($logon.Count -gt 0)
+        $session['locked'] = ($logon.Count -gt 0)
+    } catch { }
+
+    $appearance = $null
+    $bootAck = $null
+    if ($deskRoot) {
+        $appearance = Read-JsonFile -Path (Join-Path $deskRoot 'data\appearance.json')
+        # the page posts here when the overlay closes; "mode" is the reason tag,
+        # which tells us whether the video, the fallback or nothing played.
+        $bootAck = Read-JsonFile -Path (Join-Path $deskRoot 'data\boot-ack.json')
+    }
+
+    $status = 'ok'
+    if ($drift.Count -gt 0) { $status = 'drift' }
+    elseif (-not $served['ok']) { $status = 'offline' }
+    elseif (-not $served['has_boot_fallback']) { $status = 'stale-panel' }
+
+    $summary = ('desk {0} | drift {1} | served boot-fallback {2} | tasks {3}' -f
+        $deskRoot, $drift.Count, $served['has_boot_fallback'],
+        (@($tasks | Where-Object { $_['exists'] }).Count))
+    return [ordered]@{
+        status  = $status
+        summary = $summary
+        detail  = [ordered]@{
+            repo_panel   = $repoPanel
+            desk_root    = $deskRoot
+            files        = $rows
+            drift        = $drift
+            served       = $served
+            clips        = $clips
+            tasks        = $tasks
+            appearance   = $appearance
+            boot_ack     = $bootAck
+            session      = $session
+            peer_repos   = @(Get-Property $script:Config 'peer_repos' @())
+            peers        = @(Get-Property (Read-JsonFile -Path $script:LastPath) 'peers' @())
+        }
+    }
+}
+
+function Get-DesktopTasks {
+    param([string[]]$Names = @('arena-desk-boot-demo', 'arena-desk-open', 'arena-desk-open-manual', 'arena-desk-panel'))
+    $rows = @()
+    foreach ($name in $Names) {
+        $row = [ordered]@{
+            name = $name; exists = $false; state = ''; last_result = ''; last_run = ''
+            triggers = @(); actions = @()
+        }
+        $task = $null
+        try { $task = Get-ScheduledTask -TaskName $name -TaskPath '\' -ErrorAction Stop } catch { $task = $null }
+        if ($null -ne $task) {
+            $row['exists'] = $true
+            $row['state'] = [string]$task.State
+            foreach ($t in @($task.Triggers)) {
+                $row['triggers'] += $(if ($t.CimClass.CimClassName) { $t.CimClass.CimClassName } else { '?' })
+            }
+            foreach ($a in @($task.Actions)) {
+                $row['actions'] += ([string]$a.Execute + ' ' + [string]$a.Arguments).Trim()
+            }
+            try {
+                $info = Get-ScheduledTaskInfo -TaskName $name -TaskPath '\' -ErrorAction Stop
+                $row['last_result'] = [string]$info.LastTaskResult
+                $row['last_run'] = $(if ($info.LastRunTime -and $info.LastRunTime.Year -gt 2000) {
+                                        ([datetime]$info.LastRunTime).ToString('yyyy-MM-dd HH:mm:ss') } else { '' })
+            } catch { }
+        }
+        $rows += $row
+    }
+    return $rows
+}
+
+function Invoke-JobDeskfix {
+    # Repair the desktop-side plumbing end to end, from here, with no human.
+    # 0) optionally record which other repositories this desk should serve;
+    # 1) the boot animation task needs an AtLogOn trigger (it had none);
+    # 2) only one task may open a window at logon, or two windows appear;
+    # 3) the panel has to be running before any window opens;
+    # 4) finally launch the animation so the result is visible immediately.
+    param($JobArgs)
+    $deskRoot = Find-DeskRoot
+    $notes = @()
+    $peerValue = Get-Property $JobArgs 'peer_repos' $null
+    if ($null -ne $peerValue) {
+        try {
+            $list = @()
+            foreach ($item in @($peerValue)) {
+                $text = ([string]$item).Trim()
+                if ($text) { $list += $text }
+            }
+            $cfgPath = Set-HubConfigValue -Name 'peer_repos' -Value $list
+            $script:Config = Read-JsonFile -Path $cfgPath
+            $notes += ('peer_repos -> ' + ($list -join ', ') + ' in ' + $cfgPath)
+        } catch {
+            $notes += ('peer_repos write failed: ' + $_.Exception.Message)
+        }
+    }
+    # --- 0b. move the whole hub onto another branch, from here -------------
+    # This is how a new session gets its freshly merged code live on the desk
+    # without anyone typing on the workstation: write the branch into the local
+    # config, then fetch + checkout + reset so the very next poll cycle runs the
+    # new scripts (Invoke-CgmdPoll.ps1 calls this file by path every cycle).
+    $branchValue = [string](Get-Property $JobArgs 'branch' '')
+    if ($branchValue) {
+        try {
+            $cfgPath = Set-HubConfigValue -Name 'branch' -Value $branchValue
+            $script:Config = Read-JsonFile -Path $cfgPath
+            $notes += ('branch -> ' + $branchValue + ' in ' + $cfgPath)
+            $fetch = Invoke-Git -Directory $RepoPath -GitArgs @('fetch', '--quiet', 'origin', $branchValue)
+            if ($fetch.Code -ne 0) {
+                $notes += ('branch fetch failed: ' + ([string]$fetch.Output).Trim().Substring(0, [math]::Min(200, ([string]$fetch.Output).Trim().Length)))
+            } else {
+                $null = Invoke-Git -Directory $RepoPath -GitArgs @('checkout', '--quiet', '--force', $branchValue)
+                $reset = Invoke-Git -Directory $RepoPath -GitArgs @('reset', '--hard', ('origin/' + $branchValue))
+                if ($reset.Code -eq 0) {
+                    $head = Invoke-Git -Directory $RepoPath -GitArgs @('rev-parse', '--short', 'HEAD')
+                    $notes += ('checkout reset to origin/' + $branchValue + ' @ ' + ([string]$head.Output).Trim())
+                    $script:Branch = $branchValue
+                } else {
+                    $notes += ('branch reset failed: ' + ([string]$reset.Output).Trim())
+                }
+            }
+        } catch {
+            $notes += ('branch switch failed: ' + $_.Exception.Message)
+        }
+    }
+    if (-not $deskRoot) {
+        return [ordered]@{ status = 'fail'; summary = 'Arena Desk is not deployed on any drive'; detail = @{} }
+    }
+    $exePath = Join-Path $deskRoot 'ArenaDesk.exe'
+    if (-not (Test-Path -LiteralPath $exePath)) {
+        $notes += 'ArenaDesk.exe missing, falling back to launch_panel.ps1'
+    }
+    $user = [Security.Principal.WindowsIdentity]::GetCurrent().Name
+    $principal = New-ScheduledTaskPrincipal -UserId $user -LogonType Interactive -RunLevel Limited
+    $settings = New-ScheduledTaskSettingsSet -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries `
+        -StartWhenAvailable -ExecutionTimeLimit (New-TimeSpan -Hours 0) -RestartCount 3 `
+        -RestartInterval (New-TimeSpan -Minutes 1) -MultipleInstances IgnoreNew
+    $trigger = New-ScheduledTaskTrigger -AtLogOn -User $user
+    $ps = Join-Path $env:SystemRoot 'System32\WindowsPowerShell\v1.0\powershell.exe'
+
+    # --- the boot animation owns the logon trigger -------------------------
+    $bootRegistered = $false
+    if (Test-Path -LiteralPath $exePath) {
+        try {
+            $bootAction = New-ScheduledTaskAction -Execute $exePath -Argument '--boot' -WorkingDirectory $deskRoot
+            Register-ScheduledTask -TaskName 'arena-desk-boot-demo' -TaskPath '\' -Action $bootAction `
+                -Trigger $trigger -Principal $principal -Settings $settings -Force | Out-Null
+            $bootRegistered = $true
+            $notes += 'arena-desk-boot-demo re-registered WITH an AtLogOn trigger'
+        } catch {
+            $notes += ('boot-demo registration failed: ' + $_.Exception.Message)
+        }
+        # a second window at logon would be noise
+        try {
+            $openTask = Get-ScheduledTask -TaskName 'arena-desk-open' -TaskPath '\' -ErrorAction SilentlyContinue
+            if ($openTask) {
+                Disable-ScheduledTask -TaskName 'arena-desk-open' -TaskPath '\' -ErrorAction SilentlyContinue | Out-Null
+                $notes += 'arena-desk-open disabled at logon (the animation task opens the window instead)'
+            }
+            $openAction = New-ScheduledTaskAction -Execute $exePath -WorkingDirectory $deskRoot
+            Register-ScheduledTask -TaskName 'arena-desk-open-manual' -TaskPath '\' -Action $openAction `
+                -Principal $principal -Settings $settings -Force | Out-Null
+            $notes += 'arena-desk-open-manual registered (no trigger, for "skip the animation")'
+        } catch {
+            $notes += ('open-manual registration failed: ' + $_.Exception.Message)
+        }
+    } else {
+        $launcher = Join-Path $deskRoot 'launch_panel.ps1'
+        if (Test-Path -LiteralPath $launcher) {
+            $args = '-NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File "' + $launcher + '"'
+            try {
+                $openAction = New-ScheduledTaskAction -Execute $ps -Argument $args -WorkingDirectory $deskRoot
+                Register-ScheduledTask -TaskName 'arena-desk-open' -TaskPath '\' -Action $openAction `
+                    -Trigger $trigger -Principal $principal -Settings $settings -Force | Out-Null
+                $bootRegistered = $true
+                $notes += 'no exe: arena-desk-open re-registered with the AtLogOn trigger'
+            } catch {
+                $notes += ('open registration failed: ' + $_.Exception.Message)
+            }
+        }
+    }
+
+    # --- the panel must be alive before the window opens -------------------
+    $panelUp = $false
+    try {
+        $probe = Invoke-WebRequest -Uri 'http://127.0.0.1:18765/api/state' -TimeoutSec 6 -UseBasicParsing -ErrorAction Stop
+        $panelUp = ($probe.StatusCode -eq 200)
+    } catch { $panelUp = $false }
+    if (-not $panelUp) {
+        $notes += 'panel was down, starting it'
+        $null = Restart-Panel -DeskRoot $deskRoot
+        try {
+            $probe = Invoke-WebRequest -Uri 'http://127.0.0.1:18765/api/state' -TimeoutSec 6 -UseBasicParsing -ErrorAction Stop
+            $panelUp = ($probe.StatusCode -eq 200)
+        } catch { $panelUp = $false }
+    }
+
+    # --- the whole machine, not just the desk: one pass of the watchdog -----
+    # deskfix is what a remote session sends when the desk looks wrong, so it has
+    # to repair everything a dead-looking desk can be missing: the 60 s poll task,
+    # the 5 min watchdog task, the sleep settings that silence a healthy machine,
+    # and a stale poll lock.  Invoke-CgmdWatchdog.ps1 owns all of that; calling it
+    # here keeps one implementation and one report (results/status/desk_selfheal.json).
+    $selfHeal = $null
+    $watchdog = Join-Path $script:ScriptDir 'Invoke-CgmdWatchdog.ps1'
+    if (Test-Path -LiteralPath $watchdog) {
+        try {
+            $out = Join-Path $script:StateDir 'deskfix-selfheal.log'
+            $code = Invoke-Captured -CommandLine ('powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -File "' + $watchdog + '" -Force -Quiet') -OutFile $out -TimeoutSeconds 600
+            $stateFile = Join-Path $script:StateDir 'watchdog-state.json'
+            $selfHeal = Read-JsonFile -Path $stateFile
+            $notes += ('self-heal pass exit ' + $code + ' -> ' + [string](Get-Property $selfHeal 'status' 'unknown') +
+                       ' (repaired: ' + ((@(@(Get-Property $selfHeal 'repaired' @()) | ForEach-Object { [string]$_ })) -join ',') + ')')
+        } catch {
+            $notes += ('self-heal pass failed: ' + $_.Exception.Message)
+        }
+    } else {
+        $notes += 'Invoke-CgmdWatchdog.ps1 missing, skipped the self-heal pass'
+    }
+
+    # --- show the animation now, so "did it work" is answerable ------------
+    $launched = $false
+    if ($bootRegistered -and $panelUp) {
+        try {
+            Start-ScheduledTask -TaskName 'arena-desk-boot-demo' -TaskPath '\' -ErrorAction Stop
+            $launched = $true
+            $notes += 'arena-desk-boot-demo started now'
+        } catch {
+            try {
+                & schtasks.exe /Run /TN 'arena-desk-boot-demo' | Out-Null
+                $launched = ($LASTEXITCODE -eq 0)
+                if ($launched) { $notes += 'arena-desk-boot-demo started now (schtasks)' }
+            } catch { }
+        }
+    }
+    Start-Sleep -Seconds 3
+    $tasks = Get-DesktopTasks
+    $boot = @($tasks | Where-Object { $_['name'] -eq 'arena-desk-boot-demo' })[0]
+    $summary = ('panel {0} | boot task trigger {1} | launched {2} | self-heal {3} | branch {4}' -f
+        $(if ($panelUp) { 'up' } else { 'DOWN' }), @($boot['triggers']).Count, $launched,
+        [string](Get-Property $selfHeal 'status' 'not-run'),
+        [string](Get-Property $script:Config 'branch' $Branch))
+    $status = 'ok'
+    if (-not $panelUp) { $status = 'fail' }
+    elseif (-not $bootRegistered -or @($boot['triggers']).Count -eq 0) { $status = 'fail' }
+    elseif (-not $launched) { $status = 'warn' }
+    return [ordered]@{
+        status  = $status
+        summary = $summary
+        detail  = [ordered]@{
+            desk_root = $deskRoot
+            panel_up  = $panelUp
+            launched  = $launched
+            panel_attempts = @($script:PanelAttempts)
+            selfheal  = $selfHeal
+            peer_repos = @(Get-Property $script:Config 'peer_repos' @())
+            branch    = [string](Get-Property $script:Config 'branch' $Branch)
+            tasks     = $tasks
+            notes     = $notes
+        }
+    }
+}
+
+function Invoke-JobShell {
+    param($JobArgs)
+    if (-not $AllowShell) {
+        return [ordered]@{ status = 'unsupported'
+                           summary = 'shell jobs are disabled; start Invoke-CgmdMailbox.ps1 with -AllowShell' }
+    }
+    $command = [string](Get-Property $JobArgs 'command' '')
+    if (-not $command) { return [ordered]@{ status = 'unsupported'; summary = 'shell needs args.command' } }
+    $out = Join-Path $script:StateDir ('shell-' + (Get-Date -Format 'yyyyMMdd-HHmmss') + '.log')
+    $limit = [math]::Min($MaxJobSeconds, [int](Get-Property $JobArgs 'timeout_s' 300))
+    # Normalise the arguments.  Invoke-Captured wraps everything in
+    #   cmd /d /c "<file>"
+    # and cmd counts every quote in that file, so a stray quote, a line break
+    # or a backslash right before one is enough to break the whole job with a
+    # message nobody can read.  These three lines are why shell jobs are safe.
+    $command = [regex]::Replace($command, '\s*[\r\n]+\s*', ' ')
+    $command = $command.Replace('"', '')
+    $command = [regex]::Replace($command, '\\+$', '')
+    $out2 = $out
+    $procs = 0
+    if ($script:MailboxProcs -gt 0) { $procs = [int]$script:MailboxProcs }
+    $code = Invoke-Captured -CommandLine $command -OutFile $out2 -TimeoutSeconds $limit
+    return [ordered]@{
+        status    = $(if ($code -eq 0) { 'ok' } else { 'fail' })
+        summary   = 'shell exit ' + $code
+        detail    = [ordered]@{ exit_code = $code; command = $command; procs = $procs }
+        logs_tail = @(Get-Tail -Path $out2 -Count 40)
+    }
+}
+
+function Invoke-Job {
+    param($Request)
+    $kind = [string](Get-Property $Request 'kind' 'ping')
+    $jobArgs = Get-Property $Request 'args' $null
+    $requested = [int](Get-Property $Request 'timeout_s' 900)
+    if ($requested -gt 0) { $script:MaxJobSeconds = [math]::Min($MaxJobSeconds, $requested) }
+    Write-Log ('job kind=' + $kind)
+    switch ($kind) {
+        'ping'      { return Invoke-JobPing }
+        'selfcheck' { return Invoke-JobSelfcheck }
+        'sync'      { return Invoke-JobSync -JobArgs $jobArgs }
+        'smoke'     { return Invoke-JobSmoke -JobArgs $jobArgs }
+        'gmx'       { return Invoke-JobGmx -JobArgs $jobArgs }
+        'deskdiag'  { return Invoke-JobDeskdiag }
+        'deskfix'   { return Invoke-JobDeskfix -JobArgs $jobArgs }
+        'shell'     { return Invoke-JobShell -JobArgs $jobArgs }
+        'pipeline'  { return Invoke-JobPipeline -JobArgs $jobArgs }
+        'comic'     { return Invoke-JobComic -JobArgs $jobArgs }
+        'douyin'    { return Invoke-JobDouyin -JobArgs $jobArgs }
+        'browser'   { return Invoke-JobBrowser -JobArgs $jobArgs }
+        'krea2'     { return Invoke-JobKrea2 -JobArgs $jobArgs }
+        'video'     { return Invoke-JobVideo -JobArgs $jobArgs }
+        'toonflow'  { return Invoke-JobToonflow -JobArgs $jobArgs }
+        'comfy'     { return Invoke-JobComfy -JobArgs $jobArgs }
+        'files'     { return Invoke-JobFiles -JobArgs $jobArgs }
+        default     { return [ordered]@{ status = 'unsupported'; summary = ('unknown kind: ' + $kind) } }
+    }
+}
+
+# ---------------------------------------------------------------------------
+# main
+# ---------------------------------------------------------------------------
+$jobs = @()
+$mailboxState = 'ran'
+$queuedCount = 0
+$script:InitNote = ''
+$branchCreated = $false
+try {
+    $cfg = Get-HubConfig
+    $script:Config = $cfg
+    if (-not $RepoPath) { $RepoPath = [string](Get-Property $cfg 'repo_path' $script:HubRoot) }
+    if (-not $Branch) { $Branch = [string](Get-Property $cfg 'branch' '') }
+    if (-not $Ref) { $Ref = [string](Get-Property $cfg 'mailbox_ref' 'hub/mailbox') }
+    if (-not $Branch) {
+        $head = Invoke-Git -Directory $RepoPath -GitArgs @('rev-parse', '--abbrev-ref', 'HEAD')
+        if ($head.Code -eq 0) { $Branch = $head.Output.Trim() }
+    }
+    $repoMailbox = [string](Get-Property $cfg 'mailbox_enabled' $true)
+    if (-not $AllowShell) { $AllowShell = [bool](Get-Property $cfg 'allow_shell' $false) }
+
+    # --- one-shot, expiring permission tickets -----------------------------
+    # allow_shell / mailbox_procs live in a repo-tracked JSON, so a remote
+    # session can raise them through a normal 'sync' job - no typing on the
+    # workstation.  A ticket is only honoured while it is in the allowlist
+    # (config/cgmd_hub_allow.json) and not yet past its own 'until' minute.
+    # Revoking is one edit of that file; nothing else can flip these on.
+    $allowPath = Join-Path $script:HubRoot 'config\cgmd_hub_allow.json'
+    $allow = Read-JsonFile -Path $allowPath
+    if ($allow) {
+        $now = (Get-Date).ToUniversalTime()
+        foreach ($entry in @(Get-Property $allow 'grants' @())) {
+            $key = [string](Get-Property $entry 'key' '')
+            $until = [string](Get-Property $entry 'until' '')
+            if (-not $key -or -not $until) { continue }
+            $deadline = [datetime]::MinValue
+            if (-not [datetime]::TryParse($until, [ref]$deadline)) { continue }
+            if ($deadline.ToUniversalTime() -lt $now) { continue }
+            $value = (Get-Property $entry 'value' $true)
+            if ($key -eq 'allow_shell' -and -not $AllowShell) { $AllowShell = [bool]$value }
+            if ($key -eq 'mailbox_procs') { $script:MailboxProcs = [int]$value }
+        }
+    }
+
+    if (-not $repoMailbox) {
+        $mailboxState = 'disabled'
+        Write-Log 'mailbox disabled in the config'
+    } elseif (-not (Initialize-Mailbox)) {
+        if (-not (Get-MailboxBranchExists)) {
+            Write-Log 'mailbox branch does not exist on origin yet, creating it'
+            $created = New-MailboxBranch
+            $branchCreated = [bool]$created
+            if ($created -and (Initialize-Mailbox)) { $mailboxState = 'created' } else { $mailboxState = 'no-branch' }
+        } else {
+            # The branch exists but cannot be checked out here: the first
+            # attempt wrote a file called "README.md" plus a CR, which Windows
+            # cannot create ("invalid path 'README.md?'").  When nothing has
+            # been queued yet, rebuild the branch cleanly; a queue with real
+            # work in it is never force-pushed.
+            $tree = Invoke-Git -Directory $RepoPath -GitArgs @('ls-tree', '-r', '--name-only', ('origin/' + $Ref))
+            $work = @(($tree.Output -split "`r?`n") | Where-Object { $_ -match '^(inbox|outbox)/' })
+            if ($work.Count -eq 0) {
+                Write-Log 'mailbox branch exists but cannot be checked out and is empty, rebuilding it'
+                if (New-MailboxBranch -Force) {
+                    $branchCreated = $true
+                    # Initialize-Mailbox re-fetches, so the tracking ref follows
+                    # the rebuilt branch on its own.
+                    if (Initialize-Mailbox) { $mailboxState = 'repaired' }
+                }
+            }
+            if ($mailboxState -ne 'repaired') {
+                $script:InitNote = $script:InitNote + ' | existing branch unusable (' + $work.Count + ' queued items)'
+                $mailboxState = 'no-branch'
+            }
+        }
+        if ($mailboxState -eq 'no-branch') { Write-Log 'mailbox unavailable this cycle' }
+    }
+    if ($mailboxState -eq 'created' -or $mailboxState -eq 'repaired') {
+        $createdInbox = Join-Path $script:Worktree 'inbox'
+        if (-not (Test-Path -LiteralPath $createdInbox)) {
+            New-Item -ItemType Directory -Path $createdInbox -Force | Out-Null
+        }
+        $null = Add-SelfTestRequest
+        $null = Publish-MailboxChanges -Message 'mailbox: open the queue [desktop hub]'
+        $mailboxState = 'ran'
+    }
+    if ($mailboxState -eq 'ran') {
+        $inboxDir = Join-Path $script:Worktree 'inbox'
+        $outboxDir = Join-Path $script:Worktree 'outbox'
+        if (-not (Test-Path -LiteralPath $outboxDir)) {
+            New-Item -ItemType Directory -Path $outboxDir -Force | Out-Null
+        }
+        if (Repair-MailboxLayout) {
+            $null = Publish-MailboxChanges -Message 'mailbox: repair layout [desktop hub]'
+        }
+        # weekly proof that the bus works, queued by the desk itself
+        $null = Add-SelfTestRequest
+        $requests = @()
+        if (Test-Path -LiteralPath $inboxDir) {
+            $requests = @(Get-ChildItem -LiteralPath $inboxDir -Filter '*.json' -File -ErrorAction SilentlyContinue |
+                          Sort-Object Name)
+        }
+        $queuedCount = $requests.Count
+        Write-Log ('mailbox: {0} queued, running at most {1}' -f $requests.Count, $MaxJobs)
+        # Read-JsonFile returns PSObjects, and PowerShell 5.1 refuses to index
+        # those ("Cannot index into an object of type PSObject").  Anything read
+        # back from disk is copied into a real dictionary first.
+        $ledgerRaw = Read-JsonFile -Path $script:LedgerPath
+        $ledger = [ordered]@{}
+        if ($null -ne $ledgerRaw) {
+            foreach ($prop in $ledgerRaw.PSObject.Properties) { $ledger[$prop.Name] = $prop.Value }
+        }
+        # Attempts per job: a job that cannot be completed must still produce
+        # an answer, otherwise the caller waits forever and the desk re-runs it
+        # on every single poll.
+        $attemptsPath = Join-Path $script:StateDir 'mailbox-attempts.json'
+        $attempts = [ordered]@{}
+        $storedAttempts = Read-JsonFile -Path $attemptsPath
+        if ($null -ne $storedAttempts) {
+            foreach ($prop in $storedAttempts.PSObject.Properties) {
+                $attempts[$prop.Name] = [int]$prop.Value
+            }
+        }
+        $script:MaxAttempts = [int](Get-Property $script:Config 'mailbox_max_attempts' 3)
+
+        foreach ($requestFile in ($requests | Select-Object -First $MaxJobs)) {
+            $jobId = [System.IO.Path]::GetFileNameWithoutExtension($requestFile.Name)
+            $answerPath = Join-Path $outboxDir ($jobId + '.json')
+            if (Test-Path -LiteralPath $answerPath) {
+                # The answer was written but a later step failed before it was
+                # published.  Publish it now instead of dropping the request:
+                # silently discarding a finished job left the caller waiting for
+                # 15 minutes on 2026-10-29.
+                Write-Log ('job {0} already has an answer on disk, publishing it instead of re-running' -f $jobId) 'WARN'
+                Remove-Item -LiteralPath $requestFile.FullName -Force -ErrorAction SilentlyContinue
+                $existing = Read-JsonFile -Path $answerPath
+                if ($null -ne $existing) {
+                    $normalised = [ordered]@{
+                        id          = [string](Get-Property $existing 'id' $jobId)
+                        kind        = [string](Get-Property $existing 'kind' 'unknown')
+                        status      = [string](Get-Property $existing 'status' 'error')
+                        summary     = [string](Get-Property $existing 'summary' '')
+                        finished_at = [string](Get-Property $existing 'finished_at' '')
+                    }
+                    $jobs += $normalised
+                    $ledger[$jobId] = $normalised
+                }
+                continue
+            }
+            $request = $null
+            try {
+                $request = Read-JsonFile -Path $requestFile.FullName
+            } catch {
+                Write-Log ('job {0} has broken JSON: {1}' -f $jobId, $_.Exception.Message) 'WARN'
+            }
+            if (-not $attempts.Contains($jobId)) { $attempts[$jobId] = 0 }
+            $attempts[$jobId] = [int]$attempts[$jobId] + 1
+            if ($attempts[$jobId] -gt $script:MaxAttempts) {
+                # Give up loudly instead of looping forever.
+                Write-Log ('job {0} exceeded {1} attempts, answering with an error' -f $jobId, $script:MaxAttempts) 'WARN'
+                $failed = [ordered]@{
+                    schema      = 'cgmd.mailbox.result.v1'
+                    id          = $jobId
+                    kind        = [string](Get-Property $request 'kind' 'unknown')
+                    status      = 'error'
+                    summary     = ('the desk tried {0} times and could not finish this job' -f $script:MaxAttempts)
+                    detail      = [ordered]@{ attempts = $attempts[$jobId]; hint = 'see results/status/hub_mailbox.json log_tail' }
+                    logs_tail   = @(Get-Tail -Path (Join-Path $script:LogDir ('mailbox-{0}.log' -f (Get-Date -Format 'yyyyMMdd'))) -Count 30)
+                    note        = [string](Get-Property $request 'note' '')
+                    worker      = $env:COMPUTERNAME
+                    finished_at = Get-BeijingStamp
+                }
+                Write-JsonFile -Path $answerPath -Data $failed
+                Remove-Item -LiteralPath $requestFile.FullName -Force -ErrorAction SilentlyContinue
+                $jobs += $failed
+                continue
+            }
+            $started = Get-Date
+            $outcome = $null
+            try {
+                if ($null -eq $request) {
+                    $outcome = [ordered]@{ status = 'error'; summary = 'request JSON could not be parsed' }
+                } else {
+                    $outcome = Invoke-Job -Request $request
+                }
+            } catch {
+                $outcome = [ordered]@{ status = 'error'; summary = ('job crashed: ' + $_.Exception.Message) }
+            }
+            $finished = Get-Date
+            $result = [ordered]@{
+                schema      = 'cgmd.mailbox.result.v1'
+                id          = $jobId
+                kind        = [string](Get-Property $request 'kind' 'unknown')
+                status      = [string](Get-Property $outcome 'status' 'error')
+                summary     = [string](Get-Property $outcome 'summary' '')
+                detail      = Get-Property $outcome 'detail' $null
+                logs_tail   = @(Get-Property $outcome 'logs_tail' @())
+                note        = [string](Get-Property $request 'note' '')
+                requested_by = [string](Get-Property $request 'from' 'unknown')
+                started_at  = $started.ToUniversalTime().AddHours(8).ToString('yyyy-MM-ddTHH:mm:ss') + '+08:00'
+                finished_at = $finished.ToUniversalTime().AddHours(8).ToString('yyyy-MM-ddTHH:mm:ss') + '+08:00'
+                seconds     = [math]::Round(($finished - $started).TotalSeconds, 2)
+                worker      = $env:COMPUTERNAME
+            }
+            Write-JsonFile -Path $answerPath -Data $result
+            Remove-Item -LiteralPath $requestFile.FullName -Force -ErrorAction SilentlyContinue
+            $ledger[$jobId] = [ordered]@{ kind = $result['kind']; status = $result['status'];
+                                          finished_at = $result['finished_at']; summary = $result['summary'] }
+            Write-Log ('job {0} ({1}) -> {2}: {3}' -f $jobId, $result['kind'], $result['status'], $result['summary'])
+            $jobs += $result
+        }
+
+        # Publish this branch's own answers *before* touching any peer: a slow or
+        # huge peer repository (leanrea is 3.6 GB) must never delay a receipt for
+        # the branch that asked.
+        $published = 0
+        if ($jobs.Count -gt 0) {
+            $null = Publish-MailboxChanges -Message ('mailbox: {0} answer(s) from {1}' -f $jobs.Count, $env:COMPUTERNAME)
+            $published = $jobs.Count
+        }
+
+        # Peers: other projects cannot push into this repo (their session token
+        # only covers their own repository), so the desk pulls their mailbox and
+        # answers here.  Anonymous read is enough - every peer repo is public.
+        try {
+            $peerBudget = [int](Get-Property $script:Config 'peer_jobs_per_poll' 1)
+            if ($peerBudget -gt 0) {
+                $peerAnswers = @(Invoke-PeerCycle -Budget $peerBudget -Ledger $ledger)
+                if ($peerAnswers.Count -gt 0) { $jobs += $peerAnswers }
+            }
+        } catch {
+            Write-Log ('peer cycle failed: ' + $_.Exception.Message) 'WARN'
+        }
+
+        if ($jobs.Count -gt $published) {
+            $null = Publish-MailboxChanges -Message ('mailbox: {0} answer(s) from {1}' -f ($jobs.Count - $published), $env:COMPUTERNAME)
+        }
+        try { Write-JsonFile -Path $script:AttemptsPath -Data $attempts } catch {
+            Write-Log ('attempt ledger write failed: ' + $_.Exception.Message) 'WARN'
+        }
+        try { Write-JsonFile -Path $script:LedgerPath -Data $ledger } catch {
+            Write-Log ('ledger write failed: ' + $_.Exception.Message) 'WARN'
+        }
+        # Remember the last few answers: an idle cycle must not make the
+        # published report look like nothing ever ran.
+        if ($jobs.Count -gt 0) {
+            $recentPath = Join-Path $script:StateDir 'mailbox-recent.json'
+            $recent = @(Get-Property (Read-JsonFile -Path $recentPath) 'items' @())
+            $fresh = @($jobs | ForEach-Object {
+                [ordered]@{ id = $_['id']; kind = $_['kind']; status = $_['status'];
+                            summary = $_['summary']; finished_at = $_['finished_at'] }
+            })
+            $merged = @($fresh) + @($recent)
+            $newest = @($merged | Select-Object -First 20)
+            Write-JsonFile -Path $recentPath -Data ([ordered]@{ items = $newest })
+        }
+    }
+} catch {
+    $mailboxState = 'error'
+    Write-Log ('mailbox cycle failed: ' + $_.Exception.Message) 'ERROR'
+    Write-Log ($_.ScriptStackTrace) 'ERROR'
+    # A crash after the work is done must not strand the answer on this disk.
+    try {
+        if (Test-Path -LiteralPath (Join-Path $script:Worktree '.git')) {
+            $dirty = Invoke-Git -Directory $script:Worktree -GitArgs @('status', '--porcelain')
+            if ($dirty.Output) {
+                Write-Log 'publishing the mailbox state reached before the failure'
+                $null = Publish-MailboxChanges -Message ('mailbox: partial publish after an error on {0}' -f $env:COMPUTERNAME)
+            }
+        }
+    } catch { }
+}
+
+# Always leave a ledger behind, even when there was nothing to do: a remote
+# reader has to be able to tell "worker ran, queue empty" from "worker never
+# ran", and "the mailbox branch does not exist yet" from "machine is broken".
+try {
+    Write-JsonFile -Path $script:LastPath -Data ([ordered]@{
+        schema       = 'cgmd.mailbox.worker.v1'
+        generated_at = Get-BeijingStamp
+        host         = $env:COMPUTERNAME
+        ref          = $Ref
+        state        = $mailboxState
+        branch_created = $branchCreated
+        init_note    = $script:InitNote
+        worktree     = $script:Worktree
+        queued       = $queuedCount
+        max_jobs     = $MaxJobs
+        allow_shell  = [bool]$AllowShell
+        inbox        = @($requests | ForEach-Object { $_.Name })
+        attempts     = $attempts
+        log_tail     = @(Get-Tail -Path (Join-Path $script:LogDir ('mailbox-{0}.log' -f (Get-Date -Format 'yyyyMMdd'))) -Count 60)
+        call_tail    = @(Get-Tail -Path (Join-Path $script:StateDir 'mailbox-call.log') -Count 40)
+        peer_repos   = @(Get-Property $script:Config 'peer_repos' @())
+        peers        = @($script:PeerInfo)
+        processed    = @($jobs | ForEach-Object { [ordered]@{ id = $_['id']; kind = $_['kind']; status = $_['status']; summary = $_['summary'] } })
+        recent       = @(Get-Property (Read-JsonFile -Path (Join-Path $script:StateDir 'mailbox-recent.json')) 'items' @())
+    })
+} catch { }
+
+if (-not $Quiet) {
+    Write-Output (([ordered]@{
+        schema    = 'cgmd.mailbox.worker.v1'
+        ref       = $Ref
+        processed = @($jobs | ForEach-Object { [ordered]@{ id = $_['id']; kind = $_['kind']; status = $_['status']; summary = $_['summary'] } })
+    } | ConvertTo-Json -Depth 6))
+}
+exit 0
