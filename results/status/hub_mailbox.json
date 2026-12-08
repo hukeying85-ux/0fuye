@@ -1,6 +1,6 @@
 {
     "schema":  "cgmd.mailbox.worker.v1",
-    "generated_at":  "2026-12-08T15:55:08+08:00",
+    "generated_at":  "2026-12-08T15:58:47+08:00",
     "host":  "DESKTOP-IEUDGS5",
     "ref":  "hub/mailbox",
     "state":  "ran",
@@ -177,17 +177,6 @@
                      "20261208T065542-765c":  1
                  },
     "log_tail":  [
-                     "2026-12-08 14:59:15 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-08 15:00:04 [INFO] job kind=files",
-                     "2026-12-08 15:00:09 [INFO] peer hukeying85-ux/JevHarness [hub/mailbox] job 20261208T065936-9c41 (files) -\u003e ok: survey: 23 source file(s), 31302199 bytes; F ready True; target conflicts 0",
-                     "2026-12-08 15:01:16 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-08 15:01:47 [INFO] job kind=douyin",
-                     "2026-12-08 15:01:53 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261208T070117-af29 (douyin) -\u003e fail: douyin -\u003e fail: 0 张原片 -\u003e C:\\cgmd\\0fuye\\results\\cgmd\\douyin\\20261208-150147",
-                     "2026-12-08 15:01:57 [INFO] job kind=gmx",
-                     "2026-12-08 15:01:57 [INFO] peer hukeying85-ux/JevHarness [hub/mailbox] job 20261208T070046-e3a4 (gmx) -\u003e fail: gmx check -s cgmd_100ns_prod.tpr exit 1: CGMD_EXIT_CODE=1 ",
-                     "2026-12-08 15:03:26 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-08 15:05:28 [INFO] job kind=douyin",
-                     "2026-12-08 15:05:32 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261208T070338-6622 (douyin) -\u003e fail: douyin -\u003e fail: 0 张原片 -\u003e C:\\cgmd\\0fuye\\results\\cgmd\\douyin\\20261208-150528",
                      "2026-12-08 15:06:16 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-08 15:06:21 [INFO] job kind=gmx",
                      "2026-12-08 15:06:22 [INFO] peer hukeying85-ux/JevHarness [hub/mailbox] job 20261208T070238-3695 (gmx) -\u003e fail: gmx mdrun -s cgmd_100ns_prod.tpr -nsteps 100 -deffnm deskprobe -ntmpi 1 -ntomp 12 -nb gpu -pme gpu -bonded gpu exit 1: CGMD_EXIT_CODE=1 ",
@@ -236,7 +225,18 @@
                      "2026-12-08 15:51:31 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-08 15:52:36 [INFO] job kind=browser",
                      "2026-12-08 15:52:36 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261208T075228-123b (browser) -\u003e unsupported: unknown kind: browser",
-                     "2026-12-08 15:54:15 [INFO] mailbox: 0 queued, running at most 1"
+                     "2026-12-08 15:54:15 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-08 15:56:27 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-08 15:57:18 [INFO] job kind=browser",
+                     "2026-12-08 15:58:43 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261208T075523-255a (browser) -\u003e fail: browser -\u003e fail: browser: Error: BrowserType.launch: Executable doesn\u0027t exist at C:\\Users\\BNI\\AppData\\Local\\ms-playwright\\chromium_headless_shell-1255\\chrome-headless-shell-win64\\chrome-headless-shell.exe",
+                     "╔════════════════════════════════════════════════════════════╗",
+                     "║ Looks like Playwright was just installed or updated.       ║",
+                     "║ Please run the following command to download new browsers: ║",
+                     "║                                                            ║",
+                     "║     playwright install                                     ║",
+                     "║                                                            ║",
+                     "║ \u003c3 Playwright Team                                         ║",
+                     "╚════════════════════════════════════════════════════════════╝"
                  ],
     "call_tail":  [
 
@@ -353,8 +353,8 @@
                   },
                   {
                       "peer":  "hukeying85-ux/0fuye#arena/7ed6241a-0fuye",
-                      "status":  "empty",
-                      "ran":  0,
+                      "status":  "ran",
+                      "ran":  1,
                       "note":  "16 branch(es) scanned",
                       "refs":  [
                                    "arena/32cd826e-0fuye",
@@ -377,9 +377,21 @@
                   }
               ],
     "processed":  [
-
+                      {
+                          "id":  "20261208T075523-255a",
+                          "kind":  "browser",
+                          "status":  "fail",
+                          "summary":  "browser -\u003e fail: browser: Error: BrowserType.launch: Executable doesn\u0027t exist at C:\\Users\\BNI\\AppData\\Local\\ms-playwright\\chromium_headless_shell-1255\\chrome-headless-shell-win64\\chrome-headless-shell.exe\n╔════════════════════════════════════════════════════════════╗\n║ Looks like Playwright was just installed or updated.       ║\n║ Please run the following command to download new browsers: ║\n║                                                            ║\n║     playwright install                                     ║\n║                                                            ║\n║ \u003c3 Playwright Team                                         ║\n╚════════════════════════════════════════════════════════════╝"
+                      }
                   ],
     "recent":  [
+                   {
+                       "id":  "20261208T075523-255a",
+                       "kind":  "browser",
+                       "status":  "fail",
+                       "summary":  "browser -\u003e fail: browser: Error: BrowserType.launch: Executable doesn\u0027t exist at C:\\Users\\BNI\\AppData\\Local\\ms-playwright\\chromium_headless_shell-1255\\chrome-headless-shell-win64\\chrome-headless-shell.exe\n╔════════════════════════════════════════════════════════════╗\n║ Looks like Playwright was just installed or updated.       ║\n║ Please run the following command to download new browsers: ║\n║                                                            ║\n║     playwright install                                     ║\n║                                                            ║\n║ \u003c3 Playwright Team                                         ║\n╚════════════════════════════════════════════════════════════╝",
+                       "finished_at":  "2026-12-08T15:58:43+08:00"
+                   },
                    {
                        "id":  "20261208T075228-123b",
                        "kind":  "browser",
@@ -512,13 +524,6 @@
                        "status":  "unsupported",
                        "summary":  "python 3.12.10 is missing: vermouth, insane (rerun with install=true)",
                        "finished_at":  "2026-12-08T14:57:37+08:00"
-                   },
-                   {
-                       "id":  "20261208T065635-8600",
-                       "kind":  "pipeline",
-                       "status":  "unsupported",
-                       "summary":  "python 3.12.10 is missing: vermouth, insane (rerun with install=true)",
-                       "finished_at":  "2026-12-08T14:58:24+08:00"
                    }
                ]
 }
