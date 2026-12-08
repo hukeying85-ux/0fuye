@@ -412,29 +412,50 @@ def run(args) -> dict:
 
     engine = args.engine
     attempts = []
-    final_url, html = "", ""
-    if engine in ("auto", "http"):
+    final_url, html, dom_images = "", "", []
+    dom_images = []
+
+    def try_http():
+        nonlocal final_url, html
         try:
             final_url, html = collect_http(url, args.timeout)
+            router = extract_router_json(html)
             attempts.append({"engine": "http", "html_bytes": len(html),
-                             "router": bool(extract_router_json(html))})
+                             "router": bool(router),
+                             "photos_in_router": len(image_urls(router)) if router else 0})
+            return router
         except Exception as exc:
             attempts.append({"engine": "http", "error": str(exc)})
-    dom_images = []
-    if (not html or not extract_router_json(html)) and engine in ("auto", "playwright"):
+            return None
+
+    def try_playwright():
+        nonlocal final_url, html, dom_images
         try:
             final_url, html, dom_images = collect_playwright(url, args.timeout)
+            router = extract_router_json(html)
             attempts.append({"engine": "playwright", "html_bytes": len(html),
-                             "router": bool(extract_router_json(html))})
+                             "router": bool(router), "dom_images": len(dom_images),
+                             "photos_in_router": len(image_urls(router)) if router else 0})
+            return router
         except Exception as exc:
             attempts.append({"engine": "playwright", "error": str(exc)})
+            return None
 
-    router = extract_router_json(html) if html else None
+    # the page can answer perfectly well and still carry no photos: the share
+    # endpoint now delivers _ROUTER_DATA first and the photo list over XHR, so
+    # "router present" is not the question - "photos present" is.
+    router = None
+    if engine in ("auto", "http"):
+        router = try_http()
+    if (router is None or not image_urls(router)) and engine in ("auto", "playwright"):
+        router = try_playwright() or router
+
     if not router and not dom_images:
         sample = re.sub(r"\s+", " ", html)[:400] if html else ""
         return {"ok": False, "stage": "parse", "url": url, "final_url": final_url,
                 "attempts": attempts, "html_sample": sample,
-                "error": "no _ROUTER_DATA in the page (challenge page, or the layout changed)"}
+                "error": "no photos in _ROUTER_DATA and no rendered images "
+                         "(challenge page, or the layout changed)"}
 
     urls = image_urls(router)
     for item in dom_images:
