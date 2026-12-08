@@ -1,0 +1,25 @@
+{
+    "schema":  "cgmd.mailbox.result.v1",
+    "id":  "20261208T065506-4ab7",
+    "kind":  "pipeline",
+    "status":  "unsupported",
+    "summary":  "python 3.12.10 is missing: vermouth, insane (rerun with install=true)",
+    "detail":  {
+                   "python":  "C:\\Users\\BNI\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+                   "version":  "3.12.10",
+                   "missing":  [
+                                   "vermouth",
+                                   "insane"
+                               ]
+               },
+    "logs_tail":  [
+
+                  ],
+    "note":  "",
+    "requested_by":  "user",
+    "peer":  "hukeying85-ux/JevHarness",
+    "worker":  "DESKTOP-IEUDGS5",
+    "started_at":  "2026-12-08T14:55:57+08:00",
+    "finished_at":  "2026-12-08T14:55:59+08:00",
+    "seconds":  2.86
+}
