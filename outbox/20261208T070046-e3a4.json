@@ -1,0 +1,45 @@
+{
+    "schema":  "cgmd.mailbox.result.v1",
+    "id":  "20261208T070046-e3a4",
+    "kind":  "gmx",
+    "status":  "fail",
+    "summary":  "gmx check -s cgmd_100ns_prod.tpr exit 1: CGMD_EXIT_CODE=1 ",
+    "detail":  {
+                   "exit_code":  1,
+                   "argv":  [
+                                "check",
+                                "-s",
+                                "cgmd_100ns_prod.tpr"
+                            ],
+                   "workdir":  "F:\\cgmd\\runs\\legacy-cgmd-100ns-20261030",
+                   "gmx":  "F:\\gromacs-2025.1-SM86\\gromacs-2025.1-SM86\\bin\\gmx.exe",
+                   "stdin_supplied":  false,
+                   "output_log":  "F:\\cgmd\\runs\\legacy-cgmd-100ns-20261030\\gmx-output-20261208-150157.log"
+               },
+    "logs_tail":  [
+                      "                      :-) GROMACS - gmx check, 2025.1 (-:",
+                      "Executable:   F:\\gromacs-2025.1-SM86\\gromacs-2025.1-SM86\\bin\\gmx.exe",
+                      "Data prefix:  F:\\gromacs-2025.1-SM86\\gromacs-2025.1-SM86",
+                      "Working dir:  F:\\cgmd\\runs\\legacy-cgmd-100ns-20261030",
+                      "Command line:",
+                      "  gmx check -s cgmd_100ns_prod.tpr",
+                      "-------------------------------------------------------",
+                      "Program:     gmx check, version 2025.1",
+                      "Source file: src\\gromacs\\commandline\\cmdlineparser.cpp (line 271)",
+                      "Function:    void __cdecl gmx::CommandLineParser::parse(int *,char *[])",
+                      "Error in user input:",
+                      "Invalid command-line options",
+                      "    Unknown command-line option -s",
+                      "For more information and tips for troubleshooting, please check the GROMACS",
+                      "website at https://manual.gromacs.org/current/user-guide/run-time-errors.html",
+                      "-------------------------------------------------------",
+                      "CGMD_EXIT_CODE=1 "
+                  ],
+    "note":  "",
+    "requested_by":  "user",
+    "peer":  "hukeying85-ux/JevHarness",
+    "worker":  "DESKTOP-IEUDGS5",
+    "started_at":  "2026-12-08T15:01:57+08:00",
+    "finished_at":  "2026-12-08T15:01:57+08:00",
+    "seconds":  0.16
+}
