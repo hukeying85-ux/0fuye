@@ -48,6 +48,7 @@ import ssl
 import struct
 import sys
 import time
+import http.cookiejar
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -86,6 +87,10 @@ def webp_size(data: bytes):
 
 
 # ---------------------------------------------------------------------- http
+_JAR = http.cookiejar.CookieJar()
+_OPENER = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(_JAR))
+
+
 def http_get(url: str, timeout: float, referer: str = "") -> bytes:
     headers = {
         "User-Agent": UA,
@@ -95,8 +100,9 @@ def http_get(url: str, timeout: float, referer: str = "") -> bytes:
     if referer:
         headers["Referer"] = referer
     req = urllib.request.Request(url, headers=headers)
-    ctx = ssl.create_default_context()
-    with urllib.request.urlopen(req, timeout=timeout, context=ctx) as resp:
+    # one shared cookie jar: the share page hands out ttwid/msToken, and the
+    # detail endpoint is far more willing to answer when it sees them
+    with _OPENER.open(req, timeout=timeout) as resp:
         return resp.read()
 
 
@@ -238,6 +244,19 @@ def image_urls(router_json) -> list:
     return out
 
 
+def parse_payload(html: str):
+    """_ROUTER_DATA (page) or a bare JSON body (API) - whichever this is."""
+    if not html:
+        return None
+    stripped = html.lstrip()
+    if stripped[:1] == "{":
+        try:
+            return json.loads(stripped)
+        except Exception:
+            pass
+    return extract_router_json(html)
+
+
 def describe_router(router_json, limit=40):
     """A bounded shape report: which key paths carry url_list, and what the
     first URL of each looks like.  When a page's layout moves, this is what
@@ -309,7 +328,26 @@ def title_and_author(router_json):
 
 
 # ------------------------------------------------------------------ engines
-def collect_http(url: str, timeout: float):
+API_TEMPLATES = (
+    # the share API that used to answer without a signature
+    "https://www.iesdouyin.com/web/api/v2/aweme/iteminfo/?item_ids=%s",
+    "https://www.iesdouyin.com/aweme/v1/web/aweme/detail/?aweme_id=%s",
+    "https://www.douyin.com/aweme/v1/web/aweme/detail/?aweme_id=%s"
+    "&device_platform=webapp&aid=6383&channel=channel_pc_web"
+    "&pc_client_type=1&version_code=170400&version_name=17.4.0",
+)
+
+
+def collect_http(url: str, timeout: float, attempts=None):
+    """The page first; then the detail endpoints it would have called itself.
+
+    Since the share page stopped rendering the post server side (it answers
+    with `renderInSSR: 0` and nothing but query metadata), asking the page is
+    not enough.  These endpoints are the ones the page itself uses; a browser
+    would sign them, a plain client usually still gets an answer, and the point
+    of trying all three is that the cheapest one that answers wins.
+    """
+    attempts = attempts if attempts is not None else []
     final = url
     if "v.douyin.com" in url or "iesdouyin.com/share" in url:
         try:
@@ -327,10 +365,25 @@ def collect_http(url: str, timeout: float):
         try:
             html = http_get(candidate, timeout).decode("utf-8", "replace")
             used = candidate
-            if extract_router_json(html):
-                break
-        except Exception:
+            if image_urls(parse_payload(html)):
+                return used, html
+        except Exception as exc:
+            attempts.append({"engine": "page", "url": candidate[:80], "error": str(exc)})
             continue
+
+    if nid:
+        for template in API_TEMPLATES:
+            api = template % nid
+            try:
+                body = http_get(api, timeout, referer="https://www.douyin.com/").decode("utf-8", "replace")
+            except Exception as exc:
+                attempts.append({"engine": "api", "url": api[:80], "error": str(exc)[:120]})
+                continue
+            photos = len(image_urls(parse_payload(body)))
+            attempts.append({"engine": "api", "url": api[:80],
+                             "bytes": len(body), "photos": photos})
+            if photos:
+                return api, body
     return used, html
 
 
@@ -418,11 +471,11 @@ def run(args) -> dict:
     def try_http():
         nonlocal final_url, html
         try:
-            final_url, html = collect_http(url, args.timeout)
-            router = extract_router_json(html)
+            final_url, html = collect_http(url, args.timeout, attempts)
+            router = parse_payload(html)
             attempts.append({"engine": "http", "html_bytes": len(html),
                              "router": bool(router),
-                             "photos_in_router": len(image_urls(router)) if router else 0})
+                             "photos_in_payload": len(image_urls(router)) if router else 0})
             return router
         except Exception as exc:
             attempts.append({"engine": "http", "error": str(exc)})
@@ -432,10 +485,10 @@ def run(args) -> dict:
         nonlocal final_url, html, dom_images
         try:
             final_url, html, dom_images = collect_playwright(url, args.timeout)
-            router = extract_router_json(html)
+            router = parse_payload(html)
             attempts.append({"engine": "playwright", "html_bytes": len(html),
                              "router": bool(router), "dom_images": len(dom_images),
-                             "photos_in_router": len(image_urls(router)) if router else 0})
+                             "photos_in_payload": len(image_urls(router)) if router else 0})
             return router
         except Exception as exc:
             attempts.append({"engine": "playwright", "error": str(exc)})
