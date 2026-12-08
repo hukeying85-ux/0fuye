@@ -4,3 +4,6 @@
 
 # python caches
 __pycache__/
+
+# console 启动缓存的技能包（导出产物不入库）
+console/*.json

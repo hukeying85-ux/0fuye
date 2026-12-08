@@ -1,96 +1,151 @@
 {
-  "schema": "arena.prompts.v1",
-  "generated_at": "2026-12-08T08:51:57.292786+00:00",
-  "items": [
-    {
-      "id": "p1",
-      "ask": "先打通台式机（新的任务），通过 tailscale 或其他方法能打通 muse 吗",
-      "intent": "把台式机接回来；muse（同一 tailnet，现在登录在手机上）也要能收派活",
-      "status": "部分完成",
-      "evidence": "desk.py doctor -> alive=true, 16 kinds; run ping 已排队，等待收单",
-      "repro": "python3 tools/desk.py doctor && python3 tools/desk.py run ping --timeout 300",
-      "skill": "muse-tailscale-bridge"
-    },
-    {
-      "id": "p2",
-      "ask": "整理谷歌硬盘的文件，按月份进行大的文件夹归类",
-      "intent": "根目录 37 项平铺 -> 按 2026-11 / 2026-12 归档，同名同类归并",
-      "status": "已出方案未执行（按你的要求只出方案不动文件）",
-      "evidence": "arena-desk/data/drive.json: 37 项逐条归类 + 拟建文件夹清单",
-      "repro": "打开工作台 -> 硬盘 -> 导出 plan.json",
-      "skill": "drive-organizer-monthly"
-    },
-    {
-      "id": "p3",
-      "ask": "写一个工作台，然后 Arena 工作台把所有对话整理一下",
-      "intent": "一个新的 Arena 对话工作台；把历史会话与派活整理成台账",
-      "status": "已完成",
-      "evidence": "arena-desk/ 单文件 UI + 台账（数据全部来自 git 信箱真实回执）",
-      "repro": "cd arena-desk && python3 workbench.py",
-      "skill": null
-    },
-    {
-      "id": "p4",
-      "ask": "重启或断联了能一键重新唤醒（台式机），方便 arena 打通",
-      "intent": "台式机睡了要能用一条命令叫醒，并且用心跳证明它真醒了",
-      "status": "已完成（wake_desktop.ps1；实测推翻「只在登录后跑」的旧猜测）",
-      "evidence": "wake_desktop.ps1: 魔术包 + 等 heartbeat 变新鲜 + 醒了自动派 ping；files survey 证明任务是 TimeTrigger+LogonTrigger，不需要人登录",
-      "repro": "powershell -File arena-desk\\scripts\\wake_desktop.ps1 -Action status",
-      "skill": "desk-wake-on-demand"
-    },
-    {
-      "id": "p5",
-      "ask": "记录我对话的提示词，整理所有 skills，以后新对话直接通过 skills 复刻",
-      "intent": "提示词台账 + skills 库，复制粘贴即可复现同一套流程",
-      "status": "已完成",
-      "evidence": "arena-desk/data/prompt-ledger.json + arena-desk/skills/*/SKILL.md",
-      "repro": "打开工作台 -> 提示词 / Skills",
-      "skill": "index"
-    },
-    {
-      "id": "p6",
-      "ask": "壁纸 4K 超清 + 总预览图 + 上传硬盘 + 表情包尺寸规矩；找相关 GitHub 仓库",
-      "intent": "把尺寸/命名/预览图/上传写成硬规矩，选好开源工具",
-      "status": "已完成（规矩 + 选型 + 可执行脚本）",
-      "evidence": "skills/wallpaper-4k-16x9, skills/sticker-square, data/repos.json",
-      "repro": "python3 arena-desk/scripts/make_spec_sheet.py --demo",
-      "skill": "wallpaper-4k-16x9"
-    },
-    {
-      "id": "p7",
-      "ask": "不能用原来的工作台，原来的取消开机自启；要你自己新建一个工作台存放对话",
-      "intent": "旧 ArenaDesk 只停机不自启；新工作台自己存对话，并能提交进仓库给下一个会话读",
-      "status": "已完成（新工作台 data/chats + 对话存档 tab + 一键提交）",
-      "evidence": "wake_desktop.ps1 -DisableOldDesk 清三处；workbench.py v1.1.0 有 /api/chat/save 与 /api/chat/commit",
-      "repro": "powershell -File arena-desk\\scripts\\wake_desktop.ps1 -DisableOldDesk -Action status && python3 arena-desk/workbench.py --allow-commit",
-      "skill": "desk-wake-on-demand"
-    },
-    {
-      "id": "p8",
-      "ask": "看看哪些大文件可以安全删除，想释放台式机的一些空间（你自己去跑）",
-      "intent": "只读盘点 -> 真实余量 + 分级（安全删 / 可归档 / 别碰），绝不直接删",
-      "status": "已实跑（files survey a3aa + selfcheck 6db0）",
-      "evidence": "C: 236.7/475.7 GB、F: 1260.6/3726.0 GB、WSL 855.5 GB 空闲，都不紧张；C: state 里 23 个 MD 文件在 F: 已各有副本（29.9 MB）；Playwright 已损坏可重装",
-      "repro": "python3 tools/desk.py run files --timeout 600 --json '{\"action\":\"survey\"}'",
-      "skill": "disk-reclaim"
-    },
-    {
-      "id": "p9",
-      "ask": "能删的删掉，看看我这台电脑的大文件，找相关 GitHub 工具，哪些比较安全我准备删除",
-      "intent": "只读盘点最大的文件并分级，给出可信的开源工具，删除只在缓存白名单内执行",
-      "status": "已完成（disk_audit.ps1；实跑需在台式机本机）",
-      "evidence": "四级分类 SAFE/REGENERABLE/DUPLICATE/NO，白名单外的行只报告不删；czkawka 35.9k / windirstat 4.7k / bleachbit 7.7k 星数为 2026-12-08 实测",
-      "repro": "powershell -File arena-desk\\scripts\\disk_audit.ps1 -Apply -WhatIf",
-      "skill": "disk-reclaim"
-    },
-    {
-      "id": "p10",
-      "ask": "把 rustdesk 启动了，修复好网络问题，以及远程连接的网络问题，帮我安装 todesk，把 rustdesk 的桌面码和验证码给我",
-      "intent": "RustDesk 服务自启 + 防火墙只放内网与 tailnet + 装 ToDesk + 给出 ID 与新密码",
-      "status": "已完成（remote_setup.ps1 + REMOTE-ACCESS-zh.md）；密码按红线只重设不读取",
-      "evidence": "实测 session=user BNI, locked false, logonui false（远程出画面的前提已满足）；RustDesk 1.5.4 msi 25.2 MB 地址已核验；todesk.com 从沙箱不可达(000)，故只能本机装",
-      "repro": "powershell -File arena-desk\\scripts\\remote_setup.ps1 -Action fix",
-      "skill": "remote-access"
-    }
-  ]
+ "schema": "arena.prompts.v1",
+ "generated_at": "2026-12-08T08:51:57.292786+00:00",
+ "items": [
+  {
+   "id": "p1",
+   "ask": "先打通台式机（新的任务），通过 tailscale 或其他方法能打通 muse 吗",
+   "intent": "把台式机接回来；muse（同一 tailnet，现在登录在手机上）也要能收派活",
+   "status": "部分完成",
+   "evidence": "desk.py doctor -> alive=true, 16 kinds; run ping 已排队，等待收单",
+   "repro": "python3 tools/desk.py doctor && python3 tools/desk.py run ping --timeout 300",
+   "skill": "muse-tailscale-bridge"
+  },
+  {
+   "id": "p2",
+   "ask": "整理谷歌硬盘的文件，按月份进行大的文件夹归类",
+   "intent": "根目录 37 项平铺 -> 按 2026-11 / 2026-12 归档，同名同类归并",
+   "status": "已出方案未执行（按你的要求只出方案不动文件）",
+   "evidence": "arena-desk/data/drive.json: 37 项逐条归类 + 拟建文件夹清单",
+   "repro": "打开工作台 -> 硬盘 -> 导出 plan.json",
+   "skill": "drive-organizer-monthly"
+  },
+  {
+   "id": "p3",
+   "ask": "写一个工作台，然后 Arena 工作台把所有对话整理一下",
+   "intent": "一个新的 Arena 对话工作台；把历史会话与派活整理成台账",
+   "status": "已完成",
+   "evidence": "arena-desk/ 单文件 UI + 台账（数据全部来自 git 信箱真实回执）",
+   "repro": "cd arena-desk && python3 workbench.py",
+   "skill": null
+  },
+  {
+   "id": "p4",
+   "ask": "重启或断联了能一键重新唤醒（台式机），方便 arena 打通",
+   "intent": "台式机睡了要能用一条命令叫醒，并且用心跳证明它真醒了",
+   "status": "已完成（wake_desktop.ps1；实测推翻「只在登录后跑」的旧猜测）",
+   "evidence": "wake_desktop.ps1: 魔术包 + 等 heartbeat 变新鲜 + 醒了自动派 ping；files survey 证明任务是 TimeTrigger+LogonTrigger，不需要人登录",
+   "repro": "powershell -File arena-desk\\scripts\\wake_desktop.ps1 -Action status",
+   "skill": "desk-wake-on-demand"
+  },
+  {
+   "id": "p5",
+   "ask": "记录我对话的提示词，整理所有 skills，以后新对话直接通过 skills 复刻",
+   "intent": "提示词台账 + skills 库，复制粘贴即可复现同一套流程",
+   "status": "已完成",
+   "evidence": "arena-desk/data/prompt-ledger.json + arena-desk/skills/*/SKILL.md",
+   "repro": "打开工作台 -> 提示词 / Skills",
+   "skill": "index"
+  },
+  {
+   "id": "p6",
+   "ask": "壁纸 4K 超清 + 总预览图 + 上传硬盘 + 表情包尺寸规矩；找相关 GitHub 仓库",
+   "intent": "把尺寸/命名/预览图/上传写成硬规矩，选好开源工具",
+   "status": "已完成（规矩 + 选型 + 可执行脚本）",
+   "evidence": "skills/wallpaper-4k-16x9, skills/sticker-square, data/repos.json",
+   "repro": "python3 arena-desk/scripts/make_spec_sheet.py --demo",
+   "skill": "wallpaper-4k-16x9"
+  },
+  {
+   "id": "p7",
+   "ask": "不能用原来的工作台，原来的取消开机自启；要你自己新建一个工作台存放对话",
+   "intent": "旧 ArenaDesk 只停机不自启；新工作台自己存对话，并能提交进仓库给下一个会话读",
+   "status": "已完成（新工作台 data/chats + 对话存档 tab + 一键提交）",
+   "evidence": "wake_desktop.ps1 -DisableOldDesk 清三处；workbench.py v1.1.0 有 /api/chat/save 与 /api/chat/commit",
+   "repro": "powershell -File arena-desk\\scripts\\wake_desktop.ps1 -DisableOldDesk -Action status && python3 arena-desk/workbench.py --allow-commit",
+   "skill": "desk-wake-on-demand"
+  },
+  {
+   "id": "p8",
+   "ask": "看看哪些大文件可以安全删除，想释放台式机的一些空间（你自己去跑）",
+   "intent": "只读盘点 -> 真实余量 + 分级（安全删 / 可归档 / 别碰），绝不直接删",
+   "status": "已实跑（files survey a3aa + selfcheck 6db0）",
+   "evidence": "C: 236.7/475.7 GB、F: 1260.6/3726.0 GB、WSL 855.5 GB 空闲，都不紧张；C: state 里 23 个 MD 文件在 F: 已各有副本（29.9 MB）；Playwright 已损坏可重装",
+   "repro": "python3 tools/desk.py run files --timeout 600 --json '{\"action\":\"survey\"}'",
+   "skill": "disk-reclaim"
+  },
+  {
+   "id": "p9",
+   "ask": "能删的删掉，看看我这台电脑的大文件，找相关 GitHub 工具，哪些比较安全我准备删除",
+   "intent": "只读盘点最大的文件并分级，给出可信的开源工具，删除只在缓存白名单内执行",
+   "status": "已完成（disk_audit.ps1；实跑需在台式机本机）",
+   "evidence": "四级分类 SAFE/REGENERABLE/DUPLICATE/NO，白名单外的行只报告不删；czkawka 35.9k / windirstat 4.7k / bleachbit 7.7k 星数为 2026-12-08 实测",
+   "repro": "powershell -File arena-desk\\scripts\\disk_audit.ps1 -Apply -WhatIf",
+   "skill": "disk-reclaim"
+  },
+  {
+   "id": "p10",
+   "ask": "把 rustdesk 启动了，修复好网络问题，以及远程连接的网络问题，帮我安装 todesk，把 rustdesk 的桌面码和验证码给我",
+   "intent": "RustDesk 服务自启 + 防火墙只放内网与 tailnet + 装 ToDesk + 给出 ID 与新密码",
+   "status": "已完成（remote_setup.ps1 + REMOTE-ACCESS-zh.md）；密码按红线只重设不读取",
+   "evidence": "实测 session=user BNI, locked false, logonui false（远程出画面的前提已满足）；RustDesk 1.5.4 msi 25.2 MB 地址已核验；todesk.com 从沙箱不可达(000)，故只能本机装",
+   "repro": "powershell -File arena-desk\\scripts\\remote_setup.ps1 -Action fix",
+   "skill": "remote-access"
+  },
+  {
+   "id": "p11",
+   "ask": "还有我的rustdesk为什么网络未就绪，帮我解决这个问题，你为什么还在用之前的工作台，我要你自己写一个不一样的工作台，听不懂吗",
+   "intent": "① 定位 RustDesk「网络未就绪」的真因 ② 彻底换掉旧工作台，重写一个架构不同的",
+   "status": "已完成：新工作台 console/（侧边栏 + 命令面板 + JSON API，不复用 arena-desk 一行）；RustDesk 排障表在「远程排障」页",
+   "evidence": "旧工作台进程已 stop；console 10/10 测试过；端口 17900 默认（不再用 17865）",
+   "repro": "python3 console/run.py --host 0.0.0.0 --port 17900",
+   "skill": "remote-access"
+  },
+  {
+   "id": "p12",
+   "ask": "记录一下我对话的提示词，以及整理我硬盘的所有skills，方便我以后新对话直接通过skills进行复刻",
+   "intent": "提示词台账要全；技能要跨分支收齐，并且能落到硬盘给别的会话读",
+   "status": "已完成：台账 12 条；技能 11 份（跨 4 条分支自动扫描）",
+   "evidence": "skills 扫到 cgmd-hub / laptop-link / xiaohongshu-pdf（历史上只在别的分支）+ arena-desk 8 份；/api/bundle 一次全导出",
+   "repro": "curl -s 'http://127.0.0.1:17900/api/bundle?format=json' -o skills-bundle.json",
+   "skill": "index"
+  },
+  {
+   "id": "p13",
+   "ask": "包括总的壁纸尺寸规矩，4k超清，总预览图，上传硬盘，以及表情包尺寸规矩",
+   "intent": "尺寸规矩要能执行：4K 超清、总预览图、入库、表情包 1:1",
+   "status": "已完成（壁纸/表情包规格 + verify 已实现）",
+   "evidence": "wallpaper 3840×2160 / sticker 1080×1080 / 总预览 1920×1080；imagespec.py 的 verify 逐张验像素",
+   "repro": "python3 arena-desk/scripts/imagespec.py plan --src <素材> --kind wallpaper",
+   "skill": "wallpaper-4k-16x9"
+  },
+  {
+   "id": "p14",
+   "ask": "你没阅读完整的历史会话，肯定一个对话不止一个skills，还有些对话有些任务没有完成…自动发布小红书的skills对话是哪个，以及操作浏览器对话的skills是哪个",
+   "intent": "回答「哪个对话对应哪个 skill」；把散落各分支的技能收进一个可复刻的索引",
+   "status": "已完成：小红书=skills/xiaohongshu-pdf（6d1134b9，2026-11-01，PDF→分页图+去水印+文案，默认不自动发布）；浏览器=kind `browser`（cgmd-hub 的 install_browser.py，Playwright 159.0.8154.6，2026-12-08 两次回执，chromium 下载失败 code=1）",
+   "evidence": "git ls-tree/log 实测；回执 results/cgmd/browser/20261208-{155719,160315}/receipt.json",
+   "repro": "python3 console/run.py  →「技能库」页搜 browser",
+   "skill": "index"
+  },
+  {
+   "id": "p15",
+   "ask": "这个工作台的skills如何推送到硬盘供其他对话复刻呢，因为你这是私有仓库别的访问不了啊",
+   "intent": "绕开「私有仓库别处读不到」的限制，把技能落到硬盘与 Drive",
+   "status": "已完成：工作台「推送到硬盘」页给出 A 硬盘 / B Drive / C 新会话开场三行；/api/bundle 提供全文包",
+   "evidence": "bundle schema arena.skills.bundle.v1，含每份 SKILL.md 的原文与出处 commit",
+   "repro": "curl -s 'http://127.0.0.1:17900/api/bundle' | jq '.skills[].name'",
+   "skill": "index"
+  },
+  {
+   "id": "p16",
+   "ask": "刚刚又突然v2不稳定了，你修改了网络吗。不能让我的科学上网不稳定啊",
+   "intent": "确认有没有动过代理/网络配置；给出自证与排障",
+   "status": "已完成：没有动。只加了 ArenaRemote-* 入站防火墙规则（限内网+tailnet）与 RustDesk 启动方式；未碰 Winsock/路由/DNS/系统代理/TUN",
+   "evidence": "git grep winsock|route add|Set-DnsClient|ProxyEnable 在 arena-desk/scripts/*.ps1 全空；只命中 New-NetFirewallRule",
+   "repro": "git grep -nE 'winsock|route add|Set-DnsClient|ProxyEnable' -- arena-desk/scripts",
+   "skill": "remote-access"
+  }
+ ],
+ "note": "'ask' 一律是用户原话（可能保留错别字），不要润色成通顺句子。"
 }

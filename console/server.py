@@ -1,0 +1,148 @@
+"""Arena Console HTTP 层：只有 JSON API + 两个静态页，没有服务端模板。"""
+from __future__ import annotations
+import argparse, json, mimetypes, os, socket, sys, threading, urllib.parse
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+
+from . import data
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ASSETS = os.path.join(HERE, "assets")
+PROMPTS = os.path.join(HERE, "prompts")
+
+
+def _json(handler, obj, code=200):
+    body = json.dumps(obj, ensure_ascii=False).encode("utf-8")
+    handler.send_response(code)
+    handler.send_header("Content-Type", "application/json; charset=utf-8")
+    handler.send_header("Content-Length", str(len(body)))
+    handler.send_header("Cache-Control", "no-store")
+    handler.end_headers()
+    handler.wfile.write(body)
+
+
+def _file(handler, path):
+    if not os.path.isfile(path):
+        _json(handler, {"error": "not found"}, 404)
+        return
+    ctype = mimetypes.guess_type(path)[0] or "application/octet-stream"
+    with open(path, "rb") as fh:
+        body = fh.read()
+    handler.send_response(200)
+    handler.send_header("Content-Type", ctype + ("; charset=utf-8" if ctype.startswith("text/") else ""))
+    handler.send_header("Content-Length", str(len(body)))
+    handler.send_header("Cache-Control", "no-store")
+    handler.end_headers()
+    handler.wfile.write(body)
+
+
+def _text(handler, obj, ctype="text/plain; charset=utf-8", code=200):
+    body = obj.encode("utf-8") if isinstance(obj, str) else obj
+    handler.send_response(code)
+    handler.send_header("Content-Type", ctype)
+    handler.send_header("Content-Length", str(len(body)))
+    handler.send_header("Cache-Control", "no-store")
+    handler.end_headers()
+    handler.wfile.write(body)
+
+
+class Handler(BaseHTTPRequestHandler):
+    server_version = "ArenaConsole/2.0"
+
+    def log_message(self, fmt, *args):  # 安静一点
+        sys.stderr.write("console %s - %s\n" % (self.address_string(), fmt % args))
+
+    # ------------------------------------------------------------------
+    def do_GET(self):
+        parsed = urllib.parse.urlparse(self.path)
+        path, query = parsed.path, urllib.parse.parse_qs(parsed.query)
+
+        if path == "/api/overview":
+            return _json(self, data.overview())
+        if path == "/api/sessions":
+            conv = data.conversations()
+            return _json(self, {"sessions": conv.get("sessions", []),
+                                "summary": conv.get("summary", {})})
+        if path == "/api/prompts":
+            return _json(self, data.prompts())
+        if path == "/api/skills":
+            skills = data.collect_skills()
+            light = [{k: v for k, v in s.items() if k != "body"} for s in skills]
+            return _json(self, {"skills": light})
+        if path == "/api/skill":
+            name = (query.get("name") or [""])[0]
+            for s in data.collect_skills():
+                if s["name"] == name:
+                    return _json(self, s)
+            return _json(self, {"error": "no such skill", "name": name}, 404)
+        if path == "/api/open":
+            return _json(self, {"items": data.open_questions()})
+        if path == "/api/bundle":
+            # 一键导出全部 skills + 提示词台账，供硬盘/Drive 复刻
+            skills = data.collect_skills()
+            name = (query.get("name") or [""])[0]
+            fmt = (query.get("format") or ["md"])[0]
+            if fmt == "json" or not name:
+                return _json(self, {
+                    "schema": "arena.skills.bundle.v1",
+                    "generated_at": data.overview()["generated_at"],
+                    "prompts": data.prompts().get("items", []),
+                    "skills": skills,
+                })
+            for s in skills:
+                if s["name"] == name:
+                    return _text(self, s["body"], "text/markdown; charset=utf-8")
+            return _json(self, {"error": "no such skill"}, 404)
+        if path == "/api/health":
+            return _json(self, {"ok": True, "port": self.server.server_address[1],
+                                "lan": lan_ip()})
+
+        # static
+        if path in ("/", "/index.html"):
+            return _file(self, os.path.join(ASSETS, "index.html"))
+        if path.startswith("/assets/"):
+            safe = os.path.normpath(path.lstrip("/")).replace("\\", "/")
+            target = os.path.join(HERE, safe)
+            if not target.startswith(ASSETS):
+                return _json(self, {"error": "bad path"}, 400)
+            return _file(self, target)
+        return _json(self, {"error": "not found", "path": path}, 404)
+
+
+class Server(ThreadingHTTPServer):
+    daemon_threads = True
+    allow_reuse_address = True
+
+
+def lan_ip():
+    try:
+        s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+        s.connect(("8.8.8.8", 80))
+        ip = s.getsockname()[0]
+        s.close()
+        return ip
+    except OSError:
+        return "127.0.0.1"
+
+
+def serve(host="127.0.0.1", port=17900):
+    httpd = Server((host, port), Handler)
+    ip = lan_ip()
+    print("Arena Console 2.0 -> http://%s:%d   (LAN: http://%s:%d)" % (host, port, ip, port), flush=True)
+    try:
+        httpd.serve_forever()
+    except KeyboardInterrupt:
+        pass
+    finally:
+        httpd.server_close()
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description="Arena Console 2.0")
+    ap.add_argument("--host", default="127.0.0.1")
+    ap.add_argument("--port", type=int, default=17900)
+    a = ap.parse_args(argv)
+    serve(a.host, a.port)
+
+
+if __name__ == "__main__":
+    main()

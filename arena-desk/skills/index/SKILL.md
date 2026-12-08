@@ -11,7 +11,10 @@ description: 首页：Arena 工作台与 skills 库的使用说明。新对话�
 ## 0. 十秒钟上手
 
 ```bash
-# 工作台（本机，read-only）
+# 工作台 v2（新，端口 17900，技能跨分支收齐 + 一键导出）
+python3 console/run.py
+
+# 旧工作台仍保留，但不再默认开
 python3 arena-desk/workbench.py --open
 
 # 想让它真的能派单
@@ -33,7 +36,10 @@ python3 arena-desk/scripts/build_ledger.py
 | `wallpaper-4k-16x9` | 出一批 4K 桌面壁纸（3840×2160）+ 总预览图 + 上传 | `scripts/imagespec.py --kind wallpaper` |
 | `sticker-square` | 出一批 1:1 表情包（1080×1080）+ 总预览图 | `scripts/imagespec.py --kind sticker` |
 | `disk-reclaim` | 台式机盘满，要一份「能删 / 先归档 / 别碰」的清单 | `scripts/disk_audit.ps1` |
-| `remote-access` | 远程连不上、RustDesk 起不来、要 ID/新密码、装 ToDesk | `scripts/remote_setup.ps1` |
+| `remote-access` | 远程连不上、RustDesk 网络未就绪、要 ID/新密码、装 ToDesk | `scripts/remote_setup.ps1` |
+| `xiaohongshu-pdf` | PDF → 小红书分页图 + 去水印 + 文案（**默认不自动发布**） | `skills/xiaohongshu-pdf/`（在 `arena/6d1134b9`） |
+| `browser`（不是 skill，是 kind） | 装可驱动的浏览器给抖音/小红书用 | `desk.py run browser`，脚本 `skills/cgmd-hub/scripts/install_browser.py` |
+| `laptop-link` | 换机器/新笔记本要打进信箱环路 | `skills/laptop-link/SKILL.md`（在 `arena/4dd6f102`） |
 
 ## 2. 恒定事实（别再去探测）
 
