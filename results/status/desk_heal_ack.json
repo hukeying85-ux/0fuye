@@ -1,0 +1,50 @@
+{
+    "schema":  "cgmd.desk.healack.v1",
+    "id":  "heal-20261205T092413",
+    "request_schema":  "cgmd.desk.heal.v1",
+    "healed_at":  "2026-12-07T09:05:57+08:00",
+    "host":  "DESKTOP-IEUDGS5",
+    "branch":  "arena/4dd6f102-0fuye",
+    "head":  "a6dbad2e",
+    "status":  "partial",
+    "summary":  "6 check(s), 0 repaired, 1 still broken",
+    "trigger":  "heal-request",
+    "checks":  [
+                   {
+                       "name":  "poll-task",
+                       "status":  "ok",
+                       "detail":  "Ready, last run 0.3 min ago (result 0)",
+                       "seconds":  1.67
+                   },
+                   {
+                       "name":  "watchdog-task",
+                       "status":  "ok",
+                       "detail":  "present, state Ready",
+                       "seconds":  0.81
+                   },
+                   {
+                       "name":  "poll-lock",
+                       "status":  "ok",
+                       "detail":  "holder pid 3672 alive=True, age 0.3 min",
+                       "seconds":  0.07
+                   },
+                   {
+                       "name":  "mailbox",
+                       "status":  "ok",
+                       "detail":  "worker state ran, queued 0",
+                       "seconds":  0
+                   },
+                   {
+                       "name":  "power",
+                       "status":  "ok",
+                       "detail":  "checked 36 min ago, AC sleep stays off",
+                       "seconds":  0.05
+                   },
+                   {
+                       "name":  "panel",
+                       "status":  "broken",
+                       "detail":  "127.0.0.1:18765 still closed | arena-desk-panel started; launch_panel.ps1 run",
+                       "seconds":  94.08
+                   }
+               ]
+}

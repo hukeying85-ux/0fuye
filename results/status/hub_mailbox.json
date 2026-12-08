@@ -1,6 +1,6 @@
 {
     "schema":  "cgmd.mailbox.worker.v1",
-    "generated_at":  "2026-12-05T08:13:23+08:00",
+    "generated_at":  "2026-12-08T15:46:35+08:00",
     "host":  "DESKTOP-IEUDGS5",
     "ref":  "hub/mailbox",
     "state":  "ran",
@@ -166,76 +166,90 @@
                      "20261130T092420-951b":  1,
                      "20261201T015748-02ce":  1,
                      "20261201T015824-c776":  1,
-                     "selftest-20261203T132355":  1
+                     "selftest-20261203T132355":  1,
+                     "20261208T064014-7e37":  1,
+                     "20261208T064308-fa56":  1,
+                     "20261208T064455-16a7":  1,
+                     "20261208T064652-c742":  1,
+                     "20261208T064949-8a94":  1,
+                     "20261208T065159-6297":  1,
+                     "20261208T065348-9441":  1,
+                     "20261208T065542-765c":  1
                  },
     "log_tail":  [
-                     "2026-12-05 03:05:54 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-05 03:07:54 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-05 03:09:54 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-05 03:11:54 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-05 03:13:55 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-05 03:15:55 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-05 03:17:55 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-05 03:19:55 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-05 03:21:55 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-05 03:23:55 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-05 03:25:55 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-05 03:27:55 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-05 03:29:54 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-05 03:31:55 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-05 03:33:55 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-05 03:35:55 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-05 03:37:55 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-05 03:39:55 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-05 03:41:55 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-05 03:43:56 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-05 03:45:55 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-05 03:47:55 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-05 03:49:55 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-05 03:51:55 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-05 03:53:55 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-05 03:55:55 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-05 03:57:55 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-05 03:59:55 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-05 04:01:55 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-05 04:03:55 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-05 04:05:54 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-05 04:07:54 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-05 04:09:54 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-05 04:11:54 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-05 04:13:54 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-05 04:15:54 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-05 04:17:54 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-05 04:19:54 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-05 04:21:54 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-05 04:23:54 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-05 04:25:54 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-05 04:27:55 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-05 04:29:54 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-05 04:31:55 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-05 04:33:54 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-05 04:35:54 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-05 04:37:54 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-05 04:39:54 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-05 04:41:54 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-05 04:43:54 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-05 04:45:54 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-05 04:47:54 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-05 04:49:54 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-05 08:00:47 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-05 08:05:28 [INFO] job kind=comic",
-                     "2026-12-05 08:05:42 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261204T231726-5fd2 (comic) -\u003e ok: comic auto -\u003e ok: models-survey exit 0; comic-deploy exit 0; models-install exit 0; models-verify exit 0",
-                     "2026-12-05 08:07:14 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-05 08:11:55 [INFO] job kind=deskfix",
-                     "2026-12-05 08:13:03 [WARN] panel did not come back on 18765 within 30 s",
-                     "2026-12-05 08:13:12 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261204T232435-7388 (deskfix) -\u003e fail: panel DOWN | boot task trigger 1 | launched False | branch arena/7a7d9004-0fuye"
+                     "hint: \u0027git pull\u0027 before pushing again.",
+                     "hint: See the \u0027Note about fast-forwards\u0027 in \u0027git push --help\u0027 for details.",
+                     "2026-12-08 14:57:30 [INFO] mailbox: 1 queued, running at most 1",
+                     "2026-12-08 14:57:30 [INFO] job kind=pipeline",
+                     "2026-12-08 14:57:37 [INFO] job 20261208T065542-765c (pipeline) -\u003e unsupported: python 3.12.10 is missing: vermouth, insane (rerun with install=true)",
+                     "2026-12-08 14:58:16 [INFO] job kind=pipeline",
+                     "2026-12-08 14:58:24 [INFO] peer hukeying85-ux/JevHarness [hub/mailbox] job 20261208T065635-8600 (pipeline) -\u003e unsupported: python 3.12.10 is missing: vermouth, insane (rerun with install=true)",
+                     "2026-12-08 14:59:15 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-08 15:00:04 [INFO] job kind=files",
+                     "2026-12-08 15:00:09 [INFO] peer hukeying85-ux/JevHarness [hub/mailbox] job 20261208T065936-9c41 (files) -\u003e ok: survey: 23 source file(s), 31302199 bytes; F ready True; target conflicts 0",
+                     "2026-12-08 15:01:16 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-08 15:01:47 [INFO] job kind=douyin",
+                     "2026-12-08 15:01:53 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261208T070117-af29 (douyin) -\u003e fail: douyin -\u003e fail: 0 张原片 -\u003e C:\\cgmd\\0fuye\\results\\cgmd\\douyin\\20261208-150147",
+                     "2026-12-08 15:01:57 [INFO] job kind=gmx",
+                     "2026-12-08 15:01:57 [INFO] peer hukeying85-ux/JevHarness [hub/mailbox] job 20261208T070046-e3a4 (gmx) -\u003e fail: gmx check -s cgmd_100ns_prod.tpr exit 1: CGMD_EXIT_CODE=1 ",
+                     "2026-12-08 15:03:26 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-08 15:05:28 [INFO] job kind=douyin",
+                     "2026-12-08 15:05:32 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261208T070338-6622 (douyin) -\u003e fail: douyin -\u003e fail: 0 张原片 -\u003e C:\\cgmd\\0fuye\\results\\cgmd\\douyin\\20261208-150528",
+                     "2026-12-08 15:06:16 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-08 15:06:21 [INFO] job kind=gmx",
+                     "2026-12-08 15:06:22 [INFO] peer hukeying85-ux/JevHarness [hub/mailbox] job 20261208T070238-3695 (gmx) -\u003e fail: gmx mdrun -s cgmd_100ns_prod.tpr -nsteps 100 -deffnm deskprobe -ntmpi 1 -ntomp 12 -nb gpu -pme gpu -bonded gpu exit 1: CGMD_EXIT_CODE=1 ",
+                     "2026-12-08 15:09:34 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-08 15:09:37 [INFO] job kind=gmx",
+                     "2026-12-08 15:09:44 [INFO] peer hukeying85-ux/JevHarness [hub/mailbox] job 20261208T070731-afd8 (gmx) -\u003e ok: gmx mdrun -s cgmd_100ns_prod.tpr -nsteps 10000 -deffnm deskprobe -ntmpi 1 -ntomp 12 -nb gpu exit 0: CGMD_EXIT_CODE=0 ",
+                     "2026-12-08 15:10:27 [INFO] job kind=douyin",
+                     "2026-12-08 15:10:32 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261208T070923-7593 (douyin) -\u003e fail: douyin -\u003e fail: 0 张原片 -\u003e C:\\cgmd\\0fuye\\results\\cgmd\\douyin\\20261208-151027",
+                     "2026-12-08 15:11:15 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-08 15:11:19 [INFO] job kind=gmx",
+                     "2026-12-08 15:11:20 [INFO] peer hukeying85-ux/JevHarness [hub/mailbox] job 20261208T071117-1481 (gmx) -\u003e ok: gmx --version exit 0: CGMD_EXIT_CODE=0 ",
+                     "2026-12-08 15:14:17 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-08 15:14:22 [INFO] job kind=cgmd",
+                     "2026-12-08 15:14:22 [INFO] peer hukeying85-ux/JevHarness [hub/mailbox] job 20261208T071224-535f (cgmd) -\u003e unsupported: unknown kind: cgmd",
+                     "2026-12-08 15:15:25 [INFO] job kind=douyin",
+                     "2026-12-08 15:15:40 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261208T071327-5090 (douyin) -\u003e fail: douyin -\u003e fail: 0 张原片 -\u003e C:\\cgmd\\0fuye\\results\\cgmd\\douyin\\20261208-151525",
+                     "2026-12-08 15:16:28 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-08 15:16:31 [INFO] job kind=selfcheck",
+                     "2026-12-08 15:17:03 [INFO] peer hukeying85-ux/JevHarness [hub/mailbox] job 20261208T071550-445b (selfcheck) -\u003e fail: selfcheck: 15 pass / 3 warn / 0 fail",
+                     "2026-12-08 15:18:16 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-08 15:21:33 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-08 15:21:42 [INFO] job kind=cgmd",
+                     "2026-12-08 15:21:42 [INFO] peer hukeying85-ux/JevHarness [hub/mailbox] job 20261208T071821-1c9e (cgmd) -\u003e unsupported: unknown kind: cgmd",
+                     "2026-12-08 15:22:51 [INFO] job kind=douyin",
+                     "2026-12-08 15:23:29 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261208T072014-6728 (douyin) -\u003e ok: douyin -\u003e ok: 3 张原片 -\u003e C:\\cgmd\\0fuye\\results\\cgmd\\douyin\\20261208-152251",
+                     "2026-12-08 15:24:15 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-08 15:24:19 [INFO] job kind=selfcheck",
+                     "2026-12-08 15:24:50 [INFO] peer hukeying85-ux/JevHarness [hub/mailbox] job 20261208T072349-5ada (selfcheck) -\u003e fail: selfcheck: 15 pass / 3 warn / 0 fail",
+                     "2026-12-08 15:27:33 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-08 15:29:17 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-08 15:31:17 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-08 15:33:29 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-08 15:34:31 [INFO] job kind=douyin",
+                     "2026-12-08 15:37:43 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261208T073318-71ba (douyin) -\u003e ok: douyin -\u003e ok: 3 张原片 -\u003e C:\\cgmd\\0fuye\\results\\cgmd\\douyin\\20261208-153431",
+                     "2026-12-08 15:38:26 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-08 15:40:20 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-08 15:42:16 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-08 15:43:03 [INFO] job kind=comfy",
+                     "2026-12-08 15:43:03 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261208T074221-be7d (comfy) -\u003e unsupported: comfy: unknown action \"browser\" (auto|survey|install|start|restart|image|wallpaper|embed|video4k|scene|ipadapter)",
+                     "2026-12-08 15:45:27 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-08 15:46:26 [INFO] job kind=comfy",
+                     "2026-12-08 15:46:30 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261208T074459-5f9d (comfy) -\u003e fail: comfy browser -\u003e fail: browser: ModuleNotFoundError: No module named \u0027playwright\u0027"
                  ],
     "call_tail":  [
 
                   ],
     "peer_repos":  [
                        "hukeying85-ux/JevHarness",
-                       "hukeying85-ux/0fuye#arena/7ed6241a-0fuye"
+                       "hukeying85-ux/0fuye#arena/7ed6241a-0fuye",
+                       "hukeying85-ux/leanrea",
+                       "hukeying85-ux/EAgentX",
+                       "hukeying85-ux/FDE-the-Guidance-Book-of-Forward-Deployed-Engineer",
+                       "hukeying85-ux/skills",
+                       "hukeying85-ux/mu",
+                       "hukeying85-ux/AgentArena"
                    ],
     "peers":  [
                   {
@@ -244,21 +258,105 @@
                       "ran":  0,
                       "note":  "6 branch(es) scanned",
                       "refs":  [
-                                   "hub/mailbox",
                                    "arena/03860148-jevharness",
                                    "arena/80c9d20f-jevharness",
                                    "arena/a68e89ca-jevharness",
                                    "arena/dbb45ab5-jevharness",
-                                   "arena/f5038599-jevharness"
+                                   "arena/f5038599-jevharness",
+                                   "hub/mailbox"
+                               ]
+                  },
+                  {
+                      "peer":  "hukeying85-ux/EAgentX",
+                      "status":  "empty",
+                      "ran":  0,
+                      "note":  "3 branch(es) scanned",
+                      "refs":  [
+                                   "arena/0808b701-eagentx",
+                                   "arena/94e0e2ce-eagentx",
+                                   "arena/d9e40fd0-eagentx"
+                               ]
+                  },
+                  {
+                      "peer":  "hukeying85-ux/leanrea",
+                      "status":  "empty",
+                      "ran":  0,
+                      "note":  "26 branch(es) scanned",
+                      "refs":  [
+                                   "arena/05f05bf8-leanrea",
+                                   "arena/065d5f74-leanrea",
+                                   "arena/06f0f224-leanrea",
+                                   "arena/090752b9-leanrea",
+                                   "arena/0e18f542-leanrea",
+                                   "arena/13373733-leanrea",
+                                   "arena/241ceae6-leanrea",
+                                   "arena/26659d1a-leanrea",
+                                   "arena/2dccf77c-leanrea",
+                                   "arena/3ebcddc4-leanrea",
+                                   "arena/4ecb70f1-leanrea",
+                                   "arena/521d9762-leanrea",
+                                   "arena/63459e2c-leanrea",
+                                   "arena/6467c7b2-leanrea",
+                                   "arena/7779dfa9-leanrea",
+                                   "arena/7d4f5f8e-leanrea",
+                                   "arena/97fb271a-leanrea",
+                                   "arena/a19fa7ea-leanrea",
+                                   "arena/a323fe7e-leanrea",
+                                   "arena/a436c0d4-leanrea",
+                                   "arena/ab98b92a-leanrea",
+                                   "arena/b52f9716-leanrea",
+                                   "arena/b5b0a1ef-leanrea",
+                                   "arena/b6ff0b95-leanrea",
+                                   "arena/de28dcec-leanrea",
+                                   "arena/ed6c462d-leanrea"
+                               ]
+                  },
+                  {
+                      "peer":  "hukeying85-ux/skills",
+                      "status":  "empty",
+                      "ran":  0,
+                      "note":  "2 branch(es) scanned",
+                      "refs":  [
+                                   "arena/8aa53e4c-skills",
+                                   "arena/d0c000c7-skills"
+                               ]
+                  },
+                  {
+                      "peer":  "hukeying85-ux/FDE-the-Guidance-Book-of-Forward-Deployed-Engineer",
+                      "status":  "empty",
+                      "ran":  0,
+                      "note":  "1 branch(es) scanned",
+                      "refs":  [
+                                   "arena/e6ffa903-fde-the-guidance-book-of-forwa"
+                               ]
+                  },
+                  {
+                      "peer":  "hukeying85-ux/AgentArena",
+                      "status":  "empty",
+                      "ran":  0,
+                      "note":  "4 branch(es) scanned",
+                      "refs":  [
+                                   "arena/01a090f5-agentarena",
+                                   "arena/01a09141-agentarena",
+                                   "arena/01a094c1-agentarena",
+                                   "arena/amp-prediction"
+                               ]
+                  },
+                  {
+                      "peer":  "hukeying85-ux/mu",
+                      "status":  "empty",
+                      "ran":  0,
+                      "note":  "1 branch(es) scanned",
+                      "refs":  [
+                                   "arena/ff671749-mu"
                                ]
                   },
                   {
                       "peer":  "hukeying85-ux/0fuye#arena/7ed6241a-0fuye",
                       "status":  "ran",
                       "ran":  1,
-                      "note":  "14 branch(es) scanned",
+                      "note":  "16 branch(es) scanned",
                       "refs":  [
-                                   "arena/7ed6241a-0fuye",
                                    "arena/32cd826e-0fuye",
                                    "arena/3a8e0140-0fuye",
                                    "arena/41f575b6-0fuye",
@@ -266,9 +364,12 @@
                                    "arena/4dd6f102-0fuye",
                                    "arena/4dd6f102-0fuye-jobs",
                                    "arena/5308c7fc-0fuye",
+                                   "arena/696fc06f-0fuye",
+                                   "arena/696fc06f-0fuye-jobs",
                                    "arena/6d1134b9-0fuye",
                                    "arena/7a7d9004-0fuye",
                                    "arena/7a7d9004-0fuye-jobs",
+                                   "arena/7ed6241a-0fuye",
                                    "arena/88ba3795-0fuye",
                                    "arena/e0596827-0fuye",
                                    "arena/e45a6b66-0fuye"
@@ -277,152 +378,152 @@
               ],
     "processed":  [
                       {
-                          "id":  "20261204T232435-7388",
-                          "kind":  "deskfix",
+                          "id":  "20261208T074459-5f9d",
+                          "kind":  "comfy",
                           "status":  "fail",
-                          "summary":  "panel DOWN | boot task trigger 1 | launched False | branch arena/7a7d9004-0fuye"
+                          "summary":  "comfy browser -\u003e fail: browser: ModuleNotFoundError: No module named \u0027playwright\u0027"
                       }
                   ],
     "recent":  [
                    {
-                       "id":  "20261204T232435-7388",
-                       "kind":  "deskfix",
+                       "id":  "20261208T074459-5f9d",
+                       "kind":  "comfy",
                        "status":  "fail",
-                       "summary":  "panel DOWN | boot task trigger 1 | launched False | branch arena/7a7d9004-0fuye",
-                       "finished_at":  "2026-12-05T08:13:12+08:00"
+                       "summary":  "comfy browser -\u003e fail: browser: ModuleNotFoundError: No module named \u0027playwright\u0027",
+                       "finished_at":  "2026-12-08T15:46:30+08:00"
                    },
                    {
-                       "id":  "20261204T231726-5fd2",
-                       "kind":  "comic",
+                       "id":  "20261208T074221-be7d",
+                       "kind":  "comfy",
+                       "status":  "unsupported",
+                       "summary":  "comfy: unknown action \"browser\" (auto|survey|install|start|restart|image|wallpaper|embed|video4k|scene|ipadapter)",
+                       "finished_at":  "2026-12-08T15:43:03+08:00"
+                   },
+                   {
+                       "id":  "20261208T073318-71ba",
+                       "kind":  "douyin",
                        "status":  "ok",
-                       "summary":  "comic auto -\u003e ok: models-survey exit 0; comic-deploy exit 0; models-install exit 0; models-verify exit 0",
-                       "finished_at":  "2026-12-05T08:05:42+08:00"
+                       "summary":  "douyin -\u003e ok: 3 张原片 -\u003e C:\\cgmd\\0fuye\\results\\cgmd\\douyin\\20261208-153431",
+                       "finished_at":  "2026-12-08T15:37:43+08:00"
                    },
                    {
-                       "id":  "20261204T160009-8efa",
-                       "kind":  "deskfix",
+                       "id":  "20261208T072349-5ada",
+                       "kind":  "selfcheck",
                        "status":  "fail",
-                       "summary":  "panel DOWN | boot task trigger 1 | launched False | branch arena/7a7d9004-0fuye",
-                       "finished_at":  "2026-12-05T00:03:07+08:00"
+                       "summary":  "selfcheck: 15 pass / 3 warn / 0 fail",
+                       "finished_at":  "2026-12-08T15:24:50+08:00"
                    },
                    {
-                       "id":  "20261204T155834-2fae",
-                       "kind":  "comic",
+                       "id":  "20261208T071821-1c9e",
+                       "kind":  "cgmd",
+                       "status":  "unsupported",
+                       "summary":  "unknown kind: cgmd",
+                       "finished_at":  "2026-12-08T15:21:42+08:00"
+                   },
+                   {
+                       "id":  "20261208T072014-6728",
+                       "kind":  "douyin",
                        "status":  "ok",
-                       "summary":  "comic auto -\u003e ok: models-survey exit 0; comic-deploy exit 0; models-install exit 0; models-verify exit 0",
-                       "finished_at":  "2026-12-04T23:59:54+08:00"
+                       "summary":  "douyin -\u003e ok: 3 张原片 -\u003e C:\\cgmd\\0fuye\\results\\cgmd\\douyin\\20261208-152251",
+                       "finished_at":  "2026-12-08T15:23:29+08:00"
                    },
                    {
-                       "id":  "20261204T070816-57ad",
-                       "kind":  "deskfix",
+                       "id":  "20261208T071550-445b",
+                       "kind":  "selfcheck",
                        "status":  "fail",
-                       "summary":  "panel DOWN | boot task trigger 1 | launched False | branch arena/7a7d9004-0fuye",
-                       "finished_at":  "2026-12-04T15:11:23+08:00"
+                       "summary":  "selfcheck: 15 pass / 3 warn / 0 fail",
+                       "finished_at":  "2026-12-08T15:17:02+08:00"
                    },
                    {
-                       "id":  "20261204T070712-31b8",
-                       "kind":  "comic",
-                       "status":  "ok",
-                       "summary":  "comic auto -\u003e ok: models-survey exit 0; comic-deploy exit 0; models-install exit 0; models-verify exit 0",
-                       "finished_at":  "2026-12-04T15:08:06+08:00"
+                       "id":  "20261208T071224-535f",
+                       "kind":  "cgmd",
+                       "status":  "unsupported",
+                       "summary":  "unknown kind: cgmd",
+                       "finished_at":  "2026-12-08T15:14:22+08:00"
                    },
                    {
-                       "id":  "20261204T023814-ffc3",
-                       "kind":  "comfy",
-                       "status":  "ok",
-                       "summary":  "comfy embed -\u003e ok: embed: scene-01-seed5001.png, 0..989239 of 989239 bytes",
-                       "finished_at":  "2026-12-04T10:39:58+08:00"
-                   },
-                   {
-                       "id":  "20261204T023534-1a28",
-                       "kind":  "comfy",
-                       "status":  "ok",
-                       "summary":  "comfy scene -\u003e ok: scene: 1 wallpapers at 3840x2160 (sd_xl_base_1.0.safetensors + 4x-UltraSharp.pth)",
-                       "finished_at":  "2026-12-04T10:37:59+08:00"
-                   },
-                   {
-                       "id":  "20261204T022233-318c",
-                       "kind":  "deskfix",
+                       "id":  "20261208T071327-5090",
+                       "kind":  "douyin",
                        "status":  "fail",
-                       "summary":  "panel DOWN | boot task trigger 1 | launched False | branch arena/7a7d9004-0fuye",
-                       "finished_at":  "2026-12-04T10:29:18+08:00"
+                       "summary":  "douyin -\u003e fail: 0 张原片 -\u003e C:\\cgmd\\0fuye\\results\\cgmd\\douyin\\20261208-151525",
+                       "finished_at":  "2026-12-08T15:15:40+08:00"
                    },
                    {
-                       "id":  "20261204T022215-22b4",
-                       "kind":  "comfy",
+                       "id":  "20261208T071117-1481",
+                       "kind":  "gmx",
                        "status":  "ok",
-                       "summary":  "comfy embed -\u003e ok: embed: scene-01-seed5201.png, 0..1041778 of 1041778 bytes",
-                       "finished_at":  "2026-12-04T10:26:01+08:00"
+                       "summary":  "gmx --version exit 0: CGMD_EXIT_CODE=0 ",
+                       "finished_at":  "2026-12-08T15:11:20+08:00"
                    },
                    {
-                       "id":  "20261204T022156-1a06",
-                       "kind":  "comfy",
+                       "id":  "20261208T070731-afd8",
+                       "kind":  "gmx",
                        "status":  "ok",
-                       "summary":  "comfy embed -\u003e ok: embed: scene-01-seed5101.png, 0..1155320 of 1155320 bytes",
-                       "finished_at":  "2026-12-04T10:24:00+08:00"
+                       "summary":  "gmx mdrun -s cgmd_100ns_prod.tpr -nsteps 10000 -deffnm deskprobe -ntmpi 1 -ntomp 12 -nb gpu exit 0: CGMD_EXIT_CODE=0 ",
+                       "finished_at":  "2026-12-08T15:09:44+08:00"
                    },
                    {
-                       "id":  "20261204T022138-a57f",
-                       "kind":  "comfy",
-                       "status":  "ok",
-                       "summary":  "comfy embed -\u003e ok: embed: scene-01-seed5001.png, 0..883952 of 883952 bytes",
-                       "finished_at":  "2026-12-04T10:22:04+08:00"
+                       "id":  "20261208T070923-7593",
+                       "kind":  "douyin",
+                       "status":  "fail",
+                       "summary":  "douyin -\u003e fail: 0 张原片 -\u003e C:\\cgmd\\0fuye\\results\\cgmd\\douyin\\20261208-151027",
+                       "finished_at":  "2026-12-08T15:10:32+08:00"
                    },
                    {
-                       "id":  "20261204T021611-5bf9",
-                       "kind":  "comfy",
-                       "status":  "ok",
-                       "summary":  "comfy embed -\u003e ok: embed: scene-01-seed5201.png, 0..783393 of 783393 bytes",
-                       "finished_at":  "2026-12-04T10:18:00+08:00"
+                       "id":  "20261208T070238-3695",
+                       "kind":  "gmx",
+                       "status":  "fail",
+                       "summary":  "gmx mdrun -s cgmd_100ns_prod.tpr -nsteps 100 -deffnm deskprobe -ntmpi 1 -ntomp 12 -nb gpu -pme gpu -bonded gpu exit 1: CGMD_EXIT_CODE=1 ",
+                       "finished_at":  "2026-12-08T15:06:22+08:00"
                    },
                    {
-                       "id":  "20261204T021031-6836",
-                       "kind":  "comfy",
-                       "status":  "ok",
-                       "summary":  "comfy embed -\u003e ok: embed: scene-01-seed5101.png, 0..847717 of 847717 bytes",
-                       "finished_at":  "2026-12-04T10:16:02+08:00"
+                       "id":  "20261208T070338-6622",
+                       "kind":  "douyin",
+                       "status":  "fail",
+                       "summary":  "douyin -\u003e fail: 0 张原片 -\u003e C:\\cgmd\\0fuye\\results\\cgmd\\douyin\\20261208-150528",
+                       "finished_at":  "2026-12-08T15:05:32+08:00"
                    },
                    {
-                       "id":  "20261204T021013-f1ad",
-                       "kind":  "comfy",
-                       "status":  "ok",
-                       "summary":  "comfy embed -\u003e ok: embed: scene-01-seed5001.png, 0..660132 of 660132 bytes",
-                       "finished_at":  "2026-12-04T10:14:02+08:00"
+                       "id":  "20261208T070117-af29",
+                       "kind":  "douyin",
+                       "status":  "fail",
+                       "summary":  "douyin -\u003e fail: 0 张原片 -\u003e C:\\cgmd\\0fuye\\results\\cgmd\\douyin\\20261208-150147",
+                       "finished_at":  "2026-12-08T15:01:53+08:00"
                    },
                    {
-                       "id":  "20261204T020409-40b5",
-                       "kind":  "comfy",
-                       "status":  "ok",
-                       "summary":  "comfy scene -\u003e ok: scene: 1 wallpapers at 3840x2160 (sd_xl_base_1.0.safetensors + 4x-UltraSharp.pth)",
-                       "finished_at":  "2026-12-04T10:11:55+08:00"
+                       "id":  "20261208T070046-e3a4",
+                       "kind":  "gmx",
+                       "status":  "fail",
+                       "summary":  "gmx check -s cgmd_100ns_prod.tpr exit 1: CGMD_EXIT_CODE=1 ",
+                       "finished_at":  "2026-12-08T15:01:57+08:00"
                    },
                    {
-                       "id":  "20261204T020351-5ea0",
-                       "kind":  "comfy",
+                       "id":  "20261208T065936-9c41",
+                       "kind":  "files",
                        "status":  "ok",
-                       "summary":  "comfy scene -\u003e ok: scene: 1 wallpapers at 3840x2160 (sd_xl_base_1.0.safetensors + 4x-UltraSharp.pth)",
-                       "finished_at":  "2026-12-04T10:08:52+08:00"
+                       "summary":  "survey: 23 source file(s), 31302199 bytes; F ready True; target conflicts 0",
+                       "finished_at":  "2026-12-08T15:00:09+08:00"
                    },
                    {
-                       "id":  "20261204T020333-075f",
-                       "kind":  "comfy",
-                       "status":  "ok",
-                       "summary":  "comfy scene -\u003e ok: scene: 1 wallpapers at 3840x2160 (sd_xl_base_1.0.safetensors + 4x-UltraSharp.pth)",
-                       "finished_at":  "2026-12-04T10:05:52+08:00"
+                       "id":  "20261208T065542-765c",
+                       "kind":  "pipeline",
+                       "status":  "unsupported",
+                       "summary":  "python 3.12.10 is missing: vermouth, insane (rerun with install=true)",
+                       "finished_at":  "2026-12-08T14:57:37+08:00"
                    },
                    {
-                       "id":  "20261204T020113-7f69",
-                       "kind":  "comfy",
-                       "status":  "ok",
-                       "summary":  "comfy embed -\u003e ok: embed: scene-01-seed4001.png, 0..726108 of 726108 bytes",
-                       "finished_at":  "2026-12-04T10:03:03+08:00"
+                       "id":  "20261208T065635-8600",
+                       "kind":  "pipeline",
+                       "status":  "unsupported",
+                       "summary":  "python 3.12.10 is missing: vermouth, insane (rerun with install=true)",
+                       "finished_at":  "2026-12-08T14:58:24+08:00"
                    },
                    {
-                       "id":  "20261204T015935-3e9e",
-                       "kind":  "comfy",
-                       "status":  "ok",
-                       "summary":  "comfy scene -\u003e ok: scene: 1 wallpapers at 3840x2160 (sd_xl_base_1.0.safetensors + 4x-UltraSharp.pth)",
-                       "finished_at":  "2026-12-04T10:00:57+08:00"
+                       "id":  "20261208T065348-9441",
+                       "kind":  "pipeline",
+                       "status":  "unsupported",
+                       "summary":  "python 3.12.10 is missing: vermouth, insane (rerun with install=true)",
+                       "finished_at":  "2026-12-08T14:55:19+08:00"
                    }
                ]
 }
