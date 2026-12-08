@@ -1682,8 +1682,8 @@ function Invoke-JobBrowser {
 function Invoke-JobKrea2 {
     param($JobArgs)
     $action = [string](Get-Property $JobArgs 'action' 'survey')
-    if (@('survey', 'weights') -notcontains $action) {
-        return [ordered]@{ status = 'unsupported'; summary = 'krea2: action must be survey or weights' }
+    if (@('survey', 'weights', 'sample') -notcontains $action) {
+        return [ordered]@{ status = 'unsupported'; summary = 'krea2: action must be survey, weights or sample' }
     }
     $python = Get-ComicPython
     $scriptFile = Join-Path (Join-Path $RepoPath 'skills\cgmd-hub\scripts') 'deploy_krea2.py'
@@ -1696,7 +1696,12 @@ function Invoke-JobKrea2 {
     $receiptFile = Join-Path $outRoot 'receipt.json'
     $logFile = Join-Path $script:StateDir ('krea2-' + $stamp + '.log')
     $limit = [math]::Max(120, [math]::Min($MaxJobSeconds, [int](Get-Property $JobArgs 'timeout_s' 1800)))
-    $line = $python + ' "' + $scriptFile + '" --action ' + $action + ' --budget ' + [string]$limit + ' --out "' + $receiptFile + '"'
+    if ($action -eq 'sample') {
+        $scriptFile = Join-Path (Join-Path $RepoPath 'skills\cgmd-hub\scripts') 'krea2_sample.py'
+        $line = $python + ' "' + $scriptFile + '" --timeout ' + [string]([math]::Max(120, $limit - 240)) + ' --outdir "' + $outRoot + '" --out "' + $receiptFile + '"'
+    } else {
+        $line = $python + ' "' + $scriptFile + '" --action ' + $action + ' --budget ' + [string]$limit + ' --out "' + $receiptFile + '"'
+    }
     $watch = [System.Diagnostics.Stopwatch]::StartNew()
     $code = Invoke-Captured -CommandLine $line -OutFile $logFile -TimeoutSeconds $limit -WorkingDirectory $outRoot
     $watch.Stop()
