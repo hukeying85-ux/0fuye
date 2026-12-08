@@ -171,3 +171,9 @@ def test_the_browser_installer_has_its_own_receipt_and_a_mirror_ladder():
 
     desk = open(os.path.join(root, "tools", "desk.py"), encoding="utf-8").read()
     assert '"browser"' in desk
+
+
+def test_jpeg_and_png_dimensions():
+    jpeg = b'\xff\xd8\xff\xc0\x00\x0b\x08\x06\x60\x05\xa0' + b'\x00' * 4
+    assert fd.image_size(jpeg) == (1440, 1632)
+    assert fd.image_size(b'\x89PNG\r\n\x1a\n' + b'\0'*8 + struct.pack('>II', 2541, 1440)) == (2541, 1440)

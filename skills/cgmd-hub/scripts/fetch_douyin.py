@@ -86,6 +86,36 @@ def webp_size(data: bytes):
     return None
 
 
+def image_size(data: bytes):
+    """Read WebP, PNG or JPEG dimensions without decoding pixels."""
+    size = webp_size(data)
+    if size:
+        return size
+    if data[:8] == b"\x89PNG\r\n\x1a\n" and len(data) >= 24:
+        return struct.unpack(">II", data[16:24])
+    if data[:2] != b"\xff\xd8":
+        return None
+    pos = 2
+    while pos + 4 <= len(data):
+        if data[pos] != 0xff:
+            pos += 1
+            continue
+        marker = data[pos + 1]
+        pos += 2
+        if marker in (0xd8, 0xd9) or 0xd0 <= marker <= 0xd7:
+            continue
+        if pos + 2 > len(data):
+            break
+        length = int.from_bytes(data[pos:pos + 2], "big")
+        if length < 2 or pos + length > len(data):
+            break
+        if marker in (0xc0, 0xc1, 0xc2, 0xc3, 0xc5, 0xc6, 0xc7, 0xc9, 0xca, 0xcb, 0xcd, 0xce, 0xcf) and length >= 7:
+            return (int.from_bytes(data[pos+5:pos+7], "big"),
+                    int.from_bytes(data[pos+3:pos+5], "big"))
+        pos += length
+    return None
+
+
 # ---------------------------------------------------------------------- http
 _JAR = http.cookiejar.CookieJar()
 _OPENER = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(_JAR))
@@ -634,17 +664,19 @@ def run(args) -> dict:
                     check["error"] = "not an image"
                     checks.append(check)
                     continue
-                size = webp_size(data)
+                size = image_size(data)
+                no_water_template = "water" not in url_to_try.lower()
                 check.update({"bytes": len(data), "size": size,
+                              "no_water_template": no_water_template,
                               "sha256": hashlib.sha256(data).hexdigest()})
                 checks.append(check)
                 area = (size[0] * size[1]) if size else 0
-                if best is None or (area, len(data)) > (best[0], len(best[1])):
-                    best = (area, data, size, name, base_url)
+                if best is None or (area, no_water_template, len(data)) > (best[0], best[5], len(best[1])):
+                    best = (area, data, size, name, base_url, no_water_template)
         if best is None:
             files.append({"index": index, "url": candidates[0], "error": last_error or "no image"})
             continue
-        _, data, size, variant, base_url = best
+        _, data, size, variant, base_url, no_water_template = best
         ext = ".webp"
         if data[:2] == b"\xff\xd8":
             ext = ".jpg"
@@ -662,7 +694,7 @@ def run(args) -> dict:
             "bytes": len(data), "sha256": hashlib.sha256(data).hexdigest()[:16],
             "width": size[0] if size else None, "height": size[1] if size else None,
             "source": base_url, "candidates": len(candidates), "verification": checks,
-            "original_verified": False,
+            "original_verified": False, "no_water_template": no_water_template,
         })
 
     manifest = os.path.join(outdir, "原片清单.md")

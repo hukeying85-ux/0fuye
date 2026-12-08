@@ -1679,6 +1679,32 @@ function Invoke-JobBrowser {
     }
 }
 
+function Invoke-JobKrea2 {
+    param($JobArgs)
+    $action = [string](Get-Property $JobArgs 'action' 'survey')
+    if (@('survey', 'weights') -notcontains $action) {
+        return [ordered]@{ status = 'unsupported'; summary = 'krea2: action must be survey or weights' }
+    }
+    $python = Get-ComicPython
+    $scriptFile = Join-Path (Join-Path $RepoPath 'skills\cgmd-hub\scripts') 'deploy_krea2.py'
+    if (-not $python -or -not (Test-Path -LiteralPath $scriptFile)) {
+        return [ordered]@{ status = 'unsupported'; summary = 'krea2: Python or script missing' }
+    }
+    $stamp = Get-Date -Format 'yyyyMMdd-HHmmss'
+    $outRoot = Join-Path (Join-Path (Join-Path $RepoPath 'results') 'cgmd\krea2') $stamp
+    New-Item -ItemType Directory -Path $outRoot -Force | Out-Null
+    $receiptFile = Join-Path $outRoot 'receipt.json'
+    $logFile = Join-Path $script:StateDir ('krea2-' + $stamp + '.log')
+    $limit = [math]::Max(120, [math]::Min($MaxJobSeconds, [int](Get-Property $JobArgs 'timeout_s' 1800)))
+    $line = $python + ' "' + $scriptFile + '" --action ' + $action + ' --budget ' + [string]$limit + ' --out "' + $receiptFile + '"'
+    $watch = [System.Diagnostics.Stopwatch]::StartNew()
+    $code = Invoke-Captured -CommandLine $line -OutFile $logFile -TimeoutSeconds $limit -WorkingDirectory $outRoot
+    $watch.Stop()
+    $receipt = Read-JsonFile -Path $receiptFile
+    $status = $(if ($code -eq 124) { 'timeout' } elseif ($code -eq 0) { 'ok' } else { 'fail' })
+    return [ordered]@{ status = $status; summary = ('krea2 ' + $action + ' -> ' + $status); detail = [ordered]@{ receipt = $receipt; exit_code = $code; seconds = $watch.Elapsed.TotalSeconds }; logs_tail = @(Get-Tail -Path $logFile -Count 40) }
+}
+
 function Invoke-JobPipeline {
     # The whole Martini 3 chain (structure -> martinize2 -> insane -> topology ->
     # EM -> eq -> production -> analysis) executed by the NATIVE Windows python
@@ -2265,6 +2291,7 @@ function Invoke-Job {
         'comic'     { return Invoke-JobComic -JobArgs $jobArgs }
         'douyin'    { return Invoke-JobDouyin -JobArgs $jobArgs }
         'browser'   { return Invoke-JobBrowser -JobArgs $jobArgs }
+        'krea2'     { return Invoke-JobKrea2 -JobArgs $jobArgs }
         'video'     { return Invoke-JobVideo -JobArgs $jobArgs }
         'toonflow'  { return Invoke-JobToonflow -JobArgs $jobArgs }
         'comfy'     { return Invoke-JobComfy -JobArgs $jobArgs }
