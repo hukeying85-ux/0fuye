@@ -280,10 +280,17 @@ function Fetch-PeerRef {
         if ($specs.Count -eq 0) { return [pscustomobject]@{ Code = 0; Output = '' } }
         # A stalled transfer must fail instead of hanging the whole poll cycle.
         $guard = @('-c', 'http.lowSpeedLimit=1024', '-c', 'http.lowSpeedTime=30')
-        # blob:none is what makes this affordable: leanrea's branch tips alone are
-        # ~289 MB each (26 branches = 7.5 GB), while commits+trees for all of them
-        # are 390 KB in 1 s.  The few inbox JSON blobs are then fetched lazily.
-        $common = @('fetch', '--quiet', '--no-tags', '--depth', '1', '--filter=blob:none', $Url)
+        # Bounding the download is what makes this affordable: leanrea's branch
+        # tips alone are ~289 MB each (26 branches = 7.5 GB), while commits+trees
+        # are ~1 MB.  blob:none was one step too far - it also skips the few-KB
+        # inbox JSON, and a fetch-by-URL has no promisor remote, so `git show`
+        # could not recover them ("peer request JSON could not be parsed",
+        # 2026-12-08 14:37).  blob:limit keeps every small file, which is exactly
+        # the request payload, and drops the model-sized blobs.
+        $blobKb = [int](Get-Property $script:Config 'peer_blob_limit_kb' 4)
+        if ($blobKb -le 0) { $filterArg = '--filter=blob:none' }
+        else { $filterArg = ('--filter=blob:limit={0}k' -f $blobKb) }
+        $common = @('fetch', '--quiet', '--no-tags', '--depth', '1', $filterArg, $Url)
         # Anonymous first: every peer repository is public, and the desk's own
         # stored credential belongs to one repo only.  A private peer then gets
         # a second chance with whatever helper the machine already has.
@@ -415,14 +422,21 @@ function Receive-PeerRefJobs {
         if (Test-Path -LiteralPath $answerPath) { continue }
         if ($null -ne $Ledger -and $Ledger.Contains($jobId)) { continue }
         $raw = Invoke-Git -Directory $RepoPath -GitArgs @('show', ($refPath + ':' + $name))
-        if ($raw.Code -ne 0) { continue }
         $request = $null
-        try { $request = $raw.Output | ConvertFrom-Json } catch { $request = $null }
+        $readError = ''
+        if ($raw.Code -ne 0) {
+            # Skipping silently left the caller waiting for its own timeout; an
+            # explicit error receipt is worth more than a clean log line.
+            $readError = ('git show failed: ' + ([string]$raw.Output).Trim())
+            if ($readError.Length -gt 200) { $readError = $readError.Substring(0, 200) }
+        } else {
+            try { $request = $raw.Output | ConvertFrom-Json } catch { $readError = 'request is not valid JSON' }
+        }
         $started = Get-Date
         $outcome = $null
         try {
             if ($null -eq $request) {
-                $outcome = [ordered]@{ status = 'error'; summary = 'peer request JSON could not be parsed' }
+                $outcome = [ordered]@{ status = 'error'; summary = ('could not read peer request: ' + $readError) }
             } else {
                 $outcome = Invoke-Job -Request $request
             }
