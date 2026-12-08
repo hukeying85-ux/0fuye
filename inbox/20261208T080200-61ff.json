@@ -1,0 +1,13 @@
+{
+  "args": {
+    "timeout_s": 1800
+  },
+  "created_at": "2026-12-08T08:02:00+00:00",
+  "from": "user",
+  "host": "e2b.local",
+  "id": "20261208T080200-61ff",
+  "kind": "browser",
+  "note": "",
+  "schema": "cgmd.mailbox.request.v1",
+  "timeout_s": 1500
+}
