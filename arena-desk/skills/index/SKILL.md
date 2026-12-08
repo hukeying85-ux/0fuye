@@ -32,7 +32,8 @@ python3 arena-desk/scripts/build_ledger.py
 | `drive-organizer-monthly` | Drive 根目录又摊平了，要按 `YYYY-MM/桶/原名` 归档 | `scripts/plan_drive.py` |
 | `wallpaper-4k-16x9` | 出一批 4K 桌面壁纸（3840×2160）+ 总预览图 + 上传 | `scripts/imagespec.py --kind wallpaper` |
 | `sticker-square` | 出一批 1:1 表情包（1080×1080）+ 总预览图 | `scripts/imagespec.py --kind sticker` |
-| `disk-reclaim` | 台式机盘满，要一份「能删 / 先归档 / 别碰」的清单 | `docs/DISK-RECLAIM-zh.md` + `desk.py run files` |
+| `disk-reclaim` | 台式机盘满，要一份「能删 / 先归档 / 别碰」的清单 | `scripts/disk_audit.ps1` |
+| `remote-access` | 远程连不上、RustDesk 起不来、要 ID/新密码、装 ToDesk | `scripts/remote_setup.ps1` |
 
 ## 2. 恒定事实（别再去探测）
 

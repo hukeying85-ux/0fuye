@@ -2,17 +2,17 @@
   "schema": "arena.ledger.v1",
   "note": "每一行来自 git：arena/<id>-0fuye-jobs 的 inbox + hub/mailbox 的 outbox",
   "summary": {
-    "generated_at": "2026-12-08T08:33:05.712482+00:00",
+    "generated_at": "2026-12-08T08:51:57.292786+00:00",
     "sessions": 14,
-    "jobs": 37,
-    "receipts_in_mailbox": 707,
-    "orphan_receipts": 670,
+    "jobs": 39,
+    "receipts_in_mailbox": 709,
+    "orphan_receipts": 671,
     "by_kind": {
+      "douyin": 9,
       "deskfix": 8,
-      "douyin": 8,
+      "deskdiag": 4,
       "selfcheck": 4,
       "comfy": 4,
-      "deskdiag": 3,
       "comic": 3,
       "browser": 3,
       "ping": 2,
@@ -20,11 +20,12 @@
       "files": 1
     },
     "by_status": {
-      "ok": 19,
+      "ok": 20,
       "fail": 14,
       "unsupported": 2,
       "drift": 1,
-      "error": 1
+      "error": 1,
+      "queued": 1
     },
     "by_day": {
       "2026-10-30": {
@@ -48,13 +49,13 @@
         "comfy": 1
       },
       "2026-12-08": {
-        "douyin": 8,
+        "douyin": 9,
         "selfcheck": 3,
         "comfy": 3,
         "browser": 3,
+        "deskdiag": 2,
         "comic": 1,
         "deskfix": 1,
-        "deskdiag": 1,
         "ping": 1,
         "files": 1
       }
@@ -210,11 +211,11 @@
     {
       "session": "7a7d9004",
       "branch": "arena/7a7d9004-0fuye-jobs",
-      "job_count": 29,
-      "answered": 29,
+      "job_count": 30,
+      "answered": 30,
       "failed": 12,
       "first_seen": "2026-12-06T11:49:44+00:00",
-      "last_seen": "2026-12-08T08:08:12+00:00",
+      "last_seen": "2026-12-08T08:31:18+00:00",
       "kinds": [
         "browser",
         "comfy",
@@ -647,6 +648,22 @@
           "summary": "douyin -> ok: 3 张原片 -> C:\\cgmd\\0fuye\\results\\cgmd\\douyin\\20261208-160930",
           "seconds": 286.97,
           "finished_at": "2026-12-08T16:14:17+08:00"
+        },
+        {
+          "id": "20261208T083118-4237",
+          "kind": "douyin",
+          "kind_zh": "抖音取原片",
+          "note": "",
+          "created_at": "2026-12-08T08:31:18+00:00",
+          "args": {
+            "engine": "auto",
+            "timeout_s": 900,
+            "url": "https://v.douyin.com/so93kOotUVg/"
+          },
+          "status": "ok",
+          "summary": "douyin -> ok: 3 张候选图片（未证实原始上传） -> C:\\cgmd\\0fuye\\results\\cgmd\\douyin\\20261208-163311",
+          "seconds": 216.44,
+          "finished_at": "2026-12-08T16:36:47+08:00"
         }
       ]
     },
@@ -716,12 +733,13 @@
     {
       "session": "e4e7e264",
       "branch": "arena/e4e7e264-0fuye-jobs",
-      "job_count": 3,
+      "job_count": 4,
       "answered": 3,
       "failed": 1,
       "first_seen": "2026-12-08T08:02:28+00:00",
-      "last_seen": "2026-12-08T08:28:56+00:00",
+      "last_seen": "2026-12-08T08:45:35+00:00",
       "kinds": [
+        "deskdiag",
         "files",
         "ping",
         "selfcheck"
@@ -764,6 +782,18 @@
           "summary": "selfcheck: 14 pass / 4 warn / 0 fail",
           "seconds": 30.83,
           "finished_at": "2026-12-08T16:31:42+08:00"
+        },
+        {
+          "id": "20261208T084535-1e22",
+          "kind": "deskdiag",
+          "kind_zh": "桌面诊断",
+          "note": "remote access + disk audit baseline",
+          "created_at": "2026-12-08T08:45:35+00:00",
+          "args": {},
+          "status": "queued",
+          "summary": "",
+          "seconds": null,
+          "finished_at": null
         }
       ]
     }

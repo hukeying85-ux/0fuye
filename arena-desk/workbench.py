@@ -669,6 +669,23 @@ function renderDesk(d,m){
     '<p class="muted" style="margin:8px 0 0">云端沙箱出网只放行 github/pypi/npm，'+
     '所以这个通道必须在台式机 / 笔记本本机跑，不能从这个网页里打。</p>'));
 
+  m.appendChild(el('h2',null,'远程连接（RustDesk / ToDesk / RDP）'));
+  m.appendChild(el('div','card',
+    '<pre>powershell -File arena-desk\\scripts\\remote_setup.ps1 -Action status\n'+
+    'powershell -File arena-desk\\scripts\\remote_setup.ps1 -Action fix\n'+
+    'powershell -File arena-desk\\scripts\\remote_setup.ps1 -Action ids -PromptPassword\n'+
+    'powershell -File arena-desk\\scripts\\remote_setup.ps1 -Action install</pre>'+
+    '<p class="muted" style="margin:8px 0">端口只对 192.168/10/172.16/<b>100.64 tailnet</b> 放行，不开公网。'+
+    '密码不读取、只重设——一个 ID + 一个密码就是整台机器的入口，不该出现在聊天里。</p>'));
+
+  m.appendChild(el('h2',null,'大文件盘点与安全删除'));
+  m.appendChild(el('div','card',
+    '<pre>powershell -File arena-desk\\scripts\\disk_audit.ps1                    # 只读盘点\n'+
+    'powershell -File arena-desk\\scripts\\disk_audit.ps1 -Apply -WhatIf        # 预览要删什么\n'+
+    'powershell -File arena-desk\\scripts\\disk_audit.ps1 -Apply                # 真删（仅白名单）</pre>'+
+    '<p class="muted" style="margin:8px 0">只删缓存/安装包白名单目录；<code>.cpt/.edb/results/config</code> 硬拦截。'+
+    '报告落在 <code>arena-desk/data/disk-audit-*.md</code>。</p>'));
+
   m.appendChild(el('h2',null,'一键唤醒台式机（不是笔记本）'));
   m.appendChild(el('div','card',
     '<pre>powershell -File arena-desk\\scripts\\wake_desktop.ps1 -Action status\n'+
@@ -769,6 +786,23 @@ function renderDisk(m){
       '<td class="muted">'+esc(i.why)+'<div class="tag">重建：'+esc(i.rebuild||'—')+'</div></td>'));
   });
   m.appendChild(t);
+
+  m.appendChild(el('h2',null,'远程连接（RustDesk / ToDesk / RDP）'));
+  m.appendChild(el('div','card',
+    '<pre>powershell -File arena-desk\\scripts\\remote_setup.ps1 -Action status\n'+
+    'powershell -File arena-desk\\scripts\\remote_setup.ps1 -Action fix\n'+
+    'powershell -File arena-desk\\scripts\\remote_setup.ps1 -Action ids -PromptPassword\n'+
+    'powershell -File arena-desk\\scripts\\remote_setup.ps1 -Action install</pre>'+
+    '<p class="muted" style="margin:8px 0">端口只对 192.168/10/172.16/<b>100.64 tailnet</b> 放行，不开公网。'+
+    '密码不读取、只重设——一个 ID + 一个密码就是整台机器的入口，不该出现在聊天里。</p>'));
+
+  m.appendChild(el('h2',null,'大文件盘点与安全删除'));
+  m.appendChild(el('div','card',
+    '<pre>powershell -File arena-desk\\scripts\\disk_audit.ps1                    # 只读盘点\n'+
+    'powershell -File arena-desk\\scripts\\disk_audit.ps1 -Apply -WhatIf        # 预览要删什么\n'+
+    'powershell -File arena-desk\\scripts\\disk_audit.ps1 -Apply                # 真删（仅白名单）</pre>'+
+    '<p class="muted" style="margin:8px 0">只删缓存/安装包白名单目录；<code>.cpt/.edb/results/config</code> 硬拦截。'+
+    '报告落在 <code>arena-desk/data/disk-audit-*.md</code>。</p>'));
 
   m.appendChild(el('h2',null,'一键唤醒台式机（不是笔记本）'));
   m.appendChild(el('div','card',

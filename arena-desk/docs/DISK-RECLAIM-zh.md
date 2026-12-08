@@ -6,9 +6,23 @@
 
 ## 0. 先跑一次只读盘点
 
-```bash
-python3 tools/desk.py run files --timeout 600 --json '{"action":"survey"}'
+**推荐：在台式机上跑 `disk_audit.ps1`**，它会真的列出最大的文件并分级：
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File arena-desk\scripts\disk_audit.ps1
+# 报告写到 arena-desk\data\disk-audit-<时间>.md / .json
 ```
+
+它只信文件本身能验证的事实：缓存目录、安装包、WSL 的 vhdx、
+`.cpt/.edb/results/config` 一律硬拦截。**只有白名单目录里的 SAFE 行会被删**：
+
+```powershell
+... -Apply -WhatIf     # 预览
+... -Apply             # 真删，逐条写日志
+```
+
+`desk.py run files --json '{"action":"survey"}'` 仍然有用，但它只报**盘余量**，
+不列大文件（它是 F 盘迁移用的，不是清理工具）。2026-12-08 的实测就来自它。
 
 回执在 `hub/mailbox:outbox/<id>.json`，工作台「台式机空间」tab 会读它。
 台式机不在线时单子排队等它醒，不丢。
@@ -41,6 +55,15 @@ python3 tools/desk.py run files --timeout 600 --json '{"action":"survey"}'
 | `results\status\*.json` | 台式机与外部唯一的握手证据 |
 | 任何 `*.cpt` | 断点续跑文件，删了等于作废几小时模拟 |
 | 正在跑的 `F:\cgmd\runs\<任务>\` | 同上 |
+
+## 3.5 找大文件的开源工具（2026-12-08 实测星数）
+
+| 工具 | 星 | 用途 | 安全提示 |
+|---|---|---|---|
+| `qarmin/czkawka` | 35.9k | 重复文件 / 相似图 / 空目录，原生 Windows | 它会真删；只跑 `dup` / `big` 列清单 |
+| `windirstat/windirstat` | 4.7k | 树图看谁占地方，只读 | 不负责清理 |
+| `bleachbit/bleachbit` | 7.7k | 系统缓存/日志清理 | 有会清登录态的选项，逐项看，别全选 |
+| `bootandy/dust` | 12.9k | `du` 的替代，WSL 里看目录树 | `/mnt/c` 的体积别算进 WSL |
 
 ## 4. 重复文件：只扫描不删
 

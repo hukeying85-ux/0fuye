@@ -20,8 +20,10 @@ stdlib only：没有 npm、没有 CDN、没有构建步骤。Pillow 只在出图
 arena-desk/
   workbench.py                 单文件工作台（http.server + 一个 HTML 字符串）
   data/
-    conversations.json         台账：14 会话 / 35 工单（build_ledger.py 生成）
-    prompt-ledger.json         这轮对话的提示词台账（原话→解读→状态→证据→复刻）
+    conversations.json         台账：14 会话 / 39 工单 / 709 回执（build_ledger.py 生成）
+    prompt-ledger.json         提示词台账 10 条（原话→解读→状态→证据→复刻）
+    disk-facts.json            台式机盘余量 + 清理工具选型（实跑回执）
+    disk-reclaim.json          分级后的可回收清单
     drive-root-20261208.json   Drive 根目录 37 项的快照（连接器实取）
     drive-plan.json            按月份归档方案（plan_drive.py 生成）
     repos.json                 推荐的开源仓库 + 星数（2026-12-08 实测）
@@ -31,23 +33,25 @@ arena-desk/
     imagespec.py               壁纸/表情包尺寸规矩的可执行版本 + 总预览图
     wake_desktop.ps1           一键唤醒台式机（WOL + 心跳证据）+ 关旧自启
     muse_bridge.ps1 / .sh      Muse ↔ 台式机 Tailscale 门铃
-  skills/                      6 份 SKILL.md（新对话复制即用）
-  docs/                        尺寸规矩 / 空间回收 / 唤醒 / Muse 四份说明
+    disk_audit.ps1             大文件盘点；-Apply 只删缓存白名单
+    remote_setup.ps1           RustDesk 起服务/防火墙/取 ID/装 ToDesk
+  skills/                      9 份 SKILL.md（新对话复制即用）
+  docs/                        尺寸规矩 / 空间回收 / 唤醒 / Muse / 远程连接 五份说明
   media/demo/                  尺寸规矩的实跑样例（素材 + 成品 + 预览图）
 ```
 
-## 工作台八个 tab
+## 工作台九个 tab
 
 | tab | 内容 | 数据来源 |
 |---|---|---|
 | 总览 | 会话数、工单数、回执数、kind 分布、三条命令 | `conversations.json` |
 | 对话台账 | 按天 × 类型；每个会话的每单状态与回执摘要 | git 信箱 |
-| 提示词 | 8 条：原话 / 解读 / 状态 / 证据 / 复刻命令 | `prompt-ledger.json` |
+| 提示词 | 10 条：原话 / 解读 / 状态 / 证据 / 复刻命令 | `prompt-ledger.json` |
 | 台式机 · Muse | 存活、心跳、worker 报告、支持的 kind；派单；Tailscale 与唤醒命令 | `desk.py doctor`（实时） |
 | 硬盘整理 | 37 项 → 15 个文件夹，含必须先处理的明文凭据 | `drive-plan.json` |
 | 尺寸规矩 | 四类产物尺寸表 + 总预览图 + 一条命令复刻 | `imagespec.py` |
 | 台式机空间 | 分级清单（安全删 / 先归档 / 别碰） | `desk.py run files` 回执 |
-| Skills | 6 份 skill 全文 + 推荐仓库（星数实测） | `skills/*/SKILL.md` |
+| Skills | 9 份 skill 全文 + 推荐仓库（13 条，星数实测） | `skills/*/SKILL.md` |
 
 ## 已验证的部分（2026-12-08）
 
@@ -61,10 +65,25 @@ arena-desk/
 - `wake_desktop.ps1 -Action status` 依赖的 doctor / ARP / WOL 逻辑在沙箱内无法执行 Windows 分支，只做了纯 ASCII 与配平检查。
 - `workbench.py`：8 个 tab 的 API 全部 200，预览图可访问。
 
+## 远程连接（2026-12-08 新增）
+
+```powershell
+powershell -File arena-desk\scripts\remote_setup.ps1 -Action status
+powershell -File arena-desk\scripts\remote_setup.ps1 -Action fix                 # 服务自启 + 防火墙
+powershell -File arena-desk\scripts\remote_setup.ps1 -Action ids -PromptPassword
+powershell -File arena-desk\scripts\remote_setup.ps1 -Action install             # RustDesk + ToDesk
+```
+
+- 桌面码（ID）走 RustDesk 自带 `--get-id`，可读。
+- **验证码（密码）不代读、不转述**：RustDesk 没有打印密码的 CLI，只能解密本地密钥；
+  而"一个 ID + 一个密码"就是整台机器的入口。脚本改为由你设新密码，并配 IP 白名单 + 2FA。
+- 防火墙放行只限 `192.168/10/172.16/100.64`（含 tailnet），**不开公网**。
+- 实测：台式机 `locked false, logonui false` —— 远程看的黑屏不是锁屏造成的。
+
 ## 没有验证的部分（不许当成已完成）
 
-- `wake_desktop.ps1`、`muse_bridge.ps1`：**没有 Windows 机器可跑**，只做了纯 ASCII 与花括号
-  配平检查。第一次在你的笔记本上跑请先用 `-Status`。
+- `wake_desktop.ps1`、`muse_bridge.ps1`、`disk_audit.ps1`、`remote_setup.ps1`：**沙箱里没有
+  Windows 机器可跑**，只做了纯 ASCII 与花括号配平检查。第一次请先用 `-Action status` / 不带 `-Apply`。
 - 台式机空间盘点：需要台式机在线时执行 `files survey`，本文档里的体积是历史记录的估计。
 - Drive 归档：按你的要求**只出方案，没有搬动任何文件**。
 

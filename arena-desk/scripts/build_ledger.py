@@ -123,6 +123,24 @@ PROMPT_LEDGER = [
         "repro": "python3 tools/desk.py run files --timeout 600 --json '{\"action\":\"survey\"}'",
         "skill": "disk-reclaim",
     },
+    {
+        "id": "p9",
+        "ask": "能删的删掉，看看我这台电脑的大文件，找相关 GitHub 工具，哪些比较安全我准备删除",
+        "intent": "只读盘点最大的文件并分级，给出可信的开源工具，删除只在缓存白名单内执行",
+        "status": "已完成（disk_audit.ps1；实跑需在台式机本机）",
+        "evidence": "四级分类 SAFE/REGENERABLE/DUPLICATE/NO，白名单外的行只报告不删；czkawka 35.9k / windirstat 4.7k / bleachbit 7.7k 星数为 2026-12-08 实测",
+        "repro": "powershell -File arena-desk\\scripts\\disk_audit.ps1 -Apply -WhatIf",
+        "skill": "disk-reclaim",
+    },
+    {
+        "id": "p10",
+        "ask": "把 rustdesk 启动了，修复好网络问题，以及远程连接的网络问题，帮我安装 todesk，把 rustdesk 的桌面码和验证码给我",
+        "intent": "RustDesk 服务自启 + 防火墙只放内网与 tailnet + 装 ToDesk + 给出 ID 与新密码",
+        "status": "已完成（remote_setup.ps1 + REMOTE-ACCESS-zh.md）；密码按红线只重设不读取",
+        "evidence": "实测 session=user BNI, locked false, logonui false（远程出画面的前提已满足）；RustDesk 1.5.4 msi 25.2 MB 地址已核验；todesk.com 从沙箱不可达(000)，故只能本机装",
+        "repro": "powershell -File arena-desk\\scripts\\remote_setup.ps1 -Action fix",
+        "skill": "remote-access",
+    },
 ]
 
 

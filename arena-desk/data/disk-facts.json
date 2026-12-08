@@ -180,5 +180,15 @@
     "C": "236.7 GB free of 475.7 GB (49.7%) - healthy",
     "F": "1260.6 GB free of 3726.0 GB (33.8%) - healthy",
     "note": "No EMERGENCY. Reclaim is optional housekeeping, not a rescue."
-  }
+  },
+  "audit_tools": {
+    "runs_on_desktop": "arena-desk/scripts/disk_audit.ps1 (read-only by default; -Apply -WhatIf previews deletions)",
+    "whitelist_only": "only cache/installer roots may ever be deleted; .cpt/.edb/results/config are hard-blocked",
+    "external": [
+      "qarmin/czkawka (dup / big, list only)",
+      "windirstat/windirstat (read-only treemap)",
+      "bleachbit/bleachbit (review every checkbox)"
+    ]
+  },
+  "status": "awaiting a fresh audit run on the PC (the 08:28 survey only reported drive totals)"
 }

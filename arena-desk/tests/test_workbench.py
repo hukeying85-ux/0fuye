@@ -82,7 +82,7 @@ def test_apply_never_stretches_and_verify_passes():
 
 
 def test_powershell_scripts_are_pure_ascii():
-    for name in ("wake_desktop.ps1", "muse_bridge.ps1"):
+    for name in ("wake_desktop.ps1", "muse_bridge.ps1", "disk_audit.ps1", "remote_setup.ps1"):
         with open(os.path.join(DESK, "scripts", name), "rb") as fh:
             raw = fh.read()
         bad = [i for i, line in enumerate(raw.splitlines(), 1)
