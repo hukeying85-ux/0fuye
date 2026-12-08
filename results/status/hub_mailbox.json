@@ -1,6 +1,6 @@
 {
     "schema":  "cgmd.mailbox.worker.v1",
-    "generated_at":  "2026-12-08T16:05:08+08:00",
+    "generated_at":  "2026-12-08T16:07:51+08:00",
     "host":  "DESKTOP-IEUDGS5",
     "ref":  "hub/mailbox",
     "state":  "ran",
@@ -177,9 +177,6 @@
                      "20261208T065542-765c":  1
                  },
     "log_tail":  [
-                     "2026-12-08 15:09:37 [INFO] job kind=gmx",
-                     "2026-12-08 15:09:44 [INFO] peer hukeying85-ux/JevHarness [hub/mailbox] job 20261208T070731-afd8 (gmx) -\u003e ok: gmx mdrun -s cgmd_100ns_prod.tpr -nsteps 10000 -deffnm deskprobe -ntmpi 1 -ntomp 12 -nb gpu exit 0: CGMD_EXIT_CODE=0 ",
-                     "2026-12-08 15:10:27 [INFO] job kind=douyin",
                      "2026-12-08 15:10:32 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261208T070923-7593 (douyin) -\u003e fail: douyin -\u003e fail: 0 张原片 -\u003e C:\\cgmd\\0fuye\\results\\cgmd\\douyin\\20261208-151027",
                      "2026-12-08 15:11:15 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-08 15:11:19 [INFO] job kind=gmx",
@@ -236,7 +233,10 @@
                      "2026-12-08 15:59:14 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-08 16:02:24 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-08 16:03:15 [INFO] job kind=browser",
-                     "2026-12-08 16:05:01 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261208T080200-61ff (browser) -\u003e ok: browser -\u003e ok: browser: chromium 159.0.8154.6 ready"
+                     "2026-12-08 16:05:01 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261208T080200-61ff (browser) -\u003e ok: browser -\u003e ok: browser: chromium 159.0.8154.6 ready",
+                     "2026-12-08 16:06:20 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-08 16:07:27 [INFO] job kind=douyin",
+                     "2026-12-08 16:07:45 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261208T080525-2dc1 (douyin) -\u003e fail: douyin -\u003e fail: 0 张原片 -\u003e C:\\cgmd\\0fuye\\results\\cgmd\\douyin\\20261208-160727"
                  ],
     "call_tail":  [
 
@@ -355,7 +355,7 @@
                       "peer":  "hukeying85-ux/0fuye#arena/7ed6241a-0fuye",
                       "status":  "ran",
                       "ran":  1,
-                      "note":  "16 branch(es) scanned",
+                      "note":  "17 branch(es) scanned",
                       "refs":  [
                                    "arena/32cd826e-0fuye",
                                    "arena/3a8e0140-0fuye",
@@ -372,19 +372,27 @@
                                    "arena/7ed6241a-0fuye",
                                    "arena/88ba3795-0fuye",
                                    "arena/e0596827-0fuye",
-                                   "arena/e45a6b66-0fuye"
+                                   "arena/e45a6b66-0fuye",
+                                   "arena/e4e7e264-0fuye-jobs"
                                ]
                   }
               ],
     "processed":  [
                       {
-                          "id":  "20261208T080200-61ff",
-                          "kind":  "browser",
-                          "status":  "ok",
-                          "summary":  "browser -\u003e ok: browser: chromium 159.0.8154.6 ready"
+                          "id":  "20261208T080525-2dc1",
+                          "kind":  "douyin",
+                          "status":  "fail",
+                          "summary":  "douyin -\u003e fail: 0 张原片 -\u003e C:\\cgmd\\0fuye\\results\\cgmd\\douyin\\20261208-160727"
                       }
                   ],
     "recent":  [
+                   {
+                       "id":  "20261208T080525-2dc1",
+                       "kind":  "douyin",
+                       "status":  "fail",
+                       "summary":  "douyin -\u003e fail: 0 张原片 -\u003e C:\\cgmd\\0fuye\\results\\cgmd\\douyin\\20261208-160727",
+                       "finished_at":  "2026-12-08T16:07:45+08:00"
+                   },
                    {
                        "id":  "20261208T080200-61ff",
                        "kind":  "browser",
@@ -517,13 +525,6 @@
                        "status":  "fail",
                        "summary":  "gmx check -s cgmd_100ns_prod.tpr exit 1: CGMD_EXIT_CODE=1 ",
                        "finished_at":  "2026-12-08T15:01:57+08:00"
-                   },
-                   {
-                       "id":  "20261208T065936-9c41",
-                       "kind":  "files",
-                       "status":  "ok",
-                       "summary":  "survey: 23 source file(s), 31302199 bytes; F ready True; target conflicts 0",
-                       "finished_at":  "2026-12-08T15:00:09+08:00"
                    }
                ]
 }
