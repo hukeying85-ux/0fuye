@@ -42,11 +42,15 @@ INDEXES = (
 )
 
 
-def run(command, timeout=1800):
+def run(command, timeout=1800, env=None):
     started = time.time()
+    merged = None
+    if env:
+        merged = dict(os.environ)
+        merged.update(env)
     try:
         done = subprocess.run(command, capture_output=True, text=True,
-                              timeout=timeout, errors="replace")
+                              timeout=timeout, errors="replace", env=merged)
         code, out, err = done.returncode, done.stdout or "", done.stderr or ""
     except Exception as exc:
         code, out, err = 1, "", "%s: %s" % (type(exc).__name__, exc)
@@ -86,8 +90,30 @@ def install_playwright(items, log):
     return False
 
 
+# The browser build itself comes from a CDN that is slow or blocked from some
+# Chinese networks (2026-12-08: the download died mid-flight and the launch then
+# reported "Executable doesn't exist"), so the install is retried against the
+# npmmirror copies before giving up.
+BROWSER_HOSTS = (
+    ("default", {}),
+    ("npmmirror", {"PLAYWRIGHT_DOWNLOAD_HOST": "https://cdn.npmmirror.com/binaries/playwright"}),
+    ("npmmirror-legacy", {"PLAYWRIGHT_DOWNLOAD_HOST": "https://npmmirror.com/mirrors/playwright"}),
+)
+
+
 def install_browser_binary(items):
-    return run([sys.executable, "-m", "playwright", "install", "chromium"], timeout=1800)
+    last = None
+    for name, env in BROWSER_HOSTS:
+        for target in ("chromium", "chromium-headless-shell"):
+            step = run([sys.executable, "-m", "playwright", "install", target],
+                       timeout=1800, env=env)
+            step["host"] = name
+            step["target"] = target
+            items.append(step)
+            last = step
+            if step["exit_code"] == 0:
+                return step
+    return last
 
 
 def verify():
