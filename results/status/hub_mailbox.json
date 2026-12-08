@@ -1,6 +1,6 @@
 {
     "schema":  "cgmd.mailbox.worker.v1",
-    "generated_at":  "2026-12-08T17:29:06+08:00",
+    "generated_at":  "2026-12-08T17:31:45+08:00",
     "host":  "DESKTOP-IEUDGS5",
     "ref":  "hub/mailbox",
     "state":  "ran",
@@ -177,9 +177,6 @@
                      "20261208T065542-765c":  1
                  },
     "log_tail":  [
-                     "2026-12-08 15:47:14 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-08 15:48:15 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-08 15:49:14 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-08 15:51:31 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-08 15:52:36 [INFO] job kind=browser",
                      "2026-12-08 15:52:36 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261208T075228-123b (browser) -\u003e unsupported: unknown kind: browser",
@@ -236,7 +233,10 @@
                      "2026-12-08 16:57:49 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261208T084243-707d (deskfix) -\u003e fail: panel DOWN | boot task trigger 1 | launched False | self-heal broken | branch arena/4dd6f102-0fuye",
                      "2026-12-08 16:58:33 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-08 16:59:37 [INFO] job kind=krea2",
-                     "2026-12-08 17:29:00 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261208T085030-eb0b (krea2) -\u003e fail: krea2 weights -\u003e fail"
+                     "2026-12-08 17:29:00 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261208T085030-eb0b (krea2) -\u003e fail: krea2 weights -\u003e fail",
+                     "2026-12-08 17:30:33 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-08 17:31:40 [INFO] job kind=krea2",
+                     "2026-12-08 17:31:40 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261208T090236-b5c1 (krea2) -\u003e fail: krea2 sample -\u003e fail"
                  ],
     "call_tail":  [
 
@@ -380,13 +380,20 @@
               ],
     "processed":  [
                       {
-                          "id":  "20261208T085030-eb0b",
+                          "id":  "20261208T090236-b5c1",
                           "kind":  "krea2",
                           "status":  "fail",
-                          "summary":  "krea2 weights -\u003e fail"
+                          "summary":  "krea2 sample -\u003e fail"
                       }
                   ],
     "recent":  [
+                   {
+                       "id":  "20261208T090236-b5c1",
+                       "kind":  "krea2",
+                       "status":  "fail",
+                       "summary":  "krea2 sample -\u003e fail",
+                       "finished_at":  "2026-12-08T17:31:40+08:00"
+                   },
                    {
                        "id":  "20261208T085030-eb0b",
                        "kind":  "krea2",
@@ -519,13 +526,6 @@
                        "status":  "ok",
                        "summary":  "douyin -\u003e ok: 3 张原片 -\u003e C:\\cgmd\\0fuye\\results\\cgmd\\douyin\\20261208-152251",
                        "finished_at":  "2026-12-08T15:23:29+08:00"
-                   },
-                   {
-                       "id":  "20261208T071550-445b",
-                       "kind":  "selfcheck",
-                       "status":  "fail",
-                       "summary":  "selfcheck: 15 pass / 3 warn / 0 fail",
-                       "finished_at":  "2026-12-08T15:17:02+08:00"
                    }
                ]
 }
