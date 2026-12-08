@@ -1,0 +1,67 @@
+{
+    "schema":  "cgmd.mailbox.result.v1",
+    "id":  "20261208T074459-5f9d",
+    "kind":  "comfy",
+    "status":  "fail",
+    "summary":  "comfy browser -\u003e fail: browser: ModuleNotFoundError: No module named \u0027playwright\u0027",
+    "detail":  {
+                   "action":  "browser",
+                   "status":  "fail",
+                   "python":  "py -3",
+                   "rundir":  "F:\\cgmd\\runs\\comfy-20261208-154627",
+                   "apps_root":  "F:\\apps\\ComfyUI",
+                   "model_root":  "F:\\cgmd\\models\\ComfyUI\\models",
+                   "work":  "F:\\cgmd\\comfy",
+                   "prompt":  "anime style, a high school girl by the window, cel shading, soft light",
+                   "size":  512,
+                   "steps":  12,
+                   "seed":  42,
+                   "seconds":  3.9,
+                   "budget_s":  300,
+                   "command":  "py -3 \"C:\\cgmd\\0fuye\\skills\\cgmd-hub\\scripts\\deploy_comfy.py\" --action browser --apps \"F:\\apps\\ComfyUI\" --work \"F:\\cgmd\\comfy\" --models \"F:\\cgmd\\models\\ComfyUI\\models\" --deadline-seconds 210 --size 512 --steps 12 --seed 42 --prompt \"anime style, a high school girl by the window, cel shading, soft light\" --outdir \"F:\\cgmd\\runs\\comfy-20261208-154627\\preview\" --out \"F:\\cgmd\\runs\\comfy-20261208-154627\\comfy-receipt.json\" --quiet",
+                   "receipt":  {
+                                   "schema":  "cgmd.comfy.v1",
+                                   "action":  "browser",
+                                   "ok":  false,
+                                   "items":  [
+                                                 {
+                                                     "command":  [
+                                                                     "C:\\Users\\BNI\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+                                                                     "-m",
+                                                                     "pip",
+                                                                     "install",
+                                                                     "--disable-pip-version-check",
+                                                                     "--no-input",
+                                                                     "playwright"
+                                                                 ],
+                                                     "exit_code":  1,
+                                                     "seconds":  3.5,
+                                                     "stdout_tail":  [
+                                                                         "Looking in indexes: https://mirrors.tuna.tsinghua.edu.cn/pypi/web/simple"
+                                                                     ],
+                                                     "stderr_tail":  [
+                                                                         "ERROR: Could not find a version that satisfies the requirement playwright (from versions: none)",
+                                                                         "ERROR: No matching distribution found for playwright"
+                                                                     ]
+                                                 }
+                                             ],
+                                   "python":  "C:\\Users\\BNI\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+                                   "version":  "",
+                                   "error":  "ModuleNotFoundError: No module named \u0027playwright\u0027",
+                                   "summary":  "browser: ModuleNotFoundError: No module named \u0027playwright\u0027",
+                                   "stages":  [
+
+                                              ]
+                               }
+               },
+    "logs_tail":  [
+                      "CGMD_EXIT_CODE=1 "
+                  ],
+    "note":  "",
+    "requested_by":  "user",
+    "peer":  "hukeying85-ux/0fuye#arena/7ed6241a-0fuye",
+    "worker":  "DESKTOP-IEUDGS5",
+    "started_at":  "2026-12-08T15:46:26+08:00",
+    "finished_at":  "2026-12-08T15:46:30+08:00",
+    "seconds":  4.21
+}
