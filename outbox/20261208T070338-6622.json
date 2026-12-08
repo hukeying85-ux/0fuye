@@ -1,0 +1,50 @@
+{
+    "schema":  "cgmd.mailbox.result.v1",
+    "id":  "20261208T070338-6622",
+    "kind":  "douyin",
+    "status":  "fail",
+    "summary":  "douyin -\u003e fail: 0 张原片 -\u003e C:\\cgmd\\0fuye\\results\\cgmd\\douyin\\20261208-150528",
+    "detail":  {
+                   "url":  "https://v.douyin.com/so93kOotUVg/",
+                   "engine":  "auto",
+                   "python":  "py -3",
+                   "outdir":  "C:\\cgmd\\0fuye\\results\\cgmd\\douyin\\20261208-150528",
+                   "seconds":  4.2,
+                   "exit_code":  1,
+                   "command":  "py -3 \"C:\\cgmd\\0fuye\\skills\\cgmd-hub\\scripts\\fetch_douyin.py\" --url \"https://v.douyin.com/so93kOotUVg/\" --outdir \"C:\\cgmd\\0fuye\\results\\cgmd\\douyin\\20261208-150528\" --out \"C:\\cgmd\\0fuye\\results\\cgmd\\douyin\\20261208-150528\\receipt.json\" --engine auto --max 0 --quiet",
+                   "receipt":  {
+                                   "ok":  false,
+                                   "schema":  "cgmd.douyin.v1",
+                                   "action":  "note",
+                                   "note_id":  "7709428439875227240",
+                                   "title":  "",
+                                   "author":  "",
+                                   "final_url":  "https://www.iesdouyin.com/share/note/7709428439875227240/?from_ssr=1\u0026video_share_track_ver=\u0026did=MS4wLjABAAAAYe19KxLn30xW_4AE1gqq56SBTm6RIblbwRFEvG-M3EU\u0026mid=7691968789462173736\u0026ts=1796712718\u0026share_track_info=%7B%22link_description_type%22:%22%22%7D\u0026region=CN\u0026share_sign=QibexLDjt0ZZRYFykwfD8ZH6LRV6oo4UjVRZNAT9gaI-\u0026tt_from=copy\u0026with_sec_did=1\u0026from_aid=1128\u0026titleType=title\u0026utm_source=copy\u0026utm_medium=ios\u0026activity_info=%7B%22social_share_time%22:%221796712723%22,%22social_author_id%22:%227703136776281785381%22,%22social_share_id%22:%221414446414568560_1796712723%22,%22social_share_user_id%22:%221414446414568560%22%7D\u0026timestamp=1796712724\u0026share_version=410100\u0026ug_share_id=c968c2c99777_1796712727105\u0026u_code=1b36l197cbf1\u0026iid=MS4wLjABAAAA6N_Dz-DI4v-DAjW9UZ6to6AWuYg77vSysGCiXifZzCVuj6QOWaDG09T7zFYhT6k3\u0026utm_campaign=client_share\u0026app=aweme\u0026schema_type=37",
+                                   "outdir":  "C:\\cgmd\\0fuye\\results\\cgmd\\douyin\\20261208-150528",
+                                   "count":  0,
+                                   "manifest":  "C:\\cgmd\\0fuye\\results\\cgmd\\douyin\\20261208-150528\\原片清单.md",
+                                   "attempts":  [
+                                                    {
+                                                        "engine":  "http",
+                                                        "html_bytes":  74830,
+                                                        "router":  true
+                                                    }
+                                                ],
+                                   "seconds":  4.0,
+                                   "files":  [
+
+                                             ],
+                                   "summary":  "0 张原片 -\u003e C:\\cgmd\\0fuye\\results\\cgmd\\douyin\\20261208-150528"
+                               }
+               },
+    "logs_tail":  [
+                      "CGMD_EXIT_CODE=1 "
+                  ],
+    "note":  "",
+    "requested_by":  "user",
+    "peer":  "hukeying85-ux/0fuye#arena/7ed6241a-0fuye",
+    "worker":  "DESKTOP-IEUDGS5",
+    "started_at":  "2026-12-08T15:05:28+08:00",
+    "finished_at":  "2026-12-08T15:05:32+08:00",
+    "seconds":  4.57
+}
