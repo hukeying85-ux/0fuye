@@ -86,6 +86,7 @@
 | `inbox/*.json` 用到时懒加载单个 blob | 只下载真正要看的那几 KB |
 | 分支清单按 `peer_refresh_minutes`（默认 5）缓存 | 8 个 `ls-remote` 不再吃掉 60 s 轮询 |
 | 本分支回执在扫对端**之前**先推送 | 对端再大也拖不慢本分支的回执 |
+| `--filter=blob:limit=4k`（不是 `blob:none`） | 只跳过模型级大 blob；`blob:none` 连 inbox 那几百字节的请求也省了，fetch-by-URL 没有 promisor remote，`git show` 取不回来 → `peer request JSON could not be parsed`（2026-12-08 14:37 实测）。`blob:limit=4k`：leanrea 26 分支 **962 KB / 3 s** |
 | `-c http.lowSpeedTime=30`（`fetch` 与 `ls-remote` 都带） | 慢链路直接超时失败，而不是挂死整个周期 |
 | `peer_cycle_seconds`（默认 120）整轮预算 + 轮转 | 最久没扫的仓库先扫，预算用完剩下的记为 `deferred` 排到下一轮 |
 | tracking ref 用配置里的稳定序号 | 轮转不会把对端换到另一个 ref 上重复下载 |
@@ -113,3 +114,24 @@ cd /tmp/desk && git fetch origin hub/mailbox && git show FETCH_HEAD:outbox/<id>.
 * `:8765` 局域网桥是**手动启动**的（`Invoke-CgmdBridge.ps1`），`deskfix`/`sync`/watchdog
   都不会拉起它；`allow_shell:false` 也挡住了远程 `shell`。跨网段访问只能走信箱。
 * 沙箱不在 Tailscale 网内，直连 `100.84.137.117` 必然超时 —— 这不是台式机宕机的证据。
+
+
+## 七、验证记录（2026-12-08 14:42，真机）
+
+`deskdiag 20261208T064219-179d` → `status ok`，**3.99 s** 跑完，`peers` 8 条全绿：
+
+| 对端 | refs | 状态 |
+| --- | --- | --- |
+| `hukeying85-ux/0fuye#arena/7ed6241a-0fuye` | 16 | `ran 1`（当场跑掉一封 deskdiag） |
+| `hukeying85-ux/leanrea` | 26 | `empty`（能扫、无单） |
+| `hukeying85-ux/JevHarness` | 6 | `empty` |
+| `hukeying85-ux/AgentArena` | 4 | `empty` |
+| `hukeying85-ux/EAgentX` | 3 | `empty` |
+| `hukeying85-ux/skills` | 2 | `empty` |
+| `hukeying85-ux/FDE-the-Guidance-Book-of-Forward-Deployed-Engineer` | 1 | `empty` |
+| `hukeying85-ux/mu` | 1 | `empty` |
+
+合计 **59 个 ref**，整轮（含 job 执行）4 秒。`doctor`: `alive:true`、`can_serve_every_branch:true`、
+`queued_on_desk:0`、`verdict: every branch can queue work`。
+
+对照事故期：同一份扫描在 2026-12-07 需要 >95 分钟（被上限切死）且 6/8 仓库 unreachable。
