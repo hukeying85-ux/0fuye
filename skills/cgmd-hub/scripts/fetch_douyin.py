@@ -600,6 +600,8 @@ def run(args) -> dict:
         best = None
         variant = ""
         last_error = ""
+        checks = []
+        tried = set()
         for candidate_url in candidates:
             base_url = original_url(candidate_url)
             query = candidate_url.split("?", 1)[1] if "?" in candidate_url else ""
@@ -608,27 +610,37 @@ def run(args) -> dict:
                  "https://www.douyin.com/", ""),
                 ("stripped", base_url, "https://www.douyin.com/", ""),
                 ("template", candidate_url, "https://www.douyin.com/", ""),
+                ("q75-image", base_url + "~tplv-dy-aweme-images:q75.image" +
+                 (("?" + query) if query else ""), "https://www.douyin.com/", ""),
                 ("stripped+desktop", base_url, "https://www.douyin.com/",
                  "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
                  "(KHTML, like Gecko) Chrome/124.0 Safari/537.36"),
             )
             for name, url_to_try, referer, ua in ladder:
+                key = (url_to_try, ua)
+                if key in tried:
+                    continue
+                tried.add(key)
+                check = {"variant": name, "host": urllib.parse.urlsplit(url_to_try).netloc}
                 try:
-                    data = http_get(url_to_try, args.timeout, referer=referer, ua=ua)
+                    data = http_get(url_to_try, min(args.timeout, 8), referer=referer, ua=ua)
                 except Exception as exc:
                     last_error = "%s: %s" % (name, exc)
+                    check["error"] = str(exc)[:160]
+                    checks.append(check)
                     continue
                 if not looks_like_image(data):
                     last_error = "%s: not an image" % name
+                    check["error"] = "not an image"
+                    checks.append(check)
                     continue
                 size = webp_size(data)
-                area = (size[0] * size[1]) if size else len(data)
-                if best is None or area > best[0]:
+                check.update({"bytes": len(data), "size": size,
+                              "sha256": hashlib.sha256(data).hexdigest()})
+                checks.append(check)
+                area = (size[0] * size[1]) if size else 0
+                if best is None or (area, len(data)) > (best[0], len(best[1])):
                     best = (area, data, size, name, base_url)
-                if size and size[0] >= 2000:
-                    break  # already an original-sized frame
-            if best is not None and best[0] >= 2000 * 2000:
-                break
         if best is None:
             files.append({"index": index, "url": candidates[0], "error": last_error or "no image"})
             continue
@@ -649,7 +661,8 @@ def run(args) -> dict:
             "index": index, "name": name, "path": path, "variant": variant,
             "bytes": len(data), "sha256": hashlib.sha256(data).hexdigest()[:16],
             "width": size[0] if size else None, "height": size[1] if size else None,
-            "source": base_url, "candidates": len(candidates),
+            "source": base_url, "candidates": len(candidates), "verification": checks,
+            "original_verified": False,
         })
 
     manifest = os.path.join(outdir, "原片清单.md")
@@ -688,7 +701,7 @@ def run(args) -> dict:
         "shape": shape,
         "seconds": round(time.time() - started, 1),
         "files": files,
-        "summary": "%d 张原片 -> %s" % (len(good), outdir),
+        "summary": "%d 张候选图片（未证实原始上传） -> %s" % (len(good), outdir),
     }
 
 
