@@ -1,6 +1,6 @@
 {
     "schema":  "cgmd.mailbox.worker.v1",
-    "generated_at":  "2026-12-08T15:12:11+08:00",
+    "generated_at":  "2026-12-08T15:15:46+08:00",
     "host":  "DESKTOP-IEUDGS5",
     "ref":  "hub/mailbox",
     "state":  "ran",
@@ -177,11 +177,6 @@
                      "20261208T065542-765c":  1
                  },
     "log_tail":  [
-                     "    + CategoryInfo          : NotSpecified: (fatal: Cannot p... been disabled.:String) [], RemoteException",
-                     "    + FullyQualifiedErrorId : NativeCommandError",
-                     " ",
-                     "To https://github.com/hukeying85-ux/0fuye.git",
-                     " ! [rejected]            HEAD -\u003e hub/mailbox (fetch first)",
                      "error: failed to push some refs to \u0027https://github.com/hukeying85-ux/0fuye.git\u0027",
                      "hint: Updates were rejected because the remote contains work that you do not",
                      "hint: have locally. This is usually caused by another repository pushing to",
@@ -236,7 +231,12 @@
                      "2026-12-08 15:10:32 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261208T070923-7593 (douyin) -\u003e fail: douyin -\u003e fail: 0 张原片 -\u003e C:\\cgmd\\0fuye\\results\\cgmd\\douyin\\20261208-151027",
                      "2026-12-08 15:11:15 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-08 15:11:19 [INFO] job kind=gmx",
-                     "2026-12-08 15:11:20 [INFO] peer hukeying85-ux/JevHarness [hub/mailbox] job 20261208T071117-1481 (gmx) -\u003e ok: gmx --version exit 0: CGMD_EXIT_CODE=0 "
+                     "2026-12-08 15:11:20 [INFO] peer hukeying85-ux/JevHarness [hub/mailbox] job 20261208T071117-1481 (gmx) -\u003e ok: gmx --version exit 0: CGMD_EXIT_CODE=0 ",
+                     "2026-12-08 15:14:17 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-08 15:14:22 [INFO] job kind=cgmd",
+                     "2026-12-08 15:14:22 [INFO] peer hukeying85-ux/JevHarness [hub/mailbox] job 20261208T071224-535f (cgmd) -\u003e unsupported: unknown kind: cgmd",
+                     "2026-12-08 15:15:25 [INFO] job kind=douyin",
+                     "2026-12-08 15:15:40 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261208T071327-5090 (douyin) -\u003e fail: douyin -\u003e fail: 0 张原片 -\u003e C:\\cgmd\\0fuye\\results\\cgmd\\douyin\\20261208-151525"
                  ],
     "call_tail":  [
 
@@ -353,8 +353,8 @@
                   },
                   {
                       "peer":  "hukeying85-ux/0fuye#arena/7ed6241a-0fuye",
-                      "status":  "empty",
-                      "ran":  0,
+                      "status":  "ran",
+                      "ran":  1,
                       "note":  "16 branch(es) scanned",
                       "refs":  [
                                    "arena/32cd826e-0fuye",
@@ -378,13 +378,33 @@
               ],
     "processed":  [
                       {
-                          "id":  "20261208T071117-1481",
-                          "kind":  "gmx",
-                          "status":  "ok",
-                          "summary":  "gmx --version exit 0: CGMD_EXIT_CODE=0 "
+                          "id":  "20261208T071224-535f",
+                          "kind":  "cgmd",
+                          "status":  "unsupported",
+                          "summary":  "unknown kind: cgmd"
+                      },
+                      {
+                          "id":  "20261208T071327-5090",
+                          "kind":  "douyin",
+                          "status":  "fail",
+                          "summary":  "douyin -\u003e fail: 0 张原片 -\u003e C:\\cgmd\\0fuye\\results\\cgmd\\douyin\\20261208-151525"
                       }
                   ],
     "recent":  [
+                   {
+                       "id":  "20261208T071224-535f",
+                       "kind":  "cgmd",
+                       "status":  "unsupported",
+                       "summary":  "unknown kind: cgmd",
+                       "finished_at":  "2026-12-08T15:14:22+08:00"
+                   },
+                   {
+                       "id":  "20261208T071327-5090",
+                       "kind":  "douyin",
+                       "status":  "fail",
+                       "summary":  "douyin -\u003e fail: 0 张原片 -\u003e C:\\cgmd\\0fuye\\results\\cgmd\\douyin\\20261208-151525",
+                       "finished_at":  "2026-12-08T15:15:40+08:00"
+                   },
                    {
                        "id":  "20261208T071117-1481",
                        "kind":  "gmx",
@@ -510,20 +530,6 @@
                        "status":  "ok",
                        "summary":  "F: watcher task staged and left disabled; legacy watcher unchanged; backups in F:\\cgmd\\results\\legacy-cgmd-100ns-20261030\\scheduled-task-backups",
                        "finished_at":  "2026-12-08T14:49:24+08:00"
-                   },
-                   {
-                       "id":  "20261208T064455-16a7",
-                       "kind":  "files",
-                       "status":  "ok",
-                       "summary":  "deployed locked repository at F:\\cgmd\\0fuye on arena/88ba3795-0fuye / 2cc819dc5ffcc2c23d6ed2460a8545f3452fc3eb",
-                       "finished_at":  "2026-12-08T14:46:35+08:00"
-                   },
-                   {
-                       "id":  "20261208T064602-4ca9",
-                       "kind":  "selfcheck",
-                       "status":  "fail",
-                       "summary":  "selfcheck: 15 pass / 3 warn / 0 fail",
-                       "finished_at":  "2026-12-08T14:47:53+08:00"
                    }
                ]
 }
