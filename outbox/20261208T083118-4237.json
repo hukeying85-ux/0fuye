@@ -1,0 +1,971 @@
+{
+    "schema":  "cgmd.mailbox.result.v1",
+    "id":  "20261208T083118-4237",
+    "kind":  "douyin",
+    "status":  "ok",
+    "summary":  "douyin -\u003e ok: 3 张候选图片（未证实原始上传） -\u003e C:\\cgmd\\0fuye\\results\\cgmd\\douyin\\20261208-163311",
+    "detail":  {
+                   "url":  "https://v.douyin.com/so93kOotUVg/",
+                   "engine":  "auto",
+                   "python":  "py -3",
+                   "outdir":  "C:\\cgmd\\0fuye\\results\\cgmd\\douyin\\20261208-163311",
+                   "seconds":  216,
+                   "exit_code":  0,
+                   "command":  "py -3 \"C:\\cgmd\\0fuye\\skills\\cgmd-hub\\scripts\\fetch_douyin.py\" --url \"https://v.douyin.com/so93kOotUVg/\" --outdir \"C:\\cgmd\\0fuye\\results\\cgmd\\douyin\\20261208-163311\" --out \"C:\\cgmd\\0fuye\\results\\cgmd\\douyin\\20261208-163311\\receipt.json\" --engine auto --max 0 --quiet",
+                   "receipt":  {
+                                   "ok":  true,
+                                   "schema":  "cgmd.douyin.v1",
+                                   "action":  "note",
+                                   "note_id":  "7709428439875227240",
+                                   "title":  "少女的心事是不融的雪。#胡桃 #原神 #原神胡桃 #插画 #壁纸",
+                                   "author":  "不吃苹果",
+                                   "final_url":  "https://www.iesdouyin.com/share/note/7709428439875227240/",
+                                   "outdir":  "C:\\cgmd\\0fuye\\results\\cgmd\\douyin\\20261208-163311",
+                                   "count":  3,
+                                   "manifest":  "C:\\cgmd\\0fuye\\results\\cgmd\\douyin\\20261208-163311\\原片清单.md",
+                                   "attempts":  [
+                                                    {
+                                                        "engine":  "page",
+                                                        "url":  "https://www.iesdouyin.com/share/note/7709428439875227240/?from_ssr=1\u0026video_share",
+                                                        "photos":  0
+                                                    },
+                                                    {
+                                                        "engine":  "page",
+                                                        "url":  "https://www.iesdouyin.com/share/note/7709428439875227240/",
+                                                        "photos":  3
+                                                    },
+                                                    {
+                                                        "engine":  "page",
+                                                        "url":  "https://www.iesdouyin.com/share/video/7709428439875227240/",
+                                                        "photos":  3
+                                                    },
+                                                    {
+                                                        "engine":  "api",
+                                                        "url":  "https://www.iesdouyin.com/web/api/v2/aweme/iteminfo/?item_ids=770942843987522724",
+                                                        "bytes":  129,
+                                                        "photos":  0
+                                                    },
+                                                    {
+                                                        "engine":  "api",
+                                                        "url":  "https://www.iesdouyin.com/aweme/v1/web/aweme/detail/?aweme_id=770942843987522724",
+                                                        "error":  "HTTP Error 403: Forbidden"
+                                                    },
+                                                    {
+                                                        "engine":  "api",
+                                                        "url":  "https://www.douyin.com/aweme/v1/web/aweme/detail/?aweme_id=7709428439875227240\u0026d",
+                                                        "error":  "HTTP Error 403: Forbidden"
+                                                    },
+                                                    {
+                                                        "engine":  "http",
+                                                        "html_bytes":  164361,
+                                                        "router":  true,
+                                                        "photos_in_payload":  3
+                                                    }
+                                                ],
+                                   "shape":  [
+                                                 {
+                                                     "path":  "$.loaderData.note_(id)/page.videoInfoRes.item_list[0].author.avatar_thumb",
+                                                     "keys":  [
+                                                                  "height",
+                                                                  "uri",
+                                                                  "url_list",
+                                                                  "width"
+                                                              ],
+                                                     "first_url":  "https://p26.douyinpic.com/aweme/100x100/aweme-avatar/tos-cn-avt-0015_3bbf8413a9d2da2c8c1c2ddb788771e1.jpeg?from=327834062",
+                                                     "urls":  3
+                                                 },
+                                                 {
+                                                     "path":  "$.loaderData.note_(id)/page.videoInfoRes.item_list[0].author.avatar_medium",
+                                                     "keys":  [
+                                                                  "height",
+                                                                  "uri",
+                                                                  "url_list",
+                                                                  "width"
+                                                              ],
+                                                     "first_url":  "https://p26.douyinpic.com/aweme/100x100/aweme-avatar/tos-cn-avt-0015_3bbf8413a9d2da2c8c1c2ddb788771e1.jpeg?from=327834062",
+                                                     "urls":  3
+                                                 },
+                                                 {
+                                                     "path":  "$.loaderData.note_(id)/page.videoInfoRes.item_list[0].music.cover_hd",
+                                                     "keys":  [
+                                                                  "height",
+                                                                  "uri",
+                                                                  "url_list",
+                                                                  "width"
+                                                              ],
+                                                     "first_url":  "https://p11.douyinpic.com/aweme/1080x1080/tos-cn-v-2774c002/okemI12NszV9FA3fHdEtIYeXAALsCqKrfwG0AI.jpeg",
+                                                     "urls":  2
+                                                 },
+                                                 {
+                                                     "path":  "$.loaderData.note_(id)/page.videoInfoRes.item_list[0].music.cover_large",
+                                                     "keys":  [
+                                                                  "height",
+                                                                  "uri",
+                                                                  "url_list",
+                                                                  "width"
+                                                              ],
+                                                     "first_url":  "https://p11.douyinpic.com/aweme/720x720/tos-cn-v-2774c002/okemI12NszV9FA3fHdEtIYeXAALsCqKrfwG0AI.jpeg",
+                                                     "urls":  2
+                                                 },
+                                                 {
+                                                     "path":  "$.loaderData.note_(id)/page.videoInfoRes.item_list[0].music.cover_medium",
+                                                     "keys":  [
+                                                                  "height",
+                                                                  "uri",
+                                                                  "url_list",
+                                                                  "width"
+                                                              ],
+                                                     "first_url":  "https://p11.douyinpic.com/aweme/200x200/tos-cn-v-2774c002/okemI12NszV9FA3fHdEtIYeXAALsCqKrfwG0AI.jpeg",
+                                                     "urls":  2
+                                                 },
+                                                 {
+                                                     "path":  "$.loaderData.note_(id)/page.videoInfoRes.item_list[0].music.cover_thumb",
+                                                     "keys":  [
+                                                                  "height",
+                                                                  "uri",
+                                                                  "url_list",
+                                                                  "width"
+                                                              ],
+                                                     "first_url":  "https://p11.douyinpic.com/aweme/100x100/tos-cn-v-2774c002/okemI12NszV9FA3fHdEtIYeXAALsCqKrfwG0AI.jpeg",
+                                                     "urls":  2
+                                                 },
+                                                 {
+                                                     "path":  "$.loaderData.note_(id)/page.videoInfoRes.item_list[0].video.play_addr",
+                                                     "keys":  [
+                                                                  "uri",
+                                                                  "url_list"
+                                                              ],
+                                                     "first_url":  "https://aweme.snssdk.com/aweme/v1/playwm/?video_id=https://sf6-cdn-tos.douyinstatic.com/obj/tos-cn-ve-2774/oYFwQ0QM4e8C3VrgXqrf1deYiDXv3mKfMvE6OA\u0026ratio=720p\u0026lin",
+                                                     "urls":  1
+                                                 },
+                                                 {
+                                                     "path":  "$.loaderData.note_(id)/page.videoInfoRes.item_list[0].video.cover",
+                                                     "keys":  [
+                                                                  "height",
+                                                                  "uri",
+                                                                  "url_list",
+                                                                  "width"
+                                                              ],
+                                                     "first_url":  "https://p5-ex-gddgtc-sign.douyinpic.com/tos-cn-i-0813/ogWQEaIq8DADZAAxAWFwB7VADBeAlEEfI8fV9E~tplv-dy-resize-walign-adapt-aq:540:q75.webp?lk3s=138a59ce\u0026x-expires",
+                                                     "urls":  4
+                                                 },
+                                                 {
+                                                     "path":  "$.loaderData.note_(id)/page.videoInfoRes.item_list[0].images[0]",
+                                                     "keys":  [
+                                                                  "download_url_list",
+                                                                  "height",
+                                                                  "uri",
+                                                                  "url_list",
+                                                                  "width"
+                                                              ],
+                                                     "first_url":  "https://p5-ex-gddgtc-sign.douyinpic.com/tos-cn-i-0813/ogWQEaIq8DADZAAxAWFwB7VADBeAlEEfI8fV9E~tplv-dy-lqen-new-water:1440:1632:5oqW6Z-z5Y-377yaOTEyODgwMzc4NDY=:q",
+                                                     "urls":  4
+                                                 },
+                                                 {
+                                                     "path":  "$.loaderData.note_(id)/page.videoInfoRes.item_list[0].images[1]",
+                                                     "keys":  [
+                                                                  "download_url_list",
+                                                                  "height",
+                                                                  "uri",
+                                                                  "url_list",
+                                                                  "width"
+                                                              ],
+                                                     "first_url":  "https://p9-sign.douyinpic.com/tos-cn-i-0813/oYSQPAaDVEywKy9FEAAWfAIqBB86fflAA7QHH8~tplv-dy-lqen-new-water:1440:1632:5oqW6Z-z5Y-377yaOTEyODgwMzc4NDY=:q80.webp?lk",
+                                                     "urls":  4
+                                                 },
+                                                 {
+                                                     "path":  "$.loaderData.note_(id)/page.videoInfoRes.item_list[0].images[2]",
+                                                     "keys":  [
+                                                                  "download_url_list",
+                                                                  "height",
+                                                                  "uri",
+                                                                  "url_list",
+                                                                  "width"
+                                                              ],
+                                                     "first_url":  "https://p11-sign.douyinpic.com/tos-cn-i-0813/ooaDUACAEHbAQHFAViKA8yWfqQw7E8Bf6IBeA9~tplv-dy-lqen-new-water:2541:1440:5oqW6Z-z5Y-377yaOTEyODgwMzc4NDY=:q80.webp?l",
+                                                     "urls":  4
+                                                 },
+                                                 {
+                                                     "path":  "$.loaderData.note_(id)/page.videoInfoRes.item_list[0].img_bitrate[0].images[0]",
+                                                     "keys":  [
+                                                                  "download_url_list",
+                                                                  "height",
+                                                                  "uri",
+                                                                  "url_list",
+                                                                  "width"
+                                                              ],
+                                                     "first_url":  "https://p5-ex-gddgtc-sign.douyinpic.com/tos-cn-i-0813/ogWQEaIq8DADZAAxAWFwB7VADBeAlEEfI8fV9E~tplv-dy-shrink:480:544.webp?lk3s=138a59ce\u0026x-expires=1799308800\u0026x-si",
+                                                     "urls":  5
+                                                 },
+                                                 {
+                                                     "path":  "$.loaderData.note_(id)/page.videoInfoRes.item_list[0].img_bitrate[0].images[1]",
+                                                     "keys":  [
+                                                                  "download_url_list",
+                                                                  "height",
+                                                                  "uri",
+                                                                  "url_list",
+                                                                  "width"
+                                                              ],
+                                                     "first_url":  "https://p9-sign.douyinpic.com/tos-cn-i-0813/oYSQPAaDVEywKy9FEAAWfAIqBB86fflAA7QHH8~tplv-dy-shrink:480:544.webp?lk3s=138a59ce\u0026x-expires=1799308800\u0026x-signature=%2",
+                                                     "urls":  5
+                                                 },
+                                                 {
+                                                     "path":  "$.loaderData.note_(id)/page.videoInfoRes.item_list[0].img_bitrate[0].images[2]",
+                                                     "keys":  [
+                                                                  "download_url_list",
+                                                                  "height",
+                                                                  "uri",
+                                                                  "url_list",
+                                                                  "width"
+                                                              ],
+                                                     "first_url":  "https://p11-sign.douyinpic.com/tos-cn-i-0813/ooaDUACAEHbAQHFAViKA8yWfqQw7E8Bf6IBeA9~tplv-dy-shrink:640:362.webp?lk3s=138a59ce\u0026x-expires=1799308800\u0026x-signature=g",
+                                                     "urls":  5
+                                                 },
+                                                 {
+                                                     "path":  "$.loaderData.note_(id)/page.videoInfoRes.item_list[0].img_bitrate[1].images[0]",
+                                                     "keys":  [
+                                                                  "download_url_list",
+                                                                  "height",
+                                                                  "uri",
+                                                                  "url_list",
+                                                                  "width"
+                                                              ],
+                                                     "first_url":  "https://p5-ex-gddgtc-sign.douyinpic.com/tos-cn-i-0813/ogWQEaIq8DADZAAxAWFwB7VADBeAlEEfI8fV9E~tplv-dy-shrink:960:1088.webp?lk3s=138a59ce\u0026x-expires=1799308800\u0026x-s",
+                                                     "urls":  5
+                                                 },
+                                                 {
+                                                     "path":  "$.loaderData.note_(id)/page.videoInfoRes.item_list[0].img_bitrate[1].images[1]",
+                                                     "keys":  [
+                                                                  "download_url_list",
+                                                                  "height",
+                                                                  "uri",
+                                                                  "url_list",
+                                                                  "width"
+                                                              ],
+                                                     "first_url":  "https://p9-sign.douyinpic.com/tos-cn-i-0813/oYSQPAaDVEywKy9FEAAWfAIqBB86fflAA7QHH8~tplv-dy-shrink:960:1088.webp?lk3s=138a59ce\u0026x-expires=1799308800\u0026x-signature=m",
+                                                     "urls":  5
+                                                 },
+                                                 {
+                                                     "path":  "$.loaderData.note_(id)/page.videoInfoRes.item_list[0].img_bitrate[1].images[2]",
+                                                     "keys":  [
+                                                                  "download_url_list",
+                                                                  "height",
+                                                                  "uri",
+                                                                  "url_list",
+                                                                  "width"
+                                                              ],
+                                                     "first_url":  "https://p11-sign.douyinpic.com/tos-cn-i-0813/ooaDUACAEHbAQHFAViKA8yWfqQw7E8Bf6IBeA9~tplv-dy-shrink:1280:725.webp?lk3s=138a59ce\u0026x-expires=1799308800\u0026x-signature=",
+                                                     "urls":  5
+                                                 },
+                                                 {
+                                                     "path":  "$.loaderData.note_(id)/page.commentListData.comments[0].user.avatar_thumb",
+                                                     "keys":  [
+                                                                  "height",
+                                                                  "uri",
+                                                                  "url_list",
+                                                                  "width"
+                                                              ],
+                                                     "first_url":  "https://p26.douyinpic.com/aweme/100x100/aweme-avatar/tos-cn-i-0813c001_oszmAAYB7QfAuae8TFIAkmMVA6eWQBv8EAp7zc.jpeg?from=2956013662",
+                                                     "urls":  3
+                                                 },
+                                                 {
+                                                     "path":  "$.loaderData.note_(id)/page.commentListData.comments[0].user.avatar_medium",
+                                                     "keys":  [
+                                                                  "height",
+                                                                  "uri",
+                                                                  "url_list",
+                                                                  "width"
+                                                              ],
+                                                     "first_url":  "https://p26.douyinpic.com/aweme/100x100/aweme-avatar/tos-cn-i-0813c001_oszmAAYB7QfAuae8TFIAkmMVA6eWQBv8EAp7zc.jpeg?from=2956013662",
+                                                     "urls":  3
+                                                 },
+                                                 {
+                                                     "path":  "$.loaderData.note_(id)/page.commentListData.comments[0].user.cover_url[0]",
+                                                     "keys":  [
+                                                                  "height",
+                                                                  "uri",
+                                                                  "url_list",
+                                                                  "width"
+                                                              ],
+                                                     "first_url":  "https://p9-sign.douyinpic.com/obj/c8510002be9a3a61aad2?lk3s=b031305e\u0026x-expires=1797926400\u0026x-signature=D4CGr%2FdS342fmZ3NV0sdnJE2nUw%3D\u0026from=2956013662",
+                                                     "urls":  3
+                                                 },
+                                                 {
+                                                     "path":  "$.loaderData.note_(id)/page.commentListData.comments[1].user.avatar_thumb",
+                                                     "keys":  [
+                                                                  "height",
+                                                                  "uri",
+                                                                  "url_list",
+                                                                  "width"
+                                                              ],
+                                                     "first_url":  "https://p26.douyinpic.com/aweme/100x100/aweme-avatar/tos-cn-i-0813c000-ce_ooEfYA9AIEAfhQGRAqAwwszSeEFUoyyDOIYPw9.jpeg?from=2956013662",
+                                                     "urls":  3
+                                                 },
+                                                 {
+                                                     "path":  "$.loaderData.note_(id)/page.commentListData.comments[1].user.avatar_medium",
+                                                     "keys":  [
+                                                                  "height",
+                                                                  "uri",
+                                                                  "url_list",
+                                                                  "width"
+                                                              ],
+                                                     "first_url":  "https://p26.douyinpic.com/aweme/100x100/aweme-avatar/tos-cn-i-0813c000-ce_ooEfYA9AIEAfhQGRAqAwwszSeEFUoyyDOIYPw9.jpeg?from=2956013662",
+                                                     "urls":  3
+                                                 },
+                                                 {
+                                                     "path":  "$.loaderData.note_(id)/page.commentListData.comments[1].user.cover_url[0]",
+                                                     "keys":  [
+                                                                  "height",
+                                                                  "uri",
+                                                                  "url_list",
+                                                                  "width"
+                                                              ],
+                                                     "first_url":  "https://p9-sign.douyinpic.com/obj/c8510002be9a3a61aad2?lk3s=b031305e\u0026x-expires=1797926400\u0026x-signature=D4CGr%2FdS342fmZ3NV0sdnJE2nUw%3D\u0026from=2956013662",
+                                                     "urls":  3
+                                                 },
+                                                 {
+                                                     "path":  "$.loaderData.note_(id)/page.commentListData.comments[2].user.avatar_thumb",
+                                                     "keys":  [
+                                                                  "height",
+                                                                  "uri",
+                                                                  "url_list",
+                                                                  "width"
+                                                              ],
+                                                     "first_url":  "https://p26.douyinpic.com/aweme/100x100/aweme-avatar/tos-cn-avt-0015_9e9b4f33faac5939baec85e02009c640.jpeg?from=2956013662",
+                                                     "urls":  3
+                                                 },
+                                                 {
+                                                     "path":  "$.loaderData.note_(id)/page.commentListData.comments[2].user.avatar_medium",
+                                                     "keys":  [
+                                                                  "height",
+                                                                  "uri",
+                                                                  "url_list",
+                                                                  "width"
+                                                              ],
+                                                     "first_url":  "https://p26.douyinpic.com/aweme/100x100/aweme-avatar/tos-cn-avt-0015_9e9b4f33faac5939baec85e02009c640.jpeg?from=2956013662",
+                                                     "urls":  3
+                                                 },
+                                                 {
+                                                     "path":  "$.loaderData.note_(id)/page.commentListData.comments[2].user.cover_url[0]",
+                                                     "keys":  [
+                                                                  "height",
+                                                                  "uri",
+                                                                  "url_list",
+                                                                  "width"
+                                                              ],
+                                                     "first_url":  "https://p9-sign.douyinpic.com/obj/c8510002be9a3a61aad2?lk3s=b031305e\u0026x-expires=1797926400\u0026x-signature=D4CGr%2FdS342fmZ3NV0sdnJE2nUw%3D\u0026from=2956013662",
+                                                     "urls":  3
+                                                 }
+                                             ],
+                                   "seconds":  215.6,
+                                   "files":  [
+                                                 {
+                                                     "index":  1,
+                                                     "name":  "原片_01_1440x1632.webp",
+                                                     "path":  "C:\\cgmd\\0fuye\\results\\cgmd\\douyin\\20261208-163311\\原片_01_1440x1632.webp",
+                                                     "variant":  "template",
+                                                     "bytes":  219964,
+                                                     "sha256":  "05c8830caaa2ff10",
+                                                     "width":  1440,
+                                                     "height":  1632,
+                                                     "source":  "https://p5-ex-gddgtc-sign.douyinpic.com/tos-cn-i-0813/ogWQEaIq8DADZAAxAWFwB7VADBeAlEEfI8fV9E",
+                                                     "candidates":  8,
+                                                     "verification":  [
+                                                                          {
+                                                                              "variant":  "stripped+query",
+                                                                              "host":  "p5-ex-gddgtc-sign.douyinpic.com",
+                                                                              "error":  "HTTP Error 403: Forbidden"
+                                                                          },
+                                                                          {
+                                                                              "variant":  "stripped",
+                                                                              "host":  "p5-ex-gddgtc-sign.douyinpic.com",
+                                                                              "error":  "HTTP Error 403: Forbidden"
+                                                                          },
+                                                                          {
+                                                                              "variant":  "template",
+                                                                              "host":  "p5-ex-gddgtc-sign.douyinpic.com",
+                                                                              "bytes":  219964,
+                                                                              "size":  [
+                                                                                           1440,
+                                                                                           1632
+                                                                                       ],
+                                                                              "sha256":  "05c8830caaa2ff1099a61b0ec5ea90c9b333d055c9d69851b6d302042d86755f"
+                                                                          },
+                                                                          {
+                                                                              "variant":  "q75-image",
+                                                                              "host":  "p5-ex-gddgtc-sign.douyinpic.com",
+                                                                              "error":  "HTTP Error 403: Forbidden"
+                                                                          },
+                                                                          {
+                                                                              "variant":  "stripped+desktop",
+                                                                              "host":  "p5-ex-gddgtc-sign.douyinpic.com",
+                                                                              "error":  "HTTP Error 403: Forbidden"
+                                                                          },
+                                                                          {
+                                                                              "variant":  "stripped+query",
+                                                                              "host":  "p11-sign.douyinpic.com",
+                                                                              "error":  "HTTP Error 403: Forbidden"
+                                                                          },
+                                                                          {
+                                                                              "variant":  "stripped",
+                                                                              "host":  "p11-sign.douyinpic.com",
+                                                                              "error":  "HTTP Error 403: Forbidden"
+                                                                          },
+                                                                          {
+                                                                              "variant":  "template",
+                                                                              "host":  "p11-sign.douyinpic.com",
+                                                                              "bytes":  219964,
+                                                                              "size":  [
+                                                                                           1440,
+                                                                                           1632
+                                                                                       ],
+                                                                              "sha256":  "05c8830caaa2ff1099a61b0ec5ea90c9b333d055c9d69851b6d302042d86755f"
+                                                                          },
+                                                                          {
+                                                                              "variant":  "q75-image",
+                                                                              "host":  "p11-sign.douyinpic.com",
+                                                                              "error":  "HTTP Error 403: Forbidden"
+                                                                          },
+                                                                          {
+                                                                              "variant":  "stripped+desktop",
+                                                                              "host":  "p11-sign.douyinpic.com",
+                                                                              "error":  "HTTP Error 403: Forbidden"
+                                                                          },
+                                                                          {
+                                                                              "variant":  "stripped+query",
+                                                                              "host":  "p26-sign.douyinpic.com",
+                                                                              "error":  "HTTP Error 403: Forbidden"
+                                                                          },
+                                                                          {
+                                                                              "variant":  "stripped",
+                                                                              "host":  "p26-sign.douyinpic.com",
+                                                                              "error":  "HTTP Error 403: Forbidden"
+                                                                          },
+                                                                          {
+                                                                              "variant":  "template",
+                                                                              "host":  "p26-sign.douyinpic.com",
+                                                                              "bytes":  219964,
+                                                                              "size":  [
+                                                                                           1440,
+                                                                                           1632
+                                                                                       ],
+                                                                              "sha256":  "05c8830caaa2ff1099a61b0ec5ea90c9b333d055c9d69851b6d302042d86755f"
+                                                                          },
+                                                                          {
+                                                                              "variant":  "q75-image",
+                                                                              "host":  "p26-sign.douyinpic.com",
+                                                                              "error":  "HTTP Error 403: Forbidden"
+                                                                          },
+                                                                          {
+                                                                              "variant":  "stripped+desktop",
+                                                                              "host":  "p26-sign.douyinpic.com",
+                                                                              "error":  "HTTP Error 403: Forbidden"
+                                                                          },
+                                                                          {
+                                                                              "variant":  "stripped+query",
+                                                                              "host":  "p5-ex-gddgtc-sign.douyinpic.com",
+                                                                              "error":  "HTTP Error 403: Forbidden"
+                                                                          },
+                                                                          {
+                                                                              "variant":  "template",
+                                                                              "host":  "p5-ex-gddgtc-sign.douyinpic.com",
+                                                                              "bytes":  345569,
+                                                                              "size":  null,
+                                                                              "sha256":  "4d0596e9300674d39c5ac4dd62c7e6ae0db656478fd7b938090bff356fd77218"
+                                                                          },
+                                                                          {
+                                                                              "variant":  "q75-image",
+                                                                              "host":  "p5-ex-gddgtc-sign.douyinpic.com",
+                                                                              "error":  "HTTP Error 403: Forbidden"
+                                                                          },
+                                                                          {
+                                                                              "variant":  "stripped+query",
+                                                                              "host":  "p5-ex-gddgtc-sign.douyinpic.com",
+                                                                              "error":  "HTTP Error 403: Forbidden"
+                                                                          },
+                                                                          {
+                                                                              "variant":  "template",
+                                                                              "host":  "p5-ex-gddgtc-sign.douyinpic.com",
+                                                                              "bytes":  215462,
+                                                                              "size":  [
+                                                                                           1440,
+                                                                                           1632
+                                                                                       ],
+                                                                              "sha256":  "3cb117fb4c83e8168aa574eab77d6a20c8188c430e378bdd6bd7d7592afbb584"
+                                                                          },
+                                                                          {
+                                                                              "variant":  "q75-image",
+                                                                              "host":  "p5-ex-gddgtc-sign.douyinpic.com",
+                                                                              "error":  "HTTP Error 403: Forbidden"
+                                                                          },
+                                                                          {
+                                                                              "variant":  "stripped+query",
+                                                                              "host":  "p11-sign.douyinpic.com",
+                                                                              "error":  "HTTP Error 403: Forbidden"
+                                                                          },
+                                                                          {
+                                                                              "variant":  "template",
+                                                                              "host":  "p11-sign.douyinpic.com",
+                                                                              "bytes":  215462,
+                                                                              "size":  [
+                                                                                           1440,
+                                                                                           1632
+                                                                                       ],
+                                                                              "sha256":  "3cb117fb4c83e8168aa574eab77d6a20c8188c430e378bdd6bd7d7592afbb584"
+                                                                          },
+                                                                          {
+                                                                              "variant":  "q75-image",
+                                                                              "host":  "p11-sign.douyinpic.com",
+                                                                              "error":  "HTTP Error 403: Forbidden"
+                                                                          },
+                                                                          {
+                                                                              "variant":  "stripped+query",
+                                                                              "host":  "p26-sign.douyinpic.com",
+                                                                              "error":  "HTTP Error 403: Forbidden"
+                                                                          },
+                                                                          {
+                                                                              "variant":  "template",
+                                                                              "host":  "p26-sign.douyinpic.com",
+                                                                              "bytes":  215462,
+                                                                              "size":  [
+                                                                                           1440,
+                                                                                           1632
+                                                                                       ],
+                                                                              "sha256":  "3cb117fb4c83e8168aa574eab77d6a20c8188c430e378bdd6bd7d7592afbb584"
+                                                                          },
+                                                                          {
+                                                                              "variant":  "q75-image",
+                                                                              "host":  "p26-sign.douyinpic.com",
+                                                                              "error":  "HTTP Error 403: Forbidden"
+                                                                          },
+                                                                          {
+                                                                              "variant":  "stripped+query",
+                                                                              "host":  "p5-ex-gddgtc-sign.douyinpic.com",
+                                                                              "error":  "HTTP Error 403: Forbidden"
+                                                                          },
+                                                                          {
+                                                                              "variant":  "template",
+                                                                              "host":  "p5-ex-gddgtc-sign.douyinpic.com",
+                                                                              "bytes":  338184,
+                                                                              "size":  null,
+                                                                              "sha256":  "4ff249551f4a828e19ae1fc498291d328a69515a48a4c5db5bb118cd67c75642"
+                                                                          },
+                                                                          {
+                                                                              "variant":  "q75-image",
+                                                                              "host":  "p5-ex-gddgtc-sign.douyinpic.com",
+                                                                              "error":  "HTTP Error 403: Forbidden"
+                                                                          }
+                                                                      ],
+                                                     "original_verified":  false
+                                                 },
+                                                 {
+                                                     "index":  2,
+                                                     "name":  "原片_02_1440x1632.webp",
+                                                     "path":  "C:\\cgmd\\0fuye\\results\\cgmd\\douyin\\20261208-163311\\原片_02_1440x1632.webp",
+                                                     "variant":  "template",
+                                                     "bytes":  157056,
+                                                     "sha256":  "27a8ac7b9e5c61f6",
+                                                     "width":  1440,
+                                                     "height":  1632,
+                                                     "source":  "https://p9-sign.douyinpic.com/tos-cn-i-0813/oYSQPAaDVEywKy9FEAAWfAIqBB86fflAA7QHH8",
+                                                     "candidates":  8,
+                                                     "verification":  [
+                                                                          {
+                                                                              "variant":  "stripped+query",
+                                                                              "host":  "p9-sign.douyinpic.com",
+                                                                              "error":  "HTTP Error 403: Forbidden"
+                                                                          },
+                                                                          {
+                                                                              "variant":  "stripped",
+                                                                              "host":  "p9-sign.douyinpic.com",
+                                                                              "error":  "HTTP Error 403: Forbidden"
+                                                                          },
+                                                                          {
+                                                                              "variant":  "template",
+                                                                              "host":  "p9-sign.douyinpic.com",
+                                                                              "bytes":  157056,
+                                                                              "size":  [
+                                                                                           1440,
+                                                                                           1632
+                                                                                       ],
+                                                                              "sha256":  "27a8ac7b9e5c61f687b715a16f1f3728d6fa8d723c739efd7c80e46f6e233ae3"
+                                                                          },
+                                                                          {
+                                                                              "variant":  "q75-image",
+                                                                              "host":  "p9-sign.douyinpic.com",
+                                                                              "error":  "HTTP Error 403: Forbidden"
+                                                                          },
+                                                                          {
+                                                                              "variant":  "stripped+desktop",
+                                                                              "host":  "p9-sign.douyinpic.com",
+                                                                              "error":  "HTTP Error 403: Forbidden"
+                                                                          },
+                                                                          {
+                                                                              "variant":  "stripped+query",
+                                                                              "host":  "p11-sign.douyinpic.com",
+                                                                              "error":  "HTTP Error 403: Forbidden"
+                                                                          },
+                                                                          {
+                                                                              "variant":  "stripped",
+                                                                              "host":  "p11-sign.douyinpic.com",
+                                                                              "error":  "HTTP Error 403: Forbidden"
+                                                                          },
+                                                                          {
+                                                                              "variant":  "template",
+                                                                              "host":  "p11-sign.douyinpic.com",
+                                                                              "bytes":  157056,
+                                                                              "size":  [
+                                                                                           1440,
+                                                                                           1632
+                                                                                       ],
+                                                                              "sha256":  "27a8ac7b9e5c61f687b715a16f1f3728d6fa8d723c739efd7c80e46f6e233ae3"
+                                                                          },
+                                                                          {
+                                                                              "variant":  "q75-image",
+                                                                              "host":  "p11-sign.douyinpic.com",
+                                                                              "error":  "HTTP Error 403: Forbidden"
+                                                                          },
+                                                                          {
+                                                                              "variant":  "stripped+desktop",
+                                                                              "host":  "p11-sign.douyinpic.com",
+                                                                              "error":  "HTTP Error 403: Forbidden"
+                                                                          },
+                                                                          {
+                                                                              "variant":  "stripped+query",
+                                                                              "host":  "p5-ex-gddgtc-sign.douyinpic.com",
+                                                                              "error":  "HTTP Error 403: Forbidden"
+                                                                          },
+                                                                          {
+                                                                              "variant":  "stripped",
+                                                                              "host":  "p5-ex-gddgtc-sign.douyinpic.com",
+                                                                              "error":  "HTTP Error 403: Forbidden"
+                                                                          },
+                                                                          {
+                                                                              "variant":  "template",
+                                                                              "host":  "p5-ex-gddgtc-sign.douyinpic.com",
+                                                                              "bytes":  157056,
+                                                                              "size":  [
+                                                                                           1440,
+                                                                                           1632
+                                                                                       ],
+                                                                              "sha256":  "27a8ac7b9e5c61f687b715a16f1f3728d6fa8d723c739efd7c80e46f6e233ae3"
+                                                                          },
+                                                                          {
+                                                                              "variant":  "q75-image",
+                                                                              "host":  "p5-ex-gddgtc-sign.douyinpic.com",
+                                                                              "error":  "HTTP Error 403: Forbidden"
+                                                                          },
+                                                                          {
+                                                                              "variant":  "stripped+desktop",
+                                                                              "host":  "p5-ex-gddgtc-sign.douyinpic.com",
+                                                                              "error":  "HTTP Error 403: Forbidden"
+                                                                          },
+                                                                          {
+                                                                              "variant":  "stripped+query",
+                                                                              "host":  "p9-sign.douyinpic.com",
+                                                                              "error":  "HTTP Error 403: Forbidden"
+                                                                          },
+                                                                          {
+                                                                              "variant":  "template",
+                                                                              "host":  "p9-sign.douyinpic.com",
+                                                                              "error":  "\u003curlopen error [SSL: SSLV3_ALERT_HANDSHAKE_FAILURE] sslv3 alert handshake failure (_ssl.c:1010)\u003e"
+                                                                          },
+                                                                          {
+                                                                              "variant":  "q75-image",
+                                                                              "host":  "p9-sign.douyinpic.com",
+                                                                              "error":  "HTTP Error 403: Forbidden"
+                                                                          },
+                                                                          {
+                                                                              "variant":  "stripped+query",
+                                                                              "host":  "p9-sign.douyinpic.com",
+                                                                              "error":  "HTTP Error 403: Forbidden"
+                                                                          },
+                                                                          {
+                                                                              "variant":  "template",
+                                                                              "host":  "p9-sign.douyinpic.com",
+                                                                              "bytes":  154026,
+                                                                              "size":  [
+                                                                                           1440,
+                                                                                           1632
+                                                                                       ],
+                                                                              "sha256":  "58567245ddedea45856eeac187a9ba59b59ac81d7930bf70e43019f1e0c34675"
+                                                                          },
+                                                                          {
+                                                                              "variant":  "q75-image",
+                                                                              "host":  "p9-sign.douyinpic.com",
+                                                                              "error":  "HTTP Error 403: Forbidden"
+                                                                          },
+                                                                          {
+                                                                              "variant":  "stripped+query",
+                                                                              "host":  "p11-sign.douyinpic.com",
+                                                                              "error":  "HTTP Error 403: Forbidden"
+                                                                          },
+                                                                          {
+                                                                              "variant":  "template",
+                                                                              "host":  "p11-sign.douyinpic.com",
+                                                                              "bytes":  154026,
+                                                                              "size":  [
+                                                                                           1440,
+                                                                                           1632
+                                                                                       ],
+                                                                              "sha256":  "58567245ddedea45856eeac187a9ba59b59ac81d7930bf70e43019f1e0c34675"
+                                                                          },
+                                                                          {
+                                                                              "variant":  "q75-image",
+                                                                              "host":  "p11-sign.douyinpic.com",
+                                                                              "error":  "HTTP Error 403: Forbidden"
+                                                                          },
+                                                                          {
+                                                                              "variant":  "stripped+query",
+                                                                              "host":  "p5-ex-gddgtc-sign.douyinpic.com",
+                                                                              "error":  "HTTP Error 403: Forbidden"
+                                                                          },
+                                                                          {
+                                                                              "variant":  "template",
+                                                                              "host":  "p5-ex-gddgtc-sign.douyinpic.com",
+                                                                              "bytes":  154026,
+                                                                              "size":  [
+                                                                                           1440,
+                                                                                           1632
+                                                                                       ],
+                                                                              "sha256":  "58567245ddedea45856eeac187a9ba59b59ac81d7930bf70e43019f1e0c34675"
+                                                                          },
+                                                                          {
+                                                                              "variant":  "q75-image",
+                                                                              "host":  "p5-ex-gddgtc-sign.douyinpic.com",
+                                                                              "error":  "HTTP Error 403: Forbidden"
+                                                                          },
+                                                                          {
+                                                                              "variant":  "stripped+query",
+                                                                              "host":  "p9-sign.douyinpic.com",
+                                                                              "error":  "HTTP Error 403: Forbidden"
+                                                                          },
+                                                                          {
+                                                                              "variant":  "template",
+                                                                              "host":  "p9-sign.douyinpic.com",
+                                                                              "bytes":  266138,
+                                                                              "size":  null,
+                                                                              "sha256":  "37508d85ec55eccd928bf6246004fa9d026bc620f61f3bd646100dcca60f4352"
+                                                                          },
+                                                                          {
+                                                                              "variant":  "q75-image",
+                                                                              "host":  "p9-sign.douyinpic.com",
+                                                                              "error":  "HTTP Error 403: Forbidden"
+                                                                          }
+                                                                      ],
+                                                     "original_verified":  false
+                                                 },
+                                                 {
+                                                     "index":  3,
+                                                     "name":  "原片_03_2541x1440.webp",
+                                                     "path":  "C:\\cgmd\\0fuye\\results\\cgmd\\douyin\\20261208-163311\\原片_03_2541x1440.webp",
+                                                     "variant":  "template",
+                                                     "bytes":  309526,
+                                                     "sha256":  "493b2930fd8b7f62",
+                                                     "width":  2541,
+                                                     "height":  1440,
+                                                     "source":  "https://p11-sign.douyinpic.com/tos-cn-i-0813/ooaDUACAEHbAQHFAViKA8yWfqQw7E8Bf6IBeA9",
+                                                     "candidates":  8,
+                                                     "verification":  [
+                                                                          {
+                                                                              "variant":  "stripped+query",
+                                                                              "host":  "p11-sign.douyinpic.com",
+                                                                              "error":  "HTTP Error 403: Forbidden"
+                                                                          },
+                                                                          {
+                                                                              "variant":  "stripped",
+                                                                              "host":  "p11-sign.douyinpic.com",
+                                                                              "error":  "HTTP Error 403: Forbidden"
+                                                                          },
+                                                                          {
+                                                                              "variant":  "template",
+                                                                              "host":  "p11-sign.douyinpic.com",
+                                                                              "bytes":  309526,
+                                                                              "size":  [
+                                                                                           2541,
+                                                                                           1440
+                                                                                       ],
+                                                                              "sha256":  "493b2930fd8b7f62db9f1affc88b380fedd476ac03754b43e6e51c41a91babbb"
+                                                                          },
+                                                                          {
+                                                                              "variant":  "q75-image",
+                                                                              "host":  "p11-sign.douyinpic.com",
+                                                                              "error":  "HTTP Error 403: Forbidden"
+                                                                          },
+                                                                          {
+                                                                              "variant":  "stripped+desktop",
+                                                                              "host":  "p11-sign.douyinpic.com",
+                                                                              "error":  "HTTP Error 403: Forbidden"
+                                                                          },
+                                                                          {
+                                                                              "variant":  "stripped+query",
+                                                                              "host":  "p5-ex-gddgtc-sign.douyinpic.com",
+                                                                              "error":  "HTTP Error 403: Forbidden"
+                                                                          },
+                                                                          {
+                                                                              "variant":  "stripped",
+                                                                              "host":  "p5-ex-gddgtc-sign.douyinpic.com",
+                                                                              "error":  "HTTP Error 403: Forbidden"
+                                                                          },
+                                                                          {
+                                                                              "variant":  "template",
+                                                                              "host":  "p5-ex-gddgtc-sign.douyinpic.com",
+                                                                              "bytes":  309526,
+                                                                              "size":  [
+                                                                                           2541,
+                                                                                           1440
+                                                                                       ],
+                                                                              "sha256":  "493b2930fd8b7f62db9f1affc88b380fedd476ac03754b43e6e51c41a91babbb"
+                                                                          },
+                                                                          {
+                                                                              "variant":  "q75-image",
+                                                                              "host":  "p5-ex-gddgtc-sign.douyinpic.com",
+                                                                              "error":  "HTTP Error 403: Forbidden"
+                                                                          },
+                                                                          {
+                                                                              "variant":  "stripped+desktop",
+                                                                              "host":  "p5-ex-gddgtc-sign.douyinpic.com",
+                                                                              "error":  "HTTP Error 403: Forbidden"
+                                                                          },
+                                                                          {
+                                                                              "variant":  "stripped+query",
+                                                                              "host":  "p3-sign.douyinpic.com",
+                                                                              "error":  "HTTP Error 403: Forbidden"
+                                                                          },
+                                                                          {
+                                                                              "variant":  "stripped",
+                                                                              "host":  "p3-sign.douyinpic.com",
+                                                                              "error":  "HTTP Error 403: Forbidden"
+                                                                          },
+                                                                          {
+                                                                              "variant":  "template",
+                                                                              "host":  "p3-sign.douyinpic.com",
+                                                                              "bytes":  309526,
+                                                                              "size":  [
+                                                                                           2541,
+                                                                                           1440
+                                                                                       ],
+                                                                              "sha256":  "493b2930fd8b7f62db9f1affc88b380fedd476ac03754b43e6e51c41a91babbb"
+                                                                          },
+                                                                          {
+                                                                              "variant":  "q75-image",
+                                                                              "host":  "p3-sign.douyinpic.com",
+                                                                              "error":  "HTTP Error 403: Forbidden"
+                                                                          },
+                                                                          {
+                                                                              "variant":  "stripped+desktop",
+                                                                              "host":  "p3-sign.douyinpic.com",
+                                                                              "error":  "HTTP Error 403: Forbidden"
+                                                                          },
+                                                                          {
+                                                                              "variant":  "stripped+query",
+                                                                              "host":  "p11-sign.douyinpic.com",
+                                                                              "error":  "HTTP Error 403: Forbidden"
+                                                                          },
+                                                                          {
+                                                                              "variant":  "template",
+                                                                              "host":  "p11-sign.douyinpic.com",
+                                                                              "bytes":  498527,
+                                                                              "size":  null,
+                                                                              "sha256":  "a26fd90bf08d27a1283e771e0cc56797649e883733880ee430ab8b86606d76cf"
+                                                                          },
+                                                                          {
+                                                                              "variant":  "q75-image",
+                                                                              "host":  "p11-sign.douyinpic.com",
+                                                                              "error":  "HTTP Error 403: Forbidden"
+                                                                          },
+                                                                          {
+                                                                              "variant":  "stripped+query",
+                                                                              "host":  "p11-sign.douyinpic.com",
+                                                                              "error":  "HTTP Error 403: Forbidden"
+                                                                          },
+                                                                          {
+                                                                              "variant":  "template",
+                                                                              "host":  "p11-sign.douyinpic.com",
+                                                                              "bytes":  306442,
+                                                                              "size":  [
+                                                                                           2541,
+                                                                                           1440
+                                                                                       ],
+                                                                              "sha256":  "55283ff997bdae32d30f6080389a7094d48fafdf174e287af52ff21806183abc"
+                                                                          },
+                                                                          {
+                                                                              "variant":  "q75-image",
+                                                                              "host":  "p11-sign.douyinpic.com",
+                                                                              "error":  "HTTP Error 403: Forbidden"
+                                                                          },
+                                                                          {
+                                                                              "variant":  "stripped+query",
+                                                                              "host":  "p5-ex-gddgtc-sign.douyinpic.com",
+                                                                              "error":  "HTTP Error 403: Forbidden"
+                                                                          },
+                                                                          {
+                                                                              "variant":  "template",
+                                                                              "host":  "p5-ex-gddgtc-sign.douyinpic.com",
+                                                                              "bytes":  306442,
+                                                                              "size":  [
+                                                                                           2541,
+                                                                                           1440
+                                                                                       ],
+                                                                              "sha256":  "55283ff997bdae32d30f6080389a7094d48fafdf174e287af52ff21806183abc"
+                                                                          },
+                                                                          {
+                                                                              "variant":  "q75-image",
+                                                                              "host":  "p5-ex-gddgtc-sign.douyinpic.com",
+                                                                              "error":  "HTTP Error 403: Forbidden"
+                                                                          },
+                                                                          {
+                                                                              "variant":  "stripped+query",
+                                                                              "host":  "p3-sign.douyinpic.com",
+                                                                              "error":  "HTTP Error 403: Forbidden"
+                                                                          },
+                                                                          {
+                                                                              "variant":  "template",
+                                                                              "host":  "p3-sign.douyinpic.com",
+                                                                              "bytes":  306442,
+                                                                              "size":  [
+                                                                                           2541,
+                                                                                           1440
+                                                                                       ],
+                                                                              "sha256":  "55283ff997bdae32d30f6080389a7094d48fafdf174e287af52ff21806183abc"
+                                                                          },
+                                                                          {
+                                                                              "variant":  "q75-image",
+                                                                              "host":  "p3-sign.douyinpic.com",
+                                                                              "error":  "HTTP Error 403: Forbidden"
+                                                                          },
+                                                                          {
+                                                                              "variant":  "stripped+query",
+                                                                              "host":  "p11-sign.douyinpic.com",
+                                                                              "error":  "HTTP Error 403: Forbidden"
+                                                                          },
+                                                                          {
+                                                                              "variant":  "template",
+                                                                              "host":  "p11-sign.douyinpic.com",
+                                                                              "bytes":  492748,
+                                                                              "size":  null,
+                                                                              "sha256":  "d8f70dedd567691138d320372b89a0eb793ede40a18edef1e5fafd644d4480f6"
+                                                                          },
+                                                                          {
+                                                                              "variant":  "q75-image",
+                                                                              "host":  "p11-sign.douyinpic.com",
+                                                                              "error":  "HTTP Error 403: Forbidden"
+                                                                          }
+                                                                      ],
+                                                     "original_verified":  false
+                                                 }
+                                             ],
+                                   "summary":  "3 张候选图片（未证实原始上传） -\u003e C:\\cgmd\\0fuye\\results\\cgmd\\douyin\\20261208-163311"
+                               }
+               },
+    "logs_tail":  [
+                      "CGMD_EXIT_CODE=0 "
+                  ],
+    "note":  "",
+    "requested_by":  "user",
+    "peer":  "hukeying85-ux/0fuye#arena/7ed6241a-0fuye",
+    "worker":  "DESKTOP-IEUDGS5",
+    "started_at":  "2026-12-08T16:33:11+08:00",
+    "finished_at":  "2026-12-08T16:36:47+08:00",
+    "seconds":  216.44
+}
