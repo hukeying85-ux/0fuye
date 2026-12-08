@@ -91,9 +91,9 @@ _JAR = http.cookiejar.CookieJar()
 _OPENER = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(_JAR))
 
 
-def http_get(url: str, timeout: float, referer: str = "") -> bytes:
+def http_get(url: str, timeout: float, referer: str = "", ua: str = "") -> bytes:
     headers = {
-        "User-Agent": UA,
+        "User-Agent": ua or UA,
         "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,*/*;q=0.8",
         "Accept-Language": "zh-CN,zh;q=0.9,en;q=0.8",
     }
@@ -194,6 +194,13 @@ def original_url(cdn_url: str) -> str:
     return cut
 
 
+def looks_like_image(data: bytes) -> bool:
+    if not data or len(data) < 12:
+        return False
+    return (data[:4] == b"RIFF" or data[:2] == b"\xff\xd8"
+            or data[:8] == b"\x89PNG\r\n\x1a\n" or data[:6] in (b"GIF87a", b"GIF89a"))
+
+
 def _looks_like_photo(url: str) -> bool:
     lower = url.lower()
     if "~tplv" in lower:
@@ -201,46 +208,92 @@ def _looks_like_photo(url: str) -> bool:
     return lower.split("?")[0].endswith((".image", ".webp", ".jpeg", ".jpg", ".png"))
 
 
-def image_urls(router_json) -> list:
-    """Ordered, de-duplicated list of original image URLs.
+def images_arrays(router_json):
+    """Every `images` array in the payload, with the path it lives at.
 
-    Primary source: the post's own `images` array (`url_list` per photo), which
-    is exactly the list the page renders.  Falling back to every `url_list` in
-    the blob only happens when that array is absent - and then the avatar and
-    cover entries have to be filtered out by shape.
+    The payload carries several of them - a recommendation strip, the author's
+    avatar list, the post itself - and the post is not necessarily first.  So
+    they are all collected and the caller picks by path and by size instead of
+    by walk order.
     """
-    entries = []
+    found = []
 
-    def walk(node, inside_images):
+    def walk(node, path):
         if isinstance(node, dict):
             for key, value in node.items():
+                sub = path + "." + str(key)
                 if key == "images" and isinstance(value, list):
-                    for item in value:
-                        if isinstance(item, dict):
-                            urls = item.get("download_url_list") or item.get("url_list") or []
-                            urls = [u for u in urls if isinstance(u, str) and u.startswith("http")]
-                            if urls:
-                                entries.append(urls[0])
+                    items = [item for item in value if isinstance(item, dict)]
+                    if items:
+                        found.append((sub, items))
                     continue
-                walk(value, inside_images)
+                walk(value, sub)
         elif isinstance(node, list):
-            for item in node:
-                walk(item, inside_images)
+            for index, item in enumerate(node[:20]):
+                walk(item, path + "[%d]" % index)
 
-    walk(router_json, False)
-    if not entries:
+    walk(router_json, "$")
+    return found
+
+
+def image_urls(router_json) -> list:
+    """Ordered, de-duplicated original URLs of the post's own photos."""
+    arrays = images_arrays(router_json)
+    if arrays:
+        # the post's own list is the one under image_post_info / the biggest one
+        ranked = sorted(
+            arrays,
+            key=lambda pair: (1 if "image_post_info" in pair[0] else 0, len(pair[1])),
+            reverse=True)
+        entries = []
+        for _, items in [ranked[0]]:
+            for item in items:
+                urls = item.get("download_url_list") or item.get("url_list") or []
+                urls = [u for u in urls if isinstance(u, str) and u.startswith("http")]
+                if urls:
+                    entries.append(urls[0])
+    else:
         raw = []
         _walk_url_lists(router_json, raw)
         entries = [u for u in raw if _looks_like_photo(u)]
 
-    out = []
-    seen = set()
+    out, seen = [], set()
     for url in entries:
         base = original_url(url)
         if not base or base in seen:
             continue
         seen.add(base)
         out.append(base)
+    return out
+
+
+def image_sources(router_json):
+    """[(original_with_template, stripped_base)] for the post's photos."""
+    arrays = images_arrays(router_json)
+    if arrays:
+        ranked = sorted(
+            arrays,
+            key=lambda pair: (1 if "image_post_info" in pair[0] else 0, len(pair[1])),
+            reverse=True)
+        raw = []
+        for _, items in [ranked[0]]:
+            for item in items:
+                urls = item.get("download_url_list") or item.get("url_list") or []
+                urls = [u for u in urls if isinstance(u, str) and u.startswith("http")]
+                if urls:
+                    raw.append(urls[0])
+    else:
+        raw = []
+        _walk_url_lists(router_json, raw)
+        raw = [u for u in raw if _looks_like_photo(u)]
+
+    out, seen = [], set()
+    for url in raw:
+        base = original_url(url)
+        if not base or base in seen:
+            continue
+        seen.add(base)
+        out.append((url, base))
     return out
 
 
@@ -260,7 +313,7 @@ def parse_payload(html: str):
 def describe_router(router_json, limit=40):
     """A bounded shape report: which key paths carry url_list, and what the
     first URL of each looks like.  When a page's layout moves, this is what
-    tells us where - a receipt that says "0 张原片" alone says nothing."""
+    tells us where - a receipt that says "0 originals" alone says nothing."""
     found = []
 
     def walk(node, path):
@@ -285,8 +338,7 @@ def describe_router(router_json, limit=40):
     walk(router_json, "$")
     if found:
         return found
-    # No url_list anywhere: report the tree itself, to depth 4, so the next
-    # question ("where did the photo list go?") has an answer in the receipt.
+
     paths = []
 
     def shape(node, path, depth):
@@ -523,12 +575,45 @@ def run(args) -> dict:
     if args.max and len(urls) > args.max:
         urls = urls[:args.max]
 
+    sources = image_sources(router)
+    if not sources:
+        sources = [(u, u) for u in urls]
+    if args.max and len(sources) > args.max:
+        sources = sources[:args.max]
+
     files = []
-    for index, image_url in enumerate(urls, 1):
-        try:
-            data = http_get(image_url, args.timeout, referer=final_url or url)
-        except Exception as exc:
-            files.append({"index": index, "url": image_url, "error": str(exc)})
+    for index, (template_url, base_url) in enumerate(sources, 1):
+        data = None
+        variant = ""
+        last_error = ""
+        # The CDN answers 403 to a bare request even though the URL is right:
+        # it wants the douyin referer and, for the stripped object, the desktop
+        # UA.  So the ladder is (url shape) x (referer) and the receipt records
+        # which rung worked instead of hiding it.
+        ladder = (
+            ("stripped+site-referer", base_url, "https://www.douyin.com/", ""),
+            ("template+site-referer", template_url, "https://www.douyin.com/", ""),
+            ("stripped+page-referer", base_url, final_url or url, ""),
+            ("template+page-referer", template_url, final_url or url, ""),
+            ("template+site-referer+desktop-ua", template_url, "https://www.douyin.com/",
+             "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+             "(KHTML, like Gecko) Chrome/124.0 Safari/537.36"),
+        )
+        for name, candidate_url, referer, ua in ladder:
+            try:
+                data = http_get(candidate_url, args.timeout, referer=referer, ua=ua)
+                # a challenge page can answer 200 with HTML; the bytes have to
+                # look like an image before this counts as a download
+                if looks_like_image(data):
+                    variant = name
+                    break
+                data = None
+            except Exception as exc:
+                last_error = "%s: %s" % (name, exc)
+                data = None
+        if not data:
+            files.append({"index": index, "url": base_url, "template": template_url,
+                          "error": last_error or "empty response"})
             continue
         size = webp_size(data)
         ext = ".webp"
@@ -544,10 +629,10 @@ def run(args) -> dict:
         with open(path, "wb") as handle:
             handle.write(data)
         files.append({
-            "index": index, "name": name, "path": path,
+            "index": index, "name": name, "path": path, "variant": variant,
             "bytes": len(data), "sha256": hashlib.sha256(data).hexdigest()[:16],
             "width": size[0] if size else None, "height": size[1] if size else None,
-            "source": image_url,
+            "source": base_url,
         })
 
     manifest = os.path.join(outdir, "原片清单.md")

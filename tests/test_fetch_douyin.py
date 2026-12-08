@@ -98,7 +98,7 @@ def test_fetching_writes_named_originals_and_a_manifest(tmp_path, monkeypatch):
     image = _vp8x(3296, 5888)
     calls = []
 
-    def fake_get(url, timeout, referer=""):
+    def fake_get(url, timeout, referer="", ua=""):
         calls.append(url)
         if url.endswith(("/AAA", "/BBB")):
             return image
@@ -122,10 +122,12 @@ def test_fetching_writes_named_originals_and_a_manifest(tmp_path, monkeypatch):
     manifest = (outdir / "原片清单.md").read_text(encoding="utf-8")
     assert "3296x5888" in manifest
     assert "不吃苹果" in manifest
+    # the receipt says which rung of the download ladder actually worked
+    assert receipt["files"][0]["variant"].startswith("stripped")
 
 
 def test_a_challenge_page_fails_with_a_receipt_instead_of_a_traceback(tmp_path, monkeypatch):
-    monkeypatch.setattr(fd, "http_get", lambda url, timeout, referer="": b"<html>verify</html>")
+    monkeypatch.setattr(fd, "http_get", lambda url, timeout, referer="", ua="": b"<html>verify</html>")
     monkeypatch.setattr(fd, "http_final_url", lambda url, timeout: url)
     args = type("A", (), {"url": "https://v.douyin.com/x/", "outdir": str(tmp_path / "o"),
                           "engine": "http", "timeout": 2, "max": 0})()
