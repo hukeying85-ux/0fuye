@@ -264,7 +264,28 @@ def describe_router(router_json, limit=40):
                 walk(item, path + "[%d]" % index)
 
     walk(router_json, "$")
-    return found
+    if found:
+        return found
+    # No url_list anywhere: report the tree itself, to depth 4, so the next
+    # question ("where did the photo list go?") has an answer in the receipt.
+    paths = []
+
+    def shape(node, path, depth):
+        if len(paths) >= limit or depth > 4:
+            return
+        if isinstance(node, dict):
+            for key, value in node.items():
+                sub = path + "." + str(key)
+                paths.append({"path": sub, "kind": type(value).__name__,
+                              "len": (len(value) if isinstance(value, (list, dict, str)) else 0),
+                              "first_url": "", "urls": 0})
+                shape(value, sub, depth + 1)
+        elif isinstance(node, list):
+            for index, item in enumerate(node[:2]):
+                shape(item, path + "[%d]" % index, depth + 1)
+
+    shape(router_json, "$", 0)
+    return paths
 
 
 def title_and_author(router_json):
@@ -314,35 +335,67 @@ def collect_http(url: str, timeout: float):
 
 
 def collect_playwright(url: str, timeout: float):
-    """Render the page and hand back its HTML.  Imported lazily."""
+    """Render the page, keep every JSON body that looks like the post, and read
+    the rendered <img> elements.
+
+    The share endpoint stopped shipping the photo list inside _ROUTER_DATA: the
+    page fetches it over XHR afterwards.  That is why the delivery notes say
+    "Playwright 浏览器渲染 + 网络响应抓包" - so this engine keeps the responses
+    too, and the DOM images are the last honest fallback (they are the pictures
+    actually on the screen, at the size they were laid out at).
+    """
     from playwright.sync_api import sync_playwright  # noqa: F401
 
+    bodies = []
+    dom_images = []
     html = ""
     final = url
     with sync_playwright() as pw:
         browser = pw.chromium.launch(headless=True)
         page = browser.new_page(user_agent=UA, viewport={"width": 430, "height": 932})
-        seen = {}
 
         def on_response(resp):
             try:
-                if "iesdouyin.com" in resp.url and "json" in (resp.headers.get("content-type") or ""):
-                    seen.setdefault(resp.url, resp.text()[:200000])
+                ctype = (resp.headers or {}).get("content-type") or ""
+                if "json" not in ctype and "text/plain" not in ctype:
+                    return
+                if "douyin" not in resp.url:
+                    return
+                text = resp.text()
+                if '"url_list"' in text or "aweme" in text or "image_post" in text:
+                    bodies.append(text[:400000])
             except Exception:
                 pass
 
         page.on("response", on_response)
         page.goto(url, timeout=int(timeout * 1000), wait_until="domcontentloaded")
-        page.wait_for_timeout(2500)
+        page.wait_for_timeout(3000)
+        for _ in range(6):
+            try:
+                page.mouse.wheel(0, 1600)
+                page.wait_for_timeout(700)
+            except Exception:
+                break
+        try:
+            dom_images = page.evaluate(
+                """() => Array.from(document.images).map(function (img) {
+                       return {src: img.currentSrc || img.src,
+                               w: img.naturalWidth || 0, h: img.naturalHeight || 0};
+                   })""")
+        except Exception:
+            dom_images = []
         html = page.content()
         final = page.url
         browser.close()
+
     if not extract_router_json(html):
-        for body in seen.values():
-            if "_ROUTER_DATA" in body or '"url_list"' in body:
+        for body in bodies:
+            if '"url_list"' in body:
                 html = body
                 break
-    return final, html
+    if bodies and not extract_router_json(html):
+        html = bodies[0]
+    return final, html, dom_images
 
 
 # --------------------------------------------------------------------- main
@@ -367,22 +420,30 @@ def run(args) -> dict:
                              "router": bool(extract_router_json(html))})
         except Exception as exc:
             attempts.append({"engine": "http", "error": str(exc)})
+    dom_images = []
     if (not html or not extract_router_json(html)) and engine in ("auto", "playwright"):
         try:
-            final_url, html = collect_playwright(url, args.timeout)
+            final_url, html, dom_images = collect_playwright(url, args.timeout)
             attempts.append({"engine": "playwright", "html_bytes": len(html),
                              "router": bool(extract_router_json(html))})
         except Exception as exc:
             attempts.append({"engine": "playwright", "error": str(exc)})
 
     router = extract_router_json(html) if html else None
-    if not router:
+    if not router and not dom_images:
         sample = re.sub(r"\s+", " ", html)[:400] if html else ""
         return {"ok": False, "stage": "parse", "url": url, "final_url": final_url,
                 "attempts": attempts, "html_sample": sample,
                 "error": "no _ROUTER_DATA in the page (challenge page, or the layout changed)"}
 
     urls = image_urls(router)
+    for item in dom_images:
+        src = (item or {}).get("src") or ""
+        if not src.startswith("http") or int((item or {}).get("w") or 0) < 800:
+            continue
+        base = original_url(src)
+        if base and base not in urls:
+            urls.append(base)
     title, author = title_and_author(router)
     nid = note_id_from_url(final_url) or note_id_from_url(url) or "unknown"
     if args.max and len(urls) > args.max:
