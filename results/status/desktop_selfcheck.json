@@ -1,6 +1,6 @@
 {
     "schema":  "cgmd.selfcheck.v1",
-    "checked_at":  "2026-12-08T15:24:50+08:00",
+    "checked_at":  "2026-12-08T16:31:41+08:00",
     "overall":  "warn",
     "exit_code":  6,
     "config":  "C:\\cgmd\\0fuye\\skills\\cgmd-hub\\config\\cgmd_hub.local.json",
@@ -30,14 +30,14 @@
                  "panel_dir":  "C:\\cgmd\\0fuye\\code\\panel",
                  "root":  "C:\\0apps\\ArenaDesk",
                  "version":  "2.8.0",
-                 "http":  "up"
+                 "http":  "down"
              },
     "summary":  {
                     "checks":  18,
-                    "passed":  15,
-                    "warnings":  3,
+                    "passed":  14,
+                    "warnings":  4,
                     "failed":  0,
-                    "seconds":  29.8
+                    "seconds":  28
                 },
     "checks":  [
                    {
@@ -45,35 +45,35 @@
                        "title":  "repository clone",
                        "status":  "pass",
                        "detail":  "C:\\cgmd\\0fuye",
-                       "seconds":  0.07
+                       "seconds":  0.06
                    },
                    {
                        "id":  "origin",
                        "title":  "origin lock",
                        "status":  "pass",
                        "detail":  "https://github.com/hukeying85-ux/0fuye.git",
-                       "seconds":  0.12
+                       "seconds":  0.15
                    },
                    {
                        "id":  "branch",
                        "title":  "branch synchronisation",
                        "status":  "pass",
-                       "detail":  "arena/4dd6f102-0fuye @ 9b5bb1c76 (ahead 0, behind 0)",
-                       "seconds":  2.05
+                       "detail":  "arena/4dd6f102-0fuye @ 3b2e7d164 (ahead 0, behind 0)",
+                       "seconds":  3
                    },
                    {
                        "id":  "creds",
                        "title":  "git credentials",
                        "status":  "pass",
                        "detail":  "hukeying85-ux / store --file=C:/cgmd/0fuye/skills/cgmd-hub/state/git-credentials",
-                       "seconds":  0.09
+                       "seconds":  0.1
                    },
                    {
                        "id":  "wsl",
                        "title":  "WSL2 distro",
                        "status":  "pass",
                        "detail":  "Ubuntu-18.04 | Ubuntu 18.04.6 LTS | 48 cores | 31.2 GB RAM",
-                       "seconds":  19.68
+                       "seconds":  18.68
                    },
                    {
                        "id":  "gpu",
@@ -141,8 +141,8 @@
                    {
                        "id":  "desk-http",
                        "title":  "Arena Desk panel",
-                       "status":  "pass",
-                       "detail":  "127.0.0.1:18765 | version 2.8.0 | 8 tasks | /mobile 200 | /assets/boot-mascot.jpg 200 | /style.css 200",
+                       "status":  "warn",
+                       "detail":  "no answer on 127.0.0.1:18765 | start it with code/panel/launch_panel.ps1",
                        "seconds":  0
                    },
                    {
@@ -156,7 +156,7 @@
                        "id":  "task",
                        "title":  "poll task",
                        "status":  "pass",
-                       "detail":  "CGMD-Hub-Poll | state Ready | last run 12/08/2026 15:24:24 | result 0",
+                       "detail":  "CGMD-Hub-Poll | state Ready | last run 12/08/2026 16:31:31 | result 0",
                        "seconds":  0
                    },
                    {
@@ -164,7 +164,7 @@
                        "title":  "phone beacon",
                        "status":  "pass",
                        "detail":  "POST https://ntfy.sh/arena-beacon-95bc796a66",
-                       "seconds":  2.73
+                       "seconds":  2.5
                    }
                ]
 }

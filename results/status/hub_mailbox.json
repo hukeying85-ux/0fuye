@@ -1,6 +1,6 @@
 {
     "schema":  "cgmd.mailbox.worker.v1",
-    "generated_at":  "2026-12-08T16:29:57+08:00",
+    "generated_at":  "2026-12-08T16:31:48+08:00",
     "host":  "DESKTOP-IEUDGS5",
     "ref":  "hub/mailbox",
     "state":  "ran",
@@ -177,9 +177,6 @@
                      "20261208T065542-765c":  1
                  },
     "log_tail":  [
-                     "2026-12-08 15:21:42 [INFO] job kind=cgmd",
-                     "2026-12-08 15:21:42 [INFO] peer hukeying85-ux/JevHarness [hub/mailbox] job 20261208T071821-1c9e (cgmd) -\u003e unsupported: unknown kind: cgmd",
-                     "2026-12-08 15:22:51 [INFO] job kind=douyin",
                      "2026-12-08 15:23:29 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261208T072014-6728 (douyin) -\u003e ok: douyin -\u003e ok: 3 张原片 -\u003e C:\\cgmd\\0fuye\\results\\cgmd\\douyin\\20261208-152251",
                      "2026-12-08 15:24:15 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-08 15:24:19 [INFO] job kind=selfcheck",
@@ -236,7 +233,10 @@
                      "2026-12-08 16:26:20 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-08 16:28:32 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-08 16:29:41 [INFO] job kind=files",
-                     "2026-12-08 16:29:48 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/e4e7e264-0fuye-jobs] job 20261208T082853-a3aa (files) -\u003e ok: survey: 23 source file(s), 31302199 bytes; F ready True; target conflicts 0"
+                     "2026-12-08 16:29:48 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/e4e7e264-0fuye-jobs] job 20261208T082853-a3aa (files) -\u003e ok: survey: 23 source file(s), 31302199 bytes; F ready True; target conflicts 0",
+                     "2026-12-08 16:30:17 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-08 16:31:11 [INFO] job kind=selfcheck",
+                     "2026-12-08 16:31:42 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/e4e7e264-0fuye-jobs] job 20261208T082856-6db0 (selfcheck) -\u003e fail: selfcheck: 14 pass / 4 warn / 0 fail"
                  ],
     "call_tail":  [
 
@@ -380,13 +380,20 @@
               ],
     "processed":  [
                       {
-                          "id":  "20261208T082853-a3aa",
-                          "kind":  "files",
-                          "status":  "ok",
-                          "summary":  "survey: 23 source file(s), 31302199 bytes; F ready True; target conflicts 0"
+                          "id":  "20261208T082856-6db0",
+                          "kind":  "selfcheck",
+                          "status":  "fail",
+                          "summary":  "selfcheck: 14 pass / 4 warn / 0 fail"
                       }
                   ],
     "recent":  [
+                   {
+                       "id":  "20261208T082856-6db0",
+                       "kind":  "selfcheck",
+                       "status":  "fail",
+                       "summary":  "selfcheck: 14 pass / 4 warn / 0 fail",
+                       "finished_at":  "2026-12-08T16:31:42+08:00"
+                   },
                    {
                        "id":  "20261208T082853-a3aa",
                        "kind":  "files",
@@ -519,13 +526,6 @@
                        "status":  "fail",
                        "summary":  "douyin -\u003e fail: 0 张原片 -\u003e C:\\cgmd\\0fuye\\results\\cgmd\\douyin\\20261208-151027",
                        "finished_at":  "2026-12-08T15:10:32+08:00"
-                   },
-                   {
-                       "id":  "20261208T070238-3695",
-                       "kind":  "gmx",
-                       "status":  "fail",
-                       "summary":  "gmx mdrun -s cgmd_100ns_prod.tpr -nsteps 100 -deffnm deskprobe -ntmpi 1 -ntomp 12 -nb gpu -pme gpu -bonded gpu exit 1: CGMD_EXIT_CODE=1 ",
-                       "finished_at":  "2026-12-08T15:06:22+08:00"
                    }
                ]
 }
