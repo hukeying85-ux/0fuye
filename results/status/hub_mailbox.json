@@ -1,6 +1,6 @@
 {
     "schema":  "cgmd.mailbox.worker.v1",
-    "generated_at":  "2026-12-08T15:25:43+08:00",
+    "generated_at":  "2026-12-08T15:37:47+08:00",
     "host":  "DESKTOP-IEUDGS5",
     "ref":  "hub/mailbox",
     "state":  "ran",
@@ -177,12 +177,6 @@
                      "20261208T065542-765c":  1
                  },
     "log_tail":  [
-                     "2026-12-08 14:55:59 [INFO] peer hukeying85-ux/JevHarness [hub/mailbox] job 20261208T065506-4ab7 (pipeline) -\u003e unsupported: python 3.12.10 is missing: vermouth, insane (rerun with install=true)",
-                     "2026-12-08 14:56:18 [WARN] mailbox push rejected (attempt 1): git.exe : fatal: Cannot prompt because user interactivity has been disabled.",
-                     "所在位置 C:\\cgmd\\0fuye\\skills\\cgmd-hub\\runner\\Invoke-CgmdMailbox.ps1:145 字符: 19",
-                     "+         $output = \u0026 git -C $Directory @GitArgs 2\u003e\u00261 | Out-String",
-                     "+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
-                     "    + CategoryInfo          : NotSpecified: (fatal: Cannot p... been disabled.:String) [], RemoteException",
                      "    + FullyQualifiedErrorId : NativeCommandError",
                      " ",
                      "To https://github.com/hukeying85-ux/0fuye.git",
@@ -236,7 +230,13 @@
                      "2026-12-08 15:23:29 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261208T072014-6728 (douyin) -\u003e ok: douyin -\u003e ok: 3 张原片 -\u003e C:\\cgmd\\0fuye\\results\\cgmd\\douyin\\20261208-152251",
                      "2026-12-08 15:24:15 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-08 15:24:19 [INFO] job kind=selfcheck",
-                     "2026-12-08 15:24:50 [INFO] peer hukeying85-ux/JevHarness [hub/mailbox] job 20261208T072349-5ada (selfcheck) -\u003e fail: selfcheck: 15 pass / 3 warn / 0 fail"
+                     "2026-12-08 15:24:50 [INFO] peer hukeying85-ux/JevHarness [hub/mailbox] job 20261208T072349-5ada (selfcheck) -\u003e fail: selfcheck: 15 pass / 3 warn / 0 fail",
+                     "2026-12-08 15:27:33 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-08 15:29:17 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-08 15:31:17 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-08 15:33:29 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-08 15:34:31 [INFO] job kind=douyin",
+                     "2026-12-08 15:37:43 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261208T073318-71ba (douyin) -\u003e ok: douyin -\u003e ok: 3 张原片 -\u003e C:\\cgmd\\0fuye\\results\\cgmd\\douyin\\20261208-153431"
                  ],
     "call_tail":  [
 
@@ -254,8 +254,8 @@
     "peers":  [
                   {
                       "peer":  "hukeying85-ux/JevHarness",
-                      "status":  "ran",
-                      "ran":  1,
+                      "status":  "empty",
+                      "ran":  0,
                       "note":  "6 branch(es) scanned",
                       "refs":  [
                                    "arena/03860148-jevharness",
@@ -353,8 +353,8 @@
                   },
                   {
                       "peer":  "hukeying85-ux/0fuye#arena/7ed6241a-0fuye",
-                      "status":  "empty",
-                      "ran":  0,
+                      "status":  "ran",
+                      "ran":  1,
                       "note":  "16 branch(es) scanned",
                       "refs":  [
                                    "arena/32cd826e-0fuye",
@@ -378,13 +378,20 @@
               ],
     "processed":  [
                       {
-                          "id":  "20261208T072349-5ada",
-                          "kind":  "selfcheck",
-                          "status":  "fail",
-                          "summary":  "selfcheck: 15 pass / 3 warn / 0 fail"
+                          "id":  "20261208T073318-71ba",
+                          "kind":  "douyin",
+                          "status":  "ok",
+                          "summary":  "douyin -\u003e ok: 3 张原片 -\u003e C:\\cgmd\\0fuye\\results\\cgmd\\douyin\\20261208-153431"
                       }
                   ],
     "recent":  [
+                   {
+                       "id":  "20261208T073318-71ba",
+                       "kind":  "douyin",
+                       "status":  "ok",
+                       "summary":  "douyin -\u003e ok: 3 张原片 -\u003e C:\\cgmd\\0fuye\\results\\cgmd\\douyin\\20261208-153431",
+                       "finished_at":  "2026-12-08T15:37:43+08:00"
+                   },
                    {
                        "id":  "20261208T072349-5ada",
                        "kind":  "selfcheck",
@@ -517,13 +524,6 @@
                        "status":  "unsupported",
                        "summary":  "python 3.12.10 is missing: vermouth, insane (rerun with install=true)",
                        "finished_at":  "2026-12-08T14:55:59+08:00"
-                   },
-                   {
-                       "id":  "20261208T065159-6297",
-                       "kind":  "files",
-                       "status":  "ok",
-                       "summary":  "status: script C:\\cgmd\\0fuye\\skills\\cgmd-hub\\runner\\Invoke-CgmdFiles.ps1; state C:\\cgmd\\0fuye\\skills\\cgmd-hub\\state; F deployment ready False",
-                       "finished_at":  "2026-12-08T14:53:20+08:00"
                    }
                ]
 }
