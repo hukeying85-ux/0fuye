@@ -1,9 +1,9 @@
 {
     "schema":  "cgmd.desk.selfheal.v1",
-    "generated_at":  "2026-12-08T16:37:31+08:00",
+    "generated_at":  "2026-12-08T16:42:30+08:00",
     "host":  "DESKTOP-IEUDGS5",
     "branch":  "arena/4dd6f102-0fuye",
-    "head":  "2101214ba",
+    "head":  "a825a0774",
     "trigger":  "scheduled",
     "status":  "broken",
     "repaired":  [
@@ -13,14 +13,14 @@
                    {
                        "name":  "poll-task",
                        "status":  "ok",
-                       "detail":  "Ready, last run 0.5 min ago (result 0)",
-                       "seconds":  2.32
+                       "detail":  "Ready, last run 0.4 min ago (result 0)",
+                       "seconds":  1.48
                    },
                    {
                        "name":  "watchdog-task",
                        "status":  "ok",
                        "detail":  "present, state Ready",
-                       "seconds":  0.9
+                       "seconds":  0.81
                    },
                    {
                        "name":  "poll-lock",
@@ -37,15 +37,15 @@
                    {
                        "name":  "power",
                        "status":  "ok",
-                       "detail":  "checked 30 min ago, AC sleep stays off",
-                       "seconds":  0.05
+                       "detail":  "checked 35 min ago, AC sleep stays off",
+                       "seconds":  0.06
                    },
                    {
                        "name":  "panel",
                        "status":  "broken",
                        "detail":  "127.0.0.1:18765 still closed | arena-desk-panel started; launch_panel.ps1 run",
-                       "seconds":  26.93
+                       "seconds":  26.76
                    }
                ],
-    "signature":  "{\"schema\":\"cgmd.desk.selfheal.v1\",\"generated_at\":\"2026-12-08T16:37:31+08:00\",\"host\":\"DESKTOP-IEUDGS5\",\"branch\":\"arena/4dd6f102-0fuye\",\"head\":\"2101214ba\",\"trigger\":\"scheduled\",\"status\":\"broken\",\"repaired\":[],\"checks\":[{\"name\":\"poll-task\",\"status\":\"ok\",\"detail\":\"Ready, last run 0.5 min ago (result 0)\",\"seconds\":2.32},{\"name\":\"watchdog-task\",\"status\":\"ok\",\"detail\":\"present, state Ready\",\"seconds\":0.9},{\"name\":\"poll-lock\",\"status\":\"ok\",\"detail\":\"no poll lock\",\"seconds\":0},{\"name\":\"mailbox\",\"status\":\"ok\",\"detail\":\"worker state ran, queued 0\",\"seconds\":0.01},{\"name\":\"power\",\"status\":\"ok\",\"detail\":\"checked 30 min ago, AC sleep stays off\",\"seconds\":0.05},{\"name\":\"panel\",\"status\":\"broken\",\"detail\":\"127.0.0.1:18765 still closed | arena-desk-panel started; launch_panel.ps1 run\",\"seconds\":26.93}]}"
+    "signature":  "{\"schema\":\"cgmd.desk.selfheal.v1\",\"generated_at\":\"2026-12-08T16:42:30+08:00\",\"host\":\"DESKTOP-IEUDGS5\",\"branch\":\"arena/4dd6f102-0fuye\",\"head\":\"a825a0774\",\"trigger\":\"scheduled\",\"status\":\"broken\",\"repaired\":[],\"checks\":[{\"name\":\"poll-task\",\"status\":\"ok\",\"detail\":\"Ready, last run 0.4 min ago (result 0)\",\"seconds\":1.48},{\"name\":\"watchdog-task\",\"status\":\"ok\",\"detail\":\"present, state Ready\",\"seconds\":0.81},{\"name\":\"poll-lock\",\"status\":\"ok\",\"detail\":\"no poll lock\",\"seconds\":0},{\"name\":\"mailbox\",\"status\":\"ok\",\"detail\":\"worker state ran, queued 0\",\"seconds\":0.01},{\"name\":\"power\",\"status\":\"ok\",\"detail\":\"checked 35 min ago, AC sleep stays off\",\"seconds\":0.06},{\"name\":\"panel\",\"status\":\"broken\",\"detail\":\"127.0.0.1:18765 still closed | arena-desk-panel started; launch_panel.ps1 run\",\"seconds\":26.76}]}"
 }
