@@ -1,6 +1,6 @@
 {
     "schema":  "cgmd.mailbox.worker.v1",
-    "generated_at":  "2026-12-08T15:46:35+08:00",
+    "generated_at":  "2026-12-08T15:55:08+08:00",
     "host":  "DESKTOP-IEUDGS5",
     "ref":  "hub/mailbox",
     "state":  "ran",
@@ -177,13 +177,6 @@
                      "20261208T065542-765c":  1
                  },
     "log_tail":  [
-                     "hint: \u0027git pull\u0027 before pushing again.",
-                     "hint: See the \u0027Note about fast-forwards\u0027 in \u0027git push --help\u0027 for details.",
-                     "2026-12-08 14:57:30 [INFO] mailbox: 1 queued, running at most 1",
-                     "2026-12-08 14:57:30 [INFO] job kind=pipeline",
-                     "2026-12-08 14:57:37 [INFO] job 20261208T065542-765c (pipeline) -\u003e unsupported: python 3.12.10 is missing: vermouth, insane (rerun with install=true)",
-                     "2026-12-08 14:58:16 [INFO] job kind=pipeline",
-                     "2026-12-08 14:58:24 [INFO] peer hukeying85-ux/JevHarness [hub/mailbox] job 20261208T065635-8600 (pipeline) -\u003e unsupported: python 3.12.10 is missing: vermouth, insane (rerun with install=true)",
                      "2026-12-08 14:59:15 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-08 15:00:04 [INFO] job kind=files",
                      "2026-12-08 15:00:09 [INFO] peer hukeying85-ux/JevHarness [hub/mailbox] job 20261208T065936-9c41 (files) -\u003e ok: survey: 23 source file(s), 31302199 bytes; F ready True; target conflicts 0",
@@ -236,7 +229,14 @@
                      "2026-12-08 15:43:03 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261208T074221-be7d (comfy) -\u003e unsupported: comfy: unknown action \"browser\" (auto|survey|install|start|restart|image|wallpaper|embed|video4k|scene|ipadapter)",
                      "2026-12-08 15:45:27 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-08 15:46:26 [INFO] job kind=comfy",
-                     "2026-12-08 15:46:30 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261208T074459-5f9d (comfy) -\u003e fail: comfy browser -\u003e fail: browser: ModuleNotFoundError: No module named \u0027playwright\u0027"
+                     "2026-12-08 15:46:30 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261208T074459-5f9d (comfy) -\u003e fail: comfy browser -\u003e fail: browser: ModuleNotFoundError: No module named \u0027playwright\u0027",
+                     "2026-12-08 15:47:14 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-08 15:48:15 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-08 15:49:14 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-08 15:51:31 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-08 15:52:36 [INFO] job kind=browser",
+                     "2026-12-08 15:52:36 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261208T075228-123b (browser) -\u003e unsupported: unknown kind: browser",
+                     "2026-12-08 15:54:15 [INFO] mailbox: 0 queued, running at most 1"
                  ],
     "call_tail":  [
 
@@ -353,8 +353,8 @@
                   },
                   {
                       "peer":  "hukeying85-ux/0fuye#arena/7ed6241a-0fuye",
-                      "status":  "ran",
-                      "ran":  1,
+                      "status":  "empty",
+                      "ran":  0,
                       "note":  "16 branch(es) scanned",
                       "refs":  [
                                    "arena/32cd826e-0fuye",
@@ -377,14 +377,16 @@
                   }
               ],
     "processed":  [
-                      {
-                          "id":  "20261208T074459-5f9d",
-                          "kind":  "comfy",
-                          "status":  "fail",
-                          "summary":  "comfy browser -\u003e fail: browser: ModuleNotFoundError: No module named \u0027playwright\u0027"
-                      }
+
                   ],
     "recent":  [
+                   {
+                       "id":  "20261208T075228-123b",
+                       "kind":  "browser",
+                       "status":  "unsupported",
+                       "summary":  "unknown kind: browser",
+                       "finished_at":  "2026-12-08T15:52:36+08:00"
+                   },
                    {
                        "id":  "20261208T074459-5f9d",
                        "kind":  "comfy",
@@ -517,13 +519,6 @@
                        "status":  "unsupported",
                        "summary":  "python 3.12.10 is missing: vermouth, insane (rerun with install=true)",
                        "finished_at":  "2026-12-08T14:58:24+08:00"
-                   },
-                   {
-                       "id":  "20261208T065348-9441",
-                       "kind":  "pipeline",
-                       "status":  "unsupported",
-                       "summary":  "python 3.12.10 is missing: vermouth, insane (rerun with install=true)",
-                       "finished_at":  "2026-12-08T14:55:19+08:00"
                    }
                ]
 }
