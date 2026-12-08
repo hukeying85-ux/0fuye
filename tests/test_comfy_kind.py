@@ -29,10 +29,8 @@ def test_the_switch_table_has_a_comfy_arm(worker_source):
 def test_the_only_program_it_can_start_is_the_shipped_script(body):
     assert "deploy_comfy.py" in body
     assert "Invoke-Expression" not in body
-    # browser was added on 2026-12-08: a Douyin share page renders its post only
-    # after load, so the desk needs a real browser to capture it
     assert ("$known = @('auto', 'survey', 'install', 'start', 'restart', 'image', "
-            "'wallpaper', 'embed', 'video4k', 'scene', 'ipadapter', 'browser')") in body
+            "'wallpaper', 'embed', 'video4k', 'scene', 'ipadapter')") in body
     assert "Get-ComicPython" in body
 
 

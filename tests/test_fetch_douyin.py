@@ -149,3 +149,25 @@ def test_the_mailbox_knows_the_douyin_kind_and_runs_only_that_script():
 
     desk = open(os.path.join(root, "tools", "desk.py"), encoding="utf-8").read()
     assert '"douyin"' in desk
+
+
+def test_the_browser_installer_has_its_own_receipt_and_a_mirror_ladder():
+    """playwright reached the desk as 'No module named playwright' because the
+    machine's pip.conf points at a mirror that does not carry it.  The installer
+    is a separate script (deploy_comfy.py stays localhost-only) and records
+    which index answered."""
+    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    source = open(os.path.join(root, "skills", "cgmd-hub", "scripts", "install_browser.py"),
+                  encoding="utf-8").read()
+    assert "https://pypi.org/simple" in source
+    assert "playwright", source
+    assert '"cgmd.browser.v1"' in source
+    assert "from versions: none" in source  # the reason this exists, recorded
+
+    ps = open(os.path.join(root, "skills", "cgmd-hub", "runner", "Invoke-CgmdMailbox.ps1"),
+              encoding="utf-8").read()
+    assert "'browser'   { return Invoke-JobBrowser" in ps
+    assert "install_browser.py" in ps
+
+    desk = open(os.path.join(root, "tools", "desk.py"), encoding="utf-8").read()
+    assert '"browser"' in desk

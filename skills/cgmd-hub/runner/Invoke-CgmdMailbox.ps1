@@ -1418,7 +1418,7 @@ function Invoke-JobComfy {
     # where they already are (models_root) instead of being copied into apps.
     param($JobArgs)
     $action = [string](Get-Property $JobArgs 'action' 'auto')
-    $known = @('auto', 'survey', 'install', 'start', 'restart', 'image', 'wallpaper', 'embed', 'video4k', 'scene', 'ipadapter', 'browser')
+    $known = @('auto', 'survey', 'install', 'start', 'restart', 'image', 'wallpaper', 'embed', 'video4k', 'scene', 'ipadapter')
     if ($known -notcontains $action) {
         return [ordered]@{ status = 'unsupported'
                            summary = ('comfy: unknown action "' + $action + '" (auto|survey|install|start|restart|image|wallpaper|embed|video4k|scene|ipadapter|browser)') }
@@ -1613,6 +1613,62 @@ function Invoke-JobDouyin {
             url       = $url
             engine    = $engine
             python    = $python
+            outdir    = $outRoot
+            seconds   = [math]::Round($watch.Elapsed.TotalSeconds, 1)
+            exit_code = $code
+            command   = $line
+            receipt   = $receipt
+        }
+        logs_tail = @(Get-Tail -Path $logFile -Count 40)
+    }
+}
+
+function Invoke-JobBrowser {
+    # A driveable browser is what a Douyin share page needs (it renders the post
+    # only after load, so the photo URLs exist in the network responses and
+    # nowhere else) and what the panel's computer-use work needs.  Installing it
+    # is the one thing an agent cannot do from outside, so it is a job.
+    # Bounded like every other kind: the only program it may start is
+    # install_browser.py from this repository, and it only ever installs
+    # playwright + its chromium build.
+    param($JobArgs)
+    $scriptFile = Join-Path (Join-Path $RepoPath 'skills\cgmd-hub\scripts') 'install_browser.py'
+    if (-not (Test-Path -LiteralPath $scriptFile)) {
+        return [ordered]@{ status = 'unsupported'; summary = ('browser: missing ' + $scriptFile) }
+    }
+    $python = Get-ComicPython
+    if (-not $python) {
+        return [ordered]@{ status = 'unsupported'
+                           summary = 'browser: no native Python >= 3.8 (tried py -3, python, python3)' }
+    }
+    $checkOnly = [bool](Get-Property $JobArgs 'check_only' $false)
+
+    $stamp = Get-Date -Format 'yyyyMMdd-HHmmss'
+    $outRoot = Join-Path (Join-Path (Join-Path $RepoPath 'results') 'cgmd\browser') $stamp
+    if (-not (Test-Path -LiteralPath $outRoot)) { New-Item -ItemType Directory -Path $outRoot -Force | Out-Null }
+    $receiptFile = Join-Path $outRoot 'receipt.json'
+    $logFile = Join-Path $script:StateDir ('browser-' + $stamp + '.log')
+
+    $quote = '"'
+    $line = $python + ' ' + $quote + $scriptFile + $quote
+    $line += ' --out ' + $quote + $receiptFile + $quote + ' --quiet'
+    if ($checkOnly) { $line += ' --check-only' }
+    $limit = [math]::Min($MaxJobSeconds, [int](Get-Property $JobArgs 'timeout_s' 1800))
+    $limit = [math]::Max(120, $limit)
+
+    $watch = [System.Diagnostics.Stopwatch]::StartNew()
+    $code = Invoke-Captured -CommandLine $line -OutFile $logFile -TimeoutSeconds $limit -WorkingDirectory $outRoot
+    $watch.Stop()
+    $receipt = Read-JsonFile -Path $receiptFile
+    $status = $(if ($code -eq 124) { 'timeout' } elseif ($code -eq 0) { 'ok' } else { 'fail' })
+    $summary = $(if ($null -ne $receipt) { [string](Get-Property $receipt 'summary' '') } else { '' })
+    if (-not $summary) { $summary = ('browser install exit ' + $code) }
+    return [ordered]@{
+        status    = $status
+        summary   = ('browser -> ' + $status + ': ' + $summary)
+        detail    = [ordered]@{
+            python    = $python
+            check_only = $checkOnly
             outdir    = $outRoot
             seconds   = [math]::Round($watch.Elapsed.TotalSeconds, 1)
             exit_code = $code
@@ -2208,6 +2264,7 @@ function Invoke-Job {
         'pipeline'  { return Invoke-JobPipeline -JobArgs $jobArgs }
         'comic'     { return Invoke-JobComic -JobArgs $jobArgs }
         'douyin'    { return Invoke-JobDouyin -JobArgs $jobArgs }
+        'browser'   { return Invoke-JobBrowser -JobArgs $jobArgs }
         'video'     { return Invoke-JobVideo -JobArgs $jobArgs }
         'toonflow'  { return Invoke-JobToonflow -JobArgs $jobArgs }
         'comfy'     { return Invoke-JobComfy -JobArgs $jobArgs }
