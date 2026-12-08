@@ -1210,11 +1210,65 @@ def summarise(receipt: Dict[str, Any]) -> str:
     return str(receipt.get("summary") or "")
 
 
+def browser_stage(deadline: float = 0.0, log=None) -> Dict[str, Any]:
+    """Make sure this machine has a real browser that a script can drive.
+
+    Two of the jobs here need one: a Douyin share page renders its post only
+    after load (the SSR payload carries `renderInSSR: 0` and no photos), and the
+    panel's computer-use work needs a controllable page.  Installing it is the
+    one thing an agent cannot do from the outside, so it becomes a job like any
+    other - and it reports exactly what it installed.
+    """
+    import sys as _sys
+
+    items: List[Dict[str, Any]] = []
+    python = _sys.executable
+
+    def have(module: str) -> bool:
+        try:
+            __import__(module)
+            return True
+        except Exception:
+            return False
+
+    if not have("playwright"):
+        items.append(_run([python, "-m", "pip", "install", "--disable-pip-version-check",
+                           "--no-input", "playwright"], timeout=900, log=log))
+    else:
+        items.append({"command": ["import", "playwright"], "exit_code": 0,
+                      "stdout_tail": ["already installed"]})
+
+    installed = have("playwright")
+    if installed:
+        items.append(_run([python, "-m", "playwright", "install", "chromium"],
+                          timeout=1800, log=log))
+
+    launch_error = ""
+    version = ""
+    try:
+        from playwright.sync_api import sync_playwright
+        with sync_playwright() as pw:
+            browser = pw.chromium.launch(headless=True)
+            page = browser.new_page()
+            page.goto("about:blank")
+            version = browser.version
+            browser.close()
+    except Exception as exc:
+        launch_error = "%s: %s" % (type(exc).__name__, exc)
+
+    ok = installed and not launch_error
+    return {"schema": SCHEMA, "action": "browser", "ok": ok, "items": items,
+            "python": python, "version": version, "error": launch_error,
+            "summary": ("browser: chromium %s ready" % version) if ok
+                       else ("browser: %s" % (launch_error or "playwright not installed"))}
+
+
 def main(argv: Optional[List[str]] = None) -> int:
     parser = argparse.ArgumentParser(description="install, start and drive a local ComfyUI")
     parser.add_argument("--action", default="auto",
                         choices=["auto", "survey", "install", "start", "restart", "image",
-                                 "wallpaper", "embed", "video4k", "scene", "ipadapter"])
+                                 "wallpaper", "embed", "video4k", "scene", "ipadapter",
+                                 "browser"])
     parser.add_argument("--apps", default="")
     parser.add_argument("--work", default="")
     parser.add_argument("--models", default="")
@@ -1319,6 +1373,9 @@ def main(argv: Optional[List[str]] = None) -> int:
                                  work=Path(args.work) if args.work else None,
                                  to_jpeg=bool(args.to_jpeg),
                                  quality=max(1, min(31, args.jpeg_quality))),
+                           stages=receipt["stages"])
+        elif args.action == "browser":
+            receipt = dict(browser_stage(deadline=deadline, log=log),
                            stages=receipt["stages"])
         elif args.action == "wallpaper":
             receipt = dict(_wallpaper_stage(apps, args, models_root, work, log),

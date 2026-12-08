@@ -437,8 +437,6 @@ def collect_http(url: str, timeout: float, attempts=None):
         attempts.append({"engine": "page", "url": candidate[:80], "photos": photos})
         if photos > best[0]:
             best = (photos, candidate, body)
-    if best[0]:
-        return best[1], best[2]
     html, used = best[2], best[1]
 
     if nid:
@@ -604,7 +602,10 @@ def run(args) -> dict:
         last_error = ""
         for candidate_url in candidates:
             base_url = original_url(candidate_url)
+            query = candidate_url.split("?", 1)[1] if "?" in candidate_url else ""
             ladder = (
+                ("stripped+query", base_url + (("?" + query) if query else ""),
+                 "https://www.douyin.com/", ""),
                 ("stripped", base_url, "https://www.douyin.com/", ""),
                 ("template", candidate_url, "https://www.douyin.com/", ""),
                 ("stripped+desktop", base_url, "https://www.douyin.com/",
