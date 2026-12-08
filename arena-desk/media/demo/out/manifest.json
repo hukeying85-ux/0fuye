@@ -1,0 +1,109 @@
+{
+  "schema": "arena.imagespec.v1",
+  "kind": "wallpaper",
+  "engine": "pillow",
+  "items": [
+    {
+      "src_size": [
+        1000,
+        1500
+      ],
+      "out_size": [
+        3840,
+        2160
+      ],
+      "scale": 3.84,
+      "label": "壁纸 4K 16:9 3840x2160",
+      "engine": "pillow",
+      "src": "sample-1000x1500.jpg",
+      "out": "sample-1000x1500.jpg",
+      "sha256": "c690312e3d33591126dc838535aac7341242075beddd534d2d1a234457bf9b51",
+      "bytes": 82143
+    },
+    {
+      "src_size": [
+        1200,
+        1600
+      ],
+      "out_size": [
+        3840,
+        2160
+      ],
+      "scale": 3.2,
+      "label": "壁纸 4K 16:9 3840x2160",
+      "engine": "pillow",
+      "src": "sample-1200x1600.jpg",
+      "out": "sample-1200x1600.jpg",
+      "sha256": "473e24e1d6aee03abb418a6c616b5c2712a8d9d5e99f9e8be8810f9f82ef1c17",
+      "bytes": 82541
+    },
+    {
+      "src_size": [
+        1400,
+        1050
+      ],
+      "out_size": [
+        3840,
+        2160
+      ],
+      "scale": 2.7429,
+      "label": "壁纸 4K 16:9 3840x2160",
+      "engine": "pillow",
+      "src": "sample-1400x1050.jpg",
+      "out": "sample-1400x1050.jpg",
+      "sha256": "30370e3b69d517ea098e1f3a9bd5e1bbd2e0c8fb0af7436e4f533b29e03a195f",
+      "bytes": 125581
+    },
+    {
+      "src_size": [
+        1600,
+        1200
+      ],
+      "out_size": [
+        3840,
+        2160
+      ],
+      "scale": 2.4,
+      "label": "壁纸 4K 16:9 3840x2160",
+      "engine": "pillow",
+      "src": "sample-1600x1200.jpg",
+      "out": "sample-1600x1200.jpg",
+      "sha256": "98be202429eead4ca14ac9e9446f539ea86006ca844d2ec899cdee0e50b18f7b",
+      "bytes": 161378
+    },
+    {
+      "src_size": [
+        1920,
+        800
+      ],
+      "out_size": [
+        3840,
+        2160
+      ],
+      "scale": 2.0,
+      "label": "壁纸 4K 16:9 3840x2160",
+      "engine": "pillow",
+      "src": "sample-1920x800.jpg",
+      "out": "sample-1920x800.jpg",
+      "sha256": "ff319f53d59bd8ed0eb04d2dc7fdd67b4e0f25462540fcf8c2777345b780d3c5",
+      "bytes": 161403
+    },
+    {
+      "src_size": [
+        800,
+        800
+      ],
+      "out_size": [
+        3840,
+        2160
+      ],
+      "scale": 4.8,
+      "label": "壁纸 4K 16:9 3840x2160",
+      "engine": "pillow",
+      "src": "sample-800x800.jpg",
+      "out": "sample-800x800.jpg",
+      "sha256": "db486f821916356d073daa740213fe5cb5f3ce5a51f5e64d01309ed8550b337a",
+      "bytes": 104749
+    }
+  ]
+}

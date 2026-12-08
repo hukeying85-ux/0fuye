@@ -1,0 +1,4 @@
+# the workbench never commits generated thumbnails or a venv
+.venv/
+__pycache__/
+*.pyc

@@ -1,0 +1,684 @@
+{
+  "schema": "arena.drive.plan.v1",
+  "generated_at": "2026-12-08T08:14:20.817560+00:00",
+  "source": "2026-12-08T08:10:00Z",
+  "policy": "YYYY-MM/<bucket>/<原名>；月取自文件名里的 YYYY-MM-DD，否则 modifiedTime",
+  "counts": {
+    "items": 37,
+    "targets": 15,
+    "months": 3
+  },
+  "months": [
+    "2026-02",
+    "2026-11",
+    "2026-12"
+  ],
+  "targets": [
+    {
+      "path": "2026-12/壁纸",
+      "count": 3,
+      "items": [
+        {
+          "id": "1YppJtQEaeFkqbgjO9rAgbpN413Dvc-sl",
+          "name": "02-合体手机壁纸无UI_10张_1080x2400",
+          "type": "folder"
+        },
+        {
+          "id": "1aPA486Y3CRou28HdlCzFBRG3bIYXYCsN",
+          "name": "一二布布-E-摩天轮约会-3840x2160.jpg",
+          "type": "image"
+        },
+        {
+          "id": "1ls144_1LD5puMfObZ24M0F-QCI4zMB03",
+          "name": "汤姆杰瑞-海上月-复刻4K-10张-2026-12-06",
+          "type": "folder"
+        }
+      ]
+    },
+    {
+      "path": "2026-11/杂项",
+      "count": 4,
+      "items": [
+        {
+          "id": "19nsvSrInOE3n0-3NefykA7xiVjRBaE2-",
+          "name": "0fuye-分支图片审计-2026-11-21",
+          "type": "folder"
+        },
+        {
+          "id": "1dXIwhuv8JNMccgnJlOOZeRmg5Jj7RCWK",
+          "name": "一二布布-亲亲嘴修正与云端GPU多算法新场景-v5全新版-2026-11-26",
+          "type": "folder"
+        },
+        {
+          "id": "1xTsw0grWGXrcfdvNlt68AQCrqQr7xG98",
+          "name": "一二布布-嘴巴精修优化版与全新星夜烟花场景动作-2026-11-26",
+          "type": "folder"
+        },
+        {
+          "id": "1_ruFsRyYIgjYEGduakTivuEhApN9LW48",
+          "name": "本分支-一二布布图片总目录-按轮次",
+          "type": "folder"
+        }
+      ]
+    },
+    {
+      "path": "2026-12/科研",
+      "count": 2,
+      "items": [
+        {
+          "id": "1F7qPDBKJ8mYsODalrwg96LeBTbwNifWt",
+          "name": "cgmd-local-ai",
+          "type": "folder"
+        },
+        {
+          "id": "1ggMF9sfQ5y-IXMB1NLG5mdxX3k9e2F9B",
+          "name": "机器学习筛选抗菌肽_综述SVG绘图_TPU_AI_2026-12-02",
+          "type": "folder"
+        }
+      ]
+    },
+    {
+      "path": "_系统/Colab",
+      "count": 1,
+      "items": [
+        {
+          "id": "1G2_N7gYLtgaU_qYmjpIucA4GCYPnRC1o",
+          "name": "Colab Notebooks",
+          "type": "folder"
+        }
+      ]
+    },
+    {
+      "path": "2026-12/漫画",
+      "count": 2,
+      "items": [
+        {
+          "id": "1eEWnq_SgqPUUb4BcdxhWP66cQbTJTiNa",
+          "name": "d4a4b453_三平台视频复刻实测对比_2026-12-01",
+          "type": "folder"
+        },
+        {
+          "id": "1leAyG09SKLwCGEmqJycoqULFAUy8_fPu",
+          "name": "第10轮-v3_BioRender风矢量图+像素风拼豆图纸+skills_2026-12-03",
+          "type": "folder"
+        }
+      ]
+    },
+    {
+      "path": "_系统/GoogleAIStudio",
+      "count": 1,
+      "items": [
+        {
+          "id": "1VMzDCZhEAbPj711VRIHfoYNw6ViyZCFZ",
+          "name": "Google AI Studio",
+          "type": "folder"
+        }
+      ]
+    },
+    {
+      "path": "2026-12/技能",
+      "count": 3,
+      "items": [
+        {
+          "id": "1tWnNtu0IjXK4bZwatqbAu1nFCDGRgC3B",
+          "name": "laptop-link",
+          "type": "folder"
+        },
+        {
+          "id": "1LsIBeCKQ30WDmwwysh2qEu5GKkt-c9xL",
+          "name": "muse-relay",
+          "type": "folder"
+        },
+        {
+          "id": "1m3DGroXYFrC5pXbm3VjOhXy-mwuQLlXU",
+          "name": "技能-Skills",
+          "type": "folder"
+        }
+      ]
+    },
+    {
+      "path": "2026-11/漫画",
+      "count": 4,
+      "items": [
+        {
+          "id": "1VrMT8hBxJv-_0uMfbDNy_qe7BkDJT2dC",
+          "name": "一二布布海边夕阳自拍-1比1一模一样四开源项目超清复刻-2026-11-26",
+          "type": "folder"
+        },
+        {
+          "id": "1GT7Dc4eXHwl3F0Wtg5lI4HWkHSZuRHPp",
+          "name": "一二布布漫画-主分支main全部结果",
+          "type": "folder"
+        },
+        {
+          "id": "1jVNyAw8KOHSJ0n-KUAElnJsLixeDqSaI",
+          "name": "第1-2轮-魔卡少女樱横屏-A",
+          "type": "folder"
+        },
+        {
+          "id": "1dFahLDaeIe-NeRowbxVl0XK_7wd5AM1p",
+          "name": "第2轮-小新复刻10张-A",
+          "type": "folder"
+        }
+      ]
+    },
+    {
+      "path": "2026-11/壁纸",
+      "count": 2,
+      "items": [
+        {
+          "id": "1lGNSMN3JqghWiUDzu2Sk5slapBdBhKiN",
+          "name": "哆啦A梦陪伴壁纸-复刻10张",
+          "type": "folder"
+        },
+        {
+          "id": "197MJvZtm43q0ZMulRu1tcZwIEax-8XDF",
+          "name": "小红书壁纸素材05",
+          "type": "folder"
+        }
+      ]
+    },
+    {
+      "path": "2026-12/头像",
+      "count": 2,
+      "items": [
+        {
+          "id": "1ficl3V1IilZMR1Vv601zBuFxRcQ9M8q7",
+          "name": "微信情侣头像第一轮-5对",
+          "type": "folder"
+        },
+        {
+          "id": "1E2c4dCcKp2Dx0Xw4Z27RaiiChp6nyV2c",
+          "name": "微信情侣头像第三轮-5对-纯人脸",
+          "type": "folder"
+        }
+      ]
+    },
+    {
+      "path": "2026-12/视频",
+      "count": 2,
+      "items": [
+        {
+          "id": "1YekRkSwqsOAh9YhqUu0DlsWJ2l3tVkoz",
+          "name": "抖音素材下载_GitHubActions中继_Skill_2026-12-02",
+          "type": "folder"
+        },
+        {
+          "id": "1CMrbosZo6tDT8uppiMDaR2LlY7UMnulg",
+          "name": "汤姆杰瑞-海上月-原片5张-2026-12-06",
+          "type": "folder"
+        }
+      ]
+    },
+    {
+      "path": "2026-02/论文",
+      "count": 5,
+      "items": [
+        {
+          "id": "1a3YA-gWgSAx3AoYtg77WQHEtNAOQQT9KnlVyL9_erQo",
+          "name": "Actin蛋白SCI论文撰写指导",
+          "type": "doc"
+        },
+        {
+          "id": "1hrtJUX_C10kl6TyojV2vaeho0VDWGdlqliOPuz7IO8o",
+          "name": "Myosin 蛋白SCI论文撰写指导",
+          "type": "doc"
+        },
+        {
+          "id": "1zmxYpaGN6QO0Njq7Ozt-NeRaxX8G-hdX",
+          "name": "初稿.docx",
+          "type": "doc"
+        },
+        {
+          "id": "18UMwtrVDc-N43ivkwjimM96MEmlGNsxxwwb7GtAYCoQ",
+          "name": "毕业论文：HEATR5B三维结构构建",
+          "type": "doc"
+        },
+        {
+          "id": "12foMXfijs1n8y3XNyKDTRn9f9Zaj4q7JrcSFx1GAkOA",
+          "name": "简历",
+          "type": "doc"
+        }
+      ]
+    },
+    {
+      "path": "2026-11/视频",
+      "count": 1,
+      "items": [
+        {
+          "id": "1aEIREV0JkUO_GkFkHrQIxuS1P6e2sywu",
+          "name": "d4a4b4535dbaf5b7eba8e0e138716ea5.mp4",
+          "type": "video"
+        }
+      ]
+    },
+    {
+      "path": "2026-11/科研",
+      "count": 4,
+      "items": [
+        {
+          "id": "1u28qXETQGQRb5ukiKLXp2Dlnu02bXxjw",
+          "name": "dog_replica_kaggle.ipynb",
+          "type": "code"
+        },
+        {
+          "id": "1dVJcRBpyezEl-__hYRL3eeH7k9rxKlF2",
+          "name": "v5_kaggle_multimethod_bundle.tar.gz",
+          "type": "code"
+        },
+        {
+          "id": "1cgXfIxJvYbJRCJOalKothwdhy-jY-e-o",
+          "name": "v5_kaggle_multimethod_report.json",
+          "type": "code"
+        },
+        {
+          "id": "1W5GMbhDmCexVJr7X6LcE1SAcWAfUQmIi",
+          "name": "v5_probe_quota_report.json",
+          "type": "code"
+        }
+      ]
+    },
+    {
+      "path": "99_凭据-私有/密码与Token",
+      "count": 1,
+      "items": [
+        {
+          "id": "1hJ14N-BeUcfNCK6K5ofOz7yAvlQUs_cS",
+          "name": "kaggle_api_token.txt",
+          "type": "secret"
+        }
+      ]
+    }
+  ],
+  "warnings": [
+    {
+      "id": "1hJ14N-BeUcfNCK6K5ofOz7yAvlQUs_cS",
+      "name": "kaggle_api_token.txt",
+      "why": "根目录明文凭据：先移到 99_凭据(私有,勿分享)，并考虑改用 GitHub Secrets / 本机环境变量"
+    }
+  ],
+  "moves": [
+    {
+      "id": "1YppJtQEaeFkqbgjO9rAgbpN413Dvc-sl",
+      "name": "02-合体手机壁纸无UI_10张_1080x2400",
+      "type": "folder",
+      "modified": "2026-12-03",
+      "target": "2026-12/壁纸",
+      "bucket": "壁纸",
+      "month": "2026-12",
+      "month_source": "modified"
+    },
+    {
+      "id": "19nsvSrInOE3n0-3NefykA7xiVjRBaE2-",
+      "name": "0fuye-分支图片审计-2026-11-21",
+      "type": "folder",
+      "modified": "2026-11-21",
+      "target": "2026-11/杂项",
+      "bucket": "杂项",
+      "month": "2026-11",
+      "month_source": "name"
+    },
+    {
+      "id": "1F7qPDBKJ8mYsODalrwg96LeBTbwNifWt",
+      "name": "cgmd-local-ai",
+      "type": "folder",
+      "modified": "2026-12-03",
+      "target": "2026-12/科研",
+      "bucket": "科研",
+      "month": "2026-12",
+      "month_source": "modified"
+    },
+    {
+      "id": "1G2_N7gYLtgaU_qYmjpIucA4GCYPnRC1o",
+      "name": "Colab Notebooks",
+      "type": "folder",
+      "modified": "2026-11-23",
+      "target": "_系统/Colab",
+      "bucket": "_系统",
+      "month": null,
+      "month_source": "pinned"
+    },
+    {
+      "id": "1eEWnq_SgqPUUb4BcdxhWP66cQbTJTiNa",
+      "name": "d4a4b453_三平台视频复刻实测对比_2026-12-01",
+      "type": "folder",
+      "modified": "2026-12-01",
+      "target": "2026-12/漫画",
+      "bucket": "漫画",
+      "month": "2026-12",
+      "month_source": "name"
+    },
+    {
+      "id": "1VMzDCZhEAbPj711VRIHfoYNw6ViyZCFZ",
+      "name": "Google AI Studio",
+      "type": "folder",
+      "modified": "2026-01-24",
+      "target": "_系统/GoogleAIStudio",
+      "bucket": "_系统",
+      "month": null,
+      "month_source": "pinned"
+    },
+    {
+      "id": "1tWnNtu0IjXK4bZwatqbAu1nFCDGRgC3B",
+      "name": "laptop-link",
+      "type": "folder",
+      "modified": "2026-12-06",
+      "target": "2026-12/技能",
+      "bucket": "技能",
+      "month": "2026-12",
+      "month_source": "modified"
+    },
+    {
+      "id": "1LsIBeCKQ30WDmwwysh2qEu5GKkt-c9xL",
+      "name": "muse-relay",
+      "type": "folder",
+      "modified": "2026-12-07",
+      "target": "2026-12/技能",
+      "bucket": "技能",
+      "month": "2026-12",
+      "month_source": "modified"
+    },
+    {
+      "id": "1dXIwhuv8JNMccgnJlOOZeRmg5Jj7RCWK",
+      "name": "一二布布-亲亲嘴修正与云端GPU多算法新场景-v5全新版-2026-11-26",
+      "type": "folder",
+      "modified": "2026-11-27",
+      "target": "2026-11/杂项",
+      "bucket": "杂项",
+      "month": "2026-11",
+      "month_source": "name"
+    },
+    {
+      "id": "1xTsw0grWGXrcfdvNlt68AQCrqQr7xG98",
+      "name": "一二布布-嘴巴精修优化版与全新星夜烟花场景动作-2026-11-26",
+      "type": "folder",
+      "modified": "2026-11-27",
+      "target": "2026-11/杂项",
+      "bucket": "杂项",
+      "month": "2026-11",
+      "month_source": "name"
+    },
+    {
+      "id": "1VrMT8hBxJv-_0uMfbDNy_qe7BkDJT2dC",
+      "name": "一二布布海边夕阳自拍-1比1一模一样四开源项目超清复刻-2026-11-26",
+      "type": "folder",
+      "modified": "2026-11-27",
+      "target": "2026-11/漫画",
+      "bucket": "漫画",
+      "month": "2026-11",
+      "month_source": "name"
+    },
+    {
+      "id": "1GT7Dc4eXHwl3F0Wtg5lI4HWkHSZuRHPp",
+      "name": "一二布布漫画-主分支main全部结果",
+      "type": "folder",
+      "modified": "2026-11-19",
+      "target": "2026-11/漫画",
+      "bucket": "漫画",
+      "month": "2026-11",
+      "month_source": "modified"
+    },
+    {
+      "id": "1lGNSMN3JqghWiUDzu2Sk5slapBdBhKiN",
+      "name": "哆啦A梦陪伴壁纸-复刻10张",
+      "type": "folder",
+      "modified": "2026-11-21",
+      "target": "2026-11/壁纸",
+      "bucket": "壁纸",
+      "month": "2026-11",
+      "month_source": "modified"
+    },
+    {
+      "id": "197MJvZtm43q0ZMulRu1tcZwIEax-8XDF",
+      "name": "小红书壁纸素材05",
+      "type": "folder",
+      "modified": "2026-11-18",
+      "target": "2026-11/壁纸",
+      "bucket": "壁纸",
+      "month": "2026-11",
+      "month_source": "modified"
+    },
+    {
+      "id": "1ficl3V1IilZMR1Vv601zBuFxRcQ9M8q7",
+      "name": "微信情侣头像第一轮-5对",
+      "type": "folder",
+      "modified": "2026-12-02",
+      "target": "2026-12/头像",
+      "bucket": "头像",
+      "month": "2026-12",
+      "month_source": "modified"
+    },
+    {
+      "id": "1E2c4dCcKp2Dx0Xw4Z27RaiiChp6nyV2c",
+      "name": "微信情侣头像第三轮-5对-纯人脸",
+      "type": "folder",
+      "modified": "2026-12-02",
+      "target": "2026-12/头像",
+      "bucket": "头像",
+      "month": "2026-12",
+      "month_source": "modified"
+    },
+    {
+      "id": "1m3DGroXYFrC5pXbm3VjOhXy-mwuQLlXU",
+      "name": "技能-Skills",
+      "type": "folder",
+      "modified": "2026-12-01",
+      "target": "2026-12/技能",
+      "bucket": "技能",
+      "month": "2026-12",
+      "month_source": "modified"
+    },
+    {
+      "id": "1YekRkSwqsOAh9YhqUu0DlsWJ2l3tVkoz",
+      "name": "抖音素材下载_GitHubActions中继_Skill_2026-12-02",
+      "type": "folder",
+      "modified": "2026-12-02",
+      "target": "2026-12/视频",
+      "bucket": "视频",
+      "month": "2026-12",
+      "month_source": "name"
+    },
+    {
+      "id": "1_ruFsRyYIgjYEGduakTivuEhApN9LW48",
+      "name": "本分支-一二布布图片总目录-按轮次",
+      "type": "folder",
+      "modified": "2026-11-21",
+      "target": "2026-11/杂项",
+      "bucket": "杂项",
+      "month": "2026-11",
+      "month_source": "modified"
+    },
+    {
+      "id": "1ggMF9sfQ5y-IXMB1NLG5mdxX3k9e2F9B",
+      "name": "机器学习筛选抗菌肽_综述SVG绘图_TPU_AI_2026-12-02",
+      "type": "folder",
+      "modified": "2026-12-02",
+      "target": "2026-12/科研",
+      "bucket": "科研",
+      "month": "2026-12",
+      "month_source": "name"
+    },
+    {
+      "id": "1CMrbosZo6tDT8uppiMDaR2LlY7UMnulg",
+      "name": "汤姆杰瑞-海上月-原片5张-2026-12-06",
+      "type": "folder",
+      "modified": "2026-12-06",
+      "target": "2026-12/视频",
+      "bucket": "视频",
+      "month": "2026-12",
+      "month_source": "name"
+    },
+    {
+      "id": "1ls144_1LD5puMfObZ24M0F-QCI4zMB03",
+      "name": "汤姆杰瑞-海上月-复刻4K-10张-2026-12-06",
+      "type": "folder",
+      "modified": "2026-12-06",
+      "target": "2026-12/壁纸",
+      "bucket": "壁纸",
+      "month": "2026-12",
+      "month_source": "name"
+    },
+    {
+      "id": "1jVNyAw8KOHSJ0n-KUAElnJsLixeDqSaI",
+      "name": "第1-2轮-魔卡少女樱横屏-A",
+      "type": "folder",
+      "modified": "2026-11-18",
+      "target": "2026-11/漫画",
+      "bucket": "漫画",
+      "month": "2026-11",
+      "month_source": "modified"
+    },
+    {
+      "id": "1leAyG09SKLwCGEmqJycoqULFAUy8_fPu",
+      "name": "第10轮-v3_BioRender风矢量图+像素风拼豆图纸+skills_2026-12-03",
+      "type": "folder",
+      "modified": "2026-12-03",
+      "target": "2026-12/漫画",
+      "bucket": "漫画",
+      "month": "2026-12",
+      "month_source": "name"
+    },
+    {
+      "id": "1dFahLDaeIe-NeRowbxVl0XK_7wd5AM1p",
+      "name": "第2轮-小新复刻10张-A",
+      "type": "folder",
+      "modified": "2026-11-18",
+      "target": "2026-11/漫画",
+      "bucket": "漫画",
+      "month": "2026-11",
+      "month_source": "modified"
+    },
+    {
+      "id": "1a3YA-gWgSAx3AoYtg77WQHEtNAOQQT9KnlVyL9_erQo",
+      "name": "Actin蛋白SCI论文撰写指导",
+      "type": "doc",
+      "modified": "2026-02-20",
+      "size": 55349,
+      "target": "2026-02/论文",
+      "bucket": "论文",
+      "month": "2026-02",
+      "month_source": "modified"
+    },
+    {
+      "id": "1aEIREV0JkUO_GkFkHrQIxuS1P6e2sywu",
+      "name": "d4a4b4535dbaf5b7eba8e0e138716ea5.mp4",
+      "type": "video",
+      "modified": "2026-11-26",
+      "size": 211667,
+      "target": "2026-11/视频",
+      "bucket": "视频",
+      "month": "2026-11",
+      "month_source": "modified"
+    },
+    {
+      "id": "1u28qXETQGQRb5ukiKLXp2Dlnu02bXxjw",
+      "name": "dog_replica_kaggle.ipynb",
+      "type": "code",
+      "modified": "2026-11-26",
+      "size": 952637,
+      "target": "2026-11/科研",
+      "bucket": "科研",
+      "month": "2026-11",
+      "month_source": "modified"
+    },
+    {
+      "id": "1hJ14N-BeUcfNCK6K5ofOz7yAvlQUs_cS",
+      "name": "kaggle_api_token.txt",
+      "type": "secret",
+      "modified": "2026-11-26",
+      "size": 37,
+      "target": "99_凭据-私有/密码与Token",
+      "bucket": "凭据",
+      "month": null,
+      "month_source": "pinned"
+    },
+    {
+      "id": "1hrtJUX_C10kl6TyojV2vaeho0VDWGdlqliOPuz7IO8o",
+      "name": "Myosin 蛋白SCI论文撰写指导",
+      "type": "doc",
+      "modified": "2026-02-22",
+      "size": 40271,
+      "target": "2026-02/论文",
+      "bucket": "论文",
+      "month": "2026-02",
+      "month_source": "modified"
+    },
+    {
+      "id": "1dVJcRBpyezEl-__hYRL3eeH7k9rxKlF2",
+      "name": "v5_kaggle_multimethod_bundle.tar.gz",
+      "type": "code",
+      "modified": "2026-11-27",
+      "size": 5403,
+      "target": "2026-11/科研",
+      "bucket": "科研",
+      "month": "2026-11",
+      "month_source": "modified"
+    },
+    {
+      "id": "1cgXfIxJvYbJRCJOalKothwdhy-jY-e-o",
+      "name": "v5_kaggle_multimethod_report.json",
+      "type": "code",
+      "modified": "2026-11-27",
+      "size": 16007,
+      "target": "2026-11/科研",
+      "bucket": "科研",
+      "month": "2026-11",
+      "month_source": "modified"
+    },
+    {
+      "id": "1W5GMbhDmCexVJr7X6LcE1SAcWAfUQmIi",
+      "name": "v5_probe_quota_report.json",
+      "type": "code",
+      "modified": "2026-11-27",
+      "size": 1673,
+      "target": "2026-11/科研",
+      "bucket": "科研",
+      "month": "2026-11",
+      "month_source": "modified"
+    },
+    {
+      "id": "1aPA486Y3CRou28HdlCzFBRG3bIYXYCsN",
+      "name": "一二布布-E-摩天轮约会-3840x2160.jpg",
+      "type": "image",
+      "modified": "2026-12-05",
+      "size": 794778,
+      "target": "2026-12/壁纸",
+      "bucket": "壁纸",
+      "month": "2026-12",
+      "month_source": "modified"
+    },
+    {
+      "id": "1zmxYpaGN6QO0Njq7Ozt-NeRaxX8G-hdX",
+      "name": "初稿.docx",
+      "type": "doc",
+      "modified": "2026-02-08",
+      "size": 564051,
+      "target": "2026-02/论文",
+      "bucket": "论文",
+      "month": "2026-02",
+      "month_source": "modified"
+    },
+    {
+      "id": "18UMwtrVDc-N43ivkwjimM96MEmlGNsxxwwb7GtAYCoQ",
+      "name": "毕业论文：HEATR5B三维结构构建",
+      "type": "doc",
+      "modified": "2026-02-08",
+      "size": 19550,
+      "target": "2026-02/论文",
+      "bucket": "论文",
+      "month": "2026-02",
+      "month_source": "modified"
+    },
+    {
+      "id": "12foMXfijs1n8y3XNyKDTRn9f9Zaj4q7JrcSFx1GAkOA",
+      "name": "简历",
+      "type": "doc",
+      "modified": "2026-02-22",
+      "size": 3469,
+      "target": "2026-02/论文",
+      "bucket": "论文",
+      "month": "2026-02",
+      "month_source": "modified"
+    }
+  ]
+}

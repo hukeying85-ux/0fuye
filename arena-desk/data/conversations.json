@@ -1,0 +1,741 @@
+{
+  "schema": "arena.ledger.v1",
+  "note": "每一行来自 git：arena/<id>-0fuye-jobs 的 inbox + hub/mailbox 的 outbox",
+  "summary": {
+    "generated_at": "2026-12-08T08:17:41.647627+00:00",
+    "sessions": 14,
+    "jobs": 35,
+    "receipts_in_mailbox": 705,
+    "orphan_receipts": 670,
+    "by_kind": {
+      "deskfix": 8,
+      "douyin": 8,
+      "comfy": 4,
+      "deskdiag": 3,
+      "selfcheck": 3,
+      "comic": 3,
+      "browser": 3,
+      "ping": 2,
+      "gmx": 1
+    },
+    "by_status": {
+      "ok": 18,
+      "fail": 13,
+      "unsupported": 2,
+      "drift": 1,
+      "error": 1
+    },
+    "by_day": {
+      "2026-10-30": {
+        "gmx": 1
+      },
+      "2026-12-03": {
+        "deskfix": 1
+      },
+      "2026-12-05": {
+        "deskfix": 2
+      },
+      "2026-12-06": {
+        "deskfix": 2,
+        "selfcheck": 1
+      },
+      "2026-12-07": {
+        "deskdiag": 2,
+        "comic": 2,
+        "deskfix": 2,
+        "ping": 1,
+        "comfy": 1
+      },
+      "2026-12-08": {
+        "douyin": 8,
+        "comfy": 3,
+        "browser": 3,
+        "selfcheck": 2,
+        "comic": 1,
+        "deskfix": 1,
+        "deskdiag": 1,
+        "ping": 1
+      }
+    }
+  },
+  "sessions": [
+    {
+      "session": "32cd826e",
+      "branch": "arena/32cd826e-0fuye",
+      "job_count": 0,
+      "answered": 0,
+      "failed": 0,
+      "first_seen": null,
+      "last_seen": null,
+      "kinds": [],
+      "jobs": []
+    },
+    {
+      "session": "3a8e0140",
+      "branch": "arena/3a8e0140-0fuye",
+      "job_count": 0,
+      "answered": 0,
+      "failed": 0,
+      "first_seen": null,
+      "last_seen": null,
+      "kinds": [],
+      "jobs": []
+    },
+    {
+      "session": "41f575b6",
+      "branch": "arena/41f575b6-0fuye",
+      "job_count": 0,
+      "answered": 0,
+      "failed": 0,
+      "first_seen": null,
+      "last_seen": null,
+      "kinds": [],
+      "jobs": []
+    },
+    {
+      "session": "47e29393",
+      "branch": "arena/47e29393-0fuye",
+      "job_count": 0,
+      "answered": 0,
+      "failed": 0,
+      "first_seen": null,
+      "last_seen": null,
+      "kinds": [],
+      "jobs": []
+    },
+    {
+      "session": "4dd6f102",
+      "branch": "arena/4dd6f102-0fuye-jobs",
+      "job_count": 4,
+      "answered": 4,
+      "failed": 3,
+      "first_seen": "2026-12-03T09:38:08+00:00",
+      "last_seen": "2026-12-07T00:33:46+00:00",
+      "kinds": [
+        "deskdiag",
+        "deskfix"
+      ],
+      "jobs": [
+        {
+          "id": "20261203T093808-d57b",
+          "kind": "deskfix",
+          "kind_zh": "修复触发器/面板",
+          "note": "self-heal chain: install CGMD-Hub-Watchdog, power plan, heal channel",
+          "created_at": "2026-12-03T09:38:08+00:00",
+          "args": {
+            "branch": "arena/4dd6f102-0fuye"
+          },
+          "status": "fail",
+          "summary": "panel DOWN | boot task trigger 1 | launched False | branch arena/4dd6f102-0fuye",
+          "seconds": 80.6,
+          "finished_at": "2026-12-03T19:44:45+08:00"
+        },
+        {
+          "id": "20261205T025455-769d",
+          "kind": "deskfix",
+          "kind_zh": "修复触发器/面板",
+          "note": "",
+          "created_at": "2026-12-05T02:54:55+00:00",
+          "args": {
+            "branch": "arena/4dd6f102-0fuye"
+          },
+          "status": "fail",
+          "summary": "panel DOWN | boot task trigger 1 | launched False | branch arena/4dd6f102-0fuye",
+          "seconds": 80.79,
+          "finished_at": "2026-12-05T10:57:05+08:00"
+        },
+        {
+          "id": "20261205T092411-af71",
+          "kind": "deskfix",
+          "kind_zh": "修复触发器/面板",
+          "note": "desk watchdog: alive retry of 20261203T093808-d57b",
+          "created_at": "2026-12-05T09:24:11+00:00",
+          "args": {
+            "branch": "arena/4dd6f102-0fuye"
+          },
+          "status": "fail",
+          "summary": "panel DOWN | boot task trigger 1 | launched False | self-heal broken | branch arena/4dd6f102-0fuye",
+          "seconds": 244.1,
+          "finished_at": "2026-12-07T09:02:27+08:00"
+        },
+        {
+          "id": "20261207T003346-b1c5",
+          "kind": "deskdiag",
+          "kind_zh": "桌面诊断",
+          "note": "",
+          "created_at": "2026-12-07T00:33:46+00:00",
+          "args": {},
+          "status": "drift",
+          "summary": "desk C:\\0apps\\ArenaDesk | drift 5 | served boot-fallback False | tasks 4",
+          "seconds": 7.55,
+          "finished_at": "2026-12-07T09:07:08+08:00"
+        }
+      ]
+    },
+    {
+      "session": "5308c7fc",
+      "branch": "arena/5308c7fc-0fuye",
+      "job_count": 0,
+      "answered": 0,
+      "failed": 0,
+      "first_seen": null,
+      "last_seen": null,
+      "kinds": [],
+      "jobs": []
+    },
+    {
+      "session": "696fc06f",
+      "branch": "arena/696fc06f-0fuye-jobs",
+      "job_count": 0,
+      "answered": 0,
+      "failed": 0,
+      "first_seen": null,
+      "last_seen": null,
+      "kinds": [],
+      "jobs": []
+    },
+    {
+      "session": "6d1134b9",
+      "branch": "arena/6d1134b9-0fuye",
+      "job_count": 0,
+      "answered": 0,
+      "failed": 0,
+      "first_seen": null,
+      "last_seen": null,
+      "kinds": [],
+      "jobs": []
+    },
+    {
+      "session": "7a7d9004",
+      "branch": "arena/7a7d9004-0fuye-jobs",
+      "job_count": 29,
+      "answered": 29,
+      "failed": 12,
+      "first_seen": "2026-12-06T11:49:44+00:00",
+      "last_seen": "2026-12-08T08:08:12+00:00",
+      "kinds": [
+        "browser",
+        "comfy",
+        "comic",
+        "deskdiag",
+        "deskfix",
+        "douyin",
+        "ping",
+        "selfcheck"
+      ],
+      "jobs": [
+        {
+          "id": "20261206T114944-7eb3",
+          "kind": "selfcheck",
+          "kind_zh": "18 项自检",
+          "note": "",
+          "created_at": "2026-12-06T11:49:44+00:00",
+          "args": {
+            "timeout_s": 600
+          },
+          "status": "fail",
+          "summary": "selfcheck: 15 pass / 3 warn / 0 fail",
+          "seconds": 1.28,
+          "finished_at": "2026-12-07T09:20:27+08:00"
+        },
+        {
+          "id": "20261206T114950-cd46",
+          "kind": "deskfix",
+          "kind_zh": "修复触发器/面板",
+          "note": "re-arm from hukeying85-ux/0fuye@4b6a75f",
+          "created_at": "2026-12-06T11:49:50+00:00",
+          "args": {},
+          "status": "ok",
+          "summary": "panel up | boot task trigger 1 | launched True | self-heal healthy | branch arena/4dd6f102-0fuye",
+          "seconds": 26.88,
+          "finished_at": "2026-12-07T09:23:04+08:00"
+        },
+        {
+          "id": "20261206T192150-35ac",
+          "kind": "deskfix",
+          "kind_zh": "修复触发器/面板",
+          "note": "re-arm from hukeying85-ux/0fuye@544e475",
+          "created_at": "2026-12-06T19:21:50+00:00",
+          "args": {},
+          "status": "ok",
+          "summary": "panel up | boot task trigger 1 | launched True | self-heal healthy | branch arena/4dd6f102-0fuye",
+          "seconds": 27.15,
+          "finished_at": "2026-12-07T09:25:52+08:00"
+        },
+        {
+          "id": "20261207T003502-7e96",
+          "kind": "ping",
+          "kind_zh": "探活",
+          "note": "",
+          "created_at": "2026-12-07T00:35:02+00:00",
+          "args": {
+            "timeout_s": 600
+          },
+          "status": "ok",
+          "summary": "DESKTOP-IEUDGS5 alive, gmx 2025.1, 1 gpu(s)",
+          "seconds": 0.56,
+          "finished_at": "2026-12-07T09:27:40+08:00"
+        },
+        {
+          "id": "20261207T003844-d6a9",
+          "kind": "comfy",
+          "kind_zh": "ComfyUI 出图",
+          "note": "",
+          "created_at": "2026-12-07T00:38:44+00:00",
+          "args": {
+            "action": "survey",
+            "timeout_s": 600
+          },
+          "status": "ok",
+          "summary": "comfy survey -> ok: comfy survey -> ok",
+          "seconds": 3.31,
+          "finished_at": "2026-12-07T09:29:27+08:00"
+        },
+        {
+          "id": "20261207T004715-00e8",
+          "kind": "deskdiag",
+          "kind_zh": "桌面诊断",
+          "note": "",
+          "created_at": "2026-12-07T00:47:15+00:00",
+          "args": {
+            "timeout_s": 600
+          },
+          "status": "ok",
+          "summary": "desk C:\\0apps\\ArenaDesk | drift 0 | served boot-fallback True | tasks 4",
+          "seconds": 4.76,
+          "finished_at": "2026-12-07T09:31:29+08:00"
+        },
+        {
+          "id": "20261207T012903-210a",
+          "kind": "comic",
+          "kind_zh": "漫画流水线",
+          "note": "zero-touch auto from hukeying85-ux/0fuye@544e475",
+          "created_at": "2026-12-07T01:29:03+00:00",
+          "args": {
+            "action": "auto",
+            "only": "core",
+            "skip_toonflow": true
+          },
+          "status": "ok",
+          "summary": "comic auto -> ok: models-survey exit 0; comic-deploy exit 0; models-install exit 0; models-verify exit 0",
+          "seconds": 6.78,
+          "finished_at": "2026-12-07T09:33:45+08:00"
+        },
+        {
+          "id": "20261207T013356-9726",
+          "kind": "deskfix",
+          "kind_zh": "修复触发器/面板",
+          "note": "re-arm from hukeying85-ux/0fuye@544e475",
+          "created_at": "2026-12-07T01:33:56+00:00",
+          "args": {},
+          "status": "ok",
+          "summary": "panel up | boot task trigger 1 | launched True | self-heal repaired | branch arena/4dd6f102-0fuye",
+          "seconds": 26.74,
+          "finished_at": "2026-12-07T09:35:50+08:00"
+        },
+        {
+          "id": "20261207T103019-97a2",
+          "kind": "comic",
+          "kind_zh": "漫画流水线",
+          "note": "zero-touch auto from hukeying85-ux/0fuye@544e475",
+          "created_at": "2026-12-07T10:30:19+00:00",
+          "args": {
+            "action": "auto",
+            "only": "core",
+            "skip_toonflow": true
+          },
+          "status": "error",
+          "summary": "peer request JSON could not be parsed",
+          "seconds": 0,
+          "finished_at": "2026-12-07T18:30:42+08:00"
+        },
+        {
+          "id": "20261207T103108-cd8e",
+          "kind": "deskfix",
+          "kind_zh": "修复触发器/面板",
+          "note": "re-arm from hukeying85-ux/0fuye@544e475",
+          "created_at": "2026-12-07T10:31:08+00:00",
+          "args": {},
+          "status": "ok",
+          "summary": "panel up | boot task trigger 1 | launched True | self-heal repaired | branch arena/4dd6f102-0fuye",
+          "seconds": 26.2,
+          "finished_at": "2026-12-07T18:33:31+08:00"
+        },
+        {
+          "id": "20261208T000107-23df",
+          "kind": "comic",
+          "kind_zh": "漫画流水线",
+          "note": "zero-touch auto from hukeying85-ux/0fuye@544e475",
+          "created_at": "2026-12-08T00:01:07+00:00",
+          "args": {
+            "action": "auto",
+            "only": "core",
+            "skip_toonflow": true
+          },
+          "status": "ok",
+          "summary": "comic auto -> ok: models-survey exit 0; comic-deploy exit 0; models-install exit 0; models-verify exit 0",
+          "seconds": 5.73,
+          "finished_at": "2026-12-08T08:01:42+08:00"
+        },
+        {
+          "id": "20261208T000210-80ab",
+          "kind": "deskfix",
+          "kind_zh": "修复触发器/面板",
+          "note": "re-arm from hukeying85-ux/0fuye@544e475",
+          "created_at": "2026-12-08T00:02:10+00:00",
+          "args": {},
+          "status": "ok",
+          "summary": "panel up | boot task trigger 1 | launched True | self-heal healthy | branch arena/4dd6f102-0fuye",
+          "seconds": 22.54,
+          "finished_at": "2026-12-08T08:04:00+08:00"
+        },
+        {
+          "id": "20261208T063801-6abb",
+          "kind": "deskdiag",
+          "kind_zh": "桌面诊断",
+          "note": "",
+          "created_at": "2026-12-08T06:38:01+00:00",
+          "args": {
+            "timeout_s": 600
+          },
+          "status": "ok",
+          "summary": "desk C:\\0apps\\ArenaDesk | drift 0 | served boot-fallback True | tasks 4",
+          "seconds": 4.22,
+          "finished_at": "2026-12-08T14:40:23+08:00"
+        },
+        {
+          "id": "20261208T063818-5303",
+          "kind": "selfcheck",
+          "kind_zh": "18 项自检",
+          "note": "",
+          "created_at": "2026-12-08T06:38:18+00:00",
+          "args": {
+            "timeout_s": 300
+          },
+          "status": "fail",
+          "summary": "selfcheck: 15 pass / 3 warn / 0 fail",
+          "seconds": 1.22,
+          "finished_at": "2026-12-08T14:44:58+08:00"
+        },
+        {
+          "id": "20261208T065318-6406",
+          "kind": "comfy",
+          "kind_zh": "ComfyUI 出图",
+          "note": "",
+          "created_at": "2026-12-08T06:53:18+00:00",
+          "args": {
+            "action": "survey",
+            "timeout_s": 900
+          },
+          "status": "ok",
+          "summary": "comfy survey -> ok: comfy survey -> ok",
+          "seconds": 3.22,
+          "finished_at": "2026-12-08T14:54:10+08:00"
+        },
+        {
+          "id": "20261208T065335-655b",
+          "kind": "selfcheck",
+          "kind_zh": "18 项自检",
+          "note": "",
+          "created_at": "2026-12-08T06:53:35+00:00",
+          "args": {
+            "timeout_s": 600
+          },
+          "status": "fail",
+          "summary": "selfcheck: 15 pass / 3 warn / 0 fail",
+          "seconds": 1.23,
+          "finished_at": "2026-12-08T14:55:54+08:00"
+        },
+        {
+          "id": "20261208T070117-af29",
+          "kind": "douyin",
+          "kind_zh": "抖音取原片",
+          "note": "",
+          "created_at": "2026-12-08T07:01:17+00:00",
+          "args": {
+            "engine": "auto",
+            "timeout_s": 900,
+            "url": "https://v.douyin.com/so93kOotUVg/"
+          },
+          "status": "fail",
+          "summary": "douyin -> fail: 0 张原片 -> C:\\cgmd\\0fuye\\results\\cgmd\\douyin\\20261208-150147",
+          "seconds": 5.7,
+          "finished_at": "2026-12-08T15:01:53+08:00"
+        },
+        {
+          "id": "20261208T070338-6622",
+          "kind": "douyin",
+          "kind_zh": "抖音取原片",
+          "note": "",
+          "created_at": "2026-12-08T07:03:38+00:00",
+          "args": {
+            "engine": "auto",
+            "timeout_s": 900,
+            "url": "https://v.douyin.com/so93kOotUVg/"
+          },
+          "status": "fail",
+          "summary": "douyin -> fail: 0 张原片 -> C:\\cgmd\\0fuye\\results\\cgmd\\douyin\\20261208-150528",
+          "seconds": 4.57,
+          "finished_at": "2026-12-08T15:05:32+08:00"
+        },
+        {
+          "id": "20261208T070923-7593",
+          "kind": "douyin",
+          "kind_zh": "抖音取原片",
+          "note": "",
+          "created_at": "2026-12-08T07:09:23+00:00",
+          "args": {
+            "engine": "auto",
+            "timeout_s": 900,
+            "url": "https://v.douyin.com/so93kOotUVg/"
+          },
+          "status": "fail",
+          "summary": "douyin -> fail: 0 张原片 -> C:\\cgmd\\0fuye\\results\\cgmd\\douyin\\20261208-151027",
+          "seconds": 5.09,
+          "finished_at": "2026-12-08T15:10:32+08:00"
+        },
+        {
+          "id": "20261208T071327-5090",
+          "kind": "douyin",
+          "kind_zh": "抖音取原片",
+          "note": "",
+          "created_at": "2026-12-08T07:13:27+00:00",
+          "args": {
+            "engine": "auto",
+            "timeout_s": 900,
+            "url": "https://v.douyin.com/so93kOotUVg/"
+          },
+          "status": "fail",
+          "summary": "douyin -> fail: 0 张原片 -> C:\\cgmd\\0fuye\\results\\cgmd\\douyin\\20261208-151525",
+          "seconds": 15.25,
+          "finished_at": "2026-12-08T15:15:40+08:00"
+        },
+        {
+          "id": "20261208T072014-6728",
+          "kind": "douyin",
+          "kind_zh": "抖音取原片",
+          "note": "",
+          "created_at": "2026-12-08T07:20:14+00:00",
+          "args": {
+            "engine": "auto",
+            "timeout_s": 900,
+            "url": "https://v.douyin.com/so93kOotUVg/"
+          },
+          "status": "ok",
+          "summary": "douyin -> ok: 3 张原片 -> C:\\cgmd\\0fuye\\results\\cgmd\\douyin\\20261208-152251",
+          "seconds": 38.09,
+          "finished_at": "2026-12-08T15:23:29+08:00"
+        },
+        {
+          "id": "20261208T073318-71ba",
+          "kind": "douyin",
+          "kind_zh": "抖音取原片",
+          "note": "",
+          "created_at": "2026-12-08T07:33:18+00:00",
+          "args": {
+            "engine": "auto",
+            "timeout_s": 900,
+            "url": "https://v.douyin.com/so93kOotUVg/"
+          },
+          "status": "ok",
+          "summary": "douyin -> ok: 3 张原片 -> C:\\cgmd\\0fuye\\results\\cgmd\\douyin\\20261208-153431",
+          "seconds": 191.57,
+          "finished_at": "2026-12-08T15:37:43+08:00"
+        },
+        {
+          "id": "20261208T074221-be7d",
+          "kind": "comfy",
+          "kind_zh": "ComfyUI 出图",
+          "note": "",
+          "created_at": "2026-12-08T07:42:21+00:00",
+          "args": {
+            "action": "browser",
+            "timeout_s": 1800
+          },
+          "status": "unsupported",
+          "summary": "comfy: unknown action \"browser\" (auto|survey|install|start|restart|image|wallpaper|embed|video4k|scene|ipadapter)",
+          "seconds": 0.04,
+          "finished_at": "2026-12-08T15:43:03+08:00"
+        },
+        {
+          "id": "20261208T074459-5f9d",
+          "kind": "comfy",
+          "kind_zh": "ComfyUI 出图",
+          "note": "",
+          "created_at": "2026-12-08T07:44:59+00:00",
+          "args": {
+            "action": "browser",
+            "timeout_s": 1800
+          },
+          "status": "fail",
+          "summary": "comfy browser -> fail: browser: ModuleNotFoundError: No module named 'playwright'",
+          "seconds": 4.21,
+          "finished_at": "2026-12-08T15:46:30+08:00"
+        },
+        {
+          "id": "20261208T075228-123b",
+          "kind": "browser",
+          "kind_zh": "无头浏览器",
+          "note": "",
+          "created_at": "2026-12-08T07:52:28+00:00",
+          "args": {
+            "timeout_s": 1800
+          },
+          "status": "unsupported",
+          "summary": "unknown kind: browser",
+          "seconds": 0.01,
+          "finished_at": "2026-12-08T15:52:36+08:00"
+        },
+        {
+          "id": "20261208T075523-255a",
+          "kind": "browser",
+          "kind_zh": "无头浏览器",
+          "note": "",
+          "created_at": "2026-12-08T07:55:23+00:00",
+          "args": {
+            "timeout_s": 1800
+          },
+          "status": "fail",
+          "summary": "browser -> fail: browser: Error: BrowserType.launch: Executable doesn't exist at C:\\Users\\BNI\\AppData\\Local\\ms-playwright\\chromium_headless_shell-1255\\chrome-headless-shell-win64\\chrome-headless-shell.exe\n╔════════════════════════════════════════════════════════════╗\n║ Looks like Playwright was just installed or updated.       ║\n║ Please run the following command to download new browsers: ║\n║     ",
+          "seconds": 84.62,
+          "finished_at": "2026-12-08T15:58:43+08:00"
+        },
+        {
+          "id": "20261208T080200-61ff",
+          "kind": "browser",
+          "kind_zh": "无头浏览器",
+          "note": "",
+          "created_at": "2026-12-08T08:02:00+00:00",
+          "args": {
+            "timeout_s": 1800
+          },
+          "status": "ok",
+          "summary": "browser -> ok: browser: chromium 159.0.8154.6 ready",
+          "seconds": 106.63,
+          "finished_at": "2026-12-08T16:05:01+08:00"
+        },
+        {
+          "id": "20261208T080525-2dc1",
+          "kind": "douyin",
+          "kind_zh": "抖音取原片",
+          "note": "",
+          "created_at": "2026-12-08T08:05:25+00:00",
+          "args": {
+            "engine": "playwright",
+            "timeout_s": 1200,
+            "url": "https://v.douyin.com/so93kOotUVg/"
+          },
+          "status": "fail",
+          "summary": "douyin -> fail: 0 张原片 -> C:\\cgmd\\0fuye\\results\\cgmd\\douyin\\20261208-160727",
+          "seconds": 17.57,
+          "finished_at": "2026-12-08T16:07:45+08:00"
+        },
+        {
+          "id": "20261208T080812-7470",
+          "kind": "douyin",
+          "kind_zh": "抖音取原片",
+          "note": "",
+          "created_at": "2026-12-08T08:08:12+00:00",
+          "args": {
+            "engine": "playwright",
+            "timeout_s": 1200,
+            "url": "https://www.douyin.com/note/7709428439875227240"
+          },
+          "status": "ok",
+          "summary": "douyin -> ok: 3 张原片 -> C:\\cgmd\\0fuye\\results\\cgmd\\douyin\\20261208-160930",
+          "seconds": 286.97,
+          "finished_at": "2026-12-08T16:14:17+08:00"
+        }
+      ]
+    },
+    {
+      "session": "7ed6241a",
+      "branch": "arena/7ed6241a-0fuye",
+      "job_count": 1,
+      "answered": 1,
+      "failed": 0,
+      "first_seen": "2026-10-30T01:26:29+00:00",
+      "last_seen": "2026-10-30T01:26:29+00:00",
+      "kinds": [
+        "gmx"
+      ],
+      "jobs": [
+        {
+          "id": "20261030T012629-1b00ad",
+          "kind": "gmx",
+          "kind_zh": "gmx 子命令",
+          "note": "Restricted current-branch peer handshake; no F-drive files or simulation requested.",
+          "created_at": "2026-10-30T01:26:29+00:00",
+          "args": {
+            "argv": [
+              "--version"
+            ]
+          },
+          "status": "ok",
+          "summary": "gmx --version exit 0: CGMD_EXIT_CODE=0",
+          "seconds": 0.25,
+          "finished_at": "2026-10-30T09:42:00+08:00"
+        }
+      ]
+    },
+    {
+      "session": "88ba3795",
+      "branch": "arena/88ba3795-0fuye",
+      "job_count": 0,
+      "answered": 0,
+      "failed": 0,
+      "first_seen": null,
+      "last_seen": null,
+      "kinds": [],
+      "jobs": []
+    },
+    {
+      "session": "e0596827",
+      "branch": "arena/e0596827-0fuye",
+      "job_count": 0,
+      "answered": 0,
+      "failed": 0,
+      "first_seen": null,
+      "last_seen": null,
+      "kinds": [],
+      "jobs": []
+    },
+    {
+      "session": "e45a6b66",
+      "branch": "arena/e45a6b66-0fuye",
+      "job_count": 0,
+      "answered": 0,
+      "failed": 0,
+      "first_seen": null,
+      "last_seen": null,
+      "kinds": [],
+      "jobs": []
+    },
+    {
+      "session": "e4e7e264",
+      "branch": "arena/e4e7e264-0fuye-jobs",
+      "job_count": 1,
+      "answered": 1,
+      "failed": 0,
+      "first_seen": "2026-12-08T08:02:28+00:00",
+      "last_seen": "2026-12-08T08:02:28+00:00",
+      "kinds": [
+        "ping"
+      ],
+      "jobs": [
+        {
+          "id": "20261208T080228-adce",
+          "kind": "ping",
+          "kind_zh": "探活",
+          "note": "arena/e4e7e264 new-session probe (workbench+muse)",
+          "created_at": "2026-12-08T08:02:28+00:00",
+          "args": {},
+          "status": "ok",
+          "summary": "DESKTOP-IEUDGS5 alive, gmx 2025.1, 1 gpu(s)",
+          "seconds": 0.58,
+          "finished_at": "2026-12-08T16:16:54+08:00"
+        }
+      ]
+    }
+  ]
+}

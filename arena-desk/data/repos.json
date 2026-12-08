@@ -1,0 +1,63 @@
+{
+  "schema": "arena.repos.v1",
+  "checked_at": "2026-12-08",
+  "how": "api.github.com/repos/<owner>/<name>，星数取自同一天的 stargazers_count；只列真正被用到的，不凑数",
+  "items": [
+    {
+      "repo": "rclone/rclone",
+      "stars": 61612,
+      "url": "https://github.com/rclone/rclone",
+      "use": "把成品原样同步到 Google Drive（断点续传、--checksum 校验、--dry-run 先看）。比驱动器的网页上传可靠，命令行可脚本化。",
+      "why_not": "不替代连接器：连接器用于建文件夹/改名/移动/取 id，rclone 只搬运字节。"
+    },
+    {
+      "repo": "python-pillow/Pillow",
+      "stars": 14049,
+      "url": "https://github.com/python-pillow/Pillow",
+      "use": "imagespec.py 的首选引擎：LANCZOS 等比缩放 + 居中裁切 + 拼版预览图。纯 Python，台式机与笔记本都已具备。",
+      "why_not": "没有 AI 放大能力，放大交给 Real-ESRGAN / Upscayl。"
+    },
+    {
+      "repo": "ImageMagick/ImageMagick",
+      "stars": 18036,
+      "url": "https://github.com/ImageMagick/ImageMagick",
+      "use": "没有 Pillow 时的兜底引擎（magick/montage），也是批量转格式、加文字标签最省事的工具。",
+      "why_not": "GBK 代码页下中文标签容易乱码，所以脚本里的标题会先探测 CJK 字体。"
+    },
+    {
+      "repo": "upscayl/upscayl",
+      "stars": 53997,
+      "url": "https://github.com/upscayl/upscayl",
+      "use": "桌面端一键 4 倍放大（NCNN/Vulkan），适合把 960x540 的旧素材补到 4K 分辨率；有 CLI 可批处理。",
+      "why_not": "放大不等于还原细节；补出来的像素属于「扩图」，必须在台账里声明。"
+    },
+    {
+      "repo": "xinntao/Real-ESRGAN",
+      "stars": 38034,
+      "url": "https://github.com/xinntao/Real-ESRGAN",
+      "use": "脚本化放大/去噪，台式机 RTX A4000 上跑 ncnn 版最稳；适合动画截图这类线稿。",
+      "why_not": "权重几十 MB 到上百 MB，别提交进 git。"
+    },
+    {
+      "repo": "qarmin/czkawka",
+      "stars": 35886,
+      "url": "https://github.com/qarmin/czkawka",
+      "use": "台式机空间回收的主力：重复文件、相似图片、空文件夹、大文件定位，原生 Windows GUI + CLI。",
+      "why_not": "删之前必须先看清单；本仓库只允许它做「只读扫描」这一步。"
+    },
+    {
+      "repo": "tailscale/tailscale",
+      "stars": 40526,
+      "url": "https://github.com/tailscale/tailscale",
+      "use": "muse_bridge 的底层：tailscale status/ping 判断节点在不在线，100.x 地址直达，免公网端口。",
+      "why_not": "只传「该拉取了」这一个比特，任务内容必须走 git。"
+    },
+    {
+      "repo": "syncthing/syncthing",
+      "stars": 91476,
+      "url": "https://github.com/syncthing/syncthing",
+      "use": "如果哪天真要台式机↔笔记本互传大文件（成片、权重），这是比 Tailscale 直传更省心的选择。",
+      "why_not": "默认双向同步，误删会同步传播；开之前先设好版本控制与只读端。"
+    }
+  ]
+}
