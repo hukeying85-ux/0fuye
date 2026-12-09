@@ -1,0 +1,12 @@
+{
+  "schema": "cgmd.krea2.experiments.v1",
+  "ok": false,
+  "experiments": [],
+  "source": "C:\\cgmd\\0fuye\\media\\refs\\douyin\\20261209-103206\\原片_07_3840x2160.jpg",
+  "source_sha256": "b087f040cb425bc8c7236c08188c94f0945e7a0f77cff3c6eecd2174f861a358",
+  "prompt": "masterpiece, best quality, very aesthetic, Highly detailed anime portrait of a young woman with long silver-blonde hair in a field of pampas grass at sunset, white dress, warm orange rim light, windblown hair and grass, serene profile, shallow depth of field, preserve the reference composition, no text, no logo, no signature, no watermark.",
+  "model": "krea2_turbo_fp8_scaled.safetensors",
+  "text_encoder": "qwen3vl_4b_fp8_scaled.safetensors",
+  "vae": "qwen_image_vae.safetensors",
+  "loras": []
+}
