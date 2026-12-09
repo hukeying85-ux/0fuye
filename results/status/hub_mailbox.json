@@ -1,6 +1,6 @@
 {
     "schema":  "cgmd.mailbox.worker.v1",
-    "generated_at":  "2026-12-05T08:13:23+08:00",
+    "generated_at":  "2026-12-09T11:20:45+08:00",
     "host":  "DESKTOP-IEUDGS5",
     "ref":  "hub/mailbox",
     "state":  "ran",
@@ -166,76 +166,90 @@
                      "20261130T092420-951b":  1,
                      "20261201T015748-02ce":  1,
                      "20261201T015824-c776":  1,
-                     "selftest-20261203T132355":  1
+                     "selftest-20261203T132355":  1,
+                     "20261208T064014-7e37":  1,
+                     "20261208T064308-fa56":  1,
+                     "20261208T064455-16a7":  1,
+                     "20261208T064652-c742":  1,
+                     "20261208T064949-8a94":  1,
+                     "20261208T065159-6297":  1,
+                     "20261208T065348-9441":  1,
+                     "20261208T065542-765c":  1
                  },
     "log_tail":  [
-                     "2026-12-05 03:05:54 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-05 03:07:54 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-05 03:09:54 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-05 03:11:54 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-05 03:13:55 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-05 03:15:55 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-05 03:17:55 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-05 03:19:55 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-05 03:21:55 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-05 03:23:55 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-05 03:25:55 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-05 03:27:55 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-05 03:29:54 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-05 03:31:55 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-05 03:33:55 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-05 03:35:55 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-05 03:37:55 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-05 03:39:55 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-05 03:41:55 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-05 03:43:56 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-05 03:45:55 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-05 03:47:55 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-05 03:49:55 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-05 03:51:55 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-05 03:53:55 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-05 03:55:55 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-05 03:57:55 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-05 03:59:55 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-05 04:01:55 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-05 04:03:55 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-05 04:05:54 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-05 04:07:54 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-05 04:09:54 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-05 04:11:54 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-05 04:13:54 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-05 04:15:54 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-05 04:17:54 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-05 04:19:54 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-05 04:21:54 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-05 04:23:54 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-05 04:25:54 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-05 04:27:55 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-05 04:29:54 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-05 04:31:55 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-05 04:33:54 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-05 04:35:54 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-05 04:37:54 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-05 04:39:54 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-05 04:41:54 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-05 04:43:54 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-05 04:45:54 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-05 04:47:54 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-05 04:49:54 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-05 08:00:47 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-05 08:05:28 [INFO] job kind=comic",
-                     "2026-12-05 08:05:42 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261204T231726-5fd2 (comic) -\u003e ok: comic auto -\u003e ok: models-survey exit 0; comic-deploy exit 0; models-install exit 0; models-verify exit 0",
-                     "2026-12-05 08:07:14 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-05 08:11:55 [INFO] job kind=deskfix",
-                     "2026-12-05 08:13:03 [WARN] panel did not come back on 18765 within 30 s",
-                     "2026-12-05 08:13:12 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261204T232435-7388 (deskfix) -\u003e fail: panel DOWN | boot task trigger 1 | launched False | branch arena/7a7d9004-0fuye"
+                     "2026-12-09 09:46:04 [INFO] job kind=deskfix",
+                     "2026-12-09 09:49:45 [WARN] panel did not come back on 18765: stopped any ArenaDesk.exe | arena-desk-panel started | launch_panel.ps1 run | direct pythonw.exe server.py --port 18765 | nothing listening on 18765 or 8765",
+                     "2026-12-09 09:51:36 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261208T222813-3346 (deskfix) -\u003e fail: panel DOWN | boot task trigger 1 | launched False | self-heal broken | branch arena/4dd6f102-0fuye",
+                     "2026-12-09 09:52:18 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-09 09:54:00 [INFO] job kind=ping",
+                     "2026-12-09 09:54:01 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261209T005551-1781 (ping) -\u003e ok: DESKTOP-IEUDGS5 alive, gmx 2025.1, 1 gpu(s)",
+                     "2026-12-09 09:55:15 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-09 09:56:04 [INFO] job kind=krea2",
+                     "2026-12-09 09:59:44 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261209T014915-677c (krea2) -\u003e ok: krea2 sample -\u003e ok",
+                     "2026-12-09 10:00:25 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-09 10:01:33 [INFO] job kind=deskdiag",
+                     "2026-12-09 10:01:39 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/e4e7e264-0fuye-jobs] job 20261208T084535-1e22 (deskdiag) -\u003e offline: desk C:\\0apps\\ArenaDesk | drift 0 | served boot-fallback False | tasks 4",
+                     "2026-12-09 10:02:15 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-09 10:04:16 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-09 10:05:07 [INFO] job kind=krea2",
+                     "2026-12-09 10:08:30 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261209T020340-eac5 (krea2) -\u003e ok: krea2 sample -\u003e ok",
+                     "2026-12-09 10:09:29 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-09 10:10:43 [INFO] job kind=ping",
+                     "2026-12-09 10:10:43 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261209T020852-6c7f (ping) -\u003e ok: DESKTOP-IEUDGS5 alive, gmx 2025.1, 1 gpu(s)",
+                     "2026-12-09 10:11:16 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-09 10:13:15 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-09 10:16:29 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-09 10:17:31 [INFO] job kind=krea2",
+                     "2026-12-09 10:20:58 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261209T021645-b922 (krea2) -\u003e ok: krea2 sample -\u003e ok",
+                     "2026-12-09 10:22:20 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-09 10:23:23 [INFO] job kind=ping",
+                     "2026-12-09 10:23:24 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/71b0ac68-0fuye] job 20261209T021917-d580 (ping) -\u003e ok: DESKTOP-IEUDGS5 alive, gmx 2025.1, 1 gpu(s)",
+                     "2026-12-09 10:24:16 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-09 10:25:08 [INFO] job kind=ping",
+                     "2026-12-09 10:25:09 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261209T022124-ecfc (ping) -\u003e ok: DESKTOP-IEUDGS5 alive, gmx 2025.1, 1 gpu(s)",
+                     "2026-12-09 10:26:16 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-09 10:27:16 [INFO] job kind=comfy",
+                     "2026-12-09 10:27:19 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/95a370ee-0fuye] job 20261209T023000-krea (comfy) -\u003e ok: comfy survey -\u003e ok: comfy survey -\u003e ok",
+                     "2026-12-09 10:28:19 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-09 10:29:29 [INFO] job kind=douyin",
+                     "2026-12-09 10:29:58 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/71b0ac68-0fuye] job 20261209T022850-7fc2 (douyin) -\u003e fail: douyin -\u003e fail: 0 张候选图片（未证实原始上传） -\u003e C:\\cgmd\\0fuye\\results\\cgmd\\douyin\\20261209-102929",
+                     "2026-12-09 10:31:16 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-09 10:32:05 [INFO] job kind=douyin",
+                     "2026-12-09 10:43:46 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/71b0ac68-0fuye] job 20261209T023131-5650 (douyin) -\u003e ok: douyin -\u003e ok: 8 张候选图片（未证实原始上传） -\u003e C:\\cgmd\\0fuye\\results\\cgmd\\douyin\\20261209-103206",
+                     "2026-12-09 10:44:31 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-09 10:45:38 [INFO] job kind=deskfix",
+                     "2026-12-09 10:49:21 [WARN] panel did not come back on 18765: stopped any ArenaDesk.exe | arena-desk-panel started | launch_panel.ps1 run | direct pythonw.exe server.py --port 18765 | nothing listening on 18765 or 8765",
+                     "2026-12-09 10:51:21 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/71b0ac68-0fuye] job 20261209T024219-1610 (deskfix) -\u003e fail: panel DOWN | boot task trigger 1 | launched False | self-heal broken | branch arena/71b0ac68-0fuye",
+                     "2026-12-09 10:51:27 [WARN] mailbox push rejected (attempt 1): git.exe : fatal: unable to access \u0027https://github.com/hukeying85-ux/0fuye.git/\u0027: schannel: failed to receive handshake,",
+                     " SSL/TLS connection failed",
+                     "所在位置 C:\\cgmd\\0fuye\\skills\\cgmd-hub\\runner\\Invoke-CgmdMailbox.ps1:145 字符: 19",
+                     "+         $output = \u0026 git -C $Directory @GitArgs 2\u003e\u00261 | Out-String",
+                     "+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+                     "    + CategoryInfo          : NotSpecified: (fatal: unable t...nnection failed:String) [], RemoteException",
+                     "    + FullyQualifiedErrorId : NativeCommandError",
+                     "2026-12-09 10:51:40 [WARN] mailbox rebase failed: git.exe : fatal: unable to access \u0027https://github.com/hukeying85-ux/0fuye.git/\u0027: schannel: failed to receive handshake,",
+                     " SSL/TLS connection failed",
+                     "所在位置 C:\\cgmd\\0fuye\\skills\\cgmd-hub\\runner\\Invoke-CgmdMailbox.ps1:145 字符: 19",
+                     "+         $output = \u0026 git -C $Directory @GitArgs 2\u003e\u00261 | Out-String",
+                     "+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+                     "    + CategoryInfo          : NotSpecified: (fatal: unable t...nnection failed:String) [], RemoteException",
+                     "    + FullyQualifiedErrorId : NativeCommandError",
+                     "2026-12-09 11:17:04 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-09 11:18:00 [INFO] job kind=douyin",
+                     "2026-12-09 11:18:07 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/71b0ac68-0fuye] job 20261209T030416-1a9d (douyin) -\u003e ok: douyin -\u003e ok: 1 个视频候选（未证实无水印/原始上传） -\u003e C:\\cgmd\\0fuye\\results\\cgmd\\douyin\\20261209-111800"
                  ],
     "call_tail":  [
 
                   ],
     "peer_repos":  [
                        "hukeying85-ux/JevHarness",
-                       "hukeying85-ux/0fuye#arena/7ed6241a-0fuye"
+                       "hukeying85-ux/0fuye#arena/7ed6241a-0fuye",
+                       "hukeying85-ux/leanrea",
+                       "hukeying85-ux/EAgentX",
+                       "hukeying85-ux/FDE-the-Guidance-Book-of-Forward-Deployed-Engineer",
+                       "hukeying85-ux/skills",
+                       "hukeying85-ux/mu",
+                       "hukeying85-ux/AgentArena"
                    ],
     "peers":  [
                   {
@@ -256,7 +270,7 @@
                       "peer":  "hukeying85-ux/0fuye#arena/7ed6241a-0fuye",
                       "status":  "ran",
                       "ran":  1,
-                      "note":  "14 branch(es) scanned",
+                      "note":  "24 branch(es) scanned",
                       "refs":  [
                                    "arena/7ed6241a-0fuye",
                                    "arena/32cd826e-0fuye",
@@ -266,163 +280,264 @@
                                    "arena/4dd6f102-0fuye",
                                    "arena/4dd6f102-0fuye-jobs",
                                    "arena/5308c7fc-0fuye",
+                                   "arena/696fc06f-0fuye",
+                                   "arena/696fc06f-0fuye-jobs",
                                    "arena/6d1134b9-0fuye",
+                                   "arena/71b0ac68-0fuye",
+                                   "arena/75ec1e4b-0fuye",
                                    "arena/7a7d9004-0fuye",
                                    "arena/7a7d9004-0fuye-jobs",
                                    "arena/88ba3795-0fuye",
+                                   "arena/95a370ee-0fuye",
+                                   "arena/95a370ee-0fuye-jobs",
+                                   "arena/ddd00a95-0fuye-jobs",
                                    "arena/e0596827-0fuye",
-                                   "arena/e45a6b66-0fuye"
+                                   "arena/e45a6b66-0fuye",
+                                   "arena/e4e7e264-0fuye",
+                                   "arena/e4e7e264-0fuye-jobs",
+                                   "arena/e82f33bb-0fuye"
+                               ]
+                  },
+                  {
+                      "peer":  "hukeying85-ux/leanrea",
+                      "status":  "waiting",
+                      "ran":  0,
+                      "note":  "arena/7ed6241a-0fuye: branch not published yet",
+                      "refs":  [
+                                   "arena/7ed6241a-0fuye",
+                                   "arena/05f05bf8-leanrea",
+                                   "arena/065d5f74-leanrea",
+                                   "arena/06f0f224-leanrea",
+                                   "arena/090752b9-leanrea",
+                                   "arena/0e18f542-leanrea",
+                                   "arena/13373733-leanrea",
+                                   "arena/241ceae6-leanrea",
+                                   "arena/26659d1a-leanrea",
+                                   "arena/2dccf77c-leanrea",
+                                   "arena/3ebcddc4-leanrea",
+                                   "arena/4ecb70f1-leanrea",
+                                   "arena/521d9762-leanrea",
+                                   "arena/63459e2c-leanrea",
+                                   "arena/6467c7b2-leanrea",
+                                   "arena/7779dfa9-leanrea",
+                                   "arena/7d4f5f8e-leanrea",
+                                   "arena/97fb271a-leanrea",
+                                   "arena/a19fa7ea-leanrea",
+                                   "arena/a323fe7e-leanrea",
+                                   "arena/a436c0d4-leanrea",
+                                   "arena/ab98b92a-leanrea",
+                                   "arena/b52f9716-leanrea",
+                                   "arena/b5b0a1ef-leanrea",
+                                   "arena/b6ff0b95-leanrea",
+                                   "arena/de28dcec-leanrea",
+                                   "arena/ed6c462d-leanrea"
+                               ]
+                  },
+                  {
+                      "peer":  "hukeying85-ux/EAgentX",
+                      "status":  "waiting",
+                      "ran":  0,
+                      "note":  "arena/7ed6241a-0fuye: branch not published yet",
+                      "refs":  [
+                                   "arena/7ed6241a-0fuye",
+                                   "arena/0808b701-eagentx",
+                                   "arena/94e0e2ce-eagentx",
+                                   "arena/d9e40fd0-eagentx"
+                               ]
+                  },
+                  {
+                      "peer":  "hukeying85-ux/FDE-the-Guidance-Book-of-Forward-Deployed-Engineer",
+                      "status":  "waiting",
+                      "ran":  0,
+                      "note":  "arena/7ed6241a-0fuye: branch not published yet",
+                      "refs":  [
+                                   "arena/7ed6241a-0fuye",
+                                   "arena/e6ffa903-fde-the-guidance-book-of-forwa"
+                               ]
+                  },
+                  {
+                      "peer":  "hukeying85-ux/skills",
+                      "status":  "waiting",
+                      "ran":  0,
+                      "note":  "arena/7ed6241a-0fuye: branch not published yet",
+                      "refs":  [
+                                   "arena/7ed6241a-0fuye",
+                                   "arena/8aa53e4c-skills",
+                                   "arena/d0c000c7-skills"
+                               ]
+                  },
+                  {
+                      "peer":  "hukeying85-ux/mu",
+                      "status":  "waiting",
+                      "ran":  0,
+                      "note":  "arena/7ed6241a-0fuye: branch not published yet",
+                      "refs":  [
+                                   "arena/7ed6241a-0fuye",
+                                   "arena/ff671749-mu"
+                               ]
+                  },
+                  {
+                      "peer":  "hukeying85-ux/AgentArena",
+                      "status":  "waiting",
+                      "ran":  0,
+                      "note":  "arena/7ed6241a-0fuye: branch not published yet",
+                      "refs":  [
+                                   "arena/7ed6241a-0fuye",
+                                   "arena/01a090f5-agentarena",
+                                   "arena/01a09141-agentarena",
+                                   "arena/01a094c1-agentarena",
+                                   "arena/amp-prediction"
                                ]
                   }
               ],
     "processed":  [
                       {
-                          "id":  "20261204T232435-7388",
-                          "kind":  "deskfix",
-                          "status":  "fail",
-                          "summary":  "panel DOWN | boot task trigger 1 | launched False | branch arena/7a7d9004-0fuye"
+                          "id":  "20261209T030416-1a9d",
+                          "kind":  "douyin",
+                          "status":  "ok",
+                          "summary":  "douyin -\u003e ok: 1 个视频候选（未证实无水印/原始上传） -\u003e C:\\cgmd\\0fuye\\results\\cgmd\\douyin\\20261209-111800"
                       }
                   ],
     "recent":  [
                    {
-                       "id":  "20261204T232435-7388",
-                       "kind":  "deskfix",
-                       "status":  "fail",
-                       "summary":  "panel DOWN | boot task trigger 1 | launched False | branch arena/7a7d9004-0fuye",
-                       "finished_at":  "2026-12-05T08:13:12+08:00"
+                       "id":  "20261209T030416-1a9d",
+                       "kind":  "douyin",
+                       "status":  "ok",
+                       "summary":  "douyin -\u003e ok: 1 个视频候选（未证实无水印/原始上传） -\u003e C:\\cgmd\\0fuye\\results\\cgmd\\douyin\\20261209-111800",
+                       "finished_at":  "2026-12-09T11:18:07+08:00"
                    },
                    {
-                       "id":  "20261204T231726-5fd2",
+                       "id":  "20261209T024219-1610",
+                       "kind":  "deskfix",
+                       "status":  "fail",
+                       "summary":  "panel DOWN | boot task trigger 1 | launched False | self-heal broken | branch arena/71b0ac68-0fuye",
+                       "finished_at":  "2026-12-09T10:51:21+08:00"
+                   },
+                   {
+                       "id":  "20261209T023131-5650",
+                       "kind":  "douyin",
+                       "status":  "ok",
+                       "summary":  "douyin -\u003e ok: 8 张候选图片（未证实原始上传） -\u003e C:\\cgmd\\0fuye\\results\\cgmd\\douyin\\20261209-103206",
+                       "finished_at":  "2026-12-09T10:43:46+08:00"
+                   },
+                   {
+                       "id":  "20261209T022850-7fc2",
+                       "kind":  "douyin",
+                       "status":  "fail",
+                       "summary":  "douyin -\u003e fail: 0 张候选图片（未证实原始上传） -\u003e C:\\cgmd\\0fuye\\results\\cgmd\\douyin\\20261209-102929",
+                       "finished_at":  "2026-12-09T10:29:58+08:00"
+                   },
+                   {
+                       "id":  "20261209T023000-krea",
+                       "kind":  "comfy",
+                       "status":  "ok",
+                       "summary":  "comfy survey -\u003e ok: comfy survey -\u003e ok",
+                       "finished_at":  "2026-12-09T10:27:19+08:00"
+                   },
+                   {
+                       "id":  "20261209T022124-ecfc",
+                       "kind":  "ping",
+                       "status":  "ok",
+                       "summary":  "DESKTOP-IEUDGS5 alive, gmx 2025.1, 1 gpu(s)",
+                       "finished_at":  "2026-12-09T10:25:09+08:00"
+                   },
+                   {
+                       "id":  "20261209T021917-d580",
+                       "kind":  "ping",
+                       "status":  "ok",
+                       "summary":  "DESKTOP-IEUDGS5 alive, gmx 2025.1, 1 gpu(s)",
+                       "finished_at":  "2026-12-09T10:23:24+08:00"
+                   },
+                   {
+                       "id":  "20261209T021645-b922",
+                       "kind":  "krea2",
+                       "status":  "ok",
+                       "summary":  "krea2 sample -\u003e ok",
+                       "finished_at":  "2026-12-09T10:20:58+08:00"
+                   },
+                   {
+                       "id":  "20261209T020852-6c7f",
+                       "kind":  "ping",
+                       "status":  "ok",
+                       "summary":  "DESKTOP-IEUDGS5 alive, gmx 2025.1, 1 gpu(s)",
+                       "finished_at":  "2026-12-09T10:10:43+08:00"
+                   },
+                   {
+                       "id":  "20261209T020340-eac5",
+                       "kind":  "krea2",
+                       "status":  "ok",
+                       "summary":  "krea2 sample -\u003e ok",
+                       "finished_at":  "2026-12-09T10:08:30+08:00"
+                   },
+                   {
+                       "id":  "20261208T084535-1e22",
+                       "kind":  "deskdiag",
+                       "status":  "offline",
+                       "summary":  "desk C:\\0apps\\ArenaDesk | drift 0 | served boot-fallback False | tasks 4",
+                       "finished_at":  "2026-12-09T10:01:39+08:00"
+                   },
+                   {
+                       "id":  "20261209T014915-677c",
+                       "kind":  "krea2",
+                       "status":  "ok",
+                       "summary":  "krea2 sample -\u003e ok",
+                       "finished_at":  "2026-12-09T09:59:44+08:00"
+                   },
+                   {
+                       "id":  "20261209T005551-1781",
+                       "kind":  "ping",
+                       "status":  "ok",
+                       "summary":  "DESKTOP-IEUDGS5 alive, gmx 2025.1, 1 gpu(s)",
+                       "finished_at":  "2026-12-09T09:54:01+08:00"
+                   },
+                   {
+                       "id":  "20261208T222813-3346",
+                       "kind":  "deskfix",
+                       "status":  "fail",
+                       "summary":  "panel DOWN | boot task trigger 1 | launched False | self-heal broken | branch arena/4dd6f102-0fuye",
+                       "finished_at":  "2026-12-09T09:51:36+08:00"
+                   },
+                   {
+                       "id":  "20261208T222104-13e7",
                        "kind":  "comic",
                        "status":  "ok",
                        "summary":  "comic auto -\u003e ok: models-survey exit 0; comic-deploy exit 0; models-install exit 0; models-verify exit 0",
-                       "finished_at":  "2026-12-05T08:05:42+08:00"
+                       "finished_at":  "2026-12-09T09:44:06+08:00"
                    },
                    {
-                       "id":  "20261204T160009-8efa",
+                       "id":  "20261208T111821-4d74",
+                       "kind":  "ping",
+                       "status":  "ok",
+                       "summary":  "DESKTOP-IEUDGS5 alive, gmx 2025.1, 1 gpu(s)",
+                       "finished_at":  "2026-12-09T09:42:37+08:00"
+                   },
+                   {
+                       "id":  "20261208T105819-ceb0",
                        "kind":  "deskfix",
                        "status":  "fail",
-                       "summary":  "panel DOWN | boot task trigger 1 | launched False | branch arena/7a7d9004-0fuye",
-                       "finished_at":  "2026-12-05T00:03:07+08:00"
+                       "summary":  "panel DOWN | boot task trigger 1 | launched False | self-heal broken | branch arena/4dd6f102-0fuye",
+                       "finished_at":  "2026-12-09T09:40:31+08:00"
                    },
                    {
-                       "id":  "20261204T155834-2fae",
+                       "id":  "20261208T105107-e295",
                        "kind":  "comic",
                        "status":  "ok",
                        "summary":  "comic auto -\u003e ok: models-survey exit 0; comic-deploy exit 0; models-install exit 0; models-verify exit 0",
-                       "finished_at":  "2026-12-04T23:59:54+08:00"
+                       "finished_at":  "2026-12-09T09:33:23+08:00"
                    },
                    {
-                       "id":  "20261204T070816-57ad",
-                       "kind":  "deskfix",
-                       "status":  "fail",
-                       "summary":  "panel DOWN | boot task trigger 1 | launched False | branch arena/7a7d9004-0fuye",
-                       "finished_at":  "2026-12-04T15:11:23+08:00"
-                   },
-                   {
-                       "id":  "20261204T070712-31b8",
-                       "kind":  "comic",
+                       "id":  "20261208T093012-891b",
+                       "kind":  "krea2",
                        "status":  "ok",
-                       "summary":  "comic auto -\u003e ok: models-survey exit 0; comic-deploy exit 0; models-install exit 0; models-verify exit 0",
-                       "finished_at":  "2026-12-04T15:08:06+08:00"
+                       "summary":  "krea2 sample -\u003e ok",
+                       "finished_at":  "2026-12-09T09:31:13+08:00"
                    },
                    {
-                       "id":  "20261204T023814-ffc3",
-                       "kind":  "comfy",
+                       "id":  "20261208T093010-213e",
+                       "kind":  "krea2",
                        "status":  "ok",
-                       "summary":  "comfy embed -\u003e ok: embed: scene-01-seed5001.png, 0..989239 of 989239 bytes",
-                       "finished_at":  "2026-12-04T10:39:58+08:00"
-                   },
-                   {
-                       "id":  "20261204T023534-1a28",
-                       "kind":  "comfy",
-                       "status":  "ok",
-                       "summary":  "comfy scene -\u003e ok: scene: 1 wallpapers at 3840x2160 (sd_xl_base_1.0.safetensors + 4x-UltraSharp.pth)",
-                       "finished_at":  "2026-12-04T10:37:59+08:00"
-                   },
-                   {
-                       "id":  "20261204T022233-318c",
-                       "kind":  "deskfix",
-                       "status":  "fail",
-                       "summary":  "panel DOWN | boot task trigger 1 | launched False | branch arena/7a7d9004-0fuye",
-                       "finished_at":  "2026-12-04T10:29:18+08:00"
-                   },
-                   {
-                       "id":  "20261204T022215-22b4",
-                       "kind":  "comfy",
-                       "status":  "ok",
-                       "summary":  "comfy embed -\u003e ok: embed: scene-01-seed5201.png, 0..1041778 of 1041778 bytes",
-                       "finished_at":  "2026-12-04T10:26:01+08:00"
-                   },
-                   {
-                       "id":  "20261204T022156-1a06",
-                       "kind":  "comfy",
-                       "status":  "ok",
-                       "summary":  "comfy embed -\u003e ok: embed: scene-01-seed5101.png, 0..1155320 of 1155320 bytes",
-                       "finished_at":  "2026-12-04T10:24:00+08:00"
-                   },
-                   {
-                       "id":  "20261204T022138-a57f",
-                       "kind":  "comfy",
-                       "status":  "ok",
-                       "summary":  "comfy embed -\u003e ok: embed: scene-01-seed5001.png, 0..883952 of 883952 bytes",
-                       "finished_at":  "2026-12-04T10:22:04+08:00"
-                   },
-                   {
-                       "id":  "20261204T021611-5bf9",
-                       "kind":  "comfy",
-                       "status":  "ok",
-                       "summary":  "comfy embed -\u003e ok: embed: scene-01-seed5201.png, 0..783393 of 783393 bytes",
-                       "finished_at":  "2026-12-04T10:18:00+08:00"
-                   },
-                   {
-                       "id":  "20261204T021031-6836",
-                       "kind":  "comfy",
-                       "status":  "ok",
-                       "summary":  "comfy embed -\u003e ok: embed: scene-01-seed5101.png, 0..847717 of 847717 bytes",
-                       "finished_at":  "2026-12-04T10:16:02+08:00"
-                   },
-                   {
-                       "id":  "20261204T021013-f1ad",
-                       "kind":  "comfy",
-                       "status":  "ok",
-                       "summary":  "comfy embed -\u003e ok: embed: scene-01-seed5001.png, 0..660132 of 660132 bytes",
-                       "finished_at":  "2026-12-04T10:14:02+08:00"
-                   },
-                   {
-                       "id":  "20261204T020409-40b5",
-                       "kind":  "comfy",
-                       "status":  "ok",
-                       "summary":  "comfy scene -\u003e ok: scene: 1 wallpapers at 3840x2160 (sd_xl_base_1.0.safetensors + 4x-UltraSharp.pth)",
-                       "finished_at":  "2026-12-04T10:11:55+08:00"
-                   },
-                   {
-                       "id":  "20261204T020351-5ea0",
-                       "kind":  "comfy",
-                       "status":  "ok",
-                       "summary":  "comfy scene -\u003e ok: scene: 1 wallpapers at 3840x2160 (sd_xl_base_1.0.safetensors + 4x-UltraSharp.pth)",
-                       "finished_at":  "2026-12-04T10:08:52+08:00"
-                   },
-                   {
-                       "id":  "20261204T020333-075f",
-                       "kind":  "comfy",
-                       "status":  "ok",
-                       "summary":  "comfy scene -\u003e ok: scene: 1 wallpapers at 3840x2160 (sd_xl_base_1.0.safetensors + 4x-UltraSharp.pth)",
-                       "finished_at":  "2026-12-04T10:05:52+08:00"
-                   },
-                   {
-                       "id":  "20261204T020113-7f69",
-                       "kind":  "comfy",
-                       "status":  "ok",
-                       "summary":  "comfy embed -\u003e ok: embed: scene-01-seed4001.png, 0..726108 of 726108 bytes",
-                       "finished_at":  "2026-12-04T10:03:03+08:00"
-                   },
-                   {
-                       "id":  "20261204T015935-3e9e",
-                       "kind":  "comfy",
-                       "status":  "ok",
-                       "summary":  "comfy scene -\u003e ok: scene: 1 wallpapers at 3840x2160 (sd_xl_base_1.0.safetensors + 4x-UltraSharp.pth)",
-                       "finished_at":  "2026-12-04T10:00:57+08:00"
+                       "summary":  "krea2 weights -\u003e ok",
+                       "finished_at":  "2026-12-09T09:26:13+08:00"
                    }
                ]
 }
