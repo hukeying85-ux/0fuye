@@ -1485,7 +1485,8 @@ function Invoke-JobComfy {
         # an absolute path only: the clip has to already live on this machine,
         # and nothing here resolves a path on the caller's behalf
         $wanted = [string](Get-Property $JobArgs 'file' '')
-        if ($wanted -notmatch '^[A-Za-z]:\\[A-Za-z0-9_ .\\-]*\.mp4$') {
+        if ($wanted -notmatch '^[A-Za-z]:\\[^\r\n\"?*<>|]*\.mp4$' -or
+            $wanted -match '(^|\\)\.\.($|\\)') {
             return [ordered]@{ status = 'unsupported'; summary = ('comfy: invalid video path ' + $wanted) }
         }
         $crop = [string](Get-Property $JobArgs 'crop' '')
@@ -1499,7 +1500,8 @@ function Invoke-JobComfy {
     }
     if ($action -eq 'embed') {
         $wanted = [string](Get-Property $JobArgs 'file' '')
-        if ($wanted -notmatch '^[A-Za-z]:\\[A-Za-z0-9_ .\\-]*\.(png|jpg|jpeg|mp4)$') {
+        if ($wanted -notmatch '^[A-Za-z]:\\[^\r\n\"?*<>|]*\.(png|jpg|jpeg|mp4)$' -or
+            $wanted -match '(^|\\)\.\.($|\\)') {
             return [ordered]@{ status = 'unsupported'; summary = ('comfy: invalid image path ' + $wanted) }
         }
         $asJpeg = [bool](Get-Property $JobArgs 'to_jpeg' $false)
