@@ -1,0 +1,108 @@
+{
+  "args": {
+    "action": "experiments",
+    "spec": {
+      "experiments": [
+        {
+          "cfg": 1.0,
+          "denoise": 0.3,
+          "height": 1008,
+          "name": "res10_d30",
+          "sampler": "res_multistep",
+          "scheduler": "simple",
+          "seed": 77094284,
+          "shift": 3.1,
+          "steps": 10,
+          "width": 1792
+        },
+        {
+          "cfg": 1.0,
+          "denoise": 0.45,
+          "height": 1008,
+          "name": "res10_d45",
+          "sampler": "res_multistep",
+          "scheduler": "simple",
+          "seed": 77094284,
+          "shift": 3.1,
+          "steps": 10,
+          "width": 1792
+        },
+        {
+          "cfg": 1.0,
+          "denoise": 0.6,
+          "height": 1008,
+          "name": "res10_d60",
+          "sampler": "res_multistep",
+          "scheduler": "simple",
+          "seed": 77094284,
+          "shift": 3.1,
+          "steps": 10,
+          "width": 1792
+        },
+        {
+          "cfg": 1.0,
+          "denoise": 0.45,
+          "height": 1008,
+          "name": "euler8_d45",
+          "sampler": "euler",
+          "scheduler": "simple",
+          "seed": 77094284,
+          "shift": 3.1,
+          "steps": 8,
+          "width": 1792
+        },
+        {
+          "cfg": 1.0,
+          "denoise": 0.45,
+          "height": 1008,
+          "loras": [
+            {
+              "name": "anime_in_real",
+              "strength_clip": 0.9,
+              "strength_model": 0.9
+            },
+            {
+              "name": "masterpiece",
+              "strength_clip": 1.5,
+              "strength_model": 1.5
+            }
+          ],
+          "name": "lora2_d45",
+          "sampler": "res_multistep",
+          "scheduler": "simple",
+          "seed": 77094284,
+          "shift": 3.1,
+          "steps": 10,
+          "width": 1792
+        },
+        {
+          "cfg": 1.0,
+          "delivery_height": 2160,
+          "delivery_method": "lanczos",
+          "delivery_width": 3840,
+          "denoise": 0.45,
+          "height": 1008,
+          "name": "res10_d45_4k",
+          "sampler": "res_multistep",
+          "scheduler": "simple",
+          "seed": 77094284,
+          "shift": 3.1,
+          "steps": 10,
+          "width": 1792
+        }
+      ],
+      "prompt": "masterpiece, best quality, very aesthetic, Highly detailed dark baroque anime portrait of an elegant young woman with long dark blue-black hair, holding an iridescent peacock feather fan, ornate gold jewelry, emerald and teal eye makeup, black lace, layered ribbons, deep shadows, jewel tones, intricate feather barbs, crisp eyes, luminous skin, cinematic side and rim lighting, preserve the reference composition and facial structure, no text, no logo, no signature, no watermark.",
+      "source_dir": "C:/cgmd/0fuye/media/refs/douyin/20261209-103206",
+      "source_index": 4
+    },
+    "timeout_s": 2400
+  },
+  "created_at": "2026-12-09T12:19:31+00:00",
+  "from": "user",
+  "host": "e2b.local",
+  "id": "20261209T121931-14dd",
+  "kind": "krea2",
+  "note": "West-Trail ref04 six-way Krea2 tune incl LoRA and 4K delivery",
+  "schema": "cgmd.mailbox.request.v1",
+  "timeout_s": 2700
+}
