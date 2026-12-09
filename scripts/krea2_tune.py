@@ -34,8 +34,8 @@ def request(path, data=None, content_type='application/json', timeout=30):
         return json.loads(resp.read().decode('utf8'))
 
 
-def graph(image_name, seed, width, height, denoise, prompt):
-    return {
+def graph(image_name, seed, width, height, denoise, prompt, steps=8, sampler="euler", shift=None):
+    nodes = {
         '1': {'class_type': 'UNETLoader', 'inputs': {'unet_name': 'krea2_turbo_fp8_scaled.safetensors', 'weight_dtype': 'default'}},
         '2': {'class_type': 'CLIPLoader', 'inputs': {'clip_name': 'qwen3vl_4b_fp8_scaled.safetensors', 'type': 'krea2', 'device': 'default'}},
         '3': {'class_type': 'VAELoader', 'inputs': {'vae_name': 'qwen_image_vae.safetensors'}},
@@ -45,10 +45,14 @@ def graph(image_name, seed, width, height, denoise, prompt):
         '7': {'class_type': 'CLIPTextEncode', 'inputs': {'clip': ['2', 0], 'text': prompt}},
         '8': {'class_type': 'ConditioningZeroOut', 'inputs': {'conditioning': ['7', 0]}},
         '9': {'class_type': 'KSampler', 'inputs': {'model': ['1', 0], 'positive': ['7', 0], 'negative': ['8', 0],
-              'latent_image': ['6', 0], 'seed': seed, 'steps': 8, 'cfg': 1.0, 'sampler_name': 'euler', 'scheduler': 'simple', 'denoise': denoise}},
+              'latent_image': ['6', 0], 'seed': seed, 'steps': steps, 'cfg': 1.0, 'sampler_name': sampler, 'scheduler': 'simple', 'denoise': denoise}},
         '10': {'class_type': 'VAEDecode', 'inputs': {'samples': ['9', 0], 'vae': ['3', 0]}},
         '11': {'class_type': 'SaveImage', 'inputs': {'images': ['10', 0], 'filename_prefix': 'krea2_hutao_sample'}},
     }
+    if shift is not None:
+        nodes['12'] = {'class_type': 'ModelSamplingAuraFlow', 'inputs': {'model': ['1', 0], 'shift': shift}}
+        nodes['9']['inputs']['model'] = ['12', 0]
+    return nodes
 
 
 def upload(path):
@@ -58,8 +62,8 @@ def upload(path):
     return request('/upload/image', body, 'multipart/form-data; boundary=' + boundary)['name']
 
 
-def run(outdir, timeout, src, width, height, denoise, seed, prompt):
-    result = {'schema': 'cgmd.krea2.sample.v1', 'ok': False, 'steps': 8, 'cfg': 1.0,
+def run(outdir, timeout, src, width, height, denoise, seed, prompt, steps, sampler, shift):
+    result = {'schema': 'cgmd.krea2.sample.v1', 'ok': False, 'steps': steps, 'sampler': sampler, 'scheduler': 'simple', 'aura_shift_override': shift, 'cfg': 1.0,
               'denoise': denoise, 'seed': seed, 'native_size': [width, height], 'prompt': prompt}
     proc = None
     log_handle = None
@@ -105,7 +109,7 @@ def run(outdir, timeout, src, width, height, denoise, seed, prompt):
         if 'krea2' not in json.dumps(info):
             raise RuntimeError('ComfyUI does not advertise Krea2 support')
         image_name = upload(src)
-        job = request('/prompt', json.dumps({'prompt': graph(image_name, seed, width, height, denoise, prompt), 'client_id': uuid.uuid4().hex}).encode('utf8'))
+        job = request('/prompt', json.dumps({'prompt': graph(image_name, seed, width, height, denoise, prompt, steps, sampler, shift), 'client_id': uuid.uuid4().hex}).encode('utf8'))
         prompt_id = job['prompt_id']
         result['prompt_id'] = prompt_id
         end = time.time() + timeout
@@ -148,10 +152,13 @@ def main():
     p.add_argument('--denoise', type=float, default=0.15)
     p.add_argument('--seed', type=int, default=77094284)
     p.add_argument('--prompt', default=PROMPT)
+    p.add_argument('--steps', type=int, default=8)
+    p.add_argument('--sampler', choices=['euler', 'res_multistep'], default='euler')
+    p.add_argument('--aura-shift', type=float, default=None, help='Experimental model sampling override; omitted keeps the model default')
     args = p.parse_args()
-    if not (0 < args.denoise <= 1 and 256 <= args.width <= 2048 and 256 <= args.height <= 2048 and args.width % 16 == 0 and args.height % 16 == 0 and 0 <= args.seed < 2**64):
-        p.error('denoise must be (0,1], dimensions 256..2048 and multiples of 16; seed must be a uint64')
-    r = run(Path(args.outdir), args.timeout, Path(args.source), args.width, args.height, args.denoise, args.seed, args.prompt)
+    if not (0 < args.denoise <= 1 and 256 <= args.width <= 2048 and 256 <= args.height <= 2048 and args.width % 16 == 0 and args.height % 16 == 0 and 0 <= args.seed < 2**64 and 1 <= args.steps <= 30 and (args.aura_shift is None or 0 < args.aura_shift <= 10)):
+        p.error('invalid denoise, dimensions, seed, steps, or aura shift')
+    r = run(Path(args.outdir), args.timeout, Path(args.source), args.width, args.height, args.denoise, args.seed, args.prompt, args.steps, args.sampler, args.aura_shift)
     receipt_path = Path(args.out)
     receipt_path.parent.mkdir(parents=True, exist_ok=True)
     receipt_path.write_text(json.dumps(r, ensure_ascii=False, indent=2), encoding='utf8')
