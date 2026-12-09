@@ -1,6 +1,6 @@
 {
     "schema":  "cgmd.mailbox.worker.v1",
-    "generated_at":  "2026-12-09T09:12:47+08:00",
+    "generated_at":  "2026-12-09T09:14:18+08:00",
     "host":  "DESKTOP-IEUDGS5",
     "ref":  "hub/mailbox",
     "state":  "ran",
@@ -185,7 +185,10 @@
                      "2026-12-09 09:09:25 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261208T092958-8f03 (krea2) -\u003e ok: krea2 weights -\u003e ok",
                      "2026-12-09 09:11:26 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-09 09:12:23 [INFO] job kind=krea2",
-                     "2026-12-09 09:12:42 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261208T092959-1ac2 (krea2) -\u003e ok: krea2 weights -\u003e ok"
+                     "2026-12-09 09:12:42 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261208T092959-1ac2 (krea2) -\u003e ok: krea2 weights -\u003e ok",
+                     "2026-12-09 09:13:14 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-09 09:13:59 [INFO] job kind=krea2",
+                     "2026-12-09 09:14:13 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261208T093001-7e1c (krea2) -\u003e ok: krea2 weights -\u003e ok"
                  ],
     "call_tail":  [
 
@@ -329,13 +332,20 @@
               ],
     "processed":  [
                       {
-                          "id":  "20261208T092959-1ac2",
+                          "id":  "20261208T093001-7e1c",
                           "kind":  "krea2",
                           "status":  "ok",
                           "summary":  "krea2 weights -\u003e ok"
                       }
                   ],
     "recent":  [
+                   {
+                       "id":  "20261208T093001-7e1c",
+                       "kind":  "krea2",
+                       "status":  "ok",
+                       "summary":  "krea2 weights -\u003e ok",
+                       "finished_at":  "2026-12-09T09:14:13+08:00"
+                   },
                    {
                        "id":  "20261208T092959-1ac2",
                        "kind":  "krea2",
@@ -468,13 +478,6 @@
                        "status":  "unsupported",
                        "summary":  "unknown kind: browser",
                        "finished_at":  "2026-12-08T15:52:36+08:00"
-                   },
-                   {
-                       "id":  "20261208T074459-5f9d",
-                       "kind":  "comfy",
-                       "status":  "fail",
-                       "summary":  "comfy browser -\u003e fail: browser: ModuleNotFoundError: No module named \u0027playwright\u0027",
-                       "finished_at":  "2026-12-08T15:46:30+08:00"
                    }
                ]
 }
