@@ -1719,8 +1719,36 @@ function Invoke-JobBrowser {
 function Invoke-JobKrea2 {
     param($JobArgs)
     $action = [string](Get-Property $JobArgs 'action' 'survey')
-    if (@('survey', 'weights', 'sample', 'experiments', 'package') -notcontains $action) {
-        return [ordered]@{ status = 'unsupported'; summary = 'krea2: action must be survey, weights, sample, experiments or package' }
+    if (@('survey', 'weights', 'sample', 'experiments', 'package', 'west8_package') -notcontains $action) {
+        return [ordered]@{ status = 'unsupported'; summary = 'krea2: action must be survey, weights, sample, experiments, package or west8_package' }
+    }
+    if ($action -eq 'west8_package') {
+        $python = Get-ComicPython
+        $scriptFile = Join-Path (Join-Path $RepoPath 'skills\cgmd-hub\scripts') 'package_krea2_west8.py'
+        if (-not $python -or -not (Test-Path -LiteralPath $scriptFile)) {
+            return [ordered]@{ status = 'unsupported'; summary = 'krea2: Python or West-Trail package script missing' }
+        }
+        $outRoot = Join-Path (Join-Path (Join-Path $RepoPath 'results') 'cgmd\krea2') 'west8_delivery'
+        New-Item -ItemType Directory -Path $outRoot -Force | Out-Null
+        $receiptFile = Join-Path $outRoot 'receipt.json'
+        $logFile = Join-Path $script:StateDir ('krea2-west8-package-' + (Get-Date -Format 'yyyyMMdd-HHmmss') + '.log')
+        $line = $python + ' "' + $scriptFile + '" --repo "' + $RepoPath + '" --out "' + $receiptFile + '"'
+        $limit = [math]::Max(120, [math]::Min($MaxJobSeconds, [int](Get-Property $JobArgs 'timeout_s' 600)))
+        $code = Invoke-Captured -CommandLine $line -OutFile $logFile -TimeoutSeconds $limit -WorkingDirectory $outRoot
+        $receipt = Read-JsonFile -Path $receiptFile
+        if ($null -ne $receipt) {
+            $files = @(Get-Property $receipt 'files' @())
+            if ($files.Count -gt 0) {
+                $null = Invoke-Git -Directory $RepoPath -GitArgs (@('add', '-f', '--') + $files)
+            }
+        }
+        $status = $(if ($code -eq 124) { 'timeout' } elseif ($code -eq 0) { 'ok' } else { 'fail' })
+        $summary = 'krea2 west8_package -> ' + $status
+        if ($null -ne $receipt) {
+            $receiptSummary = [string](Get-Property $receipt 'summary' '')
+            if ($receiptSummary) { $summary += ': ' + $receiptSummary }
+        }
+        return [ordered]@{ status = $status; summary = $summary; detail = [ordered]@{ receipt = $receipt; exit_code = $code; outdir = $outRoot }; logs_tail = @(Get-Tail -Path $logFile -Count 40) }
     }
     if ($action -eq 'package') {
         $packageDir = [string](Get-Property $JobArgs 'package_dir' '')
