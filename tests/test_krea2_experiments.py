@@ -85,10 +85,19 @@ def test_validation_rejects_too_many_experiments_and_bad_dimensions(tmp_path):
 def test_mailbox_handler_exposes_the_bounded_experiment_action():
     source = (ROOT / 'skills/cgmd-hub/runner/Invoke-CgmdMailbox.ps1').read_text(encoding='utf-8')
     assert "'krea2'     { return Invoke-JobKrea2" in source
-    assert "action must be survey, weights, sample, experiments or loras" in source
+    assert "action must be survey, weights, sample, experiments, loras or package" in source
     assert 'krea2_experiments.py' in source
     assert 'experiments needs args.spec' in source
     assert 'krea2_loras.py' in source
+    assert "package_dir must be a yyyymmdd-HHMMSS directory name" in source
+    assert "media') 'krea2" in source
+
+
+def test_default_source_roots_cover_both_reference_trees():
+    assert m.validate_spec.__defaults__ == (None,)
+    assert [path.name for path in m.SOURCE_ROOTS] == ['douyin', 'douyin']
+    assert any('results' in str(path) for path in m.SOURCE_ROOTS)
+    assert any('media' in str(path) for path in m.SOURCE_ROOTS)
 
 
 def test_graph_chains_the_requested_loras_on_model_and_clip():

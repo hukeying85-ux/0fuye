@@ -427,7 +427,7 @@ function Send-Beacon {
 function Publish-Results {
     param([string]$Repo, [string]$Branch, [string]$Message)
     $paths = @()
-    foreach ($rel in @('results\status', 'results\cgmd')) {
+    foreach ($rel in @('results\status', 'results\cgmd', 'media\krea2')) {
         if (Test-Path -LiteralPath (Join-Path $Repo $rel)) { $paths += $rel }
     }
     if ($paths.Count -eq 0) { return $true }

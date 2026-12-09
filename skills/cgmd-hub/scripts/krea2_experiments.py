@@ -29,7 +29,12 @@ BASE = 'http://127.0.0.1:%d' % PORT
 MODEL_ROOT = Path('F:/cgmd/models/ComfyUI/models')
 REPO = Path('F:/apps/ComfyUI/repo')
 RUNS = Path('F:/cgmd/runs/krea2')
+# Reference images live in two places across worker generations: the original
+# Douyin results tree and the media/refs/douyin tree introduced later on
+# arena/71b0ac68-0fuye.  Accept either so every queued spec keeps working.
 SOURCE_ROOT = Path('C:/cgmd/0fuye/results/cgmd/douyin')
+SOURCE_ROOTS = (Path('C:/cgmd/0fuye/results/cgmd/douyin'),
+                Path('C:/cgmd/0fuye/media/refs/douyin'))
 MODEL_FILES = {
     'unet': MODEL_ROOT / 'diffusion_models/krea2_turbo_fp8_scaled.safetensors',
     'clip': MODEL_ROOT / 'text_encoders/qwen3vl_4b_fp8_scaled.safetensors',
@@ -124,13 +129,26 @@ def _prompt(value, name):
     return value
 
 
-def validate_spec(spec, source_root=SOURCE_ROOT):
+def _under_roots(path, roots):
+    for root in roots:
+        try:
+            path.relative_to(root)
+            return True
+        except ValueError:
+            continue
+    return False
+
+
+def validate_spec(spec, source_root=None):
     if not isinstance(spec, dict):
         raise ValueError('spec must be a JSON object')
     source = spec.get('source')
     source_dir = spec.get('source_dir')
     source_index = spec.get('source_index')
-    root = Path(source_root).resolve()
+    if source_root is not None:
+        roots = (Path(source_root).resolve(),)
+    else:
+        roots = tuple(path.resolve() for path in SOURCE_ROOTS)
     if source:
         if not isinstance(source, str):
             raise ValueError('spec.source must be a string')
@@ -142,9 +160,7 @@ def validate_spec(spec, source_root=SOURCE_ROOT):
         if not isinstance(source_dir, str) or not isinstance(source_index, int) or isinstance(source_index, bool):
             raise ValueError('spec.source_dir needs an integer source_index')
         directory = Path(source_dir).resolve()
-        try:
-            directory.relative_to(root)
-        except ValueError:
+        if not _under_roots(directory, roots):
             raise ValueError('spec.source_dir must stay under the Douyin results root')
         candidates = sorted(path for path in directory.iterdir()
                             if path.is_file() and path.suffix.lower() in {'.jpg', '.jpeg', '.png', '.webp'})
@@ -153,9 +169,7 @@ def validate_spec(spec, source_root=SOURCE_ROOT):
         src = candidates[source_index - 1].resolve()
     else:
         raise ValueError('spec.source or spec.source_dir is required')
-    try:
-        src.relative_to(root)
-    except ValueError:
+    if not _under_roots(src, roots):
         raise ValueError('spec.source must stay under the Douyin results root')
     if src.suffix.lower() not in {'.jpg', '.jpeg', '.png', '.webp'}:
         raise ValueError('spec.source must be jpg, jpeg, png or webp')
