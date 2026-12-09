@@ -1,0 +1,92 @@
+{
+  "schema": "cgmd.west8.upload_receipt.v1",
+  "ok": true,
+  "folder_id": "1DlXlH8CtIYcNgru7h_vFVQFDbmIkg5VN",
+  "folder_url": "https://drive.google.com/drive/folders/1DlXlH8CtIYcNgru7h_vFVQFDbmIkg5VN",
+  "uploaded_at": "2026-12-10T00:57:00+08:00",
+  "file_count": 16,
+  "bytes": 42540787,
+  "public_sharing_changed": false,
+  "files": [
+    {
+      "name": "WestTrail_ref01_1792x1008.png",
+      "id": "1R-7idyVjg2Z1ZG_R81C9mjGwCMT97WdD",
+      "bytes": 2051640
+    },
+    {
+      "name": "WestTrail_ref02_1792x1008.png",
+      "id": "13_R53EpEd2HQtldAqfU7vHQpf3RPR5H0",
+      "bytes": 2538000
+    },
+    {
+      "name": "WestTrail_ref03_1792x1008.png",
+      "id": "1ruS1SMc8p2IhA9thCuS0s6riVU2EDAws",
+      "bytes": 2317022
+    },
+    {
+      "name": "WestTrail_ref04_1792x1008.png",
+      "id": "1kRbfZhPwO5mzr_07wBJbic2Fc_0xiN2Q",
+      "bytes": 2351779
+    },
+    {
+      "name": "WestTrail_ref05_1792x1008.png",
+      "id": "1M_7ZwXeWigKOQ_6sJqrwhLMWCzD6o1_X",
+      "bytes": 2671726
+    },
+    {
+      "name": "WestTrail_ref06_1792x1008.png",
+      "id": "1KaV-dpjCIk-U-kaLzIyygUsme3DmTDS6",
+      "bytes": 2394494
+    },
+    {
+      "name": "WestTrail_ref07_1792x1008.png",
+      "id": "1pLveJZPbv34cJ_r5ifJA0a1vrRES8LWe",
+      "bytes": 2653504
+    },
+    {
+      "name": "WestTrail_ref08_1792x1024.png",
+      "id": "1Gpk9u0-fjLBUlInBY8x8tyThFkVuq98y",
+      "bytes": 2779675
+    },
+    {
+      "name": "WestTrail_ref01_native3840x2160.png",
+      "id": "1Vv-uZYy222B6t-sqNV_26pVujrRTOP3j",
+      "bytes": 8692304
+    },
+    {
+      "name": "WestTrail_ref01_upscaled3840x2160_NONNATIVE.png",
+      "id": "1BfOFZAaiDtvw7G__sJ7XjImG3Iv3QIpy",
+      "bytes": 6028288
+    },
+    {
+      "name": "WestTrail_ref04_tune_upscaled3840x2160_NONNATIVE.png",
+      "id": "1WZsZWtw7TSGojW8MMMuupXLwkSv-zVEu",
+      "bytes": 7205014
+    },
+    {
+      "name": "WestTrail_final_contact.jpg",
+      "id": "1iWQC3-MPb3LM9R8LiA00igqxdW2odCRm",
+      "bytes": 552476
+    },
+    {
+      "name": "WestTrail_4k_native_vs_upscale.jpg",
+      "id": "1oOmtGWEMOP7BxBrLv-PIqbjBFcbU6_dB",
+      "bytes": 271319
+    },
+    {
+      "name": "README_zh.md",
+      "id": "1cTzV7XmuXNqMJorIQmBNYGuWnwg5PqWo",
+      "bytes": 2719
+    },
+    {
+      "name": "manifest.json",
+      "id": "15_3igVy2BgYjmdlKBPRcXDDiu0yUV5iw",
+      "bytes": 26047
+    },
+    {
+      "name": "receipt.json",
+      "id": "1mui3ZT1nvD4ZQKCwRpJsrG0L3xqb8pdh",
+      "bytes": 4780
+    }
+  ]
+}
