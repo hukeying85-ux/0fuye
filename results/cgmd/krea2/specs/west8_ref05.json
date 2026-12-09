@@ -1,0 +1,19 @@
+{
+  "source_dir": "C:/cgmd/0fuye/media/refs/douyin/20261209-103206",
+  "source_index": 5,
+  "prompt": "masterpiece, best quality, very aesthetic, Highly detailed anime illustration of a young woman with long flowing blonde hair in a golden wheat field at sunset, white dress, windblown hair and clothing, warm cinematic backlight, shallow depth of field, delicate wheat heads, peaceful expression, preserve the reference composition, no text, no logo, no signature, no watermark.",
+  "experiments": [
+    {
+      "name": "west8_ref05",
+      "width": 1792,
+      "height": 1008,
+      "denoise": 0.45,
+      "seed": 77094284,
+      "steps": 10,
+      "cfg": 1.0,
+      "sampler": "res_multistep",
+      "scheduler": "simple",
+      "shift": 3.1
+    }
+  ]
+}

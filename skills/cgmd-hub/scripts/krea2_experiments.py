@@ -215,7 +215,8 @@ def validate_spec(spec, source_root=None):
         for base in tails:
             if base.is_dir():
                 candidates = sorted(path for path in base.iterdir()
-                                    if path.is_file() and path.suffix.lower() in {'.jpg', '.jpeg', '.png', '.webp'})
+                                    if path.is_file() and path.suffix.lower() in {'.jpg', '.jpeg', '.png', '.webp'}
+                                    and 'contact_sheet' not in path.stem.lower())
                 if candidates:
                     directory = base
                     break

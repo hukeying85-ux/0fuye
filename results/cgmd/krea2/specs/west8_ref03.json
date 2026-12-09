@@ -1,0 +1,19 @@
+{
+  "source_dir": "C:/cgmd/0fuye/media/refs/douyin/20261209-103206",
+  "source_index": 3,
+  "prompt": "masterpiece, best quality, very aesthetic, Highly detailed gothic anime portrait of an elegant young woman with long silver-white hair, white roses, black lace choker and dark elegant dress, ruby lips, pale skin, soft dark background, delicate flowers and jewelry, cinematic rim lighting, preserve the reference composition and facial structure, no text, no logo, no signature, no watermark.",
+  "experiments": [
+    {
+      "name": "west8_ref03",
+      "width": 1792,
+      "height": 1008,
+      "denoise": 0.45,
+      "seed": 77094284,
+      "steps": 10,
+      "cfg": 1.0,
+      "sampler": "res_multistep",
+      "scheduler": "simple",
+      "shift": 3.1
+    }
+  ]
+}

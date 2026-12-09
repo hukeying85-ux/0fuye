@@ -60,6 +60,21 @@ def test_ascii_directory_and_index_resolve_the_unicode_filename(tmp_path):
     assert src.name == '原片_02.jpg'
 
 
+def test_ascii_index_skips_the_reference_contact_sheet(tmp_path):
+    (tmp_path / 'contact_sheet.jpg').write_bytes(b'sheet')
+    (tmp_path / '原片_01.jpg').write_bytes(b'one')
+    (tmp_path / '原片_02.jpg').write_bytes(b'two')
+    spec = _spec(tmp_path / 'unused.jpg')
+    spec.pop('source')
+    spec['source_dir'] = str(tmp_path)
+    spec['source_index'] = 1
+    src, _, _ = m.validate_spec(spec, source_root=tmp_path)
+    assert src.name == '原片_01.jpg'
+    spec['source_index'] = 2
+    src, _, _ = m.validate_spec(spec, source_root=tmp_path)
+    assert src.name == '原片_02.jpg'
+
+
 def test_validation_rejects_paths_outside_the_source_root(tmp_path):
     root = tmp_path / 'allowed'
     root.mkdir()
