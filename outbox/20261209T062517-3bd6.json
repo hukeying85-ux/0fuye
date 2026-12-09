@@ -1,0 +1,26 @@
+{
+    "schema":  "cgmd.mailbox.result.v1",
+    "id":  "20261209T062517-3bd6",
+    "kind":  "douyin",
+    "status":  "ok",
+    "summary":  "douyin -\u003e ok: packaged 3 file(s), 14652144 bytes from 20261209-113721",
+    "detail":  {
+                   "package_dir":  "20261209-113721",
+                   "files":  [
+                                 "results/cgmd/douyin/20261209-113721/receipt.json",
+                                 "results/cgmd/douyin/20261209-113721/原片_7702027727570855346_direct_01.mp4",
+                                 "results/cgmd/douyin/20261209-113721/原片清单.md"
+                             ],
+                   "bytes":  14652144
+               },
+    "logs_tail":  [
+
+                  ],
+    "note":  "package Krea2 tutorial video with corrected git invocation",
+    "requested_by":  "user",
+    "peer":  "hukeying85-ux/0fuye#arena/7ed6241a-0fuye",
+    "worker":  "DESKTOP-IEUDGS5",
+    "started_at":  "2026-12-09T14:30:25+08:00",
+    "finished_at":  "2026-12-09T14:30:25+08:00",
+    "seconds":  0.21
+}
