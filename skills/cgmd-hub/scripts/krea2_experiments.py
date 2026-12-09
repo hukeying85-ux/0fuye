@@ -43,7 +43,7 @@ MODEL_FILES = {
 ALLOWED_SAMPLERS = {'euler', 'res_multistep', 'dpmpp_2m', 'dpmpp_2m_sde', 'heun'}
 ALLOWED_SCHEDULERS = {'simple', 'normal', 'karras', 'exponential', 'sgm_uniform'}
 NAME_RE = re.compile(r'^[A-Za-z0-9_-]{1,48}$')
-LORA_NAME_RE = re.compile(r'^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}\.safetensors$')
+LORA_NAME_RE = re.compile(r'^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}(\.safetensors)?$')
 MAX_LORAS = 4
 
 
@@ -328,21 +328,45 @@ def output_name(params):
     return name + '.png'
 
 
+def _lora_key(name):
+    key = name.lower()
+    if key.endswith('.safetensors'):
+        key = key[:-len('.safetensors')]
+    return key.replace('-', '_').replace(' ', '_')
+
+
 def resolve_loras(params_list):
-    """Fail fast when a requested LoRA file is not in the shared loras folder."""
-    wanted = {}
+    """Map requested LoRA names (file names or alias tokens) to real files.
+
+    Aliases match case-insensitively by underscore-normalised substring so a
+    spec can say ``kazutake`` and hit ``Style_Kazutake_...safetensors``; an
+    ambiguous or absent alias fails fast with the folder listing.
+    """
+    wanted = []
     for params in params_list:
         for item in params.get('loras') or []:
-            wanted[item['name']] = item
+            if item['name'] not in wanted:
+                wanted.append(item['name'])
     if not wanted:
-        return []
+        return {}
     folder = MODEL_ROOT / 'loras'
-    missing = sorted(name for name in wanted if not (folder / name).is_file())
+    available = sorted(path.name for path in folder.glob('*.safetensors')) if folder.is_dir() else []
+    resolved = {}
+    missing = []
+    for name in wanted:
+        if name in available:
+            resolved[name] = name
+            continue
+        key = _lora_key(name)
+        hits = [file_name for file_name in available if key in _lora_key(file_name)]
+        if len(hits) == 1:
+            resolved[name] = hits[0]
+        else:
+            missing.append(name)
     if missing:
-        available = sorted(path.name for path in folder.glob('*.safetensors')) if folder.is_dir() else []
         raise RuntimeError('LoRA file(s) missing from %s: %s (available: %s)'
                            % (folder, ', '.join(missing), ', '.join(available) or 'none'))
-    return sorted(wanted)
+    return resolved
 
 
 def run(spec_path, outdir, timeout, receipt_path):
@@ -359,11 +383,16 @@ def run(spec_path, outdir, timeout, receipt_path):
         missing = [str(path) for path in MODEL_FILES.values() if not path.is_file()]
         if missing:
             raise RuntimeError('Krea model components are incomplete: ' + ', '.join(missing))
-        lora_names = resolve_loras(experiments)
+        lora_map = resolve_loras(experiments)
+        for params in experiments:
+            for item in params.get('loras') or []:
+                if item['name'] != lora_map[item['name']]:
+                    item['requested_name'] = item['name']
+                    item['name'] = lora_map[item['name']]
         result.update(source=str(src), source_sha256=hashlib.sha256(src.read_bytes()).hexdigest(),
                       prompt=prompt, model='krea2_turbo_fp8_scaled.safetensors',
                       text_encoder='qwen3vl_4b_fp8_scaled.safetensors', vae='qwen_image_vae.safetensors',
-                      loras=lora_names)
+                      loras=sorted(set(lora_map.values())))
         write_receipt(receipt_path, result)
         proc, log_handle = start_server()
         info = request('/object_info/CLIPLoader')

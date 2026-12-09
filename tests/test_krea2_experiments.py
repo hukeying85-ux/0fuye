@@ -186,12 +186,27 @@ def test_per_experiment_prompt_and_loras_override_the_batch_values(tmp_path):
     assert experiments[1]['loras'][0]['name'] == 'batch.safetensors'
 
 
-def test_resolve_loras_fails_fast_with_the_available_listing(tmp_path):
+def test_resolve_loras_maps_aliases_and_fails_fast(tmp_path):
     params = [{'loras': [{'name': 'missing.safetensors', 'strength_model': 1.0,
                           'strength_clip': 1.0}]}]
     with pytest.raises(RuntimeError, match='missing.safetensors'):
         m.resolve_loras(params)
-    assert m.resolve_loras([{'loras': []}, {}]) == []
+    assert m.resolve_loras([{'loras': []}, {}]) == {}
+    root = tmp_path / 'loras'
+    root.mkdir()
+    (root / 'Style_Kazutake_Hazano_krea2.safetensors').write_bytes(b'x')
+    (root / 'masterpiece_v3077110.safetensors').write_bytes(b'y')
+    monkey = m.MODEL_ROOT
+    try:
+        m.MODEL_ROOT = tmp_path
+        mapped = m.resolve_loras([{'loras': [
+            {'name': 'kazutake', 'strength_model': 1.0, 'strength_clip': 1.0},
+            {'name': 'masterpiece.safetensors', 'strength_model': 1.0, 'strength_clip': 1.0},
+        ]}])
+        assert mapped == {'kazutake': 'Style_Kazutake_Hazano_krea2.safetensors',
+                          'masterpiece.safetensors': 'masterpiece_v3077110.safetensors'}
+    finally:
+        m.MODEL_ROOT = monkey
 
 
 def test_source_crop_wires_an_imagecrop_before_scaling():
