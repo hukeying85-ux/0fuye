@@ -119,6 +119,8 @@ def test_a_stale_lock_held_by_a_wedged_poll_is_force_released(watchdog_source):
     assert "CgmdPoll\\.vbs" in watchdog_source
     assert "Stop-Process -Id $proc.ProcessId -Force" in watchdog_source
     assert "if (Test-Path -LiteralPath $lock)" in watchdog_source
+    assert "[int]$OrphanMinutes = 2" in watchdog_source
+    assert "((-not $alive) -and $age -ge $OrphanMinutes)" in watchdog_source
     assert "still held after process cleanup" in watchdog_source
 
 
