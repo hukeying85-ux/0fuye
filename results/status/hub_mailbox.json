@@ -1,6 +1,6 @@
 {
     "schema":  "cgmd.mailbox.worker.v1",
-    "generated_at":  "2026-12-09T16:02:33+08:00",
+    "generated_at":  "2026-12-09T16:07:13+08:00",
     "host":  "DESKTOP-IEUDGS5",
     "ref":  "hub/mailbox",
     "state":  "ran",
@@ -177,9 +177,6 @@
                      "20261208T065542-765c":  1
                  },
     "log_tail":  [
-                     "2026-12-09 14:30:26 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/71b0ac68-0fuye] job 20261209T062517-3bd6 (douyin) -\u003e ok: douyin -\u003e ok: packaged 3 file(s), 14652144 bytes from 20261209-113721",
-                     "2026-12-09 14:34:18 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-09 14:35:28 [INFO] job kind=ping",
                      "2026-12-09 14:35:28 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261209T061621-e1dc (ping) -\u003e ok: DESKTOP-IEUDGS5 alive, gmx 2025.1, 1 gpu(s)",
                      "2026-12-09 14:38:15 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-09 14:39:30 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261209T063822-8a44 (unknown) -\u003e error: peer request JSON could not be parsed",
@@ -236,7 +233,10 @@
                      "2026-12-09 15:55:14 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/71b0ac68-0fuye] job 20261209T073815-dfda (krea2) -\u003e ok: krea2 experiments -\u003e ok: 5/5 Krea2 experiments generated",
                      "2026-12-09 15:58:17 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-09 15:59:37 [INFO] job kind=selfcheck",
-                     "2026-12-09 16:00:11 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7de2a812-0fuye-jobs] job 20261209T065809-6671 (selfcheck) -\u003e fail: selfcheck: 13 pass / 4 warn / 1 fail"
+                     "2026-12-09 16:00:11 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7de2a812-0fuye-jobs] job 20261209T065809-6671 (selfcheck) -\u003e fail: selfcheck: 13 pass / 4 warn / 1 fail",
+                     "2026-12-09 16:03:16 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-09 16:04:40 [INFO] job kind=krea2",
+                     "2026-12-09 16:04:50 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7de2a812-0fuye-jobs] job 20261209T072302-9fcc (krea2) -\u003e ok: krea2 survey -\u003e ok: Krea 2 survey: ok"
                  ],
     "call_tail":  [
 
@@ -396,13 +396,20 @@
               ],
     "processed":  [
                       {
-                          "id":  "20261209T065809-6671",
-                          "kind":  "selfcheck",
-                          "status":  "fail",
-                          "summary":  "selfcheck: 13 pass / 4 warn / 1 fail"
+                          "id":  "20261209T072302-9fcc",
+                          "kind":  "krea2",
+                          "status":  "ok",
+                          "summary":  "krea2 survey -\u003e ok: Krea 2 survey: ok"
                       }
                   ],
     "recent":  [
+                   {
+                       "id":  "20261209T072302-9fcc",
+                       "kind":  "krea2",
+                       "status":  "ok",
+                       "summary":  "krea2 survey -\u003e ok: Krea 2 survey: ok",
+                       "finished_at":  "2026-12-09T16:04:50+08:00"
+                   },
                    {
                        "id":  "20261209T065809-6671",
                        "kind":  "selfcheck",
@@ -535,13 +542,6 @@
                        "status":  "fail",
                        "summary":  "douyin: package git add failed: git.exe : fatal: cannot change to \u0027add\u0027: No such file or directory\r\n所在位置 C:\\cgmd\\0fuye\\skills\\cgmd-hub\\runner\\Invoke-CgmdMailbox.ps1:145 字符: 19\r\n+         $output = \u0026 git -C $Directory @GitArgs 2\u003e\u00261 | Out-String\r\n+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\r\n    + CategoryInfo          : NotSpecified: (fatal: cannot c...le or directory:String) [], RemoteException\r\n    + FullyQualifiedErrorId : NativeCommandError",
                        "finished_at":  "2026-12-09T14:21:36+08:00"
-                   },
-                   {
-                       "id":  "20261209T061613-fa36",
-                       "kind":  "unknown",
-                       "status":  "error",
-                       "summary":  "peer request JSON could not be parsed",
-                       "finished_at":  "2026-12-09T14:16:41+08:00"
                    }
                ]
 }
