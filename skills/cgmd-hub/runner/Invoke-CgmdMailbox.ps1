@@ -63,6 +63,7 @@ $script:Worktree = Join-Path $script:StateDir 'mailbox'
 $script:LedgerPath = Join-Path $script:StateDir 'mailbox-ledger.json'
 $script:AttemptsPath = Join-Path $script:StateDir 'mailbox-attempts.json'
 $script:PeerCursorPath = Join-Path $script:StateDir 'mailbox-peer-cursor.json'
+$script:PeerBurstLimit = 3
 $script:MaxAttempts = 3
 $script:LastPath = Join-Path $script:StateDir 'mailbox-last.json'
 $script:Stopped = $false
@@ -401,13 +402,14 @@ function Invoke-PeerCycle {
         New-Item -ItemType Directory -Path $outboxDir -Force | Out-Null
     }
     # Always starting at refs[0] lets a busy early branch starve every later
-    # Arena session.  Persist a per-peer cursor and rotate the scan order; the
-    # one-job budget stays unchanged, but no branch can monopolise the desk.
+    # Arena session.  Persist a per-peer cursor and rotate the scan order.  A
+    # short bounded burst keeps a real batch moving, then forces rotation; the
+    # one-job budget stays unchanged and no branch can monopolise the desk.
     $cursorDoc = Read-JsonFile -Path $script:PeerCursorPath
     $cursors = @{}
     if ($null -ne $cursorDoc) {
         foreach ($property in $cursorDoc.PSObject.Properties) {
-            $cursors[[string]$property.Name] = [int]$property.Value
+            $cursors[[string]$property.Name] = $property.Value
         }
     }
     $index = 0
@@ -426,9 +428,18 @@ function Invoke-PeerCycle {
         $notes = @()
         try {
             $start = 0
+            $burst = 0
             if ($refs.Count -gt 0) {
                 $cursorValue = 0
-                if ($cursors.ContainsKey($label)) { $cursorValue = [int]$cursors[$label] }
+                if ($cursors.ContainsKey($label)) {
+                    $cursorRaw = $cursors[$label]
+                    if ($cursorRaw -is [System.Management.Automation.PSCustomObject]) {
+                        $cursorValue = [int](Get-Property $cursorRaw 'cursor' 0)
+                        $burst = [int](Get-Property $cursorRaw 'burst' 0)
+                    } else {
+                        $cursorValue = [int]$cursorRaw
+                    }
+                }
                 $start = $cursorValue % $refs.Count
                 if ($start -lt 0) { $start = 0 }
             }
@@ -438,6 +449,7 @@ function Invoke-PeerCycle {
                 if ($start -gt 0) { $scanRefs += @($refs[0..($start - 1)]) }
             }
             $nextCursor = $start
+            $nextBurst = $burst
             $position = 0
             foreach ($ref in $scanRefs) {
                 if ($entry.ran -ge $Budget) { break }
@@ -455,12 +467,21 @@ function Invoke-PeerCycle {
                     $notes += ($ref + ': ' + $note)
                 }
                 if ($outcome.ran -gt 0 -and $refs.Count -gt 0) {
-                    $nextCursor = ($start + $position) % $refs.Count
+                    if ($burst -lt $script:PeerBurstLimit) {
+                        $nextCursor = $start
+                        $nextBurst = $burst + 1
+                    } else {
+                        $nextCursor = ($start + $position) % $refs.Count
+                        $nextBurst = 0
+                    }
                 }
             }
             if ($refs.Count -gt 0) {
-                if ($entry.ran -eq 0) { $nextCursor = ($start + 1) % $refs.Count }
-                $cursors[$label] = $nextCursor
+                if ($entry.ran -eq 0) {
+                    $nextCursor = ($start + 1) % $refs.Count
+                    $nextBurst = 0
+                }
+                $cursors[$label] = [ordered]@{ cursor = $nextCursor; burst = $nextBurst }
             }
             if ($entry.ran -gt 0) {
                 $entry.status = 'ran'
@@ -486,7 +507,7 @@ function Invoke-PeerCycle {
         $script:PeerInfo += $entry
     }
     $cursorOut = [ordered]@{}
-    foreach ($key in ($cursors.Keys | Sort-Object)) { $cursorOut[$key] = [int]$cursors[$key] }
+    foreach ($key in ($cursors.Keys | Sort-Object)) { $cursorOut[$key] = $cursors[$key] }
     try { Write-JsonFile -Path $script:PeerCursorPath -Data $cursorOut } catch { }
     return @($script:PeerAnswers)
 }

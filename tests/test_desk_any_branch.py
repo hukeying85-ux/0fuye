@@ -523,7 +523,9 @@ def test_peer_scan_rotates_so_early_branches_cannot_starve_later_sessions():
     assert "$scanRefs = @($refs[$start..($refs.Count - 1)])" in source
     assert "if ($start -gt 0) { $scanRefs += @($refs[0..($start - 1)]) }" in source
     assert "$nextCursor = ($start + $position) % $refs.Count" in source
-    assert "$cursors[$label] = $nextCursor" in source
+    assert "$script:PeerBurstLimit = 3" in source
+    assert "$nextBurst = $burst + 1" in source
+    assert "$cursors[$label] = [ordered]@{ cursor = $nextCursor; burst = $nextBurst }" in source
 
 
 def test_launcher_and_client_are_pure_ascii():
