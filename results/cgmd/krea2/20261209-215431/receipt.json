@@ -22,6 +22,40 @@
       "bytes": 2235649,
       "sha256": "2efcc0b6fb125d6842fd194043233500b49782becd8bbee5c3e7924a6fcfd8b4",
       "seconds": 132.63
+    },
+    {
+      "name": "chain2_d45",
+      "width": 1792,
+      "height": 1008,
+      "denoise": 0.45,
+      "seed": 77094284,
+      "steps": 10,
+      "cfg": 1.0,
+      "sampler": "res_multistep",
+      "scheduler": "simple",
+      "prompt": "masterpiece, best quality, very aesthetic, Highly detailed anime illustration of Hu Tao from Genshin Impact in a snowy Japanese street at night, standing beside a brightly lit vending machine with simple colorful abstract drink packaging and no readable text, holding a warm drink, wearing a winter coat and a dark hat with red plum blossoms, long dark brown hair flowing in the wind, cinematic warm light, crisp facial features, intricate fabric and hair details, clean composition, no logos, no signature, no watermark. Kani2reR",
+      "loras": [
+        {
+          "name": "Krea_2_in_real_krea2_3320272_epoch_20.safetensors",
+          "strength_model": 0.9,
+          "strength_clip": 0.9,
+          "requested_name": "anime_in_real"
+        },
+        {
+          "name": "krea2-masterpieces-v51.safetensors",
+          "strength_model": 1.5,
+          "strength_clip": 1.5,
+          "requested_name": "masterpiece"
+        }
+      ],
+      "shift": 3.1,
+      "ok": true,
+      "started_at": "2026-12-09T13:57:02Z",
+      "prompt_id": "822772e8-4b73-4288-bfaa-cf8e8a811e0f",
+      "sample": "C:\\cgmd\\0fuye\\media\\krea2\\20261209-215431\\krea2_chain2_d45_seed77094284_1792x1008_denoise0_45_steps10_res_multistep_lora2-b29e0d.png",
+      "bytes": 2265413,
+      "sha256": "d4ac0aea883a300fefd730aa1c9860fa550eb6726acc2e0910e555de7d2e4bda",
+      "seconds": 76.19
     }
   ],
   "source": "C:\\cgmd\\0fuye\\media\\refs\\douyin\\20261208-164315\\原片_03_2541x1440.jpg",
@@ -34,5 +68,5 @@
     "Krea_2_in_real_krea2_3320272_epoch_20.safetensors",
     "krea2-masterpieces-v51.safetensors"
   ],
-  "summary": "1/6 Krea2 experiments generated"
+  "summary": "2/6 Krea2 experiments generated"
 }
