@@ -1,0 +1,63 @@
+{
+    "schema":  "cgmd.mailbox.result.v1",
+    "id":  "20261209T134955-5e6e",
+    "kind":  "krea2",
+    "status":  "ok",
+    "summary":  "krea2 experiments -\u003e ok: 1/1 Krea2 experiments generated",
+    "detail":  {
+                   "receipt":  {
+                                   "schema":  "cgmd.krea2.experiments.v1",
+                                   "ok":  true,
+                                   "experiments":  [
+                                                       {
+                                                           "name":  "west8_ref01",
+                                                           "width":  1792,
+                                                           "height":  1008,
+                                                           "denoise":  0.45,
+                                                           "seed":  77094284,
+                                                           "steps":  10,
+                                                           "cfg":  1.0,
+                                                           "sampler":  "res_multistep",
+                                                           "scheduler":  "simple",
+                                                           "prompt":  "masterpiece, best quality, very aesthetic, Highly detailed gothic anime portrait of an elegant young woman with long black hair, red roses and white lilies, iridescent butterfly wings, teal and blue jewels, black lace and ornate ribbons, deep dark background, intricate petals, crisp eyes, luminous skin, cinematic rim lighting, preserve the reference composition and facial structure, no text, no logo, no signature, no watermark.",
+                                                           "loras":  [
+
+                                                                     ],
+                                                           "shift":  3.1,
+                                                           "ok":  true,
+                                                           "started_at":  "2026-12-09T14:07:25Z",
+                                                           "prompt_id":  "b8e86b18-f093-4e21-a41a-abfb6ac54d22",
+                                                           "sample":  "C:\\cgmd\\0fuye\\media\\krea2\\20261209-220703\\krea2_west8_ref01_seed77094284_1792x1008_denoise0_45_steps10_res_multistep.png",
+                                                           "bytes":  2051640,
+                                                           "sha256":  "66e80a674ea01f6f74689619c4422a8353ebe73719d41f2e225e925c564efb1c",
+                                                           "seconds":  200.71
+                                                       }
+                                                   ],
+                                   "source":  "C:\\cgmd\\0fuye\\media\\refs\\douyin\\20261209-103206\\原片_01_3840x2160.jpg",
+                                   "source_sha256":  "3ab73157f18dbbeb45664e7b4feedc025bc9c14dd2ecf7be0e7d3693a10f2e80",
+                                   "prompt":  "masterpiece, best quality, very aesthetic, Highly detailed gothic anime portrait of an elegant young woman with long black hair, red roses and white lilies, iridescent butterfly wings, teal and blue jewels, black lace and ornate ribbons, deep dark background, intricate petals, crisp eyes, luminous skin, cinematic rim lighting, preserve the reference composition and facial structure, no text, no logo, no signature, no watermark.",
+                                   "model":  "krea2_turbo_fp8_scaled.safetensors",
+                                   "text_encoder":  "qwen3vl_4b_fp8_scaled.safetensors",
+                                   "vae":  "qwen_image_vae.safetensors",
+                                   "loras":  [
+
+                                             ],
+                                   "summary":  "1/1 Krea2 experiments generated",
+                                   "seconds":  222.99
+                               },
+                   "exit_code":  0,
+                   "seconds":  223.2352985,
+                   "outdir":  "C:\\cgmd\\0fuye\\results\\cgmd\\krea2\\20261209-220703",
+                   "media_dir":  "C:\\cgmd\\0fuye\\media\\krea2\\20261209-220703"
+               },
+    "logs_tail":  [
+                      "CGMD_EXIT_CODE=0 "
+                  ],
+    "note":  "West-Trail all-eight final batch: west8_ref01",
+    "requested_by":  "user",
+    "peer":  "hukeying85-ux/0fuye#arena/7ed6241a-0fuye",
+    "worker":  "DESKTOP-IEUDGS5",
+    "started_at":  "2026-12-09T22:07:02+08:00",
+    "finished_at":  "2026-12-09T22:10:46+08:00",
+    "seconds":  223.47
+}
