@@ -1,0 +1,36 @@
+{
+  "schema": "cgmd.reference.verification.v1",
+  "verified_at_utc": "2026-12-09T06:36:00Z",
+  "source_url": "https://v.douyin.com/fsubHUc4TYA/",
+  "resolved_url": "https://www.iesdouyin.com/share/note/7702027727570855346/",
+  "author": "等我去洗个澡",
+  "title": "Krea2本地部署教程 #comfyui #krea2 #ai生图 #本地部署",
+  "candidate_only": true,
+  "original_verified": false,
+  "watermark_suspected": true,
+  "file": "原片_7702027727570855346_direct_01.mp4",
+  "bytes": 14650187,
+  "sha256": "565422138f0618d18012f13d38ec4ca518cc0a745e1c34b810dae202d1b0c90c",
+  "probe": {
+    "container": "mp4",
+    "duration_seconds": 132.03,
+    "width": 1280,
+    "height": 720,
+    "video_codec": "h264",
+    "pixel_format": "yuv420p",
+    "fps": 30,
+    "audio_codec": "aac",
+    "audio_sample_rate_hz": 44100,
+    "audio_channels": 2,
+    "bitrate_bps": 887000,
+    "probe_method": "ffmpeg -i (imageio-ffmpeg 9.0.2)"
+  },
+  "extracted_frames_seconds": [
+    5,
+    30,
+    60,
+    90,
+    120
+  ],
+  "notes": "Direct playwm player stream; retained as a candidate reference per user decision."
+}
