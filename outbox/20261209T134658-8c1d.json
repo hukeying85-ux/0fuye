@@ -1,0 +1,18 @@
+{
+    "schema":  "cgmd.mailbox.result.v1",
+    "id":  "20261209T134658-8c1d",
+    "kind":  "krea2",
+    "status":  "unsupported",
+    "summary":  "krea2: action must be survey, weights, sample, experiments, package or west8_package",
+    "detail":  null,
+    "logs_tail":  [
+
+                  ],
+    "note":  "download kazutake mirror (3of4, new handler)",
+    "requested_by":  "user",
+    "peer":  "hukeying85-ux/0fuye#arena/7ed6241a-0fuye",
+    "worker":  "DESKTOP-IEUDGS5",
+    "started_at":  "2026-12-09T21:50:24+08:00",
+    "finished_at":  "2026-12-09T21:50:24+08:00",
+    "seconds":  0.03
+}
