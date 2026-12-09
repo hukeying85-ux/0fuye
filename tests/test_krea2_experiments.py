@@ -60,6 +60,31 @@ def test_ascii_directory_and_index_resolve_the_unicode_filename(tmp_path):
     assert src.name == '原片_02.jpg'
 
 
+def test_source_dir_aliases_to_the_other_root_when_images_moved(tmp_path):
+    # results/cgmd/douyin/<dir> keeps receipts while the images live under
+    # media/refs/douyin/<dir>; either spelling of the spec must resolve.
+    results_root = tmp_path / 'results' / 'cgmd' / 'douyin'
+    media_root = tmp_path / 'media' / 'refs' / 'douyin'
+    (results_root / '20261208-164315').mkdir(parents=True)
+    (media_root / '20261208-164315').mkdir(parents=True)
+    (media_root / '20261208-164315' / '原片_03_2541x1440.jpg').write_bytes(b'three')
+    (media_root / '20261208-164315' / '原片_01_1440x1632.jpg').write_bytes(b'one')
+    monkey = m.SOURCE_ROOTS
+    try:
+        m.SOURCE_ROOTS = (results_root, media_root)
+        spec = _spec('unused.jpg')
+        spec.pop('source')
+        spec['source_dir'] = str(results_root / '20261208-164315')
+        spec['source_index'] = 2
+        src, _, _ = m.validate_spec(spec, source_root=None)
+        assert src.name == '原片_03_2541x1440.jpg'
+        spec['source_dir'] = str(media_root / '20261208-164315')
+        src, _, _ = m.validate_spec(spec, source_root=None)
+        assert src.name == '原片_03_2541x1440.jpg'
+    finally:
+        m.SOURCE_ROOTS = monkey
+
+
 def test_validation_rejects_paths_outside_the_source_root(tmp_path):
     root = tmp_path / 'allowed'
     root.mkdir()

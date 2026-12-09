@@ -162,10 +162,31 @@ def validate_spec(spec, source_root=None):
         directory = Path(source_dir).resolve()
         if not _under_roots(directory, roots):
             raise ValueError('spec.source_dir must stay under the Douyin results root')
-        candidates = sorted(path for path in directory.iterdir()
-                            if path.is_file() and path.suffix.lower() in {'.jpg', '.jpeg', '.png', '.webp'})
+        candidates = []
+        # Specs across worker generations name the same reference directory
+        # under either root (results/cgmd/douyin or media/refs/douyin).  When
+        # the named directory has no images, alias the tail onto the other root
+        # instead of failing the batch.
+        tails = [directory]
+        for root in roots:
+            try:
+                tail = directory.relative_to(root)
+            except ValueError:
+                continue
+            for other in roots:
+                alias = other / tail
+                if alias != directory:
+                    tails.append(alias)
+        for base in tails:
+            if base.is_dir():
+                candidates = sorted(path for path in base.iterdir()
+                                    if path.is_file() and path.suffix.lower() in {'.jpg', '.jpeg', '.png', '.webp'})
+                if candidates:
+                    directory = base
+                    break
         if not 1 <= source_index <= len(candidates):
-            raise ValueError('spec.source_index is outside the available image list')
+            raise ValueError('spec.source_index is outside the available image list (%s)'
+                             % ', '.join(str(base) for base in tails))
         src = candidates[source_index - 1].resolve()
     else:
         raise ValueError('spec.source or spec.source_dir is required')
