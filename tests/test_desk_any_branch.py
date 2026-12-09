@@ -515,6 +515,17 @@ def test_client_never_imports_the_repository_packages():
     assert not ({"core", "cgmd", "jobbeacon", "panel"} & modules)
 
 
+def test_peer_scan_rotates_so_early_branches_cannot_starve_later_sessions():
+    """A one-job budget plus lexicographic refs used to hide later queues."""
+    source = open(os.path.join(REPO_ROOT, WORKER_PATH), encoding="utf-8").read()
+    source.encode("ascii")
+    assert "mailbox-peer-cursor.json" in source
+    assert "$scanRefs = @($refs[$start..($refs.Count - 1)])" in source
+    assert "if ($start -gt 0) { $scanRefs += @($refs[0..($start - 1)]) }" in source
+    assert "$nextCursor = ($start + $position) % $refs.Count" in source
+    assert "$cursors[$label] = $nextCursor" in source
+
+
 def test_launcher_and_client_are_pure_ascii():
     for path in (DESK_PATH, os.path.join(REPO_ROOT, "tools", "desk")):
         with open(path, "rb") as handle:

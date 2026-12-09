@@ -62,6 +62,7 @@ $script:ScriptDir = $PSScriptRoot
 $script:Worktree = Join-Path $script:StateDir 'mailbox'
 $script:LedgerPath = Join-Path $script:StateDir 'mailbox-ledger.json'
 $script:AttemptsPath = Join-Path $script:StateDir 'mailbox-attempts.json'
+$script:PeerCursorPath = Join-Path $script:StateDir 'mailbox-peer-cursor.json'
 $script:MaxAttempts = 3
 $script:LastPath = Join-Path $script:StateDir 'mailbox-last.json'
 $script:Stopped = $false
@@ -399,6 +400,16 @@ function Invoke-PeerCycle {
     if (-not (Test-Path -LiteralPath $outboxDir)) {
         New-Item -ItemType Directory -Path $outboxDir -Force | Out-Null
     }
+    # Always starting at refs[0] lets a busy early branch starve every later
+    # Arena session.  Persist a per-peer cursor and rotate the scan order; the
+    # one-job budget stays unchanged, but no branch can monopolise the desk.
+    $cursorDoc = Read-JsonFile -Path $script:PeerCursorPath
+    $cursors = @{}
+    if ($null -ne $cursorDoc) {
+        foreach ($property in $cursorDoc.PSObject.Properties) {
+            $cursors[[string]$property.Name] = [int]$property.Value
+        }
+    }
     $index = 0
     foreach ($peer in $peers) {
         $index++
@@ -414,8 +425,21 @@ function Invoke-PeerCycle {
         $statuses = @()
         $notes = @()
         try {
+            $start = 0
+            if ($refs.Count -gt 0) {
+                $cursorValue = 0
+                if ($cursors.ContainsKey($label)) { $cursorValue = [int]$cursors[$label] }
+                $start = $cursorValue % $refs.Count
+                if ($start -lt 0) { $start = 0 }
+            }
+            $scanRefs = @()
+            if ($refs.Count -gt 0) {
+                $scanRefs = @($refs[$start..($refs.Count - 1)])
+                if ($start -gt 0) { $scanRefs += @($refs[0..($start - 1)]) }
+            }
+            $nextCursor = $start
             $position = 0
-            foreach ($ref in $refs) {
+            foreach ($ref in $scanRefs) {
                 if ($entry.ran -ge $Budget) { break }
                 $position++
                 # A tracked ref is unique per (peer, branch, position) so two
@@ -430,6 +454,13 @@ function Invoke-PeerCycle {
                     if ($note.Length -gt 160) { $note = $note.Substring(0, 160) }
                     $notes += ($ref + ': ' + $note)
                 }
+                if ($outcome.ran -gt 0 -and $refs.Count -gt 0) {
+                    $nextCursor = ($start + $position) % $refs.Count
+                }
+            }
+            if ($refs.Count -gt 0) {
+                if ($entry.ran -eq 0) { $nextCursor = ($start + 1) % $refs.Count }
+                $cursors[$label] = $nextCursor
             }
             if ($entry.ran -gt 0) {
                 $entry.status = 'ran'
@@ -454,6 +485,9 @@ function Invoke-PeerCycle {
         }
         $script:PeerInfo += $entry
     }
+    $cursorOut = [ordered]@{}
+    foreach ($key in ($cursors.Keys | Sort-Object)) { $cursorOut[$key] = [int]$cursors[$key] }
+    try { Write-JsonFile -Path $script:PeerCursorPath -Data $cursorOut } catch { }
     return @($script:PeerAnswers)
 }
 
