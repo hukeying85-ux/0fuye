@@ -1,0 +1,11 @@
+{
+  "schema": "cgmd.mailbox.request.v1",
+  "id": "20261209T031643-0188a5",
+  "created_at": "2026-12-09T03:16:43+00:00",
+  "from": "user",
+  "host": "e2b.local",
+  "kind": "ping",
+  "args": {},
+  "timeout_s": 300,
+  "note": "Check desktop connection after user confirms recovery; no GPU workload."
+}
