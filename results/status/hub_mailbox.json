@@ -1,6 +1,6 @@
 {
     "schema":  "cgmd.mailbox.worker.v1",
-    "generated_at":  "2026-12-09T09:22:19+08:00",
+    "generated_at":  "2026-12-09T09:24:34+08:00",
     "host":  "DESKTOP-IEUDGS5",
     "ref":  "hub/mailbox",
     "state":  "ran",
@@ -200,7 +200,10 @@
                      "2026-12-09 09:20:16 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261208T093006-5c50 (krea2) -\u003e ok: krea2 weights -\u003e ok",
                      "2026-12-09 09:21:15 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-09 09:22:01 [INFO] job kind=krea2",
-                     "2026-12-09 09:22:14 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261208T093007-e554 (krea2) -\u003e ok: krea2 weights -\u003e ok"
+                     "2026-12-09 09:22:14 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261208T093007-e554 (krea2) -\u003e ok: krea2 weights -\u003e ok",
+                     "2026-12-09 09:23:16 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-09 09:24:17 [INFO] job kind=krea2",
+                     "2026-12-09 09:24:30 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261208T093009-eb88 (krea2) -\u003e ok: krea2 weights -\u003e ok"
                  ],
     "call_tail":  [
 
@@ -344,13 +347,20 @@
               ],
     "processed":  [
                       {
-                          "id":  "20261208T093007-e554",
+                          "id":  "20261208T093009-eb88",
                           "kind":  "krea2",
                           "status":  "ok",
                           "summary":  "krea2 weights -\u003e ok"
                       }
                   ],
     "recent":  [
+                   {
+                       "id":  "20261208T093009-eb88",
+                       "kind":  "krea2",
+                       "status":  "ok",
+                       "summary":  "krea2 weights -\u003e ok",
+                       "finished_at":  "2026-12-09T09:24:30+08:00"
+                   },
                    {
                        "id":  "20261208T093007-e554",
                        "kind":  "krea2",
@@ -483,13 +493,6 @@
                        "status":  "ok",
                        "summary":  "DESKTOP-IEUDGS5 alive, gmx 2025.1, 1 gpu(s)",
                        "finished_at":  "2026-12-08T16:16:54+08:00"
-                   },
-                   {
-                       "id":  "20261208T080812-7470",
-                       "kind":  "douyin",
-                       "status":  "ok",
-                       "summary":  "douyin -\u003e ok: 3 张原片 -\u003e C:\\cgmd\\0fuye\\results\\cgmd\\douyin\\20261208-160930",
-                       "finished_at":  "2026-12-08T16:14:17+08:00"
                    }
                ]
 }
