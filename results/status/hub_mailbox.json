@@ -1,6 +1,6 @@
 {
     "schema":  "cgmd.mailbox.worker.v1",
-    "generated_at":  "2026-12-10T00:31:06+08:00",
+    "generated_at":  "2026-12-10T00:44:10+08:00",
     "host":  "DESKTOP-IEUDGS5",
     "ref":  "hub/mailbox",
     "state":  "ran",
@@ -184,7 +184,12 @@
                      "2026-12-10 00:22:17 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-10 00:23:58 [INFO] job kind=krea2",
                      "2026-12-10 00:24:01 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/71b0ac68-0fuye-jobs] job 20261209T161713-94a9 (krea2) -\u003e ok: krea2 west8_package -\u003e ok: West-Trail delivery: 8/8 final images, 51 files, 36593623 bytes",
-                     "2026-12-10 00:27:19 [INFO] mailbox: 0 queued, running at most 1"
+                     "2026-12-10 00:27:19 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-10 00:32:17 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-10 00:34:03 [INFO] job kind=krea2",
+                     "2026-12-10 00:38:02 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/71b0ac68-0fuye-jobs] job 20261209T162930-8cff (krea2) -\u003e ok: krea2 experiments -\u003e ok: 1/1 Krea2 experiments generated",
+                     "2026-12-10 00:40:19 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-10 00:42:08 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/71b0ac68-0fuye-jobs] job 20261209T164045-112e (unknown) -\u003e error: peer request JSON could not be parsed"
                  ],
     "call_tail":  [
 
@@ -216,8 +221,8 @@
                   },
                   {
                       "peer":  "hukeying85-ux/0fuye#arena/7ed6241a-0fuye",
-                      "status":  "empty",
-                      "ran":  0,
+                      "status":  "ran",
+                      "ran":  1,
                       "note":  "31 branch(es) scanned",
                       "refs":  [
                                    "arena/7ed6241a-0fuye",
@@ -346,9 +351,28 @@
                   }
               ],
     "processed":  [
-
+                      {
+                          "id":  "20261209T164045-112e",
+                          "kind":  "unknown",
+                          "status":  "error",
+                          "summary":  "peer request JSON could not be parsed"
+                      }
                   ],
     "recent":  [
+                   {
+                       "id":  "20261209T164045-112e",
+                       "kind":  "unknown",
+                       "status":  "error",
+                       "summary":  "peer request JSON could not be parsed",
+                       "finished_at":  "2026-12-10T00:42:08+08:00"
+                   },
+                   {
+                       "id":  "20261209T162930-8cff",
+                       "kind":  "krea2",
+                       "status":  "ok",
+                       "summary":  "krea2 experiments -\u003e ok: 1/1 Krea2 experiments generated",
+                       "finished_at":  "2026-12-10T00:38:02+08:00"
+                   },
                    {
                        "id":  "20261209T161713-94a9",
                        "kind":  "krea2",
@@ -474,20 +498,6 @@
                        "status":  "ok",
                        "summary":  "krea2 experiments -\u003e ok: 6/6 Krea2 experiments generated",
                        "finished_at":  "2026-12-09T22:02:30+08:00"
-                   },
-                   {
-                       "id":  "20261209T134658-8c1d",
-                       "kind":  "krea2",
-                       "status":  "unsupported",
-                       "summary":  "krea2: action must be survey, weights, sample, experiments, package or west8_package",
-                       "finished_at":  "2026-12-09T21:50:24+08:00"
-                   },
-                   {
-                       "id":  "20261209T123920-a1fb",
-                       "kind":  "krea2",
-                       "status":  "timeout",
-                       "summary":  "krea2 experiments -\u003e timeout",
-                       "finished_at":  "2026-12-09T21:46:55+08:00"
                    }
                ]
 }
