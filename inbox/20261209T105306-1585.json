@@ -1,0 +1,111 @@
+{
+  "args": {
+    "action": "experiments",
+    "spec": {
+      "experiments": [
+        {
+          "cfg": 1.0,
+          "denoise": 0.45,
+          "height": 1008,
+          "loras": [],
+          "name": "base_d45",
+          "sampler": "res_multistep",
+          "scheduler": "simple",
+          "seed": 77094284,
+          "shift": 3.1,
+          "steps": 10,
+          "width": 1792
+        },
+        {
+          "cfg": 1.0,
+          "denoise": 0.45,
+          "height": 1008,
+          "name": "chain2_d45",
+          "sampler": "res_multistep",
+          "scheduler": "simple",
+          "seed": 77094284,
+          "shift": 3.1,
+          "steps": 10,
+          "width": 1792
+        },
+        {
+          "cfg": 1.0,
+          "denoise": 0.45,
+          "height": 1008,
+          "name": "chain2_m115",
+          "sampler": "res_multistep",
+          "scheduler": "simple",
+          "seed": 77094284,
+          "shift": 1.15,
+          "steps": 10,
+          "width": 1792
+        },
+        {
+          "cfg": 1.0,
+          "denoise": 0.2,
+          "height": 1008,
+          "name": "chain2_d20",
+          "sampler": "euler",
+          "scheduler": "simple",
+          "seed": 77094284,
+          "shift": 1.15,
+          "steps": 8,
+          "width": 1792
+        },
+        {
+          "cfg": 1.0,
+          "denoise": 0.45,
+          "height": 1392,
+          "name": "chain2_crop",
+          "sampler": "res_multistep",
+          "scheduler": "simple",
+          "seed": 77094284,
+          "shift": 3.1,
+          "source_crop": [
+            0,
+            0,
+            1200,
+            1440
+          ],
+          "steps": 10,
+          "width": 1152
+        },
+        {
+          "cfg": 1.0,
+          "denoise": 1.0,
+          "height": 1008,
+          "name": "chain2_d100",
+          "sampler": "res_multistep",
+          "scheduler": "simple",
+          "seed": 77094284,
+          "shift": 3.1,
+          "steps": 12,
+          "width": 1792
+        }
+      ],
+      "loras": [
+        {
+          "name": "anime_in_real",
+          "strength_clip": 0.9,
+          "strength_model": 0.9
+        },
+        {
+          "name": "masterpiece",
+          "strength_clip": 1.5,
+          "strength_model": 1.5
+        }
+      ],
+      "prompt": "masterpiece, best quality, very aesthetic, Highly detailed anime illustration of Hu Tao from Genshin Impact in a snowy Japanese street at night, standing beside a brightly lit vending machine with simple colorful abstract drink packaging and no readable text, holding a warm drink, wearing a winter coat and a dark hat with red plum blossoms, long dark brown hair flowing in the wind, cinematic warm light, crisp facial features, intricate fabric and hair details, clean composition, no logos, no signature, no watermark. Kani2reR",
+      "source_dir": "C:/cgmd/0fuye/media/refs/douyin/20261208-164315",
+      "source_index": 3
+    }
+  },
+  "created_at": "2026-12-09T10:53:06+00:00",
+  "from": "user",
+  "host": "e2b.local",
+  "id": "20261209T105306-1585",
+  "kind": "krea2",
+  "note": "round1 rev3: chain2 vs baseline (copy fix)",
+  "schema": "cgmd.mailbox.request.v1",
+  "timeout_s": 2400
+}
