@@ -1,6 +1,6 @@
 {
     "schema":  "cgmd.mailbox.worker.v1",
-    "generated_at":  "2026-12-09T11:47:35+08:00",
+    "generated_at":  "2026-12-09T11:51:18+08:00",
     "host":  "DESKTOP-IEUDGS5",
     "ref":  "hub/mailbox",
     "state":  "ran",
@@ -177,9 +177,6 @@
                      "20261208T065542-765c":  1
                  },
     "log_tail":  [
-                     "2026-12-09 10:10:43 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261209T020852-6c7f (ping) -\u003e ok: DESKTOP-IEUDGS5 alive, gmx 2025.1, 1 gpu(s)",
-                     "2026-12-09 10:11:16 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-09 10:13:15 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-09 10:16:29 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-09 10:17:31 [INFO] job kind=krea2",
                      "2026-12-09 10:20:58 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261209T021645-b922 (krea2) -\u003e ok: krea2 sample -\u003e ok",
@@ -236,7 +233,10 @@
                      "2026-12-09 11:41:09 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/71b0ac68-0fuye] job 20261209T033627-6805 (douyin) -\u003e unsupported: douyin: package_dir has no receipt.json",
                      "2026-12-09 11:44:24 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-09 11:45:23 [INFO] job kind=douyin",
-                     "2026-12-09 11:45:34 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261209T022744-2e1f (douyin) -\u003e fail: douyin -\u003e fail: 0 个视频候选（未证实无水印/原始上传） -\u003e C:\\cgmd\\0fuye\\results\\cgmd\\douyin\\20261209-114523"
+                     "2026-12-09 11:45:34 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261209T022744-2e1f (douyin) -\u003e fail: douyin -\u003e fail: 0 个视频候选（未证实无水印/原始上传） -\u003e C:\\cgmd\\0fuye\\results\\cgmd\\douyin\\20261209-114523",
+                     "2026-12-09 11:48:15 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-09 11:49:14 [INFO] job kind=douyin",
+                     "2026-12-09 11:49:24 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261209T022745-af90 (douyin) -\u003e fail: douyin -\u003e fail: 0 张候选图片（未证实原始上传） -\u003e C:\\cgmd\\0fuye\\results\\cgmd\\douyin\\20261209-114914"
                  ],
     "call_tail":  [
 
@@ -392,13 +392,20 @@
               ],
     "processed":  [
                       {
-                          "id":  "20261209T022744-2e1f",
+                          "id":  "20261209T022745-af90",
                           "kind":  "douyin",
                           "status":  "fail",
-                          "summary":  "douyin -\u003e fail: 0 个视频候选（未证实无水印/原始上传） -\u003e C:\\cgmd\\0fuye\\results\\cgmd\\douyin\\20261209-114523"
+                          "summary":  "douyin -\u003e fail: 0 张候选图片（未证实原始上传） -\u003e C:\\cgmd\\0fuye\\results\\cgmd\\douyin\\20261209-114914"
                       }
                   ],
     "recent":  [
+                   {
+                       "id":  "20261209T022745-af90",
+                       "kind":  "douyin",
+                       "status":  "fail",
+                       "summary":  "douyin -\u003e fail: 0 张候选图片（未证实原始上传） -\u003e C:\\cgmd\\0fuye\\results\\cgmd\\douyin\\20261209-114914",
+                       "finished_at":  "2026-12-09T11:49:24+08:00"
+                   },
                    {
                        "id":  "20261209T022744-2e1f",
                        "kind":  "douyin",
@@ -531,13 +538,6 @@
                        "status":  "ok",
                        "summary":  "DESKTOP-IEUDGS5 alive, gmx 2025.1, 1 gpu(s)",
                        "finished_at":  "2026-12-09T09:54:01+08:00"
-                   },
-                   {
-                       "id":  "20261208T222813-3346",
-                       "kind":  "deskfix",
-                       "status":  "fail",
-                       "summary":  "panel DOWN | boot task trigger 1 | launched False | self-heal broken | branch arena/4dd6f102-0fuye",
-                       "finished_at":  "2026-12-09T09:51:36+08:00"
                    }
                ]
 }
