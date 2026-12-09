@@ -1,6 +1,6 @@
 {
     "schema":  "cgmd.mailbox.worker.v1",
-    "generated_at":  "2026-12-09T10:03:03+08:00",
+    "generated_at":  "2026-12-09T10:08:40+08:00",
     "host":  "DESKTOP-IEUDGS5",
     "ref":  "hub/mailbox",
     "state":  "ran",
@@ -177,9 +177,6 @@
                      "20261208T065542-765c":  1
                  },
     "log_tail":  [
-                     "2026-12-09 08:28:18 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-09 08:29:16 [INFO] job kind=krea2",
-                     "2026-12-09 08:58:37 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261208T092956-1ddd (krea2) -\u003e fail: krea2 weights -\u003e fail",
                      "2026-12-09 08:59:25 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-09 09:00:20 [INFO] job kind=krea2",
                      "2026-12-09 09:09:25 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261208T092958-8f03 (krea2) -\u003e ok: krea2 weights -\u003e ok",
@@ -236,7 +233,10 @@
                      "2026-12-09 10:00:25 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-09 10:01:33 [INFO] job kind=deskdiag",
                      "2026-12-09 10:01:39 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/e4e7e264-0fuye-jobs] job 20261208T084535-1e22 (deskdiag) -\u003e offline: desk C:\\0apps\\ArenaDesk | drift 0 | served boot-fallback False | tasks 4",
-                     "2026-12-09 10:02:15 [INFO] mailbox: 0 queued, running at most 1"
+                     "2026-12-09 10:02:15 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-09 10:04:16 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-09 10:05:07 [INFO] job kind=krea2",
+                     "2026-12-09 10:08:30 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261209T020340-eac5 (krea2) -\u003e ok: krea2 sample -\u003e ok"
                  ],
     "call_tail":  [
 
@@ -353,8 +353,8 @@
                   },
                   {
                       "peer":  "hukeying85-ux/0fuye#arena/7ed6241a-0fuye",
-                      "status":  "empty",
-                      "ran":  0,
+                      "status":  "ran",
+                      "ran":  1,
                       "note":  "18 branch(es) scanned",
                       "refs":  [
                                    "arena/32cd826e-0fuye",
@@ -379,9 +379,21 @@
                   }
               ],
     "processed":  [
-
+                      {
+                          "id":  "20261209T020340-eac5",
+                          "kind":  "krea2",
+                          "status":  "ok",
+                          "summary":  "krea2 sample -\u003e ok"
+                      }
                   ],
     "recent":  [
+                   {
+                       "id":  "20261209T020340-eac5",
+                       "kind":  "krea2",
+                       "status":  "ok",
+                       "summary":  "krea2 sample -\u003e ok",
+                       "finished_at":  "2026-12-09T10:08:30+08:00"
+                   },
                    {
                        "id":  "20261208T084535-1e22",
                        "kind":  "deskdiag",
@@ -514,13 +526,6 @@
                        "status":  "fail",
                        "summary":  "krea2 weights -\u003e fail",
                        "finished_at":  "2026-12-09T08:58:37+08:00"
-                   },
-                   {
-                       "id":  "20261208T092955-e3ef",
-                       "kind":  "krea2",
-                       "status":  "fail",
-                       "summary":  "krea2 weights -\u003e fail",
-                       "finished_at":  "2026-12-08T20:38:43+08:00"
                    }
                ]
 }
