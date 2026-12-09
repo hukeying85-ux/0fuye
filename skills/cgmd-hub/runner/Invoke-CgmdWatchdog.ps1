@@ -465,6 +465,35 @@ function Repair-MailboxLedger {
     }
 }
 
+function Inspect-PollHealth {
+    # Scheduled-task success and an old mailbox ledger are not proof of a live
+    # worker. Publish a bounded, credential-redacted poll log tail on stale runs
+    # so the next recovery action is evidence-based, not a blind task restart.
+    param([string]$Repo)
+    $watch = [Diagnostics.Stopwatch]::StartNew()
+    $reportPath = Join-Path (Join-Path (Join-Path $Repo 'results') 'status') 'hub_mailbox.json'
+    $age = -1.0
+    try { if (Test-Path -LiteralPath $reportPath) { $age = ((Get-Date) - (Get-Item -LiteralPath $reportPath).LastWriteTime).TotalMinutes } } catch { }
+    if ($age -ge 0 -and $age -lt 75) {
+        Add-Check -Name 'poll-diagnostics' -Status 'ok' -Detail ('worker report file age {0:N1} min' -f $age) -Seconds $watch.Elapsed.TotalSeconds
+        return
+    }
+    $logPath = Join-Path $script:LogDir ('hub-{0}.log' -f (Get-Date -Format 'yyyyMMdd'))
+    $tail = @()
+    try {
+        if (Test-Path -LiteralPath $logPath) {
+            $tail = @(Get-Content -LiteralPath $logPath -Tail 10 -ErrorAction Stop | ForEach-Object {
+                $line = [string]$_
+                $line = $line -replace 'https?://[^ ]+', '[url-redacted]'
+                if ($line.Length -gt 240) { $line = $line.Substring(0, 240) }
+                $line
+            })
+        }
+    } catch { $tail = @('poll log not readable') }
+    $detail = ('worker report file age {0:N1} min | ' -f $age) + ($tail -join ' | ')
+    Add-Check -Name 'poll-diagnostics' -Status 'warn' -Detail $detail -Seconds $watch.Elapsed.TotalSeconds
+}
+
 # ---------------------------------------------------------------------------
 # publishing
 # ---------------------------------------------------------------------------
@@ -569,7 +598,7 @@ try {
     # 3. a lock left behind by a killed poll blocks the next cycle
     Repair-PollLock
     # 4. the mailbox ledger is the desk's own testimony (cheap, read-only)
-    if ($repo -and (Test-Path -LiteralPath $repo)) { Repair-MailboxLedger -Repo $repo }
+    if ($repo -and (Test-Path -LiteralPath $repo)) { Repair-MailboxLedger -Repo $repo; Inspect-PollHealth -Repo $repo }
     # 5. power and panel: the two things that make a healthy machine look dead
     if ($Force -or -not $FromPoll) { Repair-PowerPlan -ThrottleMinutes $PowerThrottleMinutes }
     if ($Force -or -not $FromPoll) { Repair-Panel -Port $panelPort }
