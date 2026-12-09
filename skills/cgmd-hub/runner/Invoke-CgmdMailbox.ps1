@@ -1775,14 +1775,33 @@ function Invoke-JobKrea2 {
             return [ordered]@{ status = 'unsupported'; summary = ('krea2: package_dir exceeds bounds ({0} files, {1} bytes)' -f $files.Count, $totalBytes) }
         }
         $relFiles = @($files | ForEach-Object { $_.FullName.Substring($RepoPath.Length).TrimStart([char[]]@('\', '/')) -replace '\\', '/' })
-        $add = Invoke-Git -Directory $RepoPath -GitArgs (@('add', '-f', '--') + $relFiles)
-        if ($add.Code -ne 0) {
-            return [ordered]@{ status = 'fail'; summary = ('krea2: package git add failed: ' + ([string]$add.Output).Trim()) }
+        # Copy the media outputs into the (tracked) results tree instead of
+        # git-adding them here: `git add -f` of large binaries in this handler
+        # wedged the worker twice, while the next 'worker report' commit
+        # already carries everything under results/cgmd/krea2/<stamp>/.
+        $samplesDir = Join-Path $resultRoot 'samples'
+        $copied = @()
+        try {
+            if (-not (Test-Path -LiteralPath $samplesDir)) {
+                New-Item -ItemType Directory -Path $samplesDir -Force | Out-Null
+            }
+            foreach ($file in $files) {
+                if ($file.FullName.StartsWith($resultRoot, [System.StringComparison]::OrdinalIgnoreCase)) { continue }
+                Copy-Item -LiteralPath $file.FullName -Destination (Join-Path $samplesDir $file.Name) -Force
+                $copied += ('samples/' + $file.Name)
+            }
+        } catch {
+            return [ordered]@{ status = 'fail'; summary = ('krea2: package copy failed: ' + $_.Exception.Message) }
         }
         return [ordered]@{
             status  = 'ok'
             summary = ('krea2 -> ok: packaged {0} file(s), {1} bytes from {2}' -f $files.Count, $totalBytes, $packageDir)
-            detail  = [ordered]@{ package_dir = $packageDir; files = $relFiles; bytes = $totalBytes }
+            detail  = [ordered]@{
+                package_dir = $packageDir
+                files       = $copied
+                bytes       = $totalBytes
+                note        = 'media copied into results/cgmd/krea2/<stamp>/samples; the next worker report commit carries them'
+            }
         }
     }
     $python = Get-ComicPython
