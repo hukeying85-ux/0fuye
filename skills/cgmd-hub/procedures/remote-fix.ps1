@@ -252,6 +252,67 @@ function Start-RustDesk {
     }
 }
 
+function Get-PanelState {
+    # The desk's own web panel (Arena Desk :18765) has been down for 260
+    # consecutive deskfix attempts.  The attempts all ended with
+    # "nothing listening", so the useful question is not 'is it up' but
+    # 'why does the process die'.  pythonw.exe has no console: its stderr
+    # has to be redirected to a file or the reason is lost.
+    $state = [ordered]@{ port = 18765; listening = $false; pids = @(); root = ''; server = ''; log = '' }
+    try {
+        $conn = Get-NetTCPConnection -LocalPort 18765 -State Listen -ErrorAction SilentlyContinue
+        if ($conn) {
+            $state.listening = $true
+            $state.pids = @($conn | ForEach-Object { $_.OwningProcess } | Sort-Object -Unique)
+        }
+    } catch { }
+    foreach ($candidate in @('C:\0apps\ArenaDesk', 'C:\cgmd\0fuye\code\panel', (Join-Path $env:LOCALAPPDATA 'ArenaDesk'))) {
+        if (Test-Path -LiteralPath (Join-Path $candidate 'server.py')) {
+            $state.root = $candidate
+            $state.server = Join-Path $candidate 'server.py'
+            break
+        }
+    }
+    $state.log = Join-Path $env:TEMP 'arena-panel-stderr.log'
+    return $state
+}
+
+function Start-PanelWithLog($Panel) {
+    # Start it the way a terminal would, but detached, and keep the reason.
+    if (-not $Panel.server) { Fail 'panel: no server.py found on any known path'; return }
+    $py = ''
+    foreach ($name in @('pythonw.exe', 'python.exe')) {
+        $cmd = Get-Command $name -ErrorAction SilentlyContinue
+        if ($cmd) { $py = $cmd.Source; break }
+    }
+    if (-not $py) { Fail 'panel: no python on PATH'; return }
+    $errLog = $Panel.log
+    $outLog = [System.IO.Path]::ChangeExtension($errLog, '.out.log')
+    try {
+        $args = @('-u', $Panel.server)
+        $proc = Start-Process -FilePath $py -ArgumentList $args -WorkingDirectory $Panel.root `
+            -RedirectStandardError $errLog -RedirectStandardOutput $outLog -WindowStyle Hidden -PassThru
+        Start-Sleep -Seconds 4
+        $alive = -not $proc.HasExited
+        $listening = $false
+        try {
+            $conn = Get-NetTCPConnection -LocalPort 18765 -State Listen -ErrorAction SilentlyContinue
+            $listening = [bool]$conn
+        } catch { }
+        Did ('panel start pid ' + $proc.Id + ' alive=' + $alive + ' listening=' + $listening) 'Start-Process'
+        Note 'panel_launch' ([ordered]@{ pid = $proc.Id; alive = $alive; listening = $listening;
+                                         stderr_log = $errLog })
+        if (-not $alive -or -not $listening) {
+            $tail = @()
+            if (Test-Path -LiteralPath $errLog) {
+                $tail = @([System.IO.File]::ReadAllLines($errLog) | Select-Object -Last 25)
+            }
+            Note 'panel_stderr' $tail
+            Fail ('panel did not come up; last stderr lines are in panel_stderr')
+        }
+    } catch { Fail ('panel start: ' + $_.Exception.Message) }
+}
+
 # ------------------------------------------------------------------ main
 $rd = Get-RustDesk
 Note 'host' $env:COMPUTERNAME
@@ -270,9 +331,13 @@ try {
     Note 'rdp_deny' ([int](Get-ItemProperty 'HKLM:\System\CurrentControlSet\Control\Terminal Server' -ErrorAction Stop).fDenyTSConnections)
 } catch { }
 
+$panel = Get-PanelState
+Note 'panel' $panel
+
 if ($Apply) {
     Start-RustDesk
     Add-RemoteFirewall
+    if (-not $panel.listening) { Start-PanelWithLog $panel }
     try {
         $added = Set-ProxyBypass 'rs-ny.rustdesk.com,rs-sg.rustdesk.com,*.rustdesk.com'
         if ($added.Count -eq 0) { Note 'proxy_bypass_unchanged' $true }
@@ -287,6 +352,7 @@ elseif (@($script:Facts['relay'] | Where-Object { $_.tcp443 }).Count -eq 0) { $v
 elseif ($Facts['proxy_verdict'].suspect) { $verdict = 'proxy-hijack-suspected' }
 elseif (-not $rd.id) { $verdict = 'no-id' }
 elseif (-not $rd.config_exists) { $verdict = 'first-run-incomplete' }
+if (-not $panel.listening) { Note 'panel_verdict' 'down' } else { Note 'panel_verdict' 'up' }
 Note 'verdict' $verdict
 
 $result = [ordered]@{

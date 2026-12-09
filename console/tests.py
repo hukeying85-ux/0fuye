@@ -119,6 +119,9 @@ class DataTests(unittest.TestCase):
         self.assertEqual(text.count("{"), text.count("}"))
         self.assertEqual(text.count("("), text.count(")"))
         self.assertNotIn('Write-Output $rd.key', text, "绝不能打印密码")
+        # 面板那 260 次失败必须留下 stderr，否则永远查不出为什么死
+        self.assertIn("RedirectStandardError", text)
+        self.assertIn("panel_stderr", text)
 
     def test_open_questions_is_derived_not_hardcoded(self):
         rows = data.open_questions()
