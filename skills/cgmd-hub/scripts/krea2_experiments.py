@@ -328,11 +328,20 @@ def output_name(params):
     return name + '.png'
 
 
+# Catalog token -> filename fragment, for aliases that are not literal
+# substrings of the file name (e.g. the tutorial's 'anime_in_real' ships as
+# Krea_2_in_real_krea2_*.safetensors).
+LORA_NAME_ALIASES = {
+    'anime_in_real': 'in_real_krea2',
+}
+
+
 def _lora_key(name):
     key = name.lower()
     if key.endswith('.safetensors'):
         key = key[:-len('.safetensors')]
-    return key.replace('-', '_').replace(' ', '_')
+    key = key.replace('-', '_').replace(' ', '_')
+    return LORA_NAME_ALIASES.get(key, key)
 
 
 def resolve_loras(params_list):

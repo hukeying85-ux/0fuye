@@ -196,15 +196,18 @@ def test_resolve_loras_maps_aliases_and_fails_fast(tmp_path):
     root.mkdir()
     (root / 'Style_Kazutake_Hazano_krea2.safetensors').write_bytes(b'x')
     (root / 'masterpiece_v3077110.safetensors').write_bytes(b'y')
+    (root / 'Krea_2_in_real_krea2_3320272_epoch_20.safetensors').write_bytes(b'z')
     monkey = m.MODEL_ROOT
     try:
         m.MODEL_ROOT = tmp_path
         mapped = m.resolve_loras([{'loras': [
             {'name': 'kazutake', 'strength_model': 1.0, 'strength_clip': 1.0},
             {'name': 'masterpiece.safetensors', 'strength_model': 1.0, 'strength_clip': 1.0},
+            {'name': 'anime_in_real', 'strength_model': 1.0, 'strength_clip': 1.0},
         ]}])
         assert mapped == {'kazutake': 'Style_Kazutake_Hazano_krea2.safetensors',
-                          'masterpiece.safetensors': 'masterpiece_v3077110.safetensors'}
+                          'masterpiece.safetensors': 'masterpiece_v3077110.safetensors',
+                          'anime_in_real': 'Krea_2_in_real_krea2_3320272_epoch_20.safetensors'}
     finally:
         m.MODEL_ROOT = monkey
 
