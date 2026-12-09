@@ -186,6 +186,22 @@ def test_per_experiment_prompt_and_loras_override_the_batch_values(tmp_path):
     assert experiments[1]['loras'][0]['name'] == 'batch.safetensors'
 
 
+def test_each_experiment_gets_its_own_lora_dicts(tmp_path):
+    source = tmp_path / 'source.jpg'
+    source.write_bytes(b'jpeg')
+    spec = _spec(source)
+    spec['loras'] = [{'name': 'a.safetensors', 'strength_model': 1.0,
+                      'strength_clip': 1.0}]
+    spec['experiments'][0]['loras'] = [{'name': 'b.safetensors',
+                                        'strength_model': 0.5, 'strength_clip': 0.5}]
+    _, _, experiments = m.validate_spec(spec, source_root=tmp_path)
+    first, second = experiments
+    assert first['loras'][0]['name'] == 'b.safetensors'
+    assert second['loras'][0]['name'] == 'a.safetensors'
+    second['loras'][0]['name'] = 'c.safetensors'
+    assert first['loras'][0]['name'] == 'b.safetensors'
+
+
 def test_resolve_loras_maps_aliases_and_fails_fast(tmp_path):
     params = [{'loras': [{'name': 'missing.safetensors', 'strength_model': 1.0,
                           'strength_clip': 1.0}]}]

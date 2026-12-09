@@ -247,10 +247,10 @@ def validate_spec(spec, source_root=None):
             'sampler': item.get('sampler'),
             'scheduler': item.get('scheduler'),
             'prompt': prompt,
-            'loras': batch_loras,
+            'loras': [dict(item) for item in batch_loras],
         }
         if batch_crop:
-            params['source_crop'] = batch_crop
+            params['source_crop'] = list(batch_crop)
         if params['width'] % 16 or params['height'] % 16:
             raise ValueError('width and height must be multiples of 16')
         if params['sampler'] not in ALLOWED_SAMPLERS:
@@ -394,10 +394,15 @@ def run(spec_path, outdir, timeout, receipt_path):
             raise RuntimeError('Krea model components are incomplete: ' + ', '.join(missing))
         lora_map = resolve_loras(experiments)
         for params in experiments:
-            for item in params.get('loras') or []:
-                if item['name'] != lora_map[item['name']]:
-                    item['requested_name'] = item['name']
-                    item['name'] = lora_map[item['name']]
+            if params.get('loras'):
+                resolved_items = []
+                for item in params['loras']:
+                    resolved = lora_map[item['name']]
+                    if resolved != item['name']:
+                        item = dict(item, name=resolved,
+                                    requested_name=item['name'])
+                    resolved_items.append(item)
+                params['loras'] = resolved_items
         result.update(source=str(src), source_sha256=hashlib.sha256(src.read_bytes()).hexdigest(),
                       prompt=prompt, model='krea2_turbo_fp8_scaled.safetensors',
                       text_encoder='qwen3vl_4b_fp8_scaled.safetensors', vae='qwen_image_vae.safetensors',
