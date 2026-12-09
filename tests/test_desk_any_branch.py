@@ -300,6 +300,15 @@ def test_desk_state_trusts_the_dispatch_table_not_a_string(rig):
     assert caps["files"] is True
 
 
+def test_worker_caps_include_krea2_dispatch_names_with_digits(rig):
+    worker = "param()\n'krea2' { return Invoke-JobKrea2 -JobArgs $jobArgs }\n"
+    _publish(rig["seed"], "arena/krea-worker", {WORKER_PATH: worker})
+    _git(rig["agent"], "fetch", "--quiet", "origin")
+    sha = _git(rig["agent"], "rev-parse", "origin/arena/krea-worker").strip()
+    caps = desk.worker_caps(rig["agent"], sha)
+    assert "krea2" in caps["kinds"]
+
+
 def test_doctor_calls_it_reachable_when_the_worker_has_the_scan(rig, monkeypatch):
     _publish(rig["seed"], "arena/desk-new", {
         WORKER_PATH: NEW_WORKER,

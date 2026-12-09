@@ -53,7 +53,7 @@ DEFAULT_REF = "hub/mailbox"
 
 # Kinds the desktop worker knows.  shell is opt-in on the desk side.
 KINDS = ("ping", "selfcheck", "smoke", "sync", "gmx", "deskdiag", "deskfix", "shell",
-         "pipeline", "files", "comic")
+         "pipeline", "files", "comic", "krea2")
 
 # One line per kind, printed by ``caps`` so a brand-new session never has to
 # guess what the desk can do.
@@ -69,6 +69,7 @@ JOB_HELP = {
     "pipeline": '{"sequence": "...", "production_ns": 100} full Martini 3 chain on the native python + gmx.exe (no WSL)',
     "comic": '{"action": "auto"|"survey"|"deploy"|"models"|"verify", "only": "core"|"sdxl"} deploy the comic pipelines and provision the local diffusion models on the desk; not a shell, only the two scripts in this repository with whitelisted arguments',
     "files": '{"action": "survey"|"migrate"|"deploy"|"handover_stage"|"handover_enable"|"handover_rollback"|"status"} fixed-path F-drive layout, SHA-256 migration, clone deployment and reversible watcher handover; mutating actions require an exact confirmation string',
+    "krea2": '{"action": "survey"|"weights"|"sample"|"experiments", "spec": {...}} bounded local Krea 2 runs; experiments accepts a validated source/prompt and 1..6 parameter sets',
 }
 
 # Status files the desk publishes; ``caps`` reads them straight from the tree.

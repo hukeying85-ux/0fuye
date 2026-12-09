@@ -424,7 +424,7 @@ def worker_caps(repo, commit):
         caps["source"] = path
         if ARENA_SCAN_MARK in text:
             caps["arena_scan"] = True
-        for kind, function in re.findall(r"'([a-z]+)'\s*\{\s*return\s+Invoke-Job([A-Za-z]+)", text):
+        for kind, function in re.findall(r"'([a-z0-9]+)'\s*\{\s*return\s+Invoke-Job([A-Za-z]+)", text):
             if kind not in caps["kinds"]:
                 caps["kinds"].append(kind)
         if path.endswith(".py"):

@@ -1,0 +1,282 @@
+#!/usr/bin/env python3
+"""Run a bounded batch of local Krea 2 img2img experiments on the desktop.
+
+The worker starts one isolated, loopback-only ComfyUI on port 8197, uploads one
+validated reference image, and runs a small JSON-defined experiment list.  The
+receipt is updated after every image so a partial batch is still auditable.
+"""
+import argparse
+import hashlib
+import json
+import os
+import re
+import shutil
+import socket
+import subprocess
+import sys
+import time
+import urllib.request
+import uuid
+from pathlib import Path
+
+PORT = 8197
+BASE = 'http://127.0.0.1:%d' % PORT
+MODEL_ROOT = Path('F:/cgmd/models/ComfyUI/models')
+REPO = Path('F:/apps/ComfyUI/repo')
+RUNS = Path('F:/cgmd/runs/krea2')
+SOURCE_ROOT = Path('C:/cgmd/0fuye/results/cgmd/douyin')
+MODEL_FILES = {
+    'unet': MODEL_ROOT / 'diffusion_models/krea2_turbo_fp8_scaled.safetensors',
+    'clip': MODEL_ROOT / 'text_encoders/qwen3vl_4b_fp8_scaled.safetensors',
+    'vae': MODEL_ROOT / 'vae/qwen_image_vae.safetensors',
+}
+ALLOWED_SAMPLERS = {'euler', 'res_multistep', 'dpmpp_2m', 'dpmpp_2m_sde', 'heun'}
+ALLOWED_SCHEDULERS = {'simple', 'normal', 'karras', 'exponential', 'sgm_uniform'}
+NAME_RE = re.compile(r'^[A-Za-z0-9_-]{1,48}$')
+
+
+def request(path, data=None, content_type='application/json', timeout=30):
+    req = urllib.request.Request(BASE + path, data=data,
+                                 headers={'Content-Type': content_type},
+                                 method='POST' if data is not None else 'GET')
+    with urllib.request.urlopen(req, timeout=timeout) as resp:
+        return json.loads(resp.read().decode('utf8'))
+
+
+def graph(image_name, params):
+    model_ref = ['1', 0]
+    if params.get('shift') is not None:
+        model_ref = ['12', 0]
+    g = {
+        '1': {'class_type': 'UNETLoader', 'inputs': {'unet_name': 'krea2_turbo_fp8_scaled.safetensors', 'weight_dtype': 'default'}},
+        '2': {'class_type': 'CLIPLoader', 'inputs': {'clip_name': 'qwen3vl_4b_fp8_scaled.safetensors', 'type': 'krea2', 'device': 'default'}},
+        '3': {'class_type': 'VAELoader', 'inputs': {'vae_name': 'qwen_image_vae.safetensors'}},
+        '4': {'class_type': 'LoadImage', 'inputs': {'image': image_name}},
+        '5': {'class_type': 'ImageScale', 'inputs': {'image': ['4', 0], 'upscale_method': 'lanczos', 'width': params['width'], 'height': params['height'], 'crop': 'disabled'}},
+        '6': {'class_type': 'VAEEncode', 'inputs': {'pixels': ['5', 0], 'vae': ['3', 0]}},
+        '7': {'class_type': 'CLIPTextEncode', 'inputs': {'clip': ['2', 0], 'text': params['prompt']}},
+        '8': {'class_type': 'ConditioningZeroOut', 'inputs': {'conditioning': ['7', 0]}},
+        '9': {'class_type': 'KSampler', 'inputs': {
+            'model': model_ref, 'positive': ['7', 0], 'negative': ['8', 0],
+            'latent_image': ['6', 0], 'seed': params['seed'], 'steps': params['steps'],
+            'cfg': params['cfg'], 'sampler_name': params['sampler'],
+            'scheduler': params['scheduler'], 'denoise': params['denoise']}},
+        '10': {'class_type': 'VAEDecode', 'inputs': {'samples': ['9', 0], 'vae': ['3', 0]}},
+        '11': {'class_type': 'SaveImage', 'inputs': {'images': ['10', 0], 'filename_prefix': 'krea2_experiment'}},
+    }
+    if params.get('shift') is not None:
+        g['12'] = {'class_type': 'ModelSamplingAuraFlow', 'inputs': {'model': ['1', 0], 'shift': params['shift']}}
+    return g
+
+
+def _number(value, name, low, high, integer=False):
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        raise ValueError('%s must be numeric' % name)
+    if integer and int(value) != value:
+        raise ValueError('%s must be an integer' % name)
+    value = int(value) if integer else float(value)
+    if not low <= value <= high:
+        raise ValueError('%s must be between %s and %s' % (name, low, high))
+    return value
+
+
+def validate_spec(spec, source_root=SOURCE_ROOT):
+    if not isinstance(spec, dict):
+        raise ValueError('spec must be a JSON object')
+    source = spec.get('source')
+    if not isinstance(source, str) or not source.strip():
+        raise ValueError('spec.source is required')
+    src = Path(source).resolve()
+    root = Path(source_root).resolve()
+    try:
+        src.relative_to(root)
+    except ValueError:
+        raise ValueError('spec.source must stay under the Douyin results root')
+    if src.suffix.lower() not in {'.jpg', '.jpeg', '.png', '.webp'}:
+        raise ValueError('spec.source must be jpg, jpeg, png or webp')
+    prompt = spec.get('prompt')
+    if not isinstance(prompt, str) or not prompt.strip() or len(prompt) > 4000:
+        raise ValueError('spec.prompt must be 1..4000 characters')
+    experiments = spec.get('experiments')
+    if not isinstance(experiments, list) or not 1 <= len(experiments) <= 6:
+        raise ValueError('spec.experiments must contain 1..6 entries')
+    clean = []
+    names = set()
+    for index, item in enumerate(experiments):
+        if not isinstance(item, dict):
+            raise ValueError('experiment %d must be an object' % index)
+        name = item.get('name')
+        if not isinstance(name, str) or not NAME_RE.fullmatch(name) or name in names:
+            raise ValueError('experiment %d has an invalid or duplicate name' % index)
+        names.add(name)
+        params = {
+            'name': name,
+            'width': _number(item.get('width'), 'width', 256, 2048, integer=True),
+            'height': _number(item.get('height'), 'height', 256, 2048, integer=True),
+            'denoise': _number(item.get('denoise'), 'denoise', 0.0001, 1.0),
+            'seed': _number(item.get('seed'), 'seed', 0, 2**64 - 1, integer=True),
+            'steps': _number(item.get('steps'), 'steps', 1, 50, integer=True),
+            'cfg': _number(item.get('cfg'), 'cfg', 0.0, 20.0),
+            'sampler': item.get('sampler'),
+            'scheduler': item.get('scheduler'),
+            'prompt': prompt,
+        }
+        if params['width'] % 16 or params['height'] % 16:
+            raise ValueError('width and height must be multiples of 16')
+        if params['sampler'] not in ALLOWED_SAMPLERS:
+            raise ValueError('unsupported sampler: %s' % params['sampler'])
+        if params['scheduler'] not in ALLOWED_SCHEDULERS:
+            raise ValueError('unsupported scheduler: %s' % params['scheduler'])
+        if item.get('shift') is not None:
+            params['shift'] = _number(item.get('shift'), 'shift', 0.1, 10.0)
+        clean.append(params)
+    return src, prompt, clean
+
+
+def upload(path):
+    boundary = 'cgmd' + uuid.uuid4().hex
+    mime = 'image/png' if path.suffix.lower() == '.png' else 'image/jpeg'
+    body = (('--' + boundary + '\r\nContent-Disposition: form-data; name="image"; filename="%s"\r\nContent-Type: %s\r\n\r\n' % (path.name, mime)).encode('utf-8') +
+            path.read_bytes() +
+            ('\r\n--' + boundary + '\r\nContent-Disposition: form-data; name="overwrite"\r\n\r\ntrue\r\n--' + boundary + '--\r\n').encode('ascii'))
+    return request('/upload/image', body, 'multipart/form-data; boundary=' + boundary, timeout=120)['name']
+
+
+def start_server():
+    RUNS.mkdir(parents=True, exist_ok=True)
+    config = RUNS / 'extra_model_paths.yaml'
+    config.write_text('cgmd_krea2:\n    base_path: F:/cgmd/models/ComfyUI/models\n    diffusion_models: diffusion_models\n    text_encoders: text_encoders\n    vae: vae\n', encoding='utf8')
+    with socket.socket() as sock:
+        sock.settimeout(2)
+        if sock.connect_ex(('127.0.0.1', PORT)) == 0:
+            raise RuntimeError('port 8197 already in use; stop the other service before running')
+    log_handle = open(RUNS / 'server.log', 'ab')
+    flags = (0x00000008 | 0x00000200 | 0x08000000) if sys.platform == 'win32' else 0
+    proc = subprocess.Popen([sys.executable, 'main.py', '--listen', '127.0.0.1', '--port', str(PORT),
+                             '--disable-auto-launch', '--extra-model-paths-config', str(config),
+                             '--output-directory', str(RUNS / 'output')], cwd=str(REPO),
+                            stdin=subprocess.DEVNULL, stdout=log_handle, stderr=subprocess.STDOUT,
+                            creationflags=flags, start_new_session=(sys.platform != 'win32'))
+    end = time.time() + 180
+    while time.time() < end:
+        if proc.poll() is not None:
+            log_handle.close()
+            raise RuntimeError('ComfyUI exited during startup; inspect F:/cgmd/runs/krea2/server.log')
+        try:
+            request('/system_stats', timeout=3)
+            return proc, log_handle
+        except (OSError, ValueError):
+            time.sleep(3)
+    proc.terminate()
+    log_handle.close()
+    raise RuntimeError('ComfyUI did not start within 180 seconds')
+
+
+def write_receipt(path, result):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temp = path.with_suffix(path.suffix + '.tmp')
+    temp.write_text(json.dumps(result, ensure_ascii=False, indent=2) + '\n', encoding='utf8')
+    temp.replace(path)
+
+
+def output_name(params):
+    denoise = str(params['denoise']).replace('.', '_')
+    return ('krea2_%s_seed%d_%dx%d_denoise%s_steps%d_%s.png' %
+            (params['name'], params['seed'], params['width'], params['height'],
+             denoise, params['steps'], params['sampler']))
+
+
+def run(spec_path, outdir, timeout, receipt_path):
+    result = {'schema': 'cgmd.krea2.experiments.v1', 'ok': False, 'experiments': []}
+    proc = None
+    log_handle = None
+    started = time.time()
+    outdir.mkdir(parents=True, exist_ok=True)
+    try:
+        spec = json.loads(Path(spec_path).read_text(encoding='utf8'))
+        src, prompt, experiments = validate_spec(spec)
+        if not src.is_file():
+            raise RuntimeError('source image not found: %s' % src)
+        missing = [str(path) for path in MODEL_FILES.values() if not path.is_file()]
+        if missing:
+            raise RuntimeError('Krea model components are incomplete: ' + ', '.join(missing))
+        result.update(source=str(src), source_sha256=hashlib.sha256(src.read_bytes()).hexdigest(),
+                      prompt=prompt, model='krea2_turbo_fp8_scaled.safetensors',
+                      text_encoder='qwen3vl_4b_fp8_scaled.safetensors', vae='qwen_image_vae.safetensors')
+        write_receipt(receipt_path, result)
+        proc, log_handle = start_server()
+        info = request('/object_info/CLIPLoader')
+        if 'krea2' not in json.dumps(info):
+            raise RuntimeError('ComfyUI does not advertise Krea2 support')
+        image_name = upload(src)
+        for params in experiments:
+            if time.time() - started >= timeout:
+                raise RuntimeError('batch timeout before experiment %s' % params['name'])
+            row = dict(params)
+            row.update(ok=False, started_at=time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()))
+            exp_start = time.time()
+            try:
+                job = request('/prompt', json.dumps({'prompt': graph(image_name, params), 'client_id': uuid.uuid4().hex}).encode('utf8'))
+                prompt_id = job['prompt_id']
+                row['prompt_id'] = prompt_id
+                deadline = min(time.time() + 900, started + timeout)
+                while time.time() < deadline:
+                    history = request('/history/' + prompt_id)
+                    if prompt_id in history:
+                        item = history[prompt_id]
+                        if item.get('status', {}).get('status_str') == 'error':
+                            raise RuntimeError('ComfyUI execution error: ' + json.dumps(item.get('status'), ensure_ascii=False)[:1200])
+                        images = item.get('outputs', {}).get('11', {}).get('images', [])
+                        if images:
+                            generated = RUNS / 'output' / images[0].get('subfolder', '') / images[0]['filename']
+                            target = outdir / output_name(params)
+                            if target.exists():
+                                raise RuntimeError('output already exists: %s' % target)
+                            shutil.copyfile(generated, target)
+                            row.update(ok=True, sample=str(target), bytes=target.stat().st_size,
+                                       sha256=hashlib.sha256(target.read_bytes()).hexdigest())
+                            break
+                    time.sleep(4)
+                else:
+                    raise RuntimeError('generation timed out')
+            except Exception as exc:
+                row['error'] = type(exc).__name__ + ': ' + str(exc)
+            row['seconds'] = round(time.time() - exp_start, 2)
+            result['experiments'].append(row)
+            result['ok'] = all(item.get('ok') for item in result['experiments']) and len(result['experiments']) == len(experiments)
+            result['summary'] = '%d/%d Krea2 experiments generated' % (sum(1 for item in result['experiments'] if item.get('ok')), len(experiments))
+            write_receipt(receipt_path, result)
+        result['ok'] = bool(result['experiments']) and all(item.get('ok') for item in result['experiments'])
+        result['seconds'] = round(time.time() - started, 2)
+        result['summary'] = '%d/%d Krea2 experiments generated' % (sum(1 for item in result['experiments'] if item.get('ok')), len(experiments))
+        write_receipt(receipt_path, result)
+        return result
+    except Exception as exc:
+        result['ok'] = False
+        result['error'] = type(exc).__name__ + ': ' + str(exc)
+        result['summary'] = 'Krea2 experiment batch failed'
+        result['seconds'] = round(time.time() - started, 2)
+        write_receipt(receipt_path, result)
+        return result
+    finally:
+        if proc is not None:
+            proc.terminate()
+        if log_handle:
+            log_handle.close()
+
+
+def main():
+    p = argparse.ArgumentParser()
+    p.add_argument('--spec', required=True)
+    p.add_argument('--outdir', required=True)
+    p.add_argument('--out', required=True)
+    p.add_argument('--timeout', type=int, default=2400)
+    args = p.parse_args()
+    if not 120 <= args.timeout <= 5400:
+        p.error('--timeout must be 120..5400 seconds')
+    result = run(Path(args.spec), Path(args.outdir), args.timeout, Path(args.out))
+    return 0 if result['ok'] else 1
+
+
+if __name__ == '__main__':
+    sys.exit(main())
