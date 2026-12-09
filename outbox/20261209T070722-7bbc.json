@@ -1,0 +1,31 @@
+{
+    "schema":  "cgmd.mailbox.result.v1",
+    "id":  "20261209T070722-7bbc",
+    "kind":  "krea2",
+    "status":  "fail",
+    "summary":  "krea2 experiments -\u003e fail: Krea2 experiment batch failed",
+    "detail":  {
+                   "receipt":  {
+                                   "schema":  "cgmd.krea2.experiments.v1",
+                                   "ok":  false,
+                                   "experiments":  [
+
+                                                   ],
+                                   "error":  "RuntimeError: source image not found: C:\\cgmd\\0fuye\\results\\cgmd\\douyin\\20261208-164315\\鍘熺墖_03_2541x1440.jpg",
+                                   "summary":  "Krea2 experiment batch failed",
+                                   "seconds":  0.0
+                               },
+                   "exit_code":  1,
+                   "seconds":  0.2350695
+               },
+    "logs_tail":  [
+                      "CGMD_EXIT_CODE=1 "
+                  ],
+    "note":  "Krea2 fixed-seed denoise sweep 0.15/0.20/0.25 on horizontal Hu Tao reference",
+    "requested_by":  "user",
+    "peer":  "hukeying85-ux/0fuye#arena/7ed6241a-0fuye",
+    "worker":  "DESKTOP-IEUDGS5",
+    "started_at":  "2026-12-09T15:12:19+08:00",
+    "finished_at":  "2026-12-09T15:12:19+08:00",
+    "seconds":  0.52
+}
