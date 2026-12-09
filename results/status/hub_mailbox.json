@@ -6,12 +6,13 @@
     "state":  "ran",
     "branch_created":  false,
     "init_note":  "",
-    "worktree":  "C:\\cgmd\\0fuye\\skills\\cgmd-hub\\state\\mailbox",
-    "queued":  0,
+    "worktree":  "F:\\cgmd\\0fuye\\skills\\cgmd-hub\\state\\mailbox",
+    "queued":  2,
     "max_jobs":  1,
     "allow_shell":  false,
     "inbox":  [
-
+                  "20261208T065159-6297.json",
+                  "selftest-20261208T145246.json"
               ],
     "attempts":  {
                      "20261029T063704-9a27":  1,
@@ -211,12 +212,97 @@
                       "ran":  0,
                       "note":  "6 branch(es) scanned",
                       "refs":  [
-                                   "hub/mailbox",
                                    "arena/03860148-jevharness",
                                    "arena/80c9d20f-jevharness",
                                    "arena/a68e89ca-jevharness",
                                    "arena/dbb45ab5-jevharness",
-                                   "arena/f5038599-jevharness"
+                                   "arena/f5038599-jevharness",
+                                   "hub/mailbox"
+                               ]
+                  },
+                  {
+                      "peer":  "hukeying85-ux/EAgentX",
+                      "status":  "empty",
+                      "ran":  0,
+                      "note":  "3 branch(es) scanned",
+                      "refs":  [
+                                   "arena/0808b701-eagentx",
+                                   "arena/94e0e2ce-eagentx",
+                                   "arena/d9e40fd0-eagentx"
+                               ]
+                  },
+                  {
+                      "peer":  "hukeying85-ux/leanrea",
+                      "status":  "empty",
+                      "ran":  0,
+                      "note":  "26 branch(es) scanned",
+                      "refs":  [
+                                   "arena/05f05bf8-leanrea",
+                                   "arena/065d5f74-leanrea",
+                                   "arena/06f0f224-leanrea",
+                                   "arena/090752b9-leanrea",
+                                   "arena/0e18f542-leanrea",
+                                   "arena/13373733-leanrea",
+                                   "arena/241ceae6-leanrea",
+                                   "arena/26659d1a-leanrea",
+                                   "arena/2dccf77c-leanrea",
+                                   "arena/3ebcddc4-leanrea",
+                                   "arena/4ecb70f1-leanrea",
+                                   "arena/521d9762-leanrea",
+                                   "arena/63459e2c-leanrea",
+                                   "arena/6467c7b2-leanrea",
+                                   "arena/7779dfa9-leanrea",
+                                   "arena/7d4f5f8e-leanrea",
+                                   "arena/97fb271a-leanrea",
+                                   "arena/a19fa7ea-leanrea",
+                                   "arena/a323fe7e-leanrea",
+                                   "arena/a436c0d4-leanrea",
+                                   "arena/ab98b92a-leanrea",
+                                   "arena/b52f9716-leanrea",
+                                   "arena/b5b0a1ef-leanrea",
+                                   "arena/b6ff0b95-leanrea",
+                                   "arena/de28dcec-leanrea",
+                                   "arena/ed6c462d-leanrea"
+                               ]
+                  },
+                  {
+                      "peer":  "hukeying85-ux/skills",
+                      "status":  "empty",
+                      "ran":  0,
+                      "note":  "2 branch(es) scanned",
+                      "refs":  [
+                                   "arena/8aa53e4c-skills",
+                                   "arena/d0c000c7-skills"
+                               ]
+                  },
+                  {
+                      "peer":  "hukeying85-ux/FDE-the-Guidance-Book-of-Forward-Deployed-Engineer",
+                      "status":  "empty",
+                      "ran":  0,
+                      "note":  "1 branch(es) scanned",
+                      "refs":  [
+                                   "arena/e6ffa903-fde-the-guidance-book-of-forwa"
+                               ]
+                  },
+                  {
+                      "peer":  "hukeying85-ux/AgentArena",
+                      "status":  "empty",
+                      "ran":  0,
+                      "note":  "4 branch(es) scanned",
+                      "refs":  [
+                                   "arena/01a090f5-agentarena",
+                                   "arena/01a09141-agentarena",
+                                   "arena/01a094c1-agentarena",
+                                   "arena/amp-prediction"
+                               ]
+                  },
+                  {
+                      "peer":  "hukeying85-ux/mu",
+                      "status":  "empty",
+                      "ran":  0,
+                      "note":  "1 branch(es) scanned",
+                      "refs":  [
+                                   "arena/ff671749-mu"
                                ]
                   },
                   {
@@ -260,9 +346,9 @@
                   },
                   {
                       "peer":  "hukeying85-ux/leanrea",
-                      "status":  "waiting",
+                      "status":  "unreachable",
                       "ran":  0,
-                      "note":  "arena/7ed6241a-0fuye: branch not published yet",
+                      "note":  "arena/090752b9-leanrea: git.exe : fatal: unable to access \u0027https://github.com/hukeying85-ux/leanrea.git/\u0027: schannel: next InitializeSecurityCon\r\ntext failed: SEC_E_ILLEGAL_MESSAGE (0x8 | arena/7ed6241a-0fuye: branch not published yet",
                       "refs":  [
                                    "arena/7ed6241a-0fuye",
                                    "arena/05f05bf8-leanrea",
