@@ -473,9 +473,13 @@ function Inspect-PollHealth {
     $watch = [Diagnostics.Stopwatch]::StartNew()
     $reportPath = Join-Path (Join-Path (Join-Path $Repo 'results') 'status') 'hub_mailbox.json'
     $age = -1.0
-    try { if (Test-Path -LiteralPath $reportPath) { $age = ((Get-Date) - (Get-Item -LiteralPath $reportPath).LastWriteTime).TotalMinutes } } catch { }
+    try {
+        $ledger = Read-JsonFile -Path $reportPath
+        $stamp = [string](Get-Property $ledger 'generated_at' '')
+        if ($stamp) { $age = ([datetimeoffset]::Now - [datetimeoffset]::Parse($stamp)).TotalMinutes }
+    } catch { }
     if ($age -ge 0 -and $age -lt 75) {
-        Add-Check -Name 'poll-diagnostics' -Status 'ok' -Detail ('worker report file age {0:N1} min' -f $age) -Seconds $watch.Elapsed.TotalSeconds
+        Add-Check -Name 'poll-diagnostics' -Status 'ok' -Detail ('worker report age {0:N1} min' -f $age) -Seconds $watch.Elapsed.TotalSeconds
         return
     }
     $logPath = Join-Path $script:LogDir ('hub-{0}.log' -f (Get-Date -Format 'yyyyMMdd'))
@@ -490,7 +494,7 @@ function Inspect-PollHealth {
             })
         }
     } catch { $tail = @('poll log not readable') }
-    $detail = ('worker report file age {0:N1} min | ' -f $age) + ($tail -join ' | ')
+    $detail = ('worker report age {0:N1} min | ' -f $age) + ($tail -join ' | ')
     Add-Check -Name 'poll-diagnostics' -Status 'warn' -Detail $detail -Seconds $watch.Elapsed.TotalSeconds
 }
 
