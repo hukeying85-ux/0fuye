@@ -1,6 +1,6 @@
 {
     "schema":  "cgmd.mailbox.worker.v1",
-    "generated_at":  "2026-12-09T21:20:48+08:00",
+    "generated_at":  "2026-12-09T21:38:42+08:00",
     "host":  "DESKTOP-IEUDGS5",
     "ref":  "hub/mailbox",
     "state":  "ran",
@@ -177,12 +177,6 @@
                      "20261208T065542-765c":  1
                  },
     "log_tail":  [
-                     "所在位置 C:\\cgmd\\0",
-                     "2026-12-09 18:26:45 [WARN] peer hukeying85-ux/AgentArena unreachable: arena/7ed6241a-0fuye: git.exe : fatal: unable to access \u0027https://github.com/hukeying85-ux/AgentArena.git/\u0027: schannel: failed to receive hands",
-                     "hake, SSL/TLS connection failed",
-                     "所在位置 C",
-                     "2026-12-09 18:27:02 [WARN] mailbox push rejected (attempt 1): git.exe : fatal: unable to access \u0027https://github.com/hukeying85-ux/0fuye.git/\u0027: schannel: failed to receive handshake,",
-                     " SSL/TLS connection failed",
                      "所在位置 C:\\cgmd\\0fuye\\skills\\cgmd-hub\\runner\\Invoke-CgmdMailbox.ps1:145 字符: 19",
                      "+         $output = \u0026 git -C $Directory @GitArgs 2\u003e\u00261 | Out-String",
                      "+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
@@ -236,7 +230,13 @@
                      "2026-12-09 21:13:13 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-09 21:14:52 [INFO] job kind=deskfix",
                      "2026-12-09 21:18:34 [WARN] panel did not come back on 18765: stopped any ArenaDesk.exe | arena-desk-panel started | launch_panel.ps1 run | direct pythonw.exe server.py --port 18765 | nothing listening on 18765 or 8765",
-                     "2026-12-09 21:18:44 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/71b0ac68-0fuye-jobs] job 20261209T121905-1921 (deskfix) -\u003e fail: panel DOWN | boot task trigger 1 | launched False | self-heal broken | branch arena/71b0ac68-0fuye"
+                     "2026-12-09 21:18:44 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/71b0ac68-0fuye-jobs] job 20261209T121905-1921 (deskfix) -\u003e fail: panel DOWN | boot task trigger 1 | launched False | self-heal broken | branch arena/71b0ac68-0fuye",
+                     "2026-12-09 21:21:25 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-09 21:23:12 [INFO] job kind=krea2",
+                     "2026-12-09 21:32:20 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/71b0ac68-0fuye-jobs] job 20261209T121931-14dd (krea2) -\u003e ok: krea2 experiments -\u003e ok: 6/6 Krea2 experiments generated",
+                     "2026-12-09 21:35:29 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-09 21:36:40 [INFO] job kind=krea2",
+                     "2026-12-09 21:36:40 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/000-krea2-tuning-jobs] job 20261209T132656-0e5c (krea2) -\u003e unsupported: krea2: action must be survey, weights, sample, experiments, package or west8_package"
                  ],
     "call_tail":  [
 
@@ -399,13 +399,27 @@
               ],
     "processed":  [
                       {
-                          "id":  "20261209T121905-1921",
-                          "kind":  "deskfix",
-                          "status":  "fail",
-                          "summary":  "panel DOWN | boot task trigger 1 | launched False | self-heal broken | branch arena/71b0ac68-0fuye"
+                          "id":  "20261209T132656-0e5c",
+                          "kind":  "krea2",
+                          "status":  "unsupported",
+                          "summary":  "krea2: action must be survey, weights, sample, experiments, package or west8_package"
                       }
                   ],
     "recent":  [
+                   {
+                       "id":  "20261209T132656-0e5c",
+                       "kind":  "krea2",
+                       "status":  "unsupported",
+                       "summary":  "krea2: action must be survey, weights, sample, experiments, package or west8_package",
+                       "finished_at":  "2026-12-09T21:36:40+08:00"
+                   },
+                   {
+                       "id":  "20261209T121931-14dd",
+                       "kind":  "krea2",
+                       "status":  "ok",
+                       "summary":  "krea2 experiments -\u003e ok: 6/6 Krea2 experiments generated",
+                       "finished_at":  "2026-12-09T21:32:20+08:00"
+                   },
                    {
                        "id":  "20261209T121905-1921",
                        "kind":  "deskfix",
@@ -531,20 +545,6 @@
                        "status":  "error",
                        "summary":  "peer request JSON could not be parsed",
                        "finished_at":  "2026-12-09T17:31:41+08:00"
-                   },
-                   {
-                       "id":  "20261209T092520-7832",
-                       "kind":  "krea2",
-                       "status":  "fail",
-                       "summary":  "krea2 experiments -\u003e fail: Krea2 experiment batch failed",
-                       "finished_at":  "2026-12-09T17:26:38+08:00"
-                   },
-                   {
-                       "id":  "20261209T092115-2887",
-                       "kind":  "unknown",
-                       "status":  "error",
-                       "summary":  "peer request JSON could not be parsed",
-                       "finished_at":  "2026-12-09T17:21:33+08:00"
                    }
                ]
 }
