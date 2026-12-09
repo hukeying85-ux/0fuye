@@ -171,8 +171,44 @@ def test_fetching_a_video_writes_a_verified_mp4_candidate(tmp_path, monkeypatch)
     assert calls == ["https://v.douyinpic.com/tos-cn-i-0813/BBB"]
     assert receipt["files"][0]["probe"]["width"] == 1080
     assert receipt["files"][0]["original_verified"] is False
-    assert "未证实无水印" in receipt["summary"]
+    assert "未证实原始上传" in receipt["summary"]
     assert (outdir / "原片清单.md").is_file()
+
+
+def test_a_watermarked_direct_stream_still_tries_ytdlp(tmp_path, monkeypatch):
+    direct = b"\x00\x00\x00\x18ftypisom" + b"\x00" * 1100
+    better = b"\x00\x00\x00\x18ftypisom" + b"\x00" * 2200
+
+    def fake_direct(url, target_base, timeout):
+        path = target_base + ".mp4"
+        with open(path, "wb") as handle:
+            handle.write(direct)
+        return path, len(direct), fd.hashlib.sha256(direct).hexdigest()
+
+    def fake_ytdlp(url, outdir, note_id, timeout):
+        path = os.path.join(outdir, "原片_%s.mp4" % note_id)
+        with open(path, "wb") as handle:
+            handle.write(better)
+        return path, len(better), fd.hashlib.sha256(better).hexdigest(), []
+
+    monkeypatch.setattr(fd, "http_get", lambda url, timeout, referer="", ua="": VIDEO_HTML.encode("utf-8"))
+    monkeypatch.setattr(fd, "http_final_url", lambda url, timeout:
+                        "https://www.iesdouyin.com/share/video/7702027727570855346/")
+    monkeypatch.setattr(fd, "video_sources", lambda router: [
+        "https://aweme.snssdk.com/aweme/v1/playwm/?video_id=AAA"
+    ])
+    monkeypatch.setattr(fd, "download_video_http", fake_direct)
+    monkeypatch.setattr(fd, "download_video_ytdlp", fake_ytdlp)
+    monkeypatch.setattr(fd, "_ffprobe", lambda path: {})
+    outdir = tmp_path / "out"
+    args = type("A", (), {"url": "https://v.douyin.com/fsubHUc4TYA/", "outdir": str(outdir),
+                          "engine": "http", "timeout": 5, "max": 0})()
+    receipt = fd.run(args)
+
+    assert receipt["ok"] is True
+    assert receipt["files"][0]["variant"] == "yt-dlp"
+    assert receipt["files"][0]["bytes"] == len(better)
+    assert receipt["files"][0]["watermark_suspected"] is True
 
 
 def test_fetching_writes_named_originals_and_a_manifest(tmp_path, monkeypatch):

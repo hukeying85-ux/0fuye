@@ -576,7 +576,7 @@ def _write_video_manifest(path: str, url: str, final_url: str, note_id: str,
             handle.write("- 作者: %s\n" % author)
         if title:
             handle.write("- 标题: %s\n" % title)
-        handle.write("- 张数: 1 个视频候选（未证实无水印/原始上传）\n\n")
+        handle.write("- 张数: 1 个视频候选（可能带水印，未证实原始上传）\n\n")
         handle.write("| # | 文件 | 字节 | SHA-256 | 尺寸 | 时长 |\n")
         handle.write("|---|---|---|---|---|---|\n")
         probe = record.get("probe") or {}
@@ -610,17 +610,22 @@ def fetch_video(url: str, router_json, outdir: str, final_url: str,
         except Exception as exc:
             attempts.append({"engine": "direct", "url": candidate[:180],
                              "error": "%s: %s" % (type(exc).__name__, exc)})
-    if record is None:
+    # A successful playwm response is still a watermarked 720p player.  In that
+    # case keep it as a fallback, but ask yt-dlp (with the desktop's Edge login)
+    # for the best available stream before declaring the fetch complete.
+    if record is None or not record.get("no_water_template"):
         try:
             path, size, digest, yt_attempts = download_video_ytdlp(
                 url, outdir, note_id, max(300, int(timeout * 10)))
             attempts.extend(yt_attempts)
-            record = {
+            yt_record = {
                 "index": 1, "name": os.path.basename(path), "path": path,
                 "bytes": size, "sha256": digest, "source": url,
                 "variant": "yt-dlp", "original_verified": False,
                 "no_water_template": False, "probe": _ffprobe(path),
             }
+            if record is None or size > record.get("bytes", 0):
+                record = yt_record
         except Exception as exc:
             attempts.append({"engine": "yt-dlp", "error": "%s: %s" % (type(exc).__name__, exc)})
     if record is None:
@@ -632,6 +637,7 @@ def fetch_video(url: str, router_json, outdir: str, final_url: str,
             "summary": "0 个视频候选（未证实无水印/原始上传） -> %s" % outdir,
             "seconds": round(time.time() - started, 1),
         }
+    record["watermark_suspected"] = not bool(record.get("no_water_template"))
     manifest = os.path.join(outdir, "原片清单.md")
     _write_video_manifest(manifest, url, final_url, note_id, title, author, record)
     return {
@@ -639,7 +645,7 @@ def fetch_video(url: str, router_json, outdir: str, final_url: str,
         "note_id": note_id, "title": title, "author": author,
         "final_url": final_url, "outdir": outdir, "count": 1,
         "manifest": manifest, "attempts": attempts, "files": [record],
-        "summary": "1 个视频候选（未证实无水印/原始上传） -> %s" % outdir,
+        "summary": "1 个视频候选（可能带水印，未证实原始上传） -> %s" % outdir,
         "seconds": round(time.time() - started, 1),
     }
 
