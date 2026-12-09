@@ -159,3 +159,28 @@ def test_validation_accepts_delivery_upscale_and_rejects_partial_pair(tmp_path):
     spec['experiments'][0].pop('delivery_height')
     with pytest.raises(ValueError, match='both delivery_width and delivery_height'):
         m.validate_spec(spec, source_root=tmp_path)
+
+
+def test_resolve_loras_self_provisions_from_mirrors(tmp_path):
+    root = tmp_path / 'loras'
+    root.mkdir()
+    monkey = m.MODEL_ROOT
+    fetched = []
+
+    def fake_download(name, folder):
+        target = folder / 'kazutake-hazano_k2_v1.safetensors'
+        target.write_bytes(b'x')
+        fetched.append(name)
+        return target
+
+    orig = m._download_lora
+    try:
+        m.MODEL_ROOT = tmp_path
+        m._download_lora = fake_download
+        mapped = m.resolve_loras([{'loras': [
+            {'name': 'kazutake', 'strength_model': 1.0, 'strength_clip': 1.0}]}])
+        assert mapped == {'kazutake': 'kazutake-hazano_k2_v1.safetensors'}
+        assert fetched == ['kazutake']
+    finally:
+        m.MODEL_ROOT = monkey
+        m._download_lora = orig

@@ -361,6 +361,24 @@ LORA_NAME_ALIASES = {
     'anime_in_real': 'in_real_krea2',
 }
 
+# Anonymous HuggingFace mirrors for the tutorial LoRAs (Civitai downloads
+# 401 without a login token); SHA256-verified against the Civitai cards.
+# When a spec references a missing LoRA the experiment run downloads it
+# from here so the batch is self-provisioning.
+LORA_MIRRORS = {
+    'anime_in_real': ('https://huggingface.co/Bakanayatsu/noobai-loras/resolve/main/'
+                      'Krea_2_in_real_krea2_3320272_epoch_20.safetensors',
+                      'Krea_2_in_real_krea2_3320272_epoch_20.safetensors', 228588976),
+    'masterpiece': ('https://huggingface.co/k2loras/krea2-lora-archive/resolve/main/'
+                    '2026-06-28/Krea-2/929497_Aesthetic-Quality-Modifiers---Masterpiece/'
+                    '3077110/krea2-masterpieces-v51.safetensors',
+                    'krea2-masterpieces-v51.safetensors', 214750256),
+    'kazutake': ('https://huggingface.co/k2loras/krea2-lora-archive/resolve/main/'
+                 '2026-07-19/Krea-2/2210902_Style---Kazutake-Hazano--Newbie---Anima---Krea2/'
+                 '3145974/kazutake-hazano_k2_v1.safetensors',
+                 'kazutake-hazano_k2_v1.safetensors', 234702288),
+}
+
 
 def _lora_key(name):
     key = name.lower()
@@ -368,6 +386,41 @@ def _lora_key(name):
         key = key[:-len('.safetensors')]
     key = key.replace('-', '_').replace(' ', '_')
     return LORA_NAME_ALIASES.get(key, key)
+
+
+def _download_lora(name, folder):
+    """Fetch a missing catalog LoRA from its anonymous HuggingFace mirror."""
+    import urllib.request
+    key = _lora_key(name)
+    entry = None
+    for token, value in LORA_MIRRORS.items():
+        if _lora_key(token) == key or key in _lora_key(value[1]) or _lora_key(value[1]).startswith(key):
+            entry = value
+            break
+    if entry is None:
+        return None
+    url, file_name, expected_bytes = entry
+    folder.mkdir(parents=True, exist_ok=True)
+    target = folder / file_name
+    part = folder / (file_name + '.part')
+    request = urllib.request.Request(url, headers={
+        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36'})
+    with urllib.request.urlopen(request, timeout=120) as response, open(part, 'wb') as handle:
+        total = 0
+        while True:
+            chunk = response.read(1024 * 256)
+            if not chunk:
+                break
+            total += len(chunk)
+            if total > expected_bytes * 2 + 1024 ** 2:
+                raise RuntimeError('mirror stream too large for %s' % file_name)
+            handle.write(chunk)
+    if expected_bytes and part.stat().st_size != expected_bytes:
+        part.unlink()
+        raise RuntimeError('mirror size mismatch for %s: %d != %d'
+                           % (file_name, part.stat().st_size, expected_bytes))
+    part.rename(target)
+    return target
 
 
 def resolve_loras(params_list):
@@ -396,8 +449,20 @@ def resolve_loras(params_list):
         hits = [file_name for file_name in available if key in _lora_key(file_name)]
         if len(hits) == 1:
             resolved[name] = hits[0]
-        else:
-            missing.append(name)
+            continue
+        # Self-provision from the anonymous mirror when possible.
+        try:
+            fetched = _download_lora(name, folder)
+        except Exception:
+            fetched = None
+        if fetched and fetched.name not in available:
+            available.append(fetched.name)
+            available.sort()
+            hits = [file_name for file_name in available if key in _lora_key(file_name)]
+            if len(hits) == 1:
+                resolved[name] = hits[0]
+                continue
+        missing.append(name)
     if missing:
         raise RuntimeError('LoRA file(s) missing from %s: %s (available: %s)'
                            % (folder, ', '.join(missing), ', '.join(available) or 'none'))
