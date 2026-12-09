@@ -148,7 +148,7 @@
                        "stage":  "grompp-md",
                        "command":  "gmx grompp -f smoke_md.mdp -c smoke_em.gro -p C:\\Users\\BNI\\cgmd-runs\\smoke-native-20261209-150331\\smoke_box_inline.top -o smoke_md.tpr -maxwarn 2",
                        "returncode":  0,
-                       "seconds":  0.1,
+                       "seconds":  0.12,
                        "stderr_tail":  [
                                            "Data prefix:  F:\\gromacs-2025.1-SM86\\gromacs-2025.1-SM86",
                                            "Working dir:  C:\\Users\\BNI\\cgmd-runs\\smoke-native-20261209-150331",
@@ -196,7 +196,7 @@
                        "stderr_tail":  [
                                            "Writing final coordinates.",
                                            "               Core t (s)   Wall t (s)        (%)",
-                                           "       Time:      360.000       15.000     2400.0",
+                                           "       Time:      456.000       19.000     2400.0",
                                            "                 (ns/day)    (hour/ns)",
                                            "Performance:      576.012        0.042",
                                            "GROMACS reminds you: \"Your Proposal is Accepted\" (Men In Black)"
@@ -224,7 +224,7 @@
                                            "Step 27200  Warning: pressure scaling more than 1%, mu: 1.01057 1.01057 1.01057",
                                            "Writing final coordinates.",
                                            "               Core t (s)   Wall t (s)        (%)",
-                                           "       Time:      360.000       15.000     2400.0",
+                                           "       Time:      456.000       19.000     2400.0",
                                            "                 (ns/day)    (hour/ns)",
                                            "Performance:      576.012        0.042",
                                            "GROMACS reminds you: \"Your Proposal is Accepted\" (Men In Black)"
@@ -332,7 +332,7 @@
                                 }
                },
     "mdrun":  {
-                  "performance_ns_per_day":  576.012,
+                  "performance_ns_per_day":  454.746,
                   "steps_requested":  50000,
                   "dt_ps":  0.002,
                   "simulated_ps":  100,
@@ -388,7 +388,7 @@
                      "--------------------------------------------------------------------------------",
                      "",
                      "               Core t (s)   Wall t (s)        (%)",
-                     "       Time:      360.000       15.000     2400.0",
+                     "       Time:      456.000       19.000     2400.0",
                      "                 (ns/day)    (hour/ns)",
                      "Performance:      576.012        0.042",
                      "Finished mdrun on rank 0 Wed Dec  9 15:03:54 2026",
