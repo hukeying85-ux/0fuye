@@ -1,0 +1,12 @@
+{
+  "schema": "cgmd.krea2.experiments.v1",
+  "ok": false,
+  "experiments": [],
+  "source": "C:\\cgmd\\0fuye\\media\\refs\\douyin\\20261209-103206\\原片_08_5376x3072.jpg",
+  "source_sha256": "2d7c257dc942660e82f7bb13237669df06d62b62f03af853b095adb52e17631a",
+  "prompt": "masterpiece, best quality, very aesthetic, Highly detailed fantasy anime portrait of an elegant young woman with long silver-white hair and bright blue eyes, white lilies and red roses, black ribbons, iridescent butterfly wings, dark teal background, sparkling particles, ornate jewelry, luminous skin, cinematic rim lighting, preserve the reference composition and facial structure, no text, no logo, no signature, no watermark.",
+  "model": "krea2_turbo_fp8_scaled.safetensors",
+  "text_encoder": "qwen3vl_4b_fp8_scaled.safetensors",
+  "vae": "qwen_image_vae.safetensors",
+  "loras": []
+}
