@@ -84,10 +84,31 @@ def validate_spec(spec, source_root=SOURCE_ROOT):
     if not isinstance(spec, dict):
         raise ValueError('spec must be a JSON object')
     source = spec.get('source')
-    if not isinstance(source, str) or not source.strip():
-        raise ValueError('spec.source is required')
-    src = Path(source).resolve()
+    source_dir = spec.get('source_dir')
+    source_index = spec.get('source_index')
     root = Path(source_root).resolve()
+    if source:
+        if not isinstance(source, str):
+            raise ValueError('spec.source must be a string')
+        src = Path(source).resolve()
+    elif source_dir:
+        # Windows PowerShell 5.1 can mangle non-ASCII when a parsed object is
+        # serialized again.  ASCII directory + 1-based index keeps the mailbox
+        # spec portable while the script resolves the real Unicode filename.
+        if not isinstance(source_dir, str) or not isinstance(source_index, int) or isinstance(source_index, bool):
+            raise ValueError('spec.source_dir needs an integer source_index')
+        directory = Path(source_dir).resolve()
+        try:
+            directory.relative_to(root)
+        except ValueError:
+            raise ValueError('spec.source_dir must stay under the Douyin results root')
+        candidates = sorted(path for path in directory.iterdir()
+                            if path.is_file() and path.suffix.lower() in {'.jpg', '.jpeg', '.png', '.webp'})
+        if not 1 <= source_index <= len(candidates):
+            raise ValueError('spec.source_index is outside the available image list')
+        src = candidates[source_index - 1].resolve()
+    else:
+        raise ValueError('spec.source or spec.source_dir is required')
     try:
         src.relative_to(root)
     except ValueError:
