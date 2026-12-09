@@ -1,6 +1,6 @@
 {
     "schema":  "cgmd.mailbox.worker.v1",
-    "generated_at":  "2026-12-09T20:55:32+08:00",
+    "generated_at":  "2026-12-09T20:58:58+08:00",
     "host":  "DESKTOP-IEUDGS5",
     "ref":  "hub/mailbox",
     "state":  "ran",
@@ -177,9 +177,6 @@
                      "20261208T065542-765c":  1
                  },
     "log_tail":  [
-                     "2026-12-09 17:46:36 [INFO] job kind=krea2",
-                     "2026-12-09 17:52:26 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/71b0ac68-0fuye-jobs] job 20261209T094453-584b (krea2) -\u003e ok: krea2 experiments -\u003e ok: 3/3 Krea2 experiments generated",
-                     "2026-12-09 17:55:25 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-09 17:56:28 [INFO] job kind=krea2",
                      "2026-12-09 17:56:28 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/71b0ac68-0fuye-jobs] job 20261209T095459-bab0 (krea2) -\u003e ok: krea2 -\u003e ok: packaged 5 file(s), 7252769 bytes from 20261209-174636",
                      "2026-12-09 17:59:14 [INFO] mailbox: 0 queued, running at most 1",
@@ -236,7 +233,10 @@
                      "2026-12-09 20:47:22 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-09 20:47:49 [INFO] job kind=deskfix",
                      "2026-12-09 20:51:33 [WARN] panel did not come back on 18765: stopped any ArenaDesk.exe | arena-desk-panel started | launch_panel.ps1 run | direct pythonw.exe server.py --port 18765 | nothing listening on 18765 or 8765",
-                     "2026-12-09 20:53:24 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/000-krea2-tuning-jobs] job 20261209T112330-6268 (deskfix) -\u003e fail: panel DOWN | boot task trigger 1 | launched False | self-heal broken | branch arena/7de2a812-0fuye"
+                     "2026-12-09 20:53:24 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/000-krea2-tuning-jobs] job 20261209T112330-6268 (deskfix) -\u003e fail: panel DOWN | boot task trigger 1 | launched False | self-heal broken | branch arena/7de2a812-0fuye",
+                     "2026-12-09 20:56:28 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-09 20:56:55 [INFO] job kind=krea2",
+                     "2026-12-09 20:56:55 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/000-krea2-tuning-jobs] job 20261209T120050-e222 (krea2) -\u003e unsupported: krea2: action must be survey, weights, sample, experiments or package"
                  ],
     "call_tail":  [
 
@@ -399,13 +399,20 @@
               ],
     "processed":  [
                       {
-                          "id":  "20261209T112330-6268",
-                          "kind":  "deskfix",
-                          "status":  "fail",
-                          "summary":  "panel DOWN | boot task trigger 1 | launched False | self-heal broken | branch arena/7de2a812-0fuye"
+                          "id":  "20261209T120050-e222",
+                          "kind":  "krea2",
+                          "status":  "unsupported",
+                          "summary":  "krea2: action must be survey, weights, sample, experiments or package"
                       }
                   ],
     "recent":  [
+                   {
+                       "id":  "20261209T120050-e222",
+                       "kind":  "krea2",
+                       "status":  "unsupported",
+                       "summary":  "krea2: action must be survey, weights, sample, experiments or package",
+                       "finished_at":  "2026-12-09T20:56:55+08:00"
+                   },
                    {
                        "id":  "20261209T112330-6268",
                        "kind":  "deskfix",
@@ -538,13 +545,6 @@
                        "status":  "unsupported",
                        "summary":  "krea2: package_dir has no results receipt.json",
                        "finished_at":  "2026-12-09T16:45:40+08:00"
-                   },
-                   {
-                       "id":  "20261209T081627-b07a",
-                       "kind":  "krea2",
-                       "status":  "unsupported",
-                       "summary":  "krea2: action must be survey, weights, sample, experiments or package",
-                       "finished_at":  "2026-12-09T16:41:02+08:00"
                    }
                ]
 }
