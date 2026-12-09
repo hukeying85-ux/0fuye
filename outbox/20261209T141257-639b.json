@@ -1,0 +1,31 @@
+{
+    "schema":  "cgmd.mailbox.result.v1",
+    "id":  "20261209T141257-639b",
+    "kind":  "krea2",
+    "status":  "ok",
+    "summary":  "krea2 -\u003e ok: packaged 8 file(s), 13676079 bytes from 20261209-215431",
+    "detail":  {
+                   "package_dir":  "20261209-215431",
+                   "files":  [
+                                 "results/cgmd/krea2/20261209-215431/receipt.json",
+                                 "results/cgmd/krea2/20261209-215431/spec.json",
+                                 "media/krea2/20261209-215431/krea2_base_d45_seed77094284_1792x1008_denoise0_45_steps10_res_multistep.png",
+                                 "media/krea2/20261209-215431/krea2_chain2_crop_seed77094284_1152x1392_denoise0_45_steps10_res_multistep_lora2-b29e0d.png",
+                                 "media/krea2/20261209-215431/krea2_chain2_d100_seed77094284_1792x1008_denoise1_0_steps12_res_multistep_lora2-b29e0d.png",
+                                 "media/krea2/20261209-215431/krea2_chain2_d20_seed77094284_1792x1008_denoise0_2_steps8_euler_lora2-b29e0d.png",
+                                 "media/krea2/20261209-215431/krea2_chain2_d45_seed77094284_1792x1008_denoise0_45_steps10_res_multistep_lora2-b29e0d.png",
+                                 "media/krea2/20261209-215431/krea2_chain2_m115_seed77094284_1792x1008_denoise0_45_steps10_res_multistep_lora2-b29e0d.png"
+                             ],
+                   "bytes":  13676079
+               },
+    "logs_tail":  [
+
+                  ],
+    "note":  "bring round1 rev4 images into results (their handler)",
+    "requested_by":  "user",
+    "peer":  "hukeying85-ux/0fuye#arena/7ed6241a-0fuye",
+    "worker":  "DESKTOP-IEUDGS5",
+    "started_at":  "2026-12-09T22:14:25+08:00",
+    "finished_at":  "2026-12-09T22:14:25+08:00",
+    "seconds":  0.18
+}
