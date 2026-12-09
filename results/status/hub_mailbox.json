@@ -1,6 +1,6 @@
 {
     "schema":  "cgmd.mailbox.worker.v1",
-    "generated_at":  "2026-12-09T22:16:25+08:00",
+    "generated_at":  "2026-12-09T22:32:18+08:00",
     "host":  "DESKTOP-IEUDGS5",
     "ref":  "hub/mailbox",
     "state":  "ran",
@@ -177,14 +177,6 @@
                      "20261208T065542-765c":  1
                  },
     "log_tail":  [
-                     "2026-12-09 18:45:38 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-09 18:46:22 [INFO] job kind=krea2",
-                     "2026-12-09 18:46:22 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/000-krea2-tuning-jobs] job 20261209T104518-34d2 (krea2) -\u003e fail: krea2 experiments -\u003e fail: Krea2 experiment batch failed",
-                     "2026-12-09 18:50:30 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-09 18:57:22 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-09 18:58:07 [INFO] job kind=krea2",
-                     "2026-12-09 19:08:04 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/000-krea2-tuning-jobs] job 20261209T105306-1585 (krea2) -\u003e ok: krea2 experiments -\u003e ok: 6/6 Krea2 experiments generated",
-                     "2026-12-09 19:11:26 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-09 19:11:58 [INFO] job kind=krea2",
                      "2026-12-09 20:47:22 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-09 20:47:49 [INFO] job kind=deskfix",
@@ -236,7 +228,15 @@
                      "2026-12-09 22:10:46 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/71b0ac68-0fuye-jobs] job 20261209T134955-5e6e (krea2) -\u003e ok: krea2 experiments -\u003e ok: 1/1 Krea2 experiments generated",
                      "2026-12-09 22:13:16 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-09 22:14:25 [INFO] job kind=krea2",
-                     "2026-12-09 22:14:25 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/000-krea2-tuning-jobs] job 20261209T141257-639b (krea2) -\u003e ok: krea2 -\u003e ok: packaged 8 file(s), 13676079 bytes from 20261209-215431"
+                     "2026-12-09 22:14:25 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/000-krea2-tuning-jobs] job 20261209T141257-639b (krea2) -\u003e ok: krea2 -\u003e ok: packaged 8 file(s), 13676079 bytes from 20261209-215431",
+                     "2026-12-09 22:17:15 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-09 22:17:38 [WARN] peer hukeying85-ux/JevHarness unreachable: hub/mailbox: git.exe : fatal: unable to access \u0027https://github.com/hukeying85-ux/JevHarness.git/\u0027: schannel: next InitializeSecurity",
+                     "Context failed: SEC_E_ILLEGAL_MESSAGE (",
+                     "2026-12-09 22:18:18 [INFO] job kind=krea2",
+                     "2026-12-09 22:22:10 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/71b0ac68-0fuye-jobs] job 20261209T134956-b40d (krea2) -\u003e ok: krea2 experiments -\u003e ok: 1/1 Krea2 experiments generated",
+                     "2026-12-09 22:25:19 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-09 22:26:14 [INFO] job kind=krea2",
+                     "2026-12-09 22:30:09 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/71b0ac68-0fuye-jobs] job 20261209T134958-ed87 (krea2) -\u003e ok: krea2 experiments -\u003e ok: 1/1 Krea2 experiments generated"
                  ],
     "call_tail":  [
 
@@ -399,13 +399,27 @@
               ],
     "processed":  [
                       {
-                          "id":  "20261209T141257-639b",
+                          "id":  "20261209T134958-ed87",
                           "kind":  "krea2",
                           "status":  "ok",
-                          "summary":  "krea2 -\u003e ok: packaged 8 file(s), 13676079 bytes from 20261209-215431"
+                          "summary":  "krea2 experiments -\u003e ok: 1/1 Krea2 experiments generated"
                       }
                   ],
     "recent":  [
+                   {
+                       "id":  "20261209T134958-ed87",
+                       "kind":  "krea2",
+                       "status":  "ok",
+                       "summary":  "krea2 experiments -\u003e ok: 1/1 Krea2 experiments generated",
+                       "finished_at":  "2026-12-09T22:30:09+08:00"
+                   },
+                   {
+                       "id":  "20261209T134956-b40d",
+                       "kind":  "krea2",
+                       "status":  "ok",
+                       "summary":  "krea2 experiments -\u003e ok: 1/1 Krea2 experiments generated",
+                       "finished_at":  "2026-12-09T22:22:10+08:00"
+                   },
                    {
                        "id":  "20261209T141257-639b",
                        "kind":  "krea2",
@@ -531,20 +545,6 @@
                        "status":  "fail",
                        "summary":  "krea2 experiments -\u003e fail: Krea2 experiment batch failed",
                        "finished_at":  "2026-12-09T18:41:16+08:00"
-                   },
-                   {
-                       "id":  "20261209T102449-aecc",
-                       "kind":  "krea2",
-                       "status":  "fail",
-                       "summary":  "krea2 loras -\u003e fail: download: 2/4 ready (downloaded, error, error, downloaded)",
-                       "finished_at":  "2026-12-09T18:35:30+08:00"
-                   },
-                   {
-                       "id":  "20261209T101013-77dc",
-                       "kind":  "krea2",
-                       "status":  "fail",
-                       "summary":  "krea2 experiments -\u003e fail: Krea2 experiment batch failed",
-                       "finished_at":  "2026-12-09T18:18:45+08:00"
                    }
                ]
 }
