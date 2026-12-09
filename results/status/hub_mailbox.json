@@ -1,6 +1,6 @@
 {
     "schema":  "cgmd.mailbox.worker.v1",
-    "generated_at":  "2026-12-10T06:25:18+08:00",
+    "generated_at":  "2026-12-10T06:38:37+08:00",
     "host":  "DESKTOP-IEUDGS5",
     "ref":  "hub/mailbox",
     "state":  "ran",
@@ -177,11 +177,6 @@
                      "20261208T065542-765c":  1
                  },
     "log_tail":  [
-                     "2026-12-10 02:32:18 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-10 02:36:14 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-10 02:40:26 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-10 02:44:14 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-10 02:48:13 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-10 02:52:17 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-10 02:56:14 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-10 03:00:24 [INFO] mailbox: 0 queued, running at most 1",
@@ -236,7 +231,12 @@
                      "2026-12-10 06:18:13 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-10 06:22:19 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-10 06:23:18 [INFO] job kind=comic",
-                     "2026-12-10 06:23:23 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261209T222115-b277 (comic) -\u003e ok: comic auto -\u003e ok: models-survey exit 0; comic-deploy exit 0; models-install exit 0; models-verify exit 0"
+                     "2026-12-10 06:23:23 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261209T222115-b277 (comic) -\u003e ok: comic auto -\u003e ok: models-survey exit 0; comic-deploy exit 0; models-install exit 0; models-verify exit 0",
+                     "2026-12-10 06:26:14 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-10 06:27:13 [INFO] job kind=deskfix",
+                     "2026-12-10 06:30:54 [WARN] panel did not come back on 18765: stopped any ArenaDesk.exe | arena-desk-panel started | launch_panel.ps1 run | direct pythonw.exe server.py --port 18765 | nothing listening on 18765 or 8765",
+                     "2026-12-10 06:32:46 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261209T222357-38ad (deskfix) -\u003e fail: panel DOWN | boot task trigger 1 | launched False | self-heal broken | branch arena/71b0ac68-0fuye",
+                     "2026-12-10 06:35:17 [INFO] mailbox: 0 queued, running at most 1"
                  ],
     "call_tail":  [
 
@@ -268,8 +268,8 @@
                   },
                   {
                       "peer":  "hukeying85-ux/0fuye#arena/7ed6241a-0fuye",
-                      "status":  "ran",
-                      "ran":  1,
+                      "status":  "empty",
+                      "ran":  0,
                       "note":  "31 branch(es) scanned",
                       "refs":  [
                                    "arena/7ed6241a-0fuye",
@@ -398,14 +398,16 @@
                   }
               ],
     "processed":  [
-                      {
-                          "id":  "20261209T222115-b277",
-                          "kind":  "comic",
-                          "status":  "ok",
-                          "summary":  "comic auto -\u003e ok: models-survey exit 0; comic-deploy exit 0; models-install exit 0; models-verify exit 0"
-                      }
+
                   ],
     "recent":  [
+                   {
+                       "id":  "20261209T222357-38ad",
+                       "kind":  "deskfix",
+                       "status":  "fail",
+                       "summary":  "panel DOWN | boot task trigger 1 | launched False | self-heal broken | branch arena/71b0ac68-0fuye",
+                       "finished_at":  "2026-12-10T06:32:46+08:00"
+                   },
                    {
                        "id":  "20261209T222115-b277",
                        "kind":  "comic",
@@ -538,13 +540,6 @@
                        "status":  "ok",
                        "summary":  "krea2 experiments -\u003e ok: 1/1 Krea2 experiments generated",
                        "finished_at":  "2026-12-09T22:30:09+08:00"
-                   },
-                   {
-                       "id":  "20261209T134956-b40d",
-                       "kind":  "krea2",
-                       "status":  "ok",
-                       "summary":  "krea2 experiments -\u003e ok: 1/1 Krea2 experiments generated",
-                       "finished_at":  "2026-12-09T22:22:10+08:00"
                    }
                ]
 }
