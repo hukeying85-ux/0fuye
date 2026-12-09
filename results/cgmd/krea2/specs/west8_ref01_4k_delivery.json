@@ -1,0 +1,22 @@
+{
+  "source_dir": "C:/cgmd/0fuye/media/refs/douyin/20261209-103206",
+  "source_index": 1,
+  "prompt": "masterpiece, best quality, very aesthetic, Highly detailed gothic anime portrait of an elegant young woman with long black hair, red roses and white lilies, iridescent butterfly wings, teal and blue jewels, black lace and ornate ribbons, deep dark background, intricate petals, crisp eyes, luminous skin, cinematic rim lighting, preserve the reference composition and facial structure, no text, no logo, no signature, no watermark.",
+  "experiments": [
+    {
+      "name": "west8_ref01_4k_delivery",
+      "width": 1792,
+      "height": 1008,
+      "denoise": 0.45,
+      "seed": 77094284,
+      "steps": 10,
+      "cfg": 1.0,
+      "sampler": "res_multistep",
+      "scheduler": "simple",
+      "shift": 3.1,
+      "delivery_width": 3840,
+      "delivery_height": 2160,
+      "delivery_method": "lanczos"
+    }
+  ]
+}

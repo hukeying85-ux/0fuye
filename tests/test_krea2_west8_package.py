@@ -38,6 +38,8 @@ def test_collects_eight_final_images_and_separates_native_from_upscale(tmp_path)
         dict(name='west8_ref01_4k_native', width=3840, height=2160),
         dict(name='res10_d45_4k', width=1792, height=1008,
              delivery_width=3840, delivery_height=2160, delivery_method='lanczos'),
+        dict(name='west8_ref01_4k_delivery', width=1792, height=1008,
+             delivery_width=3840, delivery_height=2160, delivery_method='lanczos'),
     ]
     _batch(tmp_path, '20261209-200000', rows)
     receipt = m.collect(tmp_path)
@@ -45,11 +47,12 @@ def test_collects_eight_final_images_and_separates_native_from_upscale(tmp_path)
     assert receipt['final_count'] == 8
     manifest = json.loads((tmp_path / receipt['manifest']).read_text(encoding='utf-8'))
     native = next(row for row in manifest['records'] if row['name'] == 'west8_ref01_4k_native')
-    upscale = next(row for row in manifest['records'] if row['name'] == 'res10_d45_4k')
+    upscale = next(row for row in manifest['records'] if row['name'] == 'west8_ref01_4k_delivery')
     assert native['category'] == 'native_4k_attempt'
     assert native['is_upscaled'] is False
     assert upscale['category'] == 'delivery_4k_upscale'
     assert upscale['is_upscaled'] is True
+    assert any(row['name'] == 'res10_d45_4k' for row in manifest['records'])
     assert (tmp_path / 'media/krea2/west8_delivery/west8_final_contact.jpg').is_file()
     assert (tmp_path / 'media/krea2/west8_delivery/west8_4k_comparison.jpg').is_file()
     readme = (tmp_path / 'results/cgmd/krea2/west8_delivery/README_zh.md').read_text(encoding='utf-8')
