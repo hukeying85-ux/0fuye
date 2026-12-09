@@ -1,6 +1,6 @@
 {
     "schema":  "cgmd.mailbox.worker.v1",
-    "generated_at":  "2026-12-09T09:26:17+08:00",
+    "generated_at":  "2026-12-09T09:31:18+08:00",
     "host":  "DESKTOP-IEUDGS5",
     "ref":  "hub/mailbox",
     "state":  "ran",
@@ -206,7 +206,10 @@
                      "2026-12-09 09:24:30 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261208T093009-eb88 (krea2) -\u003e ok: krea2 weights -\u003e ok",
                      "2026-12-09 09:25:14 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-09 09:26:00 [INFO] job kind=krea2",
-                     "2026-12-09 09:26:13 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261208T093010-213e (krea2) -\u003e ok: krea2 weights -\u003e ok"
+                     "2026-12-09 09:26:13 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261208T093010-213e (krea2) -\u003e ok: krea2 weights -\u003e ok",
+                     "2026-12-09 09:27:14 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-09 09:28:04 [INFO] job kind=krea2",
+                     "2026-12-09 09:31:13 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261208T093012-891b (krea2) -\u003e ok: krea2 sample -\u003e ok"
                  ],
     "call_tail":  [
 
@@ -350,13 +353,20 @@
               ],
     "processed":  [
                       {
-                          "id":  "20261208T093010-213e",
+                          "id":  "20261208T093012-891b",
                           "kind":  "krea2",
                           "status":  "ok",
-                          "summary":  "krea2 weights -\u003e ok"
+                          "summary":  "krea2 sample -\u003e ok"
                       }
                   ],
     "recent":  [
+                   {
+                       "id":  "20261208T093012-891b",
+                       "kind":  "krea2",
+                       "status":  "ok",
+                       "summary":  "krea2 sample -\u003e ok",
+                       "finished_at":  "2026-12-09T09:31:13+08:00"
+                   },
                    {
                        "id":  "20261208T093010-213e",
                        "kind":  "krea2",
@@ -489,13 +499,6 @@
                        "status":  "fail",
                        "summary":  "selfcheck: 14 pass / 4 warn / 0 fail",
                        "finished_at":  "2026-12-08T16:31:42+08:00"
-                   },
-                   {
-                       "id":  "20261208T082853-a3aa",
-                       "kind":  "files",
-                       "status":  "ok",
-                       "summary":  "survey: 23 source file(s), 31302199 bytes; F ready True; target conflicts 0",
-                       "finished_at":  "2026-12-08T16:29:48+08:00"
                    }
                ]
 }
