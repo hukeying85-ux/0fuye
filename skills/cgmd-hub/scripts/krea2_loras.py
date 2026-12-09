@@ -50,8 +50,11 @@ CATALOG = [
         'id': 'kazutake',
         'civitai_model': 2210902,
         'civitai_version': 3145974,
-        'trigger_hint': 'kazutake',
-        'note': 'style kazutake / hazano / newbie / anima, Krea2 edition',
+        'trigger_hint': '4x0style',
+        'note': 'style kazutake / hazano / newbie / anima; trainedWords is "4x0style" per the API',
+        'mirrors': ['https://huggingface.co/k2loras/krea2-lora-archive/resolve/main/'
+                    '2026-07-19/Krea-2/2210902_Style---Kazutake-Hazano--Newbie---Anima---Krea2/'
+                    '3145974/kazutake-hazano_k2_v1.safetensors'],
     },
     {
         'id': 'masterpiece',
