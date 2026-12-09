@@ -1,6 +1,6 @@
 {
     "schema":  "cgmd.mailbox.worker.v1",
-    "generated_at":  "2026-12-09T17:34:05+08:00",
+    "generated_at":  "2026-12-09T18:08:17+08:00",
     "host":  "DESKTOP-IEUDGS5",
     "ref":  "hub/mailbox",
     "state":  "ran",
@@ -177,20 +177,6 @@
                      "20261208T065542-765c":  1
                  },
     "log_tail":  [
-                     "2026-12-09 15:21:49 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261209T070653-bfdb (comic) -\u003e ok: comic auto -\u003e ok: models-survey exit 0; comic-deploy exit 0; models-install exit 0; models-verify exit 0",
-                     "2026-12-09 15:25:25 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-09 15:26:30 [INFO] job kind=krea2",
-                     "2026-12-09 15:32:09 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/71b0ac68-0fuye] job 20261209T072220-cbef (krea2) -\u003e ok: krea2 experiments -\u003e ok: 3/3 Krea2 experiments generated",
-                     "2026-12-09 15:36:29 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-09 15:37:47 [INFO] job kind=deskfix",
-                     "2026-12-09 15:41:27 [WARN] panel did not come back on 18765: stopped any ArenaDesk.exe | arena-desk-panel started | launch_panel.ps1 run | direct pythonw.exe server.py --port 18765 | nothing listening on 18765 or 8765",
-                     "2026-12-09 15:43:17 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261209T071401-71e6 (deskfix) -\u003e fail: panel DOWN | boot task trigger 1 | launched False | self-heal broken | branch arena/71b0ac68-0fuye",
-                     "2026-12-09 15:44:43 [WARN] peer hukeying85-ux/leanrea unreachable: arena/7ed6241a-0fuye: branch not published yet | arena/a323fe7e-leanrea: git.exe : fatal: unable to access \u0027https://github.com/hukeying85-ux/leanrea.git/\u0027: schannel: next InitializeSecurityCon",
-                     "text failed: SEC_E_ILLEGAL_MESSAGE (0x8",
-                     "2026-12-09 15:46:24 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-09 15:47:22 [INFO] job kind=krea2",
-                     "2026-12-09 15:55:14 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/71b0ac68-0fuye] job 20261209T073815-dfda (krea2) -\u003e ok: krea2 experiments -\u003e ok: 5/5 Krea2 experiments generated",
-                     "2026-12-09 15:58:17 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-09 15:59:37 [INFO] job kind=selfcheck",
                      "2026-12-09 16:00:11 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7de2a812-0fuye-jobs] job 20261209T065809-6671 (selfcheck) -\u003e fail: selfcheck: 13 pass / 4 warn / 1 fail",
                      "2026-12-09 16:03:16 [INFO] mailbox: 0 queued, running at most 1",
@@ -236,7 +222,21 @@
                      "2026-12-09 17:26:37 [INFO] job kind=krea2",
                      "2026-12-09 17:26:38 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/71b0ac68-0fuye-jobs] job 20261209T092520-7832 (krea2) -\u003e fail: krea2 experiments -\u003e fail: Krea2 experiment batch failed",
                      "2026-12-09 17:30:26 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-09 17:31:41 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/71b0ac68-0fuye-jobs] job 20261209T093105-3416 (unknown) -\u003e error: peer request JSON could not be parsed"
+                     "2026-12-09 17:31:41 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/71b0ac68-0fuye-jobs] job 20261209T093105-3416 (unknown) -\u003e error: peer request JSON could not be parsed",
+                     "2026-12-09 17:35:26 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-09 17:36:35 [INFO] job kind=deskfix",
+                     "2026-12-09 17:40:18 [WARN] panel did not come back on 18765: stopped any ArenaDesk.exe | arena-desk-panel started | launch_panel.ps1 run | direct pythonw.exe server.py --port 18765 | nothing listening on 18765 or 8765",
+                     "2026-12-09 17:42:08 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/71b0ac68-0fuye-jobs] job 20261209T093457-acac (deskfix) -\u003e fail: panel DOWN | boot task trigger 1 | launched False | self-heal broken | branch arena/71b0ac68-0fuye",
+                     "2026-12-09 17:45:27 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-09 17:46:36 [INFO] job kind=krea2",
+                     "2026-12-09 17:52:26 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/71b0ac68-0fuye-jobs] job 20261209T094453-584b (krea2) -\u003e ok: krea2 experiments -\u003e ok: 3/3 Krea2 experiments generated",
+                     "2026-12-09 17:55:25 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-09 17:56:28 [INFO] job kind=krea2",
+                     "2026-12-09 17:56:28 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/71b0ac68-0fuye-jobs] job 20261209T095459-bab0 (krea2) -\u003e ok: krea2 -\u003e ok: packaged 5 file(s), 7252769 bytes from 20261209-174636",
+                     "2026-12-09 17:59:14 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-09 18:00:35 [INFO] job kind=deskfix",
+                     "2026-12-09 18:04:17 [WARN] panel did not come back on 18765: stopped any ArenaDesk.exe | arena-desk-panel started | launch_panel.ps1 run | direct pythonw.exe server.py --port 18765 | nothing listening on 18765 or 8765",
+                     "2026-12-09 18:06:07 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7de2a812-0fuye-jobs] job 20261209T090620-116d (deskfix) -\u003e fail: panel DOWN | boot task trigger 1 | launched False | self-heal broken | branch arena/7de2a812-0fuye"
                  ],
     "call_tail":  [
 
@@ -398,13 +398,41 @@
               ],
     "processed":  [
                       {
-                          "id":  "20261209T093105-3416",
-                          "kind":  "unknown",
-                          "status":  "error",
-                          "summary":  "peer request JSON could not be parsed"
+                          "id":  "20261209T090620-116d",
+                          "kind":  "deskfix",
+                          "status":  "fail",
+                          "summary":  "panel DOWN | boot task trigger 1 | launched False | self-heal broken | branch arena/7de2a812-0fuye"
                       }
                   ],
     "recent":  [
+                   {
+                       "id":  "20261209T090620-116d",
+                       "kind":  "deskfix",
+                       "status":  "fail",
+                       "summary":  "panel DOWN | boot task trigger 1 | launched False | self-heal broken | branch arena/7de2a812-0fuye",
+                       "finished_at":  "2026-12-09T18:06:07+08:00"
+                   },
+                   {
+                       "id":  "20261209T095459-bab0",
+                       "kind":  "krea2",
+                       "status":  "ok",
+                       "summary":  "krea2 -\u003e ok: packaged 5 file(s), 7252769 bytes from 20261209-174636",
+                       "finished_at":  "2026-12-09T17:56:28+08:00"
+                   },
+                   {
+                       "id":  "20261209T094453-584b",
+                       "kind":  "krea2",
+                       "status":  "ok",
+                       "summary":  "krea2 experiments -\u003e ok: 3/3 Krea2 experiments generated",
+                       "finished_at":  "2026-12-09T17:52:26+08:00"
+                   },
+                   {
+                       "id":  "20261209T093457-acac",
+                       "kind":  "deskfix",
+                       "status":  "fail",
+                       "summary":  "panel DOWN | boot task trigger 1 | launched False | self-heal broken | branch arena/71b0ac68-0fuye",
+                       "finished_at":  "2026-12-09T17:42:08+08:00"
+                   },
                    {
                        "id":  "20261209T093105-3416",
                        "kind":  "unknown",
@@ -516,34 +544,6 @@
                        "status":  "fail",
                        "summary":  "selfcheck: 13 pass / 4 warn / 1 fail",
                        "finished_at":  "2026-12-09T16:00:11+08:00"
-                   },
-                   {
-                       "id":  "20261209T073815-dfda",
-                       "kind":  "krea2",
-                       "status":  "ok",
-                       "summary":  "krea2 experiments -\u003e ok: 5/5 Krea2 experiments generated",
-                       "finished_at":  "2026-12-09T15:55:14+08:00"
-                   },
-                   {
-                       "id":  "20261209T071401-71e6",
-                       "kind":  "deskfix",
-                       "status":  "fail",
-                       "summary":  "panel DOWN | boot task trigger 1 | launched False | self-heal broken | branch arena/71b0ac68-0fuye",
-                       "finished_at":  "2026-12-09T15:43:17+08:00"
-                   },
-                   {
-                       "id":  "20261209T072220-cbef",
-                       "kind":  "krea2",
-                       "status":  "ok",
-                       "summary":  "krea2 experiments -\u003e ok: 3/3 Krea2 experiments generated",
-                       "finished_at":  "2026-12-09T15:32:09+08:00"
-                   },
-                   {
-                       "id":  "20261209T070653-bfdb",
-                       "kind":  "comic",
-                       "status":  "ok",
-                       "summary":  "comic auto -\u003e ok: models-survey exit 0; comic-deploy exit 0; models-install exit 0; models-verify exit 0",
-                       "finished_at":  "2026-12-09T15:21:49+08:00"
                    }
                ]
 }
