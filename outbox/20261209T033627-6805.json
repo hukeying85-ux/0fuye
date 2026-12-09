@@ -1,0 +1,18 @@
+{
+    "schema":  "cgmd.mailbox.result.v1",
+    "id":  "20261209T033627-6805",
+    "kind":  "douyin",
+    "status":  "unsupported",
+    "summary":  "douyin: package_dir has no receipt.json",
+    "detail":  null,
+    "logs_tail":  [
+
+                  ],
+    "note":  "package eight West Trail reference images for workspace",
+    "requested_by":  "user",
+    "peer":  "hukeying85-ux/0fuye#arena/7ed6241a-0fuye",
+    "worker":  "DESKTOP-IEUDGS5",
+    "started_at":  "2026-12-09T11:41:09+08:00",
+    "finished_at":  "2026-12-09T11:41:09+08:00",
+    "seconds":  0.06
+}
