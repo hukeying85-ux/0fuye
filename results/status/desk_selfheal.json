@@ -1,9 +1,9 @@
 {
     "schema":  "cgmd.desk.selfheal.v1",
-    "generated_at":  "2026-12-09T10:28:35+08:00",
+    "generated_at":  "2026-12-09T10:33:34+08:00",
     "host":  "DESKTOP-IEUDGS5",
     "branch":  "arena/4dd6f102-0fuye",
-    "head":  "1f7cce289",
+    "head":  "8c378b17f",
     "trigger":  "scheduled",
     "status":  "broken",
     "repaired":  [
@@ -13,19 +13,19 @@
                    {
                        "name":  "poll-task",
                        "status":  "ok",
-                       "detail":  "Ready, last run 0.6 min ago (result 0)",
-                       "seconds":  2.09
+                       "detail":  "Ready, last run 0.5 min ago (result 0)",
+                       "seconds":  1.96
                    },
                    {
                        "name":  "watchdog-task",
                        "status":  "ok",
                        "detail":  "present, state Ready",
-                       "seconds":  0.81
+                       "seconds":  0.78
                    },
                    {
                        "name":  "poll-lock",
                        "status":  "ok",
-                       "detail":  "holder pid 51028 alive=True, age 0.9 min",
+                       "detail":  "holder pid 55320 alive=True, age 0.9 min",
                        "seconds":  0.05
                    },
                    {
@@ -37,21 +37,21 @@
                    {
                        "name":  "poll-diagnostics",
                        "status":  "ok",
-                       "detail":  "worker report age 1.8 min",
+                       "detail":  "worker report age 2.0 min",
                        "seconds":  0.01
                    },
                    {
                        "name":  "power",
                        "status":  "ok",
-                       "detail":  "checked 40 min ago, AC sleep stays off",
+                       "detail":  "checked 45 min ago, AC sleep stays off",
                        "seconds":  0.01
                    },
                    {
                        "name":  "panel",
                        "status":  "broken",
                        "detail":  "127.0.0.1:18765 still closed | arena-desk-panel started; launch_panel.ps1 run",
-                       "seconds":  92.75
+                       "seconds":  92.59
                    }
                ],
-    "signature":  "{\"schema\":\"cgmd.desk.selfheal.v1\",\"generated_at\":\"2026-12-09T10:28:35+08:00\",\"host\":\"DESKTOP-IEUDGS5\",\"branch\":\"arena/4dd6f102-0fuye\",\"head\":\"1f7cce289\",\"trigger\":\"scheduled\",\"status\":\"broken\",\"repaired\":[],\"checks\":[{\"name\":\"poll-task\",\"status\":\"ok\",\"detail\":\"Ready, last run 0.6 min ago (result 0)\",\"seconds\":2.09},{\"name\":\"watchdog-task\",\"status\":\"ok\",\"detail\":\"present, state Ready\",\"seconds\":0.81},{\"name\":\"poll-lock\",\"status\":\"ok\",\"detail\":\"holder pid 51028 alive=True, age 0.9 min\",\"seconds\":0.05},{\"name\":\"mailbox\",\"status\":\"ok\",\"detail\":\"worker state ran, queued 0\",\"seconds\":0.01},{\"name\":\"poll-diagnostics\",\"status\":\"ok\",\"detail\":\"worker report age 1.8 min\",\"seconds\":0.01},{\"name\":\"power\",\"status\":\"ok\",\"detail\":\"checked 40 min ago, AC sleep stays off\",\"seconds\":0.01},{\"name\":\"panel\",\"status\":\"broken\",\"detail\":\"127.0.0.1:18765 still closed | arena-desk-panel started; launch_panel.ps1 run\",\"seconds\":92.75}]}"
+    "signature":  "{\"schema\":\"cgmd.desk.selfheal.v1\",\"generated_at\":\"2026-12-09T10:33:34+08:00\",\"host\":\"DESKTOP-IEUDGS5\",\"branch\":\"arena/4dd6f102-0fuye\",\"head\":\"8c378b17f\",\"trigger\":\"scheduled\",\"status\":\"broken\",\"repaired\":[],\"checks\":[{\"name\":\"poll-task\",\"status\":\"ok\",\"detail\":\"Ready, last run 0.5 min ago (result 0)\",\"seconds\":1.96},{\"name\":\"watchdog-task\",\"status\":\"ok\",\"detail\":\"present, state Ready\",\"seconds\":0.78},{\"name\":\"poll-lock\",\"status\":\"ok\",\"detail\":\"holder pid 55320 alive=True, age 0.9 min\",\"seconds\":0.05},{\"name\":\"mailbox\",\"status\":\"ok\",\"detail\":\"worker state ran, queued 0\",\"seconds\":0.01},{\"name\":\"poll-diagnostics\",\"status\":\"ok\",\"detail\":\"worker report age 2.0 min\",\"seconds\":0.01},{\"name\":\"power\",\"status\":\"ok\",\"detail\":\"checked 45 min ago, AC sleep stays off\",\"seconds\":0.01},{\"name\":\"panel\",\"status\":\"broken\",\"detail\":\"127.0.0.1:18765 still closed | arena-desk-panel started; launch_panel.ps1 run\",\"seconds\":92.59}]}"
 }
