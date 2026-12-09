@@ -1,0 +1,11 @@
+{
+  "schema": "cgmd.mailbox.request.v1",
+  "id": "20261209T061515-de35d5",
+  "created_at": "2026-12-09T06:15:15+00:00",
+  "from": "user",
+  "host": "e2b.local",
+  "kind": "ping",
+  "args": {},
+  "timeout_s": 300,
+  "note": "Check workstation availability for Krea parameter tuning."
+}
