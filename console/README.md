@@ -1,69 +1,65 @@
-# Arena Console 2.0
+# Arena Console 2.1
 
-**与 `arena-desk/workbench.py` 完全独立的第二个工作台。** 不引用它一行代码、不复用它的 UI、
-不再监听 17865。旧的那个已经停掉，也不注册开自启。
+Arena Console is the three-layer workbench on port **17900**:
+
+- `data.py` — repository snapshots and derived ledgers
+- `bridge.py` — live Git mailbox/desktop bridge, queue inspection, chat archive storage
+- `server.py` — relative-path JSON API and static UI
+- `assets/index.html` — responsive Chinese-language workbench
+
+Start it for the Arena preview or a LAN-bound sandbox:
 
 ```bash
-python3 console/run.py                      # 127.0.0.1:17900
-python3 console/run.py --host 0.0.0.0       # 让手机/预览能打开
-python3 console/tests.py                    # 10 个测试
+python3 console/run.py --host 0.0.0.0 --port 17900
+python3 console/tests.py
+python3 arena-desk/tests/test_workbench.py
 ```
 
-## 和旧工作台的区别
+The browser only calls relative `/api/...` routes. No CDN, external fonts, localhost API URLs, or host/origin allowlist is required.
 
-| | arena-desk/workbench.py | console/ |
+## Workbench areas
+
+- **打通台式机** — `desk.py doctor`, heartbeat/self-heal, latest ping hardware details, Tailscale address, cross-branch queue order, receipt viewer, CPU-safe dispatch.
+- **对话存档** — read/create/append `arena-desk/data/chats/*.json`. Chat saves are local workspace edits; this UI does not commit or push them.
+- **Drive 月计划** — display the saved monthly organization plan and root snapshot. It never moves or creates Drive files.
+- **桌面磁盘** — display the last disk survey and risk-ranked reclaim notes. It never deletes workstation files.
+- Existing skills, conversation/job ledger, repair queue, network diagnostics, size rules, and bundle export remain available.
+
+## Live desktop APIs
+
+| Route | Method | Behavior |
 |---|---|---|
-| 结构 | 单文件 981 行，HTML 字符串内嵌在 Python 里 | 三层：`data.py`（取数）/ `server.py`（JSON API）/ `assets/index.html`（前端） |
-| 导航 | 顶部 9 个 tab，切页重排整块 DOM | **左侧图标栏 + hash 路由 + 命令面板（⌘K）** |
-| 主题 | 浅/深两套 | 单套深色，琥珀色强调 |
-| 技能 | 只读本分支 `arena-desk/skills/` | **扫全部远端分支**，每份取最新，带 commit 溯源 |
-| 导出 | 无 | `/api/bundle` 一次导出全部 SKILL.md 全文 + 提示词台账 |
-| 测试 | 11（含 ps1 纯 ASCII） | 10（数据层 + 真起 HTTP 打接口 + 防目录逃逸） |
-| 端口 | 17865 | 17900 |
+| `/api/desk` | GET | Refreshes Arena/mailbox refs, runs `tools/desk.py doctor --no-fetch`, and adds current worker/self-heal/heartbeat plus the latest ping receipt. `?refresh=1` forces a ref refresh. |
+| `/api/queue` | GET | Shows every remote `arena/*` branch, pending inbox jobs, effective execution order, duplicate job IDs, and which refs were in the worker's latest report. `?refresh=1` forces a refresh. |
+| `/api/receipt?id=<job-id>` | GET | Reads a validated receipt from `hub/mailbox:outbox/<id>.json`. |
+| `/api/dispatch` | POST JSON | Queues one allowlisted job through `tools/desk.py run --no-wait`; never executes shell commands in the web server. |
+| `/api/refresh` | POST JSON | Force-fetches the remote queue refs. |
+| `/api/chats` | GET/POST JSON | List/read archives; create with `action=create`; append with `action=append` and an existing `id`. |
+| `/api/drive` | GET | Saved Drive monthly plan + root snapshot. |
+| `/api/disk` | GET | Saved disk facts + reclaim plan. |
 
-## 七个页面
+While the bridge tab is open, a newly dispatched job is checked against `/api/receipt` immediately and every 30 seconds until its receipt arrives; opening the bridge again resumes the check. The last 12 indexed receipts remain clickable for detail inspection.
 
-总览 / 技能库 / 未收尾 / 对话台账 / 尺寸规矩 / 远程排障 / 推送到硬盘
+## Desktop-local deployment
 
-## API
+After the desktop worker has checked out this branch, `python3 tools/desk.py run sync --json '{"console":true}' --note "start Arena Console" --timeout 120 --no-wait` starts `skills/cgmd-hub/runner/Deploy-Console.ps1`. It launches `console/run.py` on `http://127.0.0.1:17900`, verifies the listener is loopback-only, and refuses to kill an unrelated process already using that port. It creates no scheduled task, registry Run key, firewall rule, or LAN listener. This `console:true` path does not deploy or start the legacy `code/panel` Arena Desk app.
 
-| 路径 | 内容 |
-|---|---|
-| `GET /api/overview` | 会话/工单/回执/技能数、kind 与状态分布、HEAD |
-| `GET /api/skills` | 技能清单（不含全文） |
-| `GET /api/skill?name=x` | 单个技能全文（含 frontmatter） |
-| `GET /api/bundle` | `arena.skills.bundle.v1`：全部技能全文 + 提示词台账 |
-| `GET /api/bundle?name=x` | 单个 SKILL.md 的原始 markdown |
-| `GET /api/open` | 「说过没做完」清单，从台账与未回执工单推导 |
-| `GET /api/receipts` | 711 条回执索引（可按 kind/status 过滤） |
-| `GET /api/last-success` | 每类任务最后一次成功 / 失败 —— 判断「坏了多久」 |
-| `GET /api/repair-plan` | 把坏掉的东西排成修复队列 |
-| `GET /api/grants` | 当前有效的遥控票据（可过期） |
-| `GET /api/procedure?name=remote-fix` | 远程修复模块全文 |
-| `GET /api/sessions` `/api/prompts` | 原始台账 |
+Allowed normal dispatches are `ping`, `selfcheck`, `deskdiag`, and **`files` with `action=survey` only**. The UI/server reject arbitrary kinds and command arguments. GPU-held kinds from `DESKTOP-DOWN-HOLD-GPU.md` are blocked by default; an override requires `override_gpu_hold: true`, the exact confirmation `OVERRIDE GPU HOLD`, a non-empty reason, and the loaded worker advertising that kind. No GPU job is queued unless all of those checks pass.
 
-## 为什么技能要跨分支扫
+Example safe request:
 
-历史会话的技能散在不同分支上，只看当前分支会漏：
+```json
+{"kind":"files","note":"refresh disk survey"}
+```
 
-- `skills/xiaohongshu-pdf/SKILL.md` → 只在 `arena/6d1134b9-0fuye`（2026-11-01）
-- `skills/laptop-link/SKILL.md` → 只在 `arena/4dd6f102-0fuye`（2026-12-06）
-- `skills/cgmd-hub/` → 主分支系列，台式机信封与 GROMACS
+## Queue fairness fix
 
-`data.collect_skills()` 用 `git ls-tree` + `git log -1 --format=%cs` 逐分支取最新一份，
-所以页面上每张卡都带日期和 commit，可以追溯它从哪来。
+`skills/cgmd-hub/runner/Invoke-CgmdMailbox.ps1` now persists per-peer-ref last-scan times and uses least-recently-scanned order, so one low-hex `arena/*` branch cannot consume the single peer-job budget on every poll. The worker status publishes the scheduler and rotation map so the queue page can reflect the loaded worker's order. The live desktop remains on the older worker until that branch loads this update; the UI identifies the currently active scheduler rather than claiming the patch is deployed.
 
-## 回执索引
+## Data safety
 
-`arena-desk/data/receipts-index.json`（296 KB，711 条）由
-`python3 arena-desk/scripts/index_receipts.py` 从 `hub/mailbox` 生成。
-回执正文含 `logs_tail`，单条可到 100 KB，全量入库会把仓库撑爆，所以只索引
-「做成了没有」需要的字段；要看细节用 `git show origin/hub/mailbox:outbox/<id>.json`。
-
-`python3 arena-desk/scripts/last_success.py` 是同一份数据的表格视图。
-
-## 红线
-
-1. 只读仓库里已有的证据文件，不编数字；取不到就显示 `—`。
-2. 不对外发送任何东西；导出只落本地 JSON / markdown。
-3. 不注册开机自启。
+- Mailbox refresh updates `refs/remotes/origin/*` only; it never changes the checked-out branch or worktree.
+- The dispatch API has no shell mode. GPU kinds are blocked by the policy gate unless the caller supplies the explicit override fields.
+- Chat archive writes are atomic, ID/path validated, and capped at 400 messages per archive.
+- Drive and disk pages are evidence snapshots, not remote mutation tools.
+- No automatic startup task is created.

@@ -22,7 +22,7 @@
   /* ---------- rail ---------- */
   #rail{position:fixed;inset:0 auto 0 0;width:var(--rail);background:var(--bg2);
     border-right:1px solid var(--line);display:flex;flex-direction:column;align-items:center;
-    padding:14px 0;gap:6px;z-index:30}
+    padding:14px 0;gap:6px;z-index:30;overflow-y:auto}
   #rail .brand{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;
     background:linear-gradient(145deg,var(--amber),#e0892a);color:#191100;font-weight:800;
     font-size:15px;margin-bottom:10px;letter-spacing:-.5px}
@@ -128,6 +128,18 @@
   .empty{color:var(--faint);text-align:center;padding:30px;border:1px dashed var(--line);
     border-radius:12px}
   .tag{font-size:11px;color:var(--faint);border:1px solid var(--line);border-radius:6px;padding:1px 6px}
+  input,textarea,select{font:inherit;color:var(--ink);background:#0b0f15;border:1px solid var(--line);border-radius:9px;padding:9px 11px;outline:none}
+  input:focus,textarea:focus,select:focus{border-color:#51627f}
+  textarea{width:100%;min-height:100px;resize:vertical;line-height:1.55}
+  select{cursor:pointer} select:disabled{opacity:.45;cursor:not-allowed}
+  .field{display:flex;flex-direction:column;gap:6px;margin:9px 0;color:var(--dim);font-size:12px}
+  .row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+  .row>*{min-width:0}
+  .scroll-x{overflow:auto}
+  .chat-message{padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--bg2);margin:8px 0}
+  .chat-message pre{white-space:pre-wrap;overflow-wrap:anywhere;margin-top:8px}
+  .subtle{color:var(--dim);font-size:12px}
+  .queue-hot{color:var(--amber);font-weight:650}
 </style>
 </head>
 <body>
@@ -144,7 +156,7 @@
   <main id="view"></main>
   <footer>
     <span id="f-branch">—</span><span id="f-head">—</span><span id="f-time">—</span>
-    <span style="margin-left:auto">Arena Console 2.0 · 与 arena-desk 完全独立</span>
+    <span style="margin-left:auto">Arena Console 2.1 · live bridge · 相对路径 API</span>
   </footer>
 </div>
 <div id="veil" onclick="if(event.target.id==='veil')closePalette()">
@@ -155,19 +167,36 @@
 const $ = s => document.querySelector(s);
 const el = (t,c,h) => { const n=document.createElement(t); if(c)n.className=c; if(h!=null)n.innerHTML=h; return n; };
 const esc = s => String(s==null?'':s).replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const API = (p) => fetch(p).then(r=>r.json());
+const API = async (p) => {
+  const r = await fetch(p, {cache:'no-store'});
+  const type = r.headers.get('content-type') || '';
+  const value = type.includes('json') ? await r.json() : await r.text();
+  if(!r.ok){ const err = new Error((value&&value.error)||('HTTP '+r.status)); err.status=r.status; err.payload=value; throw err; }
+  return value;
+};
+const POST = async (p,body) => {
+  const r = await fetch(p, {method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body||{}),cache:'no-store'});
+  const value = await r.json().catch(()=>({error:'invalid server response'}));
+  if(!r.ok){ const err = new Error(value.error||('HTTP '+r.status)); err.status=r.status; err.payload=value; throw err; }
+  return value;
+};
 
 const NAV = [
   {id:'home',   label:'总览',   icon:'M3 12h4l3 8 4-16 3 8h4'},
+  {id:'bridge', label:'打通台式机',icon:'M4 5h16v11H4zM8 20h8M12 16v4M8 9h8M8 12h5'},
+  {id:'chats',  label:'对话存档',icon:'M4 5h16v11H8l-4 4z'},
+  {id:'drive',  label:'Drive 月计划',icon:'M12 3v18M3 8h18M5 5l14 14M19 5 5 19'},
+  {id:'disk',   label:'桌面磁盘',icon:'M4 5h16v14H4zM8 9h8M8 13h5M16 16h.01'},
   {id:'skills', label:'技能库', icon:'M4 5h7a3 3 0 0 1 3 3v11a3 3 0 0 0-3-3H4zM20 5h-3a3 3 0 0 0-3 3v11a3 3 0 0 1 3-3h3z'},
   {id:'open',   label:'修复队列', icon:'M12 8v5M12 16.5v.01M10.3 3.9 2.4 17.4A1.6 1.6 0 0 0 3.8 20h16.4a1.6 1.6 0 0 0 1.4-2.6L13.7 3.9a1.6 1.6 0 0 0-2.8 0z'},
-  {id:'talk',   label:'对话台账',icon:'M4 5h16v11H8l-4 4z'},
+  {id:'talk',   label:'工单台账',icon:'M4 5h16v11H8l-4 4z'},
   {id:'rules',  label:'尺寸规矩',icon:'M4 4h7v16H4zM15 4h5v9h-5z'},
   {id:'net',    label:'远程排障',icon:'M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18'},
-  {id:'ship',   label:'推送到硬盘',icon:'M12 3v12M7 8l5-5 5 5M5 15v4h14v-4'}
+  {id:'ship',   label:'技能导出',icon:'M12 3v12M7 8l5-5 5 5M5 15v4h14v-4'}
 ];
 
-const S = {route:'home', skills:[], overview:null, prompts:[], sessions:[], open:[], filter:''};
+const S = {route:'home', skills:[], overview:null, prompts:[], sessions:[], open:[], filter:'', chatId:null, watchJobId:null, watchJobKind:null};
+let bridgeTimer = null;
 
 function paintRail(){
   const r = $('#rail'); r.innerHTML='';
@@ -181,6 +210,7 @@ function paintRail(){
 }
 
 function go(id){
+  if(bridgeTimer){ clearTimeout(bridgeTimer); bridgeTimer=null; }
   S.route = id;
   if(location.hash.slice(1)!==id) location.hash = id;
   paintRail(); render();
@@ -207,15 +237,20 @@ function render(){
   const nav = NAV.find(n=>n.id===S.route) || NAV[0];
   $('#title').textContent = nav.label;
   $('#sub').textContent = ({
-    home:'一眼看完：多少会话、多少技能、什么没做完',
+    home:'一眼看完：会话、工单、回执与未收尾事项',
+    bridge:'实时桌面状态、跨分支队列、CPU 安全派单与回执',
+    chats:'在当前工作区创建并追加对话存档；不会自动推送',
+    drive:'Drive 根目录月度归档计划（只读快照，不会移动文件）',
+    disk:'台式机磁盘与回收建议（只读盘点，不会删除文件）',
     skills:'从所有分支扫出来的 SKILL.md，可复制 / 下载 / 打包',
     open:'失败数不等于坏掉的东西数：先看聚类，再看修复队列',
     talk:'每个会话派了什么活、回来了什么',
     rules:'壁纸 4K、手机、表情包的尺寸与预览图规矩',
     net:'RustDesk 网络未就绪怎么查，v2 掉线跟什么有关',
-    ship:'把技能推到你自己的硬盘，让别的对话能复刻'
+    ship:'导出技能包，让其他工作区能复刻'
   })[S.route] || '';
-  ({home:viewHome, skills:viewSkills, open:viewOpen, talk:viewTalk,
+  ({home:viewHome, bridge:viewBridge, chats:viewChats, drive:viewDrive, disk:viewDisk,
+    skills:viewSkills, open:viewOpen, talk:viewTalk,
     rules:viewRules, net:viewNet, ship:viewShip}[S.route] || viewHome)(v);
 }
 
@@ -293,6 +328,346 @@ function viewHome(v){
   h.appendChild(el('h3',null,'下一步该看哪里'));
   h.appendChild(el('p',null,'<b>未收尾</b> 页列出所有「说过但没做完」的事；<b>技能库</b> 页把 11 份 SKILL.md 一次收齐，能直接下载。<b>推送到硬盘</b> 页给出把它们落到你自己的盘上的命令。'));
   v.appendChild(h);
+}
+
+async function viewBridge(v){
+  const top = el('div','grid g2');
+  const statusCard = el('div','card');
+  statusCard.appendChild(el('h3',null,'DESKTOP-IEUDGS5 · 实时 doctor'));
+  const statusBody = el('div','subtle','读取 desk.py doctor…');
+  statusCard.appendChild(statusBody);
+  const refreshRow = el('div','copyrow');
+  const refreshBtn = el('button','ghost','立即刷新');
+  refreshRow.appendChild(refreshBtn); statusCard.appendChild(refreshRow);
+  top.appendChild(statusCard);
+
+  const dispatchCard = el('div','card');
+  dispatchCard.appendChild(el('h3',null,'CPU 安全派单'));
+  dispatchCard.appendChild(el('p','subtle','常规仅开放 ping / selfcheck / deskdiag / files survey。GPU 类任务默认阻断；显式覆盖须输入确认短语与理由，且当前 worker 必须支持该 kind。'));
+  const form = el('form');
+  const kindLabel = el('label','field','任务类型');
+  const kind = el('select'); kind.setAttribute('aria-label','任务类型');
+  for(const [value,label] of [['ping','ping · 连通性'],['selfcheck','selfcheck · 全面自检'],['deskdiag','deskdiag · 桌面诊断'],['files','files survey · 只读盘点']]){
+    const opt=el('option'); opt.value=value; opt.textContent=label; kind.appendChild(opt);
+  }
+  for(const value of ['video','comfy','comic','gmx','pipeline']){
+    const opt=el('option'); opt.value=value; opt.textContent=value+' · GPU hold（默认禁用）'; opt.disabled=true; opt.dataset.gpu='1'; kind.appendChild(opt);
+  }
+  kindLabel.appendChild(kind); form.appendChild(kindLabel);
+  const noteLabel=el('label','field','备注（可选）');
+  const note=el('input'); note.maxLength=240; note.placeholder='说明这单要确认什么'; noteLabel.appendChild(note); form.appendChild(noteLabel);
+  const overrideRow=el('label','row subtle');
+  const override=el('input'); override.type='checkbox'; override.style.width='auto';
+  const overrideText=el('span',null,'显式覆盖 DESKTOP-DOWN-HOLD-GPU（仅在你确认后）');
+  overrideRow.append(override,overrideText); form.appendChild(overrideRow);
+  const overrideFields=el('div'); overrideFields.style.display='none';
+  const phraseLabel=el('label','field','必须输入确认短语');
+  const phrase=el('input'); phrase.placeholder='OVERRIDE GPU HOLD'; phrase.autocomplete='off'; phraseLabel.appendChild(phrase);
+  const reasonLabel=el('label','field','覆盖理由');
+  const reason=el('input'); reason.maxLength=240; reason.placeholder='说明为何现在要解除 GPU hold'; reasonLabel.appendChild(reason);
+  overrideFields.append(phraseLabel,reasonLabel); form.appendChild(overrideFields);
+  override.onchange=()=>{
+    overrideFields.style.display=override.checked?'block':'none';
+    kind.querySelectorAll('option[data-gpu="1"]').forEach(o=>o.disabled=!override.checked);
+    if(!override.checked && kind.value==='gmx' || !override.checked && ['video','comfy','comic','pipeline'].includes(kind.value)) kind.value='ping';
+  };
+  const submitRow=el('div','copyrow');
+  const send=el('button','act','排入队列'); send.type='submit';
+  const dispatchResult=el('span','subtle','派单只入队，不会在网页进程里运行桌面任务。');
+  submitRow.append(send,dispatchResult); form.appendChild(submitRow);
+  form.onsubmit=async e=>{
+    e.preventDefault(); send.disabled=true; dispatchResult.textContent='正在通过 desk.py 写入当前会话 job ref…';
+    try{
+      const payload={kind:kind.value,note:note.value};
+      if(['video','comfy','comic','gmx','pipeline'].includes(kind.value)){
+        payload.override_gpu_hold=override.checked; payload.confirmation=phrase.value; payload.override_reason=reason.value;
+      }
+      const result=await POST('/api/dispatch',payload);
+      S.watchJobId=result.id; S.watchJobKind=kind.value;
+      dispatchResult.textContent=`已排队 ${result.id} · ${result.job_ref||'job ref'} · 正在轮询回执`;
+      note.value=''; await refreshBridge(false);
+    }catch(err){dispatchResult.textContent='未派单：'+err.message;}
+    finally{send.disabled=false;}
+  };
+  dispatchCard.appendChild(form); top.appendChild(dispatchCard); v.appendChild(top);
+
+  const queueCard=el('div','card'); queueCard.style.marginTop='14px';
+  queueCard.appendChild(el('h3',null,'跨分支实时队列 · 执行顺序'));
+  const queueBody=el('div','subtle','刷新读取 origin/arena/* 与 hub/mailbox…');
+  queueCard.appendChild(queueBody); v.appendChild(queueCard);
+  const receiptCard=el('div','card'); receiptCard.style.marginTop='14px';
+  receiptCard.appendChild(el('h3',null,'最近回执 · 点开详情'));
+  const receiptBody=el('div','subtle','读取最近回执…'); receiptCard.appendChild(receiptBody); v.appendChild(receiptCard);
+  const receiptDetail=el('div'); receiptDetail.style.marginTop='14px'; v.appendChild(receiptDetail);
+
+  async function refreshBridge(force){
+    if(bridgeTimer){clearTimeout(bridgeTimer);bridgeTimer=null;}
+    if(force){
+      dispatchResult.textContent='刷新远端 refs…';
+      try{await POST('/api/refresh',{});}catch(err){dispatchResult.textContent='远端刷新未成功：'+err.message;}
+    }
+    try{
+      const [desk,queue,receipts]=await Promise.all([API('/api/desk'),API('/api/queue'),API('/api/receipts?limit=12')]);
+      S.desk=desk; S.queue=queue;
+      drawBridgeStatus(statusBody,desk);
+      drawQueue(queueBody,queue);
+      drawReceiptList(receiptBody,receipts,receiptDetail);
+      await pollDispatchedReceipt(!force);
+      if(S.route==='bridge') bridgeTimer=setTimeout(()=>refreshBridge(false),30000);
+    }catch(err){
+      statusBody.innerHTML='<span class="bad">实时状态读取失败：'+esc(err.message)+'</span>';
+      queueBody.innerHTML='<div class="empty">队列读取失败：'+esc(err.message)+'</div>';
+      if(S.route==='bridge') bridgeTimer=setTimeout(()=>refreshBridge(false),30000);
+    }
+  }
+  async function pollDispatchedReceipt(force){
+    const id=S.watchJobId;
+    if(!id)return;
+    try{
+      const result=await API('/api/receipt?id='+encodeURIComponent(id)+'&refresh='+(force?'1':'0'));
+      if(S.watchJobId!==id)return;
+      drawReceiptDetail(receiptDetail,result.receipt||{},id);
+      const receipt=result.receipt||{};
+      dispatchResult.textContent=`回执已到 ${id} · ${receipt.status||'received'} · ${receipt.finished_at||''}`;
+      S.watchJobId=null; S.watchJobKind=null;
+    }catch(err){
+      if(err.status===404){
+        dispatchResult.textContent=`任务 ${id} 仍等待桌面回执；约 30 秒后自动检查。`;
+        receiptDetail.innerHTML=`<div class="card"><h3>等待桌面回执</h3><p class="subtle">${esc(id)} · ${esc(S.watchJobKind||'')} · 尚未在 hub/mailbox 找到 outbox。页面停留在此处时会继续轮询。</p></div>`;
+      }else{
+        dispatchResult.textContent=`回执检查失败：${err.message} · 约 30 秒后重试`;
+      }
+    }
+  }
+  refreshBtn.onclick=()=>{if(bridgeTimer){clearTimeout(bridgeTimer);bridgeTimer=null;} refreshBridge(true);};
+  await refreshBridge(false);
+}
+
+function drawBridgeStatus(host,desk){
+  const beat=desk.heartbeat||{}, heal=desk.selfheal||{}, worker=desk.worker||{};
+  const ping=desk.latest_ping||{}, hw=ping.detail||{};
+  const alive=desk.alive===true;
+  const reportAge=desk.worker_report_age_minutes;
+  const workerFresh=typeof reportAge==='number' && reportAge<75;
+  const badge=alive&&workerFresh?'ok':alive?'warn':'bad';
+  const liveLabel=alive?(workerFresh?'在线 · mailbox report 新鲜':'doctor 有桌面信号 · mailbox report 已过期'):'未确认在线';
+  const gpus=Array.isArray(hw.gpus)?hw.gpus.join(' · '):'';
+  const ips=Array.isArray(hw.lan)?hw.lan:[];
+  const ts=desk.latest_ping&&desk.latest_ping.tailscale_ip || ips.find(x=>String(x).startsWith('100.')) || '—';
+  const ageLabel=n=>typeof n!=='number'?'—':(n>=120?(n/60).toFixed(1)+' 小时前':n+' 分钟前');
+  const ageFromStamp=stamp=>{const parsed=Date.parse(stamp||'');return Number.isFinite(parsed)?ageLabel((Date.now()-parsed)/60000):'时间未知';};
+  const caps=(desk.worker_caps&&desk.worker_caps.kinds)||[];
+  const checks=Array.isArray(heal.checks)?heal.checks:[];
+  host.innerHTML=`<p><span class="pill ${badge}">${esc(liveLabel)}</span>
+    <b>${esc(desk.desk||'—')}</b> · ${esc(desk.desk_branch||'—')}</p>
+    <div class="grid g2">
+      <div><span class="mute">心跳</span><br><b>${esc(desk.heartbeat_at||beat.at||'—')}</b><br><span class="subtle">${esc(ageLabel(desk.heartbeat_age_minutes))}</span></div>
+      <div><span class="mute">worker / self-heal</span><br><b>${esc(worker.state||'—')} / ${esc(heal.status||'—')}</b><br><span class="subtle">worker ${esc(worker.generated_at||'—')} · ${esc(ageLabel(reportAge))}<br>自愈报告 ${esc(heal.generated_at||'—')} · ${esc(ageFromStamp(heal.generated_at))}</span></div>
+      <div><span class="mute">最近硬件回执</span><br><b>${esc(hw.host||ping.worker||'—')}</b><br><span class="subtle">${esc(hw.cpus?hw.cpus+' CPU':'' )} ${esc(hw.version?'· GROMACS '+hw.version:'')}</span></div>
+      <div><span class="mute">GPU / Tailscale</span><br><b>${esc(gpus||'—')}</b><br><span class="subtle">${esc(String(ts))} · ping ${esc(ping.finished_at||'—')}</span></div>
+    </div>
+    <p class="subtle">分支覆盖 ${desk.can_serve_every_branch?'✓ 全部分支':'— 未确认'} · shell ${worker.allow_shell===false?'关闭':'状态未知'} · 当前 worker 调度 <b>${esc(desk.scheduler||'unknown')}</b></p>
+    <p class="subtle">worker kinds：${esc(caps.join(', ')||'—')} · shell 默认关闭；这里只开放白名单任务。</p>
+    ${checks.length?'<details><summary>self-heal 检查项（'+checks.length+'）</summary><ul>'+checks.map(c=>'<li><b>'+esc(c.name||'')+'</b> · '+esc(c.status||'')+' — '+esc(c.detail||'')+'</li>').join('')+'</ul></details>':''}
+    ${desk.refresh&&desk.refresh.ok?'<p class="subtle">refs 已刷新 '+esc(desk.refresh.refreshed_at||'')+'</p>':'<p class="warn">远端刷新失败，显示的是本地缓存 refs：'+esc((desk.refresh&&desk.refresh.error)||'未知')+'</p>'}`;
+}
+
+function drawReceiptList(host,doc,detailHost){
+  const rows=doc.rows||[]; host.innerHTML='';
+  if(!rows.length){host.appendChild(el('div','empty','没有回执索引'));return;}
+  const table=el('table'); table.innerHTML='<thead><tr><th>job id</th><th>kind</th><th>status</th><th>完成时间</th><th></th></tr></thead>';
+  const body=el('tbody');
+  for(const r of rows){
+    const tr=el('tr');
+    const cls=r.status==='ok'?'ok':(['fail','error','timeout'].includes(r.status)?'bad':'warn');
+    tr.innerHTML=`<td class="mono">${esc(r.id)}</td><td>${esc(r.kind||'')}</td><td><span class="pill ${cls}">${esc(r.status||'')}</span></td><td class="mono">${esc(r.finished||r.started||'')}</td>`;
+    const action=el('td'); const button=el('button','ghost','详情');
+    button.onclick=()=>openReceipt(r.id,detailHost); action.appendChild(button); tr.appendChild(action); body.appendChild(tr);
+  }
+  table.appendChild(body); host.appendChild(table);
+}
+
+function drawReceiptDetail(host,r,id){
+  const card=el('div','card');
+  card.appendChild(el('h3',null,'回执详情 · '+esc(r.id||id)));
+  card.appendChild(el('p',null,`<span class="pill ${r.status==='ok'?'ok':'warn'}">${esc(r.status||'')}</span> ${esc(r.kind||'')} · ${esc(r.finished_at||'')} · ${esc(r.seconds??'—')}s`));
+  card.appendChild(el('p','subtle',esc(r.summary||'')));
+  const pre=el('pre'); pre.textContent=JSON.stringify(r.detail||r,null,2); card.appendChild(pre);
+  if(r.logs_tail&&r.logs_tail.length){const logs=el('details');const summary=el('summary',null,'logs_tail · '+r.logs_tail.length+' 行');const log=el('pre');log.textContent=r.logs_tail.join('\\n');logs.append(summary,log);card.appendChild(logs);}
+  host.innerHTML=''; host.appendChild(card);
+}
+
+async function openReceipt(id,host){
+  host.innerHTML='<div class="card"><span class="subtle">读取回执 '+esc(id)+'…</span></div>';
+  try{
+    const result=await API('/api/receipt?id='+encodeURIComponent(id));
+    drawReceiptDetail(host,result.receipt||{},id);
+  }catch(err){host.innerHTML='<div class="card bad">回执读取失败：'+esc(err.message)+'</div>';}
+}
+
+function drawQueue(host,queue){
+  const jobs=queue.jobs||[], branches=queue.branches||[];
+  const scheduler=queue.scheduler||'unknown';
+  const legacy=scheduler==='alphabetical';
+  const reported=queue.order_confidence==='reported';
+  const age=typeof queue.worker_report_age_minutes==='number'?queue.worker_report_age_minutes+' 分钟前':'未知';
+  let html=`<p><span class="pill ${queue.fresh?'ok':'warn'}">${queue.fresh?'远端 refs 已刷新':'本地缓存 refs'}</span>
+    <span class="pill ${reported?'ok':'warn'}">${reported?'worker report 顺序':'预测顺序 · report '+esc(age)}</span>
+    ${branches.length} 个 arena 分支 · <b>${queue.pending_count||0} 个有效未回执</b> · worker <code>${esc(scheduler)}</code></p>
+    <p class="${legacy?'warn':'subtle'}">${legacy?'桌面端加载的 worker 仍是字母序扫描；低字典序分支可占住单个 peer job budget。工作区已加入轮转修复，但尚未部署到台式机。':esc(queue.order_note||'')}</p>`;
+  if(jobs.length){
+    html+='<div class="scroll-x"><table><thead><tr><th>顺序</th><th>branch / job ref</th><th>job id</th><th>kind</th><th>queued at</th><th>等待</th></tr></thead><tbody>';
+    for(const j of jobs){
+      const age=j.age_minutes==null?'—':(j.age_minutes<60?j.age_minutes+' 分':(j.age_minutes/60).toFixed(1)+' 小时');
+      html+=`<tr title="${esc(j.note||'')}"><td class="queue-hot">#${j.execution_order}</td><td class="mono">${esc(j.branch)}</td><td class="mono">${esc(j.id)}</td><td><span class="pill ${['video','comfy','comic','gmx','pipeline'].includes(j.kind)?'bad':'info'}">${esc(j.kind)}</span></td><td class="mono">${esc(j.queued_at||'—')}</td><td>${esc(age)}</td></tr>`;
+    }
+    html+='</tbody></table></div>';
+  }else html+='<div class="empty">当前扫描到的 arena/* 分支没有未回执 job。</div>';
+  html+='<details style="margin-top:10px"><summary>全部分支（含空队列）</summary><div class="scroll-x"><table><thead><tr><th>scan order</th><th>branch</th><th>有效未回执</th><th>重复副本</th><th>inbox 文件</th></tr></thead><tbody>';
+  for(const b of branches) html+=`<tr><td>${b.scan_order||'—'}${b.worker_scanned===false?' · 未包含':b.worker_scanned===null?' · 未知':''}</td><td class="mono">${esc(b.branch)}</td><td>${b.pending_count||0}</td><td>${b.duplicate_count||0}</td><td>${b.inbox_files||0}</td></tr>`;
+  html+='</tbody></table></div></details>';
+  const dup=queue.shadowed_duplicates||[];
+  if(dup.length){
+    html+=`<details style="margin-top:8px"><summary>${dup.length} 个重复 job id（只执行扫描顺序中的第一份）</summary><div class="scroll-x"><table><thead><tr><th>job id</th><th>kind</th><th>shadowed branch</th><th>first branch</th></tr></thead><tbody>`;
+    for(const d of dup) html+=`<tr><td class="mono">${esc(d.id)}</td><td>${esc(d.kind||'')}</td><td class="mono">${esc(d.branch)}</td><td class="mono">${esc(d.duplicate_of)}</td></tr>`;
+    html+='</tbody></table></div></details>';
+  }
+  if((queue.unreported_ref_branches||[]).length) html+=`<p class="warn">最近 worker report 未包含 ${(queue.unreported_ref_branches||[]).length} 个当前分支；report 年龄 ${esc(age)}，不能据此确认这些分支已被桌面端扫描。</p>`;
+  host.innerHTML=html;
+}
+
+async function viewChats(v){
+  const grid=el('div','grid g2');
+  const listCard=el('div','card'); listCard.appendChild(el('h3',null,'对话存档'));
+  listCard.appendChild(el('p','subtle','仅写入 arena-desk/data/chats/*.json；不自动 commit / push。'));
+  const createForm=el('form');
+  const title=el('input'); title.placeholder='新对话标题'; title.maxLength=200;
+  const titleLabel=el('label','field','标题'); titleLabel.appendChild(title);
+  const first=el('textarea'); first.placeholder='记下用户请求或对话开场…';
+  const firstLabel=el('label','field','第一条消息'); firstLabel.appendChild(first);
+  const createBtn=el('button','act','创建存档'); createBtn.type='submit';
+  createForm.append(titleLabel,firstLabel,createBtn); listCard.appendChild(createForm);
+  const list=el('div'); list.style.marginTop='14px'; listCard.appendChild(list); grid.appendChild(listCard);
+
+  const detailCard=el('div','card'); detailCard.appendChild(el('h3',null,'消息'));
+  const detail=el('div','subtle','从左侧选择一段存档，或创建新存档。'); detailCard.appendChild(detail); grid.appendChild(detailCard);
+  v.appendChild(grid);
+
+  async function reloadList(){
+    const result=await API('/api/chats');
+    const chats=result.chats||[]; list.innerHTML='';
+    if(!chats.length){list.appendChild(el('div','empty','还没有对话存档'));return;}
+    for(const chat of chats){
+      const row=el('div','item');
+      row.innerHTML=`<div><b>${esc(chat.title)}</b> <span class="tag">${chat.message_count} 条</span></div>
+        <div class="why">${esc((chat.updated_at||'').replace('T',' ').slice(0,19))} · ${chat.committed?'已随提交入库':'工作区未提交'}</div>
+        <div class="why">${esc(chat.preview||'')}</div>`;
+      const open=el('button','ghost','打开'); open.style.marginTop='6px'; open.onclick=()=>{S.chatId=chat.id; showChat(chat.id);};
+      row.appendChild(open); list.appendChild(row);
+    }
+  }
+  async function showChat(id){
+    detail.innerHTML='';
+    try{
+      const result=await API('/api/chats?id='+encodeURIComponent(id));
+      const chat=result.chat; if(!chat){detail.appendChild(el('div','empty','存档不存在'));return;}
+      detail.appendChild(el('h3',null,esc(chat.title)));
+      detail.appendChild(el('p','subtle',`${esc(chat.id)} · ${esc(chat.updated_at||'')} · ${chat.messages.length} 条消息`));
+      for(const m of (chat.messages||[])){
+        const bubble=el('div','chat-message');
+        bubble.innerHTML=`<b>${esc(m.role||'user')}</b><span class="subtle"> · ${esc(m.at||'')}</span>`;
+        const pre=el('pre'); pre.textContent=m.text||''; bubble.appendChild(pre); detail.appendChild(bubble);
+      }
+      const appendForm=el('form'); appendForm.style.marginTop='14px';
+      const role=el('select'); role.innerHTML='<option value="user">user</option><option value="assistant">assistant</option>';
+      const roleLabel=el('label','field','角色'); roleLabel.appendChild(role);
+      const text=el('textarea'); text.placeholder='追加一条消息…';
+      const textLabel=el('label','field','内容'); textLabel.appendChild(text);
+      const submit=el('button','act','追加消息'); submit.type='submit';
+      const msg=el('span','subtle',''); appendForm.append(roleLabel,textLabel,submit,msg);
+      appendForm.onsubmit=async e=>{
+        e.preventDefault(); submit.disabled=true; msg.textContent='保存中…';
+        try{await POST('/api/chats',{action:'append',id:chat.id,message:{role:role.value,text:text.value}}); text.value=''; await reloadList(); await showChat(chat.id);}
+        catch(err){msg.textContent='保存失败：'+err.message;}
+        finally{submit.disabled=false;}
+      };
+      detail.appendChild(appendForm);
+    }catch(err){detail.appendChild(el('div','empty','读取失败：'+esc(err.message)));}
+  }
+  createForm.onsubmit=async e=>{
+    e.preventDefault(); createBtn.disabled=true;
+    try{
+      const result=await POST('/api/chats',{action:'create',title:title.value,messages:[{role:'user',text:first.value}]});
+      S.chatId=result.chat.id; title.value=''; first.value=''; await reloadList(); await showChat(S.chatId);
+    }catch(err){alert('创建存档失败：'+err.message);}
+    finally{createBtn.disabled=false;}
+  };
+  await reloadList();
+  if(S.chatId) await showChat(S.chatId);
+}
+
+async function viewDrive(v){
+  const doc=await API('/api/drive'); const plan=doc.plan||{}; const root=doc.root||{};
+  const c=el('div','card');
+  c.appendChild(el('h3',null,'Google Drive · 月度归档方案（只读）'));
+  c.appendChild(el('p','subtle',`方案生成 ${plan.generated_at||'—'} · ${((plan.counts||{}).items)||0} 项 · 月份 ${(plan.months||[]).join(' / ')||'—'}`));
+  c.appendChild(el('p','warn','此处展示已保存的计划快照，不会连接 Drive、创建文件夹或移动任何文件。'));
+  const targets=plan.targets||[];
+  if(!targets.length)c.appendChild(el('div','empty','没有 targets 数据'));
+  for(const target of targets){
+    const block=el('div','item');
+    block.innerHTML=`<div class="q"><b>${esc(target.path||'未分类')}</b> <span class="tag">${target.count||0} 项</span></div>`;
+    const items=target.items||[];
+    if(items.length){
+      const ul=el('ul'); ul.style.cssText='margin:7px 0 0 18px;padding:0;color:var(--dim);font-size:12px';
+      for(const item of items){const li=el('li');li.textContent=(item.name||item.id||'')+' · '+(item.type||'');ul.appendChild(li);}
+      block.appendChild(ul);
+    }
+    c.appendChild(block);
+  }
+  v.appendChild(c);
+  const source=el('div','card'); source.style.marginTop='14px';
+  source.appendChild(el('h3',null,'Drive 根目录快照'));
+  source.appendChild(el('p','subtle',`来源时间 ${root.generated_at||root.source||'—'} · ${(root.items||[]).length} 项`));
+  if(root.items&&root.items.length){
+    const table=el('table'); table.innerHTML='<thead><tr><th>名称</th><th>类型</th><th>目标</th></tr></thead>';
+    const body=el('tbody');
+    for(const item of root.items){const tr=el('tr');tr.innerHTML=`<td>${esc(item.name||'')}</td><td>${esc(item.type||'')}</td><td class="mono">${esc(item.target||item.path||'—')}</td>`;body.appendChild(tr);}
+    table.appendChild(body);source.appendChild(table);
+  }else source.appendChild(el('div','empty','当前根目录快照没有条目'));
+  v.appendChild(source);
+}
+
+async function viewDisk(v){
+  const doc=await API('/api/disk'); const facts=doc.facts||{}; const reclaim=doc.reclaim||{};
+  const c=el('div','card');
+  c.appendChild(el('h3',null,'台式机磁盘 · 最近一次已保存盘点'));
+  c.appendChild(el('p','warn',doc.note||'只读快照；没有删除动作。'));
+  c.appendChild(el('p','subtle',`盘点时间 ${facts.generated_at||'—'} · 来源 job ${facts.source_job||'—'} · verified ${facts.verified?'yes':'no'}`));
+  const drives=facts.drives||{}; const grid=el('div','grid g2');
+  for(const [name,d] of Object.entries(drives)){
+    const card=el('div','card');
+    const pct=d.total_bytes?Math.max(0,Math.min(100,(d.free_bytes/d.total_bytes)*100)):0;
+    card.innerHTML=`<h3>${esc(name)}: · ${esc(d.label||d.root||'')}</h3>
+      <div class="row"><b style="font-size:22px;color:var(--teal)">${esc(d.free_gb??'—')} GB</b><span class="subtle">可用 / ${esc(d.total_gb??'—')} GB · ${esc(d.format||'')}</span></div>
+      <div class="bar" style="margin-top:10px"><i style="width:${pct}%;background:var(--teal)"></i></div>`;
+    grid.appendChild(card);
+  }
+  c.appendChild(grid); v.appendChild(c);
+  const r=el('div','card'); r.style.marginTop='14px';
+  r.appendChild(el('h3',null,'回收 / 归档建议（逐项带风险，不自动执行）'));
+  const items=reclaim.items||[];
+  if(!items.length)r.appendChild(el('div','empty','没有已记录的建议'));
+  for(const item of items){
+    const block=el('div','item');
+    const level=String(item.level||'unknown').toLowerCase();
+    const cls=level==='safe'?'ok':level==='archive'?'warn':'bad';
+    block.innerHTML=`<div class="q"><b>${esc(item.path||'')}</b> <span class="pill ${cls}">${esc(level)}</span> <span class="tag">${esc(item.size||'')}</span></div>
+      <div class="why">${esc(item.why||'')}</div><div class="why">重建代价：${esc(item.rebuild||'—')}</div>`;
+    r.appendChild(block);
+  }
+  const toBridge=el('button','ghost','去台式机派只读 files survey'); toBridge.onclick=()=>{go('bridge');};
+  r.appendChild(el('div','copyrow')).appendChild(toBridge); v.appendChild(r);
 }
 
 function viewSkills(v){
@@ -539,8 +914,8 @@ function viewShip(v){
   const c2 = el('div','card'); c2.style.marginTop='14px';
   c2.appendChild(el('h3',null,'A. 落到硬盘（一次，之后新对话直接读）'));
   c2.appendChild(el('pre',null,[
-    '# 1) 在工作区导出（已经能点上面的「打包全部 JSON」拿到同一份）',
-    'curl -s "http://127.0.0.1:17900/api/bundle?format=json" -o skills-bundle.json',
+    '# 1) 在当前工作台点「打包全部 JSON」导出完整技能包',
+    '#    API 都是相对路径 /api/...，可从 Arena 预览或本机访问',
     '',
     '# 2) 在台式机上写进固定位置，别的会话只要读这个目录',
     'New-Item -ItemType Directory -Force F:\\arena\\skills | Out-Null',
@@ -585,7 +960,7 @@ function commands(){
   const acts = [
     {label:'下载全部技能 JSON', kind:'动作', run:dl},
     {label:'复制 index.md 全文', kind:'动作', run:async()=>{
-      const r = await API('/api/bundle?name=index'); navigator.clipboard.writeText(r.body||''); }},
+      const r = await API('/api/bundle?name=index'); navigator.clipboard.writeText(typeof r==='string'?r:(r.body||'')); }},
     {label:'看未收尾清单', kind:'动作', run:()=>go('open')}
   ];
   return [...acts, ...base, ...sk];

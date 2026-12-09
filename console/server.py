@@ -3,7 +3,7 @@ from __future__ import annotations
 import argparse, json, mimetypes, os, socket, sys, threading, urllib.parse
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
-from . import data
+from . import bridge, data
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ASSETS = os.path.join(HERE, "assets")
@@ -46,7 +46,7 @@ def _text(handler, obj, ctype="text/plain; charset=utf-8", code=200):
 
 
 class Handler(BaseHTTPRequestHandler):
-    server_version = "ArenaConsole/2.0"
+    server_version = "ArenaConsole/2.1"
 
     def log_message(self, fmt, *args):  # 安静一点
         sys.stderr.write("console %s - %s\n" % (self.address_string(), fmt % args))
@@ -88,6 +88,13 @@ class Handler(BaseHTTPRequestHandler):
                     "prompts": data.prompts().get("items", []),
                     "skills": skills,
                 })
+            if name == "index":
+                lines = ["# Arena skills index", "", "Generated from the latest SKILL.md on each remote branch.", ""]
+                for skill in skills:
+                    lines.append("- **%s** — %s (`%s`, %s, %s)" % (
+                        skill["title"], skill.get("description") or skill.get("heading") or "",
+                        skill["branch"], skill["date"], skill["commit"]))
+                return _text(self, "\n".join(lines) + "\n", "text/markdown; charset=utf-8")
             for s in skills:
                 if s["name"] == name:
                     return _text(self, s["body"], "text/markdown; charset=utf-8")
@@ -117,6 +124,38 @@ class Handler(BaseHTTPRequestHandler):
         if path == "/api/grants":
             g = data.grants()
             return _json(self, {"grants": g.get("grants", []), "comment": g.get("_comment", "")})
+        if path == "/api/desk":
+            force = (query.get("refresh") or [""])[0] == "1"
+            return _json(self, bridge.live_desk(force=force))
+        if path == "/api/queue":
+            force = (query.get("refresh") or [""])[0] == "1"
+            return _json(self, bridge.queue_snapshot(force=force))
+        if path == "/api/receipt":
+            job_id = (query.get("id") or [""])[0]
+            if not job_id:
+                return _json(self, {"error": "id is required"}, 400)
+            try:
+                receipt = bridge.receipt_detail(job_id, force=(query.get("refresh") or ["1"])[0] != "0")
+            except ValueError as exc:
+                return _json(self, {"error": str(exc)}, 400)
+            if receipt is None:
+                return _json(self, {"error": "receipt not found", "id": job_id}, 404)
+            return _json(self, {"receipt": receipt})
+        if path == "/api/chats":
+            chat_id = (query.get("id") or [""])[0]
+            if chat_id:
+                try:
+                    chat = bridge.get_chat(chat_id)
+                except ValueError as exc:
+                    return _json(self, {"error": str(exc)}, 400)
+                if chat is None:
+                    return _json(self, {"error": "chat not found", "id": chat_id}, 404)
+                return _json(self, {"chat": chat})
+            return _json(self, {"chats": bridge.list_chats()})
+        if path == "/api/drive":
+            return _json(self, bridge.drive_snapshot())
+        if path == "/api/disk":
+            return _json(self, bridge.disk_snapshot())
         if path == "/api/procedure":
             # 远程修复模块的原文，供工作台展示与复制
             name = (query.get("name") or ["remote-fix"])[0]
@@ -136,10 +175,52 @@ class Handler(BaseHTTPRequestHandler):
             return _file(self, os.path.join(ASSETS, "index.html"))
         if path.startswith("/assets/"):
             safe = os.path.normpath(path.lstrip("/")).replace("\\", "/")
-            target = os.path.join(HERE, safe)
-            if not target.startswith(ASSETS):
+            target = os.path.abspath(os.path.join(HERE, safe))
+            try:
+                inside_assets = os.path.commonpath([ASSETS, target]) == ASSETS
+            except ValueError:
+                inside_assets = False
+            if not inside_assets:
                 return _json(self, {"error": "bad path"}, 400)
             return _file(self, target)
+        return _json(self, {"error": "not found", "path": path}, 404)
+
+    def do_POST(self):
+        parsed = urllib.parse.urlparse(self.path)
+        path = parsed.path
+        try:
+            length = int(self.headers.get("Content-Length") or "0")
+        except ValueError:
+            return _json(self, {"error": "invalid Content-Length"}, 400)
+        if length < 0 or length > 512 * 1024:
+            return _json(self, {"error": "request body must be at most 512 KiB"}, 413)
+        raw = self.rfile.read(length) if length else b"{}"
+        try:
+            body = json.loads(raw.decode("utf-8"))
+        except (UnicodeDecodeError, ValueError):
+            return _json(self, {"error": "body must be valid UTF-8 JSON"}, 400)
+        if not isinstance(body, dict):
+            return _json(self, {"error": "body must be a JSON object"}, 400)
+
+        if path == "/api/dispatch":
+            try:
+                return _json(self, bridge.dispatch_job(body), 202)
+            except bridge.DispatchError as exc:
+                return _json(self, {"error": str(exc), **exc.payload}, exc.status)
+        if path == "/api/chats":
+            try:
+                chat = bridge.save_chat(body)
+                return _json(self, {"ok": True, "chat": chat}, 201)
+            except FileNotFoundError as exc:
+                return _json(self, {"error": str(exc)}, 404)
+            except ValueError as exc:
+                return _json(self, {"error": str(exc)}, 400)
+            except OSError as exc:
+                return _json(self, {"error": "could not save chat", "detail": str(exc)[:300]}, 500)
+        if path == "/api/refresh":
+            result = bridge.refresh_remote(force=True)
+            return _json(self, {"ok": bool(result.get("ok")), "refresh": result},
+                          200 if result.get("ok") else 502)
         return _json(self, {"error": "not found", "path": path}, 404)
 
 
@@ -159,10 +240,10 @@ def lan_ip():
         return "127.0.0.1"
 
 
-def serve(host="127.0.0.1", port=17900):
+def serve(host="0.0.0.0", port=17900):
     httpd = Server((host, port), Handler)
     ip = lan_ip()
-    print("Arena Console 2.0 -> http://%s:%d   (LAN: http://%s:%d)" % (host, port, ip, port), flush=True)
+    print("Arena Console 2.1 -> http://%s:%d   (LAN: http://%s:%d)" % (host, port, ip, port), flush=True)
     try:
         httpd.serve_forever()
     except KeyboardInterrupt:
@@ -172,8 +253,8 @@ def serve(host="127.0.0.1", port=17900):
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(description="Arena Console 2.0")
-    ap.add_argument("--host", default="127.0.0.1")
+    ap = argparse.ArgumentParser(description="Arena Console 2.1")
+    ap.add_argument("--host", default="0.0.0.0")
     ap.add_argument("--port", type=int, default=17900)
     a = ap.parse_args(argv)
     serve(a.host, a.port)

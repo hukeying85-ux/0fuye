@@ -69,6 +69,7 @@ $script:Stopped = $false
 $script:PeerJobs = @()
 $script:PeerAnswers = @()
 $script:PeerInfo = @()
+$script:PeerRefRotation = [ordered]@{}
 
 foreach ($dir in @($script:StateDir, $script:LogDir)) {
     if (-not (Test-Path -LiteralPath $dir)) {
@@ -494,6 +495,19 @@ function Invoke-PeerCycle {
     if ($null -ne $rotation) {
         foreach ($prop in $rotation.PSObject.Properties) { $seenAt[$prop.Name] = [string]$prop.Value }
     }
+    # A single busy arena/* ref used to win every cycle simply because its
+    # name sorted first (for example 7a7d9004 before ddd00a95).  Keep a separate
+    # last-scanned stamp per peer ref and start at the least-recently-scanned
+    # ref each poll.  This is persisted locally on the desk, not in the caller's
+    # branch, and is safe across restart.  One slow job can still occupy a poll,
+    # but it cannot make the same branch win again on the next poll.
+    $refRotationPath = Join-Path $script:StateDir 'peer-ref-rotation.json'
+    $refRotation = Read-JsonFile -Path $refRotationPath
+    $refSeenAt = @{}
+    if ($null -ne $refRotation) {
+        foreach ($prop in $refRotation.PSObject.Properties) { $refSeenAt[$prop.Name] = [string]$prop.Value }
+    }
+    $script:PeerRefRotation = $refSeenAt
     $stableIndex = @{}
     for ($i = 0; $i -lt $peers.Count; $i++) { $stableIndex[[string]$peers[$i].Label] = ($i + 1) }
     $ordered = @($peers | Sort-Object -Property @{ Expression = {
@@ -504,12 +518,15 @@ function Invoke-PeerCycle {
     $budgetSeconds = [int](Get-Property $script:Config 'peer_cycle_seconds' 120)
     $clock = [Diagnostics.Stopwatch]::StartNew()
     $index = 0
+    $totalRan = 0
     foreach ($peer in $ordered) {
         $index++
         $label = [string]$peer.Label
         $entry = [ordered]@{ peer = $label; status = 'skipped'; ran = 0; note = ''; refs = @() }
-        $remaining = $Budget - $entry.ran
+        $remaining = $Budget - $totalRan
         if ($remaining -le 0) {
+            $entry.status = 'deferred'
+            $entry.note = 'peer job budget spent; this repo is first in line next poll'
             $script:PeerInfo += $entry
             continue
         }
@@ -521,7 +538,19 @@ function Invoke-PeerCycle {
         }
         $seenAt[$label] = (Get-Date).ToUniversalTime().ToString('o')
         $refs = @(Get-PeerRefs -Peer $peer)
-        $entry['refs'] = @($refs)
+        # Rotate the refs *inside* each peer as well as rotating peer repos.
+        # The previous code sorted arena/* alphabetically and stopped after one
+        # answer, so a noisy low-hex branch could starve every later session.
+        $rankedRefs = @($refs | ForEach-Object {
+            $refName = [string]$_
+            $refKey = $label + '|' + $refName
+            $stamp = ''
+            if ($refSeenAt.ContainsKey($refKey)) { $stamp = [string]$refSeenAt[$refKey] }
+            [pscustomobject]@{ Ref = $refName; SeenAt = $stamp }
+        } | Sort-Object -Property @{ Expression = { $_.SeenAt } }, @{ Expression = { $_.Ref } })
+        $orderedRefs = @($rankedRefs | ForEach-Object { $_.Ref })
+        $entry['refs'] = @($orderedRefs)
+        $entry['ref_scheduler'] = 'least-recently-scanned'
         # Stable per peer: rotation must not move a peer onto another tracking
         # ref, or every cycle would refetch what the last one already had.
         $slot = [int]$stableIndex[$label]
@@ -540,11 +569,14 @@ function Invoke-PeerCycle {
         $statuses = @()
         $notes = @()
         try {
-            foreach ($ref in $refs) {
-                if ($entry.ran -ge $Budget) { break }
+            foreach ($ref in $orderedRefs) {
+                if ($totalRan -ge $Budget) { break }
+                $refKey = $label + '|' + [string]$ref
+                $refSeenAt[$refKey] = (Get-Date).ToUniversalTime().ToString('o')
                 $outcome = Receive-PeerRefJobs -RefPath ($tracking + '/' + $ref) -PeerRef $ref -Label $label `
-                    -Budget ($Budget - $entry.ran) -Ledger $Ledger -OutboxDir $outboxDir
+                    -Budget ($Budget - $totalRan) -Ledger $Ledger -OutboxDir $outboxDir
                 $entry.ran = $entry.ran + [int]$outcome.ran
+                $totalRan = $totalRan + [int]$outcome.ran
                 $statuses += [string]$outcome.status
                 if ($outcome.note) {
                     $note = [string]$outcome.note
@@ -579,6 +611,12 @@ function Invoke-PeerCycle {
         $dict = [ordered]@{}
         foreach ($key in $seenAt.Keys) { $dict[$key] = $seenAt[$key] }
         Write-JsonFile -Path $rotationPath -Data $dict
+    } catch { }
+    try {
+        $refDict = [ordered]@{}
+        foreach ($key in $refSeenAt.Keys) { $refDict[$key] = $refSeenAt[$key] }
+        Write-JsonFile -Path $refRotationPath -Data $refDict
+        $script:PeerRefRotation = $refDict
     } catch { }
     return @($script:PeerAnswers)
 }
@@ -924,6 +962,24 @@ function Invoke-JobSelfcheck {
 
 function Invoke-JobSync {
     param($JobArgs)
+    if ([bool](Get-Property $JobArgs 'console' $false)) {
+        $deployScript = Join-Path $script:ScriptDir 'Deploy-Console.ps1'
+        if (-not (Test-Path -LiteralPath $deployScript)) {
+            return [ordered]@{ status = 'unsupported'; summary = 'Deploy-Console.ps1 is missing' }
+        }
+        $deployLog = Join-Path $script:StateDir 'mailbox-console-deploy.log'
+        $line = 'powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -File "' + $deployScript + '" -Quiet'
+        if ($RepoPath) { $line += ' -RepoPath "' + $RepoPath + '"' }
+        if ($Branch) { $line += ' -Branch "' + $Branch + '"' }
+        $code = Invoke-Captured -CommandLine $line -OutFile $deployLog -TimeoutSeconds 90
+        $summary = 'Console deploy exit ' + $code + ' | http://127.0.0.1:17900 | loopback only, no autostart'
+        return [ordered]@{
+            status = $(if ($code -eq 0) { 'ok' } else { 'fail' })
+            summary = $summary
+            detail = [ordered]@{ exit_code = $code; bind = '127.0.0.1'; port = 17900; autostart = $false }
+            logs_tail = @(Get-Tail -Path $deployLog -Count 25)
+        }
+    }
     $script = Join-Path $script:ScriptDir 'Sync-Desktop.ps1'
     if (-not (Test-Path -LiteralPath $script)) {
         return [ordered]@{ status = 'unsupported'; summary = 'Sync-Desktop.ps1 is missing' }
@@ -2731,6 +2787,8 @@ try {
         log_tail     = @(Get-Tail -Path (Join-Path $script:LogDir ('mailbox-{0}.log' -f (Get-Date -Format 'yyyyMMdd'))) -Count 60)
         call_tail    = @(Get-Tail -Path (Join-Path $script:StateDir 'mailbox-call.log') -Count 40)
         peer_repos   = @(Get-Property $script:Config 'peer_repos' @())
+        peer_ref_scheduler = 'least-recently-scanned'
+        peer_ref_rotation = $script:PeerRefRotation
         peers        = @($script:PeerInfo)
         processed    = @($jobs | ForEach-Object { [ordered]@{ id = $_['id']; kind = $_['kind']; status = $_['status']; summary = $_['summary'] } })
         recent       = @(Get-Property (Read-JsonFile -Path (Join-Path $script:StateDir 'mailbox-recent.json')) 'items' @())
