@@ -1,0 +1,83 @@
+{
+  "uploaded_at_utc": "2026-12-09T10:12:32.311148+00:00",
+  "status": "ok",
+  "folder": {
+    "name": "Krea2-HuTao-20261209-Final",
+    "id": "1y79AGuTbdt2-d2PRijGLUl300iwPEdws",
+    "web_view_link": "https://drive.google.com/drive/folders/1y79AGuTbdt2-d2PRijGLUl300iwPEdws",
+    "parent_id": "1DOQDRohglpRxVTZ7OnTLWxqe64r2C0JT",
+    "parent_name": "West·Trail"
+  },
+  "file_count": 7,
+  "total_bytes": 9451671,
+  "files": [
+    {
+      "name": "final_assets.json",
+      "local_path": "results/cgmd/krea2/20261209-174636/final_assets.json",
+      "bytes": 1367,
+      "sha256": "74e097b3813a22579cb4526f388317048f61d1f834504ba7ddcc01c036cfa054",
+      "drive_id": "1Ne4yo70K5ZDN2vMRN6oaUB_lMCCV_XeS",
+      "mime_type": "application/json",
+      "web_view_link": "https://drive.google.com/file/d/1Ne4yo70K5ZDN2vMRN6oaUB_lMCCV_XeS/view?usp=drivesdk"
+    },
+    {
+      "name": "krea2_hutao_acceptance_compare.jpg",
+      "local_path": "media/krea2/final/krea2_hutao_acceptance_compare.jpg",
+      "bytes": 616613,
+      "sha256": "b1339a52fc155715dcb906ae76d74268f8824d77a4ad5c62b0e579d6c96f6ef5",
+      "drive_id": "14HRP2erE4scc63SWCb3Mws83uoq9D33h",
+      "mime_type": "image/jpeg",
+      "web_view_link": "https://drive.google.com/file/d/14HRP2erE4scc63SWCb3Mws83uoq9D33h/view?usp=drivesdk"
+    },
+    {
+      "name": "krea2_hutao_final_clean_1792x1008_native.png",
+      "local_path": "media/krea2/final/krea2_hutao_final_clean_1792x1008_native.png",
+      "bytes": 2696086,
+      "sha256": "6043fe5b5bfb30dc6f84619bf9d962191f1151a142a0815c028b1015948916c2",
+      "drive_id": "1jgMczthV5z9UGDNKbhkD8BfUVgWjFLN9",
+      "mime_type": "image/png",
+      "web_view_link": "https://drive.google.com/file/d/1jgMczthV5z9UGDNKbhkD8BfUVgWjFLN9/view?usp=drivesdk"
+    },
+    {
+      "name": "krea2_hutao_final_clean_3584x2016_2x_nonnative.png",
+      "local_path": "media/krea2/final/krea2_hutao_final_clean_3584x2016_2x_nonnative.png",
+      "bytes": 6130784,
+      "sha256": "ad88fcefc3da3b8979093d51c8b727a953cfc4122b4c538b77ddc976727ba941",
+      "drive_id": "1d8uIUgyCCXLWk2raSDx3FYV5MuvKhFMA",
+      "mime_type": "image/png",
+      "web_view_link": "https://drive.google.com/file/d/1d8uIUgyCCXLWk2raSDx3FYV5MuvKhFMA/view?usp=drivesdk"
+    },
+    {
+      "name": "README_验收说明.txt",
+      "local_path": "media/krea2/final/README_验收说明.txt",
+      "bytes": 1291,
+      "sha256": "ea1f5b5d2133c2a42279e5cd5793ad80c65774747e6260c8dad3f5f993c178eb",
+      "drive_id": "1dUhAQkZf0egIzHSkmup3kgSU_QQukadO",
+      "mime_type": "text/plain",
+      "web_view_link": "https://drive.google.com/file/d/1dUhAQkZf0egIzHSkmup3kgSU_QQukadO/view?usp=drivesdk"
+    },
+    {
+      "name": "receipt.json",
+      "local_path": "results/cgmd/krea2/20261209-174636/receipt.json",
+      "bytes": 4470,
+      "sha256": "10c805617d8f1f9f0a19f399299cca95cc9f3d2b9ca6d21e9fd56ed8486d520f",
+      "drive_id": "1ciikKcbg__n0pTSFAdPeEJR7H6NdWKYI",
+      "mime_type": "application/json",
+      "web_view_link": "https://drive.google.com/file/d/1ciikKcbg__n0pTSFAdPeEJR7H6NdWKYI/view?usp=drivesdk"
+    },
+    {
+      "name": "spec.json",
+      "local_path": "results/cgmd/krea2/20261209-174636/spec.json",
+      "bytes": 1060,
+      "sha256": "25f86c66c683790b8e23e4343b764f40dcfeced645618ae8c907c6e77c706ea4",
+      "drive_id": "1Q9ODkh3p_tp5R_SSZkTuH_Tw0M-dfJIh",
+      "mime_type": "application/json",
+      "web_view_link": "https://drive.google.com/file/d/1Q9ODkh3p_tp5R_SSZkTuH_Tw0M-dfJIh/view?usp=drivesdk"
+    }
+  ],
+  "verification": {
+    "method": "Drive list_files after upload; all 7 names and byte sizes match local files",
+    "drive_file_count": 7
+  },
+  "acceptance_status": "working final; pending user acceptance; candidate-only source, commercial clearance not established"
+}

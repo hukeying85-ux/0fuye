@@ -1,0 +1,46 @@
+{
+  "native": {
+    "file": "media/krea2/final/krea2_hutao_final_clean_1792x1008_native.png",
+    "size": [
+      1792,
+      1008
+    ],
+    "bytes": 2696086,
+    "sha256": "6043fe5b5bfb30dc6f84619bf9d962191f1151a142a0815c028b1015948916c2"
+  },
+  "upscaled": {
+    "file": "media/krea2/final/krea2_hutao_final_clean_3584x2016_2x_nonnative.png",
+    "size": [
+      3584,
+      2016
+    ],
+    "bytes": 6130784,
+    "sha256": "ad88fcefc3da3b8979093d51c8b727a953cfc4122b4c538b77ddc976727ba941",
+    "native": false,
+    "method": "Lanczos 2x"
+  },
+  "source_baseline": {
+    "file": "media/krea2/20261209-174636/krea2_res10_shift31_d30_seed77094284_1792x1008_denoise0_3_steps10_res_multistep.png",
+    "sha256": "a632c84e8d609abaf579bbdb06327614015a60efa420b6aa24eb684cddf07659"
+  },
+  "comparison": "media/krea2/final/krea2_hutao_acceptance_compare.jpg",
+  "parameters": {
+    "seed": 77094284,
+    "cfg": 1.0,
+    "steps": 10,
+    "sampler": "res_multistep",
+    "shift": 3.1,
+    "denoise": 0.3,
+    "native_resolution": "1792x1008"
+  },
+  "cleanup": {
+    "region": [
+      1180,
+      855,
+      1792,
+      1008
+    ],
+    "method": "AI-assisted snow reconstruction, local seamless composite; original pixels retained outside target region"
+  },
+  "status": "working final; pending user acceptance; candidate-only source, commercial clearance not established"
+}
