@@ -1,6 +1,6 @@
 {
     "schema":  "cgmd.mailbox.worker.v1",
-    "generated_at":  "2026-12-09T09:40:36+08:00",
+    "generated_at":  "2026-12-09T09:42:41+08:00",
     "host":  "DESKTOP-IEUDGS5",
     "ref":  "hub/mailbox",
     "state":  "ran",
@@ -216,7 +216,10 @@
                      "2026-12-09 09:34:15 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-09 09:34:59 [INFO] job kind=deskfix",
                      "2026-12-09 09:38:41 [WARN] panel did not come back on 18765: stopped any ArenaDesk.exe | arena-desk-panel started | launch_panel.ps1 run | direct pythonw.exe server.py --port 18765 | nothing listening on 18765 or 8765",
-                     "2026-12-09 09:40:31 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261208T105819-ceb0 (deskfix) -\u003e fail: panel DOWN | boot task trigger 1 | launched False | self-heal broken | branch arena/4dd6f102-0fuye"
+                     "2026-12-09 09:40:31 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261208T105819-ceb0 (deskfix) -\u003e fail: panel DOWN | boot task trigger 1 | launched False | self-heal broken | branch arena/4dd6f102-0fuye",
+                     "2026-12-09 09:41:26 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-09 09:42:36 [INFO] job kind=ping",
+                     "2026-12-09 09:42:37 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261208T111821-4d74 (ping) -\u003e ok: DESKTOP-IEUDGS5 alive, gmx 2025.1, 1 gpu(s)"
                  ],
     "call_tail":  [
 
@@ -360,13 +363,20 @@
               ],
     "processed":  [
                       {
-                          "id":  "20261208T105819-ceb0",
-                          "kind":  "deskfix",
-                          "status":  "fail",
-                          "summary":  "panel DOWN | boot task trigger 1 | launched False | self-heal broken | branch arena/4dd6f102-0fuye"
+                          "id":  "20261208T111821-4d74",
+                          "kind":  "ping",
+                          "status":  "ok",
+                          "summary":  "DESKTOP-IEUDGS5 alive, gmx 2025.1, 1 gpu(s)"
                       }
                   ],
     "recent":  [
+                   {
+                       "id":  "20261208T111821-4d74",
+                       "kind":  "ping",
+                       "status":  "ok",
+                       "summary":  "DESKTOP-IEUDGS5 alive, gmx 2025.1, 1 gpu(s)",
+                       "finished_at":  "2026-12-09T09:42:37+08:00"
+                   },
                    {
                        "id":  "20261208T105819-ceb0",
                        "kind":  "deskfix",
@@ -499,13 +509,6 @@
                        "status":  "ok",
                        "summary":  "krea2 survey -\u003e ok",
                        "finished_at":  "2026-12-08T16:50:06+08:00"
-                   },
-                   {
-                       "id":  "20261208T084214-6426",
-                       "kind":  "douyin",
-                       "status":  "ok",
-                       "summary":  "douyin -\u003e ok: 3 张候选图片（未证实原始上传） -\u003e C:\\cgmd\\0fuye\\results\\cgmd\\douyin\\20261208-164315",
-                       "finished_at":  "2026-12-08T16:47:46+08:00"
                    }
                ]
 }
