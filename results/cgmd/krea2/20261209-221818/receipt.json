@@ -1,0 +1,12 @@
+{
+  "schema": "cgmd.krea2.experiments.v1",
+  "ok": false,
+  "experiments": [],
+  "source": "C:\\cgmd\\0fuye\\media\\refs\\douyin\\20261209-103206\\原片_02_3840x2160.jpg",
+  "source_sha256": "6ed44a879f31986ec0afb09d3884acf85ec2a821213f479ffa334c05e25a2711",
+  "prompt": "masterpiece, best quality, very aesthetic, Highly detailed baroque anime portrait of an elegant young woman with curly silver-white hair, red roses and white flowers, black lace headpiece and dress, golden ornament, pale luminous skin, dark romantic background, intricate hair curls and petals, cinematic side lighting, preserve the reference composition and facial structure, no text, no logo, no signature, no watermark.",
+  "model": "krea2_turbo_fp8_scaled.safetensors",
+  "text_encoder": "qwen3vl_4b_fp8_scaled.safetensors",
+  "vae": "qwen_image_vae.safetensors",
+  "loras": []
+}
