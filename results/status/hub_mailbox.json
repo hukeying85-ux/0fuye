@@ -1,6 +1,6 @@
 {
     "schema":  "cgmd.mailbox.worker.v1",
-    "generated_at":  "2026-12-10T00:49:12+08:00",
+    "generated_at":  "2026-12-10T00:54:20+08:00",
     "host":  "DESKTOP-IEUDGS5",
     "ref":  "hub/mailbox",
     "state":  "ran",
@@ -192,7 +192,9 @@
                      "2026-12-10 00:42:08 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/71b0ac68-0fuye-jobs] job 20261209T164045-112e (unknown) -\u003e error: peer request JSON could not be parsed",
                      "2026-12-10 00:45:27 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-10 00:47:09 [INFO] job kind=krea2",
-                     "2026-12-10 00:47:12 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/71b0ac68-0fuye-jobs] job 20261209T164437-a482 (krea2) -\u003e ok: krea2 west8_package -\u003e ok: West-Trail delivery: 8/8 final images, 54 files, 42617319 bytes"
+                     "2026-12-10 00:47:12 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/71b0ac68-0fuye-jobs] job 20261209T164437-a482 (krea2) -\u003e ok: krea2 west8_package -\u003e ok: West-Trail delivery: 8/8 final images, 54 files, 42617319 bytes",
+                     "2026-12-10 00:50:26 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-10 00:52:15 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/71b0ac68-0fuye-jobs] job 20261209T164535-d9c7 (unknown) -\u003e error: peer request JSON could not be parsed"
                  ],
     "call_tail":  [
 
@@ -355,13 +357,20 @@
               ],
     "processed":  [
                       {
-                          "id":  "20261209T164437-a482",
-                          "kind":  "krea2",
-                          "status":  "ok",
-                          "summary":  "krea2 west8_package -\u003e ok: West-Trail delivery: 8/8 final images, 54 files, 42617319 bytes"
+                          "id":  "20261209T164535-d9c7",
+                          "kind":  "unknown",
+                          "status":  "error",
+                          "summary":  "peer request JSON could not be parsed"
                       }
                   ],
     "recent":  [
+                   {
+                       "id":  "20261209T164535-d9c7",
+                       "kind":  "unknown",
+                       "status":  "error",
+                       "summary":  "peer request JSON could not be parsed",
+                       "finished_at":  "2026-12-10T00:52:15+08:00"
+                   },
                    {
                        "id":  "20261209T164437-a482",
                        "kind":  "krea2",
@@ -494,13 +503,6 @@
                        "status":  "ok",
                        "summary":  "krea2 -\u003e ok: packaged 8 file(s), 13676079 bytes from 20261209-215431",
                        "finished_at":  "2026-12-09T22:14:25+08:00"
-                   },
-                   {
-                       "id":  "20261209T134955-5e6e",
-                       "kind":  "krea2",
-                       "status":  "ok",
-                       "summary":  "krea2 experiments -\u003e ok: 1/1 Krea2 experiments generated",
-                       "finished_at":  "2026-12-09T22:10:46+08:00"
                    }
                ]
 }
