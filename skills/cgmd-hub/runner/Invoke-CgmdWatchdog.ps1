@@ -318,9 +318,40 @@ function Repair-WatchdogTask {
     }
 }
 
+function Stop-StalePollProcesses {
+    # poll.pid can disappear while the PowerShell child still holds poll.lock
+    # open.  On Windows Remove-Item then reports success to the caller's error
+    # stream but the lock survives, so every later poll exits with "another
+    # poll is running".  Kill only processes whose command line is the poll
+    # entry point; never touch the watchdog or unrelated PowerShell sessions.
+    $selfId = $PID
+    $procs = @()
+    try {
+        $procs = @(Get-CimInstance Win32_Process -ErrorAction Stop | Where-Object {
+            $_.ProcessId -ne $selfId -and
+            $_.Name -in @('powershell.exe', 'pwsh.exe', 'CGMDHub.exe', 'wscript.exe') -and
+            ($_.CommandLine -match 'Invoke-CgmdPoll\.ps1' -or $_.CommandLine -match 'CgmdPoll\.vbs')
+        })
+    } catch {
+        return @()
+    }
+    $killed = @()
+    foreach ($name in @('powershell.exe', 'pwsh.exe', 'CGMDHub.exe', 'wscript.exe')) {
+        foreach ($proc in @($procs | Where-Object { $_.Name -eq $name })) {
+            try {
+                Stop-Process -Id $proc.ProcessId -Force -ErrorAction Stop
+                $killed += ('{0}:{1}' -f $proc.Name, $proc.ProcessId)
+            } catch { }
+        }
+    }
+    if ($killed.Count -gt 0) { Start-Sleep -Milliseconds 750 }
+    return $killed
+}
+
 function Repair-PollLock {
     # A poll killed by the watchdog (or by a reboot mid-run) leaves poll.lock
     # behind; the poll breaks it itself, but only once it is allowed to start.
+    # If the file is held by a wedged poll process, stop that process first.
     param([int]$StaleMinutes = 45)
     $watch = [Diagnostics.Stopwatch]::StartNew()
     $lock = Join-Path $script:StateDir 'poll.lock'
@@ -334,10 +365,22 @@ function Repair-PollLock {
     $holderPid = [int](Get-Property $holder 'pid' 0)
     $alive = $false
     if ($holderPid -gt 0) { $alive = $null -ne (Get-Process -Id $holderPid -ErrorAction SilentlyContinue) }
-    if (-not $alive -and $age -ge $StaleMinutes) {
+    if ($age -ge $StaleMinutes) {
         Remove-Item -LiteralPath $lock -Force -ErrorAction SilentlyContinue
+        if (Test-Path -LiteralPath $lock) {
+            $killed = @(Stop-StalePollProcesses)
+            Remove-Item -LiteralPath $lock -Force -ErrorAction SilentlyContinue
+        } else {
+            $killed = @()
+        }
         Remove-Item -LiteralPath (Join-Path $script:StateDir 'poll.pid') -Force -ErrorAction SilentlyContinue
-        Add-Check -Name 'poll-lock' -Status 'repaired' -Detail ('holder pid {0} is gone, lock was {1:N1} min old, removed' -f $holderPid, $age) -Seconds $watch.Elapsed.TotalSeconds
+        if (-not (Test-Path -LiteralPath $lock)) {
+            $detail = ('holder pid {0} alive={1}, lock was {2:N1} min old, removed' -f $holderPid, $alive, $age)
+            if ($killed.Count -gt 0) { $detail += (', stopped ' + ($killed -join ',')) }
+            Add-Check -Name 'poll-lock' -Status 'repaired' -Detail $detail -Seconds $watch.Elapsed.TotalSeconds
+            return
+        }
+        Add-Check -Name 'poll-lock' -Status 'broken' -Detail ('lock is {0:N1} min old and still held after process cleanup' -f $age) -Seconds $watch.Elapsed.TotalSeconds
         return
     }
     Add-Check -Name 'poll-lock' -Status 'ok' -Detail ('holder pid {0} alive={1}, age {2:N1} min' -f $holderPid, $alive, $age) -Seconds $watch.Elapsed.TotalSeconds
