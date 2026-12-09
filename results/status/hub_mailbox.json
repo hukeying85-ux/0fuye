@@ -1,6 +1,6 @@
 {
     "schema":  "cgmd.mailbox.worker.v1",
-    "generated_at":  "2026-12-09T22:48:32+08:00",
+    "generated_at":  "2026-12-09T23:03:51+08:00",
     "host":  "DESKTOP-IEUDGS5",
     "ref":  "hub/mailbox",
     "state":  "ran",
@@ -177,9 +177,6 @@
                      "20261208T065542-765c":  1
                  },
     "log_tail":  [
-                     "2026-12-09 21:10:51 [INFO] job kind=ping",
-                     "2026-12-09 21:10:51 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261209T124859-b501 (ping) -\u003e ok: DESKTOP-IEUDGS5 alive, gmx 2025.1, 1 gpu(s)",
-                     "2026-12-09 21:12:07 [WARN] peer hukeying85-ux/leanrea unreachable: arena/090752b9-leanrea: git.exe : fatal: unable to access \u0027https://github.com/hukeying85-ux/leanrea.git/\u0027: schannel: next InitializeSecurityCon",
                      "text failed: SEC_E_ILLEGAL_MESSAGE (0x8 | arena/7ed6241a-0fuye: branch not published yet",
                      "2026-12-09 21:13:13 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-09 21:14:52 [INFO] job kind=deskfix",
@@ -236,7 +233,10 @@
                      "objects/ghq_4y9q2osYkiz/pack/pack-822cce4eaefc728838ffb9b4a057bb15e0342575.pack\u0027        ",
                      "To https://github.com/hukeying85-ux/0fuye.git",
                      " ! [remote rejected]     HEAD -\u003e hub/mailbox (failed)",
-                     "error: failed to push some refs to \u0027https://github.com/hukeying85-ux/0fuye.git\u0027"
+                     "error: failed to push some refs to \u0027https://github.com/hukeying85-ux/0fuye.git\u0027",
+                     "2026-12-09 22:49:15 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-09 22:50:31 [INFO] job kind=krea2",
+                     "2026-12-09 23:01:47 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/000-krea2-tuning-jobs] job 20261209T142234-500d (krea2) -\u003e ok: krea2 experiments -\u003e ok: 6/6 Krea2 experiments generated"
                  ],
     "call_tail":  [
 
@@ -399,13 +399,20 @@
               ],
     "processed":  [
                       {
-                          "id":  "20261209T135001-5ded",
+                          "id":  "20261209T142234-500d",
                           "kind":  "krea2",
                           "status":  "ok",
-                          "summary":  "krea2 experiments -\u003e ok: 1/1 Krea2 experiments generated"
+                          "summary":  "krea2 experiments -\u003e ok: 6/6 Krea2 experiments generated"
                       }
                   ],
     "recent":  [
+                   {
+                       "id":  "20261209T142234-500d",
+                       "kind":  "krea2",
+                       "status":  "ok",
+                       "summary":  "krea2 experiments -\u003e ok: 6/6 Krea2 experiments generated",
+                       "finished_at":  "2026-12-09T23:01:47+08:00"
+                   },
                    {
                        "id":  "20261209T135001-5ded",
                        "kind":  "krea2",
@@ -538,13 +545,6 @@
                        "status":  "fail",
                        "summary":  "panel DOWN | boot task trigger 1 | launched False | self-heal broken | branch arena/7de2a812-0fuye",
                        "finished_at":  "2026-12-09T20:53:24+08:00"
-                   },
-                   {
-                       "id":  "20261209T105306-1585",
-                       "kind":  "krea2",
-                       "status":  "ok",
-                       "summary":  "krea2 experiments -\u003e ok: 6/6 Krea2 experiments generated",
-                       "finished_at":  "2026-12-09T19:08:04+08:00"
                    }
                ]
 }
