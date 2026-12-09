@@ -1,0 +1,62 @@
+{
+  "ok": false,
+  "schema": "cgmd.douyin.v1",
+  "action": "video",
+  "stage": "video-download",
+  "url": "https://v.douyin.com/so93kOotUVg/",
+  "final_url": "https://www.iesdouyin.com/share/video/7709428439875227240/",
+  "note_id": "7709428439875227240",
+  "title": "少女的心事是不融的雪。#胡桃 #原神 #原神胡桃 #插画 #壁纸",
+  "author": "不吃苹果",
+  "outdir": "C:\\cgmd\\0fuye\\results\\cgmd\\douyin\\20261209-115322",
+  "count": 0,
+  "files": [],
+  "attempts": [
+    {
+      "engine": "direct",
+      "url": "https://p5-ex-gddgtc-sign.douyinpic.com/tos-cn-i-0813/ogWQEaIq8DADZAAxAWFwB7VADBeAlEEfI8fV9E~tplv-dy-lqen-new-water:1440:1632:5oqW6Z-z5Y-377yaOTEyODgwMzc4NDY=:q80.webp?lk3s=138a59c",
+      "error": "RuntimeError: response is not an MP4/WebP video"
+    },
+    {
+      "engine": "direct",
+      "url": "https://p5-ex-gddgtc-sign.douyinpic.com/tos-cn-i-0813/ogWQEaIq8DADZAAxAWFwB7VADBeAlEEfI8fV9E~tplv-dy-lqen-new-water:1440:1632:5oqW6Z-z5Y-377yaOTEyODgwMzc4NDY=:q80.jpeg?lk3s=138a59c",
+      "error": "RuntimeError: response is not an MP4/WebP video"
+    },
+    {
+      "engine": "direct",
+      "url": "https://p5-ex-gddgtc-sign.douyinpic.com/tos-cn-i-0813/oYSQPAaDVEywKy9FEAAWfAIqBB86fflAA7QHH8~tplv-dy-lqen-new-water:1440:1632:5oqW6Z-z5Y-377yaOTEyODgwMzc4NDY=:q80.webp?lk3s=138a59c",
+      "error": "RuntimeError: response is not an MP4/WebP video"
+    },
+    {
+      "engine": "direct",
+      "url": "https://p5-ex-gddgtc-sign.douyinpic.com/tos-cn-i-0813/ooaDUACAEHbAQHFAViKA8yWfqQw7E8Bf6IBeA9~tplv-dy-lqen-new-water:2541:1440:5oqW6Z-z5Y-377yaOTEyODgwMzc4NDY=:q80.webp?lk3s=138a59c",
+      "error": "RuntimeError: response is not an MP4/WebP video"
+    },
+    {
+      "engine": "direct",
+      "url": "https://p9-sign.douyinpic.com/tos-cn-i-0813/oYSQPAaDVEywKy9FEAAWfAIqBB86fflAA7QHH8~tplv-dy-lqen-new-water:1440:1632:5oqW6Z-z5Y-377yaOTEyODgwMzc4NDY=:q80.jpeg?lk3s=138a59ce&x-expire",
+      "error": "RuntimeError: response is not an MP4/WebP video"
+    },
+    {
+      "engine": "direct",
+      "url": "https://p26-sign.douyinpic.com/tos-cn-i-0813/ogWQEaIq8DADZAAxAWFwB7VADBeAlEEfI8fV9E~tplv-dy-lqen-new-water:1440:1632:5oqW6Z-z5Y-377yaOTEyODgwMzc4NDY=:q80.webp?lk3s=138a59ce&x-expir",
+      "error": "RuntimeError: response is not an MP4/WebP video"
+    },
+    {
+      "engine": "direct",
+      "url": "https://p11-sign.douyinpic.com/tos-cn-i-0813/oYSQPAaDVEywKy9FEAAWfAIqBB86fflAA7QHH8~tplv-dy-lqen-new-water:1440:1632:5oqW6Z-z5Y-377yaOTEyODgwMzc4NDY=:q80.webp?lk3s=138a59ce&x-expir",
+      "error": "RuntimeError: response is not an MP4/WebP video"
+    },
+    {
+      "engine": "direct",
+      "url": "https://p11-sign.douyinpic.com/tos-cn-i-0813/ooaDUACAEHbAQHFAViKA8yWfqQw7E8Bf6IBeA9~tplv-dy-lqen-new-water:2541:1440:5oqW6Z-z5Y-377yaOTEyODgwMzc4NDY=:q80.webp?lk3s=138a59ce&x-expir",
+      "error": "RuntimeError: response is not an MP4/WebP video"
+    },
+    {
+      "engine": "yt-dlp",
+      "error": "RuntimeError: yt-dlp is not installed or not on PATH"
+    }
+  ],
+  "summary": "0 个视频候选（未证实无水印/原始上传） -> C:\\cgmd\\0fuye\\results\\cgmd\\douyin\\20261209-115322",
+  "seconds": 4.8
+}
