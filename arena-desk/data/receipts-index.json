@@ -1,12 +1,12 @@
 {
  "schema": "arena.receipts.index.v1",
  "ref": "origin/hub/mailbox",
- "count": 752,
+ "count": 755,
  "by_status": {
-  "ok": 362,
-  "fail": 341,
+  "ok": 363,
+  "fail": 342,
   "unsupported": 39,
-  "error": 4,
+  "error": 5,
   "timeout": 2,
   "drift": 2,
   "warn": 1,
@@ -17,9 +17,9 @@
   "comic": 86,
   "comfy": 80,
   "gmx": 77,
-  "ping": 51,
+  "ping": 52,
   "cgmd": 43,
-  "douyin": 19,
+  "douyin": 20,
   "krea2": 19,
   "selfcheck": 18,
   "deskdiag": 17,
@@ -32,11 +32,11 @@
   "abeta_preflight": 3,
   "toonflow": 3,
   "drama": 3,
-  "browser": 3,
-  "unknown": 2
+  "unknown": 3,
+  "browser": 3
  },
  "first": "2026-10-29T13:21:07+08:00",
- "last": "2026-12-09T12:01:30+08:00",
+ "last": "2026-12-09T14:25:22+08:00",
  "receipts": [
   {
    "id": "selftest-20261029T132102",
@@ -9813,6 +9813,45 @@
    "summary": "DESKTOP-IEUDGS5 alive, gmx 2025.1, 1 gpu(s)",
    "error": "",
    "path": "outbox/20261209T021935-e65c.json"
+  },
+  {
+   "id": "20261209T061613-fa36",
+   "kind": "unknown",
+   "status": "error",
+   "seconds": 0,
+   "started": "2026-12-09T14:16:41+08:00",
+   "finished": "2026-12-09T14:16:41+08:00",
+   "worker": "DESKTOP-IEUDGS5",
+   "requested_by": "peer",
+   "summary": "peer request JSON could not be parsed",
+   "error": "",
+   "path": "outbox/20261209T061613-fa36.json"
+  },
+  {
+   "id": "20261209T062011-7956",
+   "kind": "douyin",
+   "status": "fail",
+   "seconds": 0.27,
+   "started": "2026-12-09T14:21:35+08:00",
+   "finished": "2026-12-09T14:21:36+08:00",
+   "worker": "DESKTOP-IEUDGS5",
+   "requested_by": "user",
+   "summary": "douyin: package git add failed: git.exe : fatal: cannot change to 'add': No such file or directory\r\n所在位置 C:\\cgmd\\0fuye\\skills\\cgmd-hub\\runner\\Invoke-CgmdMailbox.ps1:145 字符: 19\r\n+         $output = & git -C $Directory @GitArgs 2>&1 | Out-String\r\n+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\r\n",
+   "error": "",
+   "path": "outbox/20261209T062011-7956.json"
+  },
+  {
+   "id": "20261209T061515-de35d5",
+   "kind": "ping",
+   "status": "ok",
+   "seconds": 0.47,
+   "started": "2026-12-09T14:25:22+08:00",
+   "finished": "2026-12-09T14:25:22+08:00",
+   "worker": "DESKTOP-IEUDGS5",
+   "requested_by": "user",
+   "summary": "DESKTOP-IEUDGS5 alive, gmx 2025.1, 1 gpu(s)",
+   "error": "",
+   "path": "outbox/20261209T061515-de35d5.json"
   }
  ]
 }

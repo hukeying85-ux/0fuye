@@ -160,6 +160,40 @@ class DataTests(unittest.TestCase):
         self.assertIn("Get-Property $JobArgs 'console' $false", worker)
         self.assertIn("Deploy-Console.ps1", worker)
 
+    def test_desktop_installer_preserves_local_commits_and_legacy_desk(self):
+        path = os.path.join(data.ROOT, "skills", "cgmd-hub", "runner", "Install-Desktop-Console.ps1")
+        with open(path, "rb") as fh:
+            raw = fh.read()
+        self.assertEqual([byte for byte in raw if byte > 127], [], "desktop PowerShell must stay ASCII")
+        text = raw.decode("ascii")
+        self.assertIn("merge-base", text)
+        self.assertIn("'--ff-only'", text)
+        self.assertIn("Get-PendingDeskfix", text)
+        self.assertIn("allow_legacy_desk_actions", text)
+        self.assertIn("NotePropertyValue $false", text)
+        self.assertIn("branch_home", text)
+        self.assertIn("127.0.0.1", text)
+        self.assertIn("Deploy-Console.ps1", text)
+        self.assertNotIn("'reset'", text, "installer must never hard-reset a local branch")
+        self.assertNotIn("checkout --quiet -B", text)
+        for forbidden in ("Register-ScheduledTask", "schtasks.exe", "New-NetFirewallRule", "ArenaDesk.exe"):
+            self.assertNotIn(forbidden.lower(), text.lower())
+        mailbox = os.path.join(data.ROOT, "skills", "cgmd-hub", "runner", "Invoke-CgmdMailbox.ps1")
+        with open(mailbox, encoding="utf-8") as fh:
+            worker = fh.read()
+        gate = worker.index("if ($kind -eq 'deskfix')")
+        dispatch = worker.index("'deskfix'   { return Invoke-JobDeskfix")
+        self.assertLess(gate, dispatch, "the local deny gate must run before legacy deskfix")
+        self.assertIn("allow_legacy_desk_actions", worker)
+        self.assertIn("status = 'blocked'", worker)
+        sync_start = worker.index("function Invoke-JobSync")
+        sync_gate = worker.index("Test-LegacyDeskActionsAllowed", sync_start)
+        console_branch = worker.index("if ([bool](Get-Property $JobArgs 'console'", sync_start)
+        self.assertLess(sync_gate, console_branch, "legacy sync must be blocked before any deploy path")
+        with open(os.path.join(data.ROOT, "skills", "cgmd-hub", "config", "cgmd_hub.json"), encoding="utf-8") as fh:
+            hub_config = json.load(fh)
+        self.assertIs(hub_config["allow_legacy_desk_actions"], False)
+
     def test_mailbox_ref_scan_rotates_and_publishes_order(self):
         path = os.path.join(data.ROOT, "skills", "cgmd-hub", "runner", "Invoke-CgmdMailbox.ps1")
         with open(path, encoding="utf-8") as fh:

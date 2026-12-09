@@ -2,11 +2,11 @@
   "schema": "arena.ledger.v1",
   "note": "每一行来自 git：arena/<id>-0fuye-jobs 的 inbox + hub/mailbox 的 outbox",
   "summary": {
-    "generated_at": "2026-12-09T06:18:08.734105+00:00",
+    "generated_at": "2026-12-09T06:46:27.967441+00:00",
     "sessions": 19,
     "jobs": 143,
-    "receipts_in_mailbox": 752,
-    "orphan_receipts": 675,
+    "receipts_in_mailbox": 755,
+    "orphan_receipts": 676,
     "by_kind": {
       "krea2": 39,
       "douyin": 29,
@@ -21,11 +21,11 @@
       "files": 1
     },
     "by_status": {
-      "ok": 86,
+      "ok": 87,
       "fail": 42,
-      "queued": 6,
       "unsupported": 5,
-      "error": 2,
+      "queued": 4,
+      "error": 3,
       "drift": 1,
       "offline": 1
     },
@@ -221,7 +221,7 @@
       "session": "71b0ac68",
       "branch": "arena/71b0ac68-0fuye",
       "job_count": 6,
-      "answered": 4,
+      "answered": 5,
       "failed": 1,
       "first_seen": "2026-12-09T02:42:19+00:00",
       "last_seen": "2026-12-09T06:16:13+00:00",
@@ -318,10 +318,10 @@
           "args": {
             "package_dir": "20261209-113721"
           },
-          "status": "queued",
-          "summary": "",
-          "seconds": null,
-          "finished_at": null
+          "status": "error",
+          "summary": "peer request JSON could not be parsed",
+          "seconds": 0,
+          "finished_at": "2026-12-09T14:16:41+08:00"
         }
       ]
     },
@@ -329,7 +329,7 @@
       "session": "75ec1e4b",
       "branch": "arena/75ec1e4b-0fuye",
       "job_count": 3,
-      "answered": 2,
+      "answered": 3,
       "failed": 0,
       "first_seen": "2026-12-09T03:16:43+00:00",
       "last_seen": "2026-12-09T06:15:15+00:00",
@@ -372,10 +372,10 @@
           "note": "Check workstation availability for Krea parameter tuning.",
           "created_at": "2026-12-09T06:15:15+00:00",
           "args": {},
-          "status": "queued",
-          "summary": "",
-          "seconds": null,
-          "finished_at": null
+          "status": "ok",
+          "summary": "DESKTOP-IEUDGS5 alive, gmx 2025.1, 1 gpu(s)",
+          "seconds": 0.47,
+          "finished_at": "2026-12-09T14:25:22+08:00"
         }
       ]
     },

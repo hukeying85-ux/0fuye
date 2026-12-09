@@ -42,7 +42,25 @@ While the bridge tab is open, a newly dispatched job is checked against `/api/re
 
 ## Desktop-local deployment
 
-After the desktop worker has checked out this branch, `python3 tools/desk.py run sync --json '{"console":true}' --note "start Arena Console" --timeout 120 --no-wait` starts `skills/cgmd-hub/runner/Deploy-Console.ps1`. It launches `console/run.py` on `http://127.0.0.1:17900`, verifies the listener is loopback-only, and refuses to kill an unrelated process already using that port. It creates no scheduled task, registry Run key, firewall rule, or LAN listener. This `console:true` path does not deploy or start the legacy `code/panel` Arena Desk app.
+For a first install from an older desktop checkout, use the local installer below instead of a remote branch-switch/`deskfix` job. In Windows PowerShell, set `$repo` to the desktop clone path (the current machine reported `C:\cgmd\0fuye`) and run:
+
+```powershell
+$repo = 'C:\cgmd\0fuye'
+$branch = 'arena/ddd00a95-0fuye'
+$installerRef = 'refs/arena-install/console-bootstrap'
+$refspec = '+refs/heads/' + $branch + ':' + $installerRef
+git -C $repo fetch --quiet --no-tags --depth=1 origin $refspec
+if ($LASTEXITCODE -ne 0) { throw 'Could not fetch the installer branch' }
+$source = & git -C $repo show ($installerRef + ':skills/cgmd-hub/runner/Install-Desktop-Console.ps1')
+if ($LASTEXITCODE -ne 0) { throw 'Could not read the installer from origin' }
+$tempScript = Join-Path $env:TEMP ('Install-Desktop-Console-' + [guid]::NewGuid().ToString('N') + '.ps1')
+[System.IO.File]::WriteAllText($tempScript, (@($source) -join "`r`n"), (New-Object System.Text.UTF8Encoding($false)))
+& powershell.exe -NoProfile -ExecutionPolicy Bypass -File $tempScript -RepoPath $repo
+```
+
+The installer takes the poller's lock, refuses tracked worktree edits, preserves existing local commits, and only fast-forwards the target branch. It aborts if the target branch has local-only commits. It backs up `cgmd_hub.local.json`, sets `branch` and `branch_home`, and forces the local-only `allow_legacy_desk_actions` guard to `false`. The updated worker returns `blocked` for legacy `deskfix` and `sync` requests with `desk=true` from the main or peer queues; this gate cannot be overridden remotely. Any unanswered `deskfix` found in `hub/mailbox` is recorded in the report and remains subject to that local block. The installer then starts Console on `http://127.0.0.1:17900`. Its JSON report is printed and saved to `%LOCALAPPDATA%\ArenaConsole\desktop-install-report.json`. No legacy Arena Desk task, autostart entry, firewall rule, or LAN listener is created or changed.
+
+When the worker branch is already installed, `python3 tools/desk.py run sync --json '{"console":true}' --note "start Arena Console" --timeout 120 --no-wait` can start or restart only the Console. It verifies the listener is loopback-only and refuses to kill an unrelated process already using port 17900. This `console:true` path does not deploy or start the legacy `code/panel` Arena Desk app.
 
 Allowed normal dispatches are `ping`, `selfcheck`, `deskdiag`, and **`files` with `action=survey` only**. The UI/server reject arbitrary kinds and command arguments. GPU-held kinds from `DESKTOP-DOWN-HOLD-GPU.md` are blocked by default; an override requires `override_gpu_hold: true`, the exact confirmation `OVERRIDE GPU HOLD`, a non-empty reason, and the loaded worker advertising that kind. No GPU job is queued unless all of those checks pass.
 

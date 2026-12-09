@@ -960,8 +960,22 @@ function Invoke-JobSelfcheck {
     }
 }
 
+function Test-LegacyDeskActionsAllowed {
+    $value = Get-Property $script:Config 'allow_legacy_desk_actions' $false
+    if ($value -is [bool]) { return [bool]$value }
+    return $false
+}
+
 function Invoke-JobSync {
     param($JobArgs)
+    if ([bool](Get-Property $JobArgs 'desk' $false) -and -not (Test-LegacyDeskActionsAllowed)) {
+        Write-Log 'sync desk blocked by local policy; legacy Arena Desk tasks and processes were not touched' 'WARN'
+        return [ordered]@{
+            status = 'blocked'
+            summary = 'legacy Arena Desk deployment is disabled locally; no task or process was changed'
+            detail = [ordered]@{ policy = 'allow_legacy_desk_actions=false'; local_opt_in_required = $true }
+        }
+    }
     if ([bool](Get-Property $JobArgs 'console' $false)) {
         $deployScript = Join-Path $script:ScriptDir 'Deploy-Console.ps1'
         if (-not (Test-Path -LiteralPath $deployScript)) {
@@ -2471,6 +2485,19 @@ function Invoke-Job {
     $requested = [int](Get-Property $Request 'timeout_s' 900)
     if ($requested -gt 0) { $script:MaxJobSeconds = [math]::Min($MaxJobSeconds, $requested) }
     Write-Log ('job kind=' + $kind)
+    if ($kind -eq 'deskfix') {
+        # Keep legacy Arena Desk off unless the workstation owner explicitly
+        # opted in locally. Remote requests and expiring branch tickets cannot
+        # override this local safety gate; it applies to mailbox and peer jobs.
+        if (-not (Test-LegacyDeskActionsAllowed)) {
+            Write-Log 'deskfix blocked by local policy; legacy Arena Desk tasks and processes were not touched' 'WARN'
+            return [ordered]@{
+                status = 'blocked'
+                summary = 'legacy Arena Desk repairs are disabled locally; no task, service, or process was changed'
+                detail = [ordered]@{ policy = 'allow_legacy_desk_actions=false'; local_opt_in_required = $true }
+            }
+        }
+    }
     switch ($kind) {
         'ping'      { return Invoke-JobPing }
         'selfcheck' { return Invoke-JobSelfcheck }

@@ -30,8 +30,10 @@
   "smoke_retry_minutes": 180,
   "stale_lock_minutes": 90,
   "allow_shell": false,
+  "allow_legacy_desk_actions": false,
   "bridge_enabled": true,
   "bridge_port": 8765,
   "bridge_token": "",
-  "_allow_shell_doc": "Keep false. Raise it through config/cgmd_hub_allow.json grants (they expire and are revocable in one edit)."
+  "_allow_shell_doc": "Keep false. Raise it through config/cgmd_hub_allow.json grants (they expire and are revocable in one edit).",
+  "_allow_legacy_desk_actions_doc": "Keep false to prevent remote deskfix and sync-with-desk jobs from changing or starting legacy Arena Desk tasks. Only change locally after an explicit decision to restore the old desk."
 }
