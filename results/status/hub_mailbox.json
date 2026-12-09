@@ -1,6 +1,6 @@
 {
     "schema":  "cgmd.mailbox.worker.v1",
-    "generated_at":  "2026-12-09T09:14:18+08:00",
+    "generated_at":  "2026-12-09T09:16:19+08:00",
     "host":  "DESKTOP-IEUDGS5",
     "ref":  "hub/mailbox",
     "state":  "ran",
@@ -188,7 +188,10 @@
                      "2026-12-09 09:12:42 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261208T092959-1ac2 (krea2) -\u003e ok: krea2 weights -\u003e ok",
                      "2026-12-09 09:13:14 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-09 09:13:59 [INFO] job kind=krea2",
-                     "2026-12-09 09:14:13 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261208T093001-7e1c (krea2) -\u003e ok: krea2 weights -\u003e ok"
+                     "2026-12-09 09:14:13 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261208T093001-7e1c (krea2) -\u003e ok: krea2 weights -\u003e ok",
+                     "2026-12-09 09:15:14 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-09 09:16:02 [INFO] job kind=krea2",
+                     "2026-12-09 09:16:15 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261208T093002-7c99 (krea2) -\u003e ok: krea2 weights -\u003e ok"
                  ],
     "call_tail":  [
 
@@ -332,13 +335,20 @@
               ],
     "processed":  [
                       {
-                          "id":  "20261208T093001-7e1c",
+                          "id":  "20261208T093002-7c99",
                           "kind":  "krea2",
                           "status":  "ok",
                           "summary":  "krea2 weights -\u003e ok"
                       }
                   ],
     "recent":  [
+                   {
+                       "id":  "20261208T093002-7c99",
+                       "kind":  "krea2",
+                       "status":  "ok",
+                       "summary":  "krea2 weights -\u003e ok",
+                       "finished_at":  "2026-12-09T09:16:15+08:00"
+                   },
                    {
                        "id":  "20261208T093001-7e1c",
                        "kind":  "krea2",
@@ -471,13 +481,6 @@
                        "status":  "fail",
                        "summary":  "browser -\u003e fail: browser: Error: BrowserType.launch: Executable doesn\u0027t exist at C:\\Users\\BNI\\AppData\\Local\\ms-playwright\\chromium_headless_shell-1255\\chrome-headless-shell-win64\\chrome-headless-shell.exe\n╔════════════════════════════════════════════════════════════╗\n║ Looks like Playwright was just installed or updated.       ║\n║ Please run the following command to download new browsers: ║\n║                                                            ║\n║     playwright install                                     ║\n║                                                            ║\n║ \u003c3 Playwright Team                                         ║\n╚════════════════════════════════════════════════════════════╝",
                        "finished_at":  "2026-12-08T15:58:43+08:00"
-                   },
-                   {
-                       "id":  "20261208T075228-123b",
-                       "kind":  "browser",
-                       "status":  "unsupported",
-                       "summary":  "unknown kind: browser",
-                       "finished_at":  "2026-12-08T15:52:36+08:00"
                    }
                ]
 }
