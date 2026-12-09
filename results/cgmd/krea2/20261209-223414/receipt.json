@@ -1,12 +1,36 @@
 {
   "schema": "cgmd.krea2.experiments.v1",
-  "ok": false,
-  "experiments": [],
+  "ok": true,
+  "experiments": [
+    {
+      "name": "west8_ref04",
+      "width": 1792,
+      "height": 1008,
+      "denoise": 0.45,
+      "seed": 77094284,
+      "steps": 10,
+      "cfg": 1.0,
+      "sampler": "res_multistep",
+      "scheduler": "simple",
+      "prompt": "masterpiece, best quality, very aesthetic, Highly detailed dark baroque anime portrait of an elegant young woman with long dark blue-black hair, holding an iridescent peacock feather fan, ornate gold jewelry, emerald and teal eye makeup, black lace, layered ribbons, deep shadows, jewel tones, intricate feather barbs, crisp eyes, luminous skin, cinematic side and rim lighting, preserve the reference composition and facial structure, no text, no logo, no signature, no watermark.",
+      "loras": [],
+      "shift": 3.1,
+      "ok": true,
+      "started_at": "2026-12-09T14:34:37Z",
+      "prompt_id": "85ccc216-1577-43eb-9342-e9a6641fbae0",
+      "sample": "C:\\cgmd\\0fuye\\media\\krea2\\20261209-223414\\krea2_west8_ref04_seed77094284_1792x1008_denoise0_45_steps10_res_multistep.png",
+      "bytes": 2351779,
+      "sha256": "34ab2a58aa7e73a95e8ae0352f88076f791e23db252b4f595f71fc1599fdbb09",
+      "seconds": 216.4
+    }
+  ],
   "source": "C:\\cgmd\\0fuye\\media\\refs\\douyin\\20261209-103206\\原片_04_3840x2160.jpg",
   "source_sha256": "66d7c8d46a2896f5c6508de9b8bb518c3d7b10f91a0bb040525352feb3561d6b",
   "prompt": "masterpiece, best quality, very aesthetic, Highly detailed dark baroque anime portrait of an elegant young woman with long dark blue-black hair, holding an iridescent peacock feather fan, ornate gold jewelry, emerald and teal eye makeup, black lace, layered ribbons, deep shadows, jewel tones, intricate feather barbs, crisp eyes, luminous skin, cinematic side and rim lighting, preserve the reference composition and facial structure, no text, no logo, no signature, no watermark.",
   "model": "krea2_turbo_fp8_scaled.safetensors",
   "text_encoder": "qwen3vl_4b_fp8_scaled.safetensors",
   "vae": "qwen_image_vae.safetensors",
-  "loras": []
+  "loras": [],
+  "summary": "1/1 Krea2 experiments generated",
+  "seconds": 238.77
 }
