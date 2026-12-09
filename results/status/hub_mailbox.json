@@ -1,6 +1,6 @@
 {
     "schema":  "cgmd.mailbox.worker.v1",
-    "generated_at":  "2026-12-09T18:17:24+08:00",
+    "generated_at":  "2026-12-09T18:39:03+08:00",
     "host":  "DESKTOP-IEUDGS5",
     "ref":  "hub/mailbox",
     "state":  "ran",
@@ -177,37 +177,6 @@
                      "20261208T065542-765c":  1
                  },
     "log_tail":  [
-                     "2026-12-09 16:04:50 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7de2a812-0fuye-jobs] job 20261209T072302-9fcc (krea2) -\u003e ok: krea2 survey -\u003e ok: Krea 2 survey: ok",
-                     "2026-12-09 16:08:17 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-09 16:09:32 [INFO] job kind=deskfix",
-                     "2026-12-09 16:13:14 [WARN] panel did not come back on 18765: stopped any ArenaDesk.exe | arena-desk-panel started | launch_panel.ps1 run | direct pythonw.exe server.py --port 18765 | nothing listening on 18765 or 8765",
-                     "2026-12-09 16:13:24 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7de2a812-0fuye-jobs] job 20261209T074805-8658 (deskfix) -\u003e fail: panel DOWN | boot task trigger 1 | launched False | self-heal broken | branch arena/7de2a812-0fuye",
-                     "2026-12-09 16:17:17 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-09 16:18:21 [INFO] job kind=krea2",
-                     "2026-12-09 16:18:21 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/71b0ac68-0fuye] job 20261209T081357-9a32 (krea2) -\u003e unsupported: krea2: action must be survey, weights, sample, experiments or loras",
-                     "2026-12-09 16:23:03 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-09 16:24:09 [INFO] job kind=deskfix",
-                     "2026-12-09 16:27:51 [WARN] panel did not come back on 18765: stopped any ArenaDesk.exe | arena-desk-panel started | launch_panel.ps1 run | direct pythonw.exe server.py --port 18765 | nothing listening on 18765 or 8765",
-                     "2026-12-09 16:28:01 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/71b0ac68-0fuye] job 20261209T082229-b66e (deskfix) -\u003e fail: panel DOWN | boot task trigger 1 | launched False | self-heal broken | branch arena/71b0ac68-0fuye",
-                     "2026-12-09 16:31:27 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-09 16:32:35 [INFO] job kind=krea2",
-                     "2026-12-09 16:32:35 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/71b0ac68-0fuye] job 20261209T083056-220c (krea2) -\u003e unsupported: krea2: package_dir has no results receipt.json",
-                     "2026-12-09 16:35:14 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-09 16:36:22 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/71b0ac68-0fuye] job 20261209T083558-8c73 (unknown) -\u003e error: peer request JSON could not be parsed",
-                     "2026-12-09 16:39:27 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-09 16:41:02 [INFO] job kind=krea2",
-                     "2026-12-09 16:41:02 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7de2a812-0fuye-jobs] job 20261209T081627-b07a (krea2) -\u003e unsupported: krea2: action must be survey, weights, sample, experiments or package",
-                     "2026-12-09 16:44:29 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-09 16:45:40 [INFO] job kind=krea2",
-                     "2026-12-09 16:45:40 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/71b0ac68-0fuye-jobs] job 20261209T084143-958f (krea2) -\u003e unsupported: krea2: package_dir has no results receipt.json",
-                     "2026-12-09 16:49:29 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-09 16:50:35 [INFO] job kind=krea2",
-                     "2026-12-09 16:58:23 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/71b0ac68-0fuye-jobs] job 20261209T084856-f946 (krea2) -\u003e ok: krea2 experiments -\u003e ok: 5/5 Krea2 experiments generated",
-                     "2026-12-09 17:02:19 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-09 17:02:51 [INFO] job kind=deskfix",
-                     "2026-12-09 17:06:35 [WARN] panel did not come back on 18765: stopped any ArenaDesk.exe | arena-desk-panel started | launch_panel.ps1 run | direct pythonw.exe server.py --port 18765 | nothing listening on 18765 or 8765",
-                     "2026-12-09 17:08:25 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/000-deploy-jobs] job 20261209T085013-22c3 (deskfix) -\u003e fail: panel DOWN | boot task trigger 1 | launched False | self-heal broken | branch arena/7de2a812-0fuye",
-                     "2026-12-09 17:11:24 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-09 17:12:40 [INFO] job kind=krea2",
                      "2026-12-09 17:12:41 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/71b0ac68-0fuye-jobs] job 20261209T091002-a4a4 (krea2) -\u003e fail: krea2 experiments -\u003e fail: Krea2 experiment batch failed",
                      "2026-12-09 17:16:25 [INFO] mailbox: 0 queued, running at most 1",
@@ -236,7 +205,38 @@
                      "2026-12-09 18:09:23 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-09 18:14:27 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-09 18:14:56 [INFO] job kind=krea2",
-                     "2026-12-09 18:15:09 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/000-krea2-tuning-jobs] job 20261209T101011-d38d (krea2) -\u003e fail: krea2 loras -\u003e fail: download: 0/4 ready (error, error, error, error)"
+                     "2026-12-09 18:15:09 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/000-krea2-tuning-jobs] job 20261209T101011-d38d (krea2) -\u003e fail: krea2 loras -\u003e fail: download: 0/4 ready (error, error, error, error)",
+                     "2026-12-09 18:18:14 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-09 18:18:45 [INFO] job kind=krea2",
+                     "2026-12-09 18:18:45 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/000-krea2-tuning-jobs] job 20261209T101013-77dc (krea2) -\u003e fail: krea2 experiments -\u003e fail: Krea2 experiment batch failed",
+                     "2026-12-09 18:25:09 [WARN] peer hukeying85-ux/FDE-the-Guidance-Book-of-Forward-Deployed-Engineer unreachable: arena/7ed6241a-0fuye: branch not published yet | arena/e6ffa903-fde-the-guidance-book-of-forwa: git.exe : fatal: unable to access \u0027https://github.com/hukeying85-ux/FDE-the-Guidance-Book-of-Forward-Deployed-Engineer.",
+                     "git/\u0027: schannel: failed to receive hand",
+                     "2026-12-09 18:25:41 [WARN] peer hukeying85-ux/skills unreachable: arena/7ed6241a-0fuye: git.exe : fatal: unable to access \u0027https://github.com/hukeying85-ux/skills.git/\u0027: schannel: failed to receive handshake",
+                     ", SSL/TLS connection failed",
+                     "所在位置 C:\\cg",
+                     "2026-12-09 18:26:13 [WARN] peer hukeying85-ux/mu unreachable: arena/7ed6241a-0fuye: git.exe : fatal: unable to access \u0027https://github.com/hukeying85-ux/mu.git/\u0027: schannel: failed to receive handshake, SS",
+                     "L/TLS connection failed",
+                     "所在位置 C:\\cgmd\\0",
+                     "2026-12-09 18:26:45 [WARN] peer hukeying85-ux/AgentArena unreachable: arena/7ed6241a-0fuye: git.exe : fatal: unable to access \u0027https://github.com/hukeying85-ux/AgentArena.git/\u0027: schannel: failed to receive hands",
+                     "hake, SSL/TLS connection failed",
+                     "所在位置 C",
+                     "2026-12-09 18:27:02 [WARN] mailbox push rejected (attempt 1): git.exe : fatal: unable to access \u0027https://github.com/hukeying85-ux/0fuye.git/\u0027: schannel: failed to receive handshake,",
+                     " SSL/TLS connection failed",
+                     "所在位置 C:\\cgmd\\0fuye\\skills\\cgmd-hub\\runner\\Invoke-CgmdMailbox.ps1:145 字符: 19",
+                     "+         $output = \u0026 git -C $Directory @GitArgs 2\u003e\u00261 | Out-String",
+                     "+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+                     "    + CategoryInfo          : NotSpecified: (fatal: unable t...nnection failed:String) [], RemoteException",
+                     "    + FullyQualifiedErrorId : NativeCommandError",
+                     "2026-12-09 18:27:34 [WARN] mailbox rebase failed: git.exe : fatal: unable to access \u0027https://github.com/hukeying85-ux/0fuye.git/\u0027: schannel: failed to receive handshake,",
+                     " SSL/TLS connection failed",
+                     "所在位置 C:\\cgmd\\0fuye\\skills\\cgmd-hub\\runner\\Invoke-CgmdMailbox.ps1:145 字符: 19",
+                     "+         $output = \u0026 git -C $Directory @GitArgs 2\u003e\u00261 | Out-String",
+                     "+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+                     "    + CategoryInfo          : NotSpecified: (fatal: unable t...nnection failed:String) [], RemoteException",
+                     "    + FullyQualifiedErrorId : NativeCommandError",
+                     "2026-12-09 18:32:20 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-09 18:33:07 [INFO] job kind=krea2",
+                     "2026-12-09 18:35:31 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/000-krea2-tuning-jobs] job 20261209T102449-aecc (krea2) -\u003e fail: krea2 loras -\u003e fail: download: 2/4 ready (downloaded, error, error, downloaded)"
                  ],
     "call_tail":  [
 
@@ -399,13 +399,27 @@
               ],
     "processed":  [
                       {
-                          "id":  "20261209T101011-d38d",
+                          "id":  "20261209T102449-aecc",
                           "kind":  "krea2",
                           "status":  "fail",
-                          "summary":  "krea2 loras -\u003e fail: download: 0/4 ready (error, error, error, error)"
+                          "summary":  "krea2 loras -\u003e fail: download: 2/4 ready (downloaded, error, error, downloaded)"
                       }
                   ],
     "recent":  [
+                   {
+                       "id":  "20261209T102449-aecc",
+                       "kind":  "krea2",
+                       "status":  "fail",
+                       "summary":  "krea2 loras -\u003e fail: download: 2/4 ready (downloaded, error, error, downloaded)",
+                       "finished_at":  "2026-12-09T18:35:30+08:00"
+                   },
+                   {
+                       "id":  "20261209T101013-77dc",
+                       "kind":  "krea2",
+                       "status":  "fail",
+                       "summary":  "krea2 experiments -\u003e fail: Krea2 experiment batch failed",
+                       "finished_at":  "2026-12-09T18:18:45+08:00"
+                   },
                    {
                        "id":  "20261209T101011-d38d",
                        "kind":  "krea2",
@@ -531,20 +545,6 @@
                        "status":  "unsupported",
                        "summary":  "krea2: action must be survey, weights, sample, experiments or loras",
                        "finished_at":  "2026-12-09T16:18:21+08:00"
-                   },
-                   {
-                       "id":  "20261209T074805-8658",
-                       "kind":  "deskfix",
-                       "status":  "fail",
-                       "summary":  "panel DOWN | boot task trigger 1 | launched False | self-heal broken | branch arena/7de2a812-0fuye",
-                       "finished_at":  "2026-12-09T16:13:24+08:00"
-                   },
-                   {
-                       "id":  "20261209T072302-9fcc",
-                       "kind":  "krea2",
-                       "status":  "ok",
-                       "summary":  "krea2 survey -\u003e ok: Krea 2 survey: ok",
-                       "finished_at":  "2026-12-09T16:04:50+08:00"
                    }
                ]
 }
