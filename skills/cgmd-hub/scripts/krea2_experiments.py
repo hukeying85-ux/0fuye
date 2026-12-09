@@ -24,7 +24,7 @@ BASE = 'http://127.0.0.1:%d' % PORT
 MODEL_ROOT = Path('F:/cgmd/models/ComfyUI/models')
 REPO = Path('F:/apps/ComfyUI/repo')
 RUNS = Path('F:/cgmd/runs/krea2')
-SOURCE_ROOT = Path('C:/cgmd/0fuye/results/cgmd/douyin')
+SOURCE_ROOT = Path('C:/cgmd/0fuye/media/refs/douyin')
 MODEL_FILES = {
     'unet': MODEL_ROOT / 'diffusion_models/krea2_turbo_fp8_scaled.safetensors',
     'clip': MODEL_ROOT / 'text_encoders/qwen3vl_4b_fp8_scaled.safetensors',

@@ -89,9 +89,6 @@ results/cgmd/douyin/**/*.jpg
 results/cgmd/douyin/**/*.jpeg
 results/cgmd/douyin/**/*.png
 results/cgmd/douyin/**/*.webp
-# Curated reference explicitly requested in this session; keep this exception
-# narrow so routine Douyin downloads remain off-git.
-!results/cgmd/douyin/20261209-113721/*.mp4
 
 # rendered 4K deliverables live in the workspace and on Drive, not in git
 media/wallpapers_catmouse/*.jpg

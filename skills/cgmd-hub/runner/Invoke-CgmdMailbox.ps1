@@ -1719,8 +1719,40 @@ function Invoke-JobBrowser {
 function Invoke-JobKrea2 {
     param($JobArgs)
     $action = [string](Get-Property $JobArgs 'action' 'survey')
-    if (@('survey', 'weights', 'sample', 'experiments') -notcontains $action) {
-        return [ordered]@{ status = 'unsupported'; summary = 'krea2: action must be survey, weights, sample or experiments' }
+    if (@('survey', 'weights', 'sample', 'experiments', 'package') -notcontains $action) {
+        return [ordered]@{ status = 'unsupported'; summary = 'krea2: action must be survey, weights, sample, experiments or package' }
+    }
+    if ($action -eq 'package') {
+        $packageDir = [string](Get-Property $JobArgs 'package_dir' '')
+        if ($packageDir -notmatch '^\d{8}-\d{6}$') {
+            return [ordered]@{ status = 'unsupported'; summary = 'krea2: package_dir must be a yyyymmdd-HHMMSS directory name' }
+        }
+        $resultRoot = [System.IO.Path]::GetFullPath((Join-Path (Join-Path (Join-Path $RepoPath 'results') 'cgmd\krea2') $packageDir))
+        $mediaRoot = [System.IO.Path]::GetFullPath((Join-Path (Join-Path (Join-Path $RepoPath 'media') 'krea2') $packageDir))
+        if (-not (Test-Path -LiteralPath (Join-Path $resultRoot 'receipt.json') -PathType Leaf)) {
+            return [ordered]@{ status = 'unsupported'; summary = 'krea2: package_dir has no results receipt.json' }
+        }
+        $allowed = @('.png', '.jpg', '.jpeg', '.webp', '.json', '.md')
+        $files = @()
+        foreach ($root in @($resultRoot, $mediaRoot)) {
+            if (Test-Path -LiteralPath $root) {
+                $files += @(Get-ChildItem -LiteralPath $root -File | Where-Object { $allowed -contains $_.Extension.ToLowerInvariant() })
+            }
+        }
+        $totalBytes = [long](($files | Measure-Object -Property Length -Sum).Sum)
+        if ($files.Count -eq 0 -or $files.Count -gt 32 -or $totalBytes -gt 128MB) {
+            return [ordered]@{ status = 'unsupported'; summary = ('krea2: package_dir exceeds bounds ({0} files, {1} bytes)' -f $files.Count, $totalBytes) }
+        }
+        $relFiles = @($files | ForEach-Object { $_.FullName.Substring($RepoPath.Length).TrimStart([char[]]@('\', '/')) -replace '\\', '/' })
+        $add = Invoke-Git -Directory $RepoPath -GitArgs (@('add', '-f', '--') + $relFiles)
+        if ($add.Code -ne 0) {
+            return [ordered]@{ status = 'fail'; summary = ('krea2: package git add failed: ' + ([string]$add.Output).Trim()) }
+        }
+        return [ordered]@{
+            status  = 'ok'
+            summary = ('krea2 -> ok: packaged {0} file(s), {1} bytes from {2}' -f $files.Count, $totalBytes, $packageDir)
+            detail  = [ordered]@{ package_dir = $packageDir; files = $relFiles; bytes = $totalBytes }
+        }
     }
     $python = Get-ComicPython
     $scriptFile = Join-Path (Join-Path $RepoPath 'skills\cgmd-hub\scripts') 'deploy_krea2.py'
@@ -1729,14 +1761,18 @@ function Invoke-JobKrea2 {
     }
     $stamp = Get-Date -Format 'yyyyMMdd-HHmmss'
     $outRoot = Join-Path (Join-Path (Join-Path $RepoPath 'results') 'cgmd\krea2') $stamp
+    $mediaRoot = Join-Path (Join-Path $RepoPath 'media') ('krea2\' + $stamp)
     New-Item -ItemType Directory -Path $outRoot -Force | Out-Null
+    if ($action -in @('sample', 'experiments')) {
+        New-Item -ItemType Directory -Path $mediaRoot -Force | Out-Null
+    }
     $receiptFile = Join-Path $outRoot 'receipt.json'
     $logFile = Join-Path $script:StateDir ('krea2-' + $stamp + '.log')
     $defaultLimit = $(if ($action -eq 'experiments') { 2400 } else { 1800 })
     $limit = [math]::Max(120, [math]::Min($MaxJobSeconds, [int](Get-Property $JobArgs 'timeout_s' $defaultLimit)))
     if ($action -eq 'sample') {
         $scriptFile = Join-Path (Join-Path $RepoPath 'skills\cgmd-hub\scripts') 'krea2_sample.py'
-        $line = $python + ' "' + $scriptFile + '" --timeout ' + [string]([math]::Max(120, $limit - 240)) + ' --outdir "' + $outRoot + '" --out "' + $receiptFile + '"'
+        $line = $python + ' "' + $scriptFile + '" --timeout ' + [string]([math]::Max(120, $limit - 240)) + ' --outdir "' + $mediaRoot + '" --out "' + $receiptFile + '"'
     } elseif ($action -eq 'experiments') {
         $spec = Get-Property $JobArgs 'spec' $null
         if ($null -eq $spec) {
@@ -1748,7 +1784,7 @@ function Invoke-JobKrea2 {
         }
         $specFile = Join-Path $outRoot 'spec.json'
         [System.IO.File]::WriteAllText($specFile, ($spec | ConvertTo-Json -Depth 12 -Compress), (New-Object System.Text.UTF8Encoding($false)))
-        $line = $python + ' "' + $scriptFile + '" --spec "' + $specFile + '" --timeout ' + [string]([math]::Max(120, $limit - 300)) + ' --outdir "' + $outRoot + '" --out "' + $receiptFile + '"'
+        $line = $python + ' "' + $scriptFile + '" --spec "' + $specFile + '" --timeout ' + [string]([math]::Max(120, $limit - 300)) + ' --outdir "' + $mediaRoot + '" --out "' + $receiptFile + '"'
     } else {
         $line = $python + ' "' + $scriptFile + '" --action ' + $action + ' --budget ' + [string]$limit + ' --out "' + $receiptFile + '"'
     }
@@ -1762,7 +1798,7 @@ function Invoke-JobKrea2 {
         $receiptSummary = [string](Get-Property $receipt 'summary' '')
         if ($receiptSummary) { $summary += ': ' + $receiptSummary }
     }
-    return [ordered]@{ status = $status; summary = $summary; detail = [ordered]@{ receipt = $receipt; exit_code = $code; seconds = $watch.Elapsed.TotalSeconds }; logs_tail = @(Get-Tail -Path $logFile -Count 40) }
+    return [ordered]@{ status = $status; summary = $summary; detail = [ordered]@{ receipt = $receipt; exit_code = $code; seconds = $watch.Elapsed.TotalSeconds; outdir = $outRoot; media_dir = $mediaRoot }; logs_tail = @(Get-Tail -Path $logFile -Count 40) }
 }
 
 function Invoke-JobPipeline {

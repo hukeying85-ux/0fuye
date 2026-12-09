@@ -15,8 +15,9 @@
 - 解析链接：<https://www.iesdouyin.com/share/note/7715806010144869686/>
 - 标题：`INFP Beat(infp小曲)一Grimmmz`
 - 作者：`West·Trail`
-- 目录：`results/cgmd/douyin/20261209-103206/`
-- 总览图：`results/cgmd/douyin/20261209-103206/contact_sheet.jpg`
+- 媒体目录：`media/refs/douyin/20261209-103206/`
+- 抓取回执：`results/cgmd/douyin/20261209-103206/receipt.json`
+- 总览图：`media/refs/douyin/20261209-103206/contact_sheet.jpg`
 
 | 文件 | 像素 | 字节 | SHA-256 |
 |---|---:|---:|---|
@@ -43,7 +44,8 @@
 - 解析链接：<https://www.iesdouyin.com/share/note/7702027727570855346/>
 - 标题：`Krea2本地部署教程 #comfyui #krea2 #ai生图 #本地部署`
 - 作者：`等我去洗个澡`
-- 目录：`results/cgmd/douyin/20261209-113721/`
+- 媒体目录：`media/refs/douyin/20261209-113721/`
+- 抓取回执：`results/cgmd/douyin/20261209-113721/receipt.json`
 - 文件：`原片_7702027727570855346_direct_01.mp4`
 - 大小：14650187 字节
 - SHA-256：`565422138f0618d18012f13d38ec4ca518cc0a745e1c34b810dae202d1b0c90c`
