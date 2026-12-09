@@ -1,6 +1,6 @@
 {
     "schema":  "cgmd.mailbox.worker.v1",
-    "generated_at":  "2026-12-09T14:46:00+08:00",
+    "generated_at":  "2026-12-09T14:49:43+08:00",
     "host":  "DESKTOP-IEUDGS5",
     "ref":  "hub/mailbox",
     "state":  "ran",
@@ -177,9 +177,6 @@
                      "20261208T065542-765c":  1
                  },
     "log_tail":  [
-                     "2026-12-09 12:17:14 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-09 12:21:26 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-09 12:22:52 [WARN] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye unreachable: arena/41f575b6-0fuye: git.exe : fatal: unable to access \u0027https://github.com/hukeying85-ux/0fuye.git/\u0027: schannel: failed to receive handshake,",
                      " SSL/TLS connection failed",
                      "所在位置 C:\\cgm",
                      "2026-12-09 12:25:14 [INFO] mailbox: 0 queued, running at most 1",
@@ -236,7 +233,10 @@
                      "2026-12-09 14:39:30 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261209T063822-8a44 (unknown) -\u003e error: peer request JSON could not be parsed",
                      "2026-12-09 14:42:16 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-09 14:43:28 [INFO] job kind=krea2",
-                     "2026-12-09 14:43:37 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261209T064213-1b6b (krea2) -\u003e ok: krea2 survey -\u003e ok"
+                     "2026-12-09 14:43:37 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261209T064213-1b6b (krea2) -\u003e ok: krea2 survey -\u003e ok",
+                     "2026-12-09 14:46:17 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-09 14:47:26 [INFO] job kind=ping",
+                     "2026-12-09 14:47:27 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7de2a812-0fuye-jobs] job 20261209T064522-507b (ping) -\u003e ok: DESKTOP-IEUDGS5 alive, gmx 2025.1, 1 gpu(s)"
                  ],
     "call_tail":  [
 
@@ -270,7 +270,7 @@
                       "peer":  "hukeying85-ux/0fuye#arena/7ed6241a-0fuye",
                       "status":  "ran",
                       "ran":  1,
-                      "note":  "25 branch(es) scanned",
+                      "note":  "26 branch(es) scanned",
                       "refs":  [
                                    "arena/7ed6241a-0fuye",
                                    "arena/32cd826e-0fuye",
@@ -287,6 +287,7 @@
                                    "arena/75ec1e4b-0fuye",
                                    "arena/7a7d9004-0fuye",
                                    "arena/7a7d9004-0fuye-jobs",
+                                   "arena/7de2a812-0fuye-jobs",
                                    "arena/88ba3795-0fuye",
                                    "arena/95a370ee-0fuye",
                                    "arena/95a370ee-0fuye-jobs",
@@ -393,13 +394,20 @@
               ],
     "processed":  [
                       {
-                          "id":  "20261209T064213-1b6b",
-                          "kind":  "krea2",
+                          "id":  "20261209T064522-507b",
+                          "kind":  "ping",
                           "status":  "ok",
-                          "summary":  "krea2 survey -\u003e ok"
+                          "summary":  "DESKTOP-IEUDGS5 alive, gmx 2025.1, 1 gpu(s)"
                       }
                   ],
     "recent":  [
+                   {
+                       "id":  "20261209T064522-507b",
+                       "kind":  "ping",
+                       "status":  "ok",
+                       "summary":  "DESKTOP-IEUDGS5 alive, gmx 2025.1, 1 gpu(s)",
+                       "finished_at":  "2026-12-09T14:47:27+08:00"
+                   },
                    {
                        "id":  "20261209T064213-1b6b",
                        "kind":  "krea2",
@@ -532,13 +540,6 @@
                        "status":  "fail",
                        "summary":  "panel DOWN | boot task trigger 1 | launched False | self-heal broken | branch arena/71b0ac68-0fuye",
                        "finished_at":  "2026-12-09T10:51:21+08:00"
-                   },
-                   {
-                       "id":  "20261209T023131-5650",
-                       "kind":  "douyin",
-                       "status":  "ok",
-                       "summary":  "douyin -\u003e ok: 8 张候选图片（未证实原始上传） -\u003e C:\\cgmd\\0fuye\\results\\cgmd\\douyin\\20261209-103206",
-                       "finished_at":  "2026-12-09T10:43:46+08:00"
                    }
                ]
 }
