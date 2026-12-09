@@ -1,0 +1,12 @@
+{
+  "schema": "cgmd.krea2.experiments.v1",
+  "ok": false,
+  "experiments": [],
+  "source": "C:\\cgmd\\0fuye\\media\\refs\\douyin\\20261209-103206\\原片_06_3840x2160.jpg",
+  "source_sha256": "3d911496ac639cffd273e65c137ea1440347364602cefe02b1936a4f5dfa8416",
+  "prompt": "masterpiece, best quality, very aesthetic, Highly detailed anime portrait of a young woman with long blonde hair among yellow wildflowers, eyes gently closed, white dress, windblown hair, golden hour backlight, warm green and gold palette, intricate flowers, soft cinematic atmosphere, preserve the reference composition and facial structure, no text, no logo, no signature, no watermark.",
+  "model": "krea2_turbo_fp8_scaled.safetensors",
+  "text_encoder": "qwen3vl_4b_fp8_scaled.safetensors",
+  "vae": "qwen_image_vae.safetensors",
+  "loras": []
+}
