@@ -1,0 +1,33 @@
+{
+  "args": {
+    "action": "experiments",
+    "spec": {
+      "experiments": [
+        {
+          "cfg": 1.0,
+          "denoise": 0.45,
+          "height": 1008,
+          "name": "west8_ref06",
+          "sampler": "res_multistep",
+          "scheduler": "simple",
+          "seed": 77094284,
+          "shift": 3.1,
+          "steps": 10,
+          "width": 1792
+        }
+      ],
+      "prompt": "masterpiece, best quality, very aesthetic, Highly detailed anime portrait of a young woman with long blonde hair among yellow wildflowers, eyes gently closed, white dress, windblown hair, golden hour backlight, warm green and gold palette, intricate flowers, soft cinematic atmosphere, preserve the reference composition and facial structure, no text, no logo, no signature, no watermark.",
+      "source_dir": "C:/cgmd/0fuye/media/refs/douyin/20261209-103206",
+      "source_index": 6
+    },
+    "timeout_s": 1800
+  },
+  "created_at": "2026-12-09T13:50:02+00:00",
+  "from": "user",
+  "host": "e2b.local",
+  "id": "20261209T135002-8ce1",
+  "kind": "krea2",
+  "note": "West-Trail all-eight final batch: west8_ref06",
+  "schema": "cgmd.mailbox.request.v1",
+  "timeout_s": 1800
+}
