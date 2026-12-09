@@ -44,12 +44,12 @@ def graph(image_name, seed=77094284):
         '2': {'class_type': 'CLIPLoader', 'inputs': {'clip_name': 'qwen3vl_4b_fp8_scaled.safetensors', 'type': 'krea2', 'device': 'default'}},
         '3': {'class_type': 'VAELoader', 'inputs': {'vae_name': 'qwen_image_vae.safetensors'}},
         '4': {'class_type': 'LoadImage', 'inputs': {'image': image_name}},
-        '5': {'class_type': 'ImageScale', 'inputs': {'image': ['4', 0], 'upscale_method': 'lanczos', 'width': 1024, 'height': 2048, 'crop': 'center'}},
+        '5': {'class_type': 'ImageScale', 'inputs': {'image': ['4', 0], 'upscale_method': 'lanczos', 'width': 1760, 'height': 1000, 'crop': 'disabled'}},
         '6': {'class_type': 'VAEEncode', 'inputs': {'pixels': ['5', 0], 'vae': ['3', 0]}},
         '7': {'class_type': 'CLIPTextEncode', 'inputs': {'clip': ['2', 0], 'text': PROMPT}},
         '8': {'class_type': 'ConditioningZeroOut', 'inputs': {'conditioning': ['7', 0]}},
         '9': {'class_type': 'KSampler', 'inputs': {'model': ['1', 0], 'positive': ['7', 0], 'negative': ['8', 0],
-              'latent_image': ['6', 0], 'seed': seed, 'steps': 8, 'cfg': 1.0, 'sampler_name': 'euler', 'scheduler': 'simple', 'denoise': 0.6}},
+              'latent_image': ['6', 0], 'seed': seed, 'steps': 8, 'cfg': 1.0, 'sampler_name': 'euler', 'scheduler': 'simple', 'denoise': 0.3}},
         '10': {'class_type': 'VAEDecode', 'inputs': {'samples': ['9', 0], 'vae': ['3', 0]}},
         '11': {'class_type': 'SaveImage', 'inputs': {'images': ['10', 0], 'filename_prefix': 'krea2_hutao_sample'}},
     }
@@ -64,7 +64,7 @@ def upload(path):
 
 def run(outdir, timeout):
     result = {'schema': 'cgmd.krea2.sample.v1', 'ok': False, 'steps': 8, 'cfg': 1.0,
-              'denoise': 0.6, 'seed': 77094284, 'native_size': [1024, 2048], 'prompt': PROMPT}
+              'denoise': 0.3, 'seed': 77094284, 'native_size': [1760, 1000], 'prompt': PROMPT}
     proc = None
     log_handle = None
     try:
@@ -73,7 +73,7 @@ def run(outdir, timeout):
                  MODEL_ROOT / 'vae/qwen_image_vae.safetensors']
         if not all(p.is_file() for p in files):
             raise RuntimeError('Krea model components are incomplete; no sample generated')
-        sources = sorted(SOURCE.glob('*/原片_01_1440x1632.jpg'), key=lambda p: p.stat().st_mtime, reverse=True)
+        sources = sorted(SOURCE.glob('*/原片_03_2541x1440.jpg'), key=lambda p: p.stat().st_mtime, reverse=True)
         if not sources:
             raise RuntimeError('non-watermarked JPEG source candidate not found')
         src = sources[0]
@@ -120,7 +120,7 @@ def run(outdir, timeout):
                 images = item.get('outputs', {}).get('11', {}).get('images', [])
                 if images:
                     source = RUNS / 'output' / images[0].get('subfolder', '') / images[0]['filename']
-                    target = outdir / 'krea2_hutao_sample_native_1024x2048.png'
+                    target = outdir / 'krea2_hutao_sample_native_1760x1000_denoise03.png'
                     shutil.copyfile(source, target)
                     result.update(ok=True, sample=str(target), summary='one Krea2 native sample generated')
                     return result
