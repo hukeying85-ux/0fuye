@@ -1,20 +1,20 @@
 {
     "schema":  "cgmd.desk.selfheal.v1",
-    "generated_at":  "2026-12-09T12:29:14+08:00",
+    "generated_at":  "2026-12-09T12:33:35+08:00",
     "host":  "DESKTOP-IEUDGS5",
     "branch":  "arena/71b0ac68-0fuye",
-    "head":  "3ab06190d",
-    "trigger":  "poll",
-    "status":  "repaired",
+    "head":  "d41ad1e9d",
+    "trigger":  "scheduled",
+    "status":  "broken",
     "repaired":  [
-                     "poll-task"
+
                  ],
     "checks":  [
                    {
                        "name":  "poll-task",
-                       "status":  "repaired",
-                       "detail":  "last run -0.3 min ago (result 0), started now",
-                       "seconds":  1.55
+                       "status":  "ok",
+                       "detail":  "Ready, last run 0.5 min ago (result 0)",
+                       "seconds":  1.97
                    },
                    {
                        "name":  "watchdog-task",
@@ -25,21 +25,33 @@
                    {
                        "name":  "poll-lock",
                        "status":  "ok",
-                       "detail":  "holder pid 28468 alive=True, age 0.1 min",
-                       "seconds":  0.05
+                       "detail":  "holder pid 0 alive=False, age 2.9 min",
+                       "seconds":  0.01
                    },
                    {
                        "name":  "mailbox",
                        "status":  "ok",
                        "detail":  "worker state ran, queued 0",
-                       "seconds":  0
+                       "seconds":  0.01
                    },
                    {
                        "name":  "poll-diagnostics",
                        "status":  "ok",
-                       "detail":  "worker report age 25.8 min",
+                       "detail":  "worker report age 28.6 min",
                        "seconds":  0.01
+                   },
+                   {
+                       "name":  "power",
+                       "status":  "ok",
+                       "detail":  "checked 45 min ago, AC sleep stays off",
+                       "seconds":  0.01
+                   },
+                   {
+                       "name":  "panel",
+                       "status":  "broken",
+                       "detail":  "127.0.0.1:18765 still closed | arena-desk-panel started; launch_panel.ps1 run",
+                       "seconds":  92.66
                    }
                ],
-    "signature":  "{\"schema\":\"cgmd.desk.selfheal.v1\",\"generated_at\":\"2026-12-09T12:29:14+08:00\",\"host\":\"DESKTOP-IEUDGS5\",\"branch\":\"arena/71b0ac68-0fuye\",\"head\":\"3ab06190d\",\"trigger\":\"poll\",\"status\":\"repaired\",\"repaired\":[\"poll-task\"],\"checks\":[{\"name\":\"poll-task\",\"status\":\"repaired\",\"detail\":\"last run -0.3 min ago (result 0), started now\",\"seconds\":1.55},{\"name\":\"watchdog-task\",\"status\":\"ok\",\"detail\":\"present, state Ready\",\"seconds\":0.8},{\"name\":\"poll-lock\",\"status\":\"ok\",\"detail\":\"holder pid 28468 alive=True, age 0.1 min\",\"seconds\":0.05},{\"name\":\"mailbox\",\"status\":\"ok\",\"detail\":\"worker state ran, queued 0\",\"seconds\":0},{\"name\":\"poll-diagnostics\",\"status\":\"ok\",\"detail\":\"worker report age 25.8 min\",\"seconds\":0.01}]}"
+    "signature":  "{\"schema\":\"cgmd.desk.selfheal.v1\",\"generated_at\":\"2026-12-09T12:33:35+08:00\",\"host\":\"DESKTOP-IEUDGS5\",\"branch\":\"arena/71b0ac68-0fuye\",\"head\":\"d41ad1e9d\",\"trigger\":\"scheduled\",\"status\":\"broken\",\"repaired\":[],\"checks\":[{\"name\":\"poll-task\",\"status\":\"ok\",\"detail\":\"Ready, last run 0.5 min ago (result 0)\",\"seconds\":1.97},{\"name\":\"watchdog-task\",\"status\":\"ok\",\"detail\":\"present, state Ready\",\"seconds\":0.8},{\"name\":\"poll-lock\",\"status\":\"ok\",\"detail\":\"holder pid 0 alive=False, age 2.9 min\",\"seconds\":0.01},{\"name\":\"mailbox\",\"status\":\"ok\",\"detail\":\"worker state ran, queued 0\",\"seconds\":0.01},{\"name\":\"poll-diagnostics\",\"status\":\"ok\",\"detail\":\"worker report age 28.6 min\",\"seconds\":0.01},{\"name\":\"power\",\"status\":\"ok\",\"detail\":\"checked 45 min ago, AC sleep stays off\",\"seconds\":0.01},{\"name\":\"panel\",\"status\":\"broken\",\"detail\":\"127.0.0.1:18765 still closed | arena-desk-panel started; launch_panel.ps1 run\",\"seconds\":92.66}]}"
 }
