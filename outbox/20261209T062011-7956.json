@@ -1,0 +1,18 @@
+{
+    "schema":  "cgmd.mailbox.result.v1",
+    "id":  "20261209T062011-7956",
+    "kind":  "douyin",
+    "status":  "fail",
+    "summary":  "douyin: package git add failed: git.exe : fatal: cannot change to \u0027add\u0027: No such file or directory\r\n所在位置 C:\\cgmd\\0fuye\\skills\\cgmd-hub\\runner\\Invoke-CgmdMailbox.ps1:145 字符: 19\r\n+         $output = \u0026 git -C $Directory @GitArgs 2\u003e\u00261 | Out-String\r\n+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\r\n    + CategoryInfo          : NotSpecified: (fatal: cannot c...le or directory:String) [], RemoteException\r\n    + FullyQualifiedErrorId : NativeCommandError",
+    "detail":  null,
+    "logs_tail":  [
+
+                  ],
+    "note":  "retry package Krea2 tutorial video after worker reload",
+    "requested_by":  "user",
+    "peer":  "hukeying85-ux/0fuye#arena/7ed6241a-0fuye",
+    "worker":  "DESKTOP-IEUDGS5",
+    "started_at":  "2026-12-09T14:21:35+08:00",
+    "finished_at":  "2026-12-09T14:21:36+08:00",
+    "seconds":  0.27
+}
