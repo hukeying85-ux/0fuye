@@ -1,6 +1,6 @@
 {
     "schema":  "cgmd.mailbox.worker.v1",
-    "generated_at":  "2026-12-09T16:34:53+08:00",
+    "generated_at":  "2026-12-09T16:38:50+08:00",
     "host":  "DESKTOP-IEUDGS5",
     "ref":  "hub/mailbox",
     "state":  "ran",
@@ -177,8 +177,6 @@
                      "20261208T065542-765c":  1
                  },
     "log_tail":  [
-                     "+         $output = \u0026 git -C $Directory @GitArgs 2\u003e\u00261 | Out-String",
-                     "+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
                      "    + CategoryInfo          : NotSpecified: (fatal: Cannot p... been disabled.:String) [], RemoteException",
                      "    + FullyQualifiedErrorId : NativeCommandError",
                      " ",
@@ -236,7 +234,9 @@
                      "2026-12-09 16:28:01 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/71b0ac68-0fuye] job 20261209T082229-b66e (deskfix) -\u003e fail: panel DOWN | boot task trigger 1 | launched False | self-heal broken | branch arena/71b0ac68-0fuye",
                      "2026-12-09 16:31:27 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-09 16:32:35 [INFO] job kind=krea2",
-                     "2026-12-09 16:32:35 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/71b0ac68-0fuye] job 20261209T083056-220c (krea2) -\u003e unsupported: krea2: package_dir has no results receipt.json"
+                     "2026-12-09 16:32:35 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/71b0ac68-0fuye] job 20261209T083056-220c (krea2) -\u003e unsupported: krea2: package_dir has no results receipt.json",
+                     "2026-12-09 16:35:14 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-09 16:36:22 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/71b0ac68-0fuye] job 20261209T083558-8c73 (unknown) -\u003e error: peer request JSON could not be parsed"
                  ],
     "call_tail":  [
 
@@ -396,13 +396,20 @@
               ],
     "processed":  [
                       {
-                          "id":  "20261209T083056-220c",
-                          "kind":  "krea2",
-                          "status":  "unsupported",
-                          "summary":  "krea2: package_dir has no results receipt.json"
+                          "id":  "20261209T083558-8c73",
+                          "kind":  "unknown",
+                          "status":  "error",
+                          "summary":  "peer request JSON could not be parsed"
                       }
                   ],
     "recent":  [
+                   {
+                       "id":  "20261209T083558-8c73",
+                       "kind":  "unknown",
+                       "status":  "error",
+                       "summary":  "peer request JSON could not be parsed",
+                       "finished_at":  "2026-12-09T16:36:22+08:00"
+                   },
                    {
                        "id":  "20261209T083056-220c",
                        "kind":  "krea2",
@@ -535,13 +542,6 @@
                        "status":  "ok",
                        "summary":  "krea2 survey -\u003e ok",
                        "finished_at":  "2026-12-09T14:43:37+08:00"
-                   },
-                   {
-                       "id":  "20261209T063822-8a44",
-                       "kind":  "unknown",
-                       "status":  "error",
-                       "summary":  "peer request JSON could not be parsed",
-                       "finished_at":  "2026-12-09T14:39:30+08:00"
                    }
                ]
 }
