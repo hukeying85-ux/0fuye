@@ -79,6 +79,17 @@ Desktop.ini
 *~
 skills/cgmd-hub/runner/*.exe
 
+# Douyin source media stays on the workstation; git carries only receipts and
+# manifests.  The mailbox embed action is the transfer channel, not results/.
+results/cgmd/douyin/**/*.mp4
+results/cgmd/douyin/**/*.mov
+results/cgmd/douyin/**/*.m4v
+results/cgmd/douyin/**/*.webm
+results/cgmd/douyin/**/*.jpg
+results/cgmd/douyin/**/*.jpeg
+results/cgmd/douyin/**/*.png
+results/cgmd/douyin/**/*.webp
+
 # rendered 4K deliverables live in the workspace and on Drive, not in git
 media/wallpapers_catmouse/*.jpg
 media/video/*.mp4

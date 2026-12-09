@@ -1485,7 +1485,8 @@ function Invoke-JobComfy {
         # an absolute path only: the clip has to already live on this machine,
         # and nothing here resolves a path on the caller's behalf
         $wanted = [string](Get-Property $JobArgs 'file' '')
-        if ($wanted -notmatch '^[A-Za-z]:\\[A-Za-z0-9_ .\\-]*\.mp4$') {
+        if ($wanted -notmatch '^[A-Za-z]:\\[^\r\n\"?*<>|]*\.mp4$' -or
+            $wanted -match '(^|\\)\.\.($|\\)') {
             return [ordered]@{ status = 'unsupported'; summary = ('comfy: invalid video path ' + $wanted) }
         }
         $crop = [string](Get-Property $JobArgs 'crop' '')
@@ -1499,7 +1500,8 @@ function Invoke-JobComfy {
     }
     if ($action -eq 'embed') {
         $wanted = [string](Get-Property $JobArgs 'file' '')
-        if ($wanted -notmatch '^[A-Za-z]:\\[A-Za-z0-9_ .\\-]*\.(png|jpg|jpeg|mp4)$') {
+        if ($wanted -notmatch '^[A-Za-z]:\\[^\r\n\"?*<>|]*\.(png|jpg|jpeg|mp4)$' -or
+            $wanted -match '(^|\\)\.\.($|\\)') {
             return [ordered]@{ status = 'unsupported'; summary = ('comfy: invalid image path ' + $wanted) }
         }
         $asJpeg = [bool](Get-Property $JobArgs 'to_jpeg' $false)
@@ -1559,9 +1561,44 @@ function Invoke-JobDouyin {
     # under results\cgmd\douyin\<stamp> so the normal publish step carries them
     # back to the branch the caller reads.
     param($JobArgs)
+    $packageDir = [string](Get-Property $JobArgs 'package_dir' '')
+    if ($packageDir) {
+        # Explicit, bounded opt-in for a fetch that already completed.  Normal
+        # downloads stay ignored in git; packaging a known timestamp directory
+        # is how a requested reference is transferred back to the workspace.
+        if ($packageDir -notmatch '^\d{8}-\d{6}$') {
+            return [ordered]@{ status = 'unsupported'; summary = 'douyin: package_dir must be a yyyymmdd-HHMMSS directory name' }
+        }
+        $douyinRoot = [System.IO.Path]::GetFullPath((Join-Path (Join-Path $RepoPath 'results') 'cgmd\douyin'))
+        $packageRoot = [System.IO.Path]::GetFullPath((Join-Path $douyinRoot $packageDir))
+        if (-not $packageRoot.StartsWith($douyinRoot + [System.IO.Path]::DirectorySeparatorChar, [System.StringComparison]::OrdinalIgnoreCase)) {
+            return [ordered]@{ status = 'unsupported'; summary = 'douyin: package_dir escapes the results directory' }
+        }
+        $receiptPath = Join-Path $packageRoot 'receipt.json'
+        if (-not (Test-Path -LiteralPath $receiptPath -PathType Leaf)) {
+            return [ordered]@{ status = 'unsupported'; summary = 'douyin: package_dir has no receipt.json' }
+        }
+        $allowed = @('.jpg', '.jpeg', '.png', '.webp', '.mp4', '.mov', '.m4v', '.webm', '.json', '.md')
+        $files = @(Get-ChildItem -LiteralPath $packageRoot -File | Where-Object { $allowed -contains $_.Extension.ToLowerInvariant() })
+        $totalBytes = [long](($files | Measure-Object -Property Length -Sum).Sum)
+        if ($files.Count -eq 0 -or $files.Count -gt 32 -or $totalBytes -gt 64MB) {
+            return [ordered]@{ status = 'unsupported'; summary = ('douyin: package_dir exceeds bounds ({0} files, {1} bytes)' -f $files.Count, $totalBytes) }
+        }
+        $relRoot = ('results/cgmd/douyin/' + $packageDir)
+        $relFiles = @($files | ForEach-Object { ($relRoot + '/' + $_.Name) })
+        $add = Invoke-Git -Directory $RepoPath -GitArgs (@('add', '-f', '--') + $relFiles)
+        if ($add.Code -ne 0) {
+            return [ordered]@{ status = 'fail'; summary = ('douyin: package git add failed: ' + ([string]$add.Output).Trim()) }
+        }
+        return [ordered]@{
+            status  = 'ok'
+            summary = ('douyin -> ok: packaged {0} file(s), {1} bytes from {2}' -f $files.Count, $totalBytes, $packageDir)
+            detail  = [ordered]@{ package_dir = $packageDir; files = $relFiles; bytes = $totalBytes }
+        }
+    }
     $url = [string](Get-Property $JobArgs 'url' '')
     if (-not $url) {
-        return [ordered]@{ status = 'unsupported'; summary = 'douyin needs args.url (a v.douyin.com or iesdouyin link)' }
+        return [ordered]@{ status = 'unsupported'; summary = 'douyin needs args.url (a v.douyin.com or iesdouyin link) or args.package_dir' }
     }
     if ($url -notmatch '^https?://[A-Za-z0-9._~:/?#\[\]@!$&''()*+,;=%-]+$') {
         return [ordered]@{ status = 'unsupported'; summary = 'douyin: url must be a plain http(s) link' }
