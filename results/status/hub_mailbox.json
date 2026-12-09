@@ -1,6 +1,6 @@
 {
     "schema":  "cgmd.mailbox.worker.v1",
-    "generated_at":  "2026-12-09T17:15:09+08:00",
+    "generated_at":  "2026-12-09T17:19:58+08:00",
     "host":  "DESKTOP-IEUDGS5",
     "ref":  "hub/mailbox",
     "state":  "ran",
@@ -177,8 +177,6 @@
                      "20261208T065542-765c":  1
                  },
     "log_tail":  [
-                     "2026-12-09 15:08:10 [INFO] job kind=files",
-                     "2026-12-09 15:08:18 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/5f5a3716-0fuye] job 20261209T070538-b6d1 (files) -\u003e ok: survey: 23 source file(s), 31302199 bytes; F ready True; target conflicts 0",
                      "2026-12-09 15:11:14 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-09 15:12:19 [INFO] job kind=krea2",
                      "2026-12-09 15:12:19 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/71b0ac68-0fuye] job 20261209T070722-7bbc (krea2) -\u003e fail: krea2 experiments -\u003e fail: Krea2 experiment batch failed",
@@ -236,7 +234,9 @@
                      "2026-12-09 17:08:25 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/000-deploy-jobs] job 20261209T085013-22c3 (deskfix) -\u003e fail: panel DOWN | boot task trigger 1 | launched False | self-heal broken | branch arena/7de2a812-0fuye",
                      "2026-12-09 17:11:24 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-09 17:12:40 [INFO] job kind=krea2",
-                     "2026-12-09 17:12:41 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/71b0ac68-0fuye-jobs] job 20261209T091002-a4a4 (krea2) -\u003e fail: krea2 experiments -\u003e fail: Krea2 experiment batch failed"
+                     "2026-12-09 17:12:41 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/71b0ac68-0fuye-jobs] job 20261209T091002-a4a4 (krea2) -\u003e fail: krea2 experiments -\u003e fail: Krea2 experiment batch failed",
+                     "2026-12-09 17:16:25 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-09 17:17:37 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/71b0ac68-0fuye-jobs] job 20261209T091724-d5dc (unknown) -\u003e error: peer request JSON could not be parsed"
                  ],
     "call_tail":  [
 
@@ -398,13 +398,20 @@
               ],
     "processed":  [
                       {
-                          "id":  "20261209T091002-a4a4",
-                          "kind":  "krea2",
-                          "status":  "fail",
-                          "summary":  "krea2 experiments -\u003e fail: Krea2 experiment batch failed"
+                          "id":  "20261209T091724-d5dc",
+                          "kind":  "unknown",
+                          "status":  "error",
+                          "summary":  "peer request JSON could not be parsed"
                       }
                   ],
     "recent":  [
+                   {
+                       "id":  "20261209T091724-d5dc",
+                       "kind":  "unknown",
+                       "status":  "error",
+                       "summary":  "peer request JSON could not be parsed",
+                       "finished_at":  "2026-12-09T17:17:37+08:00"
+                   },
                    {
                        "id":  "20261209T091002-a4a4",
                        "kind":  "krea2",
@@ -537,13 +544,6 @@
                        "status":  "ok",
                        "summary":  "survey: 23 source file(s), 31302199 bytes; F ready True; target conflicts 0",
                        "finished_at":  "2026-12-09T15:08:18+08:00"
-                   },
-                   {
-                       "id":  "20261209T065807-1414",
-                       "kind":  "smoke",
-                       "status":  "ok",
-                       "summary":  "gmx 2025.1: 100 ps integrated on gpu",
-                       "finished_at":  "2026-12-09T15:04:02+08:00"
                    }
                ]
 }
