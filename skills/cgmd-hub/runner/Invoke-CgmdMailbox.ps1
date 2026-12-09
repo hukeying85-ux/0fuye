@@ -1890,7 +1890,16 @@ function Invoke-JobKrea2 {
     } elseif ($action -eq 'experiments') {
         $spec = Get-Property $JobArgs 'spec' $null
         if ($null -eq $spec) {
-            return [ordered]@{ status = 'unsupported'; summary = 'krea2: experiments needs args.spec' }
+            $specPath = [string](Get-Property $JobArgs 'spec_path' '')
+            if ($specPath -match '^results/cgmd/krea2/specs/[A-Za-z0-9_.-]+\.json$') {
+                $fullSpecPath = Join-Path $RepoPath ($specPath -replace '/', '\')
+                if (Test-Path -LiteralPath $fullSpecPath -PathType Leaf) {
+                    $spec = Read-JsonFile -Path $fullSpecPath
+                }
+            }
+        }
+        if ($null -eq $spec) {
+            return [ordered]@{ status = 'unsupported'; summary = 'krea2: experiments needs args.spec or args.spec_path' }
         }
         $scriptFile = Join-Path (Join-Path $RepoPath 'skills\cgmd-hub\scripts') 'krea2_experiments.py'
         if (-not (Test-Path -LiteralPath $scriptFile)) {
