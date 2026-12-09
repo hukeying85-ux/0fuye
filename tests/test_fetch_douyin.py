@@ -1,9 +1,9 @@
 """The Douyin original-fetch step of a 抖音复刻 delivery.
 
-The delivery claims "原始字节，未压缩未裁剪" - so the one thing these tests pin
-down is that the *template suffix* is what turns an original into a preview and
-that its removal, plus reading the real pixel size back out of the bytes, is
-what produces `原片_NN_宽x高.webp`.
+Image posts must strip the CDN template suffix and read the real pixel size back
+out of the bytes.  Video posts must keep a real play_addr payload even though it
+has zero photos, download an MP4/WebM body, and never mistake a cover for the
+video.  Neither path may claim an unverifiable watermark-free original.
 """
 
 import json
@@ -57,6 +57,31 @@ NOTE_HTML = """<!doctype html><html><head><title>note</title></head><body>
 };</script>
 </body></html>"""
 
+VIDEO_HTML = """<!doctype html><html><body>
+<script>window._ROUTER_DATA = {
+  "loaderData": {
+    "video_(7702027727570855346)/page": {
+      "videoInfoRes": {
+        "item_list": [{
+          "desc": "Krea2本地部署教程",
+          "author": {"nickname": "等我去洗个澡"},
+          "images": [],
+          "video": {
+            "play_addr": {"url_list": [
+              "https://v.douyinpic.com/playwm/AAA/",
+              "https://v.douyinpic.com/tos-cn-i-0813/BBB"
+            ]},
+            "cover": {"url_list": [
+              "https://p3.douyinpic.com/obj/cover~tplv-dy-aweme-images:q75.jpeg"
+            ]}
+          }
+        }]
+      }
+    }
+  }
+};</script>
+</body></html>"""
+
 
 def test_a_webp_header_is_read_without_any_imaging_library():
     assert fd.webp_size(_vp8x(3296, 5888)) == (3296, 5888)
@@ -92,6 +117,62 @@ def test_title_and_author_come_from_the_post_not_from_the_page_title():
     title, author = fd.title_and_author(fd.extract_router_json(NOTE_HTML))
     assert "少女的心事" in title
     assert author == "不吃苹果"
+
+
+def test_video_sources_prefer_clean_play_addr_and_ignore_the_cover():
+    router = fd.extract_router_json(VIDEO_HTML)
+    assert fd.video_sources(router) == [
+        "https://v.douyinpic.com/tos-cn-i-0813/BBB",
+        "https://v.douyinpic.com/playwm/AAA/",
+    ]
+    assert fd.is_video_post("https://www.iesdouyin.com/share/video/7702027727570855346/", router)
+    # An image post also carries a video.cover object; that cover is not a video.
+    note_router = fd.extract_router_json(NOTE_HTML)
+    assert fd.video_sources(note_router) == []
+    assert not fd.is_video_post("https://www.iesdouyin.com/share/note/1/", note_router)
+
+
+def test_collect_http_keeps_a_video_payload_even_without_photos(monkeypatch):
+    monkeypatch.setattr(fd, "http_get", lambda url, timeout, referer="", ua="": VIDEO_HTML.encode("utf-8"))
+    monkeypatch.setattr(fd, "http_final_url", lambda url, timeout:
+                        "https://www.iesdouyin.com/share/video/7702027727570855346/")
+    final, html = fd.collect_http("https://v.douyin.com/fsubHUc4TYA/", 5, [])
+    assert "/share/video/" in final
+    assert fd.video_sources(fd.parse_payload(html))
+
+
+def test_fetching_a_video_writes_a_verified_mp4_candidate(tmp_path, monkeypatch):
+    calls = []
+    payload = b"\x00\x00\x00\x18ftypisom" + b"\x00" * 2048
+
+    def fake_download(url, target_base, timeout):
+        calls.append(url)
+        path = target_base + ".mp4"
+        with open(path, "wb") as handle:
+            handle.write(payload)
+        return path, len(payload), fd.hashlib.sha256(payload).hexdigest()
+
+    monkeypatch.setattr(fd, "http_get", lambda url, timeout, referer="", ua="": VIDEO_HTML.encode("utf-8"))
+    monkeypatch.setattr(fd, "http_final_url", lambda url, timeout:
+                        "https://www.iesdouyin.com/share/video/7702027727570855346/")
+    monkeypatch.setattr(fd, "download_video_http", fake_download)
+    monkeypatch.setattr(fd, "_ffprobe", lambda path: {
+        "duration_seconds": 12.5, "width": 1080, "height": 1920, "fps": 30.0,
+        "video_codec": "h264", "audio_codec": "aac",
+    })
+    outdir = tmp_path / "out"
+    args = type("A", (), {"url": "https://v.douyin.com/fsubHUc4TYA/", "outdir": str(outdir),
+                          "engine": "http", "timeout": 5, "max": 0})()
+    receipt = fd.run(args)
+
+    assert receipt["ok"] is True
+    assert receipt["action"] == "video"
+    assert receipt["count"] == 1
+    assert calls == ["https://v.douyinpic.com/tos-cn-i-0813/BBB"]
+    assert receipt["files"][0]["probe"]["width"] == 1080
+    assert receipt["files"][0]["original_verified"] is False
+    assert "未证实无水印" in receipt["summary"]
+    assert (outdir / "原片清单.md").is_file()
 
 
 def test_fetching_writes_named_originals_and_a_manifest(tmp_path, monkeypatch):
