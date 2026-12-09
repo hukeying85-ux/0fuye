@@ -1,0 +1,36 @@
+name: Inspect Krea reference posts
+on:
+  push:
+    paths:
+      - '.github/workflows/krea-reference-fetch.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  acquire:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install retrieval tools
+        run: |
+          python -m pip install yt-dlp playwright pillow
+          python -m playwright install --with-deps chromium
+      - name: Retrieve public material and diagnostics
+        run: |
+          mkdir -p results/krea-references/video results/krea-references/images
+          set +e
+          timeout 300 yt-dlp --no-playlist --write-info-json --write-thumbnail -o 'results/krea-references/video/%(id)s.%(ext)s' 'https://v.douyin.com/fsubHUc4TYA/' > results/krea-references/video/yt-dlp.log 2>&1
+          echo "$?" > results/krea-references/video/exit-code.txt
+          timeout 500 python scripts/fetch_douyin_original.py 'https://v.douyin.com/R2s9yRnAcN8/' results/krea-references/images > results/krea-references/images/fetch.log 2>&1
+          echo "$?" > results/krea-references/images/exit-code.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: krea-reference-material
+          path: results/krea-references/
+          if-no-files-found: warn
+          retention-days: 7
