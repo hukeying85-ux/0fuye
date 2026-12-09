@@ -1,0 +1,63 @@
+{
+    "schema":  "cgmd.mailbox.result.v1",
+    "id":  "20261209T135002-8ce1",
+    "kind":  "krea2",
+    "status":  "ok",
+    "summary":  "krea2 experiments -\u003e ok: 1/1 Krea2 experiments generated",
+    "detail":  {
+                   "receipt":  {
+                                   "schema":  "cgmd.krea2.experiments.v1",
+                                   "ok":  true,
+                                   "experiments":  [
+                                                       {
+                                                           "name":  "west8_ref06",
+                                                           "width":  1792,
+                                                           "height":  1008,
+                                                           "denoise":  0.45,
+                                                           "seed":  77094284,
+                                                           "steps":  10,
+                                                           "cfg":  1.0,
+                                                           "sampler":  "res_multistep",
+                                                           "scheduler":  "simple",
+                                                           "prompt":  "masterpiece, best quality, very aesthetic, Highly detailed anime portrait of a young woman with long blonde hair among yellow wildflowers, eyes gently closed, white dress, windblown hair, golden hour backlight, warm green and gold palette, intricate flowers, soft cinematic atmosphere, preserve the reference composition and facial structure, no text, no logo, no signature, no watermark.",
+                                                           "loras":  [
+
+                                                                     ],
+                                                           "shift":  3.1,
+                                                           "ok":  true,
+                                                           "started_at":  "2026-12-09T15:06:29Z",
+                                                           "prompt_id":  "8da9881e-ff8f-46ce-ba94-855bfe276d8f",
+                                                           "sample":  "C:\\cgmd\\0fuye\\media\\krea2\\20261209-230607\\krea2_west8_ref06_seed77094284_1792x1008_denoise0_45_steps10_res_multistep.png",
+                                                           "bytes":  2394494,
+                                                           "sha256":  "fc46b36acf9a51a0da3eb7c6119c4894cd25e32e5786bfb4cebb07bcf4b4dbe9",
+                                                           "seconds":  216.64
+                                                       }
+                                                   ],
+                                   "source":  "C:\\cgmd\\0fuye\\media\\refs\\douyin\\20261209-103206\\原片_06_3840x2160.jpg",
+                                   "source_sha256":  "3d911496ac639cffd273e65c137ea1440347364602cefe02b1936a4f5dfa8416",
+                                   "prompt":  "masterpiece, best quality, very aesthetic, Highly detailed anime portrait of a young woman with long blonde hair among yellow wildflowers, eyes gently closed, white dress, windblown hair, golden hour backlight, warm green and gold palette, intricate flowers, soft cinematic atmosphere, preserve the reference composition and facial structure, no text, no logo, no signature, no watermark.",
+                                   "model":  "krea2_turbo_fp8_scaled.safetensors",
+                                   "text_encoder":  "qwen3vl_4b_fp8_scaled.safetensors",
+                                   "vae":  "qwen_image_vae.safetensors",
+                                   "loras":  [
+
+                                             ],
+                                   "summary":  "1/1 Krea2 experiments generated",
+                                   "seconds":  238.97
+                               },
+                   "exit_code":  0,
+                   "seconds":  239.2253561,
+                   "outdir":  "C:\\cgmd\\0fuye\\results\\cgmd\\krea2\\20261209-230607",
+                   "media_dir":  "C:\\cgmd\\0fuye\\media\\krea2\\20261209-230607"
+               },
+    "logs_tail":  [
+                      "CGMD_EXIT_CODE=0 "
+                  ],
+    "note":  "West-Trail all-eight final batch: west8_ref06",
+    "requested_by":  "user",
+    "peer":  "hukeying85-ux/0fuye#arena/7ed6241a-0fuye",
+    "worker":  "DESKTOP-IEUDGS5",
+    "started_at":  "2026-12-09T23:06:06+08:00",
+    "finished_at":  "2026-12-09T23:10:06+08:00",
+    "seconds":  239.47
+}
