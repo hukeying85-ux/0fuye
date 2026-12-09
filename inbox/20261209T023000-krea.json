@@ -1,0 +1,14 @@
+{
+  "schema": "cgmd.mailbox.request.v1",
+  "id": "20261209T023000-krea",
+  "created_at": "2026-12-09T02:30:00+00:00",
+  "from": "user",
+  "host": "e2b.local",
+  "kind": "comfy",
+  "args": {
+    "action": "survey",
+    "timeout_s": 900
+  },
+  "timeout_s": 900,
+  "note": "User confirmed desktop GPU/display healthy; survey Krea 2 / ComfyUI environment, GPU VRAM, model files, and install readiness before deployment. Save generated deliverables to Google Drive after completion."
+}

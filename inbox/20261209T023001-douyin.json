@@ -1,0 +1,15 @@
+{
+  "schema": "cgmd.mailbox.request.v1",
+  "id": "20261209T023001-douyin",
+  "created_at": "2026-12-09T02:30:01+00:00",
+  "from": "user",
+  "host": "e2b.local",
+  "kind": "douyin",
+  "args": {
+    "engine": "auto",
+    "timeout_s": 1800,
+    "url": "https://v.douyin.com/so93kOotUVg/"
+  },
+  "timeout_s": 1800,
+  "note": "Follow the public-original acquisition workflow documented in the user-provided craft-anything branches; fetch only the provided public post assets, then return original manifest/key frames for reference-led recreation."
+}
