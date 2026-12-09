@@ -1,0 +1,33 @@
+{
+    "schema":  "cgmd.mailbox.result.v1",
+    "id":  "20261209T102450-67aa",
+    "kind":  "krea2",
+    "status":  "fail",
+    "summary":  "krea2 experiments -\u003e fail: Krea2 experiment batch failed",
+    "detail":  {
+                   "receipt":  {
+                                   "schema":  "cgmd.krea2.experiments.v1",
+                                   "ok":  false,
+                                   "experiments":  [
+
+                                                   ],
+                                   "error":  "RuntimeError: LoRA file(s) missing from F:\\cgmd\\models\\ComfyUI\\models\\loras: anime_in_real (available: Krea_2_in_real_krea2_3320272_epoch_20.safetensors, krea2-masterpieces-v51.safetensors)",
+                                   "summary":  "Krea2 experiment batch failed",
+                                   "seconds":  0.0
+                               },
+                   "exit_code":  1,
+                   "seconds":  0.2492428,
+                   "outdir":  "C:\\cgmd\\0fuye\\results\\cgmd\\krea2\\20261209-184116",
+                   "media_dir":  "C:\\cgmd\\0fuye\\media\\krea2\\20261209-184116"
+               },
+    "logs_tail":  [
+                      "CGMD_EXIT_CODE=1 "
+                  ],
+    "note":  "round1 rev1: chain2 vs baseline, crop, mu115, denoise100",
+    "requested_by":  "user",
+    "peer":  "hukeying85-ux/0fuye#arena/7ed6241a-0fuye",
+    "worker":  "DESKTOP-IEUDGS5",
+    "started_at":  "2026-12-09T18:41:16+08:00",
+    "finished_at":  "2026-12-09T18:41:16+08:00",
+    "seconds":  0.62
+}
