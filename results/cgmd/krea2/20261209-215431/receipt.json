@@ -1,6 +1,6 @@
 {
   "schema": "cgmd.krea2.experiments.v1",
-  "ok": false,
+  "ok": true,
   "experiments": [
     {
       "name": "base_d45",
@@ -164,6 +164,40 @@
       "bytes": 2022004,
       "sha256": "243cbbfe2525fc37ae2d8a6e358bcdd6fc14d9b7c1b9e687aff86af716e5d955",
       "seconds": 56.13
+    },
+    {
+      "name": "chain2_d100",
+      "width": 1792,
+      "height": 1008,
+      "denoise": 1.0,
+      "seed": 77094284,
+      "steps": 12,
+      "cfg": 1.0,
+      "sampler": "res_multistep",
+      "scheduler": "simple",
+      "prompt": "masterpiece, best quality, very aesthetic, Highly detailed anime illustration of Hu Tao from Genshin Impact in a snowy Japanese street at night, standing beside a brightly lit vending machine with simple colorful abstract drink packaging and no readable text, holding a warm drink, wearing a winter coat and a dark hat with red plum blossoms, long dark brown hair flowing in the wind, cinematic warm light, crisp facial features, intricate fabric and hair details, clean composition, no logos, no signature, no watermark. Kani2reR",
+      "loras": [
+        {
+          "name": "Krea_2_in_real_krea2_3320272_epoch_20.safetensors",
+          "strength_model": 0.9,
+          "strength_clip": 0.9,
+          "requested_name": "anime_in_real"
+        },
+        {
+          "name": "krea2-masterpieces-v51.safetensors",
+          "strength_model": 1.5,
+          "strength_clip": 1.5,
+          "requested_name": "masterpiece"
+        }
+      ],
+      "shift": 3.1,
+      "ok": true,
+      "started_at": "2026-12-09T14:01:14Z",
+      "prompt_id": "7fa00fc7-043a-4a6f-82e5-722c91a77d4e",
+      "sample": "C:\\cgmd\\0fuye\\media\\krea2\\20261209-215431\\krea2_chain2_d100_seed77094284_1792x1008_denoise1_0_steps12_res_multistep_lora2-b29e0d.png",
+      "bytes": 2238637,
+      "sha256": "a52f43f0c8a023d6648a60b0688844395ff6a9a39d04462fe3f6392bfe8a9f29",
+      "seconds": 76.2
     }
   ],
   "source": "C:\\cgmd\\0fuye\\media\\refs\\douyin\\20261208-164315\\原片_03_2541x1440.jpg",
@@ -176,5 +210,6 @@
     "Krea_2_in_real_krea2_3320272_epoch_20.safetensors",
     "krea2-masterpieces-v51.safetensors"
   ],
-  "summary": "5/6 Krea2 experiments generated"
+  "summary": "6/6 Krea2 experiments generated",
+  "seconds": 478.81
 }
