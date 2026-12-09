@@ -1,0 +1,215 @@
+{
+  "schema": "cgmd.krea2.experiments.v1",
+  "ok": true,
+  "experiments": [
+    {
+      "name": "base_d45",
+      "width": 1792,
+      "height": 1008,
+      "denoise": 0.45,
+      "seed": 77094284,
+      "steps": 10,
+      "cfg": 1.0,
+      "sampler": "res_multistep",
+      "scheduler": "simple",
+      "prompt": "masterpiece, best quality, very aesthetic, Highly detailed anime illustration of Hu Tao from Genshin Impact in a snowy Japanese street at night, standing beside a brightly lit vending machine with simple colorful abstract drink packaging and no readable text, holding a warm drink, wearing a winter coat and a dark hat with red plum blossoms, long dark brown hair flowing in the wind, cinematic warm light, crisp facial features, intricate fabric and hair details, clean composition, no logos, no signature, no watermark. Kani2reR",
+      "loras": [],
+      "shift": 3.1,
+      "ok": true,
+      "started_at": "2026-12-09T10:59:02Z",
+      "prompt_id": "d44cc848-9ba0-4bfa-8383-4b23d098c0e0",
+      "sample": "C:\\cgmd\\0fuye\\media\\krea2\\20261209-185808\\krea2_base_d45_seed77094284_1792x1008_denoise0_45_steps10_res_multistep.png",
+      "bytes": 2235649,
+      "sha256": "2efcc0b6fb125d6842fd194043233500b49782becd8bbee5c3e7924a6fcfd8b4",
+      "seconds": 216.39
+    },
+    {
+      "name": "chain2_d45",
+      "width": 1792,
+      "height": 1008,
+      "denoise": 0.45,
+      "seed": 77094284,
+      "steps": 10,
+      "cfg": 1.0,
+      "sampler": "res_multistep",
+      "scheduler": "simple",
+      "prompt": "masterpiece, best quality, very aesthetic, Highly detailed anime illustration of Hu Tao from Genshin Impact in a snowy Japanese street at night, standing beside a brightly lit vending machine with simple colorful abstract drink packaging and no readable text, holding a warm drink, wearing a winter coat and a dark hat with red plum blossoms, long dark brown hair flowing in the wind, cinematic warm light, crisp facial features, intricate fabric and hair details, clean composition, no logos, no signature, no watermark. Kani2reR",
+      "loras": [
+        {
+          "name": "Krea_2_in_real_krea2_3320272_epoch_20.safetensors",
+          "strength_model": 0.9,
+          "strength_clip": 0.9,
+          "requested_name": "anime_in_real"
+        },
+        {
+          "name": "krea2-masterpieces-v51.safetensors",
+          "strength_model": 1.5,
+          "strength_clip": 1.5,
+          "requested_name": "masterpiece"
+        }
+      ],
+      "shift": 3.1,
+      "ok": true,
+      "started_at": "2026-12-09T11:02:39Z",
+      "prompt_id": "49902d3c-b459-48b5-822c-edf3c3e1ecf0",
+      "sample": "C:\\cgmd\\0fuye\\media\\krea2\\20261209-185808\\krea2_chain2_d45_seed77094284_1792x1008_denoise0_45_steps10_res_multistep_lora2-b29e0d.png",
+      "bytes": 2265415,
+      "sha256": "2e015c49ff0f14fd6a8580462390d5b3a17c6f6b185c634df299bf6a6eb93653",
+      "seconds": 76.18
+    },
+    {
+      "name": "chain2_m115",
+      "width": 1792,
+      "height": 1008,
+      "denoise": 0.45,
+      "seed": 77094284,
+      "steps": 10,
+      "cfg": 1.0,
+      "sampler": "res_multistep",
+      "scheduler": "simple",
+      "prompt": "masterpiece, best quality, very aesthetic, Highly detailed anime illustration of Hu Tao from Genshin Impact in a snowy Japanese street at night, standing beside a brightly lit vending machine with simple colorful abstract drink packaging and no readable text, holding a warm drink, wearing a winter coat and a dark hat with red plum blossoms, long dark brown hair flowing in the wind, cinematic warm light, crisp facial features, intricate fabric and hair details, clean composition, no logos, no signature, no watermark. Kani2reR",
+      "loras": [
+        {
+          "name": "Krea_2_in_real_krea2_3320272_epoch_20.safetensors",
+          "strength_model": 0.9,
+          "strength_clip": 0.9,
+          "requested_name": "anime_in_real"
+        },
+        {
+          "name": "krea2-masterpieces-v51.safetensors",
+          "strength_model": 1.5,
+          "strength_clip": 1.5,
+          "requested_name": "masterpiece"
+        }
+      ],
+      "shift": 1.15,
+      "ok": true,
+      "started_at": "2026-12-09T11:03:55Z",
+      "prompt_id": "d0fc7f4e-47cd-438c-89bc-7f93c14c945a",
+      "sample": "C:\\cgmd\\0fuye\\media\\krea2\\20261209-185808\\krea2_chain2_m115_seed77094284_1792x1008_denoise0_45_steps10_res_multistep_lora2-b29e0d.png",
+      "bytes": 2454460,
+      "sha256": "9b7d3ca75fd1f6450cc01eb343576d99091fcbe167490d1ecde7eb413a61797b",
+      "seconds": 64.36
+    },
+    {
+      "name": "chain2_d20",
+      "width": 1792,
+      "height": 1008,
+      "denoise": 0.2,
+      "seed": 77094284,
+      "steps": 8,
+      "cfg": 1.0,
+      "sampler": "euler",
+      "scheduler": "simple",
+      "prompt": "masterpiece, best quality, very aesthetic, Highly detailed anime illustration of Hu Tao from Genshin Impact in a snowy Japanese street at night, standing beside a brightly lit vending machine with simple colorful abstract drink packaging and no readable text, holding a warm drink, wearing a winter coat and a dark hat with red plum blossoms, long dark brown hair flowing in the wind, cinematic warm light, crisp facial features, intricate fabric and hair details, clean composition, no logos, no signature, no watermark. Kani2reR",
+      "loras": [
+        {
+          "name": "Krea_2_in_real_krea2_3320272_epoch_20.safetensors",
+          "strength_model": 0.9,
+          "strength_clip": 0.9,
+          "requested_name": "anime_in_real"
+        },
+        {
+          "name": "krea2-masterpieces-v51.safetensors",
+          "strength_model": 1.5,
+          "strength_clip": 1.5,
+          "requested_name": "masterpiece"
+        }
+      ],
+      "shift": 1.15,
+      "ok": true,
+      "started_at": "2026-12-09T11:04:59Z",
+      "prompt_id": "bd5229c6-1e13-4b8c-8950-e9b01237ab0d",
+      "sample": "C:\\cgmd\\0fuye\\media\\krea2\\20261209-185808\\krea2_chain2_d20_seed77094284_1792x1008_denoise0_2_steps8_euler_lora2-b29e0d.png",
+      "bytes": 2447275,
+      "sha256": "44580338bdf148b1af7daabd3cc16bfb3c5e2bc1f052d57f2720325c08a55f7d",
+      "seconds": 52.15
+    },
+    {
+      "name": "chain2_crop",
+      "width": 1152,
+      "height": 1392,
+      "denoise": 0.45,
+      "seed": 77094284,
+      "steps": 10,
+      "cfg": 1.0,
+      "sampler": "res_multistep",
+      "scheduler": "simple",
+      "prompt": "masterpiece, best quality, very aesthetic, Highly detailed anime illustration of Hu Tao from Genshin Impact in a snowy Japanese street at night, standing beside a brightly lit vending machine with simple colorful abstract drink packaging and no readable text, holding a warm drink, wearing a winter coat and a dark hat with red plum blossoms, long dark brown hair flowing in the wind, cinematic warm light, crisp facial features, intricate fabric and hair details, clean composition, no logos, no signature, no watermark. Kani2reR",
+      "loras": [
+        {
+          "name": "Krea_2_in_real_krea2_3320272_epoch_20.safetensors",
+          "strength_model": 0.9,
+          "strength_clip": 0.9,
+          "requested_name": "anime_in_real"
+        },
+        {
+          "name": "krea2-masterpieces-v51.safetensors",
+          "strength_model": 1.5,
+          "strength_clip": 1.5,
+          "requested_name": "masterpiece"
+        }
+      ],
+      "shift": 3.1,
+      "source_crop": [
+        0,
+        0,
+        1200,
+        1440
+      ],
+      "ok": true,
+      "started_at": "2026-12-09T11:05:51Z",
+      "prompt_id": "1205ee1b-4681-49a1-8ef2-add9a2082f5d",
+      "sample": "C:\\cgmd\\0fuye\\media\\krea2\\20261209-185808\\krea2_chain2_crop_seed77094284_1152x1392_denoise0_45_steps10_res_multistep_lora2-b29e0d.png",
+      "bytes": 2020670,
+      "sha256": "b4ca86edfa4142302613d16e648b8c11a924dcbe61e7455397576132d39a6af2",
+      "seconds": 56.11
+    },
+    {
+      "name": "chain2_d100",
+      "width": 1792,
+      "height": 1008,
+      "denoise": 1.0,
+      "seed": 77094284,
+      "steps": 12,
+      "cfg": 1.0,
+      "sampler": "res_multistep",
+      "scheduler": "simple",
+      "prompt": "masterpiece, best quality, very aesthetic, Highly detailed anime illustration of Hu Tao from Genshin Impact in a snowy Japanese street at night, standing beside a brightly lit vending machine with simple colorful abstract drink packaging and no readable text, holding a warm drink, wearing a winter coat and a dark hat with red plum blossoms, long dark brown hair flowing in the wind, cinematic warm light, crisp facial features, intricate fabric and hair details, clean composition, no logos, no signature, no watermark. Kani2reR",
+      "loras": [
+        {
+          "name": "Krea_2_in_real_krea2_3320272_epoch_20.safetensors",
+          "strength_model": 0.9,
+          "strength_clip": 0.9,
+          "requested_name": "anime_in_real"
+        },
+        {
+          "name": "krea2-masterpieces-v51.safetensors",
+          "strength_model": 1.5,
+          "strength_clip": 1.5,
+          "requested_name": "masterpiece"
+        }
+      ],
+      "shift": 3.1,
+      "ok": true,
+      "started_at": "2026-12-09T11:06:47Z",
+      "prompt_id": "e22f1fb8-67d5-4a5c-9a3e-d0f10547ad14",
+      "sample": "C:\\cgmd\\0fuye\\media\\krea2\\20261209-185808\\krea2_chain2_d100_seed77094284_1792x1008_denoise1_0_steps12_res_multistep_lora2-b29e0d.png",
+      "bytes": 2230751,
+      "sha256": "df5b4f6464a2c444b64e5c9eabdb60bb80accba2fc31623508ae2b402f0fe5da",
+      "seconds": 76.11
+    }
+  ],
+  "source": "C:\\cgmd\\0fuye\\media\\refs\\douyin\\20261208-164315\\原片_03_2541x1440.jpg",
+  "source_sha256": "d8f70dedd567691138d320372b89a0eb793ede40a18edef1e5fafd644d4480f6",
+  "prompt": "masterpiece, best quality, very aesthetic, Highly detailed anime illustration of Hu Tao from Genshin Impact in a snowy Japanese street at night, standing beside a brightly lit vending machine with simple colorful abstract drink packaging and no readable text, holding a warm drink, wearing a winter coat and a dark hat with red plum blossoms, long dark brown hair flowing in the wind, cinematic warm light, crisp facial features, intricate fabric and hair details, clean composition, no logos, no signature, no watermark. Kani2reR",
+  "model": "krea2_turbo_fp8_scaled.safetensors",
+  "text_encoder": "qwen3vl_4b_fp8_scaled.safetensors",
+  "vae": "qwen_image_vae.safetensors",
+  "loras": [
+    "Krea_2_in_real_krea2_3320272_epoch_20.safetensors",
+    "krea2-masterpieces-v51.safetensors"
+  ],
+  "summary": "6/6 Krea2 experiments generated",
+  "seconds": 595.47
+}
