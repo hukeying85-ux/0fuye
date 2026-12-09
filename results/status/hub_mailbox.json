@@ -1,6 +1,6 @@
 {
     "schema":  "cgmd.mailbox.worker.v1",
-    "generated_at":  "2026-12-09T10:10:49+08:00",
+    "generated_at":  "2026-12-09T10:21:03+08:00",
     "host":  "DESKTOP-IEUDGS5",
     "ref":  "hub/mailbox",
     "state":  "ran",
@@ -177,11 +177,6 @@
                      "20261208T065542-765c":  1
                  },
     "log_tail":  [
-                     "2026-12-09 09:11:26 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-09 09:12:23 [INFO] job kind=krea2",
-                     "2026-12-09 09:12:42 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261208T092959-1ac2 (krea2) -\u003e ok: krea2 weights -\u003e ok",
-                     "2026-12-09 09:13:14 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-09 09:13:59 [INFO] job kind=krea2",
                      "2026-12-09 09:14:13 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261208T093001-7e1c (krea2) -\u003e ok: krea2 weights -\u003e ok",
                      "2026-12-09 09:15:14 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-09 09:16:02 [INFO] job kind=krea2",
@@ -236,7 +231,12 @@
                      "2026-12-09 10:08:30 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261209T020340-eac5 (krea2) -\u003e ok: krea2 sample -\u003e ok",
                      "2026-12-09 10:09:29 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-09 10:10:43 [INFO] job kind=ping",
-                     "2026-12-09 10:10:43 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261209T020852-6c7f (ping) -\u003e ok: DESKTOP-IEUDGS5 alive, gmx 2025.1, 1 gpu(s)"
+                     "2026-12-09 10:10:43 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261209T020852-6c7f (ping) -\u003e ok: DESKTOP-IEUDGS5 alive, gmx 2025.1, 1 gpu(s)",
+                     "2026-12-09 10:11:16 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-09 10:13:15 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-09 10:16:29 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-09 10:17:31 [INFO] job kind=krea2",
+                     "2026-12-09 10:20:58 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261209T021645-b922 (krea2) -\u003e ok: krea2 sample -\u003e ok"
                  ],
     "call_tail":  [
 
@@ -355,7 +355,7 @@
                       "peer":  "hukeying85-ux/0fuye#arena/7ed6241a-0fuye",
                       "status":  "ran",
                       "ran":  1,
-                      "note":  "18 branch(es) scanned",
+                      "note":  "19 branch(es) scanned",
                       "refs":  [
                                    "arena/32cd826e-0fuye",
                                    "arena/3a8e0140-0fuye",
@@ -371,6 +371,7 @@
                                    "arena/7a7d9004-0fuye-jobs",
                                    "arena/7ed6241a-0fuye",
                                    "arena/88ba3795-0fuye",
+                                   "arena/95a370ee-0fuye",
                                    "arena/e0596827-0fuye",
                                    "arena/e45a6b66-0fuye",
                                    "arena/e4e7e264-0fuye",
@@ -380,13 +381,20 @@
               ],
     "processed":  [
                       {
-                          "id":  "20261209T020852-6c7f",
-                          "kind":  "ping",
+                          "id":  "20261209T021645-b922",
+                          "kind":  "krea2",
                           "status":  "ok",
-                          "summary":  "DESKTOP-IEUDGS5 alive, gmx 2025.1, 1 gpu(s)"
+                          "summary":  "krea2 sample -\u003e ok"
                       }
                   ],
     "recent":  [
+                   {
+                       "id":  "20261209T021645-b922",
+                       "kind":  "krea2",
+                       "status":  "ok",
+                       "summary":  "krea2 sample -\u003e ok",
+                       "finished_at":  "2026-12-09T10:20:58+08:00"
+                   },
                    {
                        "id":  "20261209T020852-6c7f",
                        "kind":  "ping",
@@ -519,13 +527,6 @@
                        "status":  "ok",
                        "summary":  "krea2 weights -\u003e ok",
                        "finished_at":  "2026-12-09T09:12:42+08:00"
-                   },
-                   {
-                       "id":  "20261208T092958-8f03",
-                       "kind":  "krea2",
-                       "status":  "ok",
-                       "summary":  "krea2 weights -\u003e ok",
-                       "finished_at":  "2026-12-09T09:09:25+08:00"
                    }
                ]
 }
