@@ -1,9 +1,9 @@
 {
     "schema":  "cgmd.desk.selfheal.v1",
-    "generated_at":  "2026-12-09T09:03:35+08:00",
+    "generated_at":  "2026-12-09T09:08:35+08:00",
     "host":  "DESKTOP-IEUDGS5",
     "branch":  "arena/4dd6f102-0fuye",
-    "head":  "4f834236c",
+    "head":  "1f336d69a",
     "trigger":  "scheduled",
     "status":  "broken",
     "repaired":  [
@@ -13,19 +13,19 @@
                    {
                        "name":  "poll-task",
                        "status":  "ok",
-                       "detail":  "Ready, last run 1.0 min ago (result 0)",
-                       "seconds":  2.06
+                       "detail":  "Ready, last run 0.9 min ago (result 0)",
+                       "seconds":  2.03
                    },
                    {
                        "name":  "watchdog-task",
                        "status":  "ok",
                        "detail":  "present, state Ready",
-                       "seconds":  0.9
+                       "seconds":  0.83
                    },
                    {
                        "name":  "poll-lock",
                        "status":  "ok",
-                       "detail":  "holder pid 0 alive=False, age 2.9 min",
+                       "detail":  "holder pid 0 alive=False, age 7.9 min",
                        "seconds":  0.01
                    },
                    {
@@ -36,22 +36,22 @@
                    },
                    {
                        "name":  "poll-diagnostics",
-                       "status":  "ok",
-                       "detail":  "worker report file age 2.9 min",
-                       "seconds":  0
+                       "status":  "warn",
+                       "detail":  "worker report age 904.5 min | 2026-12-09 09:02:06 [WARN] breaking a stale poll lock: holder pid 0, alive False, age 3.0 min | 2026-12-09 09:02:07 [WARN] another poll is running, exiting | 2026-12-09 09:03:07 [WARN] breaking a stale poll lock: holder pid 0, alive False, age 4.0 min | 2026-12-09 09:03:07 [WARN] another poll is running, exiting | 2026-12-09 09:04:07 [WARN] breaking a stale poll lock: holder pid 0, alive False, age 5.0 min | 2026-12-09 09:04:07 [WARN] another poll is running, exiting | 2026-12-09 09:05:07 [WARN] breaking a stale poll lock: holder pid 0, alive False, age 6.0 min | 2026-12-09 09:05:07 [WARN] another poll is running, exiting | 2026-12-09 09:06:07 [WARN] breaking a stale poll lock: holder pid 0, alive False, age 7.0 min | 2026-12-09 09:06:07 [WARN] another poll is running, exiting",
+                       "seconds":  0.08
                    },
                    {
                        "name":  "power",
                        "status":  "ok",
-                       "detail":  "checked 15 min ago, AC sleep stays off",
+                       "detail":  "checked 20 min ago, AC sleep stays off",
                        "seconds":  0.01
                    },
                    {
                        "name":  "panel",
                        "status":  "broken",
                        "detail":  "127.0.0.1:18765 still closed | arena-desk-panel started; launch_panel.ps1 run",
-                       "seconds":  92.76
+                       "seconds":  92.48
                    }
                ],
-    "signature":  "{\"schema\":\"cgmd.desk.selfheal.v1\",\"generated_at\":\"2026-12-09T09:03:35+08:00\",\"host\":\"DESKTOP-IEUDGS5\",\"branch\":\"arena/4dd6f102-0fuye\",\"head\":\"4f834236c\",\"trigger\":\"scheduled\",\"status\":\"broken\",\"repaired\":[],\"checks\":[{\"name\":\"poll-task\",\"status\":\"ok\",\"detail\":\"Ready, last run 1.0 min ago (result 0)\",\"seconds\":2.06},{\"name\":\"watchdog-task\",\"status\":\"ok\",\"detail\":\"present, state Ready\",\"seconds\":0.9},{\"name\":\"poll-lock\",\"status\":\"ok\",\"detail\":\"holder pid 0 alive=False, age 2.9 min\",\"seconds\":0.01},{\"name\":\"mailbox\",\"status\":\"ok\",\"detail\":\"worker state ran, queued 0\",\"seconds\":0.01},{\"name\":\"poll-diagnostics\",\"status\":\"ok\",\"detail\":\"worker report file age 2.9 min\",\"seconds\":0},{\"name\":\"power\",\"status\":\"ok\",\"detail\":\"checked 15 min ago, AC sleep stays off\",\"seconds\":0.01},{\"name\":\"panel\",\"status\":\"broken\",\"detail\":\"127.0.0.1:18765 still closed | arena-desk-panel started; launch_panel.ps1 run\",\"seconds\":92.76}]}"
+    "signature":  "{\"schema\":\"cgmd.desk.selfheal.v1\",\"generated_at\":\"2026-12-09T09:08:35+08:00\",\"host\":\"DESKTOP-IEUDGS5\",\"branch\":\"arena/4dd6f102-0fuye\",\"head\":\"1f336d69a\",\"trigger\":\"scheduled\",\"status\":\"broken\",\"repaired\":[],\"checks\":[{\"name\":\"poll-task\",\"status\":\"ok\",\"detail\":\"Ready, last run 0.9 min ago (result 0)\",\"seconds\":2.03},{\"name\":\"watchdog-task\",\"status\":\"ok\",\"detail\":\"present, state Ready\",\"seconds\":0.83},{\"name\":\"poll-lock\",\"status\":\"ok\",\"detail\":\"holder pid 0 alive=False, age 7.9 min\",\"seconds\":0.01},{\"name\":\"mailbox\",\"status\":\"ok\",\"detail\":\"worker state ran, queued 0\",\"seconds\":0.01},{\"name\":\"poll-diagnostics\",\"status\":\"warn\",\"detail\":\"worker report age 904.5 min | 2026-12-09 09:02:06 [WARN] breaking a stale poll lock: holder pid 0, alive False, age 3.0 min | 2026-12-09 09:02:07 [WARN] another poll is running, exiting | 2026-12-09 09:03:07 [WARN] breaking a stale poll lock: holder pid 0, alive False, age 4.0 min | 2026-12-09 09:03:07 [WARN] another poll is running, exiting | 2026-12-09 09:04:07 [WARN] breaking a stale poll lock: holder pid 0, alive False, age 5.0 min | 2026-12-09 09:04:07 [WARN] another poll is running, exiting | 2026-12-09 09:05:07 [WARN] breaking a stale poll lock: holder pid 0, alive False, age 6.0 min | 2026-12-09 09:05:07 [WARN] another poll is running, exiting | 2026-12-09 09:06:07 [WARN] breaking a stale poll lock: holder pid 0, alive False, age 7.0 min | 2026-12-09 09:06:07 [WARN] another poll is running, exiting\",\"seconds\":0.08},{\"name\":\"power\",\"status\":\"ok\",\"detail\":\"checked 20 min ago, AC sleep stays off\",\"seconds\":0.01},{\"name\":\"panel\",\"status\":\"broken\",\"detail\":\"127.0.0.1:18765 still closed | arena-desk-panel started; launch_panel.ps1 run\",\"seconds\":92.48}]}"
 }
