@@ -1729,8 +1729,39 @@ function Invoke-JobKrea2 {
         }
         $resultRoot = [System.IO.Path]::GetFullPath((Join-Path (Join-Path (Join-Path $RepoPath 'results') 'cgmd\krea2') $packageDir))
         $mediaRoot = [System.IO.Path]::GetFullPath((Join-Path (Join-Path (Join-Path $RepoPath 'media') 'krea2') $packageDir))
-        if (-not (Test-Path -LiteralPath (Join-Path $resultRoot 'receipt.json') -PathType Leaf)) {
-            return [ordered]@{ status = 'unsupported'; summary = 'krea2: package_dir has no results receipt.json' }
+        $receiptPath = Join-Path $resultRoot 'receipt.json'
+        if (-not (Test-Path -LiteralPath $receiptPath -PathType Leaf)) {
+            $resultDirs = @()
+            $mediaDirs = @()
+            $resultsBase = Join-Path (Join-Path (Join-Path $RepoPath 'results') 'cgmd') 'krea2'
+            $mediaBase = Join-Path (Join-Path $RepoPath 'media') 'krea2'
+            if (Test-Path -LiteralPath $resultsBase) {
+                $resultDirs = @(Get-ChildItem -LiteralPath $resultsBase -Directory | ForEach-Object { $_.Name })
+            }
+            if (Test-Path -LiteralPath $mediaBase) {
+                $mediaDirs = @(Get-ChildItem -LiteralPath $mediaBase -Directory | ForEach-Object { $_.Name })
+            }
+            $resultFiles = @()
+            $mediaFiles = @()
+            if (Test-Path -LiteralPath $resultRoot) {
+                $resultFiles = @(Get-ChildItem -LiteralPath $resultRoot -File | ForEach-Object { $_.Name })
+            }
+            if (Test-Path -LiteralPath $mediaRoot) {
+                $mediaFiles = @(Get-ChildItem -LiteralPath $mediaRoot -File | ForEach-Object { $_.Name })
+            }
+            return [ordered]@{
+                status  = 'unsupported'
+                summary = 'krea2: package_dir has no results receipt.json'
+                detail  = [ordered]@{
+                    package_dir = $packageDir
+                    result_root = $resultRoot
+                    media_root = $mediaRoot
+                    result_dirs = $resultDirs
+                    media_dirs = $mediaDirs
+                    result_files = $resultFiles
+                    media_files = $mediaFiles
+                }
+            }
         }
         $allowed = @('.png', '.jpg', '.jpeg', '.webp', '.json', '.md')
         $files = @()
