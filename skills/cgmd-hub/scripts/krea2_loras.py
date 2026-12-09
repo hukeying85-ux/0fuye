@@ -35,6 +35,9 @@ CATALOG = [
         'civitai_version': 3341474,
         'trigger_hint': 'Kani2reR',
         'note': 'anime character in realistic background (solo, DoF, blurry bg)',
+        # Anonymous HuggingFace copy; LFS oid == the Civitai card SHA256.
+        'mirrors': ['https://huggingface.co/Bakanayatsu/noobai-loras/resolve/main/'
+                    'Krea_2_in_real_krea2_3320272_epoch_20.safetensors'],
     },
     {
         'id': 'nijisis',
@@ -54,8 +57,12 @@ CATALOG = [
         'id': 'masterpiece',
         'civitai_model': 929497,
         'civitai_version': 3077110,
-        'trigger_hint': 'masterpiece',
-        'note': 'aesthetic quality modifiers (masterpiece lineage)',
+        'trigger_hint': 'masterpiece very aesthetic',
+        'note': 'aesthetic quality modifiers v5.1; recommended strength 1.5 on Turbo',
+        # Anonymous mirror inside the k2loras daily crawl; LFS oid == card SHA256.
+        'mirrors': ['https://huggingface.co/k2loras/krea2-lora-archive/resolve/main/'
+                    '2026-06-28/Krea-2/929497_Aesthetic-Quality-Modifiers---Masterpiece/'
+                    '3077110/krea2-masterpieces-v51.safetensors'],
     },
 ]
 
@@ -140,8 +147,19 @@ def run(action, budget):
                     continue
                 if time.time() >= deadline:
                     raise RuntimeError('budget exhausted before download')
-                result = download(info['download_url'], target, deadline)
-                row['download'] = result
+                # Civitai downloads 401 without a login token; anonymous
+                # HuggingFace mirrors are tried first, Civitai stays fallback.
+                urls = list(entry.get('mirrors') or [])
+                urls.append(info['download_url'])
+                result = {'ok': False, 'errors': []}
+                attempts = []
+                for url in urls:
+                    result = download(url, target, deadline)
+                    attempts.append({'url': url, 'ok': bool(result.get('ok')),
+                                     'error': (result.get('errors') or [None])[0]})
+                    if result.get('ok'):
+                        break
+                row['download'] = dict(result, attempts=attempts)
                 if not result.get('ok'):
                     raise RuntimeError('download failed: %s' % result.get('error', 'unknown'))
                 size = target.stat().st_size
