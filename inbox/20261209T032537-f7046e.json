@@ -1,0 +1,14 @@
+{
+  "schema": "cgmd.mailbox.request.v1",
+  "id": "20261209T032537-f7046e",
+  "created_at": "2026-12-09T03:25:37+00:00",
+  "from": "user",
+  "host": "e2b.local",
+  "kind": "krea2",
+  "args": {
+    "action": "survey",
+    "timeout_s": 600
+  },
+  "timeout_s": 900,
+  "note": "Read-only Krea 2 weights, GPU and ComfyUI environment survey after successful ping."
+}
