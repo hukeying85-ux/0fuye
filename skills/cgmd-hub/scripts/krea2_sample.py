@@ -49,7 +49,7 @@ def graph(image_name, seed=77094284):
         '7': {'class_type': 'CLIPTextEncode', 'inputs': {'clip': ['2', 0], 'text': PROMPT}},
         '8': {'class_type': 'ConditioningZeroOut', 'inputs': {'conditioning': ['7', 0]}},
         '9': {'class_type': 'KSampler', 'inputs': {'model': ['1', 0], 'positive': ['7', 0], 'negative': ['8', 0],
-              'latent_image': ['6', 0], 'seed': seed, 'steps': 8, 'cfg': 1.0, 'sampler_name': 'euler', 'scheduler': 'simple', 'denoise': 0.3}},
+              'latent_image': ['6', 0], 'seed': seed, 'steps': 8, 'cfg': 1.0, 'sampler_name': 'euler', 'scheduler': 'simple', 'denoise': 0.2}},
         '10': {'class_type': 'VAEDecode', 'inputs': {'samples': ['9', 0], 'vae': ['3', 0]}},
         '11': {'class_type': 'SaveImage', 'inputs': {'images': ['10', 0], 'filename_prefix': 'krea2_hutao_sample'}},
     }
@@ -64,7 +64,7 @@ def upload(path):
 
 def run(outdir, timeout):
     result = {'schema': 'cgmd.krea2.sample.v1', 'ok': False, 'steps': 8, 'cfg': 1.0,
-              'denoise': 0.3, 'seed': 77094284, 'native_size': [1760, 1000], 'prompt': PROMPT}
+              'denoise': 0.2, 'seed': 77094284, 'native_size': [1760, 1000], 'prompt': PROMPT}
     proc = None
     log_handle = None
     try:
@@ -120,7 +120,7 @@ def run(outdir, timeout):
                 images = item.get('outputs', {}).get('11', {}).get('images', [])
                 if images:
                     source = RUNS / 'output' / images[0].get('subfolder', '') / images[0]['filename']
-                    target = outdir / 'krea2_hutao_sample_native_1760x1000_denoise03.png'
+                    target = outdir / 'krea2_hutao_sample_native_1760x1000_denoise02.png'
                     shutil.copyfile(source, target)
                     result.update(ok=True, sample=str(target), summary='one Krea2 native sample generated')
                     return result
