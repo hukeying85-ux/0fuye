@@ -57,6 +57,7 @@ def request(path, data=None, content_type='application/json', timeout=30):
 
 def graph(image_name, params):
     loras = params.get('loras') or []
+    crop = params.get('source_crop')
     g = {
         '1': {'class_type': 'UNETLoader', 'inputs': {'unet_name': 'krea2_turbo_fp8_scaled.safetensors', 'weight_dtype': 'default'}},
         '2': {'class_type': 'CLIPLoader', 'inputs': {'clip_name': 'qwen3vl_4b_fp8_scaled.safetensors', 'type': 'krea2', 'device': 'default'}},
@@ -74,6 +75,13 @@ def graph(image_name, params):
         '10': {'class_type': 'VAEDecode', 'inputs': {'samples': ['9', 0], 'vae': ['3', 0]}},
         '11': {'class_type': 'SaveImage', 'inputs': {'images': ['10', 0], 'filename_prefix': 'krea2_experiment'}},
     }
+    if crop:
+        # Crop the reference before scaling so watermark/text artifacts outside
+        # the box can never leak into the img2img latent.
+        g['13'] = {'class_type': 'ImageCrop', 'inputs': {
+            'image': ['4', 0], 'width': crop[2], 'height': crop[3],
+            'x': crop[0], 'y': crop[1]}}
+        g['5']['inputs']['image'] = ['13', 0]
     model_ref = ['1', 0]
     clip_ref = ['2', 0]
     for index, lora in enumerate(loras):
@@ -121,6 +129,25 @@ def _validate_loras(raw, where):
         clip = _number(clip_value, '%s strength_clip' % where, 0.0, 2.0)
         clean.append({'name': name, 'strength_model': strength, 'strength_clip': clip})
     return clean
+
+
+def _validate_crop(raw, where):
+    if raw is None:
+        return None
+    if not isinstance(raw, list) or len(raw) != 4:
+        raise ValueError('%s must be [x, y, width, height]' % where)
+    values = []
+    for index, item in enumerate(raw):
+        if isinstance(item, bool) or not isinstance(item, int):
+            raise ValueError('%s must be integers' % where)
+        if index < 2:
+            if not 0 <= item <= 8192:
+                raise ValueError('%s x/y must be 0..8192' % where)
+        else:
+            if not 16 <= item <= 8192:
+                raise ValueError('%s width/height must be 16..8192' % where)
+        values.append(item)
+    return values
 
 
 def _prompt(value, name):
@@ -196,6 +223,7 @@ def validate_spec(spec, source_root=None):
         raise ValueError('spec.source must be jpg, jpeg, png or webp')
     prompt = _prompt(spec.get('prompt'), 'spec.prompt')
     batch_loras = _validate_loras(spec.get('loras'), 'spec.loras')
+    batch_crop = _validate_crop(spec.get('source_crop'), 'spec.source_crop')
     experiments = spec.get('experiments')
     if not isinstance(experiments, list) or not 1 <= len(experiments) <= 6:
         raise ValueError('spec.experiments must contain 1..6 entries')
@@ -221,6 +249,8 @@ def validate_spec(spec, source_root=None):
             'prompt': prompt,
             'loras': batch_loras,
         }
+        if batch_crop:
+            params['source_crop'] = batch_crop
         if params['width'] % 16 or params['height'] % 16:
             raise ValueError('width and height must be multiples of 16')
         if params['sampler'] not in ALLOWED_SAMPLERS:
@@ -233,6 +263,9 @@ def validate_spec(spec, source_root=None):
             params['prompt'] = _prompt(item.get('prompt'), 'experiment %d prompt' % index)
         if item.get('loras') is not None:
             params['loras'] = _validate_loras(item.get('loras'), 'experiment %d loras' % index)
+        if item.get('source_crop') is not None:
+            params['source_crop'] = _validate_crop(item.get('source_crop'),
+                                                   'experiment %d source_crop' % index)
         clean.append(params)
     return src, prompt, clean
 

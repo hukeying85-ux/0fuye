@@ -194,6 +194,38 @@ def test_resolve_loras_fails_fast_with_the_available_listing(tmp_path):
     assert m.resolve_loras([{'loras': []}, {}]) == []
 
 
+def test_source_crop_wires_an_imagecrop_before_scaling():
+    params = {'name': 'x', 'width': 1152, 'height': 1456, 'denoise': 0.45,
+              'seed': 1, 'steps': 10, 'cfg': 1.0, 'sampler': 'res_multistep',
+              'scheduler': 'simple', 'prompt': 'snow',
+              'source_crop': [0, 0, 1180, 1440]}
+    g = m.graph('input.jpg', params)
+    assert g['13']['class_type'] == 'ImageCrop'
+    assert g['13']['inputs'] == {'image': ['4', 0], 'width': 1180, 'height': 1440, 'x': 0, 'y': 0}
+    assert g['5']['inputs']['image'] == ['13', 0]
+    g = m.graph('input.jpg', dict(params, source_crop=None))
+    assert '13' not in g and g['5']['inputs']['image'] == ['4', 0]
+
+
+def test_source_crop_validation_and_per_experiment_override(tmp_path):
+    source = tmp_path / 'source.jpg'
+    source.write_bytes(b'jpeg')
+    spec = _spec(source)
+    spec['source_crop'] = [0, 0, 1180, 1440]
+    spec['experiments'][0]['source_crop'] = [10, 20, 512, 512]
+    _, _, experiments = m.validate_spec(spec, source_root=tmp_path)
+    assert experiments[0]['source_crop'] == [10, 20, 512, 512]
+    assert experiments[1]['source_crop'] == [0, 0, 1180, 1440]
+    spec = _spec(source)
+    spec['source_crop'] = [0, 0, 1180]
+    with pytest.raises(ValueError, match='width, height'):
+        m.validate_spec(spec, source_root=tmp_path)
+    spec = _spec(source)
+    spec['source_crop'] = [0, 0, 4, 1440]
+    with pytest.raises(ValueError, match='16..8192'):
+        m.validate_spec(spec, source_root=tmp_path)
+
+
 def test_output_name_encodes_the_lora_recipe():
     params = {'name': 'base', 'seed': 5, 'width': 1024, 'height': 1024,
               'denoise': 0.2, 'steps': 8, 'sampler': 'euler',
