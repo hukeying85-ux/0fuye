@@ -137,6 +137,46 @@
       "bytes": 2353749,
       "sha256": "d1466805cae1daace4fff36bac55fbace2a9906fd7ac049ad477c2e8385e386a",
       "seconds": 64.16
+    },
+    {
+      "name": "west_prompt",
+      "width": 1152,
+      "height": 1392,
+      "denoise": 0.45,
+      "seed": 77094284,
+      "steps": 10,
+      "cfg": 1.0,
+      "sampler": "res_multistep",
+      "scheduler": "simple",
+      "prompt": "masterpiece, best quality, very aesthetic, close-up anime portrait of Hu Tao from Genshin Impact, intricate glowing jewelry, plum blossom petals in flowing dark hair, luminous rim lighting, deep dark bokeh background, lace and fabric texture detail, cinematic contrast, snow particles, no text, no watermark, clean composition. Kani2reR",
+      "loras": [
+        {
+          "name": "Krea_2_in_real_krea2_3320272_epoch_20.safetensors",
+          "strength_model": 0.9,
+          "strength_clip": 0.9,
+          "requested_name": "anime_in_real"
+        },
+        {
+          "name": "krea2-masterpieces-v51.safetensors",
+          "strength_model": 1.5,
+          "strength_clip": 1.5,
+          "requested_name": "masterpiece"
+        }
+      ],
+      "shift": 3.1,
+      "source_crop": [
+        0,
+        0,
+        1200,
+        1440
+      ],
+      "ok": true,
+      "started_at": "2026-12-09T14:59:51Z",
+      "prompt_id": "f84da4bd-9990-414e-b890-a2c9048664d1",
+      "sample": "C:\\cgmd\\0fuye\\media\\krea2\\20261209-225031\\krea2_west_prompt_seed77094284_1152x1392_denoise0_45_steps10_res_multistep_lora2-b29e0d.png",
+      "bytes": 2051589,
+      "sha256": "d145a40b4238ff52dc33ae23380dba2bd8dcbc0a7eac89b31fffb206382aa446",
+      "seconds": 60.12
     }
   ],
   "source": "C:\\cgmd\\0fuye\\media\\refs\\douyin\\20261208-164315\\原片_03_2541x1440.jpg",
@@ -149,5 +189,5 @@
     "Krea_2_in_real_krea2_3320272_epoch_20.safetensors",
     "krea2-masterpieces-v51.safetensors"
   ],
-  "summary": "4/6 Krea2 experiments generated"
+  "summary": "5/6 Krea2 experiments generated"
 }
