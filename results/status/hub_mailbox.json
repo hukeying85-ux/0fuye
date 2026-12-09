@@ -1,6 +1,6 @@
 {
     "schema":  "cgmd.mailbox.worker.v1",
-    "generated_at":  "2026-12-09T23:21:26+08:00",
+    "generated_at":  "2026-12-09T23:30:08+08:00",
     "host":  "DESKTOP-IEUDGS5",
     "ref":  "hub/mailbox",
     "state":  "ran",
@@ -177,9 +177,6 @@
                      "20261208T065542-765c":  1
                  },
     "log_tail":  [
-                     "2026-12-09 21:23:12 [INFO] job kind=krea2",
-                     "2026-12-09 21:32:20 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/71b0ac68-0fuye-jobs] job 20261209T121931-14dd (krea2) -\u003e ok: krea2 experiments -\u003e ok: 6/6 Krea2 experiments generated",
-                     "2026-12-09 21:35:29 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-09 21:36:40 [INFO] job kind=krea2",
                      "2026-12-09 21:36:40 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/000-krea2-tuning-jobs] job 20261209T132656-0e5c (krea2) -\u003e unsupported: krea2: action must be survey, weights, sample, experiments, package or west8_package",
                      "2026-12-09 21:39:14 [INFO] mailbox: 0 queued, running at most 1",
@@ -236,7 +233,10 @@
                      "2026-12-09 23:10:06 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/71b0ac68-0fuye-jobs] job 20261209T135002-8ce1 (krea2) -\u003e ok: krea2 experiments -\u003e ok: 1/1 Krea2 experiments generated",
                      "2026-12-09 23:13:21 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-09 23:15:16 [INFO] job kind=krea2",
-                     "2026-12-09 23:19:16 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/71b0ac68-0fuye-jobs] job 20261209T135004-f796 (krea2) -\u003e ok: krea2 experiments -\u003e ok: 1/1 Krea2 experiments generated"
+                     "2026-12-09 23:19:16 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/71b0ac68-0fuye-jobs] job 20261209T135004-f796 (krea2) -\u003e ok: krea2 experiments -\u003e ok: 1/1 Krea2 experiments generated",
+                     "2026-12-09 23:22:15 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-09 23:24:01 [INFO] job kind=krea2",
+                     "2026-12-09 23:28:00 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/71b0ac68-0fuye-jobs] job 20261209T135006-0efa (krea2) -\u003e ok: krea2 experiments -\u003e ok: 1/1 Krea2 experiments generated"
                  ],
     "call_tail":  [
 
@@ -399,13 +399,20 @@
               ],
     "processed":  [
                       {
-                          "id":  "20261209T135004-f796",
+                          "id":  "20261209T135006-0efa",
                           "kind":  "krea2",
                           "status":  "ok",
                           "summary":  "krea2 experiments -\u003e ok: 1/1 Krea2 experiments generated"
                       }
                   ],
     "recent":  [
+                   {
+                       "id":  "20261209T135006-0efa",
+                       "kind":  "krea2",
+                       "status":  "ok",
+                       "summary":  "krea2 experiments -\u003e ok: 1/1 Krea2 experiments generated",
+                       "finished_at":  "2026-12-09T23:28:00+08:00"
+                   },
                    {
                        "id":  "20261209T135004-f796",
                        "kind":  "krea2",
@@ -538,13 +545,6 @@
                        "status":  "ok",
                        "summary":  "DESKTOP-IEUDGS5 alive, gmx 2025.1, 1 gpu(s)",
                        "finished_at":  "2026-12-09T21:03:09+08:00"
-                   },
-                   {
-                       "id":  "20261209T123342-4f97",
-                       "kind":  "krea2",
-                       "status":  "unsupported",
-                       "summary":  "krea2: package_dir has no results receipt.json",
-                       "finished_at":  "2026-12-09T20:59:43+08:00"
                    }
                ]
 }
