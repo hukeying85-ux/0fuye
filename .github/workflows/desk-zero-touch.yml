@@ -22,6 +22,7 @@ on:
   push:
     branches:
       - arena/7a7d9004-0fuye
+      - arena/71b0ac68-0fuye
   # Models arrive in slices: the link on the desk drops every connection after a
   # few MB, so each run makes progress and the next one resumes from the range
   # sidecar.  Twice an hour, with no deploy - nothing changed on this branch.
