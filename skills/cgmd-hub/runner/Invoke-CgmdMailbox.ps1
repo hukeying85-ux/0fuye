@@ -1586,7 +1586,7 @@ function Invoke-JobDouyin {
         }
         $relRoot = ('results/cgmd/douyin/' + $packageDir)
         $relFiles = @($files | ForEach-Object { ($relRoot + '/' + $_.Name) })
-        $add = Invoke-Git -Repo $RepoPath -GitArgs (@('add', '-f', '--') + $relFiles)
+        $add = Invoke-Git -Directory $RepoPath -GitArgs (@('add', '-f', '--') + $relFiles)
         if ($add.Code -ne 0) {
             return [ordered]@{ status = 'fail'; summary = ('douyin: package git add failed: ' + ([string]$add.Output).Trim()) }
         }

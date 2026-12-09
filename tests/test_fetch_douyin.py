@@ -287,7 +287,7 @@ def test_the_mailbox_knows_the_douyin_kind_and_runs_only_that_script():
     # .gitignore; it must not become a generic arbitrary-path file API.
     assert "package_dir must be a yyyymmdd-HHMMSS directory name" in source
     assert "$packageRoot.StartsWith($douyinRoot" in source
-    assert "@('add', '-f', '--')" in source
+    assert "Invoke-Git -Directory $RepoPath -GitArgs (@('add', '-f', '--')" in source
     assert "$totalBytes -gt 64MB" in source
 
     desk = open(os.path.join(root, "tools", "desk.py"), encoding="utf-8").read()
