@@ -1,6 +1,6 @@
 {
     "schema":  "cgmd.mailbox.worker.v1",
-    "generated_at":  "2026-12-09T23:56:09+08:00",
+    "generated_at":  "2026-12-10T00:01:10+08:00",
     "host":  "DESKTOP-IEUDGS5",
     "ref":  "hub/mailbox",
     "state":  "ran",
@@ -177,66 +177,7 @@
                      "20261208T065542-765c":  1
                  },
     "log_tail":  [
-                     "2026-12-09 21:50:24 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/000-krea2-tuning-jobs] job 20261209T134658-8c1d (krea2) -\u003e unsupported: krea2: action must be survey, weights, sample, experiments, package or west8_package",
-                     "2026-12-09 21:53:19 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-09 21:54:31 [INFO] job kind=krea2",
-                     "2026-12-09 22:02:31 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/000-krea2-tuning-jobs] job 20261209T134700-f00f (krea2) -\u003e ok: krea2 experiments -\u003e ok: 6/6 Krea2 experiments generated",
-                     "2026-12-09 22:05:15 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-09 22:07:02 [INFO] job kind=krea2",
-                     "2026-12-09 22:10:46 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/71b0ac68-0fuye-jobs] job 20261209T134955-5e6e (krea2) -\u003e ok: krea2 experiments -\u003e ok: 1/1 Krea2 experiments generated",
-                     "2026-12-09 22:13:16 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-09 22:14:25 [INFO] job kind=krea2",
-                     "2026-12-09 22:14:25 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/000-krea2-tuning-jobs] job 20261209T141257-639b (krea2) -\u003e ok: krea2 -\u003e ok: packaged 8 file(s), 13676079 bytes from 20261209-215431",
-                     "2026-12-09 22:17:15 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-09 22:17:38 [WARN] peer hukeying85-ux/JevHarness unreachable: hub/mailbox: git.exe : fatal: unable to access \u0027https://github.com/hukeying85-ux/JevHarness.git/\u0027: schannel: next InitializeSecurity",
-                     "Context failed: SEC_E_ILLEGAL_MESSAGE (",
-                     "2026-12-09 22:18:18 [INFO] job kind=krea2",
-                     "2026-12-09 22:22:10 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/71b0ac68-0fuye-jobs] job 20261209T134956-b40d (krea2) -\u003e ok: krea2 experiments -\u003e ok: 1/1 Krea2 experiments generated",
-                     "2026-12-09 22:25:19 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-09 22:26:14 [INFO] job kind=krea2",
-                     "2026-12-09 22:30:09 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/71b0ac68-0fuye-jobs] job 20261209T134958-ed87 (krea2) -\u003e ok: krea2 experiments -\u003e ok: 1/1 Krea2 experiments generated",
-                     "2026-12-09 22:33:17 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-09 22:34:14 [INFO] job kind=krea2",
-                     "2026-12-09 22:38:13 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/71b0ac68-0fuye-jobs] job 20261209T134959-1bc9 (krea2) -\u003e ok: krea2 experiments -\u003e ok: 1/1 Krea2 experiments generated",
-                     "2026-12-09 22:41:15 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-09 22:42:17 [INFO] job kind=krea2",
-                     "2026-12-09 22:46:13 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/71b0ac68-0fuye-jobs] job 20261209T135001-5ded (krea2) -\u003e ok: krea2 experiments -\u003e ok: 1/1 Krea2 experiments generated",
-                     "2026-12-09 22:48:23 [WARN] mailbox push rejected (attempt 1): git.exe : fatal: Cannot prompt because user interactivity has been disabled.",
-                     "所在位置 C:\\cgmd\\0fuye\\skills\\cgmd-hub\\runner\\Invoke-CgmdMailbox.ps1:147 字符: 19",
-                     "+         $output = \u0026 git -C $Directory @GitArgs 2\u003e\u00261 | Out-String",
-                     "+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
-                     "    + CategoryInfo          : NotSpecified: (fatal: Cannot p... been disabled.:String) [], RemoteException",
-                     "    + FullyQualifiedErrorId : NativeCommandError",
-                     " ",
-                     "remote: error: unable to write file /data/repositories/c/nw/c1/d7/39/1289456486/1436745676.git/objects/ghq_4y9q2osYkiz/",
-                     "pack/pack-822cce4eaefc728838ffb9b4a057bb15e0342575.pack: No such file or directory        ",
-                     "remote: fatal: unable to rename temporary \u0027*.pack\u0027 file to \u0027/data/repositories/c/nw/c1/d7/39/1289456486/1436745676.git/",
-                     "objects/ghq_4y9q2osYkiz/pack/pack-822cce4eaefc728838ffb9b4a057bb15e0342575.pack\u0027        ",
-                     "To https://github.com/hukeying85-ux/0fuye.git",
-                     " ! [remote rejected]     HEAD -\u003e hub/mailbox (failed)",
-                     "error: failed to push some refs to \u0027https://github.com/hukeying85-ux/0fuye.git\u0027",
-                     "2026-12-09 22:49:15 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-09 22:50:31 [INFO] job kind=krea2",
-                     "2026-12-09 23:01:47 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/000-krea2-tuning-jobs] job 20261209T142234-500d (krea2) -\u003e ok: krea2 experiments -\u003e ok: 6/6 Krea2 experiments generated",
-                     "2026-12-09 23:04:15 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-09 23:06:06 [INFO] job kind=krea2",
-                     "2026-12-09 23:10:06 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/71b0ac68-0fuye-jobs] job 20261209T135002-8ce1 (krea2) -\u003e ok: krea2 experiments -\u003e ok: 1/1 Krea2 experiments generated",
-                     "2026-12-09 23:13:21 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-09 23:15:16 [INFO] job kind=krea2",
-                     "2026-12-09 23:19:16 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/71b0ac68-0fuye-jobs] job 20261209T135004-f796 (krea2) -\u003e ok: krea2 experiments -\u003e ok: 1/1 Krea2 experiments generated",
-                     "2026-12-09 23:22:15 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-09 23:24:01 [INFO] job kind=krea2",
-                     "2026-12-09 23:28:00 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/71b0ac68-0fuye-jobs] job 20261209T135006-0efa (krea2) -\u003e ok: krea2 experiments -\u003e ok: 1/1 Krea2 experiments generated",
-                     "2026-12-09 23:30:14 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-09 23:32:04 [INFO] job kind=krea2",
-                     "2026-12-09 23:41:15 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/71b0ac68-0fuye-jobs] job 20261209T135007-5119 (krea2) -\u003e ok: krea2 experiments -\u003e ok: 1/1 Krea2 experiments generated",
-                     "2026-12-09 23:44:19 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-09 23:46:04 [INFO] job kind=krea2",
-                     "2026-12-09 23:46:04 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/71b0ac68-0fuye-jobs] job 20261209T154354-a972 (krea2) -\u003e unsupported: krea2: package_dir has no results receipt.json",
-                     "2026-12-09 23:48:16 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-09 23:50:06 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/71b0ac68-0fuye-jobs] job 20261209T154906-d927 (unknown) -\u003e error: peer request JSON could not be parsed",
-                     "2026-12-09 23:52:14 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-09 23:54:01 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/71b0ac68-0fuye-jobs] job 20261209T155242-3f4e (unknown) -\u003e error: peer request JSON could not be parsed"
+
                  ],
     "call_tail":  [
 
@@ -399,13 +340,20 @@
               ],
     "processed":  [
                       {
-                          "id":  "20261209T155242-3f4e",
-                          "kind":  "unknown",
-                          "status":  "error",
-                          "summary":  "peer request JSON could not be parsed"
+                          "id":  "20261209T155655-2eea",
+                          "kind":  "ping",
+                          "status":  "ok",
+                          "summary":  "DESKTOP-IEUDGS5 alive, gmx 2025.1, 1 gpu(s)"
                       }
                   ],
     "recent":  [
+                   {
+                       "id":  "20261209T155655-2eea",
+                       "kind":  "ping",
+                       "status":  "ok",
+                       "summary":  "DESKTOP-IEUDGS5 alive, gmx 2025.1, 1 gpu(s)",
+                       "finished_at":  "2026-12-09T23:59:05+08:00"
+                   },
                    {
                        "id":  "20261209T155242-3f4e",
                        "kind":  "unknown",
@@ -538,13 +486,6 @@
                        "status":  "unsupported",
                        "summary":  "krea2: action must be survey, weights, sample, experiments, package or west8_package",
                        "finished_at":  "2026-12-09T21:36:40+08:00"
-                   },
-                   {
-                       "id":  "20261209T121931-14dd",
-                       "kind":  "krea2",
-                       "status":  "ok",
-                       "summary":  "krea2 experiments -\u003e ok: 6/6 Krea2 experiments generated",
-                       "finished_at":  "2026-12-09T21:32:20+08:00"
                    }
                ]
 }
