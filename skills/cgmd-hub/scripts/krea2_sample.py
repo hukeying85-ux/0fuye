@@ -22,12 +22,8 @@ MODEL_ROOT = Path('F:/cgmd/models/ComfyUI/models')
 REPO = Path('F:/apps/ComfyUI/repo')
 RUNS = Path('F:/cgmd/runs/krea2')
 SOURCE = Path('C:/cgmd/0fuye/results/cgmd/douyin')
-PROMPT = ("Detailed atmospheric anime illustration, Hu Tao from Genshin Impact, "
-          "long dark brown hair flowing in the winter wind, red eyes, a dark hat with red plum blossoms, "
-          "wearing a light fur-trimmed winter coat over her dark outfit, holding a warm drink near her face. "
-          "She stands next to a brightly lit drink vending machine on the left in a snowy Japanese street at night. "
-          "Dark blue night, soft white falling snow, warm light on the face, cinematic perspective, "
-          "fine detailed background, no watermark, no typography, no logo.")
+PROMPT = ("Anime illustration of Hu Tao in a snowy street at night, holding a warm drink beside a lit vending machine. "
+          "Preserve the original character, face, hat, coat, pose, composition, lighting and colors.")
 
 
 def request(path, data=None, content_type='application/json', timeout=30):
@@ -44,7 +40,7 @@ def graph(image_name, seed=77094284):
         '2': {'class_type': 'CLIPLoader', 'inputs': {'clip_name': 'qwen3vl_4b_fp8_scaled.safetensors', 'type': 'krea2', 'device': 'default'}},
         '3': {'class_type': 'VAELoader', 'inputs': {'vae_name': 'qwen_image_vae.safetensors'}},
         '4': {'class_type': 'LoadImage', 'inputs': {'image': image_name}},
-        '5': {'class_type': 'ImageScale', 'inputs': {'image': ['4', 0], 'upscale_method': 'lanczos', 'width': 1760, 'height': 1000, 'crop': 'disabled'}},
+        '5': {'class_type': 'ImageScale', 'inputs': {'image': ['4', 0], 'upscale_method': 'lanczos', 'width': 1280, 'height': 1456, 'crop': 'disabled'}},
         '6': {'class_type': 'VAEEncode', 'inputs': {'pixels': ['5', 0], 'vae': ['3', 0]}},
         '7': {'class_type': 'CLIPTextEncode', 'inputs': {'clip': ['2', 0], 'text': PROMPT}},
         '8': {'class_type': 'ConditioningZeroOut', 'inputs': {'conditioning': ['7', 0]}},
@@ -64,7 +60,7 @@ def upload(path):
 
 def run(outdir, timeout):
     result = {'schema': 'cgmd.krea2.sample.v1', 'ok': False, 'steps': 8, 'cfg': 1.0,
-              'denoise': 0.2, 'seed': 77094284, 'native_size': [1760, 1000], 'prompt': PROMPT}
+              'denoise': 0.2, 'seed': 77094284, 'native_size': [1280, 1456], 'prompt': PROMPT}
     proc = None
     log_handle = None
     try:
@@ -73,7 +69,7 @@ def run(outdir, timeout):
                  MODEL_ROOT / 'vae/qwen_image_vae.safetensors']
         if not all(p.is_file() for p in files):
             raise RuntimeError('Krea model components are incomplete; no sample generated')
-        sources = sorted(SOURCE.glob('*/原片_03_2541x1440.jpg'), key=lambda p: p.stat().st_mtime, reverse=True)
+        sources = sorted(SOURCE.glob('*/原片_01_1440x1632.jpg'), key=lambda p: p.stat().st_mtime, reverse=True)
         if not sources:
             raise RuntimeError('non-watermarked JPEG source candidate not found')
         src = sources[0]
@@ -120,7 +116,7 @@ def run(outdir, timeout):
                 images = item.get('outputs', {}).get('11', {}).get('images', [])
                 if images:
                     source = RUNS / 'output' / images[0].get('subfolder', '') / images[0]['filename']
-                    target = outdir / 'krea2_hutao_sample_native_1760x1000_denoise02.png'
+                    target = outdir / 'krea2_hutao_source01_native_1280x1456_denoise02.png'
                     shutil.copyfile(source, target)
                     result.update(ok=True, sample=str(target), summary='one Krea2 native sample generated')
                     return result
