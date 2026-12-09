@@ -91,3 +91,54 @@ def test_mailbox_handler_exposes_the_bounded_experiment_action():
     assert "'media\\krea2'" in source or "('krea2\\' + $stamp)" in source
     poll = (ROOT / 'skills/cgmd-hub/runner/Invoke-CgmdPoll.ps1').read_text(encoding='utf-8')
     assert "'media\\krea2'" in poll
+
+
+def test_graph_chains_loras_and_applies_shift_after_them():
+    params = {'name': 'x', 'width': 1792, 'height': 1008, 'denoise': 0.45,
+              'seed': 42, 'steps': 10, 'cfg': 1.0, 'sampler': 'res_multistep',
+              'scheduler': 'simple', 'prompt': 'snow', 'shift': 3.1,
+              'loras': [{'name': 'a.safetensors', 'strength_model': 0.9, 'strength_clip': 0.8},
+                        {'name': 'b.safetensors', 'strength_model': 1.5, 'strength_clip': 1.5}]}
+    g = m.graph('input.jpg', params)
+    assert g['20']['inputs']['model'] == ['1', 0]
+    assert g['21']['inputs']['model'] == ['20', 0]
+    assert g['12']['inputs']['model'] == ['21', 0]
+    assert g['9']['inputs']['model'] == ['12', 0]
+    assert g['7']['inputs']['clip'] == ['21', 1]
+
+
+def test_graph_crops_source_before_scaling():
+    params = {'name': 'x', 'width': 1152, 'height': 1392, 'denoise': 0.45,
+              'seed': 42, 'steps': 10, 'cfg': 1.0, 'sampler': 'res_multistep',
+              'scheduler': 'simple', 'prompt': 'snow',
+              'source_crop': [0, 0, 1200, 1440]}
+    g = m.graph('input.jpg', params)
+    assert g['13']['class_type'] == 'ImageCrop'
+    assert g['5']['inputs']['image'] == ['13', 0]
+
+
+def test_delivery_upscale_is_after_decode_and_named_as_non_native():
+    params = {'name': 'x', 'width': 1792, 'height': 1008, 'denoise': 0.45,
+              'seed': 42, 'steps': 10, 'cfg': 1.0, 'sampler': 'res_multistep',
+              'scheduler': 'simple', 'prompt': 'snow',
+              'delivery_width': 3840, 'delivery_height': 2160,
+              'delivery_method': 'lanczos'}
+    g = m.graph('input.jpg', params)
+    assert g['30']['inputs']['image'] == ['10', 0]
+    assert g['30']['inputs']['width'] == 3840
+    assert g['11']['inputs']['images'] == ['30', 0]
+    assert m.output_name(params).endswith('_delivery3840x2160.png')
+
+
+def test_validation_accepts_delivery_upscale_and_rejects_partial_pair(tmp_path):
+    source = tmp_path / 'source.jpg'
+    source.write_bytes(b'jpeg')
+    spec = _spec(source)
+    spec['experiments'] = spec['experiments'][:1]
+    spec['experiments'][0]['delivery_width'] = 3840
+    spec['experiments'][0]['delivery_height'] = 2160
+    _, _, experiments = m.validate_spec(spec, source_root=tmp_path)
+    assert experiments[0]['delivery_width'] == 3840
+    spec['experiments'][0].pop('delivery_height')
+    with pytest.raises(ValueError, match='both delivery_width and delivery_height'):
+        m.validate_spec(spec, source_root=tmp_path)

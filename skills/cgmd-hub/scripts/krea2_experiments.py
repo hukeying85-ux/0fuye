@@ -4,6 +4,11 @@
 The worker starts one isolated, loopback-only ComfyUI on port 8197, uploads one
 validated reference image, and runs a small JSON-defined experiment list.  The
 receipt is updated after every image so a partial batch is still auditable.
+
+This is the arena/71b0ac68-0fuye experiment harness plus a LoRA chain layer:
+each experiment may load up to four LoRAs (LoraLoader chain on model+clip) and
+override the batch prompt, so one job can compare recipes (e.g. the tutorial's
+anime in real / NIJISIS / kazutake / masterpiece chain) side by side.
 """
 import argparse
 import hashlib
@@ -24,7 +29,12 @@ BASE = 'http://127.0.0.1:%d' % PORT
 MODEL_ROOT = Path('F:/cgmd/models/ComfyUI/models')
 REPO = Path('F:/apps/ComfyUI/repo')
 RUNS = Path('F:/cgmd/runs/krea2')
-SOURCE_ROOT = Path('C:/cgmd/0fuye/media/refs/douyin')
+# Reference images live in two places across worker generations: the original
+# Douyin results tree and the media/refs/douyin tree introduced later on
+# arena/71b0ac68-0fuye.  Accept either so every queued spec keeps working.
+SOURCE_ROOT = Path('C:/cgmd/0fuye/results/cgmd/douyin')
+SOURCE_ROOTS = (Path('C:/cgmd/0fuye/results/cgmd/douyin'),
+                Path('C:/cgmd/0fuye/media/refs/douyin'))
 MODEL_FILES = {
     'unet': MODEL_ROOT / 'diffusion_models/krea2_turbo_fp8_scaled.safetensors',
     'clip': MODEL_ROOT / 'text_encoders/qwen3vl_4b_fp8_scaled.safetensors',
@@ -33,6 +43,8 @@ MODEL_FILES = {
 ALLOWED_SAMPLERS = {'euler', 'res_multistep', 'dpmpp_2m', 'dpmpp_2m_sde', 'heun'}
 ALLOWED_SCHEDULERS = {'simple', 'normal', 'karras', 'exponential', 'sgm_uniform'}
 NAME_RE = re.compile(r'^[A-Za-z0-9_-]{1,48}$')
+LORA_NAME_RE = re.compile(r'^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}(\.safetensors)?$')
+MAX_LORAS = 4
 
 
 def request(path, data=None, content_type='application/json', timeout=30):
@@ -44,9 +56,8 @@ def request(path, data=None, content_type='application/json', timeout=30):
 
 
 def graph(image_name, params):
-    model_ref = ['1', 0]
-    if params.get('shift') is not None:
-        model_ref = ['12', 0]
+    loras = params.get('loras') or []
+    crop = params.get('source_crop')
     g = {
         '1': {'class_type': 'UNETLoader', 'inputs': {'unet_name': 'krea2_turbo_fp8_scaled.safetensors', 'weight_dtype': 'default'}},
         '2': {'class_type': 'CLIPLoader', 'inputs': {'clip_name': 'qwen3vl_4b_fp8_scaled.safetensors', 'type': 'krea2', 'device': 'default'}},
@@ -57,15 +68,44 @@ def graph(image_name, params):
         '7': {'class_type': 'CLIPTextEncode', 'inputs': {'clip': ['2', 0], 'text': params['prompt']}},
         '8': {'class_type': 'ConditioningZeroOut', 'inputs': {'conditioning': ['7', 0]}},
         '9': {'class_type': 'KSampler', 'inputs': {
-            'model': model_ref, 'positive': ['7', 0], 'negative': ['8', 0],
+            'model': ['1', 0], 'positive': ['7', 0], 'negative': ['8', 0],
             'latent_image': ['6', 0], 'seed': params['seed'], 'steps': params['steps'],
             'cfg': params['cfg'], 'sampler_name': params['sampler'],
             'scheduler': params['scheduler'], 'denoise': params['denoise']}},
         '10': {'class_type': 'VAEDecode', 'inputs': {'samples': ['9', 0], 'vae': ['3', 0]}},
         '11': {'class_type': 'SaveImage', 'inputs': {'images': ['10', 0], 'filename_prefix': 'krea2_experiment'}},
     }
+    if params.get('delivery_width') is not None:
+        # Delivery-only upscale: sampling stays at the model-trained resolution,
+        # while the saved PNG can be 4K.  This is explicitly non-native detail.
+        g['30'] = {'class_type': 'ImageScale', 'inputs': {
+            'image': ['10', 0], 'upscale_method': params.get('delivery_method', 'lanczos'),
+            'width': params['delivery_width'], 'height': params['delivery_height'],
+            'crop': 'disabled'}}
+        g['11']['inputs']['images'] = ['30', 0]
+    if crop:
+        # Crop the reference before scaling so watermark/text artifacts outside
+        # the box can never leak into the img2img latent.
+        g['13'] = {'class_type': 'ImageCrop', 'inputs': {
+            'image': ['4', 0], 'width': crop[2], 'height': crop[3],
+            'x': crop[0], 'y': crop[1]}}
+        g['5']['inputs']['image'] = ['13', 0]
+    model_ref = ['1', 0]
+    clip_ref = ['2', 0]
+    for index, lora in enumerate(loras):
+        node = str(20 + index)
+        g[node] = {'class_type': 'LoraLoader', 'inputs': {
+            'model': model_ref, 'clip': clip_ref,
+            'lora_name': lora['name'],
+            'strength_model': lora['strength_model'],
+            'strength_clip': lora['strength_clip']}}
+        model_ref = [node, 0]
+        clip_ref = [node, 1]
     if params.get('shift') is not None:
-        g['12'] = {'class_type': 'ModelSamplingAuraFlow', 'inputs': {'model': ['1', 0], 'shift': params['shift']}}
+        g['12'] = {'class_type': 'ModelSamplingAuraFlow', 'inputs': {'model': model_ref, 'shift': params['shift']}}
+        model_ref = ['12', 0]
+    g['9']['inputs']['model'] = model_ref
+    g['7']['inputs']['clip'] = clip_ref
     return g
 
 
@@ -80,13 +120,70 @@ def _number(value, name, low, high, integer=False):
     return value
 
 
-def validate_spec(spec, source_root=SOURCE_ROOT):
+def _validate_loras(raw, where):
+    if raw is None:
+        return []
+    if not isinstance(raw, list) or len(raw) > MAX_LORAS:
+        raise ValueError('%s must be a list of at most %d LoRAs' % (where, MAX_LORAS))
+    clean = []
+    for index, item in enumerate(raw):
+        if not isinstance(item, dict):
+            raise ValueError('%s entry %d must be an object' % (where, index))
+        name = item.get('name')
+        if not isinstance(name, str) or not LORA_NAME_RE.fullmatch(name):
+            raise ValueError('%s entry %d needs an ASCII .safetensors name' % (where, index))
+        strength = _number(item.get('strength_model'), '%s strength_model' % where, 0.0, 2.0)
+        clip_value = item.get('strength_clip', strength)
+        clip = _number(clip_value, '%s strength_clip' % where, 0.0, 2.0)
+        clean.append({'name': name, 'strength_model': strength, 'strength_clip': clip})
+    return clean
+
+
+def _validate_crop(raw, where):
+    if raw is None:
+        return None
+    if not isinstance(raw, list) or len(raw) != 4:
+        raise ValueError('%s must be [x, y, width, height]' % where)
+    values = []
+    for index, item in enumerate(raw):
+        if isinstance(item, bool) or not isinstance(item, int):
+            raise ValueError('%s must be integers' % where)
+        if index < 2:
+            if not 0 <= item <= 8192:
+                raise ValueError('%s x/y must be 0..8192' % where)
+        else:
+            if not 16 <= item <= 8192:
+                raise ValueError('%s width/height must be 16..8192' % where)
+        values.append(item)
+    return values
+
+
+def _prompt(value, name):
+    if not isinstance(value, str) or not value.strip() or len(value) > 4000:
+        raise ValueError('%s must be 1..4000 characters' % name)
+    return value
+
+
+def _under_roots(path, roots):
+    for root in roots:
+        try:
+            path.relative_to(root)
+            return True
+        except ValueError:
+            continue
+    return False
+
+
+def validate_spec(spec, source_root=None):
     if not isinstance(spec, dict):
         raise ValueError('spec must be a JSON object')
     source = spec.get('source')
     source_dir = spec.get('source_dir')
     source_index = spec.get('source_index')
-    root = Path(source_root).resolve()
+    if source_root is not None:
+        roots = (Path(source_root).resolve(),)
+    else:
+        roots = tuple(path.resolve() for path in SOURCE_ROOTS)
     if source:
         if not isinstance(source, str):
             raise ValueError('spec.source must be a string')
@@ -98,26 +195,43 @@ def validate_spec(spec, source_root=SOURCE_ROOT):
         if not isinstance(source_dir, str) or not isinstance(source_index, int) or isinstance(source_index, bool):
             raise ValueError('spec.source_dir needs an integer source_index')
         directory = Path(source_dir).resolve()
-        try:
-            directory.relative_to(root)
-        except ValueError:
+        if not _under_roots(directory, roots):
             raise ValueError('spec.source_dir must stay under the Douyin results root')
-        candidates = sorted(path for path in directory.iterdir()
-                            if path.is_file() and path.suffix.lower() in {'.jpg', '.jpeg', '.png', '.webp'})
+        candidates = []
+        # Specs across worker generations name the same reference directory
+        # under either root (results/cgmd/douyin or media/refs/douyin).  When
+        # the named directory has no images, alias the tail onto the other root
+        # instead of failing the batch.
+        tails = [directory]
+        for root in roots:
+            try:
+                tail = directory.relative_to(root)
+            except ValueError:
+                continue
+            for other in roots:
+                alias = other / tail
+                if alias != directory:
+                    tails.append(alias)
+        for base in tails:
+            if base.is_dir():
+                candidates = sorted(path for path in base.iterdir()
+                                    if path.is_file() and path.suffix.lower() in {'.jpg', '.jpeg', '.png', '.webp'})
+                if candidates:
+                    directory = base
+                    break
         if not 1 <= source_index <= len(candidates):
-            raise ValueError('spec.source_index is outside the available image list')
+            raise ValueError('spec.source_index is outside the available image list (%s)'
+                             % ', '.join(str(base) for base in tails))
         src = candidates[source_index - 1].resolve()
     else:
         raise ValueError('spec.source or spec.source_dir is required')
-    try:
-        src.relative_to(root)
-    except ValueError:
+    if not _under_roots(src, roots):
         raise ValueError('spec.source must stay under the Douyin results root')
     if src.suffix.lower() not in {'.jpg', '.jpeg', '.png', '.webp'}:
         raise ValueError('spec.source must be jpg, jpeg, png or webp')
-    prompt = spec.get('prompt')
-    if not isinstance(prompt, str) or not prompt.strip() or len(prompt) > 4000:
-        raise ValueError('spec.prompt must be 1..4000 characters')
+    prompt = _prompt(spec.get('prompt'), 'spec.prompt')
+    batch_loras = _validate_loras(spec.get('loras'), 'spec.loras')
+    batch_crop = _validate_crop(spec.get('source_crop'), 'spec.source_crop')
     experiments = spec.get('experiments')
     if not isinstance(experiments, list) or not 1 <= len(experiments) <= 6:
         raise ValueError('spec.experiments must contain 1..6 entries')
@@ -132,8 +246,8 @@ def validate_spec(spec, source_root=SOURCE_ROOT):
         names.add(name)
         params = {
             'name': name,
-            'width': _number(item.get('width'), 'width', 256, 2048, integer=True),
-            'height': _number(item.get('height'), 'height', 256, 2048, integer=True),
+            'width': _number(item.get('width'), 'width', 256, 4096, integer=True),
+            'height': _number(item.get('height'), 'height', 256, 4096, integer=True),
             'denoise': _number(item.get('denoise'), 'denoise', 0.0001, 1.0),
             'seed': _number(item.get('seed'), 'seed', 0, 2**64 - 1, integer=True),
             'steps': _number(item.get('steps'), 'steps', 1, 50, integer=True),
@@ -141,7 +255,10 @@ def validate_spec(spec, source_root=SOURCE_ROOT):
             'sampler': item.get('sampler'),
             'scheduler': item.get('scheduler'),
             'prompt': prompt,
+            'loras': [dict(item) for item in batch_loras],
         }
+        if batch_crop:
+            params['source_crop'] = list(batch_crop)
         if params['width'] % 16 or params['height'] % 16:
             raise ValueError('width and height must be multiples of 16')
         if params['sampler'] not in ALLOWED_SAMPLERS:
@@ -150,6 +267,28 @@ def validate_spec(spec, source_root=SOURCE_ROOT):
             raise ValueError('unsupported scheduler: %s' % params['scheduler'])
         if item.get('shift') is not None:
             params['shift'] = _number(item.get('shift'), 'shift', 0.1, 10.0)
+        if item.get('prompt') is not None:
+            params['prompt'] = _prompt(item.get('prompt'), 'experiment %d prompt' % index)
+        if item.get('loras') is not None:
+            params['loras'] = _validate_loras(item.get('loras'), 'experiment %d loras' % index)
+        if item.get('source_crop') is not None:
+            params['source_crop'] = _validate_crop(item.get('source_crop'),
+                                                   'experiment %d source_crop' % index)
+        delivery_width = item.get('delivery_width')
+        delivery_height = item.get('delivery_height')
+        if (delivery_width is None) != (delivery_height is None):
+            raise ValueError('experiment %d needs both delivery_width and delivery_height' % index)
+        if delivery_width is not None:
+            params['delivery_width'] = _number(delivery_width, 'delivery_width', 256, 8192, integer=True)
+            params['delivery_height'] = _number(delivery_height, 'delivery_height', 256, 8192, integer=True)
+            if params['delivery_width'] % 16 or params['delivery_height'] % 16:
+                raise ValueError('delivery_width and delivery_height must be multiples of 16')
+            if params['delivery_width'] < params['width'] or params['delivery_height'] < params['height']:
+                raise ValueError('delivery dimensions must not be smaller than generation dimensions')
+            method = item.get('delivery_method', 'lanczos')
+            if method not in {'lanczos', 'bicubic', 'bilinear', 'nearest'}:
+                raise ValueError('unsupported delivery_method: %s' % method)
+            params['delivery_method'] = method
         clean.append(params)
     return src, prompt, clean
 
@@ -166,7 +305,7 @@ def upload(path):
 def start_server():
     RUNS.mkdir(parents=True, exist_ok=True)
     config = RUNS / 'extra_model_paths.yaml'
-    config.write_text('cgmd_krea2:\n    base_path: F:/cgmd/models/ComfyUI/models\n    diffusion_models: diffusion_models\n    text_encoders: text_encoders\n    vae: vae\n', encoding='utf8')
+    config.write_text('cgmd_krea2:\n    base_path: F:/cgmd/models/ComfyUI/models\n    diffusion_models: diffusion_models\n    text_encoders: text_encoders\n    vae: vae\n    loras: loras\n', encoding='utf8')
     with socket.socket() as sock:
         sock.settimeout(2)
         if sock.connect_ex(('127.0.0.1', PORT)) == 0:
@@ -202,9 +341,66 @@ def write_receipt(path, result):
 
 def output_name(params):
     denoise = str(params['denoise']).replace('.', '_')
-    return ('krea2_%s_seed%d_%dx%d_denoise%s_steps%d_%s.png' %
+    name = ('krea2_%s_seed%d_%dx%d_denoise%s_steps%d_%s' %
             (params['name'], params['seed'], params['width'], params['height'],
              denoise, params['steps'], params['sampler']))
+    loras = params.get('loras') or []
+    if loras:
+        tag = hashlib.sha1(','.join(item['name'] for item in loras).encode('utf-8')).hexdigest()[:6]
+        name += '_lora%d-%s' % (len(loras), tag)
+    if params.get('delivery_width') is not None:
+        name += '_delivery%dx%d' % (params['delivery_width'], params['delivery_height'])
+    return name + '.png'
+
+
+# Catalog token -> filename fragment, for aliases that are not literal
+# substrings of the file name (e.g. the tutorial's 'anime_in_real' ships as
+# Krea_2_in_real_krea2_*.safetensors).
+LORA_NAME_ALIASES = {
+    'anime_in_real': 'in_real_krea2',
+}
+
+
+def _lora_key(name):
+    key = name.lower()
+    if key.endswith('.safetensors'):
+        key = key[:-len('.safetensors')]
+    key = key.replace('-', '_').replace(' ', '_')
+    return LORA_NAME_ALIASES.get(key, key)
+
+
+def resolve_loras(params_list):
+    """Map requested LoRA names (file names or alias tokens) to real files.
+
+    Aliases match case-insensitively by underscore-normalised substring so a
+    spec can say ``kazutake`` and hit ``Style_Kazutake_...safetensors``; an
+    ambiguous or absent alias fails fast with the folder listing.
+    """
+    wanted = []
+    for params in params_list:
+        for item in params.get('loras') or []:
+            if item['name'] not in wanted:
+                wanted.append(item['name'])
+    if not wanted:
+        return {}
+    folder = MODEL_ROOT / 'loras'
+    available = sorted(path.name for path in folder.glob('*.safetensors')) if folder.is_dir() else []
+    resolved = {}
+    missing = []
+    for name in wanted:
+        if name in available:
+            resolved[name] = name
+            continue
+        key = _lora_key(name)
+        hits = [file_name for file_name in available if key in _lora_key(file_name)]
+        if len(hits) == 1:
+            resolved[name] = hits[0]
+        else:
+            missing.append(name)
+    if missing:
+        raise RuntimeError('LoRA file(s) missing from %s: %s (available: %s)'
+                           % (folder, ', '.join(missing), ', '.join(available) or 'none'))
+    return resolved
 
 
 def run(spec_path, outdir, timeout, receipt_path):
@@ -221,9 +417,21 @@ def run(spec_path, outdir, timeout, receipt_path):
         missing = [str(path) for path in MODEL_FILES.values() if not path.is_file()]
         if missing:
             raise RuntimeError('Krea model components are incomplete: ' + ', '.join(missing))
+        lora_map = resolve_loras(experiments)
+        for params in experiments:
+            if params.get('loras'):
+                resolved_items = []
+                for item in params['loras']:
+                    resolved = lora_map[item['name']]
+                    if resolved != item['name']:
+                        item = dict(item, name=resolved,
+                                    requested_name=item['name'])
+                    resolved_items.append(item)
+                params['loras'] = resolved_items
         result.update(source=str(src), source_sha256=hashlib.sha256(src.read_bytes()).hexdigest(),
                       prompt=prompt, model='krea2_turbo_fp8_scaled.safetensors',
-                      text_encoder='qwen3vl_4b_fp8_scaled.safetensors', vae='qwen_image_vae.safetensors')
+                      text_encoder='qwen3vl_4b_fp8_scaled.safetensors', vae='qwen_image_vae.safetensors',
+                      loras=sorted(set(lora_map.values())))
         write_receipt(receipt_path, result)
         proc, log_handle = start_server()
         info = request('/object_info/CLIPLoader')
