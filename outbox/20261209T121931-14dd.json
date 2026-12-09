@@ -1,0 +1,193 @@
+{
+    "schema":  "cgmd.mailbox.result.v1",
+    "id":  "20261209T121931-14dd",
+    "kind":  "krea2",
+    "status":  "ok",
+    "summary":  "krea2 experiments -\u003e ok: 6/6 Krea2 experiments generated",
+    "detail":  {
+                   "receipt":  {
+                                   "schema":  "cgmd.krea2.experiments.v1",
+                                   "ok":  true,
+                                   "experiments":  [
+                                                       {
+                                                           "name":  "res10_d30",
+                                                           "width":  1792,
+                                                           "height":  1008,
+                                                           "denoise":  0.3,
+                                                           "seed":  77094284,
+                                                           "steps":  10,
+                                                           "cfg":  1.0,
+                                                           "sampler":  "res_multistep",
+                                                           "scheduler":  "simple",
+                                                           "prompt":  "masterpiece, best quality, very aesthetic, Highly detailed dark baroque anime portrait of an elegant young woman with long dark blue-black hair, holding an iridescent peacock feather fan, ornate gold jewelry, emerald and teal eye makeup, black lace, layered ribbons, deep shadows, jewel tones, intricate feather barbs, crisp eyes, luminous skin, cinematic side and rim lighting, preserve the reference composition and facial structure, no text, no logo, no signature, no watermark.",
+                                                           "loras":  [
+
+                                                                     ],
+                                                           "shift":  3.1,
+                                                           "ok":  true,
+                                                           "started_at":  "2026-12-09T13:23:35Z",
+                                                           "prompt_id":  "c293a28e-43d6-489a-94ac-081873256d65",
+                                                           "sample":  "C:\\cgmd\\0fuye\\media\\krea2\\20261209-212312\\krea2_res10_d30_seed77094284_1792x1008_denoise0_3_steps10_res_multistep.png",
+                                                           "bytes":  2412827,
+                                                           "sha256":  "135ddb71a290d3d971d94d90be6c89188d49d1d2ed49835c0cb43ad6d2ea96b0",
+                                                           "seconds":  212.51
+                                                       },
+                                                       {
+                                                           "name":  "res10_d45",
+                                                           "width":  1792,
+                                                           "height":  1008,
+                                                           "denoise":  0.45,
+                                                           "seed":  77094284,
+                                                           "steps":  10,
+                                                           "cfg":  1.0,
+                                                           "sampler":  "res_multistep",
+                                                           "scheduler":  "simple",
+                                                           "prompt":  "masterpiece, best quality, very aesthetic, Highly detailed dark baroque anime portrait of an elegant young woman with long dark blue-black hair, holding an iridescent peacock feather fan, ornate gold jewelry, emerald and teal eye makeup, black lace, layered ribbons, deep shadows, jewel tones, intricate feather barbs, crisp eyes, luminous skin, cinematic side and rim lighting, preserve the reference composition and facial structure, no text, no logo, no signature, no watermark.",
+                                                           "loras":  [
+
+                                                                     ],
+                                                           "shift":  3.1,
+                                                           "ok":  true,
+                                                           "started_at":  "2026-12-09T13:27:07Z",
+                                                           "prompt_id":  "b3aa7b63-1489-47c9-88db-fcec93ecfa30",
+                                                           "sample":  "C:\\cgmd\\0fuye\\media\\krea2\\20261209-212312\\krea2_res10_d45_seed77094284_1792x1008_denoise0_45_steps10_res_multistep.png",
+                                                           "bytes":  2351779,
+                                                           "sha256":  "34ab2a58aa7e73a95e8ae0352f88076f791e23db252b4f595f71fc1599fdbb09",
+                                                           "seconds":  60.17
+                                                       },
+                                                       {
+                                                           "name":  "res10_d60",
+                                                           "width":  1792,
+                                                           "height":  1008,
+                                                           "denoise":  0.6,
+                                                           "seed":  77094284,
+                                                           "steps":  10,
+                                                           "cfg":  1.0,
+                                                           "sampler":  "res_multistep",
+                                                           "scheduler":  "simple",
+                                                           "prompt":  "masterpiece, best quality, very aesthetic, Highly detailed dark baroque anime portrait of an elegant young woman with long dark blue-black hair, holding an iridescent peacock feather fan, ornate gold jewelry, emerald and teal eye makeup, black lace, layered ribbons, deep shadows, jewel tones, intricate feather barbs, crisp eyes, luminous skin, cinematic side and rim lighting, preserve the reference composition and facial structure, no text, no logo, no signature, no watermark.",
+                                                           "loras":  [
+
+                                                                     ],
+                                                           "shift":  3.1,
+                                                           "ok":  true,
+                                                           "started_at":  "2026-12-09T13:28:08Z",
+                                                           "prompt_id":  "8d1e59e5-0ef7-4289-aa09-3f1b72e3b5b5",
+                                                           "sample":  "C:\\cgmd\\0fuye\\media\\krea2\\20261209-212312\\krea2_res10_d60_seed77094284_1792x1008_denoise0_6_steps10_res_multistep.png",
+                                                           "bytes":  2284069,
+                                                           "sha256":  "8bf0c079335502650271bfed319c428059b8dad34dcc9fe4bd5c41731c3b6432",
+                                                           "seconds":  64.2
+                                                       },
+                                                       {
+                                                           "name":  "euler8_d45",
+                                                           "width":  1792,
+                                                           "height":  1008,
+                                                           "denoise":  0.45,
+                                                           "seed":  77094284,
+                                                           "steps":  8,
+                                                           "cfg":  1.0,
+                                                           "sampler":  "euler",
+                                                           "scheduler":  "simple",
+                                                           "prompt":  "masterpiece, best quality, very aesthetic, Highly detailed dark baroque anime portrait of an elegant young woman with long dark blue-black hair, holding an iridescent peacock feather fan, ornate gold jewelry, emerald and teal eye makeup, black lace, layered ribbons, deep shadows, jewel tones, intricate feather barbs, crisp eyes, luminous skin, cinematic side and rim lighting, preserve the reference composition and facial structure, no text, no logo, no signature, no watermark.",
+                                                           "loras":  [
+
+                                                                     ],
+                                                           "shift":  3.1,
+                                                           "ok":  true,
+                                                           "started_at":  "2026-12-09T13:29:12Z",
+                                                           "prompt_id":  "4c483ea3-d563-4b07-a719-33a010b43127",
+                                                           "sample":  "C:\\cgmd\\0fuye\\media\\krea2\\20261209-212312\\krea2_euler8_d45_seed77094284_1792x1008_denoise0_45_steps8_euler.png",
+                                                           "bytes":  2368337,
+                                                           "sha256":  "8731525cc47b36b66ab879725cf8ac357e0c8afd32d5aeaea37e126d8b203088",
+                                                           "seconds":  52.1
+                                                       },
+                                                       {
+                                                           "name":  "lora2_d45",
+                                                           "width":  1792,
+                                                           "height":  1008,
+                                                           "denoise":  0.45,
+                                                           "seed":  77094284,
+                                                           "steps":  10,
+                                                           "cfg":  1.0,
+                                                           "sampler":  "res_multistep",
+                                                           "scheduler":  "simple",
+                                                           "prompt":  "masterpiece, best quality, very aesthetic, Highly detailed dark baroque anime portrait of an elegant young woman with long dark blue-black hair, holding an iridescent peacock feather fan, ornate gold jewelry, emerald and teal eye makeup, black lace, layered ribbons, deep shadows, jewel tones, intricate feather barbs, crisp eyes, luminous skin, cinematic side and rim lighting, preserve the reference composition and facial structure, no text, no logo, no signature, no watermark.",
+                                                           "loras":  [
+                                                                         {
+                                                                             "name":  "Krea_2_in_real_krea2_3320272_epoch_20.safetensors",
+                                                                             "strength_model":  0.9,
+                                                                             "strength_clip":  0.9,
+                                                                             "requested_name":  "anime_in_real"
+                                                                         },
+                                                                         {
+                                                                             "name":  "krea2-masterpieces-v51.safetensors",
+                                                                             "strength_model":  1.5,
+                                                                             "strength_clip":  1.5,
+                                                                             "requested_name":  "masterpiece"
+                                                                         }
+                                                                     ],
+                                                           "shift":  3.1,
+                                                           "ok":  true,
+                                                           "started_at":  "2026-12-09T13:30:04Z",
+                                                           "prompt_id":  "d4c8b6ef-913e-45f8-8833-291b2f487bdb",
+                                                           "sample":  "C:\\cgmd\\0fuye\\media\\krea2\\20261209-212312\\krea2_lora2_d45_seed77094284_1792x1008_denoise0_45_steps10_res_multistep_lora2-b29e0d.png",
+                                                           "bytes":  2451908,
+                                                           "sha256":  "bb0fb0052b1a9728838f1d98d2a700fdb7f58ae9b1302073a5d18262e08fe140",
+                                                           "seconds":  72.21
+                                                       },
+                                                       {
+                                                           "name":  "res10_d45_4k",
+                                                           "width":  1792,
+                                                           "height":  1008,
+                                                           "denoise":  0.45,
+                                                           "seed":  77094284,
+                                                           "steps":  10,
+                                                           "cfg":  1.0,
+                                                           "sampler":  "res_multistep",
+                                                           "scheduler":  "simple",
+                                                           "prompt":  "masterpiece, best quality, very aesthetic, Highly detailed dark baroque anime portrait of an elegant young woman with long dark blue-black hair, holding an iridescent peacock feather fan, ornate gold jewelry, emerald and teal eye makeup, black lace, layered ribbons, deep shadows, jewel tones, intricate feather barbs, crisp eyes, luminous skin, cinematic side and rim lighting, preserve the reference composition and facial structure, no text, no logo, no signature, no watermark.",
+                                                           "loras":  [
+
+                                                                     ],
+                                                           "shift":  3.1,
+                                                           "delivery_width":  3840,
+                                                           "delivery_height":  2160,
+                                                           "delivery_method":  "lanczos",
+                                                           "ok":  true,
+                                                           "started_at":  "2026-12-09T13:31:16Z",
+                                                           "prompt_id":  "bb00255f-faac-4943-82b4-2aa539d94c73",
+                                                           "sample":  "C:\\cgmd\\0fuye\\media\\krea2\\20261209-212312\\krea2_res10_d45_4k_seed77094284_1792x1008_denoise0_45_steps10_res_multistep_delivery3840x2160.png",
+                                                           "bytes":  7205014,
+                                                           "sha256":  "7aa4897398178dc767adc7c4860b8fb1ee82e131d8f9301ecbec9c7b02401cfc",
+                                                           "seconds":  64.18
+                                                       }
+                                                   ],
+                                   "source":  "C:\\cgmd\\0fuye\\media\\refs\\douyin\\20261209-103206\\原片_04_3840x2160.jpg",
+                                   "source_sha256":  "66d7c8d46a2896f5c6508de9b8bb518c3d7b10f91a0bb040525352feb3561d6b",
+                                   "prompt":  "masterpiece, best quality, very aesthetic, Highly detailed dark baroque anime portrait of an elegant young woman with long dark blue-black hair, holding an iridescent peacock feather fan, ornate gold jewelry, emerald and teal eye makeup, black lace, layered ribbons, deep shadows, jewel tones, intricate feather barbs, crisp eyes, luminous skin, cinematic side and rim lighting, preserve the reference composition and facial structure, no text, no logo, no signature, no watermark.",
+                                   "model":  "krea2_turbo_fp8_scaled.safetensors",
+                                   "text_encoder":  "qwen3vl_4b_fp8_scaled.safetensors",
+                                   "vae":  "qwen_image_vae.safetensors",
+                                   "loras":  [
+                                                 "Krea_2_in_real_krea2_3320272_epoch_20.safetensors",
+                                                 "krea2-masterpieces-v51.safetensors"
+                                             ],
+                                   "summary":  "6/6 Krea2 experiments generated",
+                                   "seconds":  547.66
+                               },
+                   "exit_code":  0,
+                   "seconds":  547.9040751,
+                   "outdir":  "C:\\cgmd\\0fuye\\results\\cgmd\\krea2\\20261209-212312",
+                   "media_dir":  "C:\\cgmd\\0fuye\\media\\krea2\\20261209-212312"
+               },
+    "logs_tail":  [
+                      "CGMD_EXIT_CODE=0 "
+                  ],
+    "note":  "West-Trail ref04 six-way Krea2 tune incl LoRA and 4K delivery",
+    "requested_by":  "user",
+    "peer":  "hukeying85-ux/0fuye#arena/7ed6241a-0fuye",
+    "worker":  "DESKTOP-IEUDGS5",
+    "started_at":  "2026-12-09T21:23:12+08:00",
+    "finished_at":  "2026-12-09T21:32:20+08:00",
+    "seconds":  548.26
+}
