@@ -1,0 +1,378 @@
+{
+  "video": {
+    "exit_code": "1",
+    "files": [],
+    "error_lines": [
+      "[Douyin] 7702027727570855346: Fresh cookies (not necessarily logged in) are needed"
+    ]
+  },
+  "images": {
+    "exit_code": "0",
+    "files": [
+      {
+        "name": "原片_31.jpg",
+        "bytes": 2587,
+        "sha256": "745f67703b22da32d75f4a5c9c50461dd90791e17fd486350f744c6d84382489",
+        "dimensions": [
+          100,
+          100
+        ]
+      },
+      {
+        "name": "原片_24.jpg",
+        "bytes": 25912,
+        "sha256": "4926a53fba0048d50b2aac6f243dfa88bef7fe48e796c986878e3f5deebeff7a",
+        "dimensions": [
+          440,
+          330
+        ]
+      },
+      {
+        "name": "原片_38.jpg",
+        "bytes": 3197,
+        "sha256": "1f89dfd17161defc28b8f7bfc2bdbad6bd11ed2190c99d9409aacdee699c5eb3",
+        "dimensions": [
+          100,
+          100
+        ]
+      },
+      {
+        "name": "原片_32.jpg",
+        "bytes": 3437,
+        "sha256": "e0f68fd1aa4e5f8fb38d2c29ad57695f92f5f4b20d886baf649e4961dab83b8a",
+        "dimensions": [
+          100,
+          100
+        ]
+      },
+      {
+        "name": "原片_19.jpg",
+        "bytes": 21841,
+        "sha256": "717b8fa30884c4fd8e9e2e387e8815322f455fc549aea600d0c9a45ebc12cd26",
+        "dimensions": [
+          440,
+          330
+        ]
+      },
+      {
+        "name": "原片_17.jpg",
+        "bytes": 12956,
+        "sha256": "c349a58f2a468b031b1d2e98dbf3147d08ca75c99c62990e76eb7d5bc0a96ac6",
+        "dimensions": [
+          440,
+          330
+        ]
+      },
+      {
+        "name": "原片_27.jpg",
+        "bytes": 29121,
+        "sha256": "fa5e0ba3a903a25c621fc7d472d0dac908fc5c8e5293f962cf2dff54929c61a8",
+        "dimensions": [
+          440,
+          330
+        ]
+      },
+      {
+        "name": "原片_02.webp",
+        "bytes": 600364,
+        "sha256": "194731c5c0fbb1e393f1c7983171708a47f52b57e224c379a28161fabf0b66d2",
+        "dimensions": [
+          3840,
+          2160
+        ]
+      },
+      {
+        "name": "原片_33.jpg",
+        "bytes": 3673,
+        "sha256": "822b3208a2b084b037c724e7b47e324670d5d5635b68c962992a9fba8a32fc48",
+        "dimensions": [
+          100,
+          100
+        ]
+      },
+      {
+        "name": "原片_26.jpg",
+        "bytes": 32617,
+        "sha256": "dd04bced516803d2754aa9936849d275190a9ef3d4e9d7a47680752c2c7cfa77",
+        "dimensions": [
+          440,
+          330
+        ]
+      },
+      {
+        "name": "原片_01.webp",
+        "bytes": 340538,
+        "sha256": "c563686f9ff5b062061795d1b5d52064e5e3d3b9725ccf1e56444c6e05563598",
+        "dimensions": [
+          3840,
+          2160
+        ]
+      },
+      {
+        "name": "原片_04.webp",
+        "bytes": 505094,
+        "sha256": "55a66e3bee65c9adfb2e95301e4703fd898385603add4003f869f34f2eb088a3",
+        "dimensions": [
+          3840,
+          2160
+        ]
+      },
+      {
+        "name": "原片_11.jpg",
+        "bytes": 19627,
+        "sha256": "9185bdab5d5762f0ec40cc3372c8c84fcddf5a383d216ccea732e9b91329e762",
+        "dimensions": [
+          440,
+          330
+        ]
+      },
+      {
+        "name": "原片_18.jpg",
+        "bytes": 26569,
+        "sha256": "abb8a6516ee0e11c186f7395183bc0736df39c316fe94614498965cec2792015",
+        "dimensions": [
+          440,
+          330
+        ]
+      },
+      {
+        "name": "原片_21.jpg",
+        "bytes": 28178,
+        "sha256": "87bd4040dedde37d75bd2faebafdde836892f234e0f5f437edd91d56feb7571e",
+        "dimensions": [
+          440,
+          330
+        ]
+      },
+      {
+        "name": "原片_05.webp",
+        "bytes": 608522,
+        "sha256": "bd4acb3014dfbe9663deab42f0d446f30bd7f015b852cc6fe75fb59450ef8381",
+        "dimensions": [
+          3840,
+          2160
+        ]
+      },
+      {
+        "name": "原片_25.jpg",
+        "bytes": 29169,
+        "sha256": "27e057c73ccc0cac451094511ca48a9201ddb159e10c1b17558b6ef1e6de9f4a",
+        "dimensions": [
+          440,
+          330
+        ]
+      },
+      {
+        "name": "原片_09.jpg",
+        "bytes": 4068,
+        "sha256": "ab909fafc41dae213165b78a223aa73c25bbb381f0d57014a19e1990146d1135",
+        "dimensions": [
+          100,
+          100
+        ]
+      },
+      {
+        "name": "原片_30.jpg",
+        "bytes": 32930,
+        "sha256": "f5d08bc92132b9b8798f45d71fd6851bd06712112ed25df858fc762307bb627f",
+        "dimensions": [
+          440,
+          330
+        ]
+      },
+      {
+        "name": "原片_10.jpg",
+        "bytes": 646606,
+        "sha256": "3ab73157f18dbbeb45664e7b4feedc025bc9c14dd2ecf7be0e7d3693a10f2e80",
+        "dimensions": [
+          3840,
+          2160
+        ]
+      },
+      {
+        "name": "原片_03.webp",
+        "bytes": 436854,
+        "sha256": "2fcf355ef30124cf09218a57f657012ac230e9a10989238f49971c63ed8ca52e",
+        "dimensions": [
+          3840,
+          2160
+        ]
+      },
+      {
+        "name": "原片_39.jpg",
+        "bytes": 3580,
+        "sha256": "b2e8a354d006415ad78d96baf7edaf9d3f4951872eb55d6a482d696c1ec01d53",
+        "dimensions": [
+          100,
+          100
+        ]
+      },
+      {
+        "name": "原片_15.jpg",
+        "bytes": 35935,
+        "sha256": "25bfe60c06138d76b9a005df7fc48275934e70449a8d0fa5aabfa5658408e158",
+        "dimensions": [
+          440,
+          330
+        ]
+      },
+      {
+        "name": "原片_20.jpg",
+        "bytes": 22695,
+        "sha256": "c2d48f1ad58d44a2e3f7f5dc7f2e804e50557e4a20fb41c44bd784bb53f67729",
+        "dimensions": [
+          440,
+          330
+        ]
+      },
+      {
+        "name": "原片_08.webp",
+        "bytes": 969100,
+        "sha256": "248eb9f40ecc17965e452b3cfdfbdf639e1504c2e5d527dbe63f5d7489fe4990",
+        "dimensions": [
+          5376,
+          3072
+        ]
+      },
+      {
+        "name": "原片_28.jpg",
+        "bytes": 39153,
+        "sha256": "682a94c9ada0b79fe5f77c622378dbb0b75eb83f7e101fe8645c4747c0542b21",
+        "dimensions": [
+          440,
+          330
+        ]
+      },
+      {
+        "name": "原片_12.jpg",
+        "bytes": 28840,
+        "sha256": "7991c4e77a0f021457dc336d560aedfaf21370a5aabf52ba08089e7c3988a29f",
+        "dimensions": [
+          440,
+          330
+        ]
+      },
+      {
+        "name": "原片_34.jpg",
+        "bytes": 2323,
+        "sha256": "f7969744ff556965d461ba410090e7399105f91f8402f9ffceba4be95e934861",
+        "dimensions": [
+          100,
+          100
+        ]
+      },
+      {
+        "name": "原片_35.jpg",
+        "bytes": 1823,
+        "sha256": "13aa7e0c584bbef437a9fd9eca0d56421a533311a41290f44e56c2876f9abe07",
+        "dimensions": [
+          100,
+          100
+        ]
+      },
+      {
+        "name": "原片_37.jpg",
+        "bytes": 3798,
+        "sha256": "f3e225433d52f9c48da516d952b8701a472d00eab5118e6809761e3d9b020a96",
+        "dimensions": [
+          100,
+          100
+        ]
+      },
+      {
+        "name": "原片_06.webp",
+        "bytes": 486534,
+        "sha256": "f5238981e18e3d86dfea0fe1841cb3fcd68a9ebd0caea4e1d87828817500ed1d",
+        "dimensions": [
+          3840,
+          2160
+        ]
+      },
+      {
+        "name": "原片_14.jpg",
+        "bytes": 32337,
+        "sha256": "77fead196fde5c96e779125880cac7ddee6277d00365e4a5803c06a68dd6f00b",
+        "dimensions": [
+          437,
+          330
+        ]
+      },
+      {
+        "name": "原片_36.jpg",
+        "bytes": 2879,
+        "sha256": "1a114b5f68368fe68651459a03cdc259575ea9a85977a3e4325ebe8086667538",
+        "dimensions": [
+          100,
+          100
+        ]
+      },
+      {
+        "name": "原片_22.jpg",
+        "bytes": 23536,
+        "sha256": "2b9c051a19780feea74000fcc1ed83895a152e87f565ad227cf519a3a1961600",
+        "dimensions": [
+          440,
+          330
+        ]
+      },
+      {
+        "name": "原片_40.jpg",
+        "bytes": 1828,
+        "sha256": "96ee09a8b6a4c346a189578afcc144c7ec1c7e884ecb0223cd921a69f071570c",
+        "dimensions": [
+          100,
+          100
+        ]
+      },
+      {
+        "name": "原片_29.jpg",
+        "bytes": 25012,
+        "sha256": "e23ee323653deeecc70caa82824dd1426e07dea18b8095c67b96d3206911bfb9",
+        "dimensions": [
+          440,
+          330
+        ]
+      },
+      {
+        "name": "原片_13.jpg",
+        "bytes": 34393,
+        "sha256": "6f3e00ceecf89636304894ff6b536bf26faee107f3b068de61b2dba76345a5cd",
+        "dimensions": [
+          440,
+          330
+        ]
+      },
+      {
+        "name": "原片_16.jpg",
+        "bytes": 20538,
+        "sha256": "403a37d6d30141f69d917e3913a24bf2e2b96748bd149c04132af80b1b66088f",
+        "dimensions": [
+          440,
+          330
+        ]
+      },
+      {
+        "name": "原片_07.webp",
+        "bytes": 575494,
+        "sha256": "9bac3a8851747fbc5ce130006cee27e31f9d1361e5d34fb2e41560e04729a5ca",
+        "dimensions": [
+          3840,
+          2160
+        ]
+      },
+      {
+        "name": "原片_23.jpg",
+        "bytes": 32402,
+        "sha256": "1fb6bd091e91bbcb367e2be6747c43c3e51d096ec4d205315ef88af91e2aac7f",
+        "dimensions": [
+          440,
+          330
+        ]
+      }
+    ],
+    "aweme_id": "7715806010144869686",
+    "method": "playwright:ok (0 captured payloads)",
+    "image_count": 40,
+    "fallback_used": true
+  }
+}
