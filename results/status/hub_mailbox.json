@@ -1,6 +1,6 @@
 {
     "schema":  "cgmd.mailbox.worker.v1",
-    "generated_at":  "2026-12-09T15:10:39+08:00",
+    "generated_at":  "2026-12-09T15:14:37+08:00",
     "host":  "DESKTOP-IEUDGS5",
     "ref":  "hub/mailbox",
     "state":  "ran",
@@ -177,9 +177,6 @@
                      "20261208T065542-765c":  1
                  },
     "log_tail":  [
-                     "2026-12-09 13:41:26 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-09 13:45:14 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-09 13:49:25 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-09 13:53:15 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-09 13:57:16 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-09 14:01:15 [INFO] mailbox: 0 queued, running at most 1",
@@ -236,7 +233,10 @@
                      "2026-12-09 15:04:02 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7de2a812-0fuye-jobs] job 20261209T065807-1414 (smoke) -\u003e ok: gmx 2025.1: 100 ps integrated on gpu",
                      "2026-12-09 15:07:19 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-09 15:08:10 [INFO] job kind=files",
-                     "2026-12-09 15:08:18 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/5f5a3716-0fuye] job 20261209T070538-b6d1 (files) -\u003e ok: survey: 23 source file(s), 31302199 bytes; F ready True; target conflicts 0"
+                     "2026-12-09 15:08:18 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/5f5a3716-0fuye] job 20261209T070538-b6d1 (files) -\u003e ok: survey: 23 source file(s), 31302199 bytes; F ready True; target conflicts 0",
+                     "2026-12-09 15:11:14 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-09 15:12:19 [INFO] job kind=krea2",
+                     "2026-12-09 15:12:19 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/71b0ac68-0fuye] job 20261209T070722-7bbc (krea2) -\u003e fail: krea2 experiments -\u003e fail: Krea2 experiment batch failed"
                  ],
     "call_tail":  [
 
@@ -395,13 +395,20 @@
               ],
     "processed":  [
                       {
-                          "id":  "20261209T070538-b6d1",
-                          "kind":  "files",
-                          "status":  "ok",
-                          "summary":  "survey: 23 source file(s), 31302199 bytes; F ready True; target conflicts 0"
+                          "id":  "20261209T070722-7bbc",
+                          "kind":  "krea2",
+                          "status":  "fail",
+                          "summary":  "krea2 experiments -\u003e fail: Krea2 experiment batch failed"
                       }
                   ],
     "recent":  [
+                   {
+                       "id":  "20261209T070722-7bbc",
+                       "kind":  "krea2",
+                       "status":  "fail",
+                       "summary":  "krea2 experiments -\u003e fail: Krea2 experiment batch failed",
+                       "finished_at":  "2026-12-09T15:12:19+08:00"
+                   },
                    {
                        "id":  "20261209T070538-b6d1",
                        "kind":  "files",
@@ -534,13 +541,6 @@
                        "status":  "unsupported",
                        "summary":  "douyin: package_dir has no receipt.json",
                        "finished_at":  "2026-12-09T11:41:09+08:00"
-                   },
-                   {
-                       "id":  "20261209T033143-a2ca",
-                       "kind":  "douyin",
-                       "status":  "ok",
-                       "summary":  "douyin -\u003e ok: 1 个视频候选（可能带水印，未证实原始上传） -\u003e C:\\cgmd\\0fuye\\results\\cgmd\\douyin\\20261209-113721",
-                       "finished_at":  "2026-12-09T11:37:29+08:00"
                    }
                ]
 }
