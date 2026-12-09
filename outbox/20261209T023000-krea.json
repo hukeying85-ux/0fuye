@@ -1,0 +1,69 @@
+{
+    "schema":  "cgmd.mailbox.result.v1",
+    "id":  "20261209T023000-krea",
+    "kind":  "comfy",
+    "status":  "ok",
+    "summary":  "comfy survey -\u003e ok: comfy survey -\u003e ok",
+    "detail":  {
+                   "action":  "survey",
+                   "status":  "ok",
+                   "python":  "py -3",
+                   "rundir":  "F:\\cgmd\\runs\\comfy-20261209-102716",
+                   "apps_root":  "F:\\apps\\ComfyUI",
+                   "model_root":  "F:\\cgmd\\models\\ComfyUI\\models",
+                   "work":  "F:\\cgmd\\comfy",
+                   "prompt":  "anime style, a high school girl by the window, cel shading, soft light",
+                   "size":  512,
+                   "steps":  12,
+                   "seed":  42,
+                   "seconds":  2.5,
+                   "budget_s":  900,
+                   "command":  "py -3 \"C:\\cgmd\\0fuye\\skills\\cgmd-hub\\scripts\\deploy_comfy.py\" --action survey --apps \"F:\\apps\\ComfyUI\" --work \"F:\\cgmd\\comfy\" --models \"F:\\cgmd\\models\\ComfyUI\\models\" --deadline-seconds 810 --size 512 --steps 12 --seed 42 --prompt \"anime style, a high school girl by the window, cel shading, soft light\" --outdir \"F:\\cgmd\\runs\\comfy-20261209-102716\\preview\" --out \"F:\\cgmd\\runs\\comfy-20261209-102716\\comfy-receipt.json\" --quiet",
+                   "receipt":  {
+                                   "schema":  "cgmd.comfy.v1",
+                                   "action":  "survey",
+                                   "apps":  "F:\\apps\\ComfyUI",
+                                   "work":  "F:\\cgmd\\comfy",
+                                   "stages":  [
+                                                  {
+                                                      "schema":  "cgmd.comfy.v1",
+                                                      "action":  "survey",
+                                                      "apps":  "F:\\apps\\ComfyUI",
+                                                      "work":  "F:\\cgmd\\comfy",
+                                                      "models_root":  "F:\\cgmd\\models\\ComfyUI\\models",
+                                                      "facts":  {
+                                                                    "repo":  true,
+                                                                    "deps":  true,
+                                                                    "models_config":  true,
+                                                                    "checkpoints":  [
+                                                                                        "sd_xl_base_1.0.safetensors",
+                                                                                        "v1-5-pruned-emaonly.safetensors"
+                                                                                    ],
+                                                                    "port_open":  false,
+                                                                    "comfy":  {
+                                                                                  "open":  false,
+                                                                                  "is_comfy":  false,
+                                                                                  "evidence":  "port 8188 closed"
+                                                                              },
+                                                                    "pip":  "pip 25.0.1 from C:\\Users\\BNI\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\pip (python 3.12)",
+                                                                    "free_gb":  1443.8
+                                                                },
+                                                      "ok":  true,
+                                                      "summary":  "comfy survey: repo yes, deps yes, models 2, port 8188 closed, 1443.8 GB free"
+                                                  }
+                                              ],
+                                   "ok":  true,
+                                   "summary":  "comfy survey -\u003e ok"
+                               }
+               },
+    "logs_tail":  [
+                      "CGMD_EXIT_CODE=0 "
+                  ],
+    "note":  "User confirmed desktop GPU/display healthy; survey Krea 2 / ComfyUI environment, GPU VRAM, model files, and install readiness before deployment. Save generated deliverables to Google Drive after completion.",
+    "requested_by":  "user",
+    "peer":  "hukeying85-ux/0fuye#arena/7ed6241a-0fuye",
+    "worker":  "DESKTOP-IEUDGS5",
+    "started_at":  "2026-12-09T10:27:16+08:00",
+    "finished_at":  "2026-12-09T10:27:19+08:00",
+    "seconds":  2.82
+}
