@@ -1,6 +1,6 @@
 {
     "schema":  "cgmd.mailbox.worker.v1",
-    "generated_at":  "2026-12-09T21:52:31+08:00",
+    "generated_at":  "2026-12-09T22:16:25+08:00",
     "host":  "DESKTOP-IEUDGS5",
     "ref":  "hub/mailbox",
     "state":  "ran",
@@ -177,15 +177,6 @@
                      "20261208T065542-765c":  1
                  },
     "log_tail":  [
-                     "+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
-                     "    + CategoryInfo          : NotSpecified: (fatal: unable t...nnection failed:String) [], RemoteException",
-                     "    + FullyQualifiedErrorId : NativeCommandError",
-                     "2026-12-09 18:32:20 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-09 18:33:07 [INFO] job kind=krea2",
-                     "2026-12-09 18:35:31 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/000-krea2-tuning-jobs] job 20261209T102449-aecc (krea2) -\u003e fail: krea2 loras -\u003e fail: download: 2/4 ready (downloaded, error, error, downloaded)",
-                     "2026-12-09 18:40:30 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-09 18:41:16 [INFO] job kind=krea2",
-                     "2026-12-09 18:41:16 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/000-krea2-tuning-jobs] job 20261209T102450-67aa (krea2) -\u003e fail: krea2 experiments -\u003e fail: Krea2 experiment batch failed",
                      "2026-12-09 18:45:38 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-09 18:46:22 [INFO] job kind=krea2",
                      "2026-12-09 18:46:22 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/000-krea2-tuning-jobs] job 20261209T104518-34d2 (krea2) -\u003e fail: krea2 experiments -\u003e fail: Krea2 experiment batch failed",
@@ -236,7 +227,16 @@
                      "2026-12-09 21:46:55 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/71b0ac68-0fuye-jobs] job 20261209T123920-a1fb (krea2) -\u003e timeout: krea2 experiments -\u003e timeout",
                      "2026-12-09 21:49:14 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-09 21:50:24 [INFO] job kind=krea2",
-                     "2026-12-09 21:50:24 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/000-krea2-tuning-jobs] job 20261209T134658-8c1d (krea2) -\u003e unsupported: krea2: action must be survey, weights, sample, experiments, package or west8_package"
+                     "2026-12-09 21:50:24 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/000-krea2-tuning-jobs] job 20261209T134658-8c1d (krea2) -\u003e unsupported: krea2: action must be survey, weights, sample, experiments, package or west8_package",
+                     "2026-12-09 21:53:19 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-09 21:54:31 [INFO] job kind=krea2",
+                     "2026-12-09 22:02:31 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/000-krea2-tuning-jobs] job 20261209T134700-f00f (krea2) -\u003e ok: krea2 experiments -\u003e ok: 6/6 Krea2 experiments generated",
+                     "2026-12-09 22:05:15 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-09 22:07:02 [INFO] job kind=krea2",
+                     "2026-12-09 22:10:46 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/71b0ac68-0fuye-jobs] job 20261209T134955-5e6e (krea2) -\u003e ok: krea2 experiments -\u003e ok: 1/1 Krea2 experiments generated",
+                     "2026-12-09 22:13:16 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-09 22:14:25 [INFO] job kind=krea2",
+                     "2026-12-09 22:14:25 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/000-krea2-tuning-jobs] job 20261209T141257-639b (krea2) -\u003e ok: krea2 -\u003e ok: packaged 8 file(s), 13676079 bytes from 20261209-215431"
                  ],
     "call_tail":  [
 
@@ -399,13 +399,34 @@
               ],
     "processed":  [
                       {
-                          "id":  "20261209T134658-8c1d",
+                          "id":  "20261209T141257-639b",
                           "kind":  "krea2",
-                          "status":  "unsupported",
-                          "summary":  "krea2: action must be survey, weights, sample, experiments, package or west8_package"
+                          "status":  "ok",
+                          "summary":  "krea2 -\u003e ok: packaged 8 file(s), 13676079 bytes from 20261209-215431"
                       }
                   ],
     "recent":  [
+                   {
+                       "id":  "20261209T141257-639b",
+                       "kind":  "krea2",
+                       "status":  "ok",
+                       "summary":  "krea2 -\u003e ok: packaged 8 file(s), 13676079 bytes from 20261209-215431",
+                       "finished_at":  "2026-12-09T22:14:25+08:00"
+                   },
+                   {
+                       "id":  "20261209T134955-5e6e",
+                       "kind":  "krea2",
+                       "status":  "ok",
+                       "summary":  "krea2 experiments -\u003e ok: 1/1 Krea2 experiments generated",
+                       "finished_at":  "2026-12-09T22:10:46+08:00"
+                   },
+                   {
+                       "id":  "20261209T134700-f00f",
+                       "kind":  "krea2",
+                       "status":  "ok",
+                       "summary":  "krea2 experiments -\u003e ok: 6/6 Krea2 experiments generated",
+                       "finished_at":  "2026-12-09T22:02:30+08:00"
+                   },
                    {
                        "id":  "20261209T134658-8c1d",
                        "kind":  "krea2",
@@ -524,27 +545,6 @@
                        "status":  "fail",
                        "summary":  "krea2 experiments -\u003e fail: Krea2 experiment batch failed",
                        "finished_at":  "2026-12-09T18:18:45+08:00"
-                   },
-                   {
-                       "id":  "20261209T101011-d38d",
-                       "kind":  "krea2",
-                       "status":  "fail",
-                       "summary":  "krea2 loras -\u003e fail: download: 0/4 ready (error, error, error, error)",
-                       "finished_at":  "2026-12-09T18:15:09+08:00"
-                   },
-                   {
-                       "id":  "20261209T090620-116d",
-                       "kind":  "deskfix",
-                       "status":  "fail",
-                       "summary":  "panel DOWN | boot task trigger 1 | launched False | self-heal broken | branch arena/7de2a812-0fuye",
-                       "finished_at":  "2026-12-09T18:06:07+08:00"
-                   },
-                   {
-                       "id":  "20261209T095459-bab0",
-                       "kind":  "krea2",
-                       "status":  "ok",
-                       "summary":  "krea2 -\u003e ok: packaged 5 file(s), 7252769 bytes from 20261209-174636",
-                       "finished_at":  "2026-12-09T17:56:28+08:00"
                    }
                ]
 }
