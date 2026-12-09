@@ -2,30 +2,31 @@
   "schema": "arena.ledger.v1",
   "note": "每一行来自 git：arena/<id>-0fuye-jobs 的 inbox + hub/mailbox 的 outbox",
   "summary": {
-    "generated_at": "2026-12-08T08:51:57.292786+00:00",
+    "generated_at": "2026-12-09T01:50:44.962990+00:00",
     "sessions": 14,
-    "jobs": 39,
-    "receipts_in_mailbox": 709,
-    "orphan_receipts": 671,
+    "jobs": 44,
+    "receipts_in_mailbox": 711,
+    "orphan_receipts": 670,
     "by_kind": {
-      "douyin": 9,
-      "deskfix": 8,
+      "douyin": 10,
+      "deskfix": 9,
       "deskdiag": 4,
       "selfcheck": 4,
       "comfy": 4,
       "comic": 3,
       "browser": 3,
+      "krea2": 3,
       "ping": 2,
       "gmx": 1,
       "files": 1
     },
     "by_status": {
-      "ok": 20,
-      "fail": 14,
+      "ok": 22,
+      "fail": 15,
+      "queued": 3,
       "unsupported": 2,
       "drift": 1,
-      "error": 1,
-      "queued": 1
+      "error": 1
     },
     "by_day": {
       "2026-10-30": {
@@ -49,13 +50,14 @@
         "comfy": 1
       },
       "2026-12-08": {
-        "douyin": 9,
+        "douyin": 10,
         "selfcheck": 3,
         "comfy": 3,
         "browser": 3,
+        "krea2": 3,
+        "deskfix": 2,
         "deskdiag": 2,
         "comic": 1,
-        "deskfix": 1,
         "ping": 1,
         "files": 1
       }
@@ -211,11 +213,11 @@
     {
       "session": "7a7d9004",
       "branch": "arena/7a7d9004-0fuye-jobs",
-      "job_count": 30,
-      "answered": 30,
-      "failed": 12,
+      "job_count": 35,
+      "answered": 33,
+      "failed": 13,
       "first_seen": "2026-12-06T11:49:44+00:00",
-      "last_seen": "2026-12-08T08:31:18+00:00",
+      "last_seen": "2026-12-08T09:02:36+00:00",
       "kinds": [
         "browser",
         "comfy",
@@ -223,6 +225,7 @@
         "deskdiag",
         "deskfix",
         "douyin",
+        "krea2",
         "ping",
         "selfcheck"
       ],
@@ -664,6 +667,79 @@
           "summary": "douyin -> ok: 3 张候选图片（未证实原始上传） -> C:\\cgmd\\0fuye\\results\\cgmd\\douyin\\20261208-163311",
           "seconds": 216.44,
           "finished_at": "2026-12-08T16:36:47+08:00"
+        },
+        {
+          "id": "20261208T084214-6426",
+          "kind": "douyin",
+          "kind_zh": "抖音取原片",
+          "note": "",
+          "created_at": "2026-12-08T08:42:14+00:00",
+          "args": {
+            "engine": "auto",
+            "timeout_s": 900,
+            "url": "https://v.douyin.com/so93kOotUVg/"
+          },
+          "status": "ok",
+          "summary": "douyin -> ok: 3 张候选图片（未证实原始上传） -> C:\\cgmd\\0fuye\\results\\cgmd\\douyin\\20261208-164315",
+          "seconds": 270.85,
+          "finished_at": "2026-12-08T16:47:46+08:00"
+        },
+        {
+          "id": "20261208T084216-368b",
+          "kind": "krea2",
+          "kind_zh": "krea2",
+          "note": "",
+          "created_at": "2026-12-08T08:42:16+00:00",
+          "args": {
+            "action": "survey",
+            "timeout_s": 300
+          },
+          "status": "ok",
+          "summary": "krea2 survey -> ok",
+          "seconds": 19.12,
+          "finished_at": "2026-12-08T16:50:06+08:00"
+        },
+        {
+          "id": "20261208T084243-707d",
+          "kind": "deskfix",
+          "kind_zh": "修复触发器/面板",
+          "note": "re-arm from hukeying85-ux/0fuye@653df2f",
+          "created_at": "2026-12-08T08:42:43+00:00",
+          "args": {},
+          "status": "fail",
+          "summary": "panel DOWN | boot task trigger 1 | launched False | self-heal broken | branch arena/4dd6f102-0fuye",
+          "seconds": 337.23,
+          "finished_at": "2026-12-08T16:57:49+08:00"
+        },
+        {
+          "id": "20261208T085030-eb0b",
+          "kind": "krea2",
+          "kind_zh": "krea2",
+          "note": "",
+          "created_at": "2026-12-08T08:50:30+00:00",
+          "args": {
+            "action": "weights",
+            "timeout_s": 5400
+          },
+          "status": "queued",
+          "summary": "",
+          "seconds": null,
+          "finished_at": null
+        },
+        {
+          "id": "20261208T090236-b5c1",
+          "kind": "krea2",
+          "kind_zh": "krea2",
+          "note": "",
+          "created_at": "2026-12-08T09:02:36+00:00",
+          "args": {
+            "action": "sample",
+            "timeout_s": 3600
+          },
+          "status": "queued",
+          "summary": "",
+          "seconds": null,
+          "finished_at": null
         }
       ]
     },
