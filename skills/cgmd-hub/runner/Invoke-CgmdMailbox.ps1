@@ -1719,8 +1719,8 @@ function Invoke-JobBrowser {
 function Invoke-JobKrea2 {
     param($JobArgs)
     $action = [string](Get-Property $JobArgs 'action' 'survey')
-    if (@('survey', 'weights', 'sample') -notcontains $action) {
-        return [ordered]@{ status = 'unsupported'; summary = 'krea2: action must be survey, weights or sample' }
+    if (@('survey', 'weights', 'sample', 'experiments', 'loras') -notcontains $action) {
+        return [ordered]@{ status = 'unsupported'; summary = 'krea2: action must be survey, weights, sample, experiments or loras' }
     }
     $python = Get-ComicPython
     $scriptFile = Join-Path (Join-Path $RepoPath 'skills\cgmd-hub\scripts') 'deploy_krea2.py'
@@ -1732,10 +1732,31 @@ function Invoke-JobKrea2 {
     New-Item -ItemType Directory -Path $outRoot -Force | Out-Null
     $receiptFile = Join-Path $outRoot 'receipt.json'
     $logFile = Join-Path $script:StateDir ('krea2-' + $stamp + '.log')
-    $limit = [math]::Max(120, [math]::Min($MaxJobSeconds, [int](Get-Property $JobArgs 'timeout_s' 1800)))
+    $defaultLimit = $(if ($action -eq 'experiments') { 2400 } else { 1800 })
+    $limit = [math]::Max(120, [math]::Min($MaxJobSeconds, [int](Get-Property $JobArgs 'timeout_s' $defaultLimit)))
     if ($action -eq 'sample') {
         $scriptFile = Join-Path (Join-Path $RepoPath 'skills\cgmd-hub\scripts') 'krea2_sample.py'
         $line = $python + ' "' + $scriptFile + '" --timeout ' + [string]([math]::Max(120, $limit - 240)) + ' --outdir "' + $outRoot + '" --out "' + $receiptFile + '"'
+    } elseif ($action -eq 'experiments') {
+        $spec = Get-Property $JobArgs 'spec' $null
+        if ($null -eq $spec) {
+            return [ordered]@{ status = 'unsupported'; summary = 'krea2: experiments needs args.spec' }
+        }
+        $scriptFile = Join-Path (Join-Path $RepoPath 'skills\cgmd-hub\scripts') 'krea2_experiments.py'
+        if (-not (Test-Path -LiteralPath $scriptFile)) {
+            return [ordered]@{ status = 'unsupported'; summary = 'krea2: krea2_experiments.py is missing' }
+        }
+        $specFile = Join-Path $outRoot 'spec.json'
+        [System.IO.File]::WriteAllText($specFile, ($spec | ConvertTo-Json -Depth 12 -Compress), (New-Object System.Text.UTF8Encoding($false)))
+        $line = $python + ' "' + $scriptFile + '" --spec "' + $specFile + '" --timeout ' + [string]([math]::Max(120, $limit - 300)) + ' --outdir "' + $outRoot + '" --out "' + $receiptFile + '"'
+    } elseif ($action -eq 'loras') {
+        $scriptFile = Join-Path (Join-Path $RepoPath 'skills\cgmd-hub\scripts') 'krea2_loras.py'
+        if (-not (Test-Path -LiteralPath $scriptFile)) {
+            return [ordered]@{ status = 'unsupported'; summary = 'krea2: krea2_loras.py is missing' }
+        }
+        $sub = [string](Get-Property $JobArgs 'download' 'survey')
+        if ($sub -eq '1' -or $sub -eq 'true') { $sub = 'download' } else { $sub = 'survey' }
+        $line = $python + ' "' + $scriptFile + '" --action ' + $sub + ' --budget ' + [string]$limit + ' --out "' + $receiptFile + '"'
     } else {
         $line = $python + ' "' + $scriptFile + '" --action ' + $action + ' --budget ' + [string]$limit + ' --out "' + $receiptFile + '"'
     }
@@ -1744,7 +1765,12 @@ function Invoke-JobKrea2 {
     $watch.Stop()
     $receipt = Read-JsonFile -Path $receiptFile
     $status = $(if ($code -eq 124) { 'timeout' } elseif ($code -eq 0) { 'ok' } else { 'fail' })
-    return [ordered]@{ status = $status; summary = ('krea2 ' + $action + ' -> ' + $status); detail = [ordered]@{ receipt = $receipt; exit_code = $code; seconds = $watch.Elapsed.TotalSeconds }; logs_tail = @(Get-Tail -Path $logFile -Count 40) }
+    $summary = 'krea2 ' + $action + ' -> ' + $status
+    if ($null -ne $receipt) {
+        $receiptSummary = [string](Get-Property $receipt 'summary' '')
+        if ($receiptSummary) { $summary += ': ' + $receiptSummary }
+    }
+    return [ordered]@{ status = $status; summary = $summary; detail = [ordered]@{ receipt = $receipt; exit_code = $code; seconds = $watch.Elapsed.TotalSeconds }; logs_tail = @(Get-Tail -Path $logFile -Count 40) }
 }
 
 function Invoke-JobPipeline {
