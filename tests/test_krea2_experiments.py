@@ -100,7 +100,7 @@ def test_validation_rejects_too_many_experiments_and_bad_dimensions(tmp_path):
 def test_mailbox_handler_exposes_the_bounded_experiment_action():
     source = (ROOT / 'skills/cgmd-hub/runner/Invoke-CgmdMailbox.ps1').read_text(encoding='utf-8')
     assert "'krea2'     { return Invoke-JobKrea2" in source
-    assert "action must be survey, weights, sample, experiments, package or west8_package" in source
+    assert "action must be survey, weights, sample, experiments, loras, package or west8_package" in source
     assert "package_krea2_west8.py" in source
     assert "west8_package" in source
     assert 'krea2_experiments.py' in source

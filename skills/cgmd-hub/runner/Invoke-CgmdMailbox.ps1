@@ -1774,8 +1774,8 @@ function Invoke-JobBrowser {
 function Invoke-JobKrea2 {
     param($JobArgs)
     $action = [string](Get-Property $JobArgs 'action' 'survey')
-    if (@('survey', 'weights', 'sample', 'experiments', 'package', 'west8_package') -notcontains $action) {
-        return [ordered]@{ status = 'unsupported'; summary = 'krea2: action must be survey, weights, sample, experiments, package or west8_package' }
+    if (@('survey', 'weights', 'sample', 'experiments', 'loras', 'package', 'west8_package') -notcontains $action) {
+        return [ordered]@{ status = 'unsupported'; summary = 'krea2: action must be survey, weights, sample, experiments, loras, package or west8_package' }
     }
     if ($action -eq 'west8_package') {
         $python = Get-ComicPython
@@ -1857,15 +1857,34 @@ function Invoke-JobKrea2 {
         if ($files.Count -eq 0 -or $files.Count -gt 32 -or $totalBytes -gt 128MB) {
             return [ordered]@{ status = 'unsupported'; summary = ('krea2: package_dir exceeds bounds ({0} files, {1} bytes)' -f $files.Count, $totalBytes) }
         }
-        $relFiles = @($files | ForEach-Object { $_.FullName.Substring($RepoPath.Length).TrimStart([char[]]@('\', '/')) -replace '\\', '/' })
-        $add = Invoke-Git -Directory $RepoPath -GitArgs (@('add', '-f', '--') + $relFiles)
-        if ($add.Code -ne 0) {
-            return [ordered]@{ status = 'fail'; summary = ('krea2: package git add failed: ' + ([string]$add.Output).Trim()) }
+        $relFiles = @($files | ForEach-Object { $_.FullName.Substring($RepoPath.Length).TrimStart([char[]]@('\\', '/')) -replace '\\\\', '/' })
+        # Copy the media outputs into the (tracked) results tree instead of
+        # git-adding them here: `git add -f` of large binaries in this handler
+        # wedged the worker twice, while the next 'worker report' commit
+        # already carries everything under results/cgmd/krea2/<stamp>/.
+        $samplesDir = Join-Path $resultRoot 'samples'
+        $copied = @()
+        try {
+            if (-not (Test-Path -LiteralPath $samplesDir)) {
+                New-Item -ItemType Directory -Path $samplesDir -Force | Out-Null
+            }
+            foreach ($file in $files) {
+                if ($file.FullName.StartsWith($resultRoot, [System.StringComparison]::OrdinalIgnoreCase)) { continue }
+                Copy-Item -LiteralPath $file.FullName -Destination (Join-Path $samplesDir $file.Name) -Force
+                $copied += ('samples/' + $file.Name)
+            }
+        } catch {
+            return [ordered]@{ status = 'fail'; summary = ('krea2: package copy failed: ' + $_.Exception.Message) }
         }
         return [ordered]@{
             status  = 'ok'
             summary = ('krea2 -> ok: packaged {0} file(s), {1} bytes from {2}' -f $files.Count, $totalBytes, $packageDir)
-            detail  = [ordered]@{ package_dir = $packageDir; files = $relFiles; bytes = $totalBytes }
+            detail  = [ordered]@{
+                package_dir = $packageDir
+                files       = $copied
+                bytes       = $totalBytes
+                note        = 'media copied into results/cgmd/krea2/<stamp>/samples; the next worker report commit carries them'
+            }
         }
     }
     $python = Get-ComicPython
@@ -1899,6 +1918,14 @@ function Invoke-JobKrea2 {
         $specFile = Join-Path $outRoot 'spec.json'
         [System.IO.File]::WriteAllText($specFile, ($spec | ConvertTo-Json -Depth 12 -Compress), (New-Object System.Text.UTF8Encoding($false)))
         $line = $python + ' "' + $scriptFile + '" --spec "' + $specFile + '" --timeout ' + [string]([math]::Max(120, $limit - 300)) + ' --outdir "' + $mediaRoot + '" --out "' + $receiptFile + '"'
+    } elseif ($action -eq 'loras') {
+        $scriptFile = Join-Path (Join-Path $RepoPath 'skills\\cgmd-hub\\scripts') 'krea2_loras.py'
+        if (-not (Test-Path -LiteralPath $scriptFile)) {
+            return [ordered]@{ status = 'unsupported'; summary = 'krea2: krea2_loras.py is missing' }
+        }
+        $sub = [string](Get-Property $JobArgs 'download' 'survey')
+        if ($sub -eq '1' -or $sub -eq 'true') { $sub = 'download' } else { $sub = 'survey' }
+        $line = $python + ' "' + $scriptFile + '" --action ' + $sub + ' --budget ' + [string]$limit + ' --out "' + $receiptFile + '"'
     } else {
         $line = $python + ' "' + $scriptFile + '" --action ' + $action + ' --budget ' + [string]$limit + ' --out "' + $receiptFile + '"'
     }
