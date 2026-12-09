@@ -211,6 +211,25 @@ def test_a_watermarked_direct_stream_still_tries_ytdlp(tmp_path, monkeypatch):
     assert receipt["files"][0]["watermark_suspected"] is True
 
 
+def test_ytdlp_can_run_as_a_python_module_when_no_exe_is_on_path(tmp_path, monkeypatch):
+    monkeypatch.setattr(fd, "_find_executable", lambda names: "")
+    monkeypatch.setattr(fd.importlib.util, "find_spec", lambda name: object())
+    payload = b"\x00\x00\x00\x18ftypisom" + b"\x00" * 2048
+
+    def fake_run(command, **kwargs):
+        assert command[:3] == [sys.executable, "-m", "yt_dlp"]
+        path = tmp_path / "原片_7702027727570855346.mp4"
+        path.write_bytes(payload)
+        return type("R", (), {"returncode": 0, "stdout": "", "stderr": ""})()
+
+    monkeypatch.setattr(fd.subprocess, "run", fake_run)
+    path, size, digest, attempts = fd.download_video_ytdlp(
+        "https://v.douyin.com/fsubHUc4TYA/", str(tmp_path), "7702027727570855346", 30)
+    assert size == len(payload)
+    assert digest == fd.hashlib.sha256(payload).hexdigest()
+    assert attempts[0]["exit_code"] == 0
+
+
 def test_fetching_writes_named_originals_and_a_manifest(tmp_path, monkeypatch):
     image = _vp8x(3296, 5888)
     calls = []

@@ -41,6 +41,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import importlib.util
 import json
 import os
 import re
@@ -49,6 +50,7 @@ import ssl
 import struct
 import subprocess
 import sys
+import sysconfig
 import time
 import http.cookiejar
 import urllib.error
@@ -427,13 +429,21 @@ def _find_executable(names):
             return found
     if os.name != "nt":
         return ""
+    local_appdata = os.environ.get("LOCALAPPDATA", "")
+    appdata = os.environ.get("APPDATA", "")
     directories = [
-        os.environ.get("LOCALAPPDATA", ""),
-        os.environ.get("APPDATA", ""),
+        local_appdata,
+        appdata,
+        os.path.join(local_appdata, "Microsoft", "WinGet", "Links"),
+        os.path.join(appdata, "Python"),
+        os.path.join(appdata, "Python", "Python312", "Scripts"),
+        os.path.join(appdata, "Python", "Python311", "Scripts"),
+        sysconfig.get_path("scripts") or "",
         r"E:\spider\Scripts",
         r"E:\miniconda3\Scripts",
         r"E:\0apps\ArenaDesk\bin",
         r"C:\Program Files\ffmpeg\bin",
+        r"C:\ProgramData\chocolatey\bin",
     ]
     directories = [d for d in directories if d]
     for directory in directories:
@@ -531,13 +541,20 @@ def download_video_http(url: str, target_base: str, timeout: float):
 def download_video_ytdlp(url: str, outdir: str, note_id: str, timeout: int):
     """Fallback for pages whose signed video URL only exists inside the player."""
     executable = _find_executable(("yt-dlp", "yt-dlp.exe"))
-    if not executable:
+    prefix = [executable] if executable else []
+    if not prefix:
+        try:
+            if importlib.util.find_spec("yt_dlp") is not None:
+                prefix = [sys.executable, "-m", "yt_dlp"]
+        except Exception:
+            pass
+    if not prefix:
         raise RuntimeError("yt-dlp is not installed or not on PATH")
     template = os.path.join(outdir, "原片_%s.%%(ext)s" % note_id)
     attempts = []
     cookie_modes = (True, False) if os.name == "nt" else (False,)
     for use_cookies in cookie_modes:
-        command = [executable, "--ignore-config", "--no-playlist", "--no-warnings",
+        command = prefix + ["--ignore-config", "--no-playlist", "--no-warnings",
                    "--sleep-interval", "2", "--retries", "2", "--fragment-retries", "2",
                    "--socket-timeout", "20", "-f", "bv*+ba/b",
                    "--merge-output-format", "mp4"]
