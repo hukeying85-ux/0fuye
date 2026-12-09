@@ -1,0 +1,63 @@
+{
+    "schema":  "cgmd.mailbox.result.v1",
+    "id":  "20261209T033143-a2ca",
+    "kind":  "douyin",
+    "status":  "ok",
+    "summary":  "douyin -\u003e ok: 1 个视频候选（可能带水印，未证实原始上传） -\u003e C:\\cgmd\\0fuye\\results\\cgmd\\douyin\\20261209-113721",
+    "detail":  {
+                   "url":  "https://v.douyin.com/fsubHUc4TYA/",
+                   "engine":  "auto",
+                   "python":  "py -3",
+                   "outdir":  "C:\\cgmd\\0fuye\\results\\cgmd\\douyin\\20261209-113721",
+                   "seconds":  7.1,
+                   "exit_code":  0,
+                   "command":  "py -3 \"C:\\cgmd\\0fuye\\skills\\cgmd-hub\\scripts\\fetch_douyin.py\" --url \"https://v.douyin.com/fsubHUc4TYA/\" --outdir \"C:\\cgmd\\0fuye\\results\\cgmd\\douyin\\20261209-113721\" --out \"C:\\cgmd\\0fuye\\results\\cgmd\\douyin\\20261209-113721\\receipt.json\" --engine auto --max 0 --quiet",
+                   "receipt":  {
+                                   "ok":  true,
+                                   "schema":  "cgmd.douyin.v1",
+                                   "action":  "video",
+                                   "note_id":  "7702027727570855346",
+                                   "title":  "Krea2本地部署教程 #comfyui #krea2 #ai生图 #本地部署",
+                                   "author":  "等我去洗个澡",
+                                   "final_url":  "https://www.iesdouyin.com/share/note/7702027727570855346/",
+                                   "outdir":  "C:\\cgmd\\0fuye\\results\\cgmd\\douyin\\20261209-113721",
+                                   "count":  1,
+                                   "manifest":  "C:\\cgmd\\0fuye\\results\\cgmd\\douyin\\20261209-113721\\原片清单.md",
+                                   "attempts":  [
+                                                    {
+                                                        "engine":  "yt-dlp",
+                                                        "error":  "RuntimeError: yt-dlp is not installed or not on PATH"
+                                                    }
+                                                ],
+                                   "files":  [
+                                                 {
+                                                     "index":  1,
+                                                     "name":  "原片_7702027727570855346_direct_01.mp4",
+                                                     "path":  "C:\\cgmd\\0fuye\\results\\cgmd\\douyin\\20261209-113721\\原片_7702027727570855346_direct_01.mp4",
+                                                     "bytes":  14650187,
+                                                     "sha256":  "565422138f0618d18012f13d38ec4ca518cc0a745e1c34b810dae202d1b0c90c",
+                                                     "source":  "https://aweme.snssdk.com/aweme/v1/playwm/?line=0\u0026logo_name=aweme_diversion_search\u0026ratio=720p\u0026video_id=v0300fg10000dbhhghvog65o2etsj87g",
+                                                     "variant":  "direct-play-addr",
+                                                     "original_verified":  false,
+                                                     "no_water_template":  false,
+                                                     "probe":  {
+
+                                                               },
+                                                     "watermark_suspected":  true
+                                                 }
+                                             ],
+                                   "summary":  "1 个视频候选（可能带水印，未证实原始上传） -\u003e C:\\cgmd\\0fuye\\results\\cgmd\\douyin\\20261209-113721",
+                                   "seconds":  3.9
+                               }
+               },
+    "logs_tail":  [
+                      "CGMD_EXIT_CODE=0 "
+                  ],
+    "note":  "find desktop yt-dlp outside PATH and prefer clean stream",
+    "requested_by":  "user",
+    "peer":  "hukeying85-ux/0fuye#arena/7ed6241a-0fuye",
+    "worker":  "DESKTOP-IEUDGS5",
+    "started_at":  "2026-12-09T11:37:21+08:00",
+    "finished_at":  "2026-12-09T11:37:29+08:00",
+    "seconds":  7.44
+}
