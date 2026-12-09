@@ -193,6 +193,7 @@ async function boot(){
   S.prompts = (await API('/api/prompts')).items || [];
   S.sessions = (await API('/api/sessions')).sessions || [];
   S.open = (await API('/api/open')).items || [];
+  S.selfcheck = await API('/api/selfcheck');
   $('#f-branch').textContent = 'branch ' + (S.overview.branch||'—');
   $('#f-head').textContent = 'HEAD ' + (S.overview.head||'—');
   $('#f-time').textContent = 'snapshot ' + (S.overview.generated_at||'').replace('T',' ');
@@ -266,6 +267,27 @@ function viewHome(v){
   cs.appendChild(el('p','mute','孤立回执 '+ (o.orphans==null?'—':o.orphans) +' 条（回执在、工单已滚出窗口）'));
   g2.appendChild(cs);
   v.appendChild(g2);
+
+  // ---- 面板健康（桌面自检的最后一次结论）
+  const hc = el('div','card'); hc.style.marginTop='14px';
+  const sc = S.selfcheck || {};
+  const desk = sc.desk || {};
+  hc.appendChild(el('h3',null,'面板 / 台式机健康'));
+  const overall = sc.overall || '—';
+  const cls = overall==='pass'?'ok':overall==='warn'?'warn':'bad';
+  hc.innerHTML += `<p>最近自检 <b>${esc((sc.checked_at||'').slice(0,19))}</b>
+    · 结论 <span class="pill ${cls}">${esc(overall)}</span>
+    · 面板 HTTP <span class="pill ${desk.http==='up'?'ok':'bad'}">${esc(desk.http||'—')}</span>
+    · 版本 ${esc(desk.version||'—')}</p>`;
+  const chips = el('div','legend');
+  const f = ((sc.summary||{}).failed)||0, w = ((sc.summary||{}).warnings)||0, p2 = ((sc.summary||{}).passed)||0;
+  chips.innerHTML = `<span><i class="dot" style="background:var(--teal)"></i>${p2} 通过</span>
+    <span><i class="dot" style="background:var(--amber)"></i>${w} 警告</span>
+    <span><i class="dot" style="background:var(--rose)"></i>${f} 失败</span>`;
+  hc.appendChild(chips);
+  const link = el('button','ghost','看全部检查项'); link.onclick=()=>go('net');
+  hc.appendChild(el('div','copyrow')).appendChild(link);
+  v.appendChild(hc);
 
   const h = el('div','card'); h.style.marginTop='14px';
   h.appendChild(el('h3',null,'下一步该看哪里'));
@@ -419,34 +441,82 @@ function viewRules(v){
   v.appendChild(p);
 }
 
-function viewNet(v){
-  const c = el('div','card');
-  c.appendChild(el('h3',null,'RustDesk「网络未就绪」的四个真因（按命中率排序）'));
+async function viewNet(v){
+  const net = await API('/api/network');
+  const sc  = await API('/api/selfcheck');
+  const desk = sc.desk || {};
+
+  // ---- 0. 有没有真证据
+  const c0 = el('div','card');
+  c0.appendChild(el('h3',null,'证据：台式机自己报的网络事实'));
+  if(!net.available){
+    c0.innerHTML += `<p class="warn" style="color:var(--amber)">还没有实测数据。${esc(net.hint||'')}</p>
+      <p class="mute">上一个会话的结果：<b>桌面自检在 ${esc((net.checked_at||'').slice(0,16))} 跑过</b>，
+      但那次没有网络探针。我已经把探针写进 <code>Test-CgmdHub.ps1</code>（第 7z 段），
+      下一次自检就会带上下面这五项。</p>
+      <table><thead><tr><th>探针</th><th>回答什么</th></tr></thead><tbody>
+      <tr><td>proxy_enable / proxy_server</td><td>系统代理开没开、指向哪</td></tr>
+      <tr><td>proxy_bypass</td><td>中继域名在不在绕过名单里 —— <b>「网络未就绪」最常见的原因</b></td></tr>
+      <tr><td>dns + relay_tcp443</td><td>rs-ny / rs-sg 解析到哪、443 通不通</td></tr>
+      <tr><td>rustdesk.id / service</td><td>有没有 ID、服务在不在跑</td></tr>
+      <tr><td>clock_source</td><td>时钟偏了会让 TLS 直接失败，看起来和断网一样</td></tr>
+      </tbody></table>`;
+  } else {
+    const badge = net.relay_ok ? 'ok' : 'bad';
+    c0.innerHTML += `<p>自检时间 <b>${esc((net.checked_at||'').slice(0,19))}</b> ·
+      判定 <span class="pill ${badge}">${esc(net.verdict||'')}</span></p>
+      <table><thead><tr><th>事实</th><th>值</th></tr></thead><tbody>
+      <tr><td>系统代理</td><td>${net.proxy_enabled?'<b style="color:var(--rose)">开</b>':'关'} ${esc(net.proxy_server||'')}</td></tr>
+      <tr><td>绕过名单含 rustdesk</td><td>${net.bypass_has_rustdesk?'是 ✓':'<b style="color:var(--rose)">否 ✗</b>'}</td></tr>
+      <tr><td>DNS</td><td class="mono">${Object.entries(net.dns||{}).map(([k,x])=>esc(k)+' → '+esc(x||'(失败)')).join('<br>')}</td></tr>
+      <tr><td>中继 443</td><td class="mono">${Object.entries(net.relay||{}).map(([k,x])=>esc(k)+' → '+(x?'通':'<b style=color:var(--rose)>不通</b>')).join('<br>')}</td></tr>
+      <tr><td>RustDesk</td><td>ID <span class="mono">${esc((net.rustdesk||{}).id||'空')}</span> · 服务 ${esc((net.rustdesk||{}).service||'无')}</td></tr>
+      <tr><td>时钟源</td><td class="mono">${esc(net.clock_source||'—')}</td></tr>
+      </tbody></table>`;
+  }
+  v.appendChild(c0);
+
+  // ---- 1. 判定顺序
+  const c = el('div','card'); c.style.marginTop='14px';
+  c.appendChild(el('h3',null,'RustDesk「未连接网络」的五个真因（按命中率）'));
   c.appendChild(el('div',null, `
-    <table><thead><tr><th>现象</th><th>原因</th><th>验证 / 修法</th></tr></thead><tbody>
-    <tr><td>显示「未就绪」且 ID 为空</td><td>连不上 hbbs（默认 rs-ny.rustdesk.com），DNS 或 UDP 21116 被断</td>
-      <td><code>Resolve-DnsName rs-ny.rustdesk.com</code>；关掉系统代理再试</td></tr>
-    <tr><td>ID 有、状态未就绪</td><td>代理软件把 RustDesk 的流量也劫持了（TUN / 全局模式）</td>
-      <td>代理里把 <code>rustdesk.exe</code> 设直连；或规则里排除 hbbs 域名</td></tr>
+    <table><thead><tr><th>现象</th><th>原因</th><th>修法</th></tr></thead><tbody>
+    <tr><td>系统代理开着，绕过名单里没有 rustdesk</td><td>RustDesk 的 TLS 被代理劫持（TUN/全局模式同理）</td>
+      <td>把 <code>*.rustdesk.com</code> 加进绕过名单（remote-fix 的 <code>-Apply</code> 会追加）</td></tr>
+    <tr><td>DNS 解析失败或 443 不通</td><td>DNS 被改、hosts 被写死、或节点把 443 断了</td>
+      <td>先 <code>Resolve-DnsName rs-ny.rustdesk.com</code>；再看 hosts</td></tr>
+    <tr><td>ID 为空</td><td>连不上 hbbs，注册不上</td>
+      <td>修好上面两条后重启 RustDesk 服务</td></tr>
     <tr><td>局域网内也连不上</td><td>防火墙只放了 TCP，漏了 <b>UDP 21116</b></td>
-      <td><code>remote_setup.ps1 -Action firewall</code>（脚本已含 UDP）</td></tr>
-    <tr><td>开机后一直未就绪</td><td>跑的是绿色版，没有 RustDesk 服务，锁屏时起不来</td>
-      <td><code>-Action status</code> 看 <code>service:</code> 行；<code>-Action install</code></td></tr>
+      <td><code>remote-fix.ps1 -Apply</code> 已含 UDP</td></tr>
+    <tr><td>开机后一直未就绪</td><td>绿色版没有服务，锁屏时起不来</td>
+      <td>看 <code>rustdesk.service</code> 是不是 <code>Stopped/无</code></td></tr>
     </tbody></table>`));
   v.appendChild(c);
 
-  const c2 = el('div','card'); c2.style.marginTop='14px';
-  c2.appendChild(el('h3',null,'「v2 不稳定」跟我改的东西有没有关系'));
-  c2.appendChild(el('p',null,`<b>没有。</b>这一轮我只做了两件事：① 生成 <code>ArenaRemote-*</code> 的<b>入站</b>防火墙规则，只放行 192.168/10/172.16/100.64；② 改 RustDesk 的启动方式。我没有碰 Winsock、路由表、DNS、系统代理、TAP/TUN 适配器，也没有跑过 <code>netsh winsock reset</code>。`));
-  c2.appendChild(el('pre',null,'# 想自证：这三条应当都是空的\ngit grep -nE "winsock|route add|Set-DnsClient|ProxyEnable" arena-desk/scripts/*.ps1\nGet-NetFirewallRule -DisplayName "ArenaRemote*" | Format-Table DisplayName,Direction,Action'));
-  c2.appendChild(el('p','mute','v2 掉线的常见原因是节点/订阅本身或 TUN 模式抢路由。要稳就把 RustDesk 与 git 走直连，其余走代理。'));
-  v.appendChild(c2);
+  // ---- 2. 面板健康（这次顺带查的）
+  const c1 = el('div','card'); c1.style.marginTop='14px';
+  c1.appendChild(el('h3',null,'面板（Arena Desk :18765）健康'));
+  c1.innerHTML += `<p>自检时间 ${esc((sc.checked_at||'').slice(0,19))} ·
+    overall <span class="pill ${sc.overall==='pass'?'ok':sc.overall==='warn'?'warn':'bad'}">${esc(sc.overall||'—')}</span> ·
+    HTTP <span class="pill ${desk.http==='up'?'ok':'bad'}">${esc(desk.http||'—')}</span> ·
+    v${esc(desk.version||'—')} @ <span class="mono">${esc(desk.root||'')}</span></p>`;
+  const t = el('table');
+  t.innerHTML='<thead><tr><th>check</th><th>状态</th><th>说明</th></tr></thead>';
+  const tb = el('tbody');
+  for(const ck of (sc.checks||[])){
+    if(ck.id==='network') continue;
+    const cls = ck.status==='pass'?'ok':ck.status==='warn'?'warn':ck.status==='fail'?'bad':'info';
+    const detail = typeof ck.detail==='string'?ck.detail:'(结构化数据)';
+    tb.innerHTML += `<tr><td><b>${esc(ck.id)}</b></td><td><span class="pill ${cls}">${esc(ck.status)}</span></td>
+      <td class="mute mono" style="font-size:11.5px">${esc(detail.slice(0,150))}</td></tr>`;
+  }
+  t.appendChild(tb); c1.appendChild(t); v.appendChild(c1);
 
+  // ---- 3. 修复程序
   const c3 = el('div','card'); c3.style.marginTop='14px';
-  c3.appendChild(el('h3',null,'这次不用你敲命令：远程修复模块'));
-  c3.appendChild(el('p',null,'<code>skills/cgmd-hub/procedures/remote-fix.ps1</code> 是我写好、由台式机自己执行的诊断+修复程序。它做的三件事都可逆：重启 RustDesk 服务、加只对局域网/tailnet 开放的防火墙规则、把中继域名加进系统代理的绕过名单。'));
+  c3.appendChild(el('h3',null,'修复程序（台式机自己跑，不用你敲）'));
   c3.appendChild(el('pre',null,'powershell -File skills\\cgmd-hub\\procedures\\remote-fix.ps1 -Json          # 只诊断\npowershell -File skills\\cgmd-hub\\procedures\\remote-fix.ps1 -Apply -Json   # 修完并出证据'));
-  c3.appendChild(el('p','mute','它只回答「有没有设密码」（布尔），从不读取、解密或打印密码。'));
   const row = el('div','copyrow');
   const b = el('button','act','看模块全文');
   b.onclick = async () => {
@@ -454,7 +524,7 @@ function viewNet(v){
     const v2 = $('#view'); v2.innerHTML='';
     const back = el('button','ghost','← 返回'); back.onclick=()=>go('net'); v2.appendChild(back);
     const pre = el('pre'); pre.textContent = r.body; v2.appendChild(pre);
-    $('#title').textContent='remote-fix.ps1'; $('#sub').textContent='远程诊断 + 修复（可逆）';
+    $('#title').textContent='remote-fix.ps1'; $('#sub').textContent='远程诊断 + 可逆修复';
   };
   row.appendChild(b); c3.appendChild(row);
   v.appendChild(c3);

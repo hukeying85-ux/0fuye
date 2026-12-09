@@ -114,6 +114,42 @@ def repair_plan():
     return plan
 
 
+def selfcheck():
+    """最近一次台式机自检报告：checks 里可能有 status=info 的原始网络事实。"""
+    return _read_json(os.path.join(ROOT, "results", "status", "desktop_selfcheck.json"), {})
+
+
+def network_evidence():
+    """把桌面自检里的网络事实摊平，给面板的「为什么连不上」表用。"""
+    rep = selfcheck()
+    net = None
+    for c in rep.get("checks") or []:
+        if c.get("id") == "network":
+            net = c
+            break
+    if not net or not isinstance(net.get("detail"), dict):
+        return {"available": False,
+                "checked_at": rep.get("checked_at"),
+                "hint": "the desk has not run the self-check that carries the network probe yet"}
+    facts = net["detail"]
+    relay = facts.get("relay_tcp443") or {}
+    return {
+        "available": True,
+        "checked_at": rep.get("checked_at"),
+        "verdict": net.get("status"),
+        "summary": net.get("detail") if isinstance(net.get("detail"), str) else "",
+        "proxy_enabled": facts.get("proxy_enable"),
+        "proxy_server": facts.get("proxy_server"),
+        "proxy_bypass": facts.get("proxy_bypass"),
+        "bypass_has_rustdesk": "rustdesk" in str(facts.get("proxy_bypass", "")).lower(),
+        "dns": facts.get("dns") or {},
+        "relay": relay,
+        "relay_ok": any(bool(v) for v in relay.values()),
+        "rustdesk": facts.get("rustdesk") or {},
+        "clock_source": facts.get("clock_source"),
+    }
+
+
 def drive_plan():
     return _read_json(os.path.join(DATA, "drive-plan.json"), {})
 

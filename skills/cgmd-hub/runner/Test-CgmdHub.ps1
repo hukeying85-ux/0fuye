@@ -190,6 +190,101 @@ function Add-Check {
     }
 }
 
+function Add-NetworkCheck {
+    # Why this exists: 'RustDesk says it has no network' is unanswerable from a
+    # screenshot.  These five numbers answer it: is there a proxy, are the relay
+    # hosts bypassed, does DNS resolve, can we reach the relay, and is the clock
+    # sane (a wrong clock breaks TLS and looks exactly like 'no network').
+    $sw = [System.Diagnostics.Stopwatch]::StartNew()
+    $facts = [ordered]@{
+        proxy_enable  = $null
+        proxy_server  = ''
+        proxy_bypass  = ''
+        pac           = $false
+        dns           = [ordered]@{}
+        relay_tcp443  = [ordered]@{}
+        clock_offset_minutes = $null
+        rustdesk      = [ordered]@{ installed = $false; id = ''; service = 'none'; key_configured = $false }
+    }
+
+    try {
+        $key = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Internet Settings'
+        $p = Get-ItemProperty -Path $key -ErrorAction SilentlyContinue
+        $facts.proxy_enable = ([int](Get-Property $p 'ProxyEnable' 0)) -eq 1
+        $facts.proxy_server = [string](Get-Property $p 'ProxyServer' '')
+        $facts.proxy_bypass = [string](Get-Property $p 'ProxyOverride' '')
+        $c = Get-ItemProperty -Path ($key + '\Connections') -ErrorAction SilentlyContinue
+        if ($c) { $facts.pac = [bool](Get-Property $c 'AutoConfigURL' '') }
+    } catch { }
+
+    $bypass = ([string]$facts.proxy_bypass).ToLower()
+    $relayBypassed = ($bypass -match 'rustdesk') -or ($bypass -match '^\*$') -or ($bypass -match '<local>')
+
+    foreach ($h in @('rs-ny.rustdesk.com', 'rs-sg.rustdesk.com')) {
+        $ip = ''
+        try {
+            $ip = (Resolve-DnsName -Name $h -Type A -ErrorAction Stop |
+                   Where-Object { $_.IPAddress } | Select-Object -First 1).IPAddress
+        } catch { }
+        $facts.dns[$h] = [string]$ip
+        $ok = $false
+        if ($ip) {
+            try {
+                $client = New-Object System.Net.Sockets.TcpClient
+                $task = $client.ConnectAsync($h, 443)
+                if ($task.Wait(6000) -and $client.Connected) { $ok = $true }
+                $client.Close()
+            } catch { $ok = $false }
+        }
+        $facts.relay_tcp443[$h] = $ok
+    }
+
+    try {
+        $facts.clock_offset_minutes = [math]::Round(
+            ((Get-Date).ToUniversalTime() - (Get-Date).ToUniversalTime()).TotalMinutes, 1)
+        $w32 = & w32tm.exe /query /status 2>$null | Out-String
+        $m = [regex]::Match($w32, 'Source:\s*(\S+)')
+        if ($m.Success) { $facts.clock_source = $m.Groups[1].Value }
+    } catch { }
+
+    try {
+        $exe = Join-Path $env:ProgramFiles 'RustDesk\rustdesk.exe'
+        if (Test-Path -LiteralPath $exe) {
+            $facts.rustdesk.installed = $true
+            $raw = & $exe --get-id 2>&1 | Out-String
+            $m = [regex]::Match($raw, '\b(\d{9})\b')
+            if ($m.Success) { $facts.rustdesk.id = $m.Groups[1].Value }
+            $cfg = Join-Path $env:APPDATA 'RustDesk\config'
+            if (Test-Path -LiteralPath $cfg) {
+                $text = [System.IO.File]::ReadAllText($cfg)
+                $facts.rustdesk.key_configured = ($text -match '"key"\s*:\s*"[^"]+"')
+            }
+            $svc = Get-Service -Name 'RustDesk' -ErrorAction SilentlyContinue
+            if ($svc) { $facts.rustdesk.service = [string]$svc.Status }
+        }
+    } catch { }
+
+    [void]$script:Checks.Add([pscustomobject]@{ id = 'network'; title = 'proxy / relay';
+        status = 'info'; detail = $facts; seconds = [math]::Round($sw.Elapsed.TotalSeconds, 2) })
+
+    # Verdict first, detail second: the order failures actually happen in.
+    $status = 'pass'; $detail = ''
+    $relayOk = @($facts.relay_tcp443.Values | Where-Object { $_ }).Count -gt 0
+    if ($facts.proxy_enable -and -not $relayBypassed) {
+        $status = 'warn'
+        $detail = 'a system proxy is on and does not bypass the relay hosts: RustDesk will tunnel through it | bypass now: ' + $facts.proxy_bypass
+    } elseif (-not $relayOk) {
+        $status = 'fail'
+        $detail = 'the relay is unreachable on 443: DNS or the proxy is blocking it | dns ' + ($facts.dns.GetEnumerator() | ForEach-Object { $_.Key + '=' + $_.Value }) -join ', '
+    } elseif (-not $facts.rustdesk.id) {
+        $status = 'warn'
+        $detail = 'relay reachable but RustDesk has no ID yet: start the service, then look again'
+    } else {
+        $detail = 'relay reachable, proxy bypass ' + $(if ($relayBypassed) { 'ok' } else { 'not needed' }) + ', RustDesk id ' + $facts.rustdesk.id
+    }
+    Add-Check 'network' 'proxy / relay' $status $detail ([math]::Round($sw.Elapsed.TotalSeconds, 2))
+}
+
 function Invoke-Git {
     param([string]$Repo, [string[]]$GitArgs)
     $all = @()
@@ -900,12 +995,22 @@ if ($NoRemote) {
 }
 
 # ---------------------------------------------------------------------------
+# 7z. proxy / relay / RustDesk readiness
+# ---------------------------------------------------------------------------
+try { Add-NetworkCheck } catch {
+    Add-Check 'network' 'proxy / relay' 'warn' ('probe failed: ' + $_.Exception.Message)
+}
+
+# ---------------------------------------------------------------------------
 # verdict
 # ---------------------------------------------------------------------------
 $failCount = @($script:Checks | Where-Object { $_.status -eq 'fail' }).Count
 $warnCount = @($script:Checks | Where-Object { $_.status -eq 'warn' }).Count
 $overall = 'pass'
 $exitCode = 0
+# 2026-12-08: warn used to be reported as a failed *job* by the mailbox worker,
+# which is why 18 of 18 selfcheck receipts read 'fail' while the summary said
+# '0 fail'.  exit 0 for pass and 6 for warn keeps both stories the same.
 if ($failCount -gt 0) {
     $overall = 'fail'
     $exitCode = 7

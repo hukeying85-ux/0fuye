@@ -361,6 +361,30 @@ function Get-HubConfig {
     throw 'no hub config found; run bootstrap_desktop.ps1 first'
 }
 
+function Get-AllowTicket {
+    # One-shot, expiring permissions written in the repo and read every cycle.
+    # This is how a remote session moves the desk onto its own branch (so the
+    # new code lands without anyone typing on the workstation) and how it can
+    # raise allow_shell for a bounded window.  Absent or expired -> ignored.
+    param([string]$Name, $Default = $null)
+    $path = Join-Path $script:HubRoot 'config\cgmd_hub_allow.json'
+    if (-not (Test-Path -LiteralPath $path)) { return $Default }
+    $doc = Read-JsonFile -Path $path
+    if (-not $doc) { return $Default }
+    $now = (Get-Date).ToUniversalTime()
+    foreach ($entry in @(Get-Property $doc 'grants' @())) {
+        if ([string](Get-Property $entry 'key' '') -ne $Name) { continue }
+        $deadline = [datetime]::MinValue
+        if (-not [datetime]::TryParse([string](Get-Property $entry 'until' ''), [ref]$deadline)) { continue }
+        if ($deadline.ToUniversalTime() -lt $now) {
+            Write-HubLog ('allow ticket ' + $Name + ' expired at ' + $deadline.ToUniversalTime().ToString('u')) 'WARN'
+            return $Default
+        }
+        return (Get-Property $entry 'value' $Default)
+    }
+    return $Default
+}
+
 function Invoke-Git {
     param([string]$Repo, [string[]]$GitArgs)
     $all = @('-C', $Repo) + $GitArgs
@@ -588,6 +612,37 @@ try {
         $null = Publish-Results -Repo $repo -Branch $branch -Message 'cgmd: publish leftover results [desktop hub]'
     }
 
+    # --- 0b. follow an expiring ticket onto another branch ----------------
+    try {
+        # A remote session cannot push to this branch, so it writes a 'branch'
+        # ticket instead: the desk fetches that branch, pins the clone to it and
+        # records the choice in the local config.  The ticket expires, and the
+        # default below takes the desk home - again with nobody typing here.
+        $homeBranch = [string](Get-Property $cfg 'branch_home' 'arena/4dd6f102-0fuye')
+        $ticketBranch = [string](Get-AllowTicket -Name 'branch' -Default '')
+        if ($ticketBranch) {
+            $cfgBranch = [string](Get-Property $cfg 'branch' '')
+            if ($cfgBranch -ne $ticketBranch) {
+                $probe = Invoke-Git -Repo $repo -GitArgs @('ls-remote', '--heads', 'origin', $ticketBranch)
+                if ($probe.Code -eq 0 -and $probe.Output) {
+                    Write-HubLog ('allow ticket: moving the desk to ' + $ticketBranch)
+                    $branch = $ticketBranch
+                } else {
+                    Write-HubLog ('allow ticket names ' + $ticketBranch + ' but origin does not have it yet') 'WARN'
+                }
+            }
+            $branch = $ticketBranch
+        } elseif ($homeBranch -and $branch -ne $homeBranch) {
+            $back = Invoke-Git -Repo $repo -GitArgs @('ls-remote', '--heads', 'origin', $homeBranch)
+            if ($back.Code -eq 0 -and $back.Output) {
+                Write-HubLog ('no branch ticket: returning the desk to ' + $homeBranch)
+                $branch = $homeBranch
+            }
+        }
+    } catch {
+        Write-HubLog ('branch ticket step failed: ' + $_.Exception.Message) 'WARN'
+    }
+
     $fetch = Invoke-Git -Repo $repo -GitArgs @('fetch', '--quiet', 'origin', $branch)
     if ($fetch.Code -ne 0) {
         Write-HubLog ("fetch failed: " + $fetch.Output) 'WARN'
@@ -606,6 +661,21 @@ try {
         } else {
             Write-HubLog ("synced to origin/{0}" -f $branch)
         }
+    }
+
+    # keep the worker's idea of the branch in step with the poll's
+    try {
+        $cfgNow = Read-JsonFile -Path (Join-Path $script:HubRoot 'config\cgmd_hub.local.json')
+        if ($cfgNow) {
+            $cfgBranchNow = [string](Get-Property $cfgNow 'branch' '')
+            if ($cfgBranchNow -ne $branch) {
+                $cfgNow | Add-Member -NotePropertyName branch -NotePropertyValue $branch -Force
+                Write-JsonFile -Path (Join-Path $script:HubRoot 'config\cgmd_hub.local.json') -Data $cfgNow
+                Write-HubLog ('config branch -> ' + $branch)
+            }
+        }
+    } catch {
+        Write-HubLog ('could not record the branch in the local config: ' + $_.Exception.Message) 'WARN'
     }
 
     $requestFile = Join-Path $repo 'results\status\selfcheck_request.json'

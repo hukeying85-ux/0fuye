@@ -107,6 +107,13 @@ class Handler(BaseHTTPRequestHandler):
             return _json(self, {"kinds": data.last_success()})
         if path == "/api/repair-plan":
             return _json(self, {"items": data.repair_plan()})
+        if path == "/api/network":
+            return _json(self, data.network_evidence())
+        if path == "/api/selfcheck":
+            rep = data.selfcheck()
+            return _json(self, {"checked_at": rep.get("checked_at"), "overall": rep.get("overall"),
+                                "summary": rep.get("summary"), "desk": rep.get("desk"),
+                                "checks": rep.get("checks") or []})
         if path == "/api/grants":
             g = data.grants()
             return _json(self, {"grants": g.get("grants", []), "comment": g.get("_comment", "")})

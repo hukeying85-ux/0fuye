@@ -42,6 +42,34 @@ class DataTests(unittest.TestCase):
             self.assertTrue(it.get("ask"), it.get("id"))
             self.assertTrue(it.get("repro"), it.get("id"))
 
+    def test_network_evidence_is_honest(self):
+        """没有探针数据时必须说没有，不能编一个『网络正常』。"""
+        net = data.network_evidence()
+        self.assertIn("available", net)
+        if not net["available"]:
+            self.assertIn("hint", net)
+        else:
+            self.assertIn("relay", net)
+            self.assertIn("proxy_bypass", net)
+
+    def test_poll_follows_branch_ticket_and_comes_home(self):
+        import os
+        path = os.path.join(data.ROOT, "skills", "cgmd-hub", "runner", "Invoke-CgmdPoll.ps1")
+        body = open(path, encoding="utf-8").read()
+        self.assertIn("cgmd_hub_allow.json", body)
+        self.assertIn("Get-AllowTicket", body)
+        self.assertIn("branch_home", body)
+
+    def test_selfcheck_has_network_probe_and_sane_verdict(self):
+        import os
+        path = os.path.join(data.ROOT, "skills", "cgmd-hub", "runner", "Test-CgmdHub.ps1")
+        body = open(path, encoding="utf-8").read()
+        self.assertIn("Add-NetworkCheck", body)
+        self.assertIn("relay_tcp443", body)
+        self.assertIn("proxy_bypass", body)
+        # warn 不能被算成 700 次 fail 的那个判据
+        self.assertIn("$exitCode = 6", body)
+
     def test_receipts_index_is_complete(self):
         doc = data.receipts()
         self.assertGreater(doc["count"], 500)
@@ -116,7 +144,8 @@ class ApiTests(unittest.TestCase):
         for path in ("/api/health", "/api/overview", "/api/skills", "/api/open",
                      "/api/sessions", "/api/prompts", "/api/bundle", "/api/receipts",
                      "/api/last-success", "/api/repair-plan", "/api/grants",
-                     "/api/procedure?name=remote-fix", "/"):
+                     "/api/procedure?name=remote-fix", "/api/network",
+                     "/api/selfcheck", "/"):
             code, body = _get(self.port, path)
             self.assertEqual(code, 200, path)
             self.assertTrue(body.strip(), path)
