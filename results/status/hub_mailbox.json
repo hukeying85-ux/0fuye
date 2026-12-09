@@ -1,6 +1,6 @@
 {
     "schema":  "cgmd.mailbox.worker.v1",
-    "generated_at":  "2026-12-09T23:43:22+08:00",
+    "generated_at":  "2026-12-09T23:56:09+08:00",
     "host":  "DESKTOP-IEUDGS5",
     "ref":  "hub/mailbox",
     "state":  "ran",
@@ -177,13 +177,6 @@
                      "20261208T065542-765c":  1
                  },
     "log_tail":  [
-                     "2026-12-09 21:40:23 [INFO] job kind=krea2",
-                     "2026-12-09 21:40:23 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/000-krea2-tuning-jobs] job 20261209T132657-01f3 (krea2) -\u003e unsupported: krea2: package_dir has no results receipt.json",
-                     "2026-12-09 21:43:14 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-09 21:44:54 [INFO] job kind=krea2",
-                     "2026-12-09 21:46:55 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/71b0ac68-0fuye-jobs] job 20261209T123920-a1fb (krea2) -\u003e timeout: krea2 experiments -\u003e timeout",
-                     "2026-12-09 21:49:14 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-09 21:50:24 [INFO] job kind=krea2",
                      "2026-12-09 21:50:24 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/000-krea2-tuning-jobs] job 20261209T134658-8c1d (krea2) -\u003e unsupported: krea2: action must be survey, weights, sample, experiments, package or west8_package",
                      "2026-12-09 21:53:19 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-09 21:54:31 [INFO] job kind=krea2",
@@ -236,7 +229,14 @@
                      "2026-12-09 23:28:00 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/71b0ac68-0fuye-jobs] job 20261209T135006-0efa (krea2) -\u003e ok: krea2 experiments -\u003e ok: 1/1 Krea2 experiments generated",
                      "2026-12-09 23:30:14 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-09 23:32:04 [INFO] job kind=krea2",
-                     "2026-12-09 23:41:15 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/71b0ac68-0fuye-jobs] job 20261209T135007-5119 (krea2) -\u003e ok: krea2 experiments -\u003e ok: 1/1 Krea2 experiments generated"
+                     "2026-12-09 23:41:15 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/71b0ac68-0fuye-jobs] job 20261209T135007-5119 (krea2) -\u003e ok: krea2 experiments -\u003e ok: 1/1 Krea2 experiments generated",
+                     "2026-12-09 23:44:19 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-09 23:46:04 [INFO] job kind=krea2",
+                     "2026-12-09 23:46:04 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/71b0ac68-0fuye-jobs] job 20261209T154354-a972 (krea2) -\u003e unsupported: krea2: package_dir has no results receipt.json",
+                     "2026-12-09 23:48:16 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-09 23:50:06 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/71b0ac68-0fuye-jobs] job 20261209T154906-d927 (unknown) -\u003e error: peer request JSON could not be parsed",
+                     "2026-12-09 23:52:14 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-09 23:54:01 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/71b0ac68-0fuye-jobs] job 20261209T155242-3f4e (unknown) -\u003e error: peer request JSON could not be parsed"
                  ],
     "call_tail":  [
 
@@ -399,13 +399,34 @@
               ],
     "processed":  [
                       {
-                          "id":  "20261209T135007-5119",
-                          "kind":  "krea2",
-                          "status":  "ok",
-                          "summary":  "krea2 experiments -\u003e ok: 1/1 Krea2 experiments generated"
+                          "id":  "20261209T155242-3f4e",
+                          "kind":  "unknown",
+                          "status":  "error",
+                          "summary":  "peer request JSON could not be parsed"
                       }
                   ],
     "recent":  [
+                   {
+                       "id":  "20261209T155242-3f4e",
+                       "kind":  "unknown",
+                       "status":  "error",
+                       "summary":  "peer request JSON could not be parsed",
+                       "finished_at":  "2026-12-09T23:54:01+08:00"
+                   },
+                   {
+                       "id":  "20261209T154906-d927",
+                       "kind":  "unknown",
+                       "status":  "error",
+                       "summary":  "peer request JSON could not be parsed",
+                       "finished_at":  "2026-12-09T23:50:06+08:00"
+                   },
+                   {
+                       "id":  "20261209T154354-a972",
+                       "kind":  "krea2",
+                       "status":  "unsupported",
+                       "summary":  "krea2: package_dir has no results receipt.json",
+                       "finished_at":  "2026-12-09T23:46:04+08:00"
+                   },
                    {
                        "id":  "20261209T135007-5119",
                        "kind":  "krea2",
@@ -524,27 +545,6 @@
                        "status":  "ok",
                        "summary":  "krea2 experiments -\u003e ok: 6/6 Krea2 experiments generated",
                        "finished_at":  "2026-12-09T21:32:20+08:00"
-                   },
-                   {
-                       "id":  "20261209T121905-1921",
-                       "kind":  "deskfix",
-                       "status":  "fail",
-                       "summary":  "panel DOWN | boot task trigger 1 | launched False | self-heal broken | branch arena/71b0ac68-0fuye",
-                       "finished_at":  "2026-12-09T21:18:44+08:00"
-                   },
-                   {
-                       "id":  "20261209T124859-b501",
-                       "kind":  "ping",
-                       "status":  "ok",
-                       "summary":  "DESKTOP-IEUDGS5 alive, gmx 2025.1, 1 gpu(s)",
-                       "finished_at":  "2026-12-09T21:10:51+08:00"
-                   },
-                   {
-                       "id":  "20261209T113909-05a7",
-                       "kind":  "krea2",
-                       "status":  "ok",
-                       "summary":  "krea2 survey -\u003e ok: Krea 2 survey: ok",
-                       "finished_at":  "2026-12-09T21:07:28+08:00"
                    }
                ]
 }
