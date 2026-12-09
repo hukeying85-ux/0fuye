@@ -1,0 +1,48 @@
+{
+    "schema":  "cgmd.mailbox.result.v1",
+    "id":  "20261209T132657-01f3",
+    "kind":  "krea2",
+    "status":  "unsupported",
+    "summary":  "krea2: package_dir has no results receipt.json",
+    "detail":  {
+                   "package_dir":  "20261209-185808",
+                   "result_root":  "C:\\cgmd\\0fuye\\results\\cgmd\\krea2\\20261209-185808",
+                   "media_root":  "C:\\cgmd\\0fuye\\media\\krea2\\20261209-185808",
+                   "result_dirs":  [
+                                       "20261209-144329",
+                                       "20261209-145511",
+                                       "20261209-151219",
+                                       "20261209-152630",
+                                       "20261209-160440",
+                                       "20261209-165035",
+                                       "20261209-174636",
+                                       "specs"
+                                   ],
+                   "media_dirs":  [
+                                      "20261209-152630",
+                                      "20261209-165035",
+                                      "20261209-171240",
+                                      "20261209-172637",
+                                      "20261209-174636",
+                                      "20261209-181845",
+                                      "20261209-184116",
+                                      "20261209-184622"
+                                  ],
+                   "result_files":  [
+
+                                    ],
+                   "media_files":  [
+
+                                   ]
+               },
+    "logs_tail":  [
+
+                  ],
+    "note":  "copy round1 images into results samples",
+    "requested_by":  "user",
+    "peer":  "hukeying85-ux/0fuye#arena/7ed6241a-0fuye",
+    "worker":  "DESKTOP-IEUDGS5",
+    "started_at":  "2026-12-09T21:40:23+08:00",
+    "finished_at":  "2026-12-09T21:40:23+08:00",
+    "seconds":  0.06
+}
