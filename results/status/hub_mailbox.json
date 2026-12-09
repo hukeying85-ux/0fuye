@@ -1,6 +1,6 @@
 {
     "schema":  "cgmd.mailbox.worker.v1",
-    "generated_at":  "2026-12-09T09:33:28+08:00",
+    "generated_at":  "2026-12-09T09:40:36+08:00",
     "host":  "DESKTOP-IEUDGS5",
     "ref":  "hub/mailbox",
     "state":  "ran",
@@ -212,7 +212,11 @@
                      "2026-12-09 09:31:13 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261208T093012-891b (krea2) -\u003e ok: krea2 sample -\u003e ok",
                      "2026-12-09 09:32:16 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-09 09:33:17 [INFO] job kind=comic",
-                     "2026-12-09 09:33:23 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261208T105107-e295 (comic) -\u003e ok: comic auto -\u003e ok: models-survey exit 0; comic-deploy exit 0; models-install exit 0; models-verify exit 0"
+                     "2026-12-09 09:33:23 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261208T105107-e295 (comic) -\u003e ok: comic auto -\u003e ok: models-survey exit 0; comic-deploy exit 0; models-install exit 0; models-verify exit 0",
+                     "2026-12-09 09:34:15 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-09 09:34:59 [INFO] job kind=deskfix",
+                     "2026-12-09 09:38:41 [WARN] panel did not come back on 18765: stopped any ArenaDesk.exe | arena-desk-panel started | launch_panel.ps1 run | direct pythonw.exe server.py --port 18765 | nothing listening on 18765 or 8765",
+                     "2026-12-09 09:40:31 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261208T105819-ceb0 (deskfix) -\u003e fail: panel DOWN | boot task trigger 1 | launched False | self-heal broken | branch arena/4dd6f102-0fuye"
                  ],
     "call_tail":  [
 
@@ -356,13 +360,20 @@
               ],
     "processed":  [
                       {
-                          "id":  "20261208T105107-e295",
-                          "kind":  "comic",
-                          "status":  "ok",
-                          "summary":  "comic auto -\u003e ok: models-survey exit 0; comic-deploy exit 0; models-install exit 0; models-verify exit 0"
+                          "id":  "20261208T105819-ceb0",
+                          "kind":  "deskfix",
+                          "status":  "fail",
+                          "summary":  "panel DOWN | boot task trigger 1 | launched False | self-heal broken | branch arena/4dd6f102-0fuye"
                       }
                   ],
     "recent":  [
+                   {
+                       "id":  "20261208T105819-ceb0",
+                       "kind":  "deskfix",
+                       "status":  "fail",
+                       "summary":  "panel DOWN | boot task trigger 1 | launched False | self-heal broken | branch arena/4dd6f102-0fuye",
+                       "finished_at":  "2026-12-09T09:40:31+08:00"
+                   },
                    {
                        "id":  "20261208T105107-e295",
                        "kind":  "comic",
@@ -495,13 +506,6 @@
                        "status":  "ok",
                        "summary":  "douyin -\u003e ok: 3 张候选图片（未证实原始上传） -\u003e C:\\cgmd\\0fuye\\results\\cgmd\\douyin\\20261208-164315",
                        "finished_at":  "2026-12-08T16:47:46+08:00"
-                   },
-                   {
-                       "id":  "20261208T083118-4237",
-                       "kind":  "douyin",
-                       "status":  "ok",
-                       "summary":  "douyin -\u003e ok: 3 张候选图片（未证实原始上传） -\u003e C:\\cgmd\\0fuye\\results\\cgmd\\douyin\\20261208-163311",
-                       "finished_at":  "2026-12-08T16:36:47+08:00"
                    }
                ]
 }
