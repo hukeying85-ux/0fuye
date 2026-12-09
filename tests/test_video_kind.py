@@ -90,3 +90,8 @@ def test_animate_actually_hands_the_still_to_the_script(body):
     assert "stickers/" in body, "repo-relative sticker paths must be allowed"
     assert "Contains('..')" in body, "a .. in the path must be refused"
     assert "animate needs args.image" in body
+
+
+def test_animate_strength_is_clamped_and_format_is_whitelisted(body):
+    assert "[math]::Max(0.2, [math]::Min(0.9, $strength))" in body
+    assert "@('both', 'gif', 'mp4')" in body
