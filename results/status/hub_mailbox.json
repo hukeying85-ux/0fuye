@@ -1,6 +1,6 @@
 {
     "schema":  "cgmd.mailbox.worker.v1",
-    "generated_at":  "2026-12-09T15:45:33+08:00",
+    "generated_at":  "2026-12-09T16:02:33+08:00",
     "host":  "DESKTOP-IEUDGS5",
     "ref":  "hub/mailbox",
     "state":  "ran",
@@ -177,12 +177,6 @@
                      "20261208T065542-765c":  1
                  },
     "log_tail":  [
-                     "    + FullyQualifiedErrorId : NativeCommandError",
-                     "2026-12-09 14:24:14 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-09 14:25:22 [INFO] job kind=ping",
-                     "2026-12-09 14:25:22 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/75ec1e4b-0fuye] job 20261209T061515-de35d5 (ping) -\u003e ok: DESKTOP-IEUDGS5 alive, gmx 2025.1, 1 gpu(s)",
-                     "2026-12-09 14:29:27 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-09 14:30:25 [INFO] job kind=douyin",
                      "2026-12-09 14:30:26 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/71b0ac68-0fuye] job 20261209T062517-3bd6 (douyin) -\u003e ok: douyin -\u003e ok: packaged 3 file(s), 14652144 bytes from 20261209-113721",
                      "2026-12-09 14:34:18 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-09 14:35:28 [INFO] job kind=ping",
@@ -236,7 +230,13 @@
                      "2026-12-09 15:41:27 [WARN] panel did not come back on 18765: stopped any ArenaDesk.exe | arena-desk-panel started | launch_panel.ps1 run | direct pythonw.exe server.py --port 18765 | nothing listening on 18765 or 8765",
                      "2026-12-09 15:43:17 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261209T071401-71e6 (deskfix) -\u003e fail: panel DOWN | boot task trigger 1 | launched False | self-heal broken | branch arena/71b0ac68-0fuye",
                      "2026-12-09 15:44:43 [WARN] peer hukeying85-ux/leanrea unreachable: arena/7ed6241a-0fuye: branch not published yet | arena/a323fe7e-leanrea: git.exe : fatal: unable to access \u0027https://github.com/hukeying85-ux/leanrea.git/\u0027: schannel: next InitializeSecurityCon",
-                     "text failed: SEC_E_ILLEGAL_MESSAGE (0x8"
+                     "text failed: SEC_E_ILLEGAL_MESSAGE (0x8",
+                     "2026-12-09 15:46:24 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-09 15:47:22 [INFO] job kind=krea2",
+                     "2026-12-09 15:55:14 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/71b0ac68-0fuye] job 20261209T073815-dfda (krea2) -\u003e ok: krea2 experiments -\u003e ok: 5/5 Krea2 experiments generated",
+                     "2026-12-09 15:58:17 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-09 15:59:37 [INFO] job kind=selfcheck",
+                     "2026-12-09 16:00:11 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7de2a812-0fuye-jobs] job 20261209T065809-6671 (selfcheck) -\u003e fail: selfcheck: 13 pass / 4 warn / 1 fail"
                  ],
     "call_tail":  [
 
@@ -270,7 +270,7 @@
                       "peer":  "hukeying85-ux/0fuye#arena/7ed6241a-0fuye",
                       "status":  "ran",
                       "ran":  1,
-                      "note":  "27 branch(es) scanned",
+                      "note":  "28 branch(es) scanned",
                       "refs":  [
                                    "arena/7ed6241a-0fuye",
                                    "arena/32cd826e-0fuye",
@@ -288,6 +288,7 @@
                                    "arena/75ec1e4b-0fuye",
                                    "arena/7a7d9004-0fuye",
                                    "arena/7a7d9004-0fuye-jobs",
+                                   "arena/7de2a812-0fuye",
                                    "arena/7de2a812-0fuye-jobs",
                                    "arena/88ba3795-0fuye",
                                    "arena/95a370ee-0fuye",
@@ -303,9 +304,9 @@
                   },
                   {
                       "peer":  "hukeying85-ux/leanrea",
-                      "status":  "unreachable",
+                      "status":  "waiting",
                       "ran":  0,
-                      "note":  "arena/7ed6241a-0fuye: branch not published yet | arena/a323fe7e-leanrea: git.exe : fatal: unable to access \u0027https://github.com/hukeying85-ux/leanrea.git/\u0027: schannel: next InitializeSecurityCon\r\ntext failed: SEC_E_ILLEGAL_MESSAGE (0x8",
+                      "note":  "arena/7ed6241a-0fuye: branch not published yet",
                       "refs":  [
                                    "arena/7ed6241a-0fuye",
                                    "arena/05f05bf8-leanrea",
@@ -395,13 +396,27 @@
               ],
     "processed":  [
                       {
-                          "id":  "20261209T071401-71e6",
-                          "kind":  "deskfix",
+                          "id":  "20261209T065809-6671",
+                          "kind":  "selfcheck",
                           "status":  "fail",
-                          "summary":  "panel DOWN | boot task trigger 1 | launched False | self-heal broken | branch arena/71b0ac68-0fuye"
+                          "summary":  "selfcheck: 13 pass / 4 warn / 1 fail"
                       }
                   ],
     "recent":  [
+                   {
+                       "id":  "20261209T065809-6671",
+                       "kind":  "selfcheck",
+                       "status":  "fail",
+                       "summary":  "selfcheck: 13 pass / 4 warn / 1 fail",
+                       "finished_at":  "2026-12-09T16:00:11+08:00"
+                   },
+                   {
+                       "id":  "20261209T073815-dfda",
+                       "kind":  "krea2",
+                       "status":  "ok",
+                       "summary":  "krea2 experiments -\u003e ok: 5/5 Krea2 experiments generated",
+                       "finished_at":  "2026-12-09T15:55:14+08:00"
+                   },
                    {
                        "id":  "20261209T071401-71e6",
                        "kind":  "deskfix",
@@ -527,20 +542,6 @@
                        "status":  "error",
                        "summary":  "peer request JSON could not be parsed",
                        "finished_at":  "2026-12-09T14:16:41+08:00"
-                   },
-                   {
-                       "id":  "20261209T021935-e65c",
-                       "kind":  "ping",
-                       "status":  "ok",
-                       "summary":  "DESKTOP-IEUDGS5 alive, gmx 2025.1, 1 gpu(s)",
-                       "finished_at":  "2026-12-09T12:01:30+08:00"
-                   },
-                   {
-                       "id":  "20261209T021813-7cb5",
-                       "kind":  "ping",
-                       "status":  "ok",
-                       "summary":  "DESKTOP-IEUDGS5 alive, gmx 2025.1, 1 gpu(s)",
-                       "finished_at":  "2026-12-09T11:57:21+08:00"
                    }
                ]
 }
