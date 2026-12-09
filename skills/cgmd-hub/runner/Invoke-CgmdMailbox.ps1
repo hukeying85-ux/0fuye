@@ -1932,6 +1932,21 @@ function Invoke-JobKrea2 {
     $watch = [System.Diagnostics.Stopwatch]::StartNew()
     $code = Invoke-Captured -CommandLine $line -OutFile $logFile -TimeoutSeconds $limit -WorkingDirectory $outRoot
     $watch.Stop()
+    # Auto-carry the generated images: copy them into the tracked results
+    # tree at generation time so the next 'worker report' commit brings them
+    # into the branch without any later package step (and before any checkout
+    # reset/clean can delete the untracked media copies).
+    if ($action -in @('sample', 'experiments') -and (Test-Path -LiteralPath $mediaRoot)) {
+        $samplesDir = Join-Path $outRoot 'samples'
+        try {
+            if (-not (Test-Path -LiteralPath $samplesDir)) {
+                New-Item -ItemType Directory -Path $samplesDir -Force | Out-Null
+            }
+            Get-ChildItem -LiteralPath $mediaRoot -File | Where-Object { $_.Extension -in @('.png', '.jpg', '.jpeg', '.webp') } | ForEach-Object {
+                Copy-Item -LiteralPath $_.FullName -Destination (Join-Path $samplesDir $_.Name) -Force
+            }
+        } catch { }
+    }
     $receipt = Read-JsonFile -Path $receiptFile
     $status = $(if ($code -eq 124) { 'timeout' } elseif ($code -eq 0) { 'ok' } else { 'fail' })
     $summary = 'krea2 ' + $action + ' -> ' + $status
