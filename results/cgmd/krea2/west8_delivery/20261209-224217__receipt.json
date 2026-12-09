@@ -1,0 +1,36 @@
+{
+  "schema": "cgmd.krea2.experiments.v1",
+  "ok": true,
+  "experiments": [
+    {
+      "name": "west8_ref05",
+      "width": 1792,
+      "height": 1008,
+      "denoise": 0.45,
+      "seed": 77094284,
+      "steps": 10,
+      "cfg": 1.0,
+      "sampler": "res_multistep",
+      "scheduler": "simple",
+      "prompt": "masterpiece, best quality, very aesthetic, Highly detailed anime illustration of a young woman with long flowing blonde hair in a golden wheat field at sunset, white dress, windblown hair and clothing, warm cinematic backlight, shallow depth of field, delicate wheat heads, peaceful expression, preserve the reference composition, no text, no logo, no signature, no watermark.",
+      "loras": [],
+      "shift": 3.1,
+      "ok": true,
+      "started_at": "2026-12-09T14:42:40Z",
+      "prompt_id": "0fcab355-8224-4d24-95a4-9ba0c72d02ca",
+      "sample": "C:\\cgmd\\0fuye\\media\\krea2\\20261209-224217\\krea2_west8_ref05_seed77094284_1792x1008_denoise0_45_steps10_res_multistep.png",
+      "bytes": 2671726,
+      "sha256": "adfc851632859b8b26dba2be53ba0b13ea336035acef802d9e4086b513be3e41",
+      "seconds": 212.77
+    }
+  ],
+  "source": "C:\\cgmd\\0fuye\\media\\refs\\douyin\\20261209-103206\\原片_05_3840x2160.jpg",
+  "source_sha256": "f0347591383459f6fb3e58dcccca6dd092b2abef30949c0c54fd75c0877b34ff",
+  "prompt": "masterpiece, best quality, very aesthetic, Highly detailed anime illustration of a young woman with long flowing blonde hair in a golden wheat field at sunset, white dress, windblown hair and clothing, warm cinematic backlight, shallow depth of field, delicate wheat heads, peaceful expression, preserve the reference composition, no text, no logo, no signature, no watermark.",
+  "model": "krea2_turbo_fp8_scaled.safetensors",
+  "text_encoder": "qwen3vl_4b_fp8_scaled.safetensors",
+  "vae": "qwen_image_vae.safetensors",
+  "loras": [],
+  "summary": "1/1 Krea2 experiments generated",
+  "seconds": 235.11
+}
