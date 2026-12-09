@@ -1,0 +1,14 @@
+{
+  "args": {
+    "action": "west8_package",
+    "timeout_s": 600
+  },
+  "created_at": "2026-12-09T16:44:37+00:00",
+  "from": "user",
+  "host": "e2b.local",
+  "id": "20261209T164437-a482",
+  "kind": "krea2",
+  "note": "west8pkg",
+  "schema": "cgmd.mailbox.request.v1",
+  "timeout_s": 900
+}
