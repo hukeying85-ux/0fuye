@@ -195,10 +195,12 @@ def test_each_experiment_gets_its_own_lora_dicts(tmp_path):
     spec['experiments'][0]['loras'] = [{'name': 'b.safetensors',
                                         'strength_model': 0.5, 'strength_clip': 0.5}]
     _, _, experiments = m.validate_spec(spec, source_root=tmp_path)
-    first, second = experiments
+    first, second = experiments[0], experiments[1]
     assert first['loras'][0]['name'] == 'b.safetensors'
     assert second['loras'][0]['name'] == 'a.safetensors'
+    assert experiments[2]['loras'][0]['name'] == 'a.safetensors'
     second['loras'][0]['name'] = 'c.safetensors'
+    assert experiments[2]['loras'][0]['name'] == 'a.safetensors'
     assert first['loras'][0]['name'] == 'b.safetensors'
 
 
