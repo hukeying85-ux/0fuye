@@ -1,0 +1,12 @@
+{
+  "schema": "cgmd.krea2.experiments.v1",
+  "ok": false,
+  "experiments": [],
+  "source": "C:\\cgmd\\0fuye\\media\\refs\\douyin\\20261209-103206\\原片_04_3840x2160.jpg",
+  "source_sha256": "66d7c8d46a2896f5c6508de9b8bb518c3d7b10f91a0bb040525352feb3561d6b",
+  "prompt": "masterpiece, best quality, very aesthetic, Highly detailed dark baroque anime portrait of an elegant young woman with long dark blue-black hair, holding an iridescent peacock feather fan, ornate gold jewelry, emerald and teal eye makeup, black lace, layered ribbons, deep shadows, jewel tones, intricate feather barbs, crisp eyes, luminous skin, cinematic side and rim lighting, preserve the reference composition and facial structure, no text, no logo, no signature, no watermark.",
+  "model": "krea2_turbo_fp8_scaled.safetensors",
+  "text_encoder": "qwen3vl_4b_fp8_scaled.safetensors",
+  "vae": "qwen_image_vae.safetensors",
+  "loras": []
+}
