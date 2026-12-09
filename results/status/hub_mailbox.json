@@ -1,6 +1,6 @@
 {
     "schema":  "cgmd.mailbox.worker.v1",
-    "generated_at":  "2026-12-09T21:42:24+08:00",
+    "generated_at":  "2026-12-09T21:49:03+08:00",
     "host":  "DESKTOP-IEUDGS5",
     "ref":  "hub/mailbox",
     "state":  "ran",
@@ -177,9 +177,6 @@
                      "20261208T065542-765c":  1
                  },
     "log_tail":  [
-                     "    + CategoryInfo          : NotSpecified: (fatal: unable t...nnection failed:String) [], RemoteException",
-                     "    + FullyQualifiedErrorId : NativeCommandError",
-                     "2026-12-09 18:27:34 [WARN] mailbox rebase failed: git.exe : fatal: unable to access \u0027https://github.com/hukeying85-ux/0fuye.git/\u0027: schannel: failed to receive handshake,",
                      " SSL/TLS connection failed",
                      "所在位置 C:\\cgmd\\0fuye\\skills\\cgmd-hub\\runner\\Invoke-CgmdMailbox.ps1:145 字符: 19",
                      "+         $output = \u0026 git -C $Directory @GitArgs 2\u003e\u00261 | Out-String",
@@ -236,7 +233,10 @@
                      "2026-12-09 21:36:40 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/000-krea2-tuning-jobs] job 20261209T132656-0e5c (krea2) -\u003e unsupported: krea2: action must be survey, weights, sample, experiments, package or west8_package",
                      "2026-12-09 21:39:14 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-09 21:40:23 [INFO] job kind=krea2",
-                     "2026-12-09 21:40:23 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/000-krea2-tuning-jobs] job 20261209T132657-01f3 (krea2) -\u003e unsupported: krea2: package_dir has no results receipt.json"
+                     "2026-12-09 21:40:23 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/000-krea2-tuning-jobs] job 20261209T132657-01f3 (krea2) -\u003e unsupported: krea2: package_dir has no results receipt.json",
+                     "2026-12-09 21:43:14 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-09 21:44:54 [INFO] job kind=krea2",
+                     "2026-12-09 21:46:55 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/71b0ac68-0fuye-jobs] job 20261209T123920-a1fb (krea2) -\u003e timeout: krea2 experiments -\u003e timeout"
                  ],
     "call_tail":  [
 
@@ -358,7 +358,8 @@
                       "ran":  0,
                       "note":  "arena/7ed6241a-0fuye: branch not published yet",
                       "refs":  [
-                                   "arena/7ed6241a-0fuye"
+                                   "arena/7ed6241a-0fuye",
+                                   "arena/e6ffa903-fde-the-guidance-book-of-forwa"
                                ]
                   },
                   {
@@ -398,13 +399,20 @@
               ],
     "processed":  [
                       {
-                          "id":  "20261209T132657-01f3",
+                          "id":  "20261209T123920-a1fb",
                           "kind":  "krea2",
-                          "status":  "unsupported",
-                          "summary":  "krea2: package_dir has no results receipt.json"
+                          "status":  "timeout",
+                          "summary":  "krea2 experiments -\u003e timeout"
                       }
                   ],
     "recent":  [
+                   {
+                       "id":  "20261209T123920-a1fb",
+                       "kind":  "krea2",
+                       "status":  "timeout",
+                       "summary":  "krea2 experiments -\u003e timeout",
+                       "finished_at":  "2026-12-09T21:46:55+08:00"
+                   },
                    {
                        "id":  "20261209T132657-01f3",
                        "kind":  "krea2",
@@ -537,13 +545,6 @@
                        "status":  "ok",
                        "summary":  "krea2 experiments -\u003e ok: 3/3 Krea2 experiments generated",
                        "finished_at":  "2026-12-09T17:52:26+08:00"
-                   },
-                   {
-                       "id":  "20261209T093457-acac",
-                       "kind":  "deskfix",
-                       "status":  "fail",
-                       "summary":  "panel DOWN | boot task trigger 1 | launched False | self-heal broken | branch arena/71b0ac68-0fuye",
-                       "finished_at":  "2026-12-09T17:42:08+08:00"
                    }
                ]
 }
