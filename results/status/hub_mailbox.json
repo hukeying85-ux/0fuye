@@ -1,6 +1,6 @@
 {
     "schema":  "cgmd.mailbox.worker.v1",
-    "generated_at":  "2026-12-09T15:01:41+08:00",
+    "generated_at":  "2026-12-09T15:06:26+08:00",
     "host":  "DESKTOP-IEUDGS5",
     "ref":  "hub/mailbox",
     "state":  "ran",
@@ -177,9 +177,6 @@
                      "20261208T065542-765c":  1
                  },
     "log_tail":  [
-                     "2026-12-09 13:25:24 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-09 13:29:15 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-09 13:33:15 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-09 13:33:38 [WARN] peer hukeying85-ux/JevHarness unreachable: arena/dbb45ab5-jevharness: git.exe : fatal: unable to access \u0027https://github.com/hukeying85-ux/JevHarness.git/\u0027: schannel: SNI or certificate chec",
                      "k failed: SEC_E_WRONG_PRINCIPAL (0x8009",
                      "2026-12-09 13:37:13 [INFO] mailbox: 0 queued, running at most 1",
@@ -236,7 +233,10 @@
                      "2026-12-09 14:55:11 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/5f5a3716-0fuye] job 20261209T065401-6013 (krea2) -\u003e fail: krea2 sample -\u003e fail",
                      "2026-12-09 14:58:16 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-09 14:59:10 [INFO] job kind=douyin",
-                     "2026-12-09 14:59:15 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/5f5a3716-0fuye] job 20261209T065735-f595 (douyin) -\u003e fail: douyin -\u003e fail: 0 个视频候选（未证实无水印/原始上传） -\u003e C:\\cgmd\\0fuye\\results\\cgmd\\douyin\\20261209-145910"
+                     "2026-12-09 14:59:15 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/5f5a3716-0fuye] job 20261209T065735-f595 (douyin) -\u003e fail: douyin -\u003e fail: 0 个视频候选（未证实无水印/原始上传） -\u003e C:\\cgmd\\0fuye\\results\\cgmd\\douyin\\20261209-145910",
+                     "2026-12-09 15:02:14 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-09 15:03:29 [INFO] job kind=smoke",
+                     "2026-12-09 15:04:02 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7de2a812-0fuye-jobs] job 20261209T065807-1414 (smoke) -\u003e ok: gmx 2025.1: 100 ps integrated on gpu"
                  ],
     "call_tail":  [
 
@@ -395,13 +395,20 @@
               ],
     "processed":  [
                       {
-                          "id":  "20261209T065735-f595",
-                          "kind":  "douyin",
-                          "status":  "fail",
-                          "summary":  "douyin -\u003e fail: 0 个视频候选（未证实无水印/原始上传） -\u003e C:\\cgmd\\0fuye\\results\\cgmd\\douyin\\20261209-145910"
+                          "id":  "20261209T065807-1414",
+                          "kind":  "smoke",
+                          "status":  "ok",
+                          "summary":  "gmx 2025.1: 100 ps integrated on gpu"
                       }
                   ],
     "recent":  [
+                   {
+                       "id":  "20261209T065807-1414",
+                       "kind":  "smoke",
+                       "status":  "ok",
+                       "summary":  "gmx 2025.1: 100 ps integrated on gpu",
+                       "finished_at":  "2026-12-09T15:04:02+08:00"
+                   },
                    {
                        "id":  "20261209T065735-f595",
                        "kind":  "douyin",
@@ -534,13 +541,6 @@
                        "status":  "ok",
                        "summary":  "krea2 survey -\u003e ok",
                        "finished_at":  "2026-12-09T11:31:41+08:00"
-                   },
-                   {
-                       "id":  "20261209T032338-2c26",
-                       "kind":  "douyin",
-                       "status":  "ok",
-                       "summary":  "douyin -\u003e ok: 1 个视频候选（可能带水印，未证实原始上传） -\u003e C:\\cgmd\\0fuye\\results\\cgmd\\douyin\\20261209-112715",
-                       "finished_at":  "2026-12-09T11:27:26+08:00"
                    }
                ]
 }
