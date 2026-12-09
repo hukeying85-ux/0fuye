@@ -90,6 +90,40 @@
       "bytes": 2454427,
       "sha256": "bba5f019bd8ff09eb56c12b59b4ff7e45b9d0671f2bdc0b57d130e64ae531698",
       "seconds": 68.18
+    },
+    {
+      "name": "chain2_d20",
+      "width": 1792,
+      "height": 1008,
+      "denoise": 0.2,
+      "seed": 77094284,
+      "steps": 8,
+      "cfg": 1.0,
+      "sampler": "euler",
+      "scheduler": "simple",
+      "prompt": "masterpiece, best quality, very aesthetic, Highly detailed anime illustration of Hu Tao from Genshin Impact in a snowy Japanese street at night, standing beside a brightly lit vending machine with simple colorful abstract drink packaging and no readable text, holding a warm drink, wearing a winter coat and a dark hat with red plum blossoms, long dark brown hair flowing in the wind, cinematic warm light, crisp facial features, intricate fabric and hair details, clean composition, no logos, no signature, no watermark. Kani2reR",
+      "loras": [
+        {
+          "name": "Krea_2_in_real_krea2_3320272_epoch_20.safetensors",
+          "strength_model": 0.9,
+          "strength_clip": 0.9,
+          "requested_name": "anime_in_real"
+        },
+        {
+          "name": "krea2-masterpieces-v51.safetensors",
+          "strength_model": 1.5,
+          "strength_clip": 1.5,
+          "requested_name": "masterpiece"
+        }
+      ],
+      "shift": 1.15,
+      "ok": true,
+      "started_at": "2026-12-09T13:59:26Z",
+      "prompt_id": "ce4b634b-ca7b-49ec-96d5-bbc7b301b0cc",
+      "sample": "C:\\cgmd\\0fuye\\media\\krea2\\20261209-215431\\krea2_chain2_d20_seed77094284_1792x1008_denoise0_2_steps8_euler_lora2-b29e0d.png",
+      "bytes": 2447441,
+      "sha256": "2f7a44618112aa6821d771cf6e498f79efc518782dc515c0e32bb1d16499a96d",
+      "seconds": 52.18
     }
   ],
   "source": "C:\\cgmd\\0fuye\\media\\refs\\douyin\\20261208-164315\\原片_03_2541x1440.jpg",
@@ -102,5 +136,5 @@
     "Krea_2_in_real_krea2_3320272_epoch_20.safetensors",
     "krea2-masterpieces-v51.safetensors"
   ],
-  "summary": "3/6 Krea2 experiments generated"
+  "summary": "4/6 Krea2 experiments generated"
 }
