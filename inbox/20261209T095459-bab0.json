@@ -1,1 +1,0 @@
-{"schema":"cgmd.mailbox.request.v1","id":"20261209T095459-bab0","kind":"krea2","args":{"action":"package","package_dir":"20261209-174636"},"note":"package fine-tune batch for local review","from":"user","host":"e2b.local","created_at":"2026-12-09T09:54:59+00:00","timeout_s":900}
