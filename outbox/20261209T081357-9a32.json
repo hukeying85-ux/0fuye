@@ -1,0 +1,18 @@
+{
+    "schema":  "cgmd.mailbox.result.v1",
+    "id":  "20261209T081357-9a32",
+    "kind":  "krea2",
+    "status":  "unsupported",
+    "summary":  "krea2: action must be survey, weights, sample, experiments or loras",
+    "detail":  null,
+    "logs_tail":  [
+
+                  ],
+    "note":  "package second Krea sampler sweep outputs",
+    "requested_by":  "user",
+    "peer":  "hukeying85-ux/0fuye#arena/7ed6241a-0fuye",
+    "worker":  "DESKTOP-IEUDGS5",
+    "started_at":  "2026-12-09T16:18:21+08:00",
+    "finished_at":  "2026-12-09T16:18:21+08:00",
+    "seconds":  0.03
+}
