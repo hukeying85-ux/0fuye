@@ -1,0 +1,24 @@
+{
+  "args": {
+    "action": "animate",
+    "embed_max_bytes": 3500000,
+    "format": "mp4",
+    "fps": 6,
+    "frames": 24,
+    "image": "I:\\\u6211\u7684\u4e91\u7aef\u786c\u76d8\\\u672c\u5206\u652f-\u4e00\u4e8c\u5e03\u5e03\u56fe\u7247\u603b\u76ee\u5f55-\u6309\u8f6e\u6b21\\\u7b2c14\u8f6e-\u4e00\u4e8c\u5e03\u5e03\u7684\u5fae\u5c0f\u5192\u9669-131\u81f3140\\132_\u6ce1\u9762\u9732\u8425.png",
+    "prompt": "Exact same 2D camping scene and bear/panda. Preserve faces, proportions, colors, tent, noodles, lights, framing and Chinese text. Locked camera. Subtle breathing, one blink, tiny nod, rising steam, softly twinkling lights. Minimal smooth motion, crisp outlines, no morphing or new objects.",
+    "seed": 132,
+    "size": 512,
+    "steps": 20,
+    "strength": 0.25,
+    "timeout_s": 1200
+  },
+  "created_at": "2026-12-10T01:47:37+00:00",
+  "from": "user",
+  "host": "e2b.local",
+  "id": "20261210T014737-i2v132-aceebf832793",
+  "kind": "video",
+  "note": "",
+  "schema": "cgmd.mailbox.request.v1",
+  "timeout_s": 1200
+}
