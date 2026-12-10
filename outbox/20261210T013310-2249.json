@@ -1,0 +1,98 @@
+{
+    "schema":  "cgmd.mailbox.result.v1",
+    "id":  "20261210T013310-2249",
+    "kind":  "krea2",
+    "status":  "ok",
+    "summary":  "krea2 experiments -\u003e ok: 2/2 Krea2 experiments generated",
+    "detail":  {
+                   "receipt":  {
+                                   "schema":  "cgmd.krea2.experiments.v1",
+                                   "ok":  true,
+                                   "experiments":  [
+                                                       {
+                                                           "name":  "ref121_rainy_window",
+                                                           "width":  768,
+                                                           "height":  1376,
+                                                           "denoise":  0.58,
+                                                           "seed":  77094384,
+                                                           "steps":  10,
+                                                           "cfg":  1.0,
+                                                           "sampler":  "res_multistep",
+                                                           "scheduler":  "simple",
+                                                           "prompt":  "masterpiece, best quality, very aesthetic, cute children\u0027s picture-book illustration, single vertical comic panel, the exact same two characters as the reference image: a small white panda-like bear with round black ears, a black neck scarf, tiny black eyes and pink cheeks, and a small light-brown bear with round ears and yellow cheeks; keep their faces, body proportions, colors and outfits identical to the reference; thick clean outlines, soft pastel colors, gentle shading, warm storybook lighting, charming miniature magical everyday scene; a cozy apartment hallway on a rainy day, the white bear holds a transparent umbrella over a tiny potted flower while the brown bear carries yellow rain boots, puddles reflect the window light; both characters fully visible, balanced composition, clean background, no text, no letters, no speech bubbles, no logo, no watermark.",
+                                                           "loras":  [
+
+                                                                     ],
+                                                           "source_crop":  [
+                                                                               80,
+                                                                               280,
+                                                                               608,
+                                                                               1088
+                                                                           ],
+                                                           "shift":  3.1,
+                                                           "ok":  true,
+                                                           "started_at":  "2026-12-10T01:36:38Z",
+                                                           "prompt_id":  "7e1e1061-9dc4-4efe-a009-1bd99e95a4c2",
+                                                           "sample":  "C:\\cgmd\\0fuye\\media\\krea2\\20261210-093615\\krea2_ref121_rainy_window_seed77094384_768x1376_denoise0_58_steps10_res_multistep.png",
+                                                           "bytes":  1199532,
+                                                           "sha256":  "232c76b8e5b1a6f208a4f1ee629f6b16fb3476876c6fd13397403a5a83e229c3",
+                                                           "seconds":  192.55
+                                                       },
+                                                       {
+                                                           "name":  "ref121_star_jar",
+                                                           "width":  768,
+                                                           "height":  1376,
+                                                           "denoise":  0.58,
+                                                           "seed":  77094385,
+                                                           "steps":  10,
+                                                           "cfg":  1.0,
+                                                           "sampler":  "res_multistep",
+                                                           "scheduler":  "simple",
+                                                           "prompt":  "masterpiece, best quality, very aesthetic, cute children\u0027s picture-book illustration, single vertical comic panel, the exact same two characters as the reference image: a small white panda-like bear with round black ears, a black neck scarf, tiny black eyes and pink cheeks, and a small light-brown bear with round ears and yellow cheeks; keep their faces, body proportions, colors and outfits identical to the reference; thick clean outlines, soft pastel colors, gentle shading, warm storybook lighting, charming miniature magical everyday scene; a peaceful bedroom at night, the white bear places a dark worry cloud into a glowing star jar while the brown bear tucks in a soft blanket, moonlight and floating stars; both characters fully visible, balanced composition, clean background, no text, no letters, no speech bubbles, no logo, no watermark.",
+                                                           "loras":  [
+
+                                                                     ],
+                                                           "source_crop":  [
+                                                                               80,
+                                                                               280,
+                                                                               608,
+                                                                               1088
+                                                                           ],
+                                                           "shift":  3.1,
+                                                           "ok":  true,
+                                                           "started_at":  "2026-12-10T01:39:51Z",
+                                                           "prompt_id":  "9af9767f-ee4b-4100-bf3c-193319b9c3d7",
+                                                           "sample":  "C:\\cgmd\\0fuye\\media\\krea2\\20261210-093615\\krea2_ref121_star_jar_seed77094385_768x1376_denoise0_58_steps10_res_multistep.png",
+                                                           "bytes":  1154256,
+                                                           "sha256":  "ed1d03f12244f9aa94fc82de44ca69cc97c283cbad9c7f7178f458375d4a4e6e",
+                                                           "seconds":  36.19
+                                                       }
+                                                   ],
+                                   "source":  "C:\\cgmd\\0fuye\\media\\refs\\yierbubu\\round13\\ref121.png",
+                                   "source_sha256":  "b16c16ada9e3b1effb13c2bc63ad894d3001c6ea99d3f00ed45153a0815fb913",
+                                   "prompt":  "masterpiece, best quality, very aesthetic, cute children\u0027s picture-book illustration, single vertical comic panel, the exact same two characters as the reference image: a small white panda-like bear with round black ears, a black neck scarf, tiny black eyes and pink cheeks, and a small light-brown bear with round ears and yellow cheeks; keep their faces, body proportions, colors and outfits identical to the reference; thick clean outlines, soft pastel colors, gentle shading, warm storybook lighting, charming miniature magical everyday scene; ",
+                                   "model":  "krea2_turbo_fp8_scaled.safetensors",
+                                   "text_encoder":  "qwen3vl_4b_fp8_scaled.safetensors",
+                                   "vae":  "qwen_image_vae.safetensors",
+                                   "loras":  [
+
+                                             ],
+                                   "summary":  "2/2 Krea2 experiments generated",
+                                   "seconds":  251.06
+                               },
+                   "exit_code":  0,
+                   "seconds":  251.3103644,
+                   "outdir":  "C:\\cgmd\\0fuye\\results\\cgmd\\krea2\\20261210-093615",
+                   "media_dir":  "C:\\cgmd\\0fuye\\media\\krea2\\20261210-093615"
+               },
+    "logs_tail":  [
+                      "CGMD_EXIT_CODE=0 "
+                  ],
+    "note":  "Yier Bubu ref121 cropped pilot pair",
+    "requested_by":  "user",
+    "peer":  "hukeying85-ux/0fuye#arena/7ed6241a-0fuye",
+    "worker":  "DESKTOP-IEUDGS5",
+    "started_at":  "2026-12-10T09:36:15+08:00",
+    "finished_at":  "2026-12-10T09:40:27+08:00",
+    "seconds":  251.68
+}
