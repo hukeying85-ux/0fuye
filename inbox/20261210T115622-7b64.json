@@ -1,0 +1,35 @@
+{
+  "args": {
+    "action": "experiments",
+    "spec": {
+      "experiments": [
+        {
+          "cfg": 1.0,
+          "delivery_height": 2064,
+          "delivery_width": 1248,
+          "denoise": 0.28,
+          "height": 1376,
+          "name": "remake122_d28",
+          "prompt": "Faithful redraw of this exact children's picture-book panel: keep everything identical to the source image - the same two cute bear characters (a white bear with tiny round black ears, a black neck scarf, black dot eyes and pink oval cheeks; a light-brown bear with round ears and yellow cheeks), the same poses, expressions and outfits, the same scene, background objects, composition and warm pastel palette; keep the white rounded speech bubbles with bold Chinese text unchanged; cleaner thick warm-brown outlines, smooth flat fills, crisp details, sharper, no blur, no noise, do not redesign, do not move anything, no watermark. Scene: blue cotton-candy stall with cloud-shaped cotton candy and puffy clouds in a bright sky.",
+          "sampler": "res_multistep",
+          "scheduler": "simple",
+          "seed": 77095102,
+          "shift": 3.1,
+          "steps": 10,
+          "width": 832
+        }
+      ],
+      "prompt": "Faithful redraw of this exact children's picture-book panel: keep everything identical to the source image - the same two cute bear characters (a white bear with tiny round black ears, a black neck scarf, black dot eyes and pink oval cheeks; a light-brown bear with round ears and yellow cheeks), the same poses, expressions and outfits, the same scene, background objects, composition and warm pastel palette; keep the white rounded speech bubbles with bold Chinese text unchanged; cleaner thick warm-brown outlines, smooth flat fills, crisp details, sharper, no blur, no noise, do not redesign, do not move anything, no watermark.",
+      "source_dir": "C:/cgmd/0fuye/media/refs/yierbubu/round13",
+      "source_index": 2
+    }
+  },
+  "created_at": "2026-12-10T11:56:22+00:00",
+  "from": "user",
+  "host": "e2b.local",
+  "id": "20261210T115622-7b64",
+  "kind": "krea2",
+  "note": "bubu r13 refine d0.28 02/10 RETRY (parse glitch)",
+  "schema": "cgmd.mailbox.request.v1",
+  "timeout_s": 1200
+}
