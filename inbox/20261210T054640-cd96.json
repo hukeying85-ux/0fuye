@@ -1,0 +1,98 @@
+{
+  "args": {
+    "action": "experiments",
+    "spec": {
+      "experiments": [
+        {
+          "cfg": 1.0,
+          "denoise": 0.58,
+          "height": 1376,
+          "name": "ref121_clothesline_stars",
+          "prompt": "masterpiece, best quality, very aesthetic, cute children's picture-book illustration, single vertical comic panel, the exact same two characters as the reference image: a small white panda-like bear with round black ears, a black neck scarf, tiny black eyes and pink cheeks, and a small light-brown bear with round ears and yellow cheeks; keep their faces, body proportions, colors and outfits identical to the reference; thick clean outlines, soft pastel colors, gentle shading, warm storybook lighting, charming miniature magical everyday scene; night balcony with a small clothesline, the white bear hangs glowing star lanterns as clothespins while the brown bear shakes out a cloud-soft blanket, fireflies and starlight around; both characters fully visible, balanced composition, clean background, no text, no letters, no speech bubbles, no logo, no watermark.",
+          "sampler": "res_multistep",
+          "scheduler": "simple",
+          "seed": 77094000,
+          "shift": 3.1,
+          "steps": 10,
+          "width": 768
+        },
+        {
+          "cfg": 1.0,
+          "denoise": 0.58,
+          "height": 1376,
+          "name": "ref121_bubble_picnic",
+          "prompt": "masterpiece, best quality, very aesthetic, cute children's picture-book illustration, single vertical comic panel, the exact same two characters as the reference image: a small white panda-like bear with round black ears, a black neck scarf, tiny black eyes and pink cheeks, and a small light-brown bear with round ears and yellow cheeks; keep their faces, body proportions, colors and outfits identical to the reference; thick clean outlines, soft pastel colors, gentle shading, warm storybook lighting, charming miniature magical everyday scene; sunny meadow laundry picnic, freshly washed rainbow clothes dry between dandelions, the white bear blows soap bubbles while the brown bear folds a striped towel; both characters fully visible, balanced composition, clean background, no text, no letters, no speech bubbles, no logo, no watermark.",
+          "sampler": "res_multistep",
+          "scheduler": "simple",
+          "seed": 77094001,
+          "shift": 3.1,
+          "steps": 10,
+          "width": 768
+        },
+        {
+          "cfg": 1.0,
+          "denoise": 0.58,
+          "height": 1376,
+          "name": "ref122_cloud_shepherd",
+          "prompt": "masterpiece, best quality, very aesthetic, cute children's picture-book illustration, single vertical comic panel, the exact same two characters as the reference image: a small white panda-like bear with round black ears, a black neck scarf, tiny black eyes and pink cheeks, and a small light-brown bear with round ears and yellow cheeks; keep their faces, body proportions, colors and outfits identical to the reference; thick clean outlines, soft pastel colors, gentle shading, warm storybook lighting, charming miniature magical everyday scene; green hillside at dusk, the white bear herds tiny fluffy cloud-sheep with a cotton-candy wand while the brown bear cuddles one cloud-sheep, pastel sunset sky; both characters fully visible, balanced composition, clean background, no text, no letters, no speech bubbles, no logo, no watermark.",
+          "sampler": "res_multistep",
+          "scheduler": "simple",
+          "seed": 77094010,
+          "shift": 3.1,
+          "steps": 10,
+          "width": 768
+        },
+        {
+          "cfg": 1.0,
+          "denoise": 0.58,
+          "height": 1376,
+          "name": "ref122_cloud_castle",
+          "prompt": "masterpiece, best quality, very aesthetic, cute children's picture-book illustration, single vertical comic panel, the exact same two characters as the reference image: a small white panda-like bear with round black ears, a black neck scarf, tiny black eyes and pink cheeks, and a small light-brown bear with round ears and yellow cheeks; keep their faces, body proportions, colors and outfits identical to the reference; thick clean outlines, soft pastel colors, gentle shading, warm storybook lighting, charming miniature magical everyday scene; a castle built of cotton-candy bricks on a big cloud, the two bears stack candy bricks together with a sugar ladder hanging down, dreamy blue sky; both characters fully visible, balanced composition, clean background, no text, no letters, no speech bubbles, no logo, no watermark.",
+          "sampler": "res_multistep",
+          "scheduler": "simple",
+          "seed": 77094011,
+          "shift": 3.1,
+          "steps": 10,
+          "width": 768
+        },
+        {
+          "cfg": 1.0,
+          "denoise": 0.58,
+          "height": 1376,
+          "name": "ref123_rainy_train",
+          "prompt": "masterpiece, best quality, very aesthetic, cute children's picture-book illustration, single vertical comic panel, the exact same two characters as the reference image: a small white panda-like bear with round black ears, a black neck scarf, tiny black eyes and pink cheeks, and a small light-brown bear with round ears and yellow cheeks; keep their faces, body proportions, colors and outfits identical to the reference; thick clean outlines, soft pastel colors, gentle shading, warm storybook lighting, charming miniature magical everyday scene; a rainy train platform, the two bears load a little rain-cloud parcel onto a paper-box train and wave goodbye under a clear umbrella, puddles reflect lantern light; both characters fully visible, balanced composition, clean background, no text, no letters, no speech bubbles, no logo, no watermark.",
+          "sampler": "res_multistep",
+          "scheduler": "simple",
+          "seed": 77094020,
+          "shift": 3.1,
+          "steps": 10,
+          "width": 768
+        },
+        {
+          "cfg": 1.0,
+          "denoise": 0.58,
+          "height": 1376,
+          "name": "ref123_puddle_postman",
+          "prompt": "masterpiece, best quality, very aesthetic, cute children's picture-book illustration, single vertical comic panel, the exact same two characters as the reference image: a small white panda-like bear with round black ears, a black neck scarf, tiny black eyes and pink cheeks, and a small light-brown bear with round ears and yellow cheeks; keep their faces, body proportions, colors and outfits identical to the reference; thick clean outlines, soft pastel colors, gentle shading, warm storybook lighting, charming miniature magical everyday scene; an alley after rain, the white bear carries a satchel and delivers a letter while the brown bear splashes in puddles, a faint rainbow in the wet street; both characters fully visible, balanced composition, clean background, no text, no letters, no speech bubbles, no logo, no watermark.",
+          "sampler": "res_multistep",
+          "scheduler": "simple",
+          "seed": 77094021,
+          "shift": 3.1,
+          "steps": 10,
+          "width": 768
+        }
+      ],
+      "prompt": "masterpiece, best quality, very aesthetic, cute picture-book bears",
+      "source_dir": "C:/cgmd/0fuye/media/refs/yierbubu/round13",
+      "source_index": 1
+    }
+  },
+  "created_at": "2026-12-10T05:46:40+00:00",
+  "from": "user",
+  "host": "e2b.local",
+  "id": "20261210T054640-cd96",
+  "kind": "krea2",
+  "note": "bubu r13 batch1 REDO (receipt lost in wedge; same seeds)",
+  "schema": "cgmd.mailbox.request.v1",
+  "timeout_s": 3600
+}
