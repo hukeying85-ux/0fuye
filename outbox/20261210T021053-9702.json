@@ -1,0 +1,178 @@
+{
+    "schema":  "cgmd.mailbox.result.v1",
+    "id":  "20261210T021053-9702",
+    "kind":  "krea2",
+    "status":  "ok",
+    "summary":  "krea2 experiments -\u003e ok: 6/6 Krea2 experiments generated",
+    "detail":  {
+                   "receipt":  {
+                                   "schema":  "cgmd.krea2.experiments.v1",
+                                   "ok":  true,
+                                   "experiments":  [
+                                                       {
+                                                           "name":  "ref127_star_charging",
+                                                           "width":  768,
+                                                           "height":  1376,
+                                                           "denoise":  0.58,
+                                                           "seed":  77094060,
+                                                           "steps":  10,
+                                                           "cfg":  1.0,
+                                                           "sampler":  "res_multistep",
+                                                           "scheduler":  "simple",
+                                                           "prompt":  "masterpiece, best quality, very aesthetic, cute children\u0027s picture-book illustration, single vertical comic panel, the exact same two characters as the reference image: a small white panda-like bear with round black ears, a black neck scarf, tiny black eyes and pink cheeks, and a small light-brown bear with round ears and yellow cheeks; keep their faces, body proportions, colors and outfits identical to the reference; thick clean outlines, soft pastel colors, gentle shading, warm storybook lighting, charming miniature magical everyday scene; a rooftop at night, the two bears plug a string of little stars into a heart-shaped charger while the sleepy moon watches, glowing cables; both characters fully visible, balanced composition, clean background, no text, no letters, no speech bubbles, no logo, no watermark.",
+                                                           "loras":  [
+
+                                                                     ],
+                                                           "shift":  3.1,
+                                                           "ok":  true,
+                                                           "started_at":  "2026-12-10T04:55:11Z",
+                                                           "prompt_id":  "e493a2df-6687-4257-9317-1675ab9bc630",
+                                                           "sample":  "C:\\cgmd\\0fuye\\media\\krea2\\20261210-125448\\krea2_ref127_star_charging_seed77094060_768x1376_denoise0_58_steps10_res_multistep.png",
+                                                           "bytes":  1161116,
+                                                           "sha256":  "faae10a0f1a0480719e6c6318c59eacaf060ba557cc168b306469487f97557b0",
+                                                           "seconds":  192.46
+                                                       },
+                                                       {
+                                                           "name":  "ref127_dawn_delivery",
+                                                           "width":  768,
+                                                           "height":  1376,
+                                                           "denoise":  0.58,
+                                                           "seed":  77094061,
+                                                           "steps":  10,
+                                                           "cfg":  1.0,
+                                                           "sampler":  "res_multistep",
+                                                           "scheduler":  "simple",
+                                                           "prompt":  "masterpiece, best quality, very aesthetic, cute children\u0027s picture-book illustration, single vertical comic panel, the exact same two characters as the reference image: a small white panda-like bear with round black ears, a black neck scarf, tiny black eyes and pink cheeks, and a small light-brown bear with round ears and yellow cheeks; keep their faces, body proportions, colors and outfits identical to the reference; thick clean outlines, soft pastel colors, gentle shading, warm storybook lighting, charming miniature magical everyday scene; a windowsill at first light, the white bear lifts the fully charged moon back into the sky while the brown bear hands up a tiny wrench, pink dawn clouds; both characters fully visible, balanced composition, clean background, no text, no letters, no speech bubbles, no logo, no watermark.",
+                                                           "loras":  [
+
+                                                                     ],
+                                                           "shift":  3.1,
+                                                           "ok":  true,
+                                                           "started_at":  "2026-12-10T04:58:23Z",
+                                                           "prompt_id":  "c44bc208-8137-4d94-be43-93c932ce58aa",
+                                                           "sample":  "C:\\cgmd\\0fuye\\media\\krea2\\20261210-125448\\krea2_ref127_dawn_delivery_seed77094061_768x1376_denoise0_58_steps10_res_multistep.png",
+                                                           "bytes":  1080342,
+                                                           "sha256":  "302ed0df85a0189380e07c7b426fbfbdc030a834dfd669ff150db3e808532678",
+                                                           "seconds":  36.1
+                                                       },
+                                                       {
+                                                           "name":  "ref128_rainbow_tailor",
+                                                           "width":  768,
+                                                           "height":  1376,
+                                                           "denoise":  0.58,
+                                                           "seed":  77094070,
+                                                           "steps":  10,
+                                                           "cfg":  1.0,
+                                                           "sampler":  "res_multistep",
+                                                           "scheduler":  "simple",
+                                                           "prompt":  "masterpiece, best quality, very aesthetic, cute children\u0027s picture-book illustration, single vertical comic panel, the exact same two characters as the reference image: a small white panda-like bear with round black ears, a black neck scarf, tiny black eyes and pink cheeks, and a small light-brown bear with round ears and yellow cheeks; keep their faces, body proportions, colors and outfits identical to the reference; thick clean outlines, soft pastel colors, gentle shading, warm storybook lighting, charming miniature magical everyday scene; a tailor workshop full of hanging rainbow fabrics, the white bear pedals a sewing machine while the brown bear irons a rainbow scarf, spools and buttons; both characters fully visible, balanced composition, clean background, no text, no letters, no speech bubbles, no logo, no watermark.",
+                                                           "loras":  [
+
+                                                                     ],
+                                                           "shift":  3.1,
+                                                           "ok":  true,
+                                                           "started_at":  "2026-12-10T04:58:59Z",
+                                                           "prompt_id":  "2a269847-e681-4da9-ba6b-6454e1d99f8b",
+                                                           "sample":  "C:\\cgmd\\0fuye\\media\\krea2\\20261210-125448\\krea2_ref128_rainbow_tailor_seed77094070_768x1376_denoise0_58_steps10_res_multistep.png",
+                                                           "bytes":  1174635,
+                                                           "sha256":  "7782bdef355911dbdec0ae3cfa8d6fdb624ab5b36c4f5f1f9dd8307418941e1c",
+                                                           "seconds":  40.13
+                                                       },
+                                                       {
+                                                           "name":  "ref128_kite_mending",
+                                                           "width":  768,
+                                                           "height":  1376,
+                                                           "denoise":  0.58,
+                                                           "seed":  77094071,
+                                                           "steps":  10,
+                                                           "cfg":  1.0,
+                                                           "sampler":  "res_multistep",
+                                                           "scheduler":  "simple",
+                                                           "prompt":  "masterpiece, best quality, very aesthetic, cute children\u0027s picture-book illustration, single vertical comic panel, the exact same two characters as the reference image: a small white panda-like bear with round black ears, a black neck scarf, tiny black eyes and pink cheeks, and a small light-brown bear with round ears and yellow cheeks; keep their faces, body proportions, colors and outfits identical to the reference; thick clean outlines, soft pastel colors, gentle shading, warm storybook lighting, charming miniature magical everyday scene; a breezy meadow, the two bears mend a torn rainbow kite and test its tail together, kite string loops in the wind; both characters fully visible, balanced composition, clean background, no text, no letters, no speech bubbles, no logo, no watermark.",
+                                                           "loras":  [
+
+                                                                     ],
+                                                           "shift":  3.1,
+                                                           "ok":  true,
+                                                           "started_at":  "2026-12-10T04:59:39Z",
+                                                           "prompt_id":  "2ce97da4-a975-449c-a60a-c839d90e62ad",
+                                                           "sample":  "C:\\cgmd\\0fuye\\media\\krea2\\20261210-125448\\krea2_ref128_kite_mending_seed77094071_768x1376_denoise0_58_steps10_res_multistep.png",
+                                                           "bytes":  1143682,
+                                                           "sha256":  "1d80ec4cef10f08441bd1d60306af486095cd487a7ab53394164db196f3cf317",
+                                                           "seconds":  36.17
+                                                       },
+                                                       {
+                                                           "name":  "ref129_deep_sea",
+                                                           "width":  768,
+                                                           "height":  1376,
+                                                           "denoise":  0.58,
+                                                           "seed":  77094080,
+                                                           "steps":  10,
+                                                           "cfg":  1.0,
+                                                           "sampler":  "res_multistep",
+                                                           "scheduler":  "simple",
+                                                           "prompt":  "masterpiece, best quality, very aesthetic, cute children\u0027s picture-book illustration, single vertical comic panel, the exact same two characters as the reference image: a small white panda-like bear with round black ears, a black neck scarf, tiny black eyes and pink cheeks, and a small light-brown bear with round ears and yellow cheeks; keep their faces, body proportions, colors and outfits identical to the reference; thick clean outlines, soft pastel colors, gentle shading, warm storybook lighting, charming miniature magical everyday scene; a coral sea adventure, the bubble submarine glides past coral and little fish, the white bear steers while the brown bear waves at a seahorse, bubbles rising; both characters fully visible, balanced composition, clean background, no text, no letters, no speech bubbles, no logo, no watermark.",
+                                                           "loras":  [
+
+                                                                     ],
+                                                           "shift":  3.1,
+                                                           "ok":  true,
+                                                           "started_at":  "2026-12-10T05:00:15Z",
+                                                           "prompt_id":  "cb3abe43-220b-420d-865d-e883630a6f77",
+                                                           "sample":  "C:\\cgmd\\0fuye\\media\\krea2\\20261210-125448\\krea2_ref129_deep_sea_seed77094080_768x1376_denoise0_58_steps10_res_multistep.png",
+                                                           "bytes":  1158042,
+                                                           "sha256":  "33199c82e9f7fe6e04ef350020086150f08eb06671827812a8c97ddeb802b470",
+                                                           "seconds":  40.15
+                                                       },
+                                                       {
+                                                           "name":  "ref129_beach_castle",
+                                                           "width":  768,
+                                                           "height":  1376,
+                                                           "denoise":  0.58,
+                                                           "seed":  77094081,
+                                                           "steps":  10,
+                                                           "cfg":  1.0,
+                                                           "sampler":  "res_multistep",
+                                                           "scheduler":  "simple",
+                                                           "prompt":  "masterpiece, best quality, very aesthetic, cute children\u0027s picture-book illustration, single vertical comic panel, the exact same two characters as the reference image: a small white panda-like bear with round black ears, a black neck scarf, tiny black eyes and pink cheeks, and a small light-brown bear with round ears and yellow cheeks; keep their faces, body proportions, colors and outfits identical to the reference; thick clean outlines, soft pastel colors, gentle shading, warm storybook lighting, charming miniature magical everyday scene; a sunny beach, the bubble submarine rests like a glass dome on the sand while the two bears build a sandcastle beside it, a small crab watches; both characters fully visible, balanced composition, clean background, no text, no letters, no speech bubbles, no logo, no watermark.",
+                                                           "loras":  [
+
+                                                                     ],
+                                                           "shift":  3.1,
+                                                           "ok":  true,
+                                                           "started_at":  "2026-12-10T05:00:56Z",
+                                                           "prompt_id":  "ca4ea4da-cedb-4ffa-8b8f-553946200242",
+                                                           "sample":  "C:\\cgmd\\0fuye\\media\\krea2\\20261210-125448\\krea2_ref129_beach_castle_seed77094081_768x1376_denoise0_58_steps10_res_multistep.png",
+                                                           "bytes":  1137965,
+                                                           "sha256":  "c1ae47d00b403f9b5624b3f2a507125259a24dd9df58ccd34bd9bd211cfefc4a",
+                                                           "seconds":  36.14
+                                                       }
+                                                   ],
+                                   "source":  "C:\\cgmd\\0fuye\\media\\refs\\yierbubu\\round13\\ref121.png",
+                                   "source_sha256":  "b16c16ada9e3b1effb13c2bc63ad894d3001c6ea99d3f00ed45153a0815fb913",
+                                   "prompt":  "masterpiece, best quality, very aesthetic, cute picture-book bears",
+                                   "model":  "krea2_turbo_fp8_scaled.safetensors",
+                                   "text_encoder":  "qwen3vl_4b_fp8_scaled.safetensors",
+                                   "vae":  "qwen_image_vae.safetensors",
+                                   "loras":  [
+
+                                             ],
+                                   "summary":  "6/6 Krea2 experiments generated",
+                                   "seconds":  403.51
+                               },
+                   "exit_code":  0,
+                   "seconds":  403.75769929999996,
+                   "outdir":  "C:\\cgmd\\0fuye\\results\\cgmd\\krea2\\20261210-125448",
+                   "media_dir":  "C:\\cgmd\\0fuye\\media\\krea2\\20261210-125448"
+               },
+    "logs_tail":  [
+                      "CGMD_EXIT_CODE=0 "
+                  ],
+    "note":  "bubu r13 batch3/4 (timing per image)",
+    "requested_by":  "user",
+    "peer":  "hukeying85-ux/0fuye#arena/7ed6241a-0fuye",
+    "worker":  "DESKTOP-IEUDGS5",
+    "started_at":  "2026-12-10T12:54:48+08:00",
+    "finished_at":  "2026-12-10T13:01:32+08:00",
+    "seconds":  404.12
+}
