@@ -1,0 +1,178 @@
+{
+    "schema":  "cgmd.mailbox.result.v1",
+    "id":  "20261210T054640-cd96",
+    "kind":  "krea2",
+    "status":  "ok",
+    "summary":  "krea2 experiments -\u003e ok: 6/6 Krea2 experiments generated",
+    "detail":  {
+                   "receipt":  {
+                                   "schema":  "cgmd.krea2.experiments.v1",
+                                   "ok":  true,
+                                   "experiments":  [
+                                                       {
+                                                           "name":  "ref121_clothesline_stars",
+                                                           "width":  768,
+                                                           "height":  1376,
+                                                           "denoise":  0.58,
+                                                           "seed":  77094000,
+                                                           "steps":  10,
+                                                           "cfg":  1.0,
+                                                           "sampler":  "res_multistep",
+                                                           "scheduler":  "simple",
+                                                           "prompt":  "masterpiece, best quality, very aesthetic, cute children\u0027s picture-book illustration, single vertical comic panel, the exact same two characters as the reference image: a small white panda-like bear with round black ears, a black neck scarf, tiny black eyes and pink cheeks, and a small light-brown bear with round ears and yellow cheeks; keep their faces, body proportions, colors and outfits identical to the reference; thick clean outlines, soft pastel colors, gentle shading, warm storybook lighting, charming miniature magical everyday scene; night balcony with a small clothesline, the white bear hangs glowing star lanterns as clothespins while the brown bear shakes out a cloud-soft blanket, fireflies and starlight around; both characters fully visible, balanced composition, clean background, no text, no letters, no speech bubbles, no logo, no watermark.",
+                                                           "loras":  [
+
+                                                                     ],
+                                                           "shift":  3.1,
+                                                           "ok":  true,
+                                                           "started_at":  "2026-12-10T05:49:13Z",
+                                                           "prompt_id":  "2779b228-3ed3-48fd-9945-69933c7c27e7",
+                                                           "sample":  "C:\\cgmd\\0fuye\\media\\krea2\\20261210-134850\\krea2_ref121_clothesline_stars_seed77094000_768x1376_denoise0_58_steps10_res_multistep.png",
+                                                           "bytes":  1178830,
+                                                           "sha256":  "9898f0a810a448955b336adf9d54e44daa3e86db0fb4b61aa0682c98c2eb6c8c",
+                                                           "seconds":  188.62
+                                                       },
+                                                       {
+                                                           "name":  "ref121_bubble_picnic",
+                                                           "width":  768,
+                                                           "height":  1376,
+                                                           "denoise":  0.58,
+                                                           "seed":  77094001,
+                                                           "steps":  10,
+                                                           "cfg":  1.0,
+                                                           "sampler":  "res_multistep",
+                                                           "scheduler":  "simple",
+                                                           "prompt":  "masterpiece, best quality, very aesthetic, cute children\u0027s picture-book illustration, single vertical comic panel, the exact same two characters as the reference image: a small white panda-like bear with round black ears, a black neck scarf, tiny black eyes and pink cheeks, and a small light-brown bear with round ears and yellow cheeks; keep their faces, body proportions, colors and outfits identical to the reference; thick clean outlines, soft pastel colors, gentle shading, warm storybook lighting, charming miniature magical everyday scene; sunny meadow laundry picnic, freshly washed rainbow clothes dry between dandelions, the white bear blows soap bubbles while the brown bear folds a striped towel; both characters fully visible, balanced composition, clean background, no text, no letters, no speech bubbles, no logo, no watermark.",
+                                                           "loras":  [
+
+                                                                     ],
+                                                           "shift":  3.1,
+                                                           "ok":  true,
+                                                           "started_at":  "2026-12-10T05:52:21Z",
+                                                           "prompt_id":  "f6178ab8-2fa9-4511-8fda-22986c662af3",
+                                                           "sample":  "C:\\cgmd\\0fuye\\media\\krea2\\20261210-134850\\krea2_ref121_bubble_picnic_seed77094001_768x1376_denoise0_58_steps10_res_multistep.png",
+                                                           "bytes":  1137761,
+                                                           "sha256":  "780ed4ddda26f60f6d7f88f6c5e10f0c5d743271aa0b6389f0a23d62aed41168",
+                                                           "seconds":  40.17
+                                                       },
+                                                       {
+                                                           "name":  "ref122_cloud_shepherd",
+                                                           "width":  768,
+                                                           "height":  1376,
+                                                           "denoise":  0.58,
+                                                           "seed":  77094010,
+                                                           "steps":  10,
+                                                           "cfg":  1.0,
+                                                           "sampler":  "res_multistep",
+                                                           "scheduler":  "simple",
+                                                           "prompt":  "masterpiece, best quality, very aesthetic, cute children\u0027s picture-book illustration, single vertical comic panel, the exact same two characters as the reference image: a small white panda-like bear with round black ears, a black neck scarf, tiny black eyes and pink cheeks, and a small light-brown bear with round ears and yellow cheeks; keep their faces, body proportions, colors and outfits identical to the reference; thick clean outlines, soft pastel colors, gentle shading, warm storybook lighting, charming miniature magical everyday scene; green hillside at dusk, the white bear herds tiny fluffy cloud-sheep with a cotton-candy wand while the brown bear cuddles one cloud-sheep, pastel sunset sky; both characters fully visible, balanced composition, clean background, no text, no letters, no speech bubbles, no logo, no watermark.",
+                                                           "loras":  [
+
+                                                                     ],
+                                                           "shift":  3.1,
+                                                           "ok":  true,
+                                                           "started_at":  "2026-12-10T05:53:01Z",
+                                                           "prompt_id":  "e47f426e-a9fe-40cc-bfef-c9a359db5496",
+                                                           "sample":  "C:\\cgmd\\0fuye\\media\\krea2\\20261210-134850\\krea2_ref122_cloud_shepherd_seed77094010_768x1376_denoise0_58_steps10_res_multistep.png",
+                                                           "bytes":  1117643,
+                                                           "sha256":  "194f49568fb4c39c482dab871acf5abf575e110137c0892a363639f42d948be6",
+                                                           "seconds":  40.18
+                                                       },
+                                                       {
+                                                           "name":  "ref122_cloud_castle",
+                                                           "width":  768,
+                                                           "height":  1376,
+                                                           "denoise":  0.58,
+                                                           "seed":  77094011,
+                                                           "steps":  10,
+                                                           "cfg":  1.0,
+                                                           "sampler":  "res_multistep",
+                                                           "scheduler":  "simple",
+                                                           "prompt":  "masterpiece, best quality, very aesthetic, cute children\u0027s picture-book illustration, single vertical comic panel, the exact same two characters as the reference image: a small white panda-like bear with round black ears, a black neck scarf, tiny black eyes and pink cheeks, and a small light-brown bear with round ears and yellow cheeks; keep their faces, body proportions, colors and outfits identical to the reference; thick clean outlines, soft pastel colors, gentle shading, warm storybook lighting, charming miniature magical everyday scene; a castle built of cotton-candy bricks on a big cloud, the two bears stack candy bricks together with a sugar ladder hanging down, dreamy blue sky; both characters fully visible, balanced composition, clean background, no text, no letters, no speech bubbles, no logo, no watermark.",
+                                                           "loras":  [
+
+                                                                     ],
+                                                           "shift":  3.1,
+                                                           "ok":  true,
+                                                           "started_at":  "2026-12-10T05:53:42Z",
+                                                           "prompt_id":  "1122bf76-6050-4b4d-a588-f1be87c0f5a0",
+                                                           "sample":  "C:\\cgmd\\0fuye\\media\\krea2\\20261210-134850\\krea2_ref122_cloud_castle_seed77094011_768x1376_denoise0_58_steps10_res_multistep.png",
+                                                           "bytes":  1131638,
+                                                           "sha256":  "5f0bc3174d88a6d175c03c2ea060ca359adf31eb616b75ccd9d8648e6acef469",
+                                                           "seconds":  40.17
+                                                       },
+                                                       {
+                                                           "name":  "ref123_rainy_train",
+                                                           "width":  768,
+                                                           "height":  1376,
+                                                           "denoise":  0.58,
+                                                           "seed":  77094020,
+                                                           "steps":  10,
+                                                           "cfg":  1.0,
+                                                           "sampler":  "res_multistep",
+                                                           "scheduler":  "simple",
+                                                           "prompt":  "masterpiece, best quality, very aesthetic, cute children\u0027s picture-book illustration, single vertical comic panel, the exact same two characters as the reference image: a small white panda-like bear with round black ears, a black neck scarf, tiny black eyes and pink cheeks, and a small light-brown bear with round ears and yellow cheeks; keep their faces, body proportions, colors and outfits identical to the reference; thick clean outlines, soft pastel colors, gentle shading, warm storybook lighting, charming miniature magical everyday scene; a rainy train platform, the two bears load a little rain-cloud parcel onto a paper-box train and wave goodbye under a clear umbrella, puddles reflect lantern light; both characters fully visible, balanced composition, clean background, no text, no letters, no speech bubbles, no logo, no watermark.",
+                                                           "loras":  [
+
+                                                                     ],
+                                                           "shift":  3.1,
+                                                           "ok":  true,
+                                                           "started_at":  "2026-12-10T05:54:22Z",
+                                                           "prompt_id":  "dc549de7-8c65-46bc-857f-800425a7a496",
+                                                           "sample":  "C:\\cgmd\\0fuye\\media\\krea2\\20261210-134850\\krea2_ref123_rainy_train_seed77094020_768x1376_denoise0_58_steps10_res_multistep.png",
+                                                           "bytes":  1202741,
+                                                           "sha256":  "907be587565555b8920ac1a7a7161c83b27ba7dc323a25d554e0a77ad0ecacb7",
+                                                           "seconds":  40.16
+                                                       },
+                                                       {
+                                                           "name":  "ref123_puddle_postman",
+                                                           "width":  768,
+                                                           "height":  1376,
+                                                           "denoise":  0.58,
+                                                           "seed":  77094021,
+                                                           "steps":  10,
+                                                           "cfg":  1.0,
+                                                           "sampler":  "res_multistep",
+                                                           "scheduler":  "simple",
+                                                           "prompt":  "masterpiece, best quality, very aesthetic, cute children\u0027s picture-book illustration, single vertical comic panel, the exact same two characters as the reference image: a small white panda-like bear with round black ears, a black neck scarf, tiny black eyes and pink cheeks, and a small light-brown bear with round ears and yellow cheeks; keep their faces, body proportions, colors and outfits identical to the reference; thick clean outlines, soft pastel colors, gentle shading, warm storybook lighting, charming miniature magical everyday scene; an alley after rain, the white bear carries a satchel and delivers a letter while the brown bear splashes in puddles, a faint rainbow in the wet street; both characters fully visible, balanced composition, clean background, no text, no letters, no speech bubbles, no logo, no watermark.",
+                                                           "loras":  [
+
+                                                                     ],
+                                                           "shift":  3.1,
+                                                           "ok":  true,
+                                                           "started_at":  "2026-12-10T05:55:02Z",
+                                                           "prompt_id":  "ad4dd3f8-fba4-4e0e-9127-f43884f0c881",
+                                                           "sample":  "C:\\cgmd\\0fuye\\media\\krea2\\20261210-134850\\krea2_ref123_puddle_postman_seed77094021_768x1376_denoise0_58_steps10_res_multistep.png",
+                                                           "bytes":  1183192,
+                                                           "sha256":  "a3b7fb29234cff14c900caeb5bdfbfb2574538f80d67a499d69272d3d19cbaff",
+                                                           "seconds":  40.17
+                                                       }
+                                                   ],
+                                   "source":  "C:\\cgmd\\0fuye\\media\\refs\\yierbubu\\round13\\ref121.png",
+                                   "source_sha256":  "b16c16ada9e3b1effb13c2bc63ad894d3001c6ea99d3f00ed45153a0815fb913",
+                                   "prompt":  "masterpiece, best quality, very aesthetic, cute picture-book bears",
+                                   "model":  "krea2_turbo_fp8_scaled.safetensors",
+                                   "text_encoder":  "qwen3vl_4b_fp8_scaled.safetensors",
+                                   "vae":  "qwen_image_vae.safetensors",
+                                   "loras":  [
+
+                                             ],
+                                   "summary":  "6/6 Krea2 experiments generated",
+                                   "seconds":  411.81
+                               },
+                   "exit_code":  0,
+                   "seconds":  412.0624034,
+                   "outdir":  "C:\\cgmd\\0fuye\\results\\cgmd\\krea2\\20261210-134850",
+                   "media_dir":  "C:\\cgmd\\0fuye\\media\\krea2\\20261210-134850"
+               },
+    "logs_tail":  [
+                      "CGMD_EXIT_CODE=0 "
+                  ],
+    "note":  "bubu r13 batch1 REDO (receipt lost in wedge; same seeds)",
+    "requested_by":  "user",
+    "peer":  "hukeying85-ux/0fuye#arena/7ed6241a-0fuye",
+    "worker":  "DESKTOP-IEUDGS5",
+    "started_at":  "2026-12-10T13:48:50+08:00",
+    "finished_at":  "2026-12-10T13:55:42+08:00",
+    "seconds":  412.41
+}
