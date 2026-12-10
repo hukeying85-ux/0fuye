@@ -1,6 +1,6 @@
 {
     "schema":  "cgmd.mailbox.worker.v1",
-    "generated_at":  "2026-12-10T10:58:10+08:00",
+    "generated_at":  "2026-12-10T11:01:46+08:00",
     "host":  "DESKTOP-IEUDGS5",
     "ref":  "hub/mailbox",
     "state":  "ran",
@@ -177,9 +177,6 @@
                      "20261208T065542-765c":  1
                  },
     "log_tail":  [
-                     "2026-12-10 09:28:48 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/71b0ac68-0fuye-jobs] job 20261210T012242-af0a (krea2) -\u003e ok: krea2 experiments -\u003e ok: 2/2 Krea2 experiments generated",
-                     "2026-12-10 09:31:16 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-10 09:32:29 [INFO] job kind=video",
                      "2026-12-10 09:32:34 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/9f31a401-0fuye-jobs] job 20261210T012348-6f32 (video) -\u003e ok: video survey -\u003e ok: survey: NVIDIA RTX A4000, torch 2.14.1+cu126 cuda=True, ffmpeg yes, models 3/3, 1.3 TB free",
                      "2026-12-10 09:35:26 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-10 09:36:15 [INFO] job kind=krea2",
@@ -236,7 +233,10 @@
                      "2026-12-10 10:55:31 [INFO] cancelled queued job 20261210T022427-a80b from excluded peer ref arena/71b0ac68-0fuye-jobs",
                      "2026-12-10 10:55:32 [INFO] cancelled queued job 20261210T024707-e16d from excluded peer ref arena/71b0ac68-0fuye-jobs",
                      "2026-12-10 10:55:37 [INFO] job kind=sync",
-                     "2026-12-10 10:55:41 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/9f31a401-0fuye-jobs] job 20261210T022237-83bd (sync) -\u003e fail: sync exit 8"
+                     "2026-12-10 10:55:41 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/9f31a401-0fuye-jobs] job 20261210T022237-83bd (sync) -\u003e fail: sync exit 8",
+                     "2026-12-10 10:59:13 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-10 10:59:23 [INFO] job kind=sync",
+                     "2026-12-10 10:59:26 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/9f31a401-0fuye-jobs] job 20261210T024856-9672 (sync) -\u003e fail: sync exit 8"
                  ],
     "call_tail":  [
 
@@ -256,8 +256,8 @@
                       "peer":  "hukeying85-ux/0fuye#arena/7ed6241a-0fuye",
                       "status":  "ran",
                       "ran":  1,
-                      "cancelled":  8,
-                      "note":  "cancelled 8 queued job(s) on excluded refs",
+                      "cancelled":  0,
+                      "note":  "29 branch(es) scanned",
                       "refs":  [
                                    "arena/7ed6241a-0fuye",
                                    "arena/000-deploy-jobs",
@@ -405,61 +405,20 @@
               ],
     "processed":  [
                       {
-                          "id":  "20261210T014456-24ea",
-                          "kind":  "krea2",
-                          "status":  "cancelled",
-                          "summary":  "cancelled per operator request; branch removed from the queue"
-                      },
-                      {
-                          "id":  "20261210T014458-fb83",
-                          "kind":  "krea2",
-                          "status":  "cancelled",
-                          "summary":  "cancelled per operator request; branch removed from the queue"
-                      },
-                      {
-                          "id":  "20261210T014459-11f5",
-                          "kind":  "krea2",
-                          "status":  "cancelled",
-                          "summary":  "cancelled per operator request; branch removed from the queue"
-                      },
-                      {
-                          "id":  "20261210T014501-3d6d",
-                          "kind":  "krea2",
-                          "status":  "cancelled",
-                          "summary":  "cancelled per operator request; branch removed from the queue"
-                      },
-                      {
-                          "id":  "20261210T014502-95e6",
-                          "kind":  "krea2",
-                          "status":  "cancelled",
-                          "summary":  "cancelled per operator request; branch removed from the queue"
-                      },
-                      {
-                          "id":  "20261210T014504-01bb",
-                          "kind":  "krea2",
-                          "status":  "cancelled",
-                          "summary":  "cancelled per operator request; branch removed from the queue"
-                      },
-                      {
-                          "id":  "20261210T022427-a80b",
-                          "kind":  "deskfix",
-                          "status":  "cancelled",
-                          "summary":  "cancelled per operator request; branch removed from the queue"
-                      },
-                      {
-                          "id":  "20261210T024707-e16d",
-                          "kind":  "deskfix",
-                          "status":  "cancelled",
-                          "summary":  "cancelled per operator request; branch removed from the queue"
-                      },
-                      {
-                          "id":  "20261210T022237-83bd",
+                          "id":  "20261210T024856-9672",
                           "kind":  "sync",
                           "status":  "fail",
                           "summary":  "sync exit 8"
                       }
                   ],
     "recent":  [
+                   {
+                       "id":  "20261210T024856-9672",
+                       "kind":  "sync",
+                       "status":  "fail",
+                       "summary":  "sync exit 8",
+                       "finished_at":  "2026-12-10T10:59:26+08:00"
+                   },
                    {
                        "id":  "20261210T014456-24ea",
                        "kind":  "krea2",
@@ -592,13 +551,6 @@
                        "status":  "error",
                        "summary":  "peer request JSON could not be parsed",
                        "finished_at":  "2026-12-10T09:48:06+08:00"
-                   },
-                   {
-                       "id":  "20261210T013525-4fa0",
-                       "kind":  "unknown",
-                       "status":  "error",
-                       "summary":  "peer request JSON could not be parsed",
-                       "finished_at":  "2026-12-10T09:44:06+08:00"
                    }
                ]
 }
