@@ -253,20 +253,6 @@
                    ],
     "peers":  [
                   {
-                      "peer":  "hukeying85-ux/JevHarness",
-                      "status":  "empty",
-                      "ran":  0,
-                      "note":  "6 branch(es) scanned",
-                      "refs":  [
-                                   "hub/mailbox",
-                                   "arena/03860148-jevharness",
-                                   "arena/80c9d20f-jevharness",
-                                   "arena/a68e89ca-jevharness",
-                                   "arena/dbb45ab5-jevharness",
-                                   "arena/f5038599-jevharness"
-                               ]
-                  },
-                  {
                       "peer":  "hukeying85-ux/0fuye#arena/7ed6241a-0fuye",
                       "status":  "ran",
                       "ran":  1,
@@ -286,13 +272,9 @@
                                    "arena/696fc06f-0fuye",
                                    "arena/696fc06f-0fuye-jobs",
                                    "arena/6d1134b9-0fuye",
-                                   "arena/71b0ac68-0fuye",
-                                   "arena/71b0ac68-0fuye-jobs",
                                    "arena/75ec1e4b-0fuye",
                                    "arena/7a7d9004-0fuye",
                                    "arena/7a7d9004-0fuye-jobs",
-                                   "arena/7de2a812-0fuye",
-                                   "arena/7de2a812-0fuye-jobs",
                                    "arena/88ba3795-0fuye",
                                    "arena/95a370ee-0fuye",
                                    "arena/95a370ee-0fuye-jobs",
@@ -307,9 +289,25 @@
                                ]
                   },
                   {
+                      "peer":  "hukeying85-ux/JevHarness",
+                      "status":  "empty",
+                      "ran":  0,
+                      "cancelled":  0,
+                      "note":  "6 branch(es) scanned",
+                      "refs":  [
+                                   "hub/mailbox",
+                                   "arena/03860148-jevharness",
+                                   "arena/80c9d20f-jevharness",
+                                   "arena/a68e89ca-jevharness",
+                                   "arena/dbb45ab5-jevharness",
+                                   "arena/f5038599-jevharness"
+                               ]
+                  },
+                  {
                       "peer":  "hukeying85-ux/leanrea",
                       "status":  "waiting",
                       "ran":  0,
+                      "cancelled":  0,
                       "note":  "arena/7ed6241a-0fuye: branch not published yet",
                       "refs":  [
                                    "arena/7ed6241a-0fuye",
@@ -345,6 +343,7 @@
                       "peer":  "hukeying85-ux/EAgentX",
                       "status":  "waiting",
                       "ran":  0,
+                      "cancelled":  0,
                       "note":  "arena/7ed6241a-0fuye: branch not published yet",
                       "refs":  [
                                    "arena/7ed6241a-0fuye",
@@ -357,6 +356,7 @@
                       "peer":  "hukeying85-ux/FDE-the-Guidance-Book-of-Forward-Deployed-Engineer",
                       "status":  "waiting",
                       "ran":  0,
+                      "cancelled":  0,
                       "note":  "arena/7ed6241a-0fuye: branch not published yet",
                       "refs":  [
                                    "arena/7ed6241a-0fuye",
@@ -367,6 +367,7 @@
                       "peer":  "hukeying85-ux/skills",
                       "status":  "waiting",
                       "ran":  0,
+                      "cancelled":  0,
                       "note":  "arena/7ed6241a-0fuye: branch not published yet",
                       "refs":  [
                                    "arena/7ed6241a-0fuye",
@@ -378,6 +379,7 @@
                       "peer":  "hukeying85-ux/mu",
                       "status":  "waiting",
                       "ran":  0,
+                      "cancelled":  0,
                       "note":  "arena/7ed6241a-0fuye: branch not published yet",
                       "refs":  [
                                    "arena/7ed6241a-0fuye",
@@ -388,6 +390,7 @@
                       "peer":  "hukeying85-ux/AgentArena",
                       "status":  "waiting",
                       "ran":  0,
+                      "cancelled":  0,
                       "note":  "arena/7ed6241a-0fuye: branch not published yet",
                       "refs":  [
                                    "arena/7ed6241a-0fuye",
@@ -460,50 +463,92 @@
                        "id":  "20261209T222357-38ad",
                        "kind":  "deskfix",
                        "status":  "fail",
-                       "summary":  "panel DOWN | boot task trigger 1 | launched False | self-heal broken | branch arena/71b0ac68-0fuye",
-                       "finished_at":  "2026-12-10T06:32:46+08:00"
+                       "summary":  "sync exit 8",
+                       "finished_at":  "2026-12-10T10:59:26+08:00"
                    },
                    {
-                       "id":  "20261209T222115-b277",
-                       "kind":  "comic",
-                       "status":  "ok",
-                       "summary":  "comic auto -\u003e ok: models-survey exit 0; comic-deploy exit 0; models-install exit 0; models-verify exit 0",
-                       "finished_at":  "2026-12-10T06:23:23+08:00"
+                       "id":  "20261210T014456-24ea",
+                       "kind":  "krea2",
+                       "status":  "cancelled",
+                       "summary":  "cancelled per operator request; branch removed from the queue",
+                       "finished_at":  "2026-12-10T10:55:31+08:00"
                    },
                    {
-                       "id":  "20261209T164535-d9c7",
-                       "kind":  "unknown",
-                       "status":  "error",
-                       "summary":  "peer request JSON could not be parsed",
-                       "finished_at":  "2026-12-10T00:52:15+08:00"
+                       "id":  "20261210T014458-fb83",
+                       "kind":  "krea2",
+                       "status":  "cancelled",
+                       "summary":  "cancelled per operator request; branch removed from the queue",
+                       "finished_at":  "2026-12-10T10:55:31+08:00"
                    },
                    {
-                       "id":  "20261209T164437-a482",
+                       "id":  "20261210T014459-11f5",
+                       "kind":  "krea2",
+                       "status":  "cancelled",
+                       "summary":  "cancelled per operator request; branch removed from the queue",
+                       "finished_at":  "2026-12-10T10:55:31+08:00"
+                   },
+                   {
+                       "id":  "20261210T014501-3d6d",
+                       "kind":  "krea2",
+                       "status":  "cancelled",
+                       "summary":  "cancelled per operator request; branch removed from the queue",
+                       "finished_at":  "2026-12-10T10:55:31+08:00"
+                   },
+                   {
+                       "id":  "20261210T014502-95e6",
+                       "kind":  "krea2",
+                       "status":  "cancelled",
+                       "summary":  "cancelled per operator request; branch removed from the queue",
+                       "finished_at":  "2026-12-10T10:55:31+08:00"
+                   },
+                   {
+                       "id":  "20261210T014504-01bb",
+                       "kind":  "krea2",
+                       "status":  "cancelled",
+                       "summary":  "cancelled per operator request; branch removed from the queue",
+                       "finished_at":  "2026-12-10T10:55:31+08:00"
+                   },
+                   {
+                       "id":  "20261210T022427-a80b",
+                       "kind":  "deskfix",
+                       "status":  "cancelled",
+                       "summary":  "cancelled per operator request; branch removed from the queue",
+                       "finished_at":  "2026-12-10T10:55:31+08:00"
+                   },
+                   {
+                       "id":  "20261210T024707-e16d",
+                       "kind":  "deskfix",
+                       "status":  "cancelled",
+                       "summary":  "cancelled per operator request; branch removed from the queue",
+                       "finished_at":  "2026-12-10T10:55:32+08:00"
+                   },
+                   {
+                       "id":  "20261210T022237-83bd",
+                       "kind":  "sync",
+                       "status":  "fail",
+                       "summary":  "sync exit 8",
+                       "finished_at":  "2026-12-10T10:55:41+08:00"
+                   },
+                   {
+                       "id":  "20261210T014455-1c9a",
                        "kind":  "krea2",
                        "status":  "ok",
-                       "summary":  "krea2 west8_package -\u003e ok: West-Trail delivery: 8/8 final images, 54 files, 42617319 bytes",
-                       "finished_at":  "2026-12-10T00:47:12+08:00"
+                       "summary":  "krea2 experiments -\u003e ok: 2/2 Krea2 experiments generated",
+                       "finished_at":  "2026-12-10T10:52:25+08:00"
                    },
                    {
-                       "id":  "20261209T164045-112e",
-                       "kind":  "unknown",
-                       "status":  "error",
-                       "summary":  "peer request JSON could not be parsed",
-                       "finished_at":  "2026-12-10T00:42:08+08:00"
-                   },
-                   {
-                       "id":  "20261209T162930-8cff",
+                       "id":  "20261210T014453-44c4",
                        "kind":  "krea2",
                        "status":  "ok",
-                       "summary":  "krea2 experiments -\u003e ok: 1/1 Krea2 experiments generated",
-                       "finished_at":  "2026-12-10T00:38:02+08:00"
+                       "summary":  "krea2 experiments -\u003e ok: 2/2 Krea2 experiments generated",
+                       "finished_at":  "2026-12-10T10:44:38+08:00"
                    },
                    {
-                       "id":  "20261209T161713-94a9",
+                       "id":  "20261210T014452-9a7f",
                        "kind":  "krea2",
                        "status":  "ok",
-                       "summary":  "krea2 west8_package -\u003e ok: West-Trail delivery: 8/8 final images, 51 files, 36593623 bytes",
-                       "finished_at":  "2026-12-10T00:24:01+08:00"
+                       "summary":  "krea2 experiments -\u003e ok: 2/2 Krea2 experiments generated",
+                       "finished_at":  "2026-12-10T10:36:25+08:00"
                    },
                    {
                        "id":  "20261209T160543-6287",
