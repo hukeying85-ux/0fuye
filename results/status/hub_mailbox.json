@@ -1,6 +1,6 @@
 {
     "schema":  "cgmd.mailbox.worker.v1",
-    "generated_at":  "2026-12-10T15:32:11+08:00",
+    "generated_at":  "2026-12-10T15:40:08+08:00",
     "host":  "DESKTOP-IEUDGS5",
     "ref":  "hub/mailbox",
     "state":  "ran",
@@ -178,9 +178,6 @@
                      "selftest-20261210T132718":  1
                  },
     "log_tail":  [
-                     "2026-12-10 13:08:37 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/000-krea2-tuning-jobs] job 20261210T021054-8568 (krea2) -\u003e ok: krea2 experiments -\u003e ok: 2/2 Krea2 experiments generated",
-                     "2026-12-10 13:12:16 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-10 13:17:17 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-10 13:22:16 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-10 13:27:18 [INFO] queued a mailbox self test: selftest-20261210T132718",
                      "2026-12-10 13:27:18 [INFO] mailbox: 1 queued, running at most 1",
@@ -237,7 +234,10 @@
                      "2026-12-10 15:21:44 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/000-krea2-tuning-jobs] job 20261210T064203-1f07 (krea2) -\u003e ok: krea2 experiments -\u003e ok: 1/1 Krea2 experiments generated",
                      "2026-12-10 15:25:17 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-10 15:25:33 [INFO] job kind=krea2",
-                     "2026-12-10 15:29:08 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/000-krea2-tuning-jobs] job 20261210T064204-a526 (krea2) -\u003e ok: krea2 experiments -\u003e ok: 1/1 Krea2 experiments generated"
+                     "2026-12-10 15:29:08 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/000-krea2-tuning-jobs] job 20261210T064204-a526 (krea2) -\u003e ok: krea2 experiments -\u003e ok: 1/1 Krea2 experiments generated",
+                     "2026-12-10 15:33:17 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-10 15:33:31 [INFO] job kind=krea2",
+                     "2026-12-10 15:37:11 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/000-krea2-tuning-jobs] job 20261210T064206-d4ee (krea2) -\u003e ok: krea2 experiments -\u003e ok: 1/1 Krea2 experiments generated"
                  ],
     "call_tail":  [
 
@@ -406,13 +406,20 @@
               ],
     "processed":  [
                       {
-                          "id":  "20261210T064204-a526",
+                          "id":  "20261210T064206-d4ee",
                           "kind":  "krea2",
                           "status":  "ok",
                           "summary":  "krea2 experiments -\u003e ok: 1/1 Krea2 experiments generated"
                       }
                   ],
     "recent":  [
+                   {
+                       "id":  "20261210T064206-d4ee",
+                       "kind":  "krea2",
+                       "status":  "ok",
+                       "summary":  "krea2 experiments -\u003e ok: 1/1 Krea2 experiments generated",
+                       "finished_at":  "2026-12-10T15:37:11+08:00"
+                   },
                    {
                        "id":  "20261210T064204-a526",
                        "kind":  "krea2",
@@ -545,13 +552,6 @@
                        "status":  "ok",
                        "summary":  "krea2 experiments -\u003e ok: 6/6 Krea2 experiments generated",
                        "finished_at":  "2026-12-10T12:50:29+08:00"
-                   },
-                   {
-                       "id":  "20261210T030838-917b",
-                       "kind":  "video",
-                       "status":  "fail",
-                       "summary":  "video animate -\u003e fail: video animate -\u003e fail: animate failed (exit 1, 1 attempt(s)):     return forward_call(*args, **kwargs);            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^; TypeError: UNetMotionModel.forward() got an unexpected keyword argument \u0027num_frames\u0027",
-                       "finished_at":  "2026-12-10T12:40:15+08:00"
                    }
                ]
 }
