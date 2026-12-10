@@ -1,9 +1,9 @@
 {
     "schema":  "cgmd.desk.selfheal.v1",
-    "generated_at":  "2026-12-10T09:05:13+08:00",
+    "generated_at":  "2026-12-10T09:10:14+08:00",
     "host":  "DESKTOP-IEUDGS5",
     "branch":  "arena/71b0ac68-0fuye",
-    "head":  "e7a7f28c0",
+    "head":  "c2c00a808",
     "trigger":  "poll",
     "status":  "warn",
     "repaired":  [
@@ -13,33 +13,33 @@
                    {
                        "name":  "poll-task",
                        "status":  "ok",
-                       "detail":  "Ready, last run 0.1 min ago (result 0)",
-                       "seconds":  1.86
+                       "detail":  "Ready, last run 0.0 min ago (result 0)",
+                       "seconds":  1.9
                    },
                    {
                        "name":  "watchdog-task",
                        "status":  "ok",
                        "detail":  "present, state Ready",
-                       "seconds":  0.78
+                       "seconds":  0.76
                    },
                    {
                        "name":  "poll-lock",
                        "status":  "ok",
-                       "detail":  "holder pid 28192 alive=True, age 0.1 min",
-                       "seconds":  0.05
+                       "detail":  "holder pid 53532 alive=True, age 0.1 min",
+                       "seconds":  0.08
                    },
                    {
                        "name":  "mailbox",
                        "status":  "ok",
                        "detail":  "worker state ran, queued 0",
-                       "seconds":  0
+                       "seconds":  0.01
                    },
                    {
                        "name":  "poll-diagnostics",
                        "status":  "warn",
-                       "detail":  "worker report age 146.6 min | Your branch is up to date with \u0027origin/arena/71b0ac68-0fuye\u0027. |  | Untracked files: |   (use \"git add \u003cfile\u003e...\" to include in what will be committed) | \tcode/panel/data/ |  | nothing added to commit but untracked files present (use \"git add\" to track) | 2026-12-10 09:05:07 [INFO] poll start branch=arena/71b0ac68-0fuye repo=C:\\cgmd\\0fuye | 2026-12-10 09:05:08 [WARN] discarding local changes before sync: ?? code/panel/data/ | 2026-12-10 09:05:09 [INFO] synced to origin/arena/71b0ac68-0fuye",
+                       "detail":  "worker report age 151.6 min | 2026-12-10 09:08:07 [WARN] breaking a stale poll lock: holder pid 0, alive False, age 3.0 min | 2026-12-10 09:08:07 [WARN] another poll is running, exiting | 2026-12-10 09:09:07 [WARN] breaking a stale poll lock: holder pid 0, alive False, age 4.0 min | 2026-12-10 09:09:07 [WARN] another poll is running, exiting | 2026-12-10 09:09:12 [INFO] mailbox worker exit 0 | 2026-12-10 09:09:12 [INFO] task idle status=idle | 2026-12-10 09:09:12 [INFO] task is not pending, idling | 2026-12-10 09:10:07 [INFO] poll start branch=arena/71b0ac68-0fuye repo=C:\\cgmd\\0fuye | 2026-12-10 09:10:08 [WARN] discarding local changes before sync: ?? code/panel/data/ | 2026-12-10 09:10:09 [INFO] synced to origin/arena/71b0ac68-0fuye",
                        "seconds":  0.05
                    }
                ],
-    "signature":  "{\"schema\":\"cgmd.desk.selfheal.v1\",\"generated_at\":\"2026-12-10T09:05:13+08:00\",\"host\":\"DESKTOP-IEUDGS5\",\"branch\":\"arena/71b0ac68-0fuye\",\"head\":\"e7a7f28c0\",\"trigger\":\"poll\",\"status\":\"warn\",\"repaired\":[],\"checks\":[{\"name\":\"poll-task\",\"status\":\"ok\",\"detail\":\"Ready, last run 0.1 min ago (result 0)\",\"seconds\":1.86},{\"name\":\"watchdog-task\",\"status\":\"ok\",\"detail\":\"present, state Ready\",\"seconds\":0.78},{\"name\":\"poll-lock\",\"status\":\"ok\",\"detail\":\"holder pid 28192 alive=True, age 0.1 min\",\"seconds\":0.05},{\"name\":\"mailbox\",\"status\":\"ok\",\"detail\":\"worker state ran, queued 0\",\"seconds\":0},{\"name\":\"poll-diagnostics\",\"status\":\"warn\",\"detail\":\"worker report age 146.6 min | Your branch is up to date with \\u0027origin/arena/71b0ac68-0fuye\\u0027. |  | Untracked files: |   (use \\\"git add \\u003cfile\\u003e...\\\" to include in what will be committed) | \\tcode/panel/data/ |  | nothing added to commit but untracked files present (use \\\"git add\\\" to track) | 2026-12-10 09:05:07 [INFO] poll start branch=arena/71b0ac68-0fuye repo=C:\\\\cgmd\\\\0fuye | 2026-12-10 09:05:08 [WARN] discarding local changes before sync: ?? code/panel/data/ | 2026-12-10 09:05:09 [INFO] synced to origin/arena/71b0ac68-0fuye\",\"seconds\":0.05}]}"
+    "signature":  "{\"schema\":\"cgmd.desk.selfheal.v1\",\"generated_at\":\"2026-12-10T09:10:14+08:00\",\"host\":\"DESKTOP-IEUDGS5\",\"branch\":\"arena/71b0ac68-0fuye\",\"head\":\"c2c00a808\",\"trigger\":\"poll\",\"status\":\"warn\",\"repaired\":[],\"checks\":[{\"name\":\"poll-task\",\"status\":\"ok\",\"detail\":\"Ready, last run 0.0 min ago (result 0)\",\"seconds\":1.9},{\"name\":\"watchdog-task\",\"status\":\"ok\",\"detail\":\"present, state Ready\",\"seconds\":0.76},{\"name\":\"poll-lock\",\"status\":\"ok\",\"detail\":\"holder pid 53532 alive=True, age 0.1 min\",\"seconds\":0.08},{\"name\":\"mailbox\",\"status\":\"ok\",\"detail\":\"worker state ran, queued 0\",\"seconds\":0.01},{\"name\":\"poll-diagnostics\",\"status\":\"warn\",\"detail\":\"worker report age 151.6 min | 2026-12-10 09:08:07 [WARN] breaking a stale poll lock: holder pid 0, alive False, age 3.0 min | 2026-12-10 09:08:07 [WARN] another poll is running, exiting | 2026-12-10 09:09:07 [WARN] breaking a stale poll lock: holder pid 0, alive False, age 4.0 min | 2026-12-10 09:09:07 [WARN] another poll is running, exiting | 2026-12-10 09:09:12 [INFO] mailbox worker exit 0 | 2026-12-10 09:09:12 [INFO] task idle status=idle | 2026-12-10 09:09:12 [INFO] task is not pending, idling | 2026-12-10 09:10:07 [INFO] poll start branch=arena/71b0ac68-0fuye repo=C:\\\\cgmd\\\\0fuye | 2026-12-10 09:10:08 [WARN] discarding local changes before sync: ?? code/panel/data/ | 2026-12-10 09:10:09 [INFO] synced to origin/arena/71b0ac68-0fuye\",\"seconds\":0.05}]}"
 }
