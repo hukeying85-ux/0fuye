@@ -1,0 +1,79 @@
+{
+  "schema": "cgmd.yierbubu13.upload_receipt.v1",
+  "ok": true,
+  "partial": true,
+  "folder_id": "1dZDy3uWtJZGEE0-d1c-yOhorzkq0qW-g",
+  "folder_url": "https://drive.google.com/drive/folders/1dZDy3uWtJZGEE0-d1c-yOhorzkq0qW-g",
+  "completed_images": 8,
+  "planned_images": 20,
+  "file_count": 13,
+  "bytes": 8548801,
+  "public_sharing_changed": false,
+  "files": [
+    {
+      "name": "121A_雨天门廊.png",
+      "id": "1AzmUaPyCsRknd_kOwgbA76Fwvlq3mPDz",
+      "bytes": 990958
+    },
+    {
+      "name": "121B_星光罐.png",
+      "id": "15rqE-y_HRyCiKZmabO1F-mKdIYQ6jbti",
+      "bytes": 918517
+    },
+    {
+      "name": "122A_云端咖啡店.png",
+      "id": "1sMHZ1N5TV7AMios9jcaNSrpxrjZdET3Z",
+      "bytes": 874902
+    },
+    {
+      "name": "122B_月光野餐.png",
+      "id": "1m2xW9DuGijqwIa3BHL2InNVL4P9CwNSr",
+      "bytes": 871963
+    },
+    {
+      "name": "123A_雪林快递.png",
+      "id": "1rsHZI5Lm2MLlIqEFlTIOOTw4ESBRZG6H",
+      "bytes": 946869
+    },
+    {
+      "name": "123B_春日花园.png",
+      "id": "1YJHwkGwq_qoRlkSoTeJ7rQg-EhDGP1Q7",
+      "bytes": 951232
+    },
+    {
+      "name": "124A_午夜面包店.png",
+      "id": "1iAebRXTjWUd53NliK5RTe6m77oHGDhLE",
+      "bytes": 1095018
+    },
+    {
+      "name": "124B_日出早餐.png",
+      "id": "1etyGadVwTjB_Gx0VeXzMge1bkFf3WW-L",
+      "bytes": 1076744
+    },
+    {
+      "name": "已完成8张_总览.jpg",
+      "id": "1qTcRuZvOP3YBCidQ58YaTUbOcEbNOvDs",
+      "bytes": 261963
+    },
+    {
+      "name": "原图与A_B版本对照.jpg",
+      "id": "1LZlofCgJFtSSSbf5abhrM8GLBk2ddkXy",
+      "bytes": 518403
+    },
+    {
+      "name": "README_20张提示词与耗时.md",
+      "id": "1H9fZSf2vLjWldWbyc6Bf_RQLvQuDti8q",
+      "bytes": 22886
+    },
+    {
+      "name": "manifest.json",
+      "id": "1MY2SK77QwiMulDwmz7qw0k4nh9gs6X_1",
+      "bytes": 17372
+    },
+    {
+      "name": "receipt.json",
+      "id": "1jPB_eyUNYuOIaiM81W4PZvFt0_shWuFg",
+      "bytes": 1974
+    }
+  ]
+}
