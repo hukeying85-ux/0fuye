@@ -1,6 +1,6 @@
 {
     "schema":  "cgmd.mailbox.worker.v1",
-    "generated_at":  "2026-12-10T19:55:36+08:00",
+    "generated_at":  "2026-12-10T21:32:54+08:00",
     "host":  "DESKTOP-IEUDGS5",
     "ref":  "hub/mailbox",
     "state":  "ran",
@@ -178,12 +178,6 @@
                      "selftest-20261210T132718":  1
                  },
     "log_tail":  [
-                     "2026-12-10 16:59:17 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-10 16:59:33 [INFO] job kind=krea2",
-                     "2026-12-10 17:03:13 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/000-krea2-tuning-jobs] job 20261210T084557-dec7 (krea2) -\u003e ok: krea2 experiments -\u003e ok: 1/1 Krea2 experiments generated",
-                     "2026-12-10 17:07:17 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-10 17:12:16 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-10 17:17:16 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-10 17:18:55 [WARN] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye unreachable: arena/696fc06f-0fuye-jobs: git.exe : fatal: unable to access \u0027https://github.com/hukeying85-ux/0fuye.git/\u0027: schannel: failed to receive handshake,",
                      " SSL/TLS connection failed",
                      "所在位置 C:\\cgm",
@@ -237,7 +231,13 @@
                      "2026-12-10 19:45:57 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/000-krea2-tuning-jobs] job 20261210T112304-606c (krea2) -\u003e ok: krea2 experiments -\u003e ok: 1/1 Krea2 experiments generated",
                      "2026-12-10 19:49:16 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-10 19:49:29 [INFO] job kind=krea2",
-                     "2026-12-10 19:53:05 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/000-krea2-tuning-jobs] job 20261210T112305-6a76 (krea2) -\u003e ok: krea2 experiments -\u003e ok: 1/1 Krea2 experiments generated"
+                     "2026-12-10 19:53:05 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/000-krea2-tuning-jobs] job 20261210T112305-6a76 (krea2) -\u003e ok: krea2 experiments -\u003e ok: 1/1 Krea2 experiments generated",
+                     "2026-12-10 19:56:16 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-10 19:56:31 [INFO] job kind=krea2",
+                     "2026-12-10 20:00:10 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/000-krea2-tuning-jobs] job 20261210T112307-4046 (krea2) -\u003e ok: krea2 experiments -\u003e ok: 1/1 Krea2 experiments generated",
+                     "2026-12-10 21:26:20 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-10 21:26:34 [INFO] job kind=krea2",
+                     "2026-12-10 21:30:14 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/000-krea2-tuning-jobs] job 20261210T112308-427d (krea2) -\u003e ok: krea2 experiments -\u003e ok: 1/1 Krea2 experiments generated"
                  ],
     "call_tail":  [
 
@@ -406,13 +406,27 @@
               ],
     "processed":  [
                       {
-                          "id":  "20261210T112305-6a76",
+                          "id":  "20261210T112308-427d",
                           "kind":  "krea2",
                           "status":  "ok",
                           "summary":  "krea2 experiments -\u003e ok: 1/1 Krea2 experiments generated"
                       }
                   ],
     "recent":  [
+                   {
+                       "id":  "20261210T112308-427d",
+                       "kind":  "krea2",
+                       "status":  "ok",
+                       "summary":  "krea2 experiments -\u003e ok: 1/1 Krea2 experiments generated",
+                       "finished_at":  "2026-12-10T21:30:14+08:00"
+                   },
+                   {
+                       "id":  "20261210T112307-4046",
+                       "kind":  "krea2",
+                       "status":  "ok",
+                       "summary":  "krea2 experiments -\u003e ok: 1/1 Krea2 experiments generated",
+                       "finished_at":  "2026-12-10T20:00:10+08:00"
+                   },
                    {
                        "id":  "20261210T112305-6a76",
                        "kind":  "krea2",
@@ -538,20 +552,6 @@
                        "status":  "ok",
                        "summary":  "krea2 -\u003e ok: packaged 3 file(s), 2506273 bytes from 20261210-151809",
                        "finished_at":  "2026-12-10T16:33:06+08:00"
-                   },
-                   {
-                       "id":  "20261210T081303-bd12",
-                       "kind":  "krea2",
-                       "status":  "ok",
-                       "summary":  "krea2 -\u003e ok: packaged 3 file(s), 3365495 bytes from 20261210-150833",
-                       "finished_at":  "2026-12-10T16:27:35+08:00"
-                   },
-                   {
-                       "id":  "20261210T081301-3fa9",
-                       "kind":  "krea2",
-                       "status":  "ok",
-                       "summary":  "krea2 -\u003e ok: packaged 3 file(s), 2462837 bytes from 20261210-145935",
-                       "finished_at":  "2026-12-10T16:23:33+08:00"
                    }
                ]
 }
