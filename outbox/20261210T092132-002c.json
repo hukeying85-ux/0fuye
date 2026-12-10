@@ -1,0 +1,26 @@
+{
+    "schema":  "cgmd.mailbox.result.v1",
+    "id":  "20261210T092132-002c",
+    "kind":  "krea2",
+    "status":  "ok",
+    "summary":  "krea2 -\u003e ok: packaged 3 file(s), 2233505 bytes from 20261210-165934",
+    "detail":  {
+                   "package_dir":  "20261210-165934",
+                   "files":  [
+                                 "results/cgmd/krea2/20261210-165934/receipt.json",
+                                 "results/cgmd/krea2/20261210-165934/spec.json",
+                                 "media/krea2/20261210-165934/krea2_remake122_seed77095001_832x1376_denoise0_42_steps10_res_multistep_delivery1248x2064.png"
+                             ],
+                   "bytes":  2233505
+               },
+    "logs_tail":  [
+
+                  ],
+    "note":  "package remake122 redo",
+    "requested_by":  "user",
+    "peer":  "hukeying85-ux/0fuye#arena/7ed6241a-0fuye",
+    "worker":  "DESKTOP-IEUDGS5",
+    "started_at":  "2026-12-10T17:23:48+08:00",
+    "finished_at":  "2026-12-10T17:23:48+08:00",
+    "seconds":  0.15
+}
