@@ -36,11 +36,11 @@
     "variants": [
       {
         "slug": "flower_desert",
-        "scene_zh": "a magical desert flower train, the two bears ride a small strawberry train through blooming cactus oasis, butterflies and colorful rocks"
+        "scene_zh": "沙漠花海：两人乘草莓小火车穿过开花绿洲"
       },
       {
         "slug": "constellation_train",
-        "scene_zh": "a strawberry train traveling through a starry night sky, the two bears lean out of the window toward constellations, clouds and a crescent moon"
+        "scene_zh": "星空列车：两人趴在窗口看星座、云朵和月亮"
       }
     ]
   },

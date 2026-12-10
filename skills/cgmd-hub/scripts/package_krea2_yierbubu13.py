@@ -49,12 +49,18 @@ def expected_from_specs(repo: Path) -> list[dict]:
     return rows
 
 
-def clean_image(source: Path, destination: Path, width: int, height: int) -> list[int]:
+def clean_image(source: Path, destination: Path, width: int, height: int,
+                source_number: int) -> list[int]:
     """Remove the generated dialogue band while preserving the source aspect."""
     if (width, height) == (768, 1376):
-        box = [80, 288, 688, 1376]
+        box = [121, 440, 647, 1376] if source_number == 122 else [87, 320, 681, 1376]
     elif (width, height) == (848, 1264):
-        box = [88, 256, 760, 1264]
+        if source_number == 123:
+            box = [142, 420, 705, 1264]
+        elif source_number == 124:
+            box = [176, 520, 672, 1264]
+        else:
+            box = [120, 352, 728, 1264]
     else:
         raise ValueError('unsupported Yier Bubu canvas %dx%d' % (width, height))
     with Image.open(source) as image:
@@ -138,7 +144,8 @@ def collect(repo: Path) -> dict:
                 continue
             sample = Path(experiment['sample'])
             if not sample.is_file():
-                sample = repo / 'media/krea2' / batch / sample.name
+                sample_name = str(experiment['sample']).replace('\\', '/').rsplit('/', 1)[-1]
+                sample = repo / 'media/krea2' / batch / sample_name
             if not sample.is_file():
                 continue
             selected[name] = {
@@ -159,7 +166,8 @@ def collect(repo: Path) -> dict:
         batch = choice['batch']
         delivery_name = '%d%s_%s.png' % (row['source_number'], row['variant'], row['slug'])
         destination = media_delivery / delivery_name
-        crop = clean_image(choice['sample'], destination, row['width'], row['height'])
+        crop = clean_image(choice['sample'], destination, row['width'], row['height'],
+                           row['source_number'])
         copied.append(destination)
         for source_name in ('receipt.json', 'spec.json'):
             source = choice['receipt_path'].parent / source_name
@@ -206,13 +214,22 @@ def collect(repo: Path) -> dict:
         '| 图 | 版本 | 新场景 | 尺寸 | 秒 | 文件 |',
         '|---|---|---|---:|---:|---|',
     ]
-    for record in records:
-        lines.append('| %d | %s | %s | %d×%d | %.2f | `%s` |' % (
-            record['source_number'], record['variant'], record['scene_zh'], record['width'],
-            record['height'], record['seconds'], record['delivery_path']))
-    for record in records:
-        lines += ['', '### %d%s · %s' % (record['source_number'], record['variant'], record['scene_zh']), '',
-                  '```text', record['prompt'], '```']
+    record_by_name = {record['name']: record for record in records}
+    for row in expected:
+        record = record_by_name.get(row['name'])
+        if record:
+            lines.append('| %d | %s | %s | %d×%d | %.2f | `%s` |' % (
+                row['source_number'], row['variant'], row['scene_zh'], row['width'],
+                row['height'], record['seconds'], record['delivery_path']))
+        else:
+            lines.append('| %d | %s | %s | %d×%d | 待生成 | — |' % (
+                row['source_number'], row['variant'], row['scene_zh'], row['width'], row['height']))
+    for row in expected:
+        record = record_by_name.get(row['name'])
+        status = '已完成 %.2fs' % record['seconds'] if record else '待生成'
+        lines += ['', '### %d%s · %s（%s）' % (
+            row['source_number'], row['variant'], row['scene_zh'], status), '',
+            '```text', row['prompt'], '```']
     readme = result_delivery / 'README_zh.md'
     readme.write_text('\n'.join(lines) + '\n', encoding='utf-8')
     copied.append(readme)

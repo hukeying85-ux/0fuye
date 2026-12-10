@@ -36,11 +36,11 @@
     "variants": [
       {
         "slug": "snow_sled",
-        "scene_zh": "a snowy forest delivery route, the two bears push a tiny sled filled with wrapped gifts, snowflakes and pine trees, one bear points to a distant cabin"
+        "scene_zh": "雪林快递：两人拉着礼物雪橇，白熊指向远处木屋"
       },
       {
         "slug": "seed_garden",
-        "scene_zh": "a sunny spring garden delivery, the two bears carry a wheelbarrow of flower seeds and watering cans, seedlings and butterflies, one bear waves to a ladybug"
+        "scene_zh": "春日花园：两人推着花种小车，白熊向瓢虫挥手"
       }
     ]
   },

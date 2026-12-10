@@ -36,11 +36,11 @@
     "variants": [
       {
         "slug": "bubble_aquarium",
-        "scene_zh": "a pastel underwater aquarium gacha shop, the brown bear turns the machine crank while the white bear holds a glowing bubble capsule containing a tiny heart, fish and bubbles"
+        "scene_zh": "水下扭蛋店：棕熊转动机器，白熊接到装着爱心的泡泡胶囊"
       },
       {
         "slug": "snow_lantern",
-        "scene_zh": "a snowy night gacha shop, the two bears in matching scarves receive a tiny glowing lantern capsule from the machine, warm windows and falling snow"
+        "scene_zh": "雪夜扭蛋店：两人戴着围巾，接到一盏小灯笼胶囊"
       }
     ]
   },

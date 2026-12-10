@@ -1,0 +1,69 @@
+{
+  "schema": "cgmd.krea2.experiments.v1",
+  "ok": true,
+  "experiments": [
+    {
+      "name": "ref121_rainy_window",
+      "width": 768,
+      "height": 1376,
+      "denoise": 0.58,
+      "seed": 77094384,
+      "steps": 10,
+      "cfg": 1.0,
+      "sampler": "res_multistep",
+      "scheduler": "simple",
+      "prompt": "high quality, very aesthetic, cute children's picture-book illustration, single vertical comic panel, exactly two characters, no additional characters, the exact same two characters as the reference image: a small white panda-like bear with round black ears, a black neck scarf, tiny black eyes and pink cheeks, and a small light-brown bear with round ears and yellow cheeks; keep their faces, body proportions, colors and outfits identical to the reference; thick clean outlines, soft pastel colors, gentle shading, warm storybook lighting, charming miniature magical everyday scene; a cozy apartment hallway on a rainy day, the white bear holds a transparent umbrella over a tiny potted flower while the brown bear carries yellow rain boots, puddles reflect the window light; both main characters fully visible, balanced composition, clean background, wordless illustration, no logo, no watermark.",
+      "loras": [],
+      "source_crop": [
+        80,
+        280,
+        608,
+        1088
+      ],
+      "shift": 3.1,
+      "ok": true,
+      "started_at": "2026-12-10T01:57:30Z",
+      "prompt_id": "d09c4593-2a4e-4ab2-a1cf-079231af969b",
+      "sample": "C:\\cgmd\\0fuye\\media\\krea2\\20261210-095707\\krea2_ref121_rainy_window_seed77094384_768x1376_denoise0_58_steps10_res_multistep.png",
+      "bytes": 1213389,
+      "sha256": "71a69cd30955e1fa423b72158c8a3890f1407ef094da05d6659b961139abb131",
+      "seconds": 192.91
+    },
+    {
+      "name": "ref121_star_jar",
+      "width": 768,
+      "height": 1376,
+      "denoise": 0.58,
+      "seed": 77094385,
+      "steps": 10,
+      "cfg": 1.0,
+      "sampler": "res_multistep",
+      "scheduler": "simple",
+      "prompt": "high quality, very aesthetic, cute children's picture-book illustration, single vertical comic panel, exactly two characters, no additional characters, the exact same two characters as the reference image: a small white panda-like bear with round black ears, a black neck scarf, tiny black eyes and pink cheeks, and a small light-brown bear with round ears and yellow cheeks; keep their faces, body proportions, colors and outfits identical to the reference; thick clean outlines, soft pastel colors, gentle shading, warm storybook lighting, charming miniature magical everyday scene; a peaceful bedroom at night, the white bear places a dark worry cloud into a glowing star jar while the brown bear tucks in a soft blanket, moonlight and floating stars; both main characters fully visible, balanced composition, clean background, wordless illustration, no logo, no watermark.",
+      "loras": [],
+      "source_crop": [
+        80,
+        280,
+        608,
+        1088
+      ],
+      "shift": 3.1,
+      "ok": true,
+      "started_at": "2026-12-10T02:00:42Z",
+      "prompt_id": "34b8a694-1e06-4afb-8291-c982517f832f",
+      "sample": "C:\\cgmd\\0fuye\\media\\krea2\\20261210-095707\\krea2_ref121_star_jar_seed77094385_768x1376_denoise0_58_steps10_res_multistep.png",
+      "bytes": 1156888,
+      "sha256": "db8fcabeba133dec7b55e7743d486e139f892b2548ca0e02b5eb3de9d5c4dcd0",
+      "seconds": 40.19
+    }
+  ],
+  "source": "C:\\cgmd\\0fuye\\media\\refs\\yierbubu\\round13\\ref121.png",
+  "source_sha256": "b16c16ada9e3b1effb13c2bc63ad894d3001c6ea99d3f00ed45153a0815fb913",
+  "prompt": "high quality, very aesthetic, cute children's picture-book illustration, single vertical comic panel, exactly two characters, no additional characters, the exact same two characters as the reference image: a small white panda-like bear with round black ears, a black neck scarf, tiny black eyes and pink cheeks, and a small light-brown bear with round ears and yellow cheeks; keep their faces, body proportions, colors and outfits identical to the reference; thick clean outlines, soft pastel colors, gentle shading, warm storybook lighting, charming miniature magical everyday scene; ",
+  "model": "krea2_turbo_fp8_scaled.safetensors",
+  "text_encoder": "qwen3vl_4b_fp8_scaled.safetensors",
+  "vae": "qwen_image_vae.safetensors",
+  "loras": [],
+  "summary": "2/2 Krea2 experiments generated",
+  "seconds": 255.41
+}

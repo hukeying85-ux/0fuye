@@ -36,11 +36,11 @@
     "variants": [
       {
         "slug": "rainy_window",
-        "scene_zh": "a cozy apartment hallway on a rainy day, the white bear holds a transparent umbrella over a tiny potted flower while the brown bear carries yellow rain boots, puddles reflect the window light"
+        "scene_zh": "雨天门廊：白熊撑透明小伞护住盆栽，棕熊提着黄色雨靴"
       },
       {
         "slug": "star_jar",
-        "scene_zh": "a peaceful bedroom at night, the white bear places a dark worry cloud into a glowing star jar while the brown bear tucks in a soft blanket, moonlight and floating stars"
+        "scene_zh": "夜晚卧室：白熊把烦恼云装进星光罐，棕熊掖好毯子"
       }
     ]
   },

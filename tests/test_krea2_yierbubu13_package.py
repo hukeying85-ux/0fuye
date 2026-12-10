@@ -82,7 +82,7 @@ def test_complete_package_cleans_twenty_images(tmp_path):
     first = manifest['records'][0]
     assert first['delivery_path'].endswith('121A_variant_a.png')
     assert first['seconds'] == 10.0
-    assert first['delivery_crop'] == [80, 288, 688, 1376]
+    assert first['delivery_crop'] == [87, 320, 681, 1376]
     with Image.open(tmp_path / first['delivery_path']) as image:
         assert image.size == (768, 1376)
     assert (tmp_path / 'media/krea2/yierbubu13_delivery/yierbubu13_contact.jpg').is_file()

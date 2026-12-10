@@ -36,11 +36,11 @@
     "variants": [
       {
         "slug": "sky_submarine",
-        "scene_zh": "a transparent bubble submarine floating above a pastel city, the two bears look out at clouds and rooftops, birds and a rainbow"
+        "scene_zh": "天空泡泡潜水艇：两人俯瞰粉彩城市、云朵和彩虹"
       },
       {
         "slug": "jungle_river",
-        "scene_zh": "a transparent bubble submarine exploring a jungle river, the two bears wave to frogs and fireflies, lush leaves and sparkling water"
+        "scene_zh": "丛林河流泡泡潜水艇：两人向青蛙和萤火虫挥手"
       }
     ]
   },

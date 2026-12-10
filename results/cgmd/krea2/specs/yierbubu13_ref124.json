@@ -36,11 +36,11 @@
     "variants": [
       {
         "slug": "cloud_bakery",
-        "scene_zh": "a midnight cloud bakery, the white bear hugs a warm bread pillow while the brown bear arranges soft pillows on a cloud bed, shelves of bread and golden lights"
+        "scene_zh": "午夜云朵面包店：白熊抱着面包枕头，棕熊整理云朵床铺"
       },
       {
         "slug": "rooftop_breakfast",
-        "scene_zh": "a sunrise rooftop breakfast, the two bears carry a basket of bread pillows and jam, a small table with cups, birds and morning clouds"
+        "scene_zh": "日出屋顶早餐：两人提着面包枕头和果酱篮"
       }
     ]
   },

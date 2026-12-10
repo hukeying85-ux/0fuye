@@ -36,11 +36,11 @@
     "variants": [
       {
         "slug": "winter_cocoa",
-        "scene_zh": "a winter night good-night vending machine, the white bear receives a warm scarf while the brown bear holds a cup of cocoa, snow and glowing hearts"
+        "scene_zh": "冬夜贩卖机：白熊接到暖围巾，棕熊拿着热可可"
       },
       {
         "slug": "space_dreams",
-        "scene_zh": "a space station good-night vending machine, the two bears in soft pajamas catch a falling dream star, planets and zero-gravity sparkles"
+        "scene_zh": "空间站贩卖机：两人穿着睡衣接住一颗梦境星星"
       }
     ]
   },

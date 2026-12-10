@@ -36,11 +36,11 @@
     "variants": [
       {
         "slug": "firefly_forest",
-        "scene_zh": "a forest moon charging station, the white bear connects a firefly lantern to a crescent-shaped charger while the brown bear holds a cable, glowing mushrooms and fireflies"
+        "scene_zh": "森林月亮充电站：白熊给萤火虫灯充电，棕熊扶着电线"
       },
       {
         "slug": "seashell_phone",
-        "scene_zh": "a quiet seaside at night, the two bears charge a glowing shell phone with moonlight, gentle waves, star reflections and a small lantern"
+        "scene_zh": "海边月光充电站：两人给发光贝壳手机充月光"
       }
     ]
   },
