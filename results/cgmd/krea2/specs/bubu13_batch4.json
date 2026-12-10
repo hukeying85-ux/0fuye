@@ -1,0 +1,36 @@
+{
+ "action": "experiments",
+ "spec": {
+  "source_dir": "C:/cgmd/0fuye/media/refs/yierbubu/round13",
+  "source_index": 1,
+  "prompt": "masterpiece, best quality, very aesthetic, cute picture-book bears",
+  "experiments": [
+   {
+    "name": "ref130_dream_cocoa",
+    "width": 768,
+    "height": 1376,
+    "denoise": 0.58,
+    "seed": 77094090,
+    "steps": 10,
+    "cfg": 1.0,
+    "sampler": "res_multistep",
+    "scheduler": "simple",
+    "shift": 3.1,
+    "prompt": "masterpiece, best quality, very aesthetic, cute children's picture-book illustration, single vertical comic panel, the exact same two characters as the reference image: a small white panda-like bear with round black ears, a black neck scarf, tiny black eyes and pink cheeks, and a small light-brown bear with round ears and yellow cheeks; keep their faces, body proportions, colors and outfits identical to the reference; thick clean outlines, soft pastel colors, gentle shading, warm storybook lighting, charming miniature magical everyday scene; a quiet night street, the goodnight vending machine dispenses two warm cocoa cans, the bears hug the cans to warm their paws, soft glowing signs; both characters fully visible, balanced composition, clean background, no text, no letters, no speech bubbles, no logo, no watermark."
+   },
+   {
+    "name": "ref130_pajama_parade",
+    "width": 768,
+    "height": 1376,
+    "denoise": 0.58,
+    "seed": 77094091,
+    "steps": 10,
+    "cfg": 1.0,
+    "sampler": "res_multistep",
+    "scheduler": "simple",
+    "shift": 3.1,
+    "prompt": "masterpiece, best quality, very aesthetic, cute children's picture-book illustration, single vertical comic panel, the exact same two characters as the reference image: a small white panda-like bear with round black ears, a black neck scarf, tiny black eyes and pink cheeks, and a small light-brown bear with round ears and yellow cheeks; keep their faces, body proportions, colors and outfits identical to the reference; thick clean outlines, soft pastel colors, gentle shading, warm storybook lighting, charming miniature magical everyday scene; a pajama parade down the lantern-lit goodnight street, the two bears march hugging pillows and a string of star lights, cozy night mood; both characters fully visible, balanced composition, clean background, no text, no letters, no speech bubbles, no logo, no watermark."
+   }
+  ]
+ }
+}
