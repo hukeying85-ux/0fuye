@@ -1,0 +1,27 @@
+{
+    "schema":  "cgmd.mailbox.result.v1",
+    "id":  "20261210T052436-25ab",
+    "kind":  "krea2",
+    "status":  "ok",
+    "summary":  "krea2 -\u003e ok: packaged 4 file(s), 2385266 bytes from 20261210-130430",
+    "detail":  {
+                   "package_dir":  "20261210-130430",
+                   "files":  [
+                                 "results/cgmd/krea2/20261210-130430/receipt.json",
+                                 "results/cgmd/krea2/20261210-130430/spec.json",
+                                 "media/krea2/20261210-130430/krea2_ref130_dream_cocoa_seed77094090_768x1376_denoise0_58_steps10_res_multistep.png",
+                                 "media/krea2/20261210-130430/krea2_ref130_pajama_parade_seed77094091_768x1376_denoise0_58_steps10_res_multistep.png"
+                             ],
+                   "bytes":  2385266
+               },
+    "logs_tail":  [
+
+                  ],
+    "note":  "bubu r13 package 20261210-130430",
+    "requested_by":  "user",
+    "peer":  "hukeying85-ux/0fuye#arena/7ed6241a-0fuye",
+    "worker":  "DESKTOP-IEUDGS5",
+    "started_at":  "2026-12-10T13:38:32+08:00",
+    "finished_at":  "2026-12-10T13:38:32+08:00",
+    "seconds":  0.15
+}
