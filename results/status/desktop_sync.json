@@ -1,11 +1,11 @@
 {
     "schema":  "cgmd.desksync.v1",
-    "synced_at":  "2026-10-29T16:24:46+08:00",
+    "synced_at":  "2026-12-07T09:15:28+08:00",
     "host":  "DESKTOP-IEUDGS5",
     "repo":  "C:\\cgmd\\0fuye",
-    "branch":  "arena/32cd826e-0fuye",
-    "from_sha":  "ce937176990797ffa266de4a8b987ed0578aa5de",
-    "to_sha":  "ce937176990797ffa266de4a8b987ed0578aa5de",
+    "branch":  "arena/4dd6f102-0fuye",
+    "from_sha":  "e40b8671b52e2eb04ed84f5c4509ded161aad0d9",
+    "to_sha":  "e40b8671b52e2eb04ed84f5c4509ded161aad0d9",
     "incoming":  0,
     "desk":  {
                  "requested":  true,
@@ -23,5 +23,5 @@
                       "exit_code":  6,
                       "summary":  "15 pass / 3 warn / 0 fail"
                   },
-    "seconds":  47.7
+    "seconds":  63.7
 }
