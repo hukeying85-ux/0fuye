@@ -1,7 +1,7 @@
 {
   "source_dir": "C:/cgmd/0fuye/media/refs/yierbubu/round13",
   "source_index": 8,
-  "prompt": "masterpiece, best quality, very aesthetic, cute children's picture-book illustration, single vertical comic panel, the exact same two characters as the reference image: a small white panda-like bear with round black ears, a black neck scarf, tiny black eyes and pink cheeks, and a small light-brown bear with round ears and yellow cheeks; keep their faces, body proportions, colors and outfits identical to the reference; thick clean outlines, soft pastel colors, gentle shading, warm storybook lighting, charming miniature magical everyday scene; ",
+  "prompt": "high quality, very aesthetic, cute children's picture-book illustration, single vertical comic panel, exactly two characters, no additional characters, the exact same two characters as the reference image: a small white panda-like bear with round black ears, a black neck scarf, tiny black eyes and pink cheeks, and a small light-brown bear with round ears and yellow cheeks; keep their faces, body proportions, colors and outfits identical to the reference; thick clean outlines, soft pastel colors, gentle shading, warm storybook lighting, charming miniature magical everyday scene; ",
   "experiments": [
     {
       "name": "ref128_cloud_rainbow",
@@ -14,7 +14,7 @@
       "sampler": "res_multistep",
       "scheduler": "simple",
       "shift": 3.1,
-      "prompt": "masterpiece, best quality, very aesthetic, cute children's picture-book illustration, single vertical comic panel, the exact same two characters as the reference image: a small white panda-like bear with round black ears, a black neck scarf, tiny black eyes and pink cheeks, and a small light-brown bear with round ears and yellow cheeks; keep their faces, body proportions, colors and outfits identical to the reference; thick clean outlines, soft pastel colors, gentle shading, warm storybook lighting, charming miniature magical everyday scene; a cloud-top rainbow repair shop, the white bear stitches a small rainbow with a needle while the brown bear holds a spool of colorful thread, birds and soft clouds; both characters fully visible, balanced composition, clean background, no text, no letters, no speech bubbles, no logo, no watermark."
+      "prompt": "high quality, very aesthetic, cute children's picture-book illustration, single vertical comic panel, exactly two characters, no additional characters, the exact same two characters as the reference image: a small white panda-like bear with round black ears, a black neck scarf, tiny black eyes and pink cheeks, and a small light-brown bear with round ears and yellow cheeks; keep their faces, body proportions, colors and outfits identical to the reference; thick clean outlines, soft pastel colors, gentle shading, warm storybook lighting, charming miniature magical everyday scene; a cloud-top rainbow repair shop, the white bear stitches a small rainbow with a needle while the brown bear holds a spool of colorful thread, birds and soft clouds; both main characters fully visible, balanced composition, clean background, wordless illustration, no logo, no watermark."
     },
     {
       "name": "ref128_bubble_rainbow",
@@ -27,7 +27,7 @@
       "sampler": "res_multistep",
       "scheduler": "simple",
       "shift": 3.1,
-      "prompt": "masterpiece, best quality, very aesthetic, cute children's picture-book illustration, single vertical comic panel, the exact same two characters as the reference image: a small white panda-like bear with round black ears, a black neck scarf, tiny black eyes and pink cheeks, and a small light-brown bear with round ears and yellow cheeks; keep their faces, body proportions, colors and outfits identical to the reference; thick clean outlines, soft pastel colors, gentle shading, warm storybook lighting, charming miniature magical everyday scene; an underwater rainbow repair shop inside a bubble, the two bears patch a shimmering bubble rainbow, tiny fish and coral, sparkling water; both characters fully visible, balanced composition, clean background, no text, no letters, no speech bubbles, no logo, no watermark."
+      "prompt": "high quality, very aesthetic, cute children's picture-book illustration, single vertical comic panel, exactly two characters, no additional characters, the exact same two characters as the reference image: a small white panda-like bear with round black ears, a black neck scarf, tiny black eyes and pink cheeks, and a small light-brown bear with round ears and yellow cheeks; keep their faces, body proportions, colors and outfits identical to the reference; thick clean outlines, soft pastel colors, gentle shading, warm storybook lighting, charming miniature magical everyday scene; an underwater rainbow repair shop inside a bubble, the two bears patch a shimmering bubble rainbow, tiny fish and coral, sparkling water; both main characters fully visible, balanced composition, clean background, wordless illustration, no logo, no watermark."
     }
   ],
   "notes_zh": {
