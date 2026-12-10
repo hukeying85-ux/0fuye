@@ -139,6 +139,18 @@ def test_an_overlapping_poll_cannot_clear_the_lock_owners_pid(poll_source):
     )
 
 
+def test_operator_excluded_peer_branches_are_cancelled_not_run():
+    source = _read(MAILBOX)
+    for branch in ("arena/71b0ac68-0fuye", "arena/7de2a812-0fuye"):
+        assert "'" + branch + "'" in source
+        assert "'" + branch + "-jobs'" in source
+    assert "function Cancel-PeerRefJobs" in source
+    assert "cancelled per operator request; branch removed from the queue" in source
+    assert "$script:SkippedPeerRefs -notcontains" in source
+    assert "$activeJobRef = $activeBranch + '-jobs'" in source
+    assert "-PeerRef $cancelRef" in source
+
+
 # ---------------------------------------------------------------------------
 # the silent entry point and the task that starts it
 # ---------------------------------------------------------------------------
