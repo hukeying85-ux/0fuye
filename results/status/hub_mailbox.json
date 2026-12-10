@@ -1,6 +1,6 @@
 {
     "schema":  "cgmd.mailbox.worker.v1",
-    "generated_at":  "2026-12-10T06:38:37+08:00",
+    "generated_at":  "2026-12-10T10:15:32+08:00",
     "host":  "DESKTOP-IEUDGS5",
     "ref":  "hub/mailbox",
     "state":  "ran",
@@ -177,66 +177,66 @@
                      "20261208T065542-765c":  1
                  },
     "log_tail":  [
-                     "2026-12-10 02:52:17 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-10 02:56:14 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-10 03:00:24 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-10 03:04:14 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-10 03:08:14 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-10 03:12:19 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-10 03:16:15 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-10 03:20:28 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-10 03:24:14 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-10 03:28:14 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-10 03:32:18 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-10 03:36:15 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-10 03:41:26 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-10 03:46:13 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-10 03:50:24 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-10 03:54:13 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-10 03:58:12 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-10 04:02:17 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-10 04:06:14 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-10 04:10:23 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-10 04:14:13 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-10 04:18:13 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-10 04:22:17 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-10 04:26:14 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-10 04:30:24 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-10 04:34:14 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-10 04:38:14 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-10 04:42:18 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-10 04:46:14 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-10 04:50:25 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-10 04:54:13 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-10 04:58:13 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-10 05:02:17 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-10 05:06:14 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-10 05:10:23 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-10 05:14:13 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-10 05:18:13 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-10 05:22:18 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-10 05:26:14 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-10 05:30:25 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-10 05:34:13 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-10 05:38:14 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-10 05:42:18 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-10 05:46:14 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-10 05:50:25 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-10 05:54:13 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-10 05:58:13 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-10 06:02:17 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-10 06:06:13 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-10 06:10:22 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-10 06:14:14 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-10 06:18:13 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-10 06:22:19 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-10 06:23:18 [INFO] job kind=comic",
-                     "2026-12-10 06:23:23 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261209T222115-b277 (comic) -\u003e ok: comic auto -\u003e ok: models-survey exit 0; comic-deploy exit 0; models-install exit 0; models-verify exit 0",
-                     "2026-12-10 06:26:14 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-10 06:27:13 [INFO] job kind=deskfix",
-                     "2026-12-10 06:30:54 [WARN] panel did not come back on 18765: stopped any ArenaDesk.exe | arena-desk-panel started | launch_panel.ps1 run | direct pythonw.exe server.py --port 18765 | nothing listening on 18765 or 8765",
-                     "2026-12-10 06:32:46 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261209T222357-38ad (deskfix) -\u003e fail: panel DOWN | boot task trigger 1 | launched False | self-heal broken | branch arena/71b0ac68-0fuye",
-                     "2026-12-10 06:35:17 [INFO] mailbox: 0 queued, running at most 1"
+                     "2026-12-10 07:28:14 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-10 07:28:31 [WARN] peer hukeying85-ux/JevHarness unreachable: hub/mailbox: git.exe : fatal: unable to access \u0027https://github.com/hukeying85-ux/JevHarness.git/\u0027: Empty reply from server",
+                     "所在位置 C:\\cgmd\\0fuye\\skills\\cgmd-hub\\runner\\Invoke-",
+                     "2026-12-10 07:32:18 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-10 07:36:14 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-10 07:39:31 [WARN] peer hukeying85-ux/AgentArena unreachable: arena/7ed6241a-0fuye: git.exe : fatal: unable to access \u0027https://github.com/hukeying85-ux/AgentArena.git/\u0027: schannel: failed to receive hands",
+                     "hake, SSL/TLS connection failed",
+                     "所在位置 C | arena/01a090f5-agentarena: git.exe : fatal: unable to access \u0027https://github.com/hukeying85-ux/AgentArena.git/\u0027: schannel: failed to receive hands",
+                     "hake, SSL/TLS connection failed",
+                     "所在位置 C | arena/01a09141-agentarena: git.exe : fatal: unable to access \u0027https://github.com/hukeying85-ux/AgentArena.git/\u0027: schannel: failed to receive hands",
+                     "hake, SSL/TLS connection failed",
+                     "所在位置 C",
+                     "2026-12-10 08:00:24 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-10 08:05:13 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-10 08:09:24 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-10 08:13:13 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-10 08:17:17 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-10 08:21:13 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-10 08:25:26 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-10 08:29:13 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-10 08:33:13 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-10 08:37:18 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-10 08:41:14 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-10 08:45:25 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-10 08:49:14 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-10 08:53:13 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-10 08:57:18 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-10 09:01:14 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-10 09:05:23 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-10 09:10:24 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-10 09:14:15 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-10 09:15:05 [INFO] job kind=deskfix",
+                     "2026-12-10 09:18:48 [WARN] panel did not come back on 18765: stopped any ArenaDesk.exe | arena-desk-panel started | launch_panel.ps1 run | direct pythonw.exe server.py --port 18765 | nothing listening on 18765 or 8765",
+                     "2026-12-10 09:20:37 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/71b0ac68-0fuye-jobs] job 20261210T011216-2ad4 (deskfix) -\u003e fail: panel DOWN | boot task trigger 1 | launched False | self-heal broken | branch arena/71b0ac68-0fuye",
+                     "2026-12-10 09:23:15 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-10 09:24:02 [INFO] job kind=krea2",
+                     "2026-12-10 09:28:48 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/71b0ac68-0fuye-jobs] job 20261210T012242-af0a (krea2) -\u003e ok: krea2 experiments -\u003e ok: 2/2 Krea2 experiments generated",
+                     "2026-12-10 09:31:16 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-10 09:32:29 [INFO] job kind=video",
+                     "2026-12-10 09:32:34 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/9f31a401-0fuye-jobs] job 20261210T012348-6f32 (video) -\u003e ok: video survey -\u003e ok: survey: NVIDIA RTX A4000, torch 2.14.1+cu126 cuda=True, ffmpeg yes, models 3/3, 1.3 TB free",
+                     "2026-12-10 09:35:26 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-10 09:36:15 [INFO] job kind=krea2",
+                     "2026-12-10 09:40:27 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/71b0ac68-0fuye-jobs] job 20261210T013310-2249 (krea2) -\u003e ok: krea2 experiments -\u003e ok: 2/2 Krea2 experiments generated",
+                     "2026-12-10 09:43:17 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-10 09:44:06 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/9f31a401-0fuye-jobs] job 20261210T013525-4fa0 (unknown) -\u003e error: peer request JSON could not be parsed",
+                     "2026-12-10 09:47:15 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-10 09:48:06 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/9f31a401-0fuye-jobs] job 20261210T014737-i2v132-aceebf832793 (unknown) -\u003e error: peer request JSON could not be parsed",
+                     "2026-12-10 09:51:26 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-10 09:52:38 [INFO] job kind=krea2",
+                     "2026-12-10 09:52:39 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/000-krea2-tuning-jobs] job 20261210T011508-b0ef (krea2) -\u003e fail: krea2 experiments -\u003e fail: Krea2 experiment batch failed",
+                     "2026-12-10 09:55:15 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-10 09:57:07 [INFO] job kind=krea2",
+                     "2026-12-10 10:01:23 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/71b0ac68-0fuye-jobs] job 20261210T014450-3d9e (krea2) -\u003e ok: krea2 experiments -\u003e ok: 2/2 Krea2 experiments generated",
+                     "2026-12-10 10:04:18 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-10 10:05:02 [INFO] job kind=ping",
+                     "2026-12-10 10:05:03 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/9f31a401-0fuye-jobs] job 20261210T015918-f9df (ping) -\u003e ok: DESKTOP-IEUDGS5 alive, gmx 2025.1, 1 gpu(s)",
+                     "2026-12-10 10:07:15 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-10 10:08:02 [INFO] job kind=deskfix",
+                     "2026-12-10 10:11:44 [WARN] panel did not come back on 18765: stopped any ArenaDesk.exe | arena-desk-panel started | launch_panel.ps1 run | direct pythonw.exe server.py --port 18765 | nothing listening on 18765 or 8765",
+                     "2026-12-10 10:13:33 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/9f31a401-0fuye-jobs] job 20261210T020659-cbe0 (deskfix) -\u003e fail: panel DOWN | boot task trigger 1 | launched False | self-heal broken | branch arena/9f31a401-0fuye"
                  ],
     "call_tail":  [
 
@@ -268,9 +268,9 @@
                   },
                   {
                       "peer":  "hukeying85-ux/0fuye#arena/7ed6241a-0fuye",
-                      "status":  "empty",
-                      "ran":  0,
-                      "note":  "31 branch(es) scanned",
+                      "status":  "ran",
+                      "ran":  1,
+                      "note":  "33 branch(es) scanned",
                       "refs":  [
                                    "arena/7ed6241a-0fuye",
                                    "arena/000-deploy-jobs",
@@ -296,6 +296,8 @@
                                    "arena/88ba3795-0fuye",
                                    "arena/95a370ee-0fuye",
                                    "arena/95a370ee-0fuye-jobs",
+                                   "arena/9f31a401-0fuye",
+                                   "arena/9f31a401-0fuye-jobs",
                                    "arena/ddd00a95-0fuye",
                                    "arena/ddd00a95-0fuye-jobs",
                                    "arena/e0596827-0fuye",
@@ -398,9 +400,84 @@
                   }
               ],
     "processed":  [
-
+                      {
+                          "id":  "20261210T020659-cbe0",
+                          "kind":  "deskfix",
+                          "status":  "fail",
+                          "summary":  "panel DOWN | boot task trigger 1 | launched False | self-heal broken | branch arena/9f31a401-0fuye"
+                      }
                   ],
     "recent":  [
+                   {
+                       "id":  "20261210T020659-cbe0",
+                       "kind":  "deskfix",
+                       "status":  "fail",
+                       "summary":  "panel DOWN | boot task trigger 1 | launched False | self-heal broken | branch arena/9f31a401-0fuye",
+                       "finished_at":  "2026-12-10T10:13:33+08:00"
+                   },
+                   {
+                       "id":  "20261210T015918-f9df",
+                       "kind":  "ping",
+                       "status":  "ok",
+                       "summary":  "DESKTOP-IEUDGS5 alive, gmx 2025.1, 1 gpu(s)",
+                       "finished_at":  "2026-12-10T10:05:03+08:00"
+                   },
+                   {
+                       "id":  "20261210T014450-3d9e",
+                       "kind":  "krea2",
+                       "status":  "ok",
+                       "summary":  "krea2 experiments -\u003e ok: 2/2 Krea2 experiments generated",
+                       "finished_at":  "2026-12-10T10:01:23+08:00"
+                   },
+                   {
+                       "id":  "20261210T011508-b0ef",
+                       "kind":  "krea2",
+                       "status":  "fail",
+                       "summary":  "krea2 experiments -\u003e fail: Krea2 experiment batch failed",
+                       "finished_at":  "2026-12-10T09:52:39+08:00"
+                   },
+                   {
+                       "id":  "20261210T014737-i2v132-aceebf832793",
+                       "kind":  "unknown",
+                       "status":  "error",
+                       "summary":  "peer request JSON could not be parsed",
+                       "finished_at":  "2026-12-10T09:48:06+08:00"
+                   },
+                   {
+                       "id":  "20261210T013525-4fa0",
+                       "kind":  "unknown",
+                       "status":  "error",
+                       "summary":  "peer request JSON could not be parsed",
+                       "finished_at":  "2026-12-10T09:44:06+08:00"
+                   },
+                   {
+                       "id":  "20261210T013310-2249",
+                       "kind":  "krea2",
+                       "status":  "ok",
+                       "summary":  "krea2 experiments -\u003e ok: 2/2 Krea2 experiments generated",
+                       "finished_at":  "2026-12-10T09:40:27+08:00"
+                   },
+                   {
+                       "id":  "20261210T012348-6f32",
+                       "kind":  "video",
+                       "status":  "ok",
+                       "summary":  "video survey -\u003e ok: survey: NVIDIA RTX A4000, torch 2.14.1+cu126 cuda=True, ffmpeg yes, models 3/3, 1.3 TB free",
+                       "finished_at":  "2026-12-10T09:32:34+08:00"
+                   },
+                   {
+                       "id":  "20261210T012242-af0a",
+                       "kind":  "krea2",
+                       "status":  "ok",
+                       "summary":  "krea2 experiments -\u003e ok: 2/2 Krea2 experiments generated",
+                       "finished_at":  "2026-12-10T09:28:48+08:00"
+                   },
+                   {
+                       "id":  "20261210T011216-2ad4",
+                       "kind":  "deskfix",
+                       "status":  "fail",
+                       "summary":  "panel DOWN | boot task trigger 1 | launched False | self-heal broken | branch arena/71b0ac68-0fuye",
+                       "finished_at":  "2026-12-10T09:20:37+08:00"
+                   },
                    {
                        "id":  "20261209T222357-38ad",
                        "kind":  "deskfix",
@@ -470,76 +547,6 @@
                        "status":  "error",
                        "summary":  "peer request JSON could not be parsed",
                        "finished_at":  "2026-12-09T23:54:01+08:00"
-                   },
-                   {
-                       "id":  "20261209T154906-d927",
-                       "kind":  "unknown",
-                       "status":  "error",
-                       "summary":  "peer request JSON could not be parsed",
-                       "finished_at":  "2026-12-09T23:50:06+08:00"
-                   },
-                   {
-                       "id":  "20261209T154354-a972",
-                       "kind":  "krea2",
-                       "status":  "unsupported",
-                       "summary":  "krea2: package_dir has no results receipt.json",
-                       "finished_at":  "2026-12-09T23:46:04+08:00"
-                   },
-                   {
-                       "id":  "20261209T135007-5119",
-                       "kind":  "krea2",
-                       "status":  "ok",
-                       "summary":  "krea2 experiments -\u003e ok: 1/1 Krea2 experiments generated",
-                       "finished_at":  "2026-12-09T23:41:15+08:00"
-                   },
-                   {
-                       "id":  "20261209T135006-0efa",
-                       "kind":  "krea2",
-                       "status":  "ok",
-                       "summary":  "krea2 experiments -\u003e ok: 1/1 Krea2 experiments generated",
-                       "finished_at":  "2026-12-09T23:28:00+08:00"
-                   },
-                   {
-                       "id":  "20261209T135004-f796",
-                       "kind":  "krea2",
-                       "status":  "ok",
-                       "summary":  "krea2 experiments -\u003e ok: 1/1 Krea2 experiments generated",
-                       "finished_at":  "2026-12-09T23:19:16+08:00"
-                   },
-                   {
-                       "id":  "20261209T135002-8ce1",
-                       "kind":  "krea2",
-                       "status":  "ok",
-                       "summary":  "krea2 experiments -\u003e ok: 1/1 Krea2 experiments generated",
-                       "finished_at":  "2026-12-09T23:10:06+08:00"
-                   },
-                   {
-                       "id":  "20261209T142234-500d",
-                       "kind":  "krea2",
-                       "status":  "ok",
-                       "summary":  "krea2 experiments -\u003e ok: 6/6 Krea2 experiments generated",
-                       "finished_at":  "2026-12-09T23:01:47+08:00"
-                   },
-                   {
-                       "id":  "20261209T135001-5ded",
-                       "kind":  "krea2",
-                       "status":  "ok",
-                       "summary":  "krea2 experiments -\u003e ok: 1/1 Krea2 experiments generated",
-                       "finished_at":  "2026-12-09T22:46:13+08:00"
-                   },
-                   {
-                       "id":  "20261209T134959-1bc9",
-                       "kind":  "krea2",
-                       "status":  "ok",
-                       "summary":  "krea2 experiments -\u003e ok: 1/1 Krea2 experiments generated",
-                       "finished_at":  "2026-12-09T22:38:13+08:00"
-                   },
-                   {
-                       "id":  "20261209T134958-ed87",
-                       "kind":  "krea2",
-                       "status":  "ok",
-                       "summary":  "krea2 experiments -\u003e ok: 1/1 Krea2 experiments generated",
-                       "finished_at":  "2026-12-09T22:30:09+08:00"
                    }
                ]
 }
