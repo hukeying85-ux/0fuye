@@ -124,6 +124,21 @@ def test_a_stale_lock_held_by_a_wedged_poll_is_force_released(watchdog_source):
     assert "still held after process cleanup" in watchdog_source
 
 
+def test_an_overlapping_poll_cannot_clear_the_lock_owners_pid(poll_source):
+    """A scheduled loser reaches finally too; only the lock owner cleans up."""
+    clear_body = re.search(
+        r"function Clear-PollPid\s*\{(.*?)\n\}", poll_source, re.S
+    ).group(1)
+    assert "if ($null -eq $script:Lock) { return }" in clear_body
+    assert "$ownerPid -ne $PID" in clear_body
+
+    finally_body = poll_source.rsplit("\nfinally {", 1)[1]
+    assert re.search(
+        r"if \(\$null -ne \$script:Lock\)\s*\{\s*Clear-PollPid",
+        finally_body,
+    )
+
+
 # ---------------------------------------------------------------------------
 # the silent entry point and the task that starts it
 # ---------------------------------------------------------------------------
