@@ -1,17 +1,17 @@
 {
     "schema":  "cgmd.mailbox.worker.v1",
-    "generated_at":  "2026-12-10T13:31:11+08:00",
+    "generated_at":  "2026-12-10T13:35:01+08:00",
     "host":  "DESKTOP-IEUDGS5",
     "ref":  "hub/mailbox",
     "state":  "ran",
     "branch_created":  false,
     "init_note":  "",
     "worktree":  "C:\\cgmd\\0fuye\\skills\\cgmd-hub\\state\\mailbox",
-    "queued":  1,
+    "queued":  0,
     "max_jobs":  1,
     "allow_shell":  false,
     "inbox":  [
-                  "selftest-20261210T132718.json"
+
               ],
     "attempts":  {
                      "20261029T063704-9a27":  1,
@@ -178,9 +178,6 @@
                      "selftest-20261210T132718":  1
                  },
     "log_tail":  [
-                     "2026-12-10 10:20:13 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-10 10:21:26 [INFO] job kind=krea2",
-                     "2026-12-10 10:28:22 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/000-krea2-tuning-jobs] job 20261210T021049-31d5 (krea2) -\u003e ok: krea2 experiments -\u003e ok: 6/6 Krea2 experiments generated",
                      "2026-12-10 10:31:25 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-10 10:32:17 [INFO] job kind=krea2",
                      "2026-12-10 10:36:25 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/71b0ac68-0fuye-jobs] job 20261210T014452-9a7f (krea2) -\u003e ok: krea2 experiments -\u003e ok: 2/2 Krea2 experiments generated",
@@ -237,7 +234,10 @@
                      "2026-12-10 13:27:18 [INFO] job kind=ping",
                      "2026-12-10 13:27:19 [INFO] job selftest-20261210T132718 (ping) -\u003e ok: DESKTOP-IEUDGS5 alive, gmx 2025.1, 1 gpu(s)",
                      "2026-12-10 13:28:48 [INFO] job kind=krea2",
-                     "2026-12-10 13:28:49 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/000-krea2-tuning-jobs] job 20261210T052431-33ee (krea2) -\u003e unsupported: krea2: package_dir has no results receipt.json"
+                     "2026-12-10 13:28:49 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/000-krea2-tuning-jobs] job 20261210T052431-33ee (krea2) -\u003e unsupported: krea2: package_dir has no results receipt.json",
+                     "2026-12-10 13:32:16 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-10 13:32:30 [INFO] job kind=krea2",
+                     "2026-12-10 13:32:30 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/000-krea2-tuning-jobs] job 20261210T052433-47cf (krea2) -\u003e ok: krea2 -\u003e ok: packaged 8 file(s), 7106907 bytes from 20261210-124353"
                  ],
     "call_tail":  [
 
@@ -406,19 +406,20 @@
               ],
     "processed":  [
                       {
-                          "id":  "selftest-20261210T132718",
-                          "kind":  "ping",
-                          "status":  "ok",
-                          "summary":  "DESKTOP-IEUDGS5 alive, gmx 2025.1, 1 gpu(s)"
-                      },
-                      {
-                          "id":  "20261210T052431-33ee",
+                          "id":  "20261210T052433-47cf",
                           "kind":  "krea2",
-                          "status":  "unsupported",
-                          "summary":  "krea2: package_dir has no results receipt.json"
+                          "status":  "ok",
+                          "summary":  "krea2 -\u003e ok: packaged 8 file(s), 7106907 bytes from 20261210-124353"
                       }
                   ],
     "recent":  [
+                   {
+                       "id":  "20261210T052433-47cf",
+                       "kind":  "krea2",
+                       "status":  "ok",
+                       "summary":  "krea2 -\u003e ok: packaged 8 file(s), 7106907 bytes from 20261210-124353",
+                       "finished_at":  "2026-12-10T13:32:30+08:00"
+                   },
                    {
                        "id":  "selftest-20261210T132718",
                        "kind":  "ping",
@@ -551,13 +552,6 @@
                        "status":  "ok",
                        "summary":  "krea2 experiments -\u003e ok: 2/2 Krea2 experiments generated",
                        "finished_at":  "2026-12-10T10:44:38+08:00"
-                   },
-                   {
-                       "id":  "20261210T014452-9a7f",
-                       "kind":  "krea2",
-                       "status":  "ok",
-                       "summary":  "krea2 experiments -\u003e ok: 2/2 Krea2 experiments generated",
-                       "finished_at":  "2026-12-10T10:36:25+08:00"
                    }
                ]
 }
