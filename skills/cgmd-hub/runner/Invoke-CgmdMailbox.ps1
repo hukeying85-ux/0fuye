@@ -70,6 +70,16 @@ $script:Stopped = $false
 $script:PeerJobs = @()
 $script:PeerAnswers = @()
 $script:PeerInfo = @()
+# Per operator request (2026-12-10), stop admitting work from these two stale
+# session branches. Their inboxes remain intact; unanswered jobs get explicit
+# cancelled receipts instead of being run or kept in the scheduler's rotation.
+$script:SkippedPeerRefs = @(
+    'arena/71b0ac68-0fuye',
+    'arena/71b0ac68-0fuye-jobs',
+    'arena/7de2a812-0fuye',
+    'arena/7de2a812-0fuye-jobs'
+)
+$script:SkippedPeerJobRefs = @($script:SkippedPeerRefs | Where-Object { $_ -match '-jobs$' })
 
 foreach ($dir in @($script:StateDir, $script:LogDir)) {
     if (-not (Test-Path -LiteralPath $dir)) {
@@ -300,6 +310,10 @@ function Get-PeerRefs {
             }
         }
     } catch { }
+    $repoLabel = ([string]$Peer.Label -split '#', 2)[0]
+    if ($repoLabel -eq 'hukeying85-ux/0fuye') {
+        $refs = @($refs | Where-Object { $script:SkippedPeerRefs -notcontains [string]$_ })
+    }
     return $refs
 }
 
@@ -392,11 +406,85 @@ function Receive-PeerRefJobs {
     return $result
 }
 
+function Cancel-PeerRefJobs {
+    # Mark unanswered work on an operator-excluded branch as cancelled. This is
+    # deliberately not a job execution: it closes the mailbox request while
+    # leaving the caller's inbox history untouched.
+    param([string]$Url, [string]$PeerRef, [string]$Label,
+          [string]$Tracking, [string]$OutboxDir, $Ledger = $null)
+
+    $result = [ordered]@{ cancelled = 0; status = 'skipped'; note = '' }
+    $ls = Invoke-Git -Directory $RepoPath -GitArgs @('-c', 'credential.helper=', 'ls-remote',
+        '--heads', $Url, ('refs/heads/' + $PeerRef))
+    if ($ls.Code -ne 0 -or $ls.Output -notmatch [regex]::Escape('refs/heads/' + $PeerRef)) {
+        $result.status = 'unreachable'
+        $result.note = ([string]$ls.Output).Trim()
+        return $result
+    }
+    $fetch = Fetch-PeerRef -Url $Url -PeerRef $PeerRef -Tracking $Tracking
+    if ($fetch.Code -ne 0) {
+        $result.status = 'unreachable'
+        $result.note = ([string]$fetch.Output).Trim()
+        return $result
+    }
+    $refPath = $Tracking + '/' + $PeerRef
+    $tree = Invoke-Git -Directory $RepoPath -GitArgs @('ls-tree', '-r', '--name-only', $refPath, 'inbox/')
+    if ($tree.Code -ne 0 -or -not $tree.Output) {
+        $result.status = 'empty'
+        return $result
+    }
+    $names = @(($tree.Output -split "`r?`n") | Where-Object { $_ -match '^inbox/.+\.json$' } | Sort-Object)
+    foreach ($name in $names) {
+        $jobId = [System.IO.Path]::GetFileNameWithoutExtension($name)
+        $answerPath = Join-Path $OutboxDir ($jobId + '.json')
+        if (Test-Path -LiteralPath $answerPath) { continue }
+        $raw = Invoke-Git -Directory $RepoPath -GitArgs @('show', ($refPath + ':' + $name))
+        $request = $null
+        if ($raw.Code -eq 0) {
+            try { $request = $raw.Output | ConvertFrom-Json } catch { $request = $null }
+        }
+        $stamp = Get-BeijingStamp
+        $answer = [ordered]@{
+            schema       = 'cgmd.mailbox.result.v1'
+            id           = $jobId
+            kind         = [string](Get-Property $request 'kind' 'unknown')
+            status       = 'cancelled'
+            summary      = 'cancelled per operator request; branch removed from the queue'
+            detail       = [ordered]@{ reason = 'operator_excluded_peer_ref'; peer_ref = $PeerRef }
+            logs_tail    = @()
+            note         = [string](Get-Property $request 'note' '')
+            requested_by = [string](Get-Property $request 'from' 'peer')
+            peer         = $Label
+            worker       = $env:COMPUTERNAME
+            started_at   = $stamp
+            finished_at  = $stamp
+            seconds      = 0
+        }
+        Write-JsonFile -Path $answerPath -Data $answer
+        $script:PeerAnswers += $answer
+        if ($null -ne $Ledger) {
+            $Ledger[$jobId] = [ordered]@{ kind = $answer['kind']; status = 'cancelled';
+                                          finished_at = $stamp; summary = $answer['summary'] }
+        }
+        $result.cancelled++
+        Write-Log ('cancelled queued job {0} from excluded peer ref {1}' -f $jobId, $PeerRef)
+    }
+    if ($result.cancelled -gt 0) { $result.status = 'cancelled' }
+    else { $result.status = 'empty' }
+    return $result
+}
+
 function Invoke-PeerCycle {
     param([int]$Budget = 1, $Ledger = $null)
     $script:PeerAnswers = @()
     $peers = @(Get-PeerRepos)
     if ($peers.Count -eq 0) { return @() }
+    # This workstation serves sessions from its own repository. Put that peer
+    # first so unrelated repositories cannot hold up the active session queue.
+    $selfPeers = @($peers | Where-Object { (([string]$_.Label -split '#', 2)[0]) -eq 'hukeying85-ux/0fuye' })
+    if ($selfPeers.Count -gt 0) {
+        $peers = @($selfPeers) + @($peers | Where-Object { (([string]$_.Label -split '#', 2)[0]) -ne 'hukeying85-ux/0fuye' })
+    }
     $outboxDir = Join-Path $script:Worktree 'outbox'
     if (-not (Test-Path -LiteralPath $outboxDir)) {
         New-Item -ItemType Directory -Path $outboxDir -Force | Out-Null
@@ -416,7 +504,7 @@ function Invoke-PeerCycle {
     foreach ($peer in $peers) {
         $index++
         $label = [string]$peer.Label
-        $entry = [ordered]@{ peer = $label; status = 'skipped'; ran = 0; note = ''; refs = @() }
+        $entry = [ordered]@{ peer = $label; status = 'skipped'; ran = 0; cancelled = 0; note = ''; refs = @() }
         $remaining = $Budget - $entry.ran
         if ($remaining -le 0) {
             $script:PeerInfo += $entry
@@ -426,6 +514,21 @@ function Invoke-PeerCycle {
         $entry['refs'] = @($refs)
         $statuses = @()
         $notes = @()
+        $repoLabel = ([string]$peer.Label -split '#', 2)[0]
+        if ($repoLabel -eq 'hukeying85-ux/0fuye') {
+            $excludedIndex = 0
+            foreach ($cancelRef in $script:SkippedPeerJobRefs) {
+                $excludedIndex++
+                try {
+                    $cancel = Cancel-PeerRefJobs -Url $peer.Url -PeerRef $cancelRef -Label $label `
+                        -Tracking ('refs/remotes/excluded-{0}' -f $excludedIndex) `
+                        -OutboxDir $outboxDir -Ledger $Ledger
+                    $entry['cancelled'] += [int]$cancel.cancelled
+                } catch {
+                    Write-Log ('excluded peer ref {0} cancellation failed: {1}' -f $cancelRef, $_.Exception.Message) 'WARN'
+                }
+            }
+        }
         try {
             $start = 0
             $burst = 0
@@ -448,6 +551,13 @@ function Invoke-PeerCycle {
                 $scanRefs = @($refs[$start..($refs.Count - 1)])
                 if ($start -gt 0) { $scanRefs += @($refs[0..($start - 1)]) }
             }
+            $activeBranch = [string]$Branch
+            if ($repoLabel -eq 'hukeying85-ux/0fuye' -and $activeBranch -match '^arena/') {
+                $activeJobRef = $activeBranch + '-jobs'
+                if ($scanRefs -contains $activeJobRef) {
+                    $scanRefs = @($activeJobRef) + @($scanRefs | Where-Object { $_ -ne $activeJobRef })
+                }
+            }
             $nextCursor = $start
             $nextBurst = $burst
             $position = 0
@@ -467,11 +577,13 @@ function Invoke-PeerCycle {
                     $notes += ($ref + ': ' + $note)
                 }
                 if ($outcome.ran -gt 0 -and $refs.Count -gt 0) {
+                    $cursorIndex = [array]::IndexOf([string[]]$refs, [string]$ref)
+                    if ($cursorIndex -lt 0) { $cursorIndex = $start }
                     if ($burst -lt $script:PeerBurstLimit) {
-                        $nextCursor = $start
+                        $nextCursor = $cursorIndex
                         $nextBurst = $burst + 1
                     } else {
-                        $nextCursor = ($start + $position) % $refs.Count
+                        $nextCursor = ($cursorIndex + 1) % $refs.Count
                         $nextBurst = 0
                     }
                 }
@@ -485,6 +597,8 @@ function Invoke-PeerCycle {
             }
             if ($entry.ran -gt 0) {
                 $entry.status = 'ran'
+            } elseif ($entry.cancelled -gt 0) {
+                $entry.status = 'cancelled'
             } elseif ($statuses -contains 'unreachable') {
                 $entry.status = 'unreachable'
                 Write-Log ('peer {0} unreachable: {1}' -f $label, ($notes -join ' | ')) 'WARN'
@@ -496,6 +610,11 @@ function Invoke-PeerCycle {
                 $entry.status = 'idle'
             }
             $entry.note = ($notes -join ' | ')
+            if ($entry.cancelled -gt 0) {
+                $cancelNote = ('cancelled {0} queued job(s) on excluded refs' -f $entry.cancelled)
+                if ($entry.note) { $entry.note += ' | ' + $cancelNote }
+                else { $entry.note = $cancelNote }
+            }
             if (-not $entry.note) {
                 $entry.note = ('{0} branch(es) scanned' -f @($refs).Count)
             }
