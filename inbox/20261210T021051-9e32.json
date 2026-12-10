@@ -1,0 +1,98 @@
+{
+  "args": {
+    "action": "experiments",
+    "spec": {
+      "experiments": [
+        {
+          "cfg": 1.0,
+          "denoise": 0.58,
+          "height": 1376,
+          "name": "ref124_croissant_hammock",
+          "prompt": "masterpiece, best quality, very aesthetic, cute children's picture-book illustration, single vertical comic panel, the exact same two characters as the reference image: a small white panda-like bear with round black ears, a black neck scarf, tiny black eyes and pink cheeks, and a small light-brown bear with round ears and yellow cheeks; keep their faces, body proportions, colors and outfits identical to the reference; thick clean outlines, soft pastel colors, gentle shading, warm storybook lighting, charming miniature magical everyday scene; a cozy bakery afternoon, the white bear naps in a croissant hammock while the brown bear brings a warm cup of milk, golden bread shelves behind; both characters fully visible, balanced composition, clean background, no text, no letters, no speech bubbles, no logo, no watermark.",
+          "sampler": "res_multistep",
+          "scheduler": "simple",
+          "seed": 77094030,
+          "shift": 3.1,
+          "steps": 10,
+          "width": 768
+        },
+        {
+          "cfg": 1.0,
+          "denoise": 0.58,
+          "height": 1376,
+          "name": "ref124_baguette_bridge",
+          "prompt": "masterpiece, best quality, very aesthetic, cute children's picture-book illustration, single vertical comic panel, the exact same two characters as the reference image: a small white panda-like bear with round black ears, a black neck scarf, tiny black eyes and pink cheeks, and a small light-brown bear with round ears and yellow cheeks; keep their faces, body proportions, colors and outfits identical to the reference; thick clean outlines, soft pastel colors, gentle shading, warm storybook lighting, charming miniature magical everyday scene; a valley of cream rivers, the two bears cross a bridge made of one long baguette hand in hand, tiny bread boats float below; both characters fully visible, balanced composition, clean background, no text, no letters, no speech bubbles, no logo, no watermark.",
+          "sampler": "res_multistep",
+          "scheduler": "simple",
+          "seed": 77094031,
+          "shift": 3.1,
+          "steps": 10,
+          "width": 768
+        },
+        {
+          "cfg": 1.0,
+          "denoise": 0.58,
+          "height": 1376,
+          "name": "ref125_courage_lantern",
+          "prompt": "masterpiece, best quality, very aesthetic, cute children's picture-book illustration, single vertical comic panel, the exact same two characters as the reference image: a small white panda-like bear with round black ears, a black neck scarf, tiny black eyes and pink cheeks, and a small light-brown bear with round ears and yellow cheeks; keep their faces, body proportions, colors and outfits identical to the reference; thick clean outlines, soft pastel colors, gentle shading, warm storybook lighting, charming miniature magical everyday scene; a dusky trail home, the white bear carries a glowing gashapon-capsule lantern while the brown bear walks ahead holding back a branch, warm fireflies; both characters fully visible, balanced composition, clean background, no text, no letters, no speech bubbles, no logo, no watermark.",
+          "sampler": "res_multistep",
+          "scheduler": "simple",
+          "seed": 77094040,
+          "shift": 3.1,
+          "steps": 10,
+          "width": 768
+        },
+        {
+          "cfg": 1.0,
+          "denoise": 0.58,
+          "height": 1376,
+          "name": "ref125_capsule_rain",
+          "prompt": "masterpiece, best quality, very aesthetic, cute children's picture-book illustration, single vertical comic panel, the exact same two characters as the reference image: a small white panda-like bear with round black ears, a black neck scarf, tiny black eyes and pink cheeks, and a small light-brown bear with round ears and yellow cheeks; keep their faces, body proportions, colors and outfits identical to the reference; thick clean outlines, soft pastel colors, gentle shading, warm storybook lighting, charming miniature magical everyday scene; a playful street under a rain of colorful gashapon capsules, the two bears catch them with an upside-down umbrella, candy colors everywhere; both characters fully visible, balanced composition, clean background, no text, no letters, no speech bubbles, no logo, no watermark.",
+          "sampler": "res_multistep",
+          "scheduler": "simple",
+          "seed": 77094041,
+          "shift": 3.1,
+          "steps": 10,
+          "width": 768
+        },
+        {
+          "cfg": 1.0,
+          "denoise": 0.58,
+          "height": 1376,
+          "name": "ref126_berry_station",
+          "prompt": "masterpiece, best quality, very aesthetic, cute children's picture-book illustration, single vertical comic panel, the exact same two characters as the reference image: a small white panda-like bear with round black ears, a black neck scarf, tiny black eyes and pink cheeks, and a small light-brown bear with round ears and yellow cheeks; keep their faces, body proportions, colors and outfits identical to the reference; thick clean outlines, soft pastel colors, gentle shading, warm storybook lighting, charming miniature magical everyday scene; a tiny strawberry train station, the brown bear waves a conductor flag while the white bear checks little leaf tickets, berry-bunting overhead; both characters fully visible, balanced composition, clean background, no text, no letters, no speech bubbles, no logo, no watermark.",
+          "sampler": "res_multistep",
+          "scheduler": "simple",
+          "seed": 77094050,
+          "shift": 3.1,
+          "steps": 10,
+          "width": 768
+        },
+        {
+          "cfg": 1.0,
+          "denoise": 0.58,
+          "height": 1376,
+          "name": "ref126_blueberry_tunnel",
+          "prompt": "masterpiece, best quality, very aesthetic, cute children's picture-book illustration, single vertical comic panel, the exact same two characters as the reference image: a small white panda-like bear with round black ears, a black neck scarf, tiny black eyes and pink cheeks, and a small light-brown bear with round ears and yellow cheeks; keep their faces, body proportions, colors and outfits identical to the reference; thick clean outlines, soft pastel colors, gentle shading, warm storybook lighting, charming miniature magical everyday scene; the strawberry train speeding through a blueberry tunnel, the white bear shines the headlight while the brown bear watches berry-lights streak past the window; both characters fully visible, balanced composition, clean background, no text, no letters, no speech bubbles, no logo, no watermark.",
+          "sampler": "res_multistep",
+          "scheduler": "simple",
+          "seed": 77094051,
+          "shift": 3.1,
+          "steps": 10,
+          "width": 768
+        }
+      ],
+      "prompt": "masterpiece, best quality, very aesthetic, cute picture-book bears",
+      "source_dir": "C:/cgmd/0fuye/media/refs/yierbubu/round13",
+      "source_index": 1
+    }
+  },
+  "created_at": "2026-12-10T02:10:51+00:00",
+  "from": "user",
+  "host": "e2b.local",
+  "id": "20261210T021051-9e32",
+  "kind": "krea2",
+  "note": "bubu r13 batch2/4 (timing per image)",
+  "schema": "cgmd.mailbox.request.v1",
+  "timeout_s": 3600
+}
