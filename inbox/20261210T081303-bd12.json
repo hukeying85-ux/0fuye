@@ -1,0 +1,14 @@
+{
+  "args": {
+    "action": "package",
+    "package_dir": "20261210-150833"
+  },
+  "created_at": "2026-12-10T08:13:03+00:00",
+  "from": "user",
+  "host": "e2b.local",
+  "id": "20261210T081303-bd12",
+  "kind": "krea2",
+  "note": "faithful package 20261210-150833",
+  "schema": "cgmd.mailbox.request.v1",
+  "timeout_s": 600
+}
