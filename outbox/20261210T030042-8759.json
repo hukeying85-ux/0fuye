@@ -1,0 +1,43 @@
+{
+    "schema":  "cgmd.mailbox.result.v1",
+    "id":  "20261210T030042-8759",
+    "kind":  "video",
+    "status":  "fail",
+    "summary":  "video animate -\u003e fail: video animate -\u003e fail: animate failed (exit 1, 1 attempt(s)):     hidden_states = attn_output + hidden_states;                     ~~~~~~~~~~~~^~~~~~~~~~~~~~~; RuntimeError: The size of tensor a (86400) must match the size of tensor b (3600) at non-singleton dimension 1",
+    "detail":  {
+                   "action":  "animate",
+                   "status":  "fail",
+                   "python":  "py -3",
+                   "rundir":  "F:\\cgmd\\runs\\video-20261210-110227",
+                   "work":  "F:\\cgmd\\video",
+                   "model_root":  "F:\\cgmd\\models",
+                   "prompt":  "Preserve exact 2D scene, panda/bear faces, colors, proportions, linework, tent, noodles, lights, framing and Chinese text. Locked camera; no zoom, crop, redraw, new objects or text. Gentle breathing, one blink, tiny nod, rising steam, twinkling lights. Smooth, crisp motion; no warping or morphing.",
+                   "frames":  24,
+                   "steps":  20,
+                   "size":  640,
+                   "fps":  6,
+                   "seed":  132,
+                   "seconds":  169.1,
+                   "budget_s":  1200,
+                   "command":  "py -3 \"C:\\cgmd\\0fuye\\skills\\cgmd-hub\\scripts\\deploy_video.py\" --action animate --root \"F:\\cgmd\\models\" --work \"F:\\cgmd\\video\" --deadline-seconds 1110 --frames 24 --steps 20 --size 640 --fps 6 --seed 132 --embed-max-bytes 3500000 --image \"stickers/i2v132.png\" --strength 0.25 --format mp4 --prompt \"Preserve exact 2D scene, panda/bear faces, colors, proportions, linework, tent, noodles, lights, framing and Chinese text. Locked camera; no zoom, crop, redraw, new objects or text. Gentle breathing, one blink, tiny nod, rising steam, twinkling lights. Smooth, crisp motion; no warping or morphing.\" --out \"F:\\cgmd\\runs\\video-20261210-110227\\video-receipt.json\" --quiet",
+                   "receipt":  {
+                                   "schema":  "cgmd.video.v1",
+                                   "action":  "animate",
+                                   "ok":  false,
+                                   "root":  "F:\\cgmd\\models",
+                                   "work":  "F:\\cgmd\\video",
+                                   "error":  "animate failed (exit 1, 1 attempt(s)):     hidden_states = attn_output + hidden_states;                     ~~~~~~~~~~~~^~~~~~~~~~~~~~~; RuntimeError: The size of tensor a (86400) must match the size of tensor b (3600) at non-singleton dimension 1",
+                                   "summary":  "video animate -\u003e fail: animate failed (exit 1, 1 attempt(s)):     hidden_states = attn_output + hidden_states;                     ~~~~~~~~~~~~^~~~~~~~~~~~~~~; RuntimeError: The size of tensor a (86400) must match the size of tensor b (3600) at non-singleton dimension 1"
+                               }
+               },
+    "logs_tail":  [
+                      "CGMD_EXIT_CODE=1 "
+                  ],
+    "note":  "Animate the exact supplied still; deliver a verified 10-15 second video after post-processing.",
+    "requested_by":  "user",
+    "peer":  "hukeying85-ux/0fuye#arena/7ed6241a-0fuye",
+    "worker":  "DESKTOP-IEUDGS5",
+    "started_at":  "2026-12-10T11:02:27+08:00",
+    "finished_at":  "2026-12-10T11:05:16+08:00",
+    "seconds":  169.44
+}
