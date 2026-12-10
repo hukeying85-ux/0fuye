@@ -1,6 +1,6 @@
 {
     "schema":  "cgmd.mailbox.worker.v1",
-    "generated_at":  "2026-12-10T09:50:10+08:00",
+    "generated_at":  "2026-12-10T09:54:44+08:00",
     "host":  "DESKTOP-IEUDGS5",
     "ref":  "hub/mailbox",
     "state":  "ran",
@@ -177,9 +177,6 @@
                      "20261208T065542-765c":  1
                  },
     "log_tail":  [
-                     "2026-12-10 06:35:17 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-10 06:39:23 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-10 06:43:14 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-10 06:47:17 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-10 06:51:14 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-10 06:55:25 [INFO] mailbox: 0 queued, running at most 1",
@@ -236,7 +233,10 @@
                      "2026-12-10 09:43:17 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-10 09:44:06 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/9f31a401-0fuye-jobs] job 20261210T013525-4fa0 (unknown) -\u003e error: peer request JSON could not be parsed",
                      "2026-12-10 09:47:15 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-10 09:48:06 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/9f31a401-0fuye-jobs] job 20261210T014737-i2v132-aceebf832793 (unknown) -\u003e error: peer request JSON could not be parsed"
+                     "2026-12-10 09:48:06 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/9f31a401-0fuye-jobs] job 20261210T014737-i2v132-aceebf832793 (unknown) -\u003e error: peer request JSON could not be parsed",
+                     "2026-12-10 09:51:26 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-10 09:52:38 [INFO] job kind=krea2",
+                     "2026-12-10 09:52:39 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/000-krea2-tuning-jobs] job 20261210T011508-b0ef (krea2) -\u003e fail: krea2 experiments -\u003e fail: Krea2 experiment batch failed"
                  ],
     "call_tail":  [
 
@@ -400,13 +400,20 @@
               ],
     "processed":  [
                       {
-                          "id":  "20261210T014737-i2v132-aceebf832793",
-                          "kind":  "unknown",
-                          "status":  "error",
-                          "summary":  "peer request JSON could not be parsed"
+                          "id":  "20261210T011508-b0ef",
+                          "kind":  "krea2",
+                          "status":  "fail",
+                          "summary":  "krea2 experiments -\u003e fail: Krea2 experiment batch failed"
                       }
                   ],
     "recent":  [
+                   {
+                       "id":  "20261210T011508-b0ef",
+                       "kind":  "krea2",
+                       "status":  "fail",
+                       "summary":  "krea2 experiments -\u003e fail: Krea2 experiment batch failed",
+                       "finished_at":  "2026-12-10T09:52:39+08:00"
+                   },
                    {
                        "id":  "20261210T014737-i2v132-aceebf832793",
                        "kind":  "unknown",
@@ -539,13 +546,6 @@
                        "status":  "ok",
                        "summary":  "krea2 experiments -\u003e ok: 1/1 Krea2 experiments generated",
                        "finished_at":  "2026-12-09T23:41:15+08:00"
-                   },
-                   {
-                       "id":  "20261209T135006-0efa",
-                       "kind":  "krea2",
-                       "status":  "ok",
-                       "summary":  "krea2 experiments -\u003e ok: 1/1 Krea2 experiments generated",
-                       "finished_at":  "2026-12-09T23:28:00+08:00"
                    }
                ]
 }
