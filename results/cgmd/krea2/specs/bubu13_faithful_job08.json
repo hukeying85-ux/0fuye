@@ -1,0 +1,25 @@
+{
+ "action": "experiments",
+ "spec": {
+  "source_dir": "C:/cgmd/0fuye/media/refs/yierbubu/round13",
+  "source_index": 8,
+  "prompt": "Faithful redraw of this exact children's picture-book panel: keep everything identical to the source image - the same two cute bear characters (a white bear with tiny round black ears, a black neck scarf, black dot eyes and pink oval cheeks; a light-brown bear with round ears and yellow cheeks), the same poses, expressions and outfits, the same scene, background objects, composition and warm pastel palette; keep the white rounded speech bubbles with bold Chinese text unchanged; cleaner thick warm-brown outlines, smooth flat fills, crisp details, sharper, no blur, no noise, do not redesign, do not move anything, no watermark.",
+  "experiments": [
+   {
+    "name": "remake128",
+    "width": 832,
+    "height": 1376,
+    "denoise": 0.42,
+    "seed": 77095007,
+    "steps": 10,
+    "cfg": 1.0,
+    "sampler": "res_multistep",
+    "scheduler": "simple",
+    "shift": 3.1,
+    "delivery_width": 1248,
+    "delivery_height": 2064,
+    "prompt": "Faithful redraw of this exact children's picture-book panel: keep everything identical to the source image - the same two cute bear characters (a white bear with tiny round black ears, a black neck scarf, black dot eyes and pink oval cheeks; a light-brown bear with round ears and yellow cheeks), the same poses, expressions and outfits, the same scene, background objects, composition and warm pastel palette; keep the white rounded speech bubbles with bold Chinese text unchanged; cleaner thick warm-brown outlines, smooth flat fills, crisp details, sharper, no blur, no noise, do not redesign, do not move anything, no watermark. Scene: cozy tailor workshop with fabric rolls, scissors on the wall, wooden stools, rainbow fabric."
+   }
+  ]
+ }
+}
