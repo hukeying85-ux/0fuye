@@ -1,0 +1,86 @@
+{
+    "schema":  "cgmd.mailbox.result.v1",
+    "id":  "20261210T014453-44c4",
+    "kind":  "krea2",
+    "status":  "ok",
+    "summary":  "krea2 experiments -\u003e ok: 2/2 Krea2 experiments generated",
+    "detail":  {
+                   "receipt":  {
+                                   "schema":  "cgmd.krea2.experiments.v1",
+                                   "ok":  true,
+                                   "experiments":  [
+                                                       {
+                                                           "name":  "ref123_snow_sled",
+                                                           "width":  848,
+                                                           "height":  1264,
+                                                           "denoise":  0.58,
+                                                           "seed":  77094584,
+                                                           "steps":  10,
+                                                           "cfg":  1.0,
+                                                           "sampler":  "res_multistep",
+                                                           "scheduler":  "simple",
+                                                           "prompt":  "masterpiece, best quality, very aesthetic, cute children\u0027s picture-book illustration, single vertical comic panel, the exact same two characters as the reference image: a small white panda-like bear with round black ears, a black neck scarf, tiny black eyes and pink cheeks, and a small light-brown bear with round ears and yellow cheeks; keep their faces, body proportions, colors and outfits identical to the reference; thick clean outlines, soft pastel colors, gentle shading, warm storybook lighting, charming miniature magical everyday scene; a snowy forest delivery route, the two bears push a tiny sled filled with wrapped gifts, snowflakes and pine trees, one bear points to a distant cabin; both characters fully visible, balanced composition, clean background, no text, no letters, no speech bubbles, no logo, no watermark.",
+                                                           "loras":  [
+
+                                                                     ],
+                                                           "shift":  3.1,
+                                                           "ok":  true,
+                                                           "started_at":  "2026-12-10T02:40:45Z",
+                                                           "prompt_id":  "aae572c8-aa48-4bae-a989-d33ae1a75134",
+                                                           "sample":  "C:\\cgmd\\0fuye\\media\\krea2\\20261210-104022\\krea2_ref123_snow_sled_seed77094584_848x1264_denoise0_58_steps10_res_multistep.png",
+                                                           "bytes":  1225991,
+                                                           "sha256":  "f0f0a2acd896774029f85c879bf3d7f5fff56497aec986cfb89754fa1124381a",
+                                                           "seconds":  192.57
+                                                       },
+                                                       {
+                                                           "name":  "ref123_seed_garden",
+                                                           "width":  848,
+                                                           "height":  1264,
+                                                           "denoise":  0.58,
+                                                           "seed":  77094585,
+                                                           "steps":  10,
+                                                           "cfg":  1.0,
+                                                           "sampler":  "res_multistep",
+                                                           "scheduler":  "simple",
+                                                           "prompt":  "masterpiece, best quality, very aesthetic, cute children\u0027s picture-book illustration, single vertical comic panel, the exact same two characters as the reference image: a small white panda-like bear with round black ears, a black neck scarf, tiny black eyes and pink cheeks, and a small light-brown bear with round ears and yellow cheeks; keep their faces, body proportions, colors and outfits identical to the reference; thick clean outlines, soft pastel colors, gentle shading, warm storybook lighting, charming miniature magical everyday scene; a sunny spring garden delivery, the two bears carry a wheelbarrow of flower seeds and watering cans, seedlings and butterflies, one bear waves to a ladybug; both characters fully visible, balanced composition, clean background, no text, no letters, no speech bubbles, no logo, no watermark.",
+                                                           "loras":  [
+
+                                                                     ],
+                                                           "shift":  3.1,
+                                                           "ok":  true,
+                                                           "started_at":  "2026-12-10T02:43:58Z",
+                                                           "prompt_id":  "a2bc6352-3afb-48ed-82f4-e42824424064",
+                                                           "sample":  "C:\\cgmd\\0fuye\\media\\krea2\\20261210-104022\\krea2_ref123_seed_garden_seed77094585_848x1264_denoise0_58_steps10_res_multistep.png",
+                                                           "bytes":  1223849,
+                                                           "sha256":  "5d20cac9440c61adf7c1d8c0e81bbe2475bc034566a7fadc29c28f1a01dba8cd",
+                                                           "seconds":  40.09
+                                                       }
+                                                   ],
+                                   "source":  "C:\\cgmd\\0fuye\\media\\refs\\yierbubu\\round13\\ref123.png",
+                                   "source_sha256":  "9427d08e44d951fc2b801e12f52774b24c66f692ee9cba2ec5e315740517d676",
+                                   "prompt":  "masterpiece, best quality, very aesthetic, cute children\u0027s picture-book illustration, single vertical comic panel, the exact same two characters as the reference image: a small white panda-like bear with round black ears, a black neck scarf, tiny black eyes and pink cheeks, and a small light-brown bear with round ears and yellow cheeks; keep their faces, body proportions, colors and outfits identical to the reference; thick clean outlines, soft pastel colors, gentle shading, warm storybook lighting, charming miniature magical everyday scene; ",
+                                   "model":  "krea2_turbo_fp8_scaled.safetensors",
+                                   "text_encoder":  "qwen3vl_4b_fp8_scaled.safetensors",
+                                   "vae":  "qwen_image_vae.safetensors",
+                                   "loras":  [
+
+                                             ],
+                                   "summary":  "2/2 Krea2 experiments generated",
+                                   "seconds":  254.99
+                               },
+                   "exit_code":  0,
+                   "seconds":  255.24718769999998,
+                   "outdir":  "C:\\cgmd\\0fuye\\results\\cgmd\\krea2\\20261210-104022",
+                   "media_dir":  "C:\\cgmd\\0fuye\\media\\krea2\\20261210-104022"
+               },
+    "logs_tail":  [
+                      "CGMD_EXIT_CODE=0 "
+                  ],
+    "note":  "Yier Bubu round13 ref123 final pair",
+    "requested_by":  "user",
+    "peer":  "hukeying85-ux/0fuye#arena/7ed6241a-0fuye",
+    "worker":  "DESKTOP-IEUDGS5",
+    "started_at":  "2026-12-10T10:40:22+08:00",
+    "finished_at":  "2026-12-10T10:44:38+08:00",
+    "seconds":  255.61
+}
