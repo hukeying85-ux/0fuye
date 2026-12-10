@@ -1,0 +1,47 @@
+{
+  "source_dir": "C:/cgmd/0fuye/media/refs/yierbubu/round13",
+  "source_index": 8,
+  "prompt": "masterpiece, best quality, very aesthetic, cute children's picture-book illustration, single vertical comic panel, the exact same two characters as the reference image: a small white panda-like bear with round black ears, a black neck scarf, tiny black eyes and pink cheeks, and a small light-brown bear with round ears and yellow cheeks; keep their faces, body proportions, colors and outfits identical to the reference; thick clean outlines, soft pastel colors, gentle shading, warm storybook lighting, charming miniature magical everyday scene;",
+  "experiments": [
+    {
+      "name": "ref128_rainbow_tailor",
+      "width": 768,
+      "height": 1376,
+      "denoise": 0.58,
+      "seed": 77094070,
+      "steps": 10,
+      "cfg": 1.0,
+      "sampler": "res_multistep",
+      "scheduler": "simple",
+      "shift": 3.1,
+      "prompt": "masterpiece, best quality, very aesthetic, cute children's picture-book illustration, single vertical comic panel, the exact same two characters as the reference image: a small white panda-like bear with round black ears, a black neck scarf, tiny black eyes and pink cheeks, and a small light-brown bear with round ears and yellow cheeks; keep their faces, body proportions, colors and outfits identical to the reference; thick clean outlines, soft pastel colors, gentle shading, warm storybook lighting, charming miniature magical everyday scene; a tailor workshop full of hanging rainbow fabrics, the white bear pedals a sewing machine while the brown bear irons a rainbow scarf, spools and buttons; both characters fully visible, balanced composition, clean background, no text, no letters, no speech bubbles, no logo, no watermark."
+    },
+    {
+      "name": "ref128_kite_mending",
+      "width": 768,
+      "height": 1376,
+      "denoise": 0.58,
+      "seed": 77094071,
+      "steps": 10,
+      "cfg": 1.0,
+      "sampler": "res_multistep",
+      "scheduler": "simple",
+      "shift": 3.1,
+      "prompt": "masterpiece, best quality, very aesthetic, cute children's picture-book illustration, single vertical comic panel, the exact same two characters as the reference image: a small white panda-like bear with round black ears, a black neck scarf, tiny black eyes and pink cheeks, and a small light-brown bear with round ears and yellow cheeks; keep their faces, body proportions, colors and outfits identical to the reference; thick clean outlines, soft pastel colors, gentle shading, warm storybook lighting, charming miniature magical everyday scene; a breezy meadow, the two bears mend a torn rainbow kite and test its tail together, kite string loops in the wind; both characters fully visible, balanced composition, clean background, no text, no letters, no speech bubbles, no logo, no watermark."
+    }
+  ],
+  "notes_zh": {
+    "source_number": 128,
+    "variant_count": 2,
+    "variants": [
+      {
+        "slug": "rainbow_tailor",
+        "scene_zh_note": "a tailor workshop full of hanging rainbow fabrics, the white bear pedals a sewing machine while the brown bear irons a rainbow scarf, spools and buttons"
+      },
+      {
+        "slug": "kite_mending",
+        "scene_zh_note": "a breezy meadow, the two bears mend a torn rainbow kite and test its tail together, kite string loops in the wind"
+      }
+    ]
+  }
+}
