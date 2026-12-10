@@ -1,0 +1,66 @@
+{
+    "schema":  "cgmd.mailbox.result.v1",
+    "id":  "20261210T112307-4046",
+    "kind":  "krea2",
+    "status":  "ok",
+    "summary":  "krea2 experiments -\u003e ok: 1/1 Krea2 experiments generated",
+    "detail":  {
+                   "receipt":  {
+                                   "schema":  "cgmd.krea2.experiments.v1",
+                                   "ok":  true,
+                                   "experiments":  [
+                                                       {
+                                                           "name":  "remake127_d28",
+                                                           "width":  832,
+                                                           "height":  1376,
+                                                           "denoise":  0.28,
+                                                           "seed":  77095107,
+                                                           "steps":  10,
+                                                           "cfg":  1.0,
+                                                           "sampler":  "res_multistep",
+                                                           "scheduler":  "simple",
+                                                           "prompt":  "Faithful redraw of this exact children\u0027s picture-book panel: keep everything identical to the source image - the same two cute bear characters (a white bear with tiny round black ears, a black neck scarf, black dot eyes and pink oval cheeks; a light-brown bear with round ears and yellow cheeks), the same poses, expressions and outfits, the same scene, background objects, composition and warm pastel palette; keep the white rounded speech bubbles with bold Chinese text unchanged; cleaner thick warm-brown outlines, smooth flat fills, crisp details, sharper, no blur, no noise, do not redesign, do not move anything, no watermark. Scene: night balcony, glowing crescent moon lamp, pink heart-shaped charger, potted flowers, starry deep-blue sky.",
+                                                           "loras":  [
+
+                                                                     ],
+                                                           "shift":  3.1,
+                                                           "delivery_width":  1248,
+                                                           "delivery_height":  2064,
+                                                           "delivery_method":  "lanczos",
+                                                           "ok":  true,
+                                                           "started_at":  "2026-12-10T11:56:53Z",
+                                                           "prompt_id":  "e9dca0ef-0748-416c-9beb-9c9432311eea",
+                                                           "sample":  "C:\\cgmd\\0fuye\\media\\krea2\\20261210-195631\\krea2_remake127_d28_seed77095107_832x1376_denoise0_28_steps10_res_multistep_delivery1248x2064.png",
+                                                           "bytes":  2434428,
+                                                           "sha256":  "622f4b0f6542b5a66f8424b0650dffead1080b4e98cda0d18c9294ce65541405",
+                                                           "seconds":  196.46
+                                                       }
+                                                   ],
+                                   "source":  "C:\\cgmd\\0fuye\\media\\refs\\yierbubu\\round13\\ref127.png",
+                                   "source_sha256":  "4e0a8264f771e8ee4c81f36ae271e1d923e9f1a74b492fb4dc1e91c7ac02ef69",
+                                   "prompt":  "Faithful redraw of this exact children\u0027s picture-book panel: keep everything identical to the source image - the same two cute bear characters (a white bear with tiny round black ears, a black neck scarf, black dot eyes and pink oval cheeks; a light-brown bear with round ears and yellow cheeks), the same poses, expressions and outfits, the same scene, background objects, composition and warm pastel palette; keep the white rounded speech bubbles with bold Chinese text unchanged; cleaner thick warm-brown outlines, smooth flat fills, crisp details, sharper, no blur, no noise, do not redesign, do not move anything, no watermark.",
+                                   "model":  "krea2_turbo_fp8_scaled.safetensors",
+                                   "text_encoder":  "qwen3vl_4b_fp8_scaled.safetensors",
+                                   "vae":  "qwen_image_vae.safetensors",
+                                   "loras":  [
+
+                                             ],
+                                   "summary":  "1/1 Krea2 experiments generated",
+                                   "seconds":  218.78
+                               },
+                   "exit_code":  0,
+                   "seconds":  219.0970974,
+                   "outdir":  "C:\\cgmd\\0fuye\\results\\cgmd\\krea2\\20261210-195631",
+                   "media_dir":  "C:\\cgmd\\0fuye\\media\\krea2\\20261210-195631"
+               },
+    "logs_tail":  [
+                      "CGMD_EXIT_CODE=0 "
+                  ],
+    "note":  "bubu r13 refine d0.28 07/10 (text preservation)",
+    "requested_by":  "user",
+    "peer":  "hukeying85-ux/0fuye#arena/7ed6241a-0fuye",
+    "worker":  "DESKTOP-IEUDGS5",
+    "started_at":  "2026-12-10T19:56:31+08:00",
+    "finished_at":  "2026-12-10T20:00:10+08:00",
+    "seconds":  219.44
+}
