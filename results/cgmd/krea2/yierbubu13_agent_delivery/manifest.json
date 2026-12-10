@@ -1,0 +1,98 @@
+{
+  "schema": "cgmd.yierbubu13.agent_delivery.v1",
+  "ok": true,
+  "count": 10,
+  "records": [
+    {
+      "source_number": 121,
+      "file": "media/krea2/yierbubu13_agent_final/ref121.png",
+      "bytes": 1084725,
+      "sha256": "1b4f6e4496c5e991e8476520559c5329fc6a9515f44647c94b963161868e6f3b",
+      "prompt": "Exact high-fidelity recreation of the attached reference image. Preserve the exact composition, both characters, faces, outfits, poses, props, background, colors, lighting, and vertical picture-book style. Keep both Chinese speech bubbles and their exact text: 烦恼洗掉！ / 快乐烘干！. Only subtle cleanup and sharper detail; no redesign, no new elements, no extra characters, no logo, no watermark.",
+      "krea2_spec": "results/cgmd/krea2/specs/yierbubu13_agent_ref121.json",
+      "denoise": 0.15
+    },
+    {
+      "source_number": 122,
+      "file": "media/krea2/yierbubu13_agent_final/ref122.png",
+      "bytes": 1368955,
+      "sha256": "875a16c7c8f3c158c448e35e2632bbf08ebbe70e69a94a603a8f1502c3d6757c",
+      "prompt": "Exact high-fidelity recreation of the attached reference image. Preserve the exact composition, both characters, faces, outfits, poses, props, background, colors, lighting, and vertical picture-book style. Keep both Chinese speech bubbles and their exact text: 云朵能吃吗？ / 先分我一口！. Only subtle cleanup and sharper detail; no redesign, no new elements, no extra characters, no logo, no watermark.",
+      "krea2_spec": "results/cgmd/krea2/specs/yierbubu13_agent_ref122.json",
+      "denoise": 0.15
+    },
+    {
+      "source_number": 123,
+      "file": "media/krea2/yierbubu13_agent_final/ref123.png",
+      "bytes": 1141622,
+      "sha256": "9109979b8fa2786d039b15b51675dba23f37ac303f83bfc4a5683321b8abfcd3",
+      "prompt": "Exact high-fidelity recreation of the attached reference image. Preserve the exact composition, both characters, faces, outfits, poses, props, background, colors, lighting, and vertical picture-book style. Keep both Chinese speech bubbles and their exact text: 包裹下雨啦！ / 小花喝饱啦！. Only subtle cleanup and sharper detail; no redesign, no new elements, no extra characters, no logo, no watermark.",
+      "krea2_spec": "results/cgmd/krea2/specs/yierbubu13_agent_ref123.json",
+      "denoise": 0.15
+    },
+    {
+      "source_number": 124,
+      "file": "media/krea2/yierbubu13_agent_final/ref124.png",
+      "bytes": 1670000,
+      "sha256": "b5039db2b881eabd883c8fdd200d08a077685a62e424dbf2d583fe941e5030c4",
+      "prompt": "Exact high-fidelity recreation of the attached reference image. Preserve the exact composition, both characters, faces, outfits, poses, props, background, colors, lighting, and vertical picture-book style. Keep both Chinese speech bubbles and their exact text: 那是面包呀！ / 枕头好香！. Only subtle cleanup and sharper detail; no redesign, no new elements, no extra characters, no logo, no watermark.",
+      "krea2_spec": "results/cgmd/krea2/specs/yierbubu13_agent_ref124.json",
+      "denoise": 0.15
+    },
+    {
+      "source_number": 125,
+      "file": "media/krea2/yierbubu13_agent_final/ref125.png",
+      "bytes": 1231068,
+      "sha256": "22734e748234c1cabfaebaf8b17b859548efc514f47bc275d5c172f8ab861b32",
+      "prompt": "Exact high-fidelity recreation of the attached reference image. Preserve the exact composition, both characters, faces, outfits, poses, props, background, colors, lighting, and vertical picture-book style. Keep both Chinese speech bubbles and their exact text: 抽到什么？ / 一颗勇气！. Only subtle cleanup and sharper detail; no redesign, no new elements, no extra characters, no logo, no watermark.",
+      "krea2_spec": "results/cgmd/krea2/specs/yierbubu13_agent_ref125.json",
+      "denoise": 0.15
+    },
+    {
+      "source_number": 126,
+      "file": "media/krea2/yierbubu13_agent_final/ref126.png",
+      "bytes": 1823629,
+      "sha256": "ee872b0c26dc7029c5154f92714c9bb7ede7942716edf8d936409d73e472c559",
+      "prompt": "Exact high-fidelity recreation of the attached reference image. Preserve the exact composition, both characters, faces, outfits, poses, props, background, colors, lighting, and vertical picture-book style. Keep both Chinese speech bubbles and their exact text: 开去哪里？ / 开往开心！. Only subtle cleanup and sharper detail; no redesign, no new elements, no extra characters, no logo, no watermark.",
+      "krea2_spec": "results/cgmd/krea2/specs/yierbubu13_agent_ref126.json",
+      "denoise": 0.15
+    },
+    {
+      "source_number": 127,
+      "file": "media/krea2/yierbubu13_agent_final/ref127.png",
+      "bytes": 1061932,
+      "sha256": "b1fe4bfd6a7c59a60dcf2df3f52d600d3e71b6035b2f40aa952263a74180ebae",
+      "prompt": "Exact high-fidelity recreation of the attached reference image. Preserve the exact composition, both characters, faces, outfits, poses, props, background, colors, lighting, and vertical picture-book style. Keep both Chinese speech bubbles and their exact text: 月亮没电啦？ / 让我充满爱！. Only subtle cleanup and sharper detail; no redesign, no new elements, no extra characters, no logo, no watermark.",
+      "krea2_spec": "results/cgmd/krea2/specs/yierbubu13_agent_ref127.json",
+      "denoise": 0.15
+    },
+    {
+      "source_number": 128,
+      "file": "media/krea2/yierbubu13_agent_final/ref128.png",
+      "bytes": 1558675,
+      "sha256": "873b976a54f39b9701fe083c21bef77860d7ead29732f2b52d0fcdd67b9ecf2b",
+      "prompt": "Exact high-fidelity recreation of the attached reference image. Preserve the exact composition, both characters, faces, outfits, poses, props, background, colors, lighting, and vertical picture-book style. Keep both Chinese speech bubbles and their exact text: 彩虹破啦！ / 一起补好！. Only subtle cleanup and sharper detail; no redesign, no new elements, no extra characters, no logo, no watermark.",
+      "krea2_spec": "results/cgmd/krea2/specs/yierbubu13_agent_ref128.json",
+      "denoise": 0.15
+    },
+    {
+      "source_number": 129,
+      "file": "media/krea2/yierbubu13_agent_final/ref129.png",
+      "bytes": 1403453,
+      "sha256": "3f5060043c9934c7456b510616ff5dd9b507f93372d2d3f5d34a8f91815779a3",
+      "prompt": "Exact high-fidelity recreation of the attached reference image. Preserve the exact composition, both characters, faces, outfits, poses, props, background, colors, lighting, and vertical picture-book style. Keep both Chinese speech bubbles and their exact text: 潜水出发！ / 小鸭让路！. Only subtle cleanup and sharper detail; no redesign, no new elements, no extra characters, no logo, no watermark.",
+      "krea2_spec": "results/cgmd/krea2/specs/yierbubu13_agent_ref129.json",
+      "denoise": 0.15
+    },
+    {
+      "source_number": 130,
+      "file": "media/krea2/yierbubu13_agent_final/ref130.png",
+      "bytes": 1233929,
+      "sha256": "dcfa696d1c7eac0b3c24c731e1edfb7d617b83c729dba32f7598a80a426d8523",
+      "prompt": "Exact high-fidelity recreation of the attached reference image. Preserve the exact composition, both characters, faces, outfits, poses, props, background, colors, lighting, and vertical picture-book style. Keep both Chinese speech bubbles and their exact text: 晚安多少钱？ / 一个抱抱！. Only subtle cleanup and sharper detail; no redesign, no new elements, no extra characters, no logo, no watermark.",
+      "krea2_spec": "results/cgmd/krea2/specs/yierbubu13_agent_ref130.json",
+      "denoise": 0.15
+    }
+  ],
+  "bytes": 13577988
+}
