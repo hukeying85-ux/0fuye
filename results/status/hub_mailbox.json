@@ -1,6 +1,6 @@
 {
     "schema":  "cgmd.mailbox.worker.v1",
-    "generated_at":  "2026-12-10T16:36:02+08:00",
+    "generated_at":  "2026-12-10T16:40:27+08:00",
     "host":  "DESKTOP-IEUDGS5",
     "ref":  "hub/mailbox",
     "state":  "ran",
@@ -178,9 +178,6 @@
                      "selftest-20261210T132718":  1
                  },
     "log_tail":  [
-                     "所在位置 C:\\c",
-                     "2026-12-10 14:14:19 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-10 14:16:12 [INFO] job kind=deskfix",
                      "2026-12-10 14:19:53 [WARN] panel did not come back on 18765: stopped any ArenaDesk.exe | arena-desk-panel started | launch_panel.ps1 run | direct pythonw.exe server.py --port 18765 | nothing listening on 18765 or 8765",
                      "2026-12-10 14:20:03 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/000-krea2-tuning-jobs] job 20261210T061222-b08b (deskfix) -\u003e fail: panel DOWN | boot task trigger 1 | launched False | self-heal broken | branch arena/9f31a401-0fuye",
                      "2026-12-10 14:23:16 [INFO] mailbox: 0 queued, running at most 1",
@@ -237,7 +234,10 @@
                      "2026-12-10 16:27:35 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/000-krea2-tuning-jobs] job 20261210T081303-bd12 (krea2) -\u003e ok: krea2 -\u003e ok: packaged 3 file(s), 3365495 bytes from 20261210-150833",
                      "2026-12-10 16:31:17 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-10 16:33:05 [INFO] job kind=krea2",
-                     "2026-12-10 16:33:06 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/000-krea2-tuning-jobs] job 20261210T081304-c6d1 (krea2) -\u003e ok: krea2 -\u003e ok: packaged 3 file(s), 2506273 bytes from 20261210-151809"
+                     "2026-12-10 16:33:06 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/000-krea2-tuning-jobs] job 20261210T081304-c6d1 (krea2) -\u003e ok: krea2 -\u003e ok: packaged 3 file(s), 2506273 bytes from 20261210-151809",
+                     "2026-12-10 16:37:16 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-10 16:37:31 [INFO] job kind=krea2",
+                     "2026-12-10 16:37:31 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/000-krea2-tuning-jobs] job 20261210T081306-4bf1 (krea2) -\u003e ok: krea2 -\u003e ok: packaged 3 file(s), 3007827 bytes from 20261210-152533"
                  ],
     "call_tail":  [
 
@@ -406,13 +406,20 @@
               ],
     "processed":  [
                       {
-                          "id":  "20261210T081304-c6d1",
+                          "id":  "20261210T081306-4bf1",
                           "kind":  "krea2",
                           "status":  "ok",
-                          "summary":  "krea2 -\u003e ok: packaged 3 file(s), 2506273 bytes from 20261210-151809"
+                          "summary":  "krea2 -\u003e ok: packaged 3 file(s), 3007827 bytes from 20261210-152533"
                       }
                   ],
     "recent":  [
+                   {
+                       "id":  "20261210T081306-4bf1",
+                       "kind":  "krea2",
+                       "status":  "ok",
+                       "summary":  "krea2 -\u003e ok: packaged 3 file(s), 3007827 bytes from 20261210-152533",
+                       "finished_at":  "2026-12-10T16:37:31+08:00"
+                   },
                    {
                        "id":  "20261210T081304-c6d1",
                        "kind":  "krea2",
@@ -545,13 +552,6 @@
                        "status":  "unsupported",
                        "summary":  "shell jobs are disabled; start Invoke-CgmdMailbox.ps1 with -AllowShell",
                        "finished_at":  "2026-12-10T13:59:32+08:00"
-                   },
-                   {
-                       "id":  "20261210T054640-cd96",
-                       "kind":  "krea2",
-                       "status":  "ok",
-                       "summary":  "krea2 experiments -\u003e ok: 6/6 Krea2 experiments generated",
-                       "finished_at":  "2026-12-10T13:55:42+08:00"
                    }
                ]
 }
