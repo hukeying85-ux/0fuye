@@ -689,10 +689,17 @@ def test_render_refuses_an_unknown_format(monkeypatch, tmp_path):
     assert "mp4, gif or both" in str(exc.value)
 
 
+def test_animate_preserves_portrait_aspect_ratio_and_eight_pixel_alignment():
+    assert video.fit_image_dimensions(768, 1376, 640) == (360, 640)
+    assert video.fit_image_dimensions(1376, 768, 640) == (640, 360)
+    assert video.fit_image_dimensions(768, 1376, 512) == (288, 512)
+
+
 def test_animate_reuses_the_same_stack_and_carries_mp4_plus_gif(monkeypatch, tmp_path):
     root = _fake_weights(tmp_path)
     monkeypatch.setattr(video, "gpu_info", lambda: {"torch": {"version": "2.5.1+cu121",
                                                               "cuda": True}})
+    monkeypatch.setattr(video, "image_dimensions", lambda _path, _size: (360, 640))
     still = tmp_path / "s17.png"
     still.write_bytes(b"PNG")
     seen = {}
@@ -714,6 +721,8 @@ def test_animate_reuses_the_same_stack_and_carries_mp4_plus_gif(monkeypatch, tmp
     assert seen["script"] == video.IMAGE_RENDER_SCRIPT
     assert seen["payload"]["image"] == str(still)
     assert seen["payload"]["strength"] == 0.6
+    assert (seen["payload"]["width"], seen["payload"]["height"]) == (360, 640)
+    assert (receipt["width"], receipt["height"]) == (360, 640)
     assert receipt["action"] == "animate"
     assert receipt["ok"] is True
     assert receipt["embedded"] is True

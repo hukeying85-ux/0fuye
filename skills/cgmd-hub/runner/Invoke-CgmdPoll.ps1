@@ -136,7 +136,16 @@ function Write-PollPid {
 }
 
 function Clear-PollPid {
-    try { Remove-Item -LiteralPath $script:LockPidPath -Force -ErrorAction SilentlyContinue } catch { }
+    # Scheduled polls overlap by design. A loser still reaches finally, but it
+    # never owned the lock and must not erase the active poll's PID; the
+    # watchdog would otherwise misclassify the live lock as orphaned and kill it.
+    if ($null -eq $script:Lock) { return }
+    try {
+        $owner = Read-JsonFile -Path $script:LockPidPath
+        $ownerPid = [int](Get-Property $owner 'pid' 0)
+        if ($ownerPid -ne $PID) { return }
+        Remove-Item -LiteralPath $script:LockPidPath -Force -ErrorAction SilentlyContinue
+    } catch { }
 }
 
 function Repair-StatusFiles {
@@ -960,9 +969,12 @@ catch {
     exit 9
 }
 finally {
-    Clear-PollPid
+    # A poll that failed to acquire the exclusive stream also enters finally.
+    # Only the lock owner may clear the PID or remove the lock file.
     if ($null -ne $script:Lock) {
+        Clear-PollPid
         try { $script:Lock.Dispose() } catch { }
+        $script:Lock = $null
         try {
             if (Test-Path -LiteralPath $script:LockPath) { Remove-Item -LiteralPath $script:LockPath -Force }
         } catch { }

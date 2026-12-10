@@ -615,8 +615,9 @@ unet_dtype = pipe.unet.dtype
 # fills and come back with neon blotches
 pipe.vae.to(torch.float32)
 
-size = int(args["size"])
-init = Image.open(args["image"]).convert("RGB").resize((size, size), Image.LANCZOS)
+width = int(args.get("width", args["size"]))
+height = int(args.get("height", args["size"]))
+init = Image.open(args["image"]).convert("RGB").resize((width, height), Image.LANCZOS)
 px = (torch.from_numpy(np.asarray(init)).float() / 127.5 - 1.0).permute(2, 0, 1)
 px = px.unsqueeze(0).to(device, torch.float32)
 with torch.no_grad():
@@ -666,9 +667,36 @@ if args.get("gif"):
                    duration=int(1000 / int(args["fps"])), loop=0)
 peak = torch.cuda.max_memory_allocated() / (1024.0 ** 3)
 print(json.dumps({"frames": len(frames), "seconds": round(time.time() - started, 1),
-                  "peak_vram_gb": round(peak, 2),
+                  "peak_vram_gb": round(peak, 2), "width": width, "height": height,
                   "device": torch.cuda.get_device_name(0)}))
 '''
+
+
+def fit_image_dimensions(width: int, height: int, max_side: int) -> tuple:
+    """Fit a still inside a square max-side box without changing its aspect ratio.
+
+    AnimateDiff's UNet needs spatial dimensions divisible by eight. Rounding to
+    the nearest latent multiple keeps the resize within about 1.5% of the source
+    ratio while avoiding the old portrait-to-square distortion.
+    """
+    if width <= 0 or height <= 0 or max_side <= 0:
+        raise ValueError("image dimensions and max_side must be positive")
+    scale = min(1.0, float(max_side) / max(width, height))
+
+    def aligned(value):
+        return max(8, int(round(value / 8.0)) * 8)
+
+    return aligned(width * scale), aligned(height * scale)
+
+
+def image_dimensions(image: str, max_side: int) -> tuple:
+    """Read a still's dimensions and return its aspect-preserving render size."""
+    try:
+        from PIL import Image
+        with Image.open(image) as source:
+            return fit_image_dimensions(source.width, source.height, max_side)
+    except Exception as exc:
+        raise VideoError("could not read image dimensions: %s" % exc)
 
 
 def render(root: Path, outdir: Path, prompt: str, frames: int = 16, steps: int = 12,
@@ -709,6 +737,9 @@ def render(root: Path, outdir: Path, prompt: str, frames: int = 16, steps: int =
             raise VideoError("image not found: %s" % image)
         image_path = str(candidate)
         label = "animate"
+    image_width = image_height = 0
+    if image_path:
+        image_width, image_height = image_dimensions(image_path, size)
     outdir.mkdir(parents=True, exist_ok=True)
     mp4 = outdir / "test-clip.mp4"
     gif = outdir / "test-clip.gif"
@@ -728,7 +759,8 @@ def render(root: Path, outdir: Path, prompt: str, frames: int = 16, steps: int =
                    "fps": fps, "seed": seed, "guidance": guidance,
                    "mp4": str(mp4) if mp4_wanted else "",
                    "gif": str(gif) if gif_wanted else "",
-                   "image": image_path, "strength": strength}
+                   "image": image_path, "strength": strength,
+                   "width": image_width or size, "height": image_height or size}
         script = IMAGE_RENDER_SCRIPT if image_path else RENDER_SCRIPT
         run = _run([sys.executable, "-c", script, json.dumps(payload)],
                    timeout=timeout, log=log)
@@ -772,6 +804,8 @@ def render(root: Path, outdir: Path, prompt: str, frames: int = 16, steps: int =
     if image_path:
         receipt["image"] = image_path
         receipt["strength"] = strength
+        receipt["width"] = meta.get("width", image_width)
+        receipt["height"] = meta.get("height", image_height)
     parts = []
 
     def _carry(path: Path, key: str, blob_key: str) -> None:
