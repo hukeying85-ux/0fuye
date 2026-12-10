@@ -1,57 +1,45 @@
 {
     "schema":  "cgmd.desk.selfheal.v1",
-    "generated_at":  "2026-12-10T10:53:35+08:00",
+    "generated_at":  "2026-12-10T10:55:13+08:00",
     "host":  "DESKTOP-IEUDGS5",
     "branch":  "arena/9f31a401-0fuye",
-    "head":  "50a8e4662",
-    "trigger":  "scheduled",
-    "status":  "broken",
+    "head":  "ea1675301",
+    "trigger":  "poll",
+    "status":  "repaired",
     "repaired":  [
-
+                     "poll-task"
                  ],
     "checks":  [
                    {
                        "name":  "poll-task",
-                       "status":  "ok",
-                       "detail":  "Ready, last run 0.2 min ago (result 0)",
-                       "seconds":  1.95
+                       "status":  "repaired",
+                       "detail":  "last run -0.7 min ago (result 0), started now",
+                       "seconds":  1.91
                    },
                    {
                        "name":  "watchdog-task",
                        "status":  "ok",
                        "detail":  "present, state Ready",
-                       "seconds":  0.75
+                       "seconds":  0.77
                    },
                    {
                        "name":  "poll-lock",
                        "status":  "ok",
-                       "detail":  "holder pid 47024 alive=True, age 4.9 min",
-                       "seconds":  0.08
+                       "detail":  "holder pid 50396 alive=True, age 0.1 min",
+                       "seconds":  0.05
                    },
                    {
                        "name":  "mailbox",
                        "status":  "ok",
                        "detail":  "worker state ran, queued 0",
-                       "seconds":  0.01
+                       "seconds":  0
                    },
                    {
                        "name":  "poll-diagnostics",
                        "status":  "ok",
-                       "detail":  "worker report age 5.3 min",
+                       "detail":  "worker report age 0.8 min",
                        "seconds":  0.01
-                   },
-                   {
-                       "name":  "power",
-                       "status":  "ok",
-                       "detail":  "checked 20 min ago, AC sleep stays off",
-                       "seconds":  0.01
-                   },
-                   {
-                       "name":  "panel",
-                       "status":  "broken",
-                       "detail":  "127.0.0.1:18765 still closed | arena-desk-panel started; launch_panel.ps1 run",
-                       "seconds":  92.57
                    }
                ],
-    "signature":  "{\"schema\":\"cgmd.desk.selfheal.v1\",\"generated_at\":\"2026-12-10T10:53:35+08:00\",\"host\":\"DESKTOP-IEUDGS5\",\"branch\":\"arena/9f31a401-0fuye\",\"head\":\"50a8e4662\",\"trigger\":\"scheduled\",\"status\":\"broken\",\"repaired\":[],\"checks\":[{\"name\":\"poll-task\",\"status\":\"ok\",\"detail\":\"Ready, last run 0.2 min ago (result 0)\",\"seconds\":1.95},{\"name\":\"watchdog-task\",\"status\":\"ok\",\"detail\":\"present, state Ready\",\"seconds\":0.75},{\"name\":\"poll-lock\",\"status\":\"ok\",\"detail\":\"holder pid 47024 alive=True, age 4.9 min\",\"seconds\":0.08},{\"name\":\"mailbox\",\"status\":\"ok\",\"detail\":\"worker state ran, queued 0\",\"seconds\":0.01},{\"name\":\"poll-diagnostics\",\"status\":\"ok\",\"detail\":\"worker report age 5.3 min\",\"seconds\":0.01},{\"name\":\"power\",\"status\":\"ok\",\"detail\":\"checked 20 min ago, AC sleep stays off\",\"seconds\":0.01},{\"name\":\"panel\",\"status\":\"broken\",\"detail\":\"127.0.0.1:18765 still closed | arena-desk-panel started; launch_panel.ps1 run\",\"seconds\":92.57}]}"
+    "signature":  "{\"schema\":\"cgmd.desk.selfheal.v1\",\"generated_at\":\"2026-12-10T10:55:13+08:00\",\"host\":\"DESKTOP-IEUDGS5\",\"branch\":\"arena/9f31a401-0fuye\",\"head\":\"ea1675301\",\"trigger\":\"poll\",\"status\":\"repaired\",\"repaired\":[\"poll-task\"],\"checks\":[{\"name\":\"poll-task\",\"status\":\"repaired\",\"detail\":\"last run -0.7 min ago (result 0), started now\",\"seconds\":1.91},{\"name\":\"watchdog-task\",\"status\":\"ok\",\"detail\":\"present, state Ready\",\"seconds\":0.77},{\"name\":\"poll-lock\",\"status\":\"ok\",\"detail\":\"holder pid 50396 alive=True, age 0.1 min\",\"seconds\":0.05},{\"name\":\"mailbox\",\"status\":\"ok\",\"detail\":\"worker state ran, queued 0\",\"seconds\":0},{\"name\":\"poll-diagnostics\",\"status\":\"ok\",\"detail\":\"worker report age 0.8 min\",\"seconds\":0.01}]}"
 }
