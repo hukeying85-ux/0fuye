@@ -6,7 +6,7 @@
     "fps": 6,
     "frames": 24,
     "image": "stickers/i2v132.png",
-    "prompt": "Preserve the exact 2D scene, panda/bear faces, proportions, colors, linework, tent, noodles, lights, framing, and Chinese text. Locked camera; no crop, zoom, redraw, new objects, or added text. Only gentle breathing, one blink, tiny nod, rising steam, twinkling lights. Smooth motion, crisp lines, no warping.",
+    "prompt": "Preserve exact 2D scene, panda/bear faces, colors, proportions, linework, tent, noodles, lights, framing and Chinese text. Locked camera; no zoom, crop, redraw, new objects or text. Gentle breathing, one blink, tiny nod, rising steam, twinkling lights. Smooth, crisp motion; no warping or morphing.",
     "seed": 132,
     "size": 640,
     "steps": 20,
