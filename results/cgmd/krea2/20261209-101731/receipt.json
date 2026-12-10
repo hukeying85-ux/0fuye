@@ -1,0 +1,17 @@
+{
+  "schema": "cgmd.krea2.sample.v1",
+  "ok": true,
+  "steps": 8,
+  "cfg": 1.0,
+  "denoise": 0.2,
+  "seed": 77094284,
+  "native_size": [
+    1280,
+    1456
+  ],
+  "prompt": "Anime illustration of Hu Tao in a snowy street at night, holding a warm drink beside a lit vending machine. Preserve the original character, face, hat, coat, pose, composition, lighting and colors.",
+  "source": "C:\\cgmd\\0fuye\\results\\cgmd\\douyin\\20261208-164315\\原片_01_1440x1632.jpg",
+  "prompt_id": "c7e68dd4-8f5f-4e30-99f5-911795763709",
+  "sample": "C:\\cgmd\\0fuye\\results\\cgmd\\krea2\\20261209-101731\\krea2_hutao_source01_native_1280x1456_denoise02.png",
+  "summary": "one Krea2 native sample generated"
+}
