@@ -1,0 +1,8 @@
+{
+  "schema": "cgmd.krea2.experiments.v1",
+  "ok": false,
+  "experiments": [],
+  "error": "FileNotFoundError: [WinError 3] 系统找不到指定的路径。: 'C:\\\\cgmd\\\\0fuye\\\\results\\\\cgmd\\\\douyin\\\\20261208-164315'",
+  "summary": "Krea2 experiment batch failed",
+  "seconds": 0.0
+}
