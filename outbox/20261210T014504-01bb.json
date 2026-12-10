@@ -1,0 +1,21 @@
+{
+    "schema":  "cgmd.mailbox.result.v1",
+    "id":  "20261210T014504-01bb",
+    "kind":  "krea2",
+    "status":  "cancelled",
+    "summary":  "cancelled per operator request; branch removed from the queue",
+    "detail":  {
+                   "reason":  "operator_excluded_peer_ref",
+                   "peer_ref":  "arena/71b0ac68-0fuye-jobs"
+               },
+    "logs_tail":  [
+
+                  ],
+    "note":  "Yier Bubu round13 ref130 final pair",
+    "requested_by":  "user",
+    "peer":  "hukeying85-ux/0fuye#arena/7ed6241a-0fuye",
+    "worker":  "DESKTOP-IEUDGS5",
+    "started_at":  "2026-12-10T10:55:31+08:00",
+    "finished_at":  "2026-12-10T10:55:31+08:00",
+    "seconds":  0
+}

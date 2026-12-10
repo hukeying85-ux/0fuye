@@ -1,0 +1,21 @@
+{
+    "schema":  "cgmd.mailbox.result.v1",
+    "id":  "20261210T022237-83bd",
+    "kind":  "sync",
+    "status":  "fail",
+    "summary":  "sync exit 8",
+    "detail":  {
+                   "exit_code":  8,
+                   "panel_restarted":  false
+               },
+    "logs_tail":  [
+                      "CGMD_EXIT_CODE=8 "
+                  ],
+    "note":  "",
+    "requested_by":  "user",
+    "peer":  "hukeying85-ux/0fuye#arena/7ed6241a-0fuye",
+    "worker":  "DESKTOP-IEUDGS5",
+    "started_at":  "2026-12-10T10:55:37+08:00",
+    "finished_at":  "2026-12-10T10:55:41+08:00",
+    "seconds":  3.51
+}
