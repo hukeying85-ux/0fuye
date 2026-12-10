@@ -253,36 +253,69 @@ function Get-PeerRepos {
     foreach ($item in @($value)) {
         $text = [string]$item
         if (-not $text) { continue }
-        $ref = $Ref
+        # Not $ref: PowerShell variable names are case-insensitive, so a local
+        # named $ref *is* the script's $Ref and the value leaked from one peer
+        # entry into the next.  On 2026-12-07 every peer after
+        # "0fuye#arena/7ed6241a-0fuye" inherited that ref and the whole scan died
+        # with "couldn't find remote ref refs/heads/arena/7ed6241a-0fuye".
+        $peerRef = [string]$Ref
         $base = $text
         if ($text.Contains('#')) {
             $parts = $text.Split('#')
             $base = $parts[0]
-            if ($parts.Count -gt 1 -and $parts[1]) { $ref = $parts[1] }
+            if ($parts.Count -gt 1 -and $parts[1]) { $peerRef = [string]$parts[1] }
         }
         $url = $base
         if ($base -notmatch '^[a-zA-Z][a-zA-Z0-9+.-]*://' -and $base -match '^[^/]+/[^/]+$') {
             $url = 'https://github.com/' + $base + '.git'
         }
-        $out += [pscustomobject]@{ Label = $text; Url = $url; Ref = $ref }
+        $out += [pscustomobject]@{ Label = $text; Url = $url; Ref = $peerRef }
     }
     return $out
 }
 
 function Fetch-PeerRef {
-    param([string]$Url, [string]$PeerRef, [string]$Tracking)
+    # One fetch per peer for *all* wanted refs, and only their tip commit.
+    # A per-branch full fetch is what wedged the desk on 2026-12-07: leanrea is
+    # 3.6 GB across 28 arena branches, so scanning it downloaded the history
+    # dozens of times and no receipt was published for 20 minutes.  Depth 1 is
+    # enough because the inbox is read from the tip tree only.
+    param([string]$Url, [string[]]$Wanted, [string]$Tracking)
     $previous = $env:GIT_TERMINAL_PROMPT
     $env:GIT_TERMINAL_PROMPT = '0'
     try {
+        $specs = @()
+        foreach ($ref in @($Wanted)) {
+            if (-not $ref) { continue }
+            $specs += ('+refs/heads/{0}:{1}/{0}' -f $ref, $Tracking)
+        }
+        if ($specs.Count -eq 0) { return [pscustomobject]@{ Code = 0; Output = '' } }
+        # A stalled transfer must fail instead of hanging the whole poll cycle.
+        $guard = @('-c', 'http.lowSpeedLimit=1024', '-c', 'http.lowSpeedTime=30')
+        # Bounding the download is what makes this affordable: leanrea's branch
+        # tips alone are ~289 MB each (26 branches = 7.5 GB), while commits+trees
+        # are ~1 MB.  blob:none was one step too far - it also skips the few-KB
+        # inbox JSON, and a fetch-by-URL has no promisor remote, so `git show`
+        # could not recover them ("peer request JSON could not be parsed",
+        # 2026-12-08 14:37).  blob:limit keeps every small file, which is exactly
+        # the request payload, and drops the model-sized blobs.
+        $blobKb = [int](Get-Property $script:Config 'peer_blob_limit_kb' 4)
+        if ($blobKb -le 0) { $filterArg = '--filter=blob:none' }
+        else { $filterArg = ('--filter=blob:limit={0}k' -f $blobKb) }
+        $common = @('fetch', '--quiet', '--no-tags', '--depth', '1', $filterArg, $Url)
         # Anonymous first: every peer repository is public, and the desk's own
         # stored credential belongs to one repo only.  A private peer then gets
         # a second chance with whatever helper the machine already has.
-        $spec = ('+refs/heads/{0}:{1}/{0}' -f $PeerRef, $Tracking)
-        $anon = Invoke-Git -Directory $RepoPath -GitArgs @('-c', 'credential.helper=', 'fetch', '--quiet', '--no-tags', $Url, $spec)
+        $anon = Invoke-Git -Directory $RepoPath -GitArgs ((@('-c', 'credential.helper=') + $guard + $common) + $specs)
         if ($anon.Code -eq 0) { return $anon }
-        $retry = Invoke-Git -Directory $RepoPath -GitArgs @('fetch', '--quiet', '--no-tags', $Url, $spec)
-        if ($retry.Code -eq 0) { return $retry }
-        return $retry
+        $plain = @('fetch', '--quiet', '--no-tags', '--depth', '1', $Url)
+        if ([string]$anon.Output -match 'filter') {
+            # Server without uploadpack.allowFilter: keep the shallow part, which
+            # is the part that actually bounds the download.
+            Write-Log ('peer {0}: server rejected --filter, retrying shallow only' -f $Url) 'WARN'
+            return (Invoke-Git -Directory $RepoPath -GitArgs (($guard + $plain) + $specs))
+        }
+        return (Invoke-Git -Directory $RepoPath -GitArgs (($guard + $common) + $specs))
     } finally {
         $env:GIT_TERMINAL_PROMPT = $previous
     }
@@ -293,19 +326,54 @@ function Get-PeerRefs {
     # desk also scans every arena/* branch of that repository: an Arena session
     # can only push to the branch its own session owns, so a session that cannot
     # use hub/mailbox still gets served by queueing on its arena/<id> branch.
+    # The branch *list* is cached for peer_refresh_minutes: one ls-remote per
+    # peer per minute times eight peers ate most of the 60 s poll interval, and
+    # a brand new arena branch is worth discovering a few minutes late.
     param($Peer)
     $refs = @()
     $configured = [string]$Peer.Ref
-    if ($configured) { $refs += $configured }
+    $cachePath = Join-Path $script:StateDir 'peer-refs.json'
+    $cache = Read-JsonFile -Path $cachePath
+    $cached = $null
+    if ($null -ne $cache) { $cached = Get-Property $cache ([string]$Peer.Label) $null }
+    $ttl = [int](Get-Property $script:Config 'peer_refresh_minutes' 5)
+    if ($null -ne $cached) {
+        $at = [string](Get-Property $cached 'at' '')
+        $fresh = $false
+        if ($at) {
+            try {
+                $age = ((Get-Date).ToUniversalTime() - ([datetime]::Parse($at)).ToUniversalTime()).TotalMinutes
+                $fresh = ($age -ge 0 -and $age -lt $ttl)
+            } catch { $fresh = $false }
+        }
+        if ($fresh) {
+            foreach ($ref in @(Get-Property $cached 'refs' @())) {
+                $name = [string]$ref
+                if ($name -and $refs -notcontains $name) { $refs += $name }
+            }
+            return $refs
+        }
+    }
+    $found = @()
+    $seen = $false
     try {
-        $heads = Invoke-Git -Directory $RepoPath -GitArgs @('-c', 'credential.helper=', 'ls-remote',
-            '--heads', $Peer.Url, 'refs/heads/arena/*')
-        if ($heads.Code -eq 0 -and $heads.Output) {
-            foreach ($line in @($heads.Output -split "`r?`n")) {
-                $match = [regex]::Match([string]$line, 'refs/heads/(\S+)$')
-                if ($match.Success) {
-                    $name = [string]$match.Groups[1].Value
-                    if ($refs -notcontains $name) { $refs += $name }
+        # One call for both patterns; a configured ref that no longer exists is
+        # simply not listed, instead of poisoning the fetch below.
+        $patterns = @('refs/heads/arena/*')
+        if ($configured) { $patterns += ('refs/heads/' + $configured) }
+        $heads = Invoke-Git -Directory $RepoPath -GitArgs ((@('-c', 'credential.helper=',
+            '-c', 'http.lowSpeedLimit=1024', '-c', 'http.lowSpeedTime=30',
+            'ls-remote', '--heads', $Peer.Url)) + $patterns)
+        if ($heads.Code -eq 0) {
+            $seen = $true
+            if ($heads.Output) {
+                foreach ($line in @($heads.Output -split "`r?`n")) {
+                    $match = [regex]::Match([string]$line, 'refs/heads/(\S+)$')
+                    if ($match.Success) {
+                        $name = [string]$match.Groups[1].Value
+                        $found += $name
+                        if ($refs -notcontains $name) { $refs += $name }
+                    }
                 }
             }
         }
@@ -320,31 +388,19 @@ function Get-PeerRefs {
 function Receive-PeerRefJobs {
     # Claim (at most $Budget) requests from one peer branch and publish the
     # answers onto our own mailbox outbox, so the caller reads them by job id.
-    param([string]$Url, [string]$PeerRef, [string]$Label, [string]$Tracking,
+    # The ref is already local (Fetch-PeerRef ran once for the whole peer), so
+    # this function never touches the network.
+    param([string]$RefPath, [string]$PeerRef, [string]$Label,
           [int]$Budget = 1, $Ledger = $null, [string]$OutboxDir)
 
     $result = [ordered]@{ ran = 0; status = 'skipped'; note = ''; empty = $false; waiting = $false }
-    $ls = Invoke-Git -Directory $RepoPath -GitArgs @('-c', 'credential.helper=', 'ls-remote',
-        '--heads', $Url, ('refs/heads/' + $PeerRef))
-    if ($ls.Code -ne 0) {
-        $result.status = 'unreachable'
-        $result.note = ([string]$ls.Output).Trim()
-        return $result
-    }
-    if ($ls.Output -notmatch [regex]::Escape('refs/heads/' + $PeerRef)) {
+    $tree = Invoke-Git -Directory $RepoPath -GitArgs @('ls-tree', '-r', '--name-only', $RefPath, 'inbox/')
+    if ($tree.Code -ne 0) {
         $result.status = 'waiting'
         $result.note = 'branch not published yet'
         $result.waiting = $true
         return $result
     }
-    $fetch = Fetch-PeerRef -Url $Url -PeerRef $PeerRef -Tracking $Tracking
-    if ($fetch.Code -ne 0) {
-        $result.status = 'unreachable'
-        $result.note = ([string]$fetch.Output).Trim()
-        return $result
-    }
-    $refPath = $Tracking + '/' + $PeerRef
-    $tree = Invoke-Git -Directory $RepoPath -GitArgs @('ls-tree', '-r', '--name-only', $refPath, 'inbox/')
     $names = @()
     if ($tree.Code -eq 0 -and $tree.Output) {
         $names = @(($tree.Output -split "`r?`n") | Where-Object { $_ -match '^inbox/.+\.json$' } | Sort-Object)
@@ -361,14 +417,21 @@ function Receive-PeerRefJobs {
         if (Test-Path -LiteralPath $answerPath) { continue }
         if ($null -ne $Ledger -and $Ledger.Contains($jobId)) { continue }
         $raw = Invoke-Git -Directory $RepoPath -GitArgs @('show', ($refPath + ':' + $name))
-        if ($raw.Code -ne 0) { continue }
         $request = $null
-        try { $request = $raw.Output | ConvertFrom-Json } catch { $request = $null }
+        $readError = ''
+        if ($raw.Code -ne 0) {
+            # Skipping silently left the caller waiting for its own timeout; an
+            # explicit error receipt is worth more than a clean log line.
+            $readError = ('git show failed: ' + ([string]$raw.Output).Trim())
+            if ($readError.Length -gt 200) { $readError = $readError.Substring(0, 200) }
+        } else {
+            try { $request = $raw.Output | ConvertFrom-Json } catch { $readError = 'request is not valid JSON' }
+        }
         $started = Get-Date
         $outcome = $null
         try {
             if ($null -eq $request) {
-                $outcome = [ordered]@{ status = 'error'; summary = 'peer request JSON could not be parsed' }
+                $outcome = [ordered]@{ status = 'error'; summary = ('could not read peer request: ' + $readError) }
             } else {
                 $outcome = Invoke-Job -Request $request
             }
@@ -501,7 +564,7 @@ function Invoke-PeerCycle {
         }
     }
     $index = 0
-    foreach ($peer in $peers) {
+    foreach ($peer in $ordered) {
         $index++
         $label = [string]$peer.Label
         $entry = [ordered]@{ peer = $label; status = 'skipped'; ran = 0; cancelled = 0; note = ''; refs = @() }
@@ -510,8 +573,30 @@ function Invoke-PeerCycle {
             $script:PeerInfo += $entry
             continue
         }
+        if ($budgetSeconds -gt 0 -and $clock.Elapsed.TotalSeconds -ge $budgetSeconds) {
+            $entry.status = 'deferred'
+            $entry.note = ('cycle budget of {0} s spent, first in line next poll' -f $budgetSeconds)
+            $script:PeerInfo += $entry
+            continue
+        }
+        $seenAt[$label] = (Get-Date).ToUniversalTime().ToString('o')
         $refs = @(Get-PeerRefs -Peer $peer)
         $entry['refs'] = @($refs)
+        # Stable per peer: rotation must not move a peer onto another tracking
+        # ref, or every cycle would refetch what the last one already had.
+        $slot = [int]$stableIndex[$label]
+        if ($slot -le 0) { $slot = $index }
+        $tracking = ('refs/remotes/peer-{0}' -f $slot)
+        $fetch = Fetch-PeerRef -Url $peer.Url -Wanted $refs -Tracking $tracking
+        if ($fetch.Code -ne 0) {
+            $entry.status = 'unreachable'
+            $note = ([string]$fetch.Output).Trim()
+            if ($note.Length -gt 160) { $note = $note.Substring(0, 160) }
+            $entry.note = $note
+            Write-Log ('peer {0} unreachable: {1}' -f $label, $note) 'WARN'
+            $script:PeerInfo += $entry
+            continue
+        }
         $statuses = @()
         $notes = @()
         $repoLabel = ([string]$peer.Label -split '#', 2)[0]
@@ -563,12 +648,8 @@ function Invoke-PeerCycle {
             $position = 0
             foreach ($ref in $scanRefs) {
                 if ($entry.ran -ge $Budget) { break }
-                $position++
-                # A tracked ref is unique per (peer, branch, position) so two
-                # arena branches never overwrite each other's objects.
-                $tracking = ('refs/remotes/peer-{0}-{1}' -f $index, $position)
-                $outcome = Receive-PeerRefJobs -Url $peer.Url -PeerRef $ref -Label $label `
-                    -Tracking $tracking -Budget ($Budget - $entry.ran) -Ledger $Ledger -OutboxDir $outboxDir
+                $outcome = Receive-PeerRefJobs -RefPath ($tracking + '/' + $ref) -PeerRef $ref -Label $label `
+                    -Budget ($Budget - $entry.ran) -Ledger $Ledger -OutboxDir $outboxDir
                 $entry.ran = $entry.ran + [int]$outcome.ran
                 $statuses += [string]$outcome.status
                 if ($outcome.note) {
@@ -2827,6 +2908,15 @@ try {
             $jobs += $result
         }
 
+        # Publish this branch's own answers *before* touching any peer: a slow or
+        # huge peer repository (leanrea is 3.6 GB) must never delay a receipt for
+        # the branch that asked.
+        $published = 0
+        if ($jobs.Count -gt 0) {
+            $null = Publish-MailboxChanges -Message ('mailbox: {0} answer(s) from {1}' -f $jobs.Count, $env:COMPUTERNAME)
+            $published = $jobs.Count
+        }
+
         # Peers: other projects cannot push into this repo (their session token
         # only covers their own repository), so the desk pulls their mailbox and
         # answers here.  Anonymous read is enough - every peer repo is public.
@@ -2840,8 +2930,8 @@ try {
             Write-Log ('peer cycle failed: ' + $_.Exception.Message) 'WARN'
         }
 
-        if ($jobs.Count -gt 0) {
-            $null = Publish-MailboxChanges -Message ('mailbox: {0} answer(s) from {1}' -f $jobs.Count, $env:COMPUTERNAME)
+        if ($jobs.Count -gt $published) {
+            $null = Publish-MailboxChanges -Message ('mailbox: {0} answer(s) from {1}' -f ($jobs.Count - $published), $env:COMPUTERNAME)
         }
         try { Write-JsonFile -Path $script:AttemptsPath -Data $attempts } catch {
             Write-Log ('attempt ledger write failed: ' + $_.Exception.Message) 'WARN'
