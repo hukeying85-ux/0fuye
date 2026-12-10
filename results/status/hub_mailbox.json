@@ -1,6 +1,6 @@
 {
     "schema":  "cgmd.mailbox.worker.v1",
-    "generated_at":  "2026-12-10T12:42:28+08:00",
+    "generated_at":  "2026-12-10T12:52:50+08:00",
     "host":  "DESKTOP-IEUDGS5",
     "ref":  "hub/mailbox",
     "state":  "ran",
@@ -177,9 +177,6 @@
                      "20261208T065542-765c":  1
                  },
     "log_tail":  [
-                     "2026-12-10 09:47:15 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-10 09:48:06 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/9f31a401-0fuye-jobs] job 20261210T014737-i2v132-aceebf832793 (unknown) -\u003e error: peer request JSON could not be parsed",
-                     "2026-12-10 09:51:26 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-10 09:52:38 [INFO] job kind=krea2",
                      "2026-12-10 09:52:39 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/000-krea2-tuning-jobs] job 20261210T011508-b0ef (krea2) -\u003e fail: krea2 experiments -\u003e fail: Krea2 experiment batch failed",
                      "2026-12-10 09:55:15 [INFO] mailbox: 0 queued, running at most 1",
@@ -236,7 +233,10 @@
                      "2026-12-10 11:05:16 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/9f31a401-0fuye-jobs] job 20261210T030042-8759 (video) -\u003e fail: video animate -\u003e fail: video animate -\u003e fail: animate failed (exit 1, 1 attempt(s)):     hidden_states = attn_output + hidden_states;                     ~~~~~~~~~~~~^~~~~~~~~~~~~~~; RuntimeError: The size of tensor a (86400) must match the size of tensor b (3600) at non-singleton dimension 1",
                      "2026-12-10 12:39:24 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-10 12:39:34 [INFO] job kind=video",
-                     "2026-12-10 12:40:15 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/9f31a401-0fuye-jobs] job 20261210T030838-917b (video) -\u003e fail: video animate -\u003e fail: video animate -\u003e fail: animate failed (exit 1, 1 attempt(s)):     return forward_call(*args, **kwargs);            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^; TypeError: UNetMotionModel.forward() got an unexpected keyword argument \u0027num_frames\u0027"
+                     "2026-12-10 12:40:15 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/9f31a401-0fuye-jobs] job 20261210T030838-917b (video) -\u003e fail: video animate -\u003e fail: video animate -\u003e fail: animate failed (exit 1, 1 attempt(s)):     return forward_call(*args, **kwargs);            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^; TypeError: UNetMotionModel.forward() got an unexpected keyword argument \u0027num_frames\u0027",
+                     "2026-12-10 12:43:16 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-10 12:43:52 [INFO] job kind=krea2",
+                     "2026-12-10 12:50:29 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/000-krea2-tuning-jobs] job 20261210T021051-9e32 (krea2) -\u003e ok: krea2 experiments -\u003e ok: 6/6 Krea2 experiments generated"
                  ],
     "call_tail":  [
 
@@ -405,13 +405,20 @@
               ],
     "processed":  [
                       {
-                          "id":  "20261210T030838-917b",
-                          "kind":  "video",
-                          "status":  "fail",
-                          "summary":  "video animate -\u003e fail: video animate -\u003e fail: animate failed (exit 1, 1 attempt(s)):     return forward_call(*args, **kwargs);            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^; TypeError: UNetMotionModel.forward() got an unexpected keyword argument \u0027num_frames\u0027"
+                          "id":  "20261210T021051-9e32",
+                          "kind":  "krea2",
+                          "status":  "ok",
+                          "summary":  "krea2 experiments -\u003e ok: 6/6 Krea2 experiments generated"
                       }
                   ],
     "recent":  [
+                   {
+                       "id":  "20261210T021051-9e32",
+                       "kind":  "krea2",
+                       "status":  "ok",
+                       "summary":  "krea2 experiments -\u003e ok: 6/6 Krea2 experiments generated",
+                       "finished_at":  "2026-12-10T12:50:29+08:00"
+                   },
                    {
                        "id":  "20261210T030838-917b",
                        "kind":  "video",
@@ -544,13 +551,6 @@
                        "status":  "ok",
                        "summary":  "DESKTOP-IEUDGS5 alive, gmx 2025.1, 1 gpu(s)",
                        "finished_at":  "2026-12-10T10:05:03+08:00"
-                   },
-                   {
-                       "id":  "20261210T014450-3d9e",
-                       "kind":  "krea2",
-                       "status":  "ok",
-                       "summary":  "krea2 experiments -\u003e ok: 2/2 Krea2 experiments generated",
-                       "finished_at":  "2026-12-10T10:01:23+08:00"
                    }
                ]
 }
