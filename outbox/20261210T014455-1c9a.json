@@ -1,0 +1,86 @@
+{
+    "schema":  "cgmd.mailbox.result.v1",
+    "id":  "20261210T014455-1c9a",
+    "kind":  "krea2",
+    "status":  "ok",
+    "summary":  "krea2 experiments -\u003e ok: 2/2 Krea2 experiments generated",
+    "detail":  {
+                   "receipt":  {
+                                   "schema":  "cgmd.krea2.experiments.v1",
+                                   "ok":  true,
+                                   "experiments":  [
+                                                       {
+                                                           "name":  "ref124_cloud_bakery",
+                                                           "width":  848,
+                                                           "height":  1264,
+                                                           "denoise":  0.58,
+                                                           "seed":  77094684,
+                                                           "steps":  10,
+                                                           "cfg":  1.0,
+                                                           "sampler":  "res_multistep",
+                                                           "scheduler":  "simple",
+                                                           "prompt":  "masterpiece, best quality, very aesthetic, cute children\u0027s picture-book illustration, single vertical comic panel, the exact same two characters as the reference image: a small white panda-like bear with round black ears, a black neck scarf, tiny black eyes and pink cheeks, and a small light-brown bear with round ears and yellow cheeks; keep their faces, body proportions, colors and outfits identical to the reference; thick clean outlines, soft pastel colors, gentle shading, warm storybook lighting, charming miniature magical everyday scene; a midnight cloud bakery, the white bear hugs a warm bread pillow while the brown bear arranges soft pillows on a cloud bed, shelves of bread and golden lights; both characters fully visible, balanced composition, clean background, no text, no letters, no speech bubbles, no logo, no watermark.",
+                                                           "loras":  [
+
+                                                                     ],
+                                                           "shift":  3.1,
+                                                           "ok":  true,
+                                                           "started_at":  "2026-12-10T02:48:32Z",
+                                                           "prompt_id":  "09038717-6e1a-4e0c-a13e-43a8f3465267",
+                                                           "sample":  "C:\\cgmd\\0fuye\\media\\krea2\\20261210-104810\\krea2_ref124_cloud_bakery_seed77094684_848x1264_denoise0_58_steps10_res_multistep.png",
+                                                           "bytes":  1568768,
+                                                           "sha256":  "62aa63bf2536b2d351322333034e71fab1ace202baa4467a038c0805ab6574a5",
+                                                           "seconds":  192.35
+                                                       },
+                                                       {
+                                                           "name":  "ref124_rooftop_breakfast",
+                                                           "width":  848,
+                                                           "height":  1264,
+                                                           "denoise":  0.58,
+                                                           "seed":  77094685,
+                                                           "steps":  10,
+                                                           "cfg":  1.0,
+                                                           "sampler":  "res_multistep",
+                                                           "scheduler":  "simple",
+                                                           "prompt":  "masterpiece, best quality, very aesthetic, cute children\u0027s picture-book illustration, single vertical comic panel, the exact same two characters as the reference image: a small white panda-like bear with round black ears, a black neck scarf, tiny black eyes and pink cheeks, and a small light-brown bear with round ears and yellow cheeks; keep their faces, body proportions, colors and outfits identical to the reference; thick clean outlines, soft pastel colors, gentle shading, warm storybook lighting, charming miniature magical everyday scene; a sunrise rooftop breakfast, the two bears carry a basket of bread pillows and jam, a small table with cups, birds and morning clouds; both characters fully visible, balanced composition, clean background, no text, no letters, no speech bubbles, no logo, no watermark.",
+                                                           "loras":  [
+
+                                                                     ],
+                                                           "shift":  3.1,
+                                                           "ok":  true,
+                                                           "started_at":  "2026-12-10T02:51:45Z",
+                                                           "prompt_id":  "8b1a4c28-20da-432f-976f-e585dc183e67",
+                                                           "sample":  "C:\\cgmd\\0fuye\\media\\krea2\\20261210-104810\\krea2_ref124_rooftop_breakfast_seed77094685_848x1264_denoise0_58_steps10_res_multistep.png",
+                                                           "bytes":  1490422,
+                                                           "sha256":  "c391d0db3d760f8bae011de4c987ce6b8ec7f6798503e67b94817078a3543d46",
+                                                           "seconds":  40.1
+                                                       }
+                                                   ],
+                                   "source":  "C:\\cgmd\\0fuye\\media\\refs\\yierbubu\\round13\\ref124.png",
+                                   "source_sha256":  "2c987e322538c826924aba2e03a6006b1006b3a49d9cb9e7dc249f76607dc2c7",
+                                   "prompt":  "masterpiece, best quality, very aesthetic, cute children\u0027s picture-book illustration, single vertical comic panel, the exact same two characters as the reference image: a small white panda-like bear with round black ears, a black neck scarf, tiny black eyes and pink cheeks, and a small light-brown bear with round ears and yellow cheeks; keep their faces, body proportions, colors and outfits identical to the reference; thick clean outlines, soft pastel colors, gentle shading, warm storybook lighting, charming miniature magical everyday scene; ",
+                                   "model":  "krea2_turbo_fp8_scaled.safetensors",
+                                   "text_encoder":  "qwen3vl_4b_fp8_scaled.safetensors",
+                                   "vae":  "qwen_image_vae.safetensors",
+                                   "loras":  [
+
+                                             ],
+                                   "summary":  "2/2 Krea2 experiments generated",
+                                   "seconds":  254.81
+                               },
+                   "exit_code":  0,
+                   "seconds":  255.0612852,
+                   "outdir":  "C:\\cgmd\\0fuye\\results\\cgmd\\krea2\\20261210-104810",
+                   "media_dir":  "C:\\cgmd\\0fuye\\media\\krea2\\20261210-104810"
+               },
+    "logs_tail":  [
+                      "CGMD_EXIT_CODE=0 "
+                  ],
+    "note":  "Yier Bubu round13 ref124 final pair",
+    "requested_by":  "user",
+    "peer":  "hukeying85-ux/0fuye#arena/7ed6241a-0fuye",
+    "worker":  "DESKTOP-IEUDGS5",
+    "started_at":  "2026-12-10T10:48:10+08:00",
+    "finished_at":  "2026-12-10T10:52:25+08:00",
+    "seconds":  255.41
+}
