@@ -43,5 +43,11 @@
         "scene_zh": "a quiet seaside at night, the two bears charge a glowing shell phone with moonlight, gentle waves, star reflections and a small lantern"
       }
     ]
-  }
+  },
+  "source_crop": [
+    80,
+    280,
+    608,
+    1088
+  ]
 }

@@ -43,5 +43,11 @@
         "scene_zh": "a strawberry train traveling through a starry night sky, the two bears lean out of the window toward constellations, clouds and a crescent moon"
       }
     ]
-  }
+  },
+  "source_crop": [
+    88,
+    240,
+    672,
+    1008
+  ]
 }

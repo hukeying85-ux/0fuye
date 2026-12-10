@@ -43,5 +43,11 @@
         "scene_zh": "a sunny spring garden delivery, the two bears carry a wheelbarrow of flower seeds and watering cans, seedlings and butterflies, one bear waves to a ladybug"
       }
     ]
-  }
+  },
+  "source_crop": [
+    88,
+    240,
+    672,
+    1008
+  ]
 }

@@ -43,5 +43,11 @@
         "scene_zh": "an underwater rainbow repair shop inside a bubble, the two bears patch a shimmering bubble rainbow, tiny fish and coral, sparkling water"
       }
     ]
-  }
+  },
+  "source_crop": [
+    88,
+    240,
+    672,
+    1008
+  ]
 }

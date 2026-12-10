@@ -43,5 +43,11 @@
         "scene_zh": "a transparent bubble submarine exploring a jungle river, the two bears wave to frogs and fireflies, lush leaves and sparkling water"
       }
     ]
-  }
+  },
+  "source_crop": [
+    88,
+    240,
+    672,
+    1008
+  ]
 }

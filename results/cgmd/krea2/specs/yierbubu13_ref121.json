@@ -43,5 +43,11 @@
         "scene_zh": "a peaceful bedroom at night, the white bear places a dark worry cloud into a glowing star jar while the brown bear tucks in a soft blanket, moonlight and floating stars"
       }
     ]
-  }
+  },
+  "source_crop": [
+    80,
+    280,
+    608,
+    1088
+  ]
 }

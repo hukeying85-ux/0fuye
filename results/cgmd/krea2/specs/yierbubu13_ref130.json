@@ -43,5 +43,11 @@
         "scene_zh": "a space station good-night vending machine, the two bears in soft pajamas catch a falling dream star, planets and zero-gravity sparkles"
       }
     ]
-  }
+  },
+  "source_crop": [
+    88,
+    240,
+    672,
+    1008
+  ]
 }

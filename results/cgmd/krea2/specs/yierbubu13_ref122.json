@@ -43,5 +43,11 @@
         "scene_zh": "a moonlit picnic on a hill, the two bears share cloud cotton candy that turns into tiny glowing stars, a checked blanket and warm lantern"
       }
     ]
-  }
+  },
+  "source_crop": [
+    80,
+    280,
+    608,
+    1088
+  ]
 }

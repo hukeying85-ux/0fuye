@@ -43,5 +43,11 @@
         "scene_zh": "a snowy night gacha shop, the two bears in matching scarves receive a tiny glowing lantern capsule from the machine, warm windows and falling snow"
       }
     ]
-  }
+  },
+  "source_crop": [
+    88,
+    240,
+    672,
+    1008
+  ]
 }

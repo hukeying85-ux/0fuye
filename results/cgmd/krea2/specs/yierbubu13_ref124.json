@@ -43,5 +43,11 @@
         "scene_zh": "a sunrise rooftop breakfast, the two bears carry a basket of bread pillows and jam, a small table with cups, birds and morning clouds"
       }
     ]
-  }
+  },
+  "source_crop": [
+    88,
+    240,
+    672,
+    1008
+  ]
 }
