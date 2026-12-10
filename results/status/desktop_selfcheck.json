@@ -52,7 +52,7 @@
                        "title":  "origin lock",
                        "status":  "pass",
                        "detail":  "https://github.com/hukeying85-ux/0fuye.git",
-                       "seconds":  0.11
+                       "seconds":  0.15
                    },
                    {
                        "id":  "branch",
@@ -66,7 +66,7 @@
                        "title":  "git credentials",
                        "status":  "pass",
                        "detail":  "hukeying85-ux / store --file=C:/cgmd/0fuye/skills/cgmd-hub/state/git-credentials",
-                       "seconds":  0.09
+                       "seconds":  0.1
                    },
                    {
                        "id":  "wsl",
