@@ -1,0 +1,18 @@
+{
+  "schema": "cgmd.desk.heal.v1",
+  "id": "heal-i2v132-20261210T033827-9f31",
+  "requested_by": "arena/9f31a401-0fuye",
+  "reason": "The current video job has remained queued without a receipt past its render budget; run the built-in desktop self-heal checks and restore polling if needed.",
+  "actions": [
+    "poll-task",
+    "watchdog-task",
+    "poll-lock",
+    "mailbox"
+  ],
+  "evidence": {
+    "job_id": "20261210T030838-917b",
+    "queued_at": "2026-12-10T03:08:38+00:00",
+    "last_mailbox_answer_at": "2026-12-10T11:07:32+08:00"
+  },
+  "expires_minutes": 1440
+}

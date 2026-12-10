@@ -7,7 +7,7 @@
     "trigger":  "scheduled",
     "status":  "broken",
     "repaired":  [
-                     "poll-lock"
+
                  ],
     "checks":  [
                    {
