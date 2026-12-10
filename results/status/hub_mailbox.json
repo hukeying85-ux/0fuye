@@ -1,6 +1,6 @@
 {
     "schema":  "cgmd.mailbox.worker.v1",
-    "generated_at":  "2026-12-10T15:48:15+08:00",
+    "generated_at":  "2026-12-10T15:58:03+08:00",
     "host":  "DESKTOP-IEUDGS5",
     "ref":  "hub/mailbox",
     "state":  "ran",
@@ -178,9 +178,6 @@
                      "selftest-20261210T132718":  1
                  },
     "log_tail":  [
-                     "2026-12-10 13:27:18 [INFO] job kind=ping",
-                     "2026-12-10 13:27:19 [INFO] job selftest-20261210T132718 (ping) -\u003e ok: DESKTOP-IEUDGS5 alive, gmx 2025.1, 1 gpu(s)",
-                     "2026-12-10 13:28:48 [INFO] job kind=krea2",
                      "2026-12-10 13:28:49 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/000-krea2-tuning-jobs] job 20261210T052431-33ee (krea2) -\u003e unsupported: krea2: package_dir has no results receipt.json",
                      "2026-12-10 13:32:16 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-10 13:32:30 [INFO] job kind=krea2",
@@ -237,7 +234,10 @@
                      "2026-12-10 15:37:11 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/000-krea2-tuning-jobs] job 20261210T064206-d4ee (krea2) -\u003e ok: krea2 experiments -\u003e ok: 1/1 Krea2 experiments generated",
                      "2026-12-10 15:41:17 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-10 15:41:32 [INFO] job kind=krea2",
-                     "2026-12-10 15:45:07 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/000-krea2-tuning-jobs] job 20261210T064207-e112 (krea2) -\u003e ok: krea2 experiments -\u003e ok: 1/1 Krea2 experiments generated"
+                     "2026-12-10 15:45:07 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/000-krea2-tuning-jobs] job 20261210T064207-e112 (krea2) -\u003e ok: krea2 experiments -\u003e ok: 1/1 Krea2 experiments generated",
+                     "2026-12-10 15:49:17 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-10 15:51:10 [INFO] job kind=krea2",
+                     "2026-12-10 15:54:46 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/000-krea2-tuning-jobs] job 20261210T064209-1faf (krea2) -\u003e ok: krea2 experiments -\u003e ok: 1/1 Krea2 experiments generated"
                  ],
     "call_tail":  [
 
@@ -406,13 +406,20 @@
               ],
     "processed":  [
                       {
-                          "id":  "20261210T064207-e112",
+                          "id":  "20261210T064209-1faf",
                           "kind":  "krea2",
                           "status":  "ok",
                           "summary":  "krea2 experiments -\u003e ok: 1/1 Krea2 experiments generated"
                       }
                   ],
     "recent":  [
+                   {
+                       "id":  "20261210T064209-1faf",
+                       "kind":  "krea2",
+                       "status":  "ok",
+                       "summary":  "krea2 experiments -\u003e ok: 1/1 Krea2 experiments generated",
+                       "finished_at":  "2026-12-10T15:54:46+08:00"
+                   },
                    {
                        "id":  "20261210T064207-e112",
                        "kind":  "krea2",
@@ -545,13 +552,6 @@
                        "status":  "ok",
                        "summary":  "krea2 experiments -\u003e ok: 2/2 Krea2 experiments generated",
                        "finished_at":  "2026-12-10T13:08:37+08:00"
-                   },
-                   {
-                       "id":  "20261210T021053-9702",
-                       "kind":  "krea2",
-                       "status":  "ok",
-                       "summary":  "krea2 experiments -\u003e ok: 6/6 Krea2 experiments generated",
-                       "finished_at":  "2026-12-10T13:01:32+08:00"
                    }
                ]
 }
