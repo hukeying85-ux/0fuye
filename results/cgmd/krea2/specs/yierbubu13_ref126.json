@@ -1,0 +1,47 @@
+{
+  "source_dir": "C:/cgmd/0fuye/media/refs/yierbubu/round13",
+  "source_index": 6,
+  "prompt": "masterpiece, best quality, very aesthetic, cute children's picture-book illustration, single vertical comic panel, the exact same two characters as the reference image: a small white panda-like bear with round black ears, a black neck scarf, tiny black eyes and pink cheeks, and a small light-brown bear with round ears and yellow cheeks; keep their faces, body proportions, colors and outfits identical to the reference; thick clean outlines, soft pastel colors, gentle shading, warm storybook lighting, charming miniature magical everyday scene; ",
+  "experiments": [
+    {
+      "name": "ref126_flower_desert",
+      "width": 848,
+      "height": 1264,
+      "denoise": 0.58,
+      "seed": 77094884,
+      "steps": 10,
+      "cfg": 1.0,
+      "sampler": "res_multistep",
+      "scheduler": "simple",
+      "shift": 3.1,
+      "prompt": "masterpiece, best quality, very aesthetic, cute children's picture-book illustration, single vertical comic panel, the exact same two characters as the reference image: a small white panda-like bear with round black ears, a black neck scarf, tiny black eyes and pink cheeks, and a small light-brown bear with round ears and yellow cheeks; keep their faces, body proportions, colors and outfits identical to the reference; thick clean outlines, soft pastel colors, gentle shading, warm storybook lighting, charming miniature magical everyday scene; a magical desert flower train, the two bears ride a small strawberry train through blooming cactus oasis, butterflies and colorful rocks; both characters fully visible, balanced composition, clean background, no text, no letters, no speech bubbles, no logo, no watermark."
+    },
+    {
+      "name": "ref126_constellation_train",
+      "width": 848,
+      "height": 1264,
+      "denoise": 0.58,
+      "seed": 77094885,
+      "steps": 10,
+      "cfg": 1.0,
+      "sampler": "res_multistep",
+      "scheduler": "simple",
+      "shift": 3.1,
+      "prompt": "masterpiece, best quality, very aesthetic, cute children's picture-book illustration, single vertical comic panel, the exact same two characters as the reference image: a small white panda-like bear with round black ears, a black neck scarf, tiny black eyes and pink cheeks, and a small light-brown bear with round ears and yellow cheeks; keep their faces, body proportions, colors and outfits identical to the reference; thick clean outlines, soft pastel colors, gentle shading, warm storybook lighting, charming miniature magical everyday scene; a strawberry train traveling through a starry night sky, the two bears lean out of the window toward constellations, clouds and a crescent moon; both characters fully visible, balanced composition, clean background, no text, no letters, no speech bubbles, no logo, no watermark."
+    }
+  ],
+  "notes_zh": {
+    "source_number": 126,
+    "variant_count": 2,
+    "variants": [
+      {
+        "slug": "flower_desert",
+        "scene_zh": "a magical desert flower train, the two bears ride a small strawberry train through blooming cactus oasis, butterflies and colorful rocks"
+      },
+      {
+        "slug": "constellation_train",
+        "scene_zh": "a strawberry train traveling through a starry night sky, the two bears lean out of the window toward constellations, clouds and a crescent moon"
+      }
+    ]
+  }
+}

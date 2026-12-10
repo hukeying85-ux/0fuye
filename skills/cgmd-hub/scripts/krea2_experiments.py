@@ -34,7 +34,8 @@ RUNS = Path('F:/cgmd/runs/krea2')
 # arena/71b0ac68-0fuye.  Accept either so every queued spec keeps working.
 SOURCE_ROOT = Path('C:/cgmd/0fuye/results/cgmd/douyin')
 SOURCE_ROOTS = (Path('C:/cgmd/0fuye/results/cgmd/douyin'),
-                Path('C:/cgmd/0fuye/media/refs/douyin'))
+                Path('C:/cgmd/0fuye/media/refs/douyin'),
+                Path('C:/cgmd/0fuye/media/refs/yierbubu'))
 MODEL_FILES = {
     'unet': MODEL_ROOT / 'diffusion_models/krea2_turbo_fp8_scaled.safetensors',
     'clip': MODEL_ROOT / 'text_encoders/qwen3vl_4b_fp8_scaled.safetensors',
