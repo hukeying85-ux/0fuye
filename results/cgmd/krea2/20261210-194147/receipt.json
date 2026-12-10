@@ -1,0 +1,39 @@
+{
+  "schema": "cgmd.krea2.experiments.v1",
+  "ok": true,
+  "experiments": [
+    {
+      "name": "remake125_d28",
+      "width": 832,
+      "height": 1376,
+      "denoise": 0.28,
+      "seed": 77095105,
+      "steps": 10,
+      "cfg": 1.0,
+      "sampler": "res_multistep",
+      "scheduler": "simple",
+      "prompt": "Faithful redraw of this exact children's picture-book panel: keep everything identical to the source image - the same two cute bear characters (a white bear with tiny round black ears, a black neck scarf, black dot eyes and pink oval cheeks; a light-brown bear with round ears and yellow cheeks), the same poses, expressions and outfits, the same scene, background objects, composition and warm pastel palette; keep the white rounded speech bubbles with bold Chinese text unchanged; cleaner thick warm-brown outlines, smooth flat fills, crisp details, sharper, no blur, no noise, do not redesign, do not move anything, no watermark. Scene: pastel gashapon capsule machine filled with colorful capsules, mint-green wall with bunting flags.",
+      "loras": [],
+      "shift": 3.1,
+      "delivery_width": 1248,
+      "delivery_height": 2064,
+      "delivery_method": "lanczos",
+      "ok": true,
+      "started_at": "2026-12-10T11:42:40Z",
+      "prompt_id": "cb8df644-6289-47c1-a09b-05770f6cd782",
+      "sample": "C:\\cgmd\\0fuye\\media\\krea2\\20261210-194147\\krea2_remake125_d28_seed77095105_832x1376_denoise0_28_steps10_res_multistep_delivery1248x2064.png",
+      "bytes": 2473909,
+      "sha256": "e6483eae2398e7d05b23b5224b9cf122dd88e5edf8ee9a1ac03ff18ce314bb78",
+      "seconds": 196.68
+    }
+  ],
+  "source": "C:\\cgmd\\0fuye\\media\\refs\\yierbubu\\round13\\ref125.png",
+  "source_sha256": "bd9f3552ff88f9839ed25cb62fc91041a22968408aea99012a819348cebf2f24",
+  "prompt": "Faithful redraw of this exact children's picture-book panel: keep everything identical to the source image - the same two cute bear characters (a white bear with tiny round black ears, a black neck scarf, black dot eyes and pink oval cheeks; a light-brown bear with round ears and yellow cheeks), the same poses, expressions and outfits, the same scene, background objects, composition and warm pastel palette; keep the white rounded speech bubbles with bold Chinese text unchanged; cleaner thick warm-brown outlines, smooth flat fills, crisp details, sharper, no blur, no noise, do not redesign, do not move anything, no watermark.",
+  "model": "krea2_turbo_fp8_scaled.safetensors",
+  "text_encoder": "qwen3vl_4b_fp8_scaled.safetensors",
+  "vae": "qwen_image_vae.safetensors",
+  "loras": [],
+  "summary": "1/1 Krea2 experiments generated",
+  "seconds": 249.24
+}
