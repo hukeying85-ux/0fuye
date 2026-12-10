@@ -648,8 +648,11 @@ with torch.no_grad():
     for t in timesteps[start_idx:]:
         model_in = torch.cat([latents, latents])
         model_in = pipe.scheduler.scale_model_input(model_in, t)
+        # AnimateDiff flattens the frame axis into the batch here. Its temporal
+        # transformer must receive the original frame count to reconstruct that
+        # axis; the UNet default is num_frames=1 and mismatches 3D latents.
         pred = pipe.unet(model_in, t, encoder_hidden_states=prompt_embeds,
-                         return_dict=False)[0]
+                         num_frames=frames_n, return_dict=False)[0]
         n_uncond, n_text = pred.chunk(2)
         pred = n_uncond + guidance * (n_text - n_uncond)
         latents = pipe.scheduler.step(pred, t, latents, return_dict=False)[0]

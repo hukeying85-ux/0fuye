@@ -695,6 +695,12 @@ def test_animate_preserves_portrait_aspect_ratio_and_eight_pixel_alignment():
     assert video.fit_image_dimensions(768, 1376, 512) == (288, 512)
 
 
+def test_image_render_tells_the_motion_unet_how_many_frames_to_unflatten():
+    # Without this, AnimateDiff's temporal blocks compare 24*H*W tokens against
+    # H*W and the still-to-video render crashes on the first denoising step.
+    assert "num_frames=frames_n" in video.IMAGE_RENDER_SCRIPT
+
+
 def test_animate_reuses_the_same_stack_and_carries_mp4_plus_gif(monkeypatch, tmp_path):
     root = _fake_weights(tmp_path)
     monkeypatch.setattr(video, "gpu_info", lambda: {"torch": {"version": "2.5.1+cu121",
