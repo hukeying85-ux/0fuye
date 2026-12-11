@@ -78,7 +78,7 @@ env:
 
 jobs:
   deploy-and-dispatch:
-    if: "github.event_name != 'push' || (!endsWith(github.event.head_commit.message, '[desktop hub]') && !startsWith(github.event.head_commit.message, 'desk: '))"
+    if: "github.event_name != 'push' || !endsWith(github.event.head_commit.message, '[desktop hub]')"
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
