@@ -1,6 +1,6 @@
 {
     "schema":  "cgmd.mailbox.worker.v1",
-    "generated_at":  "2026-12-11T17:09:42+08:00",
+    "generated_at":  "2026-12-11T17:21:55+08:00",
     "host":  "DESKTOP-IEUDGS5",
     "ref":  "hub/mailbox",
     "state":  "ran",
@@ -178,9 +178,6 @@
                      "selftest-20261210T132718":  1
                  },
     "log_tail":  [
-                     "所在位置 C:\\cgmd\\0fuye\\skills\\cgmd-hub\\runner\\Invoke-CgmdMailbox.ps1:159 字符: 19",
-                     "+         $output = \u0026 git -C $Directory @GitArgs 2\u003e\u00261 | Out-String",
-                     "+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
                      "    + CategoryInfo          : NotSpecified: (fatal: couldn\u0027t...ads/hub/mailbox:String) [], RemoteException",
                      "    + FullyQualifiedErrorId : NativeCommandError",
                      "2026-12-11 15:26:45 [WARN] peer hukeying85-ux/AgentArena unreachable: git.exe : fatal: couldn\u0027t find remote ref refs/heads/hub/mailbox",
@@ -237,7 +234,10 @@
                      "2026-12-11 16:54:08 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7de2a812-0fuye-jobs] job 20261211T084256-e51f (sync) -\u003e fail: sync exit 8",
                      "2026-12-11 16:59:49 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-11 17:04:30 [INFO] job kind=deskfix",
-                     "2026-12-11 17:04:57 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/000-krea2-tuning-jobs] job 20261211T003335-815f (deskfix) -\u003e ok: panel up | boot task trigger 1 | launched True | self-heal healthy | branch arena/7de2a812-0fuye"
+                     "2026-12-11 17:04:57 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/000-krea2-tuning-jobs] job 20261211T003335-815f (deskfix) -\u003e ok: panel up | boot task trigger 1 | launched True | self-heal healthy | branch arena/7de2a812-0fuye",
+                     "2026-12-11 17:10:46 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-11 17:13:41 [INFO] job kind=sync",
+                     "2026-12-11 17:16:51 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7de2a812-0fuye-jobs] job 20261211T090832-8081 (sync) -\u003e fail: sync exit 7 | panel restarted"
                  ],
     "call_tail":  [
 
@@ -405,13 +405,20 @@
               ],
     "processed":  [
                       {
-                          "id":  "20261211T003335-815f",
-                          "kind":  "deskfix",
-                          "status":  "ok",
-                          "summary":  "panel up | boot task trigger 1 | launched True | self-heal healthy | branch arena/7de2a812-0fuye"
+                          "id":  "20261211T090832-8081",
+                          "kind":  "sync",
+                          "status":  "fail",
+                          "summary":  "sync exit 7 | panel restarted"
                       }
                   ],
     "recent":  [
+                   {
+                       "id":  "20261211T090832-8081",
+                       "kind":  "sync",
+                       "status":  "fail",
+                       "summary":  "sync exit 7 | panel restarted",
+                       "finished_at":  "2026-12-11T17:16:51+08:00"
+                   },
                    {
                        "id":  "20261211T003335-815f",
                        "kind":  "deskfix",
@@ -544,13 +551,6 @@
                        "status":  "ok",
                        "summary":  "panel up | boot task trigger 1 | launched True | self-heal healthy | branch arena/9f31a401-0fuye",
                        "finished_at":  "2026-12-11T15:16:11+08:00"
-                   },
-                   {
-                       "id":  "20261211T033200-3bc5dd",
-                       "kind":  "ping",
-                       "status":  "ok",
-                       "summary":  "DESKTOP-IEUDGS5 alive, gmx 2025.1, 1 gpu(s)",
-                       "finished_at":  "2026-12-11T15:13:16+08:00"
                    }
                ]
 }
