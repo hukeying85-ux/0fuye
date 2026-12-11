@@ -1,18 +1,18 @@
 {
-  "branch_tip_age_minutes": 113.2,
+  "branch_tip_age_minutes": 9.1,
   "desk": "DESKTOP-IEUDGS5",
   "desk_branch": "arena/9f31a401-0fuye",
   "desk_head": "f57461b",
-  "desk_tip_age_minutes": 113.6,
-  "down_minutes": 113.6,
+  "desk_tip_age_minutes": 122.9,
+  "down_minutes": 122.9,
   "evidence": {
-    "branch_tip_age_minutes": 113.2,
+    "branch_tip_age_minutes": 9.1,
     "desk": "DESKTOP-IEUDGS5",
     "desk_branch": "arena/9f31a401-0fuye",
     "desk_head": "f57461b",
-    "desk_tip_age_minutes": 113.6,
-    "freshest_age_minutes": 113.6,
-    "heartbeat_age_minutes": 499.9,
+    "desk_tip_age_minutes": 122.9,
+    "freshest_age_minutes": 122.9,
+    "heartbeat_age_minutes": 509.1,
     "heartbeat_at": "2026-12-11T02:44:46+08:00",
     "last_processed": [
       {
@@ -47,7 +47,7 @@
       }
     ],
     "poll_count": 96,
-    "report_age_minutes": 778.5,
+    "report_age_minutes": 787.7,
     "worker_generated_at": "2026-12-10T22:06:09+08:00",
     "worker_queued": 0,
     "worker_state": "ran"
@@ -94,35 +94,33 @@
       "summary": "panel DOWN | boot task trigger 1 | launched False | self-heal broken | branch arena/71b0ac68-0fuye"
     }
   ],
-  "generated_at": "2026-12-11T11:04:44+08:00",
+  "generated_at": "2026-12-11T11:13:58+08:00",
   "heal": {
     "actions": [
       {
         "action": "queue-deskfix",
-        "job_id": "20261211T030444-b0fd",
+        "job_id": "20261211T031358-1ab5",
         "ref": "arena/7de2a812-0fuye-jobs",
         "retry_of": "20261209T085013-22c3",
         "status": "ok"
       },
       {
         "action": "push-heal-request",
-        "commit": "0fd260d",
-        "id": "heal-20261211T030446",
-        "ref": "arena/9f31a401-0fuye",
-        "status": "ok"
+        "detail": "request heal-20261211T030446 from 2026-12-11T11:04:46+08:00 is still pending",
+        "status": "skipped"
       },
       {
         "action": "notify",
-        "detail": "silent 114 min < notify_after 120 min",
-        "status": "skipped"
+        "detail": "silent 123 min, last notification never",
+        "status": "failed"
       }
     ],
-    "at": "2026-12-11T11:04:47+08:00",
+    "at": "2026-12-11T11:14:06+08:00",
     "by": "desk-watchdog",
     "notified_at": null,
     "verdict": "stale"
   },
-  "heartbeat_age_minutes": 499.9,
+  "heartbeat_age_minutes": 509.1,
   "heartbeat_at": "2026-12-11T02:44:46+08:00",
   "history": [
     {
@@ -148,21 +146,27 @@
       "silent_minutes": 113.6,
       "unanswered": 15,
       "verdict": "stale"
+    },
+    {
+      "at": "2026-12-11T11:13:58+08:00",
+      "silent_minutes": 122.9,
+      "unanswered": 17,
+      "verdict": "stale"
     }
   ],
   "poll_count": 96,
-  "report_age_minutes": 778.5,
+  "report_age_minutes": 787.7,
   "schema": "cgmd.deskwatchdog.v1",
-  "silent_minutes": 113.6,
+  "silent_minutes": 122.9,
   "thresholds": {
     "down": 240.0,
     "notify_after": 120.0,
     "stale": 75.0
   },
-  "unanswered_count": 15,
+  "unanswered_count": 17,
   "unanswered_jobs": [
     {
-      "age_minutes": 155.4,
+      "age_minutes": 164.6,
       "id": "20261211T002917-70c3",
       "kind": "krea2",
       "note": "bubu r13 d28 remake 01/10 (denoise 0.28)",
@@ -170,7 +174,7 @@
       "queued_on": "arena/000-krea2-tuning-jobs"
     },
     {
-      "age_minutes": 155.4,
+      "age_minutes": 164.6,
       "id": "20261211T002919-9fa8",
       "kind": "krea2",
       "note": "bubu r13 d28 remake 02/10 (denoise 0.28)",
@@ -178,7 +182,7 @@
       "queued_on": "arena/000-krea2-tuning-jobs"
     },
     {
-      "age_minutes": 155.3,
+      "age_minutes": 164.6,
       "id": "20261211T002920-88d0",
       "kind": "krea2",
       "note": "bubu r13 d28 remake 03/10 (denoise 0.28)",
@@ -186,7 +190,7 @@
       "queued_on": "arena/000-krea2-tuning-jobs"
     },
     {
-      "age_minutes": 155.3,
+      "age_minutes": 164.5,
       "id": "20261211T002922-bde9",
       "kind": "krea2",
       "note": "bubu r13 d28 remake 04/10 (denoise 0.28)",
@@ -194,7 +198,7 @@
       "queued_on": "arena/000-krea2-tuning-jobs"
     },
     {
-      "age_minutes": 155.3,
+      "age_minutes": 164.5,
       "id": "20261211T002923-2d40",
       "kind": "krea2",
       "note": "bubu r13 d28 remake 05/10 (denoise 0.28)",
@@ -202,7 +206,7 @@
       "queued_on": "arena/000-krea2-tuning-jobs"
     },
     {
-      "age_minutes": 155.3,
+      "age_minutes": 164.5,
       "id": "20261211T002925-cdf7",
       "kind": "krea2",
       "note": "bubu r13 d28 remake 06/10 (denoise 0.28)",
@@ -210,7 +214,7 @@
       "queued_on": "arena/000-krea2-tuning-jobs"
     },
     {
-      "age_minutes": 155.2,
+      "age_minutes": 164.5,
       "id": "20261211T002927-a7df",
       "kind": "krea2",
       "note": "bubu r13 d28 remake 07/10 (denoise 0.28)",
@@ -218,7 +222,7 @@
       "queued_on": "arena/000-krea2-tuning-jobs"
     },
     {
-      "age_minutes": 155.2,
+      "age_minutes": 164.4,
       "id": "20261211T002928-2a42",
       "kind": "krea2",
       "note": "bubu r13 d28 remake 08/10 (denoise 0.28)",
@@ -226,7 +230,7 @@
       "queued_on": "arena/000-krea2-tuning-jobs"
     },
     {
-      "age_minutes": 155.2,
+      "age_minutes": 164.4,
       "id": "20261211T002930-fc1f",
       "kind": "krea2",
       "note": "bubu r13 d28 remake 09/10 (denoise 0.28)",
@@ -234,7 +238,7 @@
       "queued_on": "arena/000-krea2-tuning-jobs"
     },
     {
-      "age_minutes": 155.2,
+      "age_minutes": 164.4,
       "id": "20261211T002931-f006",
       "kind": "krea2",
       "note": "bubu r13 d28 remake 10/10 (denoise 0.28)",
@@ -242,7 +246,7 @@
       "queued_on": "arena/000-krea2-tuning-jobs"
     },
     {
-      "age_minutes": 151.1,
+      "age_minutes": 160.3,
       "id": "20261211T003335-815f",
       "kind": "deskfix",
       "note": "wake: restart poll + self-heal for d28 batch",
@@ -250,7 +254,7 @@
       "queued_on": "arena/000-krea2-tuning-jobs"
     },
     {
-      "age_minutes": 35.5,
+      "age_minutes": 44.8,
       "id": "20261211T022910-f0da",
       "kind": "ping",
       "note": "Test desktop connection after node change",
@@ -258,7 +262,7 @@
       "queued_on": "arena/71b0ac68-0fuye-jobs"
     },
     {
-      "age_minutes": 113.2,
+      "age_minutes": 122.5,
       "id": "20261211T011129-86e3",
       "kind": "deskfix",
       "note": "desk watchdog: alive retry of 20261209T085013-22c3",
@@ -266,7 +270,7 @@
       "queued_on": "arena/7de2a812-0fuye-jobs"
     },
     {
-      "age_minutes": 63.1,
+      "age_minutes": 72.4,
       "id": "20261211T020134-6433",
       "kind": "deskfix",
       "note": "desk watchdog: stale retry of 20261209T085013-22c3",
@@ -274,7 +278,23 @@
       "queued_on": "arena/7de2a812-0fuye-jobs"
     },
     {
-      "age_minutes": 30.7,
+      "age_minutes": 9.2,
+      "id": "20261211T030444-b0fd",
+      "kind": "deskfix",
+      "note": "desk watchdog: stale retry of 20261209T085013-22c3",
+      "queued_at": "2026-12-11T03:04:44+00:00",
+      "queued_on": "arena/7de2a812-0fuye-jobs"
+    },
+    {
+      "age_minutes": 0.7,
+      "id": "20261211T031314-81e2",
+      "kind": "deskfix",
+      "note": "desk watchdog: stale retry of 20261209T085013-22c3",
+      "queued_at": "2026-12-11T03:13:14+00:00",
+      "queued_on": "arena/7de2a812-0fuye-jobs"
+    },
+    {
+      "age_minutes": 39.9,
       "id": "20261211T023403-fbbd",
       "kind": "ping",
       "note": "Active-branch connectivity check requested by user before continuing video work",
