@@ -1,56 +1,56 @@
 {
     "schema":  "cgmd.desk.healack.v1",
-    "id":  "heal-i2v132-20261210T033827-9f31",
+    "id":  "heal-20261211T030446",
     "request_schema":  "cgmd.desk.heal.v1",
-    "healed_at":  "2026-12-11T09:10:54+08:00",
+    "healed_at":  "2026-12-11T14:57:04+08:00",
     "host":  "DESKTOP-IEUDGS5",
     "branch":  "arena/9f31a401-0fuye",
-    "head":  "71733a057",
-    "status":  "partial",
-    "summary":  "7 check(s), 1 repaired, 1 still broken",
+    "head":  "82ce33b3f",
+    "status":  "ok",
+    "summary":  "7 check(s), 2 repaired, 0 still broken",
     "trigger":  "heal-request",
     "checks":  [
                    {
                        "name":  "poll-task",
-                       "status":  "ok",
-                       "detail":  "Ready, last run 0.1 min ago (result 0)",
-                       "seconds":  4.01
+                       "status":  "repaired",
+                       "detail":  "last run -0.1 min ago (result 0), started now",
+                       "seconds":  2.12
                    },
                    {
                        "name":  "watchdog-task",
                        "status":  "ok",
                        "detail":  "present, state Ready",
-                       "seconds":  0.76
+                       "seconds":  0.85
                    },
                    {
                        "name":  "poll-lock",
                        "status":  "ok",
-                       "detail":  "holder pid 34768 alive=True, age 0.2 min",
-                       "seconds":  0.09
+                       "detail":  "holder pid 21228 alive=True, age 0.5 min",
+                       "seconds":  0.06
                    },
                    {
                        "name":  "mailbox",
                        "status":  "ok",
                        "detail":  "worker state ran, queued 0",
-                       "seconds":  0
+                       "seconds":  0.01
                    },
                    {
                        "name":  "poll-diagnostics",
                        "status":  "warn",
-                       "detail":  "worker report age 663.1 min |  | Untracked files: |   (use \"git add \u003cfile\u003e...\" to include in what will be committed) | \tcode/panel/data/ |  | nothing added to commit but untracked files present (use \"git add\" to track) | 2026-12-11 09:09:07 [INFO] poll start branch=arena/9f31a401-0fuye repo=C:\\cgmd\\0fuye | 2026-12-11 09:09:10 [WARN] discarding local changes before sync: ?? code/panel/data/ | 2026-12-11 09:09:10 [INFO] synced to origin/arena/9f31a401-0fuye | 2026-12-11 09:09:10 [INFO] self-heal: a heal request arrived on the branch, answering it now",
+                       "detail":  "worker report age 2,504.0 min |  | Untracked files: |   (use \"git add \u003cfile\u003e...\" to include in what will be committed) | \tcode/panel/data/ |  | nothing added to commit but untracked files present (use \"git add\" to track) | 2026-12-11 14:56:22 [INFO] poll start branch=arena/9f31a401-0fuye repo=C:\\cgmd\\0fuye | 2026-12-11 14:56:47 [WARN] discarding local changes before sync: ?? code/panel/data/ | 2026-12-11 14:56:48 [INFO] synced to origin/arena/9f31a401-0fuye | 2026-12-11 14:56:48 [INFO] self-heal: a heal request arrived on the branch, answering it now",
                        "seconds":  0.07
                    },
                    {
                        "name":  "power",
-                       "status":  "repaired",
-                       "detail":  "standby/hibernate timeouts on AC and DC set to 0 (never); a sleeping desk is a silent desk",
-                       "seconds":  0.26
+                       "status":  "ok",
+                       "detail":  "checked 40 min ago, AC sleep stays off",
+                       "seconds":  0.01
                    },
                    {
                        "name":  "panel",
-                       "status":  "broken",
-                       "detail":  "127.0.0.1:18765 still closed | arena-desk-panel started; launch_panel.ps1 run",
-                       "seconds":  93.43
+                       "status":  "repaired",
+                       "detail":  "arena-desk-panel started -\u003e up after 2 s",
+                       "seconds":  10.94
                    }
                ]
 }
