@@ -1,0 +1,63 @@
+{
+    "schema":  "cgmd.mailbox.result.v1",
+    "id":  "20261211T141824-f5b3",
+    "kind":  "krea2",
+    "status":  "ok",
+    "summary":  "krea2 experiments -\u003e ok: 1/1 Krea2 experiments generated",
+    "detail":  {
+                   "receipt":  {
+                                   "schema":  "cgmd.krea2.experiments.v1",
+                                   "ok":  true,
+                                   "experiments":  [
+                                                       {
+                                                           "name":  "d28remake130_r2",
+                                                           "width":  832,
+                                                           "height":  1376,
+                                                           "denoise":  0.28,
+                                                           "seed":  77095009,
+                                                           "steps":  10,
+                                                           "cfg":  1.0,
+                                                           "sampler":  "res_multistep",
+                                                           "scheduler":  "simple",
+                                                           "prompt":  "Faithful redraw of this exact children\u0027s picture-book panel: keep everything identical to the source image - the same two cute bear characters (a white bear with tiny round black ears, a black neck scarf, black dot eyes and pink oval cheeks; a light-brown bear with round ears and yellow cheeks), the same poses, expressions and outfits, the same scene, background objects, composition and warm pastel palette; keep the white rounded speech bubbles with bold Chinese text unchanged; cleaner thick warm-brown outlines, smooth flat fills, crisp details, sharper, no blur, no noise, do not redesign, do not move anything, no watermark. Scene: night street with a purple goodnight vending machine full of hearts, star lanterns, cozy purple-blue palette.",
+                                                           "loras":  [
+
+                                                                     ],
+                                                           "shift":  3.1,
+                                                           "ok":  true,
+                                                           "started_at":  "2026-12-11T14:36:32Z",
+                                                           "prompt_id":  "3dbe460c-0578-49f6-8552-3bc6460dcf8b",
+                                                           "sample":  "C:\\cgmd\\0fuye\\media\\krea2\\20261211-223614\\krea2_d28remake130_r2_seed77095009_832x1376_denoise0_28_steps10_res_multistep.png",
+                                                           "bytes":  1320565,
+                                                           "sha256":  "d9755b88c3cc29c822bad4961bc869c46e3e31ec9b7ae74d1ca9bcf597dde646",
+                                                           "seconds":  56.32
+                                                       }
+                                                   ],
+                                   "source":  "C:\\cgmd\\0fuye\\media\\refs\\yierbubu\\round13\\ref130.png",
+                                   "source_sha256":  "864844c5c29c4861be8828133f1a91797cf9264f0ad197e8ab0842ee54710872",
+                                   "prompt":  "Faithful redraw of this exact children\u0027s picture-book panel: keep everything identical to the source image - the same two cute bear characters (a white bear with tiny round black ears, a black neck scarf, black dot eyes and pink oval cheeks; a light-brown bear with round ears and yellow cheeks), the same poses, expressions and outfits, the same scene, background objects, composition and warm pastel palette; keep the white rounded speech bubbles with bold Chinese text unchanged; cleaner thick warm-brown outlines, smooth flat fills, crisp details, sharper, no blur, no noise, do not redesign, do not move anything, no watermark.",
+                                   "model":  "krea2_turbo_fp8_scaled.safetensors",
+                                   "text_encoder":  "qwen3vl_4b_fp8_scaled.safetensors",
+                                   "vae":  "qwen_image_vae.safetensors",
+                                   "loras":  [
+
+                                             ],
+                                   "summary":  "1/1 Krea2 experiments generated",
+                                   "seconds":  73.75
+                               },
+                   "exit_code":  0,
+                   "seconds":  74.0103149,
+                   "outdir":  "C:\\cgmd\\0fuye\\results\\cgmd\\krea2\\20261211-223614",
+                   "media_dir":  "C:\\cgmd\\0fuye\\media\\krea2\\20261211-223614"
+               },
+    "logs_tail":  [
+                      "CGMD_EXIT_CODE=0 "
+                  ],
+    "note":  "bubu r13 d28 REAL redo 120",
+    "requested_by":  "user",
+    "peer":  "hukeying85-ux/0fuye#arena/7ed6241a-0fuye",
+    "worker":  "DESKTOP-IEUDGS5",
+    "started_at":  "2026-12-11T22:36:14+08:00",
+    "finished_at":  "2026-12-11T22:37:28+08:00",
+    "seconds":  74.35
+}
