@@ -1,32 +1,32 @@
 {
     "schema":  "cgmd.desk.selfheal.v1",
-    "generated_at":  "2026-12-12T06:42:03+08:00",
+    "generated_at":  "2026-12-12T06:47:03+08:00",
     "host":  "DESKTOP-IEUDGS5",
     "branch":  "arena/9f31a401-0fuye",
-    "head":  "bdc58fd02",
+    "head":  "d8113d954",
     "trigger":  "scheduled",
-    "status":  "repaired",
+    "status":  "warn",
     "repaired":  [
-                     "power"
+
                  ],
     "checks":  [
                    {
                        "name":  "poll-task",
                        "status":  "ok",
-                       "detail":  "Ready, last run 0.3 min ago (result 0)",
-                       "seconds":  1.29
+                       "detail":  "Ready, last run 0.2 min ago (result 0)",
+                       "seconds":  1.28
                    },
                    {
                        "name":  "watchdog-task",
                        "status":  "ok",
                        "detail":  "present, state Ready",
-                       "seconds":  0.78
+                       "seconds":  0.79
                    },
                    {
                        "name":  "poll-lock",
                        "status":  "ok",
-                       "detail":  "holder pid 24220 alive=True, age 0.7 min",
-                       "seconds":  0.09
+                       "detail":  "no poll lock",
+                       "seconds":  0
                    },
                    {
                        "name":  "mailbox",
@@ -37,21 +37,21 @@
                    {
                        "name":  "poll-diagnostics",
                        "status":  "warn",
-                       "detail":  "worker report age 484.5 min | 2026-12-12 06:41:31 [INFO] self-heal output (tail): | CGMD_EXIT_CODE=6  | 2026-12-12 06:41:33 [ERROR] commit failed: On branch arena/9f31a401-0fuye | Your branch is up to date with \u0027origin/arena/9f31a401-0fuye\u0027. |  | Untracked files: |   (use \"git add \u003cfile\u003e...\" to include in what will be committed) | \tcode/panel/data/ |  | nothing added to commit but untracked files present (use \"git add\" to track)",
+                       "detail":  "worker report age 489.5 min | 2026-12-12 06:44:29 [INFO] mailbox worker exit 0 | 2026-12-12 06:44:30 [INFO] task idle status=idle | 2026-12-12 06:44:30 [INFO] task is not pending, idling | 2026-12-12 06:45:22 [INFO] poll start branch=arena/9f31a401-0fuye repo=C:\\cgmd\\0fuye | 2026-12-12 06:45:24 [WARN] discarding local changes before sync: ?? code/panel/data/ | 2026-12-12 06:45:24 [INFO] synced to origin/arena/9f31a401-0fuye | 2026-12-12 06:46:22 [WARN] another poll is running, exiting | 2026-12-12 06:46:25 [INFO] mailbox worker exit 0 | 2026-12-12 06:46:25 [INFO] task idle status=idle | 2026-12-12 06:46:25 [INFO] task is not pending, idling",
                        "seconds":  0.06
                    },
                    {
                        "name":  "power",
-                       "status":  "repaired",
-                       "detail":  "standby/hibernate timeouts on AC and DC set to 0 (never); a sleeping desk is a silent desk",
-                       "seconds":  0.2
+                       "status":  "ok",
+                       "detail":  "checked 5 min ago, AC sleep stays off",
+                       "seconds":  0.01
                    },
                    {
                        "name":  "panel",
                        "status":  "ok",
                        "detail":  "127.0.0.1:18765 answering",
-                       "seconds":  2.19
+                       "seconds":  2.28
                    }
                ],
-    "signature":  "{\"schema\":\"cgmd.desk.selfheal.v1\",\"generated_at\":\"2026-12-12T06:42:03+08:00\",\"host\":\"DESKTOP-IEUDGS5\",\"branch\":\"arena/9f31a401-0fuye\",\"head\":\"bdc58fd02\",\"trigger\":\"scheduled\",\"status\":\"repaired\",\"repaired\":[\"power\"],\"checks\":[{\"name\":\"poll-task\",\"status\":\"ok\",\"detail\":\"Ready, last run 0.3 min ago (result 0)\",\"seconds\":1.29},{\"name\":\"watchdog-task\",\"status\":\"ok\",\"detail\":\"present, state Ready\",\"seconds\":0.78},{\"name\":\"poll-lock\",\"status\":\"ok\",\"detail\":\"holder pid 24220 alive=True, age 0.7 min\",\"seconds\":0.09},{\"name\":\"mailbox\",\"status\":\"ok\",\"detail\":\"worker state ran, queued 0\",\"seconds\":0.01},{\"name\":\"poll-diagnostics\",\"status\":\"warn\",\"detail\":\"worker report age 484.5 min | 2026-12-12 06:41:31 [INFO] self-heal output (tail): | CGMD_EXIT_CODE=6  | 2026-12-12 06:41:33 [ERROR] commit failed: On branch arena/9f31a401-0fuye | Your branch is up to date with \\u0027origin/arena/9f31a401-0fuye\\u0027. |  | Untracked files: |   (use \\\"git add \\u003cfile\\u003e...\\\" to include in what will be committed) | \\tcode/panel/data/ |  | nothing added to commit but untracked files present (use \\\"git add\\\" to track)\",\"seconds\":0.06},{\"name\":\"power\",\"status\":\"repaired\",\"detail\":\"standby/hibernate timeouts on AC and DC set to 0 (never); a sleeping desk is a silent desk\",\"seconds\":0.2},{\"name\":\"panel\",\"status\":\"ok\",\"detail\":\"127.0.0.1:18765 answering\",\"seconds\":2.19}]}"
+    "signature":  "{\"schema\":\"cgmd.desk.selfheal.v1\",\"generated_at\":\"2026-12-12T06:47:03+08:00\",\"host\":\"DESKTOP-IEUDGS5\",\"branch\":\"arena/9f31a401-0fuye\",\"head\":\"d8113d954\",\"trigger\":\"scheduled\",\"status\":\"warn\",\"repaired\":[],\"checks\":[{\"name\":\"poll-task\",\"status\":\"ok\",\"detail\":\"Ready, last run 0.2 min ago (result 0)\",\"seconds\":1.28},{\"name\":\"watchdog-task\",\"status\":\"ok\",\"detail\":\"present, state Ready\",\"seconds\":0.79},{\"name\":\"poll-lock\",\"status\":\"ok\",\"detail\":\"no poll lock\",\"seconds\":0},{\"name\":\"mailbox\",\"status\":\"ok\",\"detail\":\"worker state ran, queued 0\",\"seconds\":0.01},{\"name\":\"poll-diagnostics\",\"status\":\"warn\",\"detail\":\"worker report age 489.5 min | 2026-12-12 06:44:29 [INFO] mailbox worker exit 0 | 2026-12-12 06:44:30 [INFO] task idle status=idle | 2026-12-12 06:44:30 [INFO] task is not pending, idling | 2026-12-12 06:45:22 [INFO] poll start branch=arena/9f31a401-0fuye repo=C:\\\\cgmd\\\\0fuye | 2026-12-12 06:45:24 [WARN] discarding local changes before sync: ?? code/panel/data/ | 2026-12-12 06:45:24 [INFO] synced to origin/arena/9f31a401-0fuye | 2026-12-12 06:46:22 [WARN] another poll is running, exiting | 2026-12-12 06:46:25 [INFO] mailbox worker exit 0 | 2026-12-12 06:46:25 [INFO] task idle status=idle | 2026-12-12 06:46:25 [INFO] task is not pending, idling\",\"seconds\":0.06},{\"name\":\"power\",\"status\":\"ok\",\"detail\":\"checked 5 min ago, AC sleep stays off\",\"seconds\":0.01},{\"name\":\"panel\",\"status\":\"ok\",\"detail\":\"127.0.0.1:18765 answering\",\"seconds\":2.28}]}"
 }
