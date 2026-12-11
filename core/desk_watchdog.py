@@ -714,8 +714,9 @@ def heal(repo: str, report: Dict[str, Any], remote: str = "origin",
                     "台式机失联：%s，静默 %s 分钟，已自动派发自愈工单"
                     % ("down" if verdict == "down" else "stale",
                        report.get("down_minutes")),
-                    lines, event="error",
-                    tags=["rotating_light", "desktop_computer"]))
+                    lines, event="error"),
+                event="error",
+                tags=["rotating_light", "desktop_computer"])
             actions.append({"action": "notify", "status": "ok" if ok else "failed",
                             "detail": why})
     elif notify:
