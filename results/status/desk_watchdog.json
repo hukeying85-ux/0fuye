@@ -1,58 +1,66 @@
 {
-  "branch_tip_age_minutes": 0.1,
+  "branch_tip_age_minutes": 0.4,
   "desk": "DESKTOP-IEUDGS5",
-  "desk_branch": "arena/4dd6f102-0fuye",
-  "desk_head": "05ee8ee",
-  "desk_tip_age_minutes": 0.1,
-  "down_minutes": 0.1,
+  "desk_branch": "arena/9f31a401-0fuye",
+  "desk_head": "f57461b",
+  "desk_tip_age_minutes": 0.4,
+  "down_minutes": 0.4,
   "evidence": {
-    "branch_tip_age_minutes": 0.1,
+    "branch_tip_age_minutes": 0.4,
     "desk": "DESKTOP-IEUDGS5",
-    "desk_branch": "arena/4dd6f102-0fuye",
-    "desk_head": "05ee8ee",
-    "desk_tip_age_minutes": 0.1,
-    "freshest_age_minutes": 0.1,
-    "heartbeat_age_minutes": 432.3,
-    "heartbeat_at": "2026-12-05T10:11:51+08:00",
+    "desk_branch": "arena/9f31a401-0fuye",
+    "desk_head": "f57461b",
+    "desk_tip_age_minutes": 0.4,
+    "freshest_age_minutes": 0.4,
+    "heartbeat_age_minutes": 386.7,
+    "heartbeat_at": "2026-12-11T02:44:46+08:00",
     "last_processed": [
       {
-        "id": "20261204T232435-7388",
-        "kind": "deskfix",
-        "status": "fail",
-        "summary": "panel DOWN | boot task trigger 1 | launched False | branch arena/7a7d9004-0fuye"
+        "id": "20261210T115625-974d",
+        "kind": "unknown",
+        "status": "error",
+        "summary": "peer request JSON could not be parsed"
       },
       {
-        "id": "20261204T231726-5fd2",
-        "kind": "comic",
+        "id": "20261210T115623-260d",
+        "kind": "unknown",
+        "status": "error",
+        "summary": "peer request JSON could not be parsed"
+      },
+      {
+        "id": "20261210T115622-7b64",
+        "kind": "unknown",
+        "status": "error",
+        "summary": "peer request JSON could not be parsed"
+      },
+      {
+        "id": "20261210T115620-8ee0",
+        "kind": "unknown",
+        "status": "error",
+        "summary": "peer request JSON could not be parsed"
+      },
+      {
+        "id": "20261210T112311-1d7f",
+        "kind": "krea2",
         "status": "ok",
-        "summary": "comic auto -> ok: models-survey exit 0; comic-deploy exit 0; models-install exit 0; models-verify exit 0"
-      },
-      {
-        "id": "20261204T160009-8efa",
-        "kind": "deskfix",
-        "status": "fail",
-        "summary": "panel DOWN | boot task trigger 1 | launched False | branch arena/7a7d9004-0fuye"
-      },
-      {
-        "id": "20261204T155834-2fae",
-        "kind": "comic",
-        "status": "ok",
-        "summary": "comic auto -> ok: models-survey exit 0; comic-deploy exit 0; models-install exit 0; models-verify exit 0"
-      },
-      {
-        "id": "20261204T070816-57ad",
-        "kind": "deskfix",
-        "status": "fail",
-        "summary": "panel DOWN | boot task trigger 1 | launched False | branch arena/7a7d9004-0fuye"
+        "summary": "krea2 experiments -> ok: 1/1 Krea2 experiments generated"
       }
     ],
-    "poll_count": 63,
-    "report_age_minutes": 550.8,
-    "worker_generated_at": "2026-12-05T08:13:23+08:00",
+    "poll_count": 96,
+    "report_age_minutes": 665.3,
+    "worker_generated_at": "2026-12-10T22:06:09+08:00",
     "worker_queued": 0,
     "worker_state": "ran"
   },
   "failed_repairs": [
+    {
+      "age_minutes": null,
+      "answered_at": "",
+      "branch": "arena/7de2a812-0fuye",
+      "id": "20261209T085013-22c3",
+      "status": "fail",
+      "summary": "panel DOWN | boot task trigger 1 | launched False | self-heal broken | branch arena/7de2a812-0fuye"
+    },
     {
       "age_minutes": null,
       "answered_at": "",
@@ -72,27 +80,35 @@
     {
       "age_minutes": null,
       "answered_at": "",
-      "branch": "",
-      "id": "20261205T041804-473c",
+      "branch": "arena/4dd6f102-0fuye",
+      "id": "20261205T092411-af71",
       "status": "fail",
       "summary": "panel DOWN | boot task trigger 1 | launched False | self-heal broken | branch arena/4dd6f102-0fuye"
+    },
+    {
+      "age_minutes": null,
+      "answered_at": "",
+      "branch": "",
+      "id": "20261209T071401-71e6",
+      "status": "fail",
+      "summary": "panel DOWN | boot task trigger 1 | launched False | self-heal broken | branch arena/71b0ac68-0fuye"
     }
   ],
-  "generated_at": "2026-12-05T17:24:11+08:00",
+  "generated_at": "2026-12-11T09:11:29+08:00",
   "heal": {
     "actions": [
       {
         "action": "queue-deskfix",
-        "job_id": "20261205T092411-af71",
-        "ref": "arena/4dd6f102-0fuye-jobs",
-        "retry_of": "20261203T093808-d57b",
+        "job_id": "20261211T011129-86e3",
+        "ref": "arena/7de2a812-0fuye-jobs",
+        "retry_of": "20261209T085013-22c3",
         "status": "ok"
       },
       {
         "action": "push-heal-request",
-        "commit": "122d64d",
-        "id": "heal-20261205T092413",
-        "ref": "arena/4dd6f102-0fuye",
+        "commit": "cff925d",
+        "id": "heal-20261211T011131",
+        "ref": "arena/9f31a401-0fuye",
         "status": "ok"
       },
       {
@@ -101,79 +117,125 @@
         "status": "skipped"
       }
     ],
-    "at": "2026-12-05T17:24:15+08:00",
+    "at": "2026-12-11T09:11:32+08:00",
     "by": "desk-watchdog",
     "notified_at": null,
     "verdict": "alive"
   },
-  "heartbeat_age_minutes": 432.3,
-  "heartbeat_at": "2026-12-05T10:11:51+08:00",
+  "heartbeat_age_minutes": 386.7,
+  "heartbeat_at": "2026-12-11T02:44:46+08:00",
   "history": [
     {
       "at": "2026-12-05T17:24:11+08:00",
       "silent_minutes": 0.1,
       "unanswered": 6,
       "verdict": "alive"
+    },
+    {
+      "at": "2026-12-11T09:11:29+08:00",
+      "silent_minutes": 0.4,
+      "unanswered": 11,
+      "verdict": "alive"
     }
   ],
-  "poll_count": 63,
-  "report_age_minutes": 550.8,
+  "poll_count": 96,
+  "report_age_minutes": 665.3,
   "schema": "cgmd.deskwatchdog.v1",
-  "silent_minutes": 0.1,
+  "silent_minutes": 0.4,
   "thresholds": {
     "down": 240.0,
     "notify_after": 120.0,
     "stale": 75.0
   },
-  "unanswered_count": 6,
+  "unanswered_count": 11,
   "unanswered_jobs": [
     {
-      "age_minutes": 9.8,
-      "id": "20261205T091426-ce26",
-      "kind": "video",
-      "note": "AI animate test: s17 palms (AnimateDiff img2video)",
-      "queued_at": "2026-12-05T09:14:26+00:00",
-      "queued_on": "arena/4dd6f102-0fuye-jobs"
+      "age_minutes": 42.1,
+      "id": "20261211T002917-70c3",
+      "kind": "krea2",
+      "note": "bubu r13 d28 remake 01/10 (denoise 0.28)",
+      "queued_at": "2026-12-11T00:29:17+00:00",
+      "queued_on": "arena/000-krea2-tuning-jobs"
     },
     {
-      "age_minutes": 38.0,
-      "id": "20261205T084611-38aa",
-      "kind": "comfy",
-      "note": "",
-      "queued_at": "2026-12-05T08:46:11+00:00",
-      "queued_on": "arena/7a7d9004-0fuye-jobs"
+      "age_minutes": 42.1,
+      "id": "20261211T002919-9fa8",
+      "kind": "krea2",
+      "note": "bubu r13 d28 remake 02/10 (denoise 0.28)",
+      "queued_at": "2026-12-11T00:29:19+00:00",
+      "queued_on": "arena/000-krea2-tuning-jobs"
     },
     {
-      "age_minutes": 22.2,
-      "id": "20261205T090202-7751",
-      "kind": "video",
-      "note": "",
-      "queued_at": "2026-12-05T09:02:02+00:00",
-      "queued_on": "arena/7a7d9004-0fuye-jobs"
+      "age_minutes": 42.1,
+      "id": "20261211T002920-88d0",
+      "kind": "krea2",
+      "note": "bubu r13 d28 remake 03/10 (denoise 0.28)",
+      "queued_at": "2026-12-11T00:29:20+00:00",
+      "queued_on": "arena/000-krea2-tuning-jobs"
     },
     {
-      "age_minutes": 17.3,
-      "id": "20261205T090656-def0",
-      "kind": "ping",
-      "note": "",
-      "queued_at": "2026-12-05T09:06:56+00:00",
-      "queued_on": "arena/7a7d9004-0fuye-jobs"
+      "age_minutes": 42.1,
+      "id": "20261211T002922-bde9",
+      "kind": "krea2",
+      "note": "bubu r13 d28 remake 04/10 (denoise 0.28)",
+      "queued_at": "2026-12-11T00:29:22+00:00",
+      "queued_on": "arena/000-krea2-tuning-jobs"
     },
     {
-      "age_minutes": 11.5,
-      "id": "20261205T091243-1a6b",
-      "kind": "comfy",
-      "note": "",
-      "queued_at": "2026-12-05T09:12:43+00:00",
-      "queued_on": "arena/7a7d9004-0fuye-jobs"
+      "age_minutes": 42.0,
+      "id": "20261211T002923-2d40",
+      "kind": "krea2",
+      "note": "bubu r13 d28 remake 05/10 (denoise 0.28)",
+      "queued_at": "2026-12-11T00:29:23+00:00",
+      "queued_on": "arena/000-krea2-tuning-jobs"
     },
     {
-      "age_minutes": 2.7,
-      "id": "20261205T092132-8ceb",
-      "kind": "video",
-      "note": "",
-      "queued_at": "2026-12-05T09:21:32+00:00",
-      "queued_on": "arena/7a7d9004-0fuye-jobs"
+      "age_minutes": 42.0,
+      "id": "20261211T002925-cdf7",
+      "kind": "krea2",
+      "note": "bubu r13 d28 remake 06/10 (denoise 0.28)",
+      "queued_at": "2026-12-11T00:29:25+00:00",
+      "queued_on": "arena/000-krea2-tuning-jobs"
+    },
+    {
+      "age_minutes": 42.0,
+      "id": "20261211T002927-a7df",
+      "kind": "krea2",
+      "note": "bubu r13 d28 remake 07/10 (denoise 0.28)",
+      "queued_at": "2026-12-11T00:29:27+00:00",
+      "queued_on": "arena/000-krea2-tuning-jobs"
+    },
+    {
+      "age_minutes": 42.0,
+      "id": "20261211T002928-2a42",
+      "kind": "krea2",
+      "note": "bubu r13 d28 remake 08/10 (denoise 0.28)",
+      "queued_at": "2026-12-11T00:29:28+00:00",
+      "queued_on": "arena/000-krea2-tuning-jobs"
+    },
+    {
+      "age_minutes": 41.9,
+      "id": "20261211T002930-fc1f",
+      "kind": "krea2",
+      "note": "bubu r13 d28 remake 09/10 (denoise 0.28)",
+      "queued_at": "2026-12-11T00:29:30+00:00",
+      "queued_on": "arena/000-krea2-tuning-jobs"
+    },
+    {
+      "age_minutes": 41.9,
+      "id": "20261211T002931-f006",
+      "kind": "krea2",
+      "note": "bubu r13 d28 remake 10/10 (denoise 0.28)",
+      "queued_at": "2026-12-11T00:29:31+00:00",
+      "queued_on": "arena/000-krea2-tuning-jobs"
+    },
+    {
+      "age_minutes": 37.8,
+      "id": "20261211T003335-815f",
+      "kind": "deskfix",
+      "note": "wake: restart poll + self-heal for d28 batch",
+      "queued_at": "2026-12-11T00:33:35+00:00",
+      "queued_on": "arena/000-krea2-tuning-jobs"
     }
   ],
   "verdict": "alive",
