@@ -1,0 +1,36 @@
+{
+  "schema": "cgmd.krea2.experiments.v1",
+  "ok": true,
+  "experiments": [
+    {
+      "name": "d28remake129_r2",
+      "width": 832,
+      "height": 1376,
+      "denoise": 0.28,
+      "seed": 77095008,
+      "steps": 10,
+      "cfg": 1.0,
+      "sampler": "res_multistep",
+      "scheduler": "simple",
+      "prompt": "Faithful redraw of this exact children's picture-book panel: keep everything identical to the source image - the same two cute bear characters (a white bear with tiny round black ears, a black neck scarf, black dot eyes and pink oval cheeks; a light-brown bear with round ears and yellow cheeks), the same poses, expressions and outfits, the same scene, background objects, composition and warm pastel palette; keep the white rounded speech bubbles with bold Chinese text unchanged; cleaner thick warm-brown outlines, smooth flat fills, crisp details, sharper, no blur, no noise, do not redesign, do not move anything, no watermark. Scene: round glass bubble submarine in a bubbly bathtub sea, yellow rubber duck, teal tiles, bath toys.",
+      "loras": [],
+      "shift": 3.1,
+      "ok": true,
+      "started_at": "2026-12-11T14:34:01Z",
+      "prompt_id": "0c35e76e-9e2b-4732-8ff1-815e89b0c0ea",
+      "sample": "C:\\cgmd\\0fuye\\media\\krea2\\20261211-223344\\krea2_d28remake129_r2_seed77095008_832x1376_denoise0_28_steps10_res_multistep.png",
+      "bytes": 1284613,
+      "sha256": "c75c1740465030d67abf0a764b00c6525d37dfa893bacabed194e3d97d44a28e",
+      "seconds": 56.24
+    }
+  ],
+  "source": "C:\\cgmd\\0fuye\\media\\refs\\yierbubu\\round13\\ref129.png",
+  "source_sha256": "9a37dd9cf93ff918b5f53200e56ee2360c63aa074d8f9a1f3837883b46d9188a",
+  "prompt": "Faithful redraw of this exact children's picture-book panel: keep everything identical to the source image - the same two cute bear characters (a white bear with tiny round black ears, a black neck scarf, black dot eyes and pink oval cheeks; a light-brown bear with round ears and yellow cheeks), the same poses, expressions and outfits, the same scene, background objects, composition and warm pastel palette; keep the white rounded speech bubbles with bold Chinese text unchanged; cleaner thick warm-brown outlines, smooth flat fills, crisp details, sharper, no blur, no noise, do not redesign, do not move anything, no watermark.",
+  "model": "krea2_turbo_fp8_scaled.safetensors",
+  "text_encoder": "qwen3vl_4b_fp8_scaled.safetensors",
+  "vae": "qwen_image_vae.safetensors",
+  "loras": [],
+  "summary": "1/1 Krea2 experiments generated",
+  "seconds": 73.53
+}
