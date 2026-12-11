@@ -1,6 +1,6 @@
 {
     "schema":  "cgmd.mailbox.worker.v1",
-    "generated_at":  "2026-12-11T20:14:54+08:00",
+    "generated_at":  "2026-12-11T20:34:58+08:00",
     "host":  "DESKTOP-IEUDGS5",
     "ref":  "hub/mailbox",
     "state":  "ran",
@@ -178,10 +178,6 @@
                      "selftest-20261210T132718":  1
                  },
     "log_tail":  [
-                     "2026-12-11 15:58:29 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7de2a812-0fuye-jobs] job 20261211T030444-b0fd (deskfix) -\u003e ok: panel up | boot task trigger 1 | launched True | self-heal healthy | branch arena/7de2a812-0fuye",
-                     "2026-12-11 16:02:44 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-11 16:05:04 [INFO] job kind=deskfix",
-                     "2026-12-11 16:05:39 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7de2a812-0fuye-jobs] job 20261211T031314-81e2 (deskfix) -\u003e ok: panel up | boot task trigger 1 | launched True | self-heal repaired | branch arena/7de2a812-0fuye",
                      "2026-12-11 16:10:46 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-11 16:13:19 [INFO] job kind=deskfix",
                      "2026-12-11 16:13:48 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7de2a812-0fuye-jobs] job 20261211T031358-1ab5 (deskfix) -\u003e ok: panel up | boot task trigger 1 | launched True | self-heal healthy | branch arena/7de2a812-0fuye",
@@ -237,7 +233,11 @@
                      "2026-12-11 19:55:49 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-11 20:00:12 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/000-krea2-tuning-jobs] job 20261211T114931-8a5f (unknown) -\u003e error: peer request JSON could not be parsed",
                      "2026-12-11 20:05:45 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-11 20:10:07 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/000-krea2-tuning-jobs] job 20261211T114933-b94c (unknown) -\u003e error: peer request JSON could not be parsed"
+                     "2026-12-11 20:10:07 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/000-krea2-tuning-jobs] job 20261211T114933-b94c (unknown) -\u003e error: peer request JSON could not be parsed",
+                     "2026-12-11 20:15:45 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-11 20:25:47 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-11 20:29:57 [INFO] job kind=krea2",
+                     "2026-12-11 20:30:13 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/000-krea2-tuning-jobs] job 20261211T122320-89ba (krea2) -\u003e ok: krea2 survey -\u003e ok: Krea 2 survey: ok"
                  ],
     "call_tail":  [
 
@@ -405,13 +405,20 @@
               ],
     "processed":  [
                       {
-                          "id":  "20261211T114933-b94c",
-                          "kind":  "unknown",
-                          "status":  "error",
-                          "summary":  "peer request JSON could not be parsed"
+                          "id":  "20261211T122320-89ba",
+                          "kind":  "krea2",
+                          "status":  "ok",
+                          "summary":  "krea2 survey -\u003e ok: Krea 2 survey: ok"
                       }
                   ],
     "recent":  [
+                   {
+                       "id":  "20261211T122320-89ba",
+                       "kind":  "krea2",
+                       "status":  "ok",
+                       "summary":  "krea2 survey -\u003e ok: Krea 2 survey: ok",
+                       "finished_at":  "2026-12-11T20:30:13+08:00"
+                   },
                    {
                        "id":  "20261211T114933-b94c",
                        "kind":  "unknown",
@@ -544,13 +551,6 @@
                        "status":  "ok",
                        "summary":  "panel up | boot task trigger 1 | launched True | self-heal healthy | branch arena/7de2a812-0fuye",
                        "finished_at":  "2026-12-11T16:13:48+08:00"
-                   },
-                   {
-                       "id":  "20261211T031314-81e2",
-                       "kind":  "deskfix",
-                       "status":  "ok",
-                       "summary":  "panel up | boot task trigger 1 | launched True | self-heal repaired | branch arena/7de2a812-0fuye",
-                       "finished_at":  "2026-12-11T16:05:39+08:00"
                    }
                ]
 }
