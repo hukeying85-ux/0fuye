@@ -1,6 +1,6 @@
 {
     "schema":  "cgmd.mailbox.worker.v1",
-    "generated_at":  "2026-12-11T21:59:11+08:00",
+    "generated_at":  "2026-12-11T22:06:33+08:00",
     "host":  "DESKTOP-IEUDGS5",
     "ref":  "hub/mailbox",
     "state":  "ran",
@@ -178,47 +178,6 @@
                      "selftest-20261210T132718":  1
                  },
     "log_tail":  [
-                     "2026-12-11 17:27:46 [INFO] job kind=krea2",
-                     "2026-12-11 17:28:03 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/000-krea2-tuning-jobs] job 20261211T080124-1f24 (krea2) -\u003e ok: krea2 survey -\u003e ok: Krea 2 survey: ok",
-                     "2026-12-11 17:33:50 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-11 17:38:56 [INFO] job kind=krea2",
-                     "2026-12-11 17:39:13 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/000-krea2-tuning-jobs] job 20261211T080126-6779 (krea2) -\u003e ok: krea2 survey -\u003e ok: Krea 2 survey: ok",
-                     "2026-12-11 17:45:51 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-11 17:50:52 [INFO] job kind=krea2",
-                     "2026-12-11 17:51:09 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/000-krea2-tuning-jobs] job 20261211T080128-7c8f (krea2) -\u003e ok: krea2 survey -\u003e ok: Krea 2 survey: ok",
-                     "2026-12-11 17:56:51 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-11 18:01:45 [INFO] job kind=krea2",
-                     "2026-12-11 18:02:01 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/000-krea2-tuning-jobs] job 20261211T080130-c0ea (krea2) -\u003e ok: krea2 survey -\u003e ok: Krea 2 survey: ok",
-                     "2026-12-11 18:07:46 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-11 18:12:54 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/000-krea2-tuning-jobs] job 20261211T093449-a6e4 (unknown) -\u003e error: peer request JSON could not be parsed",
-                     "2026-12-11 18:19:47 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-11 18:24:54 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/000-krea2-tuning-jobs] job 20261211T093451-910c (unknown) -\u003e error: peer request JSON could not be parsed",
-                     "2026-12-11 18:30:54 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-11 18:35:59 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/000-krea2-tuning-jobs] job 20261211T093452-22ac (unknown) -\u003e error: peer request JSON could not be parsed",
-                     "2026-12-11 18:41:51 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-11 18:46:57 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/000-krea2-tuning-jobs] job 20261211T093454-e0cc (unknown) -\u003e error: peer request JSON could not be parsed",
-                     "2026-12-11 18:52:50 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-11 18:57:49 [INFO] job kind=krea2",
-                     "2026-12-11 18:58:11 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/000-krea2-tuning-jobs] job 20261211T102814-c001 (krea2) -\u003e ok: krea2 survey -\u003e ok: Krea 2 survey: ok",
-                     "2026-12-11 19:03:46 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-11 19:13:46 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-11 19:23:45 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-11 19:34:50 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-11 19:45:49 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-11 19:50:16 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/000-krea2-tuning-jobs] job 20261211T114930-f2e9 (unknown) -\u003e error: peer request JSON could not be parsed",
-                     "2026-12-11 19:55:49 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-11 20:00:12 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/000-krea2-tuning-jobs] job 20261211T114931-8a5f (unknown) -\u003e error: peer request JSON could not be parsed",
-                     "2026-12-11 20:05:45 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-11 20:10:07 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/000-krea2-tuning-jobs] job 20261211T114933-b94c (unknown) -\u003e error: peer request JSON could not be parsed",
-                     "2026-12-11 20:15:45 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-11 20:25:47 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-11 20:29:57 [INFO] job kind=krea2",
-                     "2026-12-11 20:30:13 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/000-krea2-tuning-jobs] job 20261211T122320-89ba (krea2) -\u003e ok: krea2 survey -\u003e ok: Krea 2 survey: ok",
-                     "2026-12-11 20:35:49 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-11 20:43:39 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-11 20:48:39 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-11 20:53:39 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-11 20:58:28 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-11 21:03:36 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-11 21:08:37 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-11 21:13:36 [INFO] mailbox: 0 queued, running at most 1",
@@ -237,7 +196,48 @@
                      "2026-12-11 21:50:39 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-11 21:55:40 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-11 21:56:51 [INFO] job kind=deskfix",
-                     "2026-12-11 21:57:08 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/000-krea2-tuning-jobs] job 20261211T135147-4131 (deskfix) -\u003e ok: panel up | boot task trigger 1 | launched True | self-heal repaired | branch arena/9f31a401-0fuye"
+                     "2026-12-11 21:57:08 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/000-krea2-tuning-jobs] job 20261211T135147-4131 (deskfix) -\u003e ok: panel up | boot task trigger 1 | launched True | self-heal repaired | branch arena/9f31a401-0fuye",
+                     "2026-12-11 21:59:29 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-11 22:01:37 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-11 22:01:50 [WARN] peer hukeying85-ux/leanrea unreachable: git.exe : fatal: couldn\u0027t find remote ref refs/heads/hub/mailbox",
+                     "所在位置 C:\\cgmd\\0fuye\\skills\\cgmd-hub\\runner\\Invoke-CgmdMailbox.ps1:159 字符: 19",
+                     "+         $output = \u0026 git -C $Directory @GitArgs 2\u003e\u00261 | Out-String",
+                     "+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+                     "    + CategoryInfo          : NotSpecified: (fatal: couldn\u0027t...ads/hub/mailbox:String) [], RemoteException",
+                     "    + FullyQualifiedErrorId : NativeCommandError",
+                     "2026-12-11 22:01:56 [WARN] peer hukeying85-ux/EAgentX unreachable: git.exe : fatal: couldn\u0027t find remote ref refs/heads/hub/mailbox",
+                     "所在位置 C:\\cgmd\\0fuye\\skills\\cgmd-hub\\runner\\Invoke-CgmdMailbox.ps1:159 字符: 19",
+                     "+         $output = \u0026 git -C $Directory @GitArgs 2\u003e\u00261 | Out-String",
+                     "+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+                     "    + CategoryInfo          : NotSpecified: (fatal: couldn\u0027t...ads/hub/mailbox:String) [], RemoteException",
+                     "    + FullyQualifiedErrorId : NativeCommandError",
+                     "2026-12-11 22:02:02 [WARN] peer hukeying85-ux/FDE-the-Guidance-Book-of-Forward-Deployed-Engineer unreachable: git.exe : fatal: couldn\u0027t find remote ref refs/heads/hub/mailbox",
+                     "所在位置 C:\\cgmd\\0fuye\\skills\\cgmd-hub\\runner\\Invoke-CgmdMailbox.ps1:159 字符: 19",
+                     "+         $output = \u0026 git -C $Directory @GitArgs 2\u003e\u00261 | Out-String",
+                     "+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+                     "    + CategoryInfo          : NotSpecified: (fatal: couldn\u0027t...ads/hub/mailbox:String) [], RemoteException",
+                     "    + FullyQualifiedErrorId : NativeCommandError",
+                     "2026-12-11 22:02:07 [WARN] peer hukeying85-ux/skills unreachable: git.exe : fatal: couldn\u0027t find remote ref refs/heads/hub/mailbox",
+                     "所在位置 C:\\cgmd\\0fuye\\skills\\cgmd-hub\\runner\\Invoke-CgmdMailbox.ps1:159 字符: 19",
+                     "+         $output = \u0026 git -C $Directory @GitArgs 2\u003e\u00261 | Out-String",
+                     "+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+                     "    + CategoryInfo          : NotSpecified: (fatal: couldn\u0027t...ads/hub/mailbox:String) [], RemoteException",
+                     "    + FullyQualifiedErrorId : NativeCommandError",
+                     "2026-12-11 22:02:12 [WARN] peer hukeying85-ux/mu unreachable: git.exe : fatal: couldn\u0027t find remote ref refs/heads/hub/mailbox",
+                     "所在位置 C:\\cgmd\\0fuye\\skills\\cgmd-hub\\runner\\Invoke-CgmdMailbox.ps1:159 字符: 19",
+                     "+         $output = \u0026 git -C $Directory @GitArgs 2\u003e\u00261 | Out-String",
+                     "+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+                     "    + CategoryInfo          : NotSpecified: (fatal: couldn\u0027t...ads/hub/mailbox:String) [], RemoteException",
+                     "    + FullyQualifiedErrorId : NativeCommandError",
+                     "2026-12-11 22:02:16 [WARN] peer hukeying85-ux/AgentArena unreachable: git.exe : fatal: couldn\u0027t find remote ref refs/heads/hub/mailbox",
+                     "所在位置 C:\\cgmd\\0fuye\\skills\\cgmd-hub\\runner\\Invoke-CgmdMailbox.ps1:159 字符: 19",
+                     "+         $output = \u0026 git -C $Directory @GitArgs 2\u003e\u00261 | Out-String",
+                     "+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+                     "    + CategoryInfo          : NotSpecified: (fatal: couldn\u0027t...ads/hub/mailbox:String) [], RemoteException",
+                     "    + FullyQualifiedErrorId : NativeCommandError",
+                     "2026-12-11 22:03:29 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-11 22:04:37 [INFO] job kind=krea2",
+                     "2026-12-11 22:06:29 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/000-krea2-tuning-jobs] job 20261211T140421-0271 (krea2) -\u003e ok: krea2 experiments -\u003e ok: 1/1 Krea2 experiments generated"
                  ],
     "call_tail":  [
 
@@ -265,6 +265,91 @@
                                    "arena/a68e89ca-jevharness",
                                    "arena/dbb45ab5-jevharness",
                                    "arena/f5038599-jevharness"
+                               ]
+                  },
+                  {
+                      "peer":  "hukeying85-ux/leanrea",
+                      "status":  "empty",
+                      "ran":  0,
+                      "note":  "26 branch(es) scanned",
+                      "refs":  [
+                                   "arena/05f05bf8-leanrea",
+                                   "arena/065d5f74-leanrea",
+                                   "arena/06f0f224-leanrea",
+                                   "arena/090752b9-leanrea",
+                                   "arena/0e18f542-leanrea",
+                                   "arena/13373733-leanrea",
+                                   "arena/241ceae6-leanrea",
+                                   "arena/26659d1a-leanrea",
+                                   "arena/2dccf77c-leanrea",
+                                   "arena/3ebcddc4-leanrea",
+                                   "arena/4ecb70f1-leanrea",
+                                   "arena/521d9762-leanrea",
+                                   "arena/63459e2c-leanrea",
+                                   "arena/6467c7b2-leanrea",
+                                   "arena/7779dfa9-leanrea",
+                                   "arena/7d4f5f8e-leanrea",
+                                   "arena/97fb271a-leanrea",
+                                   "arena/a19fa7ea-leanrea",
+                                   "arena/a323fe7e-leanrea",
+                                   "arena/a436c0d4-leanrea",
+                                   "arena/ab98b92a-leanrea",
+                                   "arena/b52f9716-leanrea",
+                                   "arena/b5b0a1ef-leanrea",
+                                   "arena/b6ff0b95-leanrea",
+                                   "arena/de28dcec-leanrea",
+                                   "arena/ed6c462d-leanrea"
+                               ]
+                  },
+                  {
+                      "peer":  "hukeying85-ux/EAgentX",
+                      "status":  "empty",
+                      "ran":  0,
+                      "note":  "3 branch(es) scanned",
+                      "refs":  [
+                                   "arena/0808b701-eagentx",
+                                   "arena/94e0e2ce-eagentx",
+                                   "arena/d9e40fd0-eagentx"
+                               ]
+                  },
+                  {
+                      "peer":  "hukeying85-ux/FDE-the-Guidance-Book-of-Forward-Deployed-Engineer",
+                      "status":  "empty",
+                      "ran":  0,
+                      "note":  "1 branch(es) scanned",
+                      "refs":  [
+                                   "arena/e6ffa903-fde-the-guidance-book-of-forwa"
+                               ]
+                  },
+                  {
+                      "peer":  "hukeying85-ux/skills",
+                      "status":  "empty",
+                      "ran":  0,
+                      "note":  "2 branch(es) scanned",
+                      "refs":  [
+                                   "arena/8aa53e4c-skills",
+                                   "arena/d0c000c7-skills"
+                               ]
+                  },
+                  {
+                      "peer":  "hukeying85-ux/mu",
+                      "status":  "empty",
+                      "ran":  0,
+                      "note":  "1 branch(es) scanned",
+                      "refs":  [
+                                   "arena/ff671749-mu"
+                               ]
+                  },
+                  {
+                      "peer":  "hukeying85-ux/AgentArena",
+                      "status":  "empty",
+                      "ran":  0,
+                      "note":  "4 branch(es) scanned",
+                      "refs":  [
+                                   "arena/01a090f5-agentarena",
+                                   "arena/01a09141-agentarena",
+                                   "arena/01a094c1-agentarena",
+                                   "arena/amp-prediction"
                                ]
                   },
                   {
@@ -309,109 +394,26 @@
                                    "arena/e4e7e264-0fuye",
                                    "arena/e4e7e264-0fuye-jobs",
                                    "arena/e82f33bb-0fuye"
-                               ]
-                  },
-                  {
-                      "peer":  "hukeying85-ux/leanrea",
-                      "status":  "waiting",
-                      "ran":  0,
-                      "note":  "arena/7ed6241a-0fuye: branch not published yet",
-                      "refs":  [
-                                   "arena/7ed6241a-0fuye",
-                                   "arena/05f05bf8-leanrea",
-                                   "arena/065d5f74-leanrea",
-                                   "arena/06f0f224-leanrea",
-                                   "arena/090752b9-leanrea",
-                                   "arena/0e18f542-leanrea",
-                                   "arena/13373733-leanrea",
-                                   "arena/241ceae6-leanrea",
-                                   "arena/26659d1a-leanrea",
-                                   "arena/2dccf77c-leanrea",
-                                   "arena/3ebcddc4-leanrea",
-                                   "arena/4ecb70f1-leanrea",
-                                   "arena/521d9762-leanrea",
-                                   "arena/63459e2c-leanrea",
-                                   "arena/6467c7b2-leanrea",
-                                   "arena/7779dfa9-leanrea",
-                                   "arena/7d4f5f8e-leanrea",
-                                   "arena/97fb271a-leanrea",
-                                   "arena/a19fa7ea-leanrea",
-                                   "arena/a323fe7e-leanrea",
-                                   "arena/a436c0d4-leanrea",
-                                   "arena/ab98b92a-leanrea",
-                                   "arena/b52f9716-leanrea",
-                                   "arena/b5b0a1ef-leanrea",
-                                   "arena/b6ff0b95-leanrea",
-                                   "arena/de28dcec-leanrea",
-                                   "arena/ed6c462d-leanrea"
-                               ]
-                  },
-                  {
-                      "peer":  "hukeying85-ux/EAgentX",
-                      "status":  "waiting",
-                      "ran":  0,
-                      "note":  "arena/7ed6241a-0fuye: branch not published yet",
-                      "refs":  [
-                                   "arena/7ed6241a-0fuye",
-                                   "arena/0808b701-eagentx",
-                                   "arena/94e0e2ce-eagentx",
-                                   "arena/d9e40fd0-eagentx"
-                               ]
-                  },
-                  {
-                      "peer":  "hukeying85-ux/FDE-the-Guidance-Book-of-Forward-Deployed-Engineer",
-                      "status":  "waiting",
-                      "ran":  0,
-                      "note":  "arena/7ed6241a-0fuye: branch not published yet",
-                      "refs":  [
-                                   "arena/7ed6241a-0fuye",
-                                   "arena/e6ffa903-fde-the-guidance-book-of-forwa"
-                               ]
-                  },
-                  {
-                      "peer":  "hukeying85-ux/skills",
-                      "status":  "waiting",
-                      "ran":  0,
-                      "note":  "arena/7ed6241a-0fuye: branch not published yet",
-                      "refs":  [
-                                   "arena/7ed6241a-0fuye",
-                                   "arena/8aa53e4c-skills",
-                                   "arena/d0c000c7-skills"
-                               ]
-                  },
-                  {
-                      "peer":  "hukeying85-ux/mu",
-                      "status":  "waiting",
-                      "ran":  0,
-                      "note":  "arena/7ed6241a-0fuye: branch not published yet",
-                      "refs":  [
-                                   "arena/7ed6241a-0fuye",
-                                   "arena/ff671749-mu"
-                               ]
-                  },
-                  {
-                      "peer":  "hukeying85-ux/AgentArena",
-                      "status":  "waiting",
-                      "ran":  0,
-                      "note":  "arena/7ed6241a-0fuye: branch not published yet",
-                      "refs":  [
-                                   "arena/7ed6241a-0fuye",
-                                   "arena/01a090f5-agentarena",
-                                   "arena/01a09141-agentarena",
-                                   "arena/01a094c1-agentarena",
-                                   "arena/amp-prediction"
-                               ]
+                               ],
+                      "cancelled":  0
                   }
               ],
     "processed":  [
                       {
-                          "id":  "20261211T135147-4131",
-                          "kind":  "deskfix",
+                          "id":  "20261211T140421-0271",
+                          "kind":  "krea2",
                           "status":  "ok",
-                          "summary":  "panel up | boot task trigger 1 | launched True | self-heal repaired | branch arena/9f31a401-0fuye"
+                          "summary":  "krea2 experiments -\u003e ok: 1/1 Krea2 experiments generated"
                       }
                   ],
     "recent":  [
+                   {
+                       "id":  "20261211T140421-0271",
+                       "kind":  "krea2",
+                       "status":  "ok",
+                       "summary":  "krea2 experiments -\u003e ok: 1/1 Krea2 experiments generated",
+                       "finished_at":  "2026-12-11T22:06:29+08:00"
+                   },
                    {
                        "id":  "20261211T135147-4131",
                        "kind":  "deskfix",
@@ -544,13 +546,6 @@
                        "status":  "ok",
                        "summary":  "panel up | boot task trigger 1 | launched True | self-heal healthy | branch arena/7de2a812-0fuye",
                        "finished_at":  "2026-12-11T17:04:57+08:00"
-                   },
-                   {
-                       "id":  "20261211T084256-e51f",
-                       "kind":  "sync",
-                       "status":  "fail",
-                       "summary":  "sync exit 8",
-                       "finished_at":  "2026-12-11T16:54:08+08:00"
                    }
                ]
 }
