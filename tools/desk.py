@@ -62,7 +62,8 @@ POLL_SECONDS = 60                   # the desk's poll interval, used in messages
 # Kinds the current worker knows; a name outside this list is still sent (the
 # desk answers "unsupported: unknown kind"), we just warn first.
 KINDS = ("ping", "selfcheck", "smoke", "sync", "gmx", "deskdiag", "deskfix",
-         "shell", "pipeline", "files", "comic", "video", "douyin", "browser", "krea2")
+         "shell", "pipeline", "files", "comic", "video", "douyin", "browser",
+         "krea2", "comfy", "toonflow")
 
 STATUS_OK = "ok"
 STATUS_TIMEOUT = "timeout"
@@ -672,7 +673,7 @@ def cmd_matrix(args, repo):
         with open(target, "w", encoding="utf-8") as handle:
             json.dump(data, handle, ensure_ascii=False, indent=2, sort_keys=True)
             handle.write("\n")
-    if args.markdown:
+    if args.markdown or (not args.json and not args.write):
         lines = ["| branch | head | client | worker | arena/* scan | queued | desk |",
                  "|---|---|:--:|:--:|:--:|--:|:--:|"]
         for row in data["branches"]:
@@ -684,7 +685,7 @@ def cmd_matrix(args, repo):
                 row["queued"],
                 "loaded" if row["desk_branch"] else ""))
         text = "\n".join(lines) + "\n"
-        if args.markdown == "-":
+        if not args.markdown or args.markdown == "-":
             sys.stdout.write(text)
         else:
             with open(args.markdown, "w", encoding="utf-8") as handle:

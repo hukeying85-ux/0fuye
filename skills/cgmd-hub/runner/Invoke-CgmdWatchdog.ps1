@@ -352,7 +352,7 @@ function Repair-PollLock {
     # A poll killed by the watchdog (or by a reboot mid-run) leaves poll.lock
     # behind; the poll breaks it itself, but only once it is allowed to start.
     # If the file is held by a wedged poll process, stop that process first.
-    param([int]$StaleMinutes = 45)
+    param([int]$StaleMinutes = 45, [int]$OrphanMinutes = 2)
     $watch = [Diagnostics.Stopwatch]::StartNew()
     $lock = Join-Path $script:StateDir 'poll.lock'
     if (-not (Test-Path -LiteralPath $lock)) {
@@ -365,7 +365,7 @@ function Repair-PollLock {
     $holderPid = [int](Get-Property $holder 'pid' 0)
     $alive = $false
     if ($holderPid -gt 0) { $alive = $null -ne (Get-Process -Id $holderPid -ErrorAction SilentlyContinue) }
-    if ($age -ge $StaleMinutes) {
+    if ($age -ge $StaleMinutes -or ((-not $alive) -and $age -ge $OrphanMinutes)) {
         Remove-Item -LiteralPath $lock -Force -ErrorAction SilentlyContinue
         if (Test-Path -LiteralPath $lock) {
             $killed = @(Stop-StalePollProcesses)
