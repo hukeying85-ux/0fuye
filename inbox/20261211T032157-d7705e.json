@@ -1,0 +1,10 @@
+{
+  "schema": "cgmd.mailbox.request.v1",
+  "id": "20261211T032157-d7705e",
+  "kind": "ping",
+  "args": {},
+  "created_at": "2026-12-11T03:21:57+00:00",
+  "from": "arena/5fd0d580-0fuye",
+  "note": "Read-only desktop connectivity probe from the current branch. No deploy, repair, or GPU job.",
+  "timeout_s": 120
+}
