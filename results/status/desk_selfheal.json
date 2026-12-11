@@ -1,11 +1,11 @@
 {
     "schema":  "cgmd.desk.selfheal.v1",
-    "generated_at":  "2026-12-11T15:27:29+08:00",
+    "generated_at":  "2026-12-11T21:57:03+08:00",
     "host":  "DESKTOP-IEUDGS5",
     "branch":  "arena/9f31a401-0fuye",
-    "head":  "8d505e775",
-    "trigger":  "poll",
-    "status":  "healthy",
+    "head":  "f7d6bf076",
+    "trigger":  "scheduled",
+    "status":  "warn",
     "repaired":  [
 
                  ],
@@ -13,20 +13,20 @@
                    {
                        "name":  "poll-task",
                        "status":  "ok",
-                       "detail":  "Ready, last run 0.0 min ago (result 0)",
-                       "seconds":  1.44
+                       "detail":  "Ready, last run 0.1 min ago (result 0)",
+                       "seconds":  1.24
                    },
                    {
                        "name":  "watchdog-task",
                        "status":  "ok",
                        "detail":  "present, state Ready",
-                       "seconds":  0.82
+                       "seconds":  0.76
                    },
                    {
                        "name":  "poll-lock",
                        "status":  "ok",
-                       "detail":  "holder pid 23492 alive=True, age 0.1 min",
-                       "seconds":  0.08
+                       "detail":  "holder pid 0 alive=False, age 1.6 min",
+                       "seconds":  0.02
                    },
                    {
                        "name":  "mailbox",
@@ -36,10 +36,22 @@
                    },
                    {
                        "name":  "poll-diagnostics",
+                       "status":  "warn",
+                       "detail":  "worker report age 389.8 min | 2026-12-11 21:55:35 [ERROR] commit failed: On branch arena/7de2a812-0fuye | Your branch is up to date with \u0027origin/arena/7de2a812-0fuye\u0027. |  | Untracked files: |   (use \"git add \u003cfile\u003e...\" to include in what will be committed) | \tcode/panel/data/ |  | nothing added to commit but untracked files present (use \"git add\" to track) | 2026-12-11 21:56:22 [WARN] breaking a stale poll lock: holder pid 0, alive False, age 1.0 min | 2026-12-11 21:56:22 [WARN] another poll is running, exiting",
+                       "seconds":  0.07
+                   },
+                   {
+                       "name":  "power",
                        "status":  "ok",
-                       "detail":  "worker report age 0.3 min",
+                       "detail":  "checked 20 min ago, AC sleep stays off",
                        "seconds":  0.01
+                   },
+                   {
+                       "name":  "panel",
+                       "status":  "ok",
+                       "detail":  "127.0.0.1:18765 answering",
+                       "seconds":  2.35
                    }
                ],
-    "signature":  "{\"schema\":\"cgmd.desk.selfheal.v1\",\"generated_at\":\"2026-12-11T15:27:29+08:00\",\"host\":\"DESKTOP-IEUDGS5\",\"branch\":\"arena/9f31a401-0fuye\",\"head\":\"8d505e775\",\"trigger\":\"poll\",\"status\":\"healthy\",\"repaired\":[],\"checks\":[{\"name\":\"poll-task\",\"status\":\"ok\",\"detail\":\"Ready, last run 0.0 min ago (result 0)\",\"seconds\":1.44},{\"name\":\"watchdog-task\",\"status\":\"ok\",\"detail\":\"present, state Ready\",\"seconds\":0.82},{\"name\":\"poll-lock\",\"status\":\"ok\",\"detail\":\"holder pid 23492 alive=True, age 0.1 min\",\"seconds\":0.08},{\"name\":\"mailbox\",\"status\":\"ok\",\"detail\":\"worker state ran, queued 0\",\"seconds\":0.01},{\"name\":\"poll-diagnostics\",\"status\":\"ok\",\"detail\":\"worker report age 0.3 min\",\"seconds\":0.01}]}"
+    "signature":  "{\"schema\":\"cgmd.desk.selfheal.v1\",\"generated_at\":\"2026-12-11T21:57:03+08:00\",\"host\":\"DESKTOP-IEUDGS5\",\"branch\":\"arena/9f31a401-0fuye\",\"head\":\"f7d6bf076\",\"trigger\":\"scheduled\",\"status\":\"warn\",\"repaired\":[],\"checks\":[{\"name\":\"poll-task\",\"status\":\"ok\",\"detail\":\"Ready, last run 0.1 min ago (result 0)\",\"seconds\":1.24},{\"name\":\"watchdog-task\",\"status\":\"ok\",\"detail\":\"present, state Ready\",\"seconds\":0.76},{\"name\":\"poll-lock\",\"status\":\"ok\",\"detail\":\"holder pid 0 alive=False, age 1.6 min\",\"seconds\":0.02},{\"name\":\"mailbox\",\"status\":\"ok\",\"detail\":\"worker state ran, queued 0\",\"seconds\":0.01},{\"name\":\"poll-diagnostics\",\"status\":\"warn\",\"detail\":\"worker report age 389.8 min | 2026-12-11 21:55:35 [ERROR] commit failed: On branch arena/7de2a812-0fuye | Your branch is up to date with \\u0027origin/arena/7de2a812-0fuye\\u0027. |  | Untracked files: |   (use \\\"git add \\u003cfile\\u003e...\\\" to include in what will be committed) | \\tcode/panel/data/ |  | nothing added to commit but untracked files present (use \\\"git add\\\" to track) | 2026-12-11 21:56:22 [WARN] breaking a stale poll lock: holder pid 0, alive False, age 1.0 min | 2026-12-11 21:56:22 [WARN] another poll is running, exiting\",\"seconds\":0.07},{\"name\":\"power\",\"status\":\"ok\",\"detail\":\"checked 20 min ago, AC sleep stays off\",\"seconds\":0.01},{\"name\":\"panel\",\"status\":\"ok\",\"detail\":\"127.0.0.1:18765 answering\",\"seconds\":2.35}]}"
 }
