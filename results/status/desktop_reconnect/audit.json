@@ -1,0 +1,1623 @@
+{
+  "schema": "cgmd.desktop.reconnect.audit.v1",
+  "checked_at": "2026-12-11T03:26:51+00:00",
+  "branch_inventory_at": "2026-12-11T03:26:45+00:00",
+  "scope": "repositories named in inherited desktop worker peer_repos; current remote heads only, not deleted historical refs",
+  "limitations": [
+    "Only existing remote heads were enumerated; deleted branches are not reconstructed.",
+    "Missing receipt does not prove runnable: desktop-local ledger and exclusions can suppress jobs.",
+    "Receipt identity follows the existing globally keyed mailbox protocol; cross-repository id collisions are not authenticated.",
+    "Other sessions may change queues after this snapshot."
+  ],
+  "mailbox_sha": "9000aee9f2263e6496e2fe6da7fb22602179dc41",
+  "receipt_count": 912,
+  "receipt_status_counts": {
+    "ok": 448,
+    "error": 25,
+    "fail": 370,
+    "unsupported": 53,
+    "timeout": 3,
+    "warn": 1,
+    "drift": 2,
+    "offline": 1,
+    "cancelled": 9
+  },
+  "latest_receipts": [
+    {
+      "id": "20261210T115625-974d",
+      "kind": "unknown",
+      "status": "error",
+      "summary": "peer request JSON could not be parsed",
+      "finished_at": "2026-12-10T22:03:34+08:00",
+      "worker": "DESKTOP-IEUDGS5"
+    },
+    {
+      "id": "20261210T115623-260d",
+      "kind": "unknown",
+      "status": "error",
+      "summary": "peer request JSON could not be parsed",
+      "finished_at": "2026-12-10T21:59:55+08:00",
+      "worker": "DESKTOP-IEUDGS5"
+    },
+    {
+      "id": "20261210T115622-7b64",
+      "kind": "unknown",
+      "status": "error",
+      "summary": "peer request JSON could not be parsed",
+      "finished_at": "2026-12-10T21:54:36+08:00",
+      "worker": "DESKTOP-IEUDGS5"
+    },
+    {
+      "id": "20261210T115620-8ee0",
+      "kind": "unknown",
+      "status": "error",
+      "summary": "peer request JSON could not be parsed",
+      "finished_at": "2026-12-10T21:50:36+08:00",
+      "worker": "DESKTOP-IEUDGS5"
+    },
+    {
+      "id": "20261210T112311-1d7f",
+      "kind": "krea2",
+      "status": "ok",
+      "summary": "krea2 experiments -> ok: 1/1 Krea2 experiments generated",
+      "finished_at": "2026-12-10T21:47:13+08:00",
+      "worker": "DESKTOP-IEUDGS5"
+    },
+    {
+      "id": "20261210T112310-ec76",
+      "kind": "krea2",
+      "status": "ok",
+      "summary": "krea2 experiments -> ok: 1/1 Krea2 experiments generated",
+      "finished_at": "2026-12-10T21:39:31+08:00",
+      "worker": "DESKTOP-IEUDGS5"
+    },
+    {
+      "id": "20261210T112308-427d",
+      "kind": "krea2",
+      "status": "ok",
+      "summary": "krea2 experiments -> ok: 1/1 Krea2 experiments generated",
+      "finished_at": "2026-12-10T21:30:14+08:00",
+      "worker": "DESKTOP-IEUDGS5"
+    },
+    {
+      "id": "20261210T112307-4046",
+      "kind": "krea2",
+      "status": "ok",
+      "summary": "krea2 experiments -> ok: 1/1 Krea2 experiments generated",
+      "finished_at": "2026-12-10T20:00:10+08:00",
+      "worker": "DESKTOP-IEUDGS5"
+    },
+    {
+      "id": "20261210T112305-6a76",
+      "kind": "krea2",
+      "status": "ok",
+      "summary": "krea2 experiments -> ok: 1/1 Krea2 experiments generated",
+      "finished_at": "2026-12-10T19:53:05+08:00",
+      "worker": "DESKTOP-IEUDGS5"
+    },
+    {
+      "id": "20261210T112304-606c",
+      "kind": "krea2",
+      "status": "ok",
+      "summary": "krea2 experiments -> ok: 1/1 Krea2 experiments generated",
+      "finished_at": "2026-12-10T19:45:57+08:00",
+      "worker": "DESKTOP-IEUDGS5"
+    },
+    {
+      "id": "20261210T112301-f827",
+      "kind": "unknown",
+      "status": "error",
+      "summary": "peer request JSON could not be parsed",
+      "finished_at": "2026-12-10T19:36:32+08:00",
+      "worker": "DESKTOP-IEUDGS5"
+    },
+    {
+      "id": "20261210T112300-d5e1",
+      "kind": "unknown",
+      "status": "error",
+      "summary": "peer request JSON could not be parsed",
+      "finished_at": "2026-12-10T19:32:34+08:00",
+      "worker": "DESKTOP-IEUDGS5"
+    },
+    {
+      "id": "20261210T112258-f352",
+      "kind": "unknown",
+      "status": "error",
+      "summary": "peer request JSON could not be parsed",
+      "finished_at": "2026-12-10T19:28:38+08:00",
+      "worker": "DESKTOP-IEUDGS5"
+    },
+    {
+      "id": "20261210T112256-f729",
+      "kind": "unknown",
+      "status": "error",
+      "summary": "peer request JSON could not be parsed",
+      "finished_at": "2026-12-10T19:24:33+08:00",
+      "worker": "DESKTOP-IEUDGS5"
+    },
+    {
+      "id": "20261210T105337-8dbf",
+      "kind": "deskfix",
+      "status": "fail",
+      "summary": "panel DOWN | boot task trigger 1 | launched False | self-heal broken | branch arena/9f31a401-0fuye",
+      "finished_at": "2026-12-10T18:58:27+08:00",
+      "worker": "DESKTOP-IEUDGS5"
+    },
+    {
+      "id": "20261210T104812-79d7",
+      "kind": "comic",
+      "status": "ok",
+      "summary": "comic auto -> ok: models-survey exit 0; comic-deploy exit 0; models-install exit 0; models-verify exit 0",
+      "finished_at": "2026-12-10T18:50:42+08:00",
+      "worker": "DESKTOP-IEUDGS5"
+    },
+    {
+      "id": "20261210T093831-36d8",
+      "kind": "krea2",
+      "status": "ok",
+      "summary": "krea2 -> ok: packaged 3 file(s), 2492248 bytes from 20261210-172734",
+      "finished_at": "2026-12-10T17:41:57+08:00",
+      "worker": "DESKTOP-IEUDGS5"
+    },
+    {
+      "id": "20261210T092135-fa2c",
+      "kind": "krea2",
+      "status": "ok",
+      "summary": "krea2 experiments -> ok: 1/1 Krea2 experiments generated",
+      "finished_at": "2026-12-10T17:31:10+08:00",
+      "worker": "DESKTOP-IEUDGS5"
+    },
+    {
+      "id": "20261210T092132-002c",
+      "kind": "krea2",
+      "status": "ok",
+      "summary": "krea2 -> ok: packaged 3 file(s), 2233505 bytes from 20261210-165934",
+      "finished_at": "2026-12-10T17:23:48+08:00",
+      "worker": "DESKTOP-IEUDGS5"
+    },
+    {
+      "id": "20261210T084557-dec7",
+      "kind": "krea2",
+      "status": "ok",
+      "summary": "krea2 experiments -> ok: 1/1 Krea2 experiments generated",
+      "finished_at": "2026-12-10T17:03:13+08:00",
+      "worker": "DESKTOP-IEUDGS5"
+    }
+  ],
+  "repository_count": 8,
+  "branch_count": 88,
+  "branch_scan_status": {
+    "inspected": 88
+  },
+  "branches": [
+    {
+      "repository": "hukeying85-ux/JevHarness",
+      "branch": "arena/a68e89ca-jevharness",
+      "sha": "35c6834a232d08c88ccae8fc3f82f5b60b1be011",
+      "worker_arena_candidate": true,
+      "status": "inspected",
+      "request_count": 0,
+      "unanswered_ids": []
+    },
+    {
+      "repository": "hukeying85-ux/JevHarness",
+      "branch": "arena/dbb45ab5-jevharness",
+      "sha": "6e5313955516854f2d2915858e46ab9e69f78b9b",
+      "worker_arena_candidate": true,
+      "status": "inspected",
+      "request_count": 0,
+      "unanswered_ids": []
+    },
+    {
+      "repository": "hukeying85-ux/JevHarness",
+      "branch": "arena/f5038599-jevharness",
+      "sha": "16d77d681d678bfb501b3bf107865216d4ab784b",
+      "worker_arena_candidate": true,
+      "status": "inspected",
+      "request_count": 0,
+      "unanswered_ids": []
+    },
+    {
+      "repository": "hukeying85-ux/JevHarness",
+      "branch": "arena/80c9d20f-jevharness",
+      "sha": "b861e23ec14ca5f8858aee2bee1ec1f1e839ec29",
+      "worker_arena_candidate": true,
+      "status": "inspected",
+      "request_count": 0,
+      "unanswered_ids": []
+    },
+    {
+      "repository": "hukeying85-ux/JevHarness",
+      "branch": "arena/03860148-jevharness",
+      "sha": "c94e7cfc4948e84fc3c5ae868bebabb2eeb56aa0",
+      "worker_arena_candidate": true,
+      "status": "inspected",
+      "request_count": 0,
+      "unanswered_ids": []
+    },
+    {
+      "repository": "hukeying85-ux/JevHarness",
+      "branch": "hub/mailbox",
+      "sha": "9d4377d3a33dbc47e3ba0a68fdf73cd97b10a6e9",
+      "worker_arena_candidate": false,
+      "status": "inspected",
+      "request_count": 57,
+      "unanswered_ids": []
+    },
+    {
+      "repository": "hukeying85-ux/JevHarness",
+      "branch": "main",
+      "sha": "d7676033c34c0e5636829b769d3641a2e61580f1",
+      "worker_arena_candidate": false,
+      "status": "inspected",
+      "request_count": 0,
+      "unanswered_ids": []
+    },
+    {
+      "repository": "hukeying85-ux/0fuye",
+      "branch": "arena/ddd00a95-0fuye",
+      "sha": "7094c150870ad7d717185df7e53f12d969a109b7",
+      "worker_arena_candidate": true,
+      "status": "inspected",
+      "request_count": 25,
+      "unanswered_ids": []
+    },
+    {
+      "repository": "hukeying85-ux/0fuye",
+      "branch": "arena/ddd00a95-0fuye-jobs",
+      "sha": "24846870af5043bacf9f12faf620de6697eb785a",
+      "worker_arena_candidate": true,
+      "status": "inspected",
+      "request_count": 1,
+      "unanswered_ids": []
+    },
+    {
+      "repository": "hukeying85-ux/0fuye",
+      "branch": "arena/e4e7e264-0fuye",
+      "sha": "aa54025df2231f86bb54b683c4bfcd65de802c0e",
+      "worker_arena_candidate": true,
+      "status": "inspected",
+      "request_count": 25,
+      "unanswered_ids": []
+    },
+    {
+      "repository": "hukeying85-ux/0fuye",
+      "branch": "arena/e4e7e264-0fuye-jobs",
+      "sha": "c4aeb67977ff4b365ea9f7941a5a069e896b88e8",
+      "worker_arena_candidate": true,
+      "status": "inspected",
+      "request_count": 4,
+      "unanswered_ids": []
+    },
+    {
+      "repository": "hukeying85-ux/0fuye",
+      "branch": "arena/e45a6b66-0fuye",
+      "sha": "957f2f905bc6b069f67a1ed2d900c665dd35243b",
+      "worker_arena_candidate": true,
+      "status": "inspected",
+      "request_count": 0,
+      "unanswered_ids": []
+    },
+    {
+      "repository": "hukeying85-ux/0fuye",
+      "branch": "arena/e82f33bb-0fuye",
+      "sha": "c3239064757371402d6bf5d559e7201a4238b1e9",
+      "worker_arena_candidate": true,
+      "status": "inspected",
+      "request_count": 61,
+      "unanswered_ids": [
+        "20261208T092955-e3ef"
+      ]
+    },
+    {
+      "repository": "hukeying85-ux/0fuye",
+      "branch": "arena/e0596827-0fuye",
+      "sha": "222807679d5ca1b64a512cd059cb77c84fdc5071",
+      "worker_arena_candidate": true,
+      "status": "inspected",
+      "request_count": 0,
+      "unanswered_ids": []
+    },
+    {
+      "repository": "hukeying85-ux/0fuye",
+      "branch": "arena/000-deploy-jobs",
+      "sha": "5466d8bae25a79ee1cfbef59d3ed61baa17e3183",
+      "worker_arena_candidate": true,
+      "status": "inspected",
+      "request_count": 1,
+      "unanswered_ids": []
+    },
+    {
+      "repository": "hukeying85-ux/0fuye",
+      "branch": "arena/000-krea2-tuning-jobs",
+      "sha": "9ee3add2fc65cda0afde24fc3491e15b3d1ded39",
+      "worker_arena_candidate": true,
+      "status": "inspected",
+      "request_count": 76,
+      "unanswered_ids": [
+        "20261211T002917-70c3",
+        "20261211T002919-9fa8",
+        "20261211T002920-88d0",
+        "20261211T002922-bde9",
+        "20261211T002923-2d40",
+        "20261211T002925-cdf7",
+        "20261211T002927-a7df",
+        "20261211T002928-2a42",
+        "20261211T002930-fc1f",
+        "20261211T002931-f006",
+        "20261211T003335-815f"
+      ]
+    },
+    {
+      "repository": "hukeying85-ux/0fuye",
+      "branch": "arena/3a8e0140-0fuye",
+      "sha": "38688dd6b4719759ad56cdfc6a1c5a43d901ace5",
+      "worker_arena_candidate": true,
+      "status": "inspected",
+      "request_count": 0,
+      "unanswered_ids": []
+    },
+    {
+      "repository": "hukeying85-ux/0fuye",
+      "branch": "arena/4dd6f102-0fuye",
+      "sha": "83627228c2aa67d780f1fedf577a272f28516932",
+      "worker_arena_candidate": true,
+      "status": "inspected",
+      "request_count": 16,
+      "unanswered_ids": [
+        "20261209T024219-1610"
+      ]
+    },
+    {
+      "repository": "hukeying85-ux/0fuye",
+      "branch": "arena/4dd6f102-0fuye-jobs",
+      "sha": "15fdc38c5de944174fcaa7ee83d39d0f4e98ad5d",
+      "worker_arena_candidate": true,
+      "status": "inspected",
+      "request_count": 4,
+      "unanswered_ids": []
+    },
+    {
+      "repository": "hukeying85-ux/0fuye",
+      "branch": "arena/5f5a3716-0fuye",
+      "sha": "61814763186bd1d9afdfb4c135fab2b52076ac62",
+      "worker_arena_candidate": true,
+      "status": "inspected",
+      "request_count": 5,
+      "unanswered_ids": []
+    },
+    {
+      "repository": "hukeying85-ux/0fuye",
+      "branch": "arena/5fd0d580-0fuye",
+      "sha": "b5fff7510dc46c7b4d157a20ac9380a8e0db2a2c",
+      "worker_arena_candidate": true,
+      "status": "inspected",
+      "request_count": 16,
+      "unanswered_ids": [
+        "20261211T032157-d7705e"
+      ]
+    },
+    {
+      "repository": "hukeying85-ux/0fuye",
+      "branch": "arena/6d1134b9-0fuye",
+      "sha": "e96f3a254f843f969e63b03313526ad87c060ad0",
+      "worker_arena_candidate": true,
+      "status": "inspected",
+      "request_count": 0,
+      "unanswered_ids": []
+    },
+    {
+      "repository": "hukeying85-ux/0fuye",
+      "branch": "arena/7a7d9004-0fuye",
+      "sha": "ed11e19ede7202110c4c6321c62486323c478923",
+      "worker_arena_candidate": true,
+      "status": "inspected",
+      "request_count": 0,
+      "unanswered_ids": []
+    },
+    {
+      "repository": "hukeying85-ux/0fuye",
+      "branch": "arena/7a7d9004-0fuye-jobs",
+      "sha": "be72a15d7b15c0c6e3eb21a50c5be19f020ca644",
+      "worker_arena_candidate": true,
+      "status": "inspected",
+      "request_count": 71,
+      "unanswered_ids": [
+        "20261208T092955-e3ef"
+      ]
+    },
+    {
+      "repository": "hukeying85-ux/0fuye",
+      "branch": "arena/7de2a812-0fuye",
+      "sha": "b92cc6db437c1a3fa010b68ae4d93056830c14b0",
+      "worker_arena_candidate": true,
+      "status": "inspected",
+      "request_count": 16,
+      "unanswered_ids": [
+        "20261209T024219-1610"
+      ]
+    },
+    {
+      "repository": "hukeying85-ux/0fuye",
+      "branch": "arena/7de2a812-0fuye-jobs",
+      "sha": "086756d06c9ee1432163ce364ce6f1ab49646df4",
+      "worker_arena_candidate": true,
+      "status": "inspected",
+      "request_count": 12,
+      "unanswered_ids": [
+        "20261211T011129-86e3",
+        "20261211T020134-6433",
+        "20261211T030444-b0fd",
+        "20261211T031314-81e2",
+        "20261211T031358-1ab5"
+      ]
+    },
+    {
+      "repository": "hukeying85-ux/0fuye",
+      "branch": "arena/7ed6241a-0fuye",
+      "sha": "df9a7e79f007e292b352b67e26d00a7082283fce",
+      "worker_arena_candidate": true,
+      "status": "inspected",
+      "request_count": 1,
+      "unanswered_ids": []
+    },
+    {
+      "repository": "hukeying85-ux/0fuye",
+      "branch": "arena/9f31a401-0fuye",
+      "sha": "0fd260d48813e10fd84ce3a6e49cee75d6350ee2",
+      "worker_arena_candidate": true,
+      "status": "inspected",
+      "request_count": 16,
+      "unanswered_ids": [
+        "20261209T024219-1610"
+      ]
+    },
+    {
+      "repository": "hukeying85-ux/0fuye",
+      "branch": "arena/9f31a401-0fuye-jobs",
+      "sha": "1f46abdb2ba410f4da10dca7e99ebd33e5461b30",
+      "worker_arena_candidate": true,
+      "status": "inspected",
+      "request_count": 11,
+      "unanswered_ids": [
+        "20261211T023403-fbbd"
+      ]
+    },
+    {
+      "repository": "hukeying85-ux/0fuye",
+      "branch": "arena/32cd826e-0fuye",
+      "sha": "00858402803fb7f63be8c34b3ec0b559b918c0de",
+      "worker_arena_candidate": true,
+      "status": "inspected",
+      "request_count": 0,
+      "unanswered_ids": []
+    },
+    {
+      "repository": "hukeying85-ux/0fuye",
+      "branch": "arena/41f575b6-0fuye",
+      "sha": "044413e502c728645a6f3158e0827a6d1d1a022c",
+      "worker_arena_candidate": true,
+      "status": "inspected",
+      "request_count": 0,
+      "unanswered_ids": []
+    },
+    {
+      "repository": "hukeying85-ux/0fuye",
+      "branch": "arena/47e29393-0fuye",
+      "sha": "8b1d3a4698a0fb8b2006caa4334895e202363fe6",
+      "worker_arena_candidate": true,
+      "status": "inspected",
+      "request_count": 0,
+      "unanswered_ids": []
+    },
+    {
+      "repository": "hukeying85-ux/0fuye",
+      "branch": "arena/71b0ac68-0fuye",
+      "sha": "79ad4bb7f3cd400cabfa2ce00d820f33b315f9df",
+      "worker_arena_candidate": true,
+      "status": "inspected",
+      "request_count": 16,
+      "unanswered_ids": [
+        "20261209T024219-1610"
+      ]
+    },
+    {
+      "repository": "hukeying85-ux/0fuye",
+      "branch": "arena/71b0ac68-0fuye-jobs",
+      "sha": "bc7643b68ae3fcdafe441b701fe5bd306ab60de1",
+      "worker_arena_candidate": true,
+      "status": "inspected",
+      "request_count": 40,
+      "unanswered_ids": [
+        "20261211T022910-f0da"
+      ]
+    },
+    {
+      "repository": "hukeying85-ux/0fuye",
+      "branch": "arena/75ec1e4b-0fuye",
+      "sha": "fe7cde154282b197cfd14f32cc94b48171adfc4c",
+      "worker_arena_candidate": true,
+      "status": "inspected",
+      "request_count": 3,
+      "unanswered_ids": []
+    },
+    {
+      "repository": "hukeying85-ux/0fuye",
+      "branch": "arena/88ba3795-0fuye",
+      "sha": "e610d7c1d4c69d9eb3e6b74c96a2b1fdd581ae3d",
+      "worker_arena_candidate": true,
+      "status": "inspected",
+      "request_count": 16,
+      "unanswered_ids": [
+        "20261209T024219-1610"
+      ]
+    },
+    {
+      "repository": "hukeying85-ux/0fuye",
+      "branch": "arena/95a370ee-0fuye",
+      "sha": "6be310cc0a18686df84ce37267c2b3c44aa02bb9",
+      "worker_arena_candidate": true,
+      "status": "inspected",
+      "request_count": 59,
+      "unanswered_ids": [
+        "20261208T092955-e3ef"
+      ]
+    },
+    {
+      "repository": "hukeying85-ux/0fuye",
+      "branch": "arena/95a370ee-0fuye-jobs",
+      "sha": "e21f68cc8744091ff8e8265712c272d1824c16f8",
+      "worker_arena_candidate": true,
+      "status": "inspected",
+      "request_count": 1,
+      "unanswered_ids": []
+    },
+    {
+      "repository": "hukeying85-ux/0fuye",
+      "branch": "arena/696fc06f-0fuye",
+      "sha": "ed25fb66bf6cdfcd2540909065d9669d13dda0ba",
+      "worker_arena_candidate": true,
+      "status": "inspected",
+      "request_count": 0,
+      "unanswered_ids": []
+    },
+    {
+      "repository": "hukeying85-ux/0fuye",
+      "branch": "arena/696fc06f-0fuye-jobs",
+      "sha": "cef91dedf23494c28955c9a75650b29bcaf8f56e",
+      "worker_arena_candidate": true,
+      "status": "inspected",
+      "request_count": 0,
+      "unanswered_ids": []
+    },
+    {
+      "repository": "hukeying85-ux/0fuye",
+      "branch": "arena/5308c7fc-0fuye",
+      "sha": "8b045bc8a238c33e2d6bbd57edaae8b7b16ec536",
+      "worker_arena_candidate": true,
+      "status": "inspected",
+      "request_count": 0,
+      "unanswered_ids": []
+    },
+    {
+      "repository": "hukeying85-ux/0fuye",
+      "branch": "hub/mailbox",
+      "sha": "9000aee9f2263e6496e2fe6da7fb22602179dc41",
+      "worker_arena_candidate": false,
+      "status": "inspected",
+      "request_count": 0,
+      "unanswered_ids": []
+    },
+    {
+      "repository": "hukeying85-ux/0fuye",
+      "branch": "hub/watchdog",
+      "sha": "6844850ac1dd6dd726f25397ddea3ca1b2aa69b2",
+      "worker_arena_candidate": false,
+      "status": "inspected",
+      "request_count": 0,
+      "unanswered_ids": []
+    },
+    {
+      "repository": "hukeying85-ux/0fuye",
+      "branch": "main",
+      "sha": "544e475e77b08f872ce32087acfc59075c518f69",
+      "worker_arena_candidate": false,
+      "status": "inspected",
+      "request_count": 0,
+      "unanswered_ids": []
+    },
+    {
+      "repository": "hukeying85-ux/leanrea",
+      "branch": "arena/a19fa7ea-leanrea",
+      "sha": "df796d75ce78ba70472e3c0c84946d619f50bc21",
+      "worker_arena_candidate": true,
+      "status": "inspected",
+      "request_count": 0,
+      "unanswered_ids": []
+    },
+    {
+      "repository": "hukeying85-ux/leanrea",
+      "branch": "arena/a323fe7e-leanrea",
+      "sha": "4ea39cfde0ea6cd88c17648a42c3252433092393",
+      "worker_arena_candidate": true,
+      "status": "inspected",
+      "request_count": 0,
+      "unanswered_ids": []
+    },
+    {
+      "repository": "hukeying85-ux/leanrea",
+      "branch": "arena/a436c0d4-leanrea",
+      "sha": "6e57620fc823503d035baea9ee4f62dcf2c126be",
+      "worker_arena_candidate": true,
+      "status": "inspected",
+      "request_count": 0,
+      "unanswered_ids": []
+    },
+    {
+      "repository": "hukeying85-ux/leanrea",
+      "branch": "arena/ab98b92a-leanrea",
+      "sha": "895803e611e8f5695240baa285d812b6b9b11f01",
+      "worker_arena_candidate": true,
+      "status": "inspected",
+      "request_count": 0,
+      "unanswered_ids": []
+    },
+    {
+      "repository": "hukeying85-ux/leanrea",
+      "branch": "arena/b5b0a1ef-leanrea",
+      "sha": "18f2a0dde584206ea0423564d9cb391518b41b32",
+      "worker_arena_candidate": true,
+      "status": "inspected",
+      "request_count": 0,
+      "unanswered_ids": []
+    },
+    {
+      "repository": "hukeying85-ux/leanrea",
+      "branch": "arena/b6ff0b95-leanrea",
+      "sha": "cc524497648552afb8dd37a14e8ea9a330660fa7",
+      "worker_arena_candidate": true,
+      "status": "inspected",
+      "request_count": 0,
+      "unanswered_ids": []
+    },
+    {
+      "repository": "hukeying85-ux/leanrea",
+      "branch": "arena/b52f9716-leanrea",
+      "sha": "ac052adaddab8a66da510fbb3de784755269fde2",
+      "worker_arena_candidate": true,
+      "status": "inspected",
+      "request_count": 0,
+      "unanswered_ids": []
+    },
+    {
+      "repository": "hukeying85-ux/leanrea",
+      "branch": "arena/de28dcec-leanrea",
+      "sha": "29be2a2696e0619c75b5ccdeeede647a09c0aa4f",
+      "worker_arena_candidate": true,
+      "status": "inspected",
+      "request_count": 0,
+      "unanswered_ids": []
+    },
+    {
+      "repository": "hukeying85-ux/leanrea",
+      "branch": "arena/ed6c462d-leanrea",
+      "sha": "ea2274c9be6915c89e445e141654c776f8d11256",
+      "worker_arena_candidate": true,
+      "status": "inspected",
+      "request_count": 0,
+      "unanswered_ids": []
+    },
+    {
+      "repository": "hukeying85-ux/leanrea",
+      "branch": "arena/0e18f542-leanrea",
+      "sha": "bd29a91165f2b669acb7af69ce50a54b2a273bdf",
+      "worker_arena_candidate": true,
+      "status": "inspected",
+      "request_count": 0,
+      "unanswered_ids": []
+    },
+    {
+      "repository": "hukeying85-ux/leanrea",
+      "branch": "arena/2dccf77c-leanrea",
+      "sha": "2be4641c1a35b17e28cf8fa7e2b1eeeda3ec9e06",
+      "worker_arena_candidate": true,
+      "status": "inspected",
+      "request_count": 0,
+      "unanswered_ids": []
+    },
+    {
+      "repository": "hukeying85-ux/leanrea",
+      "branch": "arena/3ebcddc4-leanrea",
+      "sha": "bfd5e125303caaa100259f60de23af205693c065",
+      "worker_arena_candidate": true,
+      "status": "inspected",
+      "request_count": 0,
+      "unanswered_ids": []
+    },
+    {
+      "repository": "hukeying85-ux/leanrea",
+      "branch": "arena/4ecb70f1-leanrea",
+      "sha": "f610dc00b1aec3ab948a5b77574af0e644259a13",
+      "worker_arena_candidate": true,
+      "status": "inspected",
+      "request_count": 0,
+      "unanswered_ids": []
+    },
+    {
+      "repository": "hukeying85-ux/leanrea",
+      "branch": "arena/05f05bf8-leanrea",
+      "sha": "6bfbc78dea9ba4e07b84808adb7d4bf386e8f1d4",
+      "worker_arena_candidate": true,
+      "status": "inspected",
+      "request_count": 0,
+      "unanswered_ids": []
+    },
+    {
+      "repository": "hukeying85-ux/leanrea",
+      "branch": "arena/06f0f224-leanrea",
+      "sha": "07a9e99a073a57278a1d1cc6be3d84bc9cbdc243",
+      "worker_arena_candidate": true,
+      "status": "inspected",
+      "request_count": 0,
+      "unanswered_ids": []
+    },
+    {
+      "repository": "hukeying85-ux/leanrea",
+      "branch": "arena/7d4f5f8e-leanrea",
+      "sha": "6dc0ec5a384d490d39607bdd00db982ea7bdc3ec",
+      "worker_arena_candidate": true,
+      "status": "inspected",
+      "request_count": 0,
+      "unanswered_ids": []
+    },
+    {
+      "repository": "hukeying85-ux/leanrea",
+      "branch": "arena/065d5f74-leanrea",
+      "sha": "f0fbb1bc07a517d5a77b33c77a74734b216731df",
+      "worker_arena_candidate": true,
+      "status": "inspected",
+      "request_count": 0,
+      "unanswered_ids": []
+    },
+    {
+      "repository": "hukeying85-ux/leanrea",
+      "branch": "arena/97fb271a-leanrea",
+      "sha": "48f2beecc16e45de6162e80eaa1e9b278b251989",
+      "worker_arena_candidate": true,
+      "status": "inspected",
+      "request_count": 0,
+      "unanswered_ids": []
+    },
+    {
+      "repository": "hukeying85-ux/leanrea",
+      "branch": "arena/241ceae6-leanrea",
+      "sha": "b8fe88862635619d3704ad7755fe52e73949b3bb",
+      "worker_arena_candidate": true,
+      "status": "inspected",
+      "request_count": 0,
+      "unanswered_ids": []
+    },
+    {
+      "repository": "hukeying85-ux/leanrea",
+      "branch": "arena/521d9762-leanrea",
+      "sha": "ba30d0b6c43ceecce33a846385f75cfb62048782",
+      "worker_arena_candidate": true,
+      "status": "inspected",
+      "request_count": 0,
+      "unanswered_ids": []
+    },
+    {
+      "repository": "hukeying85-ux/leanrea",
+      "branch": "arena/6467c7b2-leanrea",
+      "sha": "193014f879a5e7c766fb6aac123dc7a3c4172ba5",
+      "worker_arena_candidate": true,
+      "status": "inspected",
+      "request_count": 0,
+      "unanswered_ids": []
+    },
+    {
+      "repository": "hukeying85-ux/leanrea",
+      "branch": "arena/7779dfa9-leanrea",
+      "sha": "f225ba6ef4870ced60adc8db9d105dbbab3ec5c2",
+      "worker_arena_candidate": true,
+      "status": "inspected",
+      "request_count": 0,
+      "unanswered_ids": []
+    },
+    {
+      "repository": "hukeying85-ux/leanrea",
+      "branch": "arena/26659d1a-leanrea",
+      "sha": "260dc034fab4d47f4ef21ab9d8549215629ff268",
+      "worker_arena_candidate": true,
+      "status": "inspected",
+      "request_count": 0,
+      "unanswered_ids": []
+    },
+    {
+      "repository": "hukeying85-ux/leanrea",
+      "branch": "arena/63459e2c-leanrea",
+      "sha": "42d0ee154e83d2e43580a438277f3f4d18aff22c",
+      "worker_arena_candidate": true,
+      "status": "inspected",
+      "request_count": 0,
+      "unanswered_ids": []
+    },
+    {
+      "repository": "hukeying85-ux/leanrea",
+      "branch": "arena/090752b9-leanrea",
+      "sha": "64f1a3584851a35d99f8de0d09b8d6bc287311fa",
+      "worker_arena_candidate": true,
+      "status": "inspected",
+      "request_count": 0,
+      "unanswered_ids": []
+    },
+    {
+      "repository": "hukeying85-ux/leanrea",
+      "branch": "arena/13373733-leanrea",
+      "sha": "dba9ade2be1e786b8943cacd8cb414b44edd72e1",
+      "worker_arena_candidate": true,
+      "status": "inspected",
+      "request_count": 0,
+      "unanswered_ids": []
+    },
+    {
+      "repository": "hukeying85-ux/leanrea",
+      "branch": "main",
+      "sha": "c71e3913973f94540a5cf44f7f8f14493e0f4612",
+      "worker_arena_candidate": false,
+      "status": "inspected",
+      "request_count": 0,
+      "unanswered_ids": []
+    },
+    {
+      "repository": "hukeying85-ux/leanrea",
+      "branch": "media-out",
+      "sha": "c1ab7bad52d045af964cbaa46146d8c69a9ef3e5",
+      "worker_arena_candidate": false,
+      "status": "inspected",
+      "request_count": 0,
+      "unanswered_ids": []
+    },
+    {
+      "repository": "hukeying85-ux/EAgentX",
+      "branch": "arena/d9e40fd0-eagentx",
+      "sha": "aad512357b778f8c0477bb67266e46b06253fb65",
+      "worker_arena_candidate": true,
+      "status": "inspected",
+      "request_count": 0,
+      "unanswered_ids": []
+    },
+    {
+      "repository": "hukeying85-ux/EAgentX",
+      "branch": "arena/94e0e2ce-eagentx",
+      "sha": "c7746510ade090e0dbc95bc3a61446b4aefaaa90",
+      "worker_arena_candidate": true,
+      "status": "inspected",
+      "request_count": 0,
+      "unanswered_ids": []
+    },
+    {
+      "repository": "hukeying85-ux/EAgentX",
+      "branch": "arena/0808b701-eagentx",
+      "sha": "f78c3b564922ea8c96d0feaec623c7ca4e3fd869",
+      "worker_arena_candidate": true,
+      "status": "inspected",
+      "request_count": 0,
+      "unanswered_ids": []
+    },
+    {
+      "repository": "hukeying85-ux/EAgentX",
+      "branch": "main",
+      "sha": "e5da06068e478f881287523da9b4caa3adea2658",
+      "worker_arena_candidate": false,
+      "status": "inspected",
+      "request_count": 0,
+      "unanswered_ids": []
+    },
+    {
+      "repository": "hukeying85-ux/FDE-the-Guidance-Book-of-Forward-Deployed-Engineer",
+      "branch": "arena/e6ffa903-fde-the-guidance-book-of-forwa",
+      "sha": "c03525916021dc00170cb8732925d98fc1092f6e",
+      "worker_arena_candidate": true,
+      "status": "inspected",
+      "request_count": 0,
+      "unanswered_ids": []
+    },
+    {
+      "repository": "hukeying85-ux/FDE-the-Guidance-Book-of-Forward-Deployed-Engineer",
+      "branch": "main",
+      "sha": "d8a3eab849747a3cbbc5d976c3f2e01773faa169",
+      "worker_arena_candidate": false,
+      "status": "inspected",
+      "request_count": 0,
+      "unanswered_ids": []
+    },
+    {
+      "repository": "hukeying85-ux/skills",
+      "branch": "arena/d0c000c7-skills",
+      "sha": "e34c01c5b12b6016213fc1513385c0fc928ceeed",
+      "worker_arena_candidate": true,
+      "status": "inspected",
+      "request_count": 0,
+      "unanswered_ids": []
+    },
+    {
+      "repository": "hukeying85-ux/skills",
+      "branch": "arena/8aa53e4c-skills",
+      "sha": "cc607fcd7bda10bce085aba8b8aaf2c9ff239f1c",
+      "worker_arena_candidate": true,
+      "status": "inspected",
+      "request_count": 0,
+      "unanswered_ids": []
+    },
+    {
+      "repository": "hukeying85-ux/skills",
+      "branch": "main",
+      "sha": "49dd158d1076134a641b33efb035946536778336",
+      "worker_arena_candidate": false,
+      "status": "inspected",
+      "request_count": 0,
+      "unanswered_ids": []
+    },
+    {
+      "repository": "hukeying85-ux/mu",
+      "branch": "arena/ff671749-mu",
+      "sha": "4200d5a90a1b3470b7a50e7049e5663ff52ec90f",
+      "worker_arena_candidate": true,
+      "status": "inspected",
+      "request_count": 0,
+      "unanswered_ids": []
+    },
+    {
+      "repository": "hukeying85-ux/mu",
+      "branch": "main",
+      "sha": "b19c80852b976943a07be5df9d0c0d1455fcb0e1",
+      "worker_arena_candidate": false,
+      "status": "inspected",
+      "request_count": 0,
+      "unanswered_ids": []
+    },
+    {
+      "repository": "hukeying85-ux/AgentArena",
+      "branch": "arena/amp-prediction",
+      "sha": "c5f00c448966b2e20d00b2fe9510dc0cbbe13e52",
+      "worker_arena_candidate": true,
+      "status": "inspected",
+      "request_count": 0,
+      "unanswered_ids": []
+    },
+    {
+      "repository": "hukeying85-ux/AgentArena",
+      "branch": "arena/01a090f5-agentarena",
+      "sha": "e251307c56ea717e9e8570296c106b5220811cf3",
+      "worker_arena_candidate": true,
+      "status": "inspected",
+      "request_count": 0,
+      "unanswered_ids": []
+    },
+    {
+      "repository": "hukeying85-ux/AgentArena",
+      "branch": "arena/01a094c1-agentarena",
+      "sha": "1b4096cfe0273175d3f01d5c4d58b190cf62d82b",
+      "worker_arena_candidate": true,
+      "status": "inspected",
+      "request_count": 0,
+      "unanswered_ids": []
+    },
+    {
+      "repository": "hukeying85-ux/AgentArena",
+      "branch": "arena/01a09141-agentarena",
+      "sha": "4cfc971cfae25dd85518482b47d421d5dbfc734f",
+      "worker_arena_candidate": true,
+      "status": "inspected",
+      "request_count": 0,
+      "unanswered_ids": []
+    },
+    {
+      "repository": "hukeying85-ux/AgentArena",
+      "branch": "main",
+      "sha": "c9dc5b5eaed0ffd21bd456d47c97deeccc06b0f4",
+      "worker_arena_candidate": false,
+      "status": "inspected",
+      "request_count": 0,
+      "unanswered_ids": []
+    }
+  ],
+  "unique_request_payload_count": 306,
+  "unanswered": [
+    {
+      "repository": "hukeying85-ux/0fuye",
+      "id": "20261208T092955-e3ef",
+      "blob": "bc717db9bd62755fc76a8d9a0d653cbfe879b906",
+      "path": "inbox/20261208T092955-e3ef.json",
+      "branches": [
+        "arena/e82f33bb-0fuye",
+        "arena/7a7d9004-0fuye-jobs",
+        "arena/95a370ee-0fuye"
+      ],
+      "receipt_status": "no_receipt",
+      "kind": "krea2",
+      "note": "resume Krea2 official weights 2/12",
+      "created_at": "2026-12-08T09:29:55+00:00",
+      "timeout_s": 1800,
+      "action": "weights",
+      "requests_branch_change": false
+    },
+    {
+      "repository": "hukeying85-ux/0fuye",
+      "id": "20261209T024219-1610",
+      "blob": "9c64d57a1aa3443ac4b73e20504845d1cc0fc574",
+      "path": "inbox/20261209T024219-1610.json",
+      "branches": [
+        "arena/4dd6f102-0fuye",
+        "arena/7de2a812-0fuye",
+        "arena/9f31a401-0fuye",
+        "arena/71b0ac68-0fuye",
+        "arena/88ba3795-0fuye"
+      ],
+      "receipt_status": "no_receipt",
+      "kind": "deskfix",
+      "note": "temporary deploy for Douyin video fetch; restore pinned branch afterwards",
+      "created_at": "2026-12-09T02:42:19+00:00",
+      "timeout_s": 900,
+      "action": null,
+      "requests_branch_change": true
+    },
+    {
+      "repository": "hukeying85-ux/0fuye",
+      "id": "20261211T002917-70c3",
+      "blob": "c3b7c53f15fab22c0f1ed02e6a4912fd90363401",
+      "path": "inbox/20261211T002917-70c3.json",
+      "branches": [
+        "arena/000-krea2-tuning-jobs"
+      ],
+      "receipt_status": "no_receipt",
+      "kind": "krea2",
+      "note": "bubu r13 d28 remake 01/10 (denoise 0.28)",
+      "created_at": "2026-12-11T00:29:17+00:00",
+      "timeout_s": 1200,
+      "action": "experiments",
+      "requests_branch_change": false
+    },
+    {
+      "repository": "hukeying85-ux/0fuye",
+      "id": "20261211T002919-9fa8",
+      "blob": "1c271cf80535446b6f84c7ada1a21c4d5a3ce379",
+      "path": "inbox/20261211T002919-9fa8.json",
+      "branches": [
+        "arena/000-krea2-tuning-jobs"
+      ],
+      "receipt_status": "no_receipt",
+      "kind": "krea2",
+      "note": "bubu r13 d28 remake 02/10 (denoise 0.28)",
+      "created_at": "2026-12-11T00:29:19+00:00",
+      "timeout_s": 1200,
+      "action": "experiments",
+      "requests_branch_change": false
+    },
+    {
+      "repository": "hukeying85-ux/0fuye",
+      "id": "20261211T002920-88d0",
+      "blob": "832555fd331d4ad48b1dcd801d9351e9f8535f57",
+      "path": "inbox/20261211T002920-88d0.json",
+      "branches": [
+        "arena/000-krea2-tuning-jobs"
+      ],
+      "receipt_status": "no_receipt",
+      "kind": "krea2",
+      "note": "bubu r13 d28 remake 03/10 (denoise 0.28)",
+      "created_at": "2026-12-11T00:29:20+00:00",
+      "timeout_s": 1200,
+      "action": "experiments",
+      "requests_branch_change": false
+    },
+    {
+      "repository": "hukeying85-ux/0fuye",
+      "id": "20261211T002922-bde9",
+      "blob": "569f654d949a090494c1778f8933df3a7eab5ea0",
+      "path": "inbox/20261211T002922-bde9.json",
+      "branches": [
+        "arena/000-krea2-tuning-jobs"
+      ],
+      "receipt_status": "no_receipt",
+      "kind": "krea2",
+      "note": "bubu r13 d28 remake 04/10 (denoise 0.28)",
+      "created_at": "2026-12-11T00:29:22+00:00",
+      "timeout_s": 1200,
+      "action": "experiments",
+      "requests_branch_change": false
+    },
+    {
+      "repository": "hukeying85-ux/0fuye",
+      "id": "20261211T002923-2d40",
+      "blob": "e066bdbe3e3803cf7c386e54e854e7dc8b34fad6",
+      "path": "inbox/20261211T002923-2d40.json",
+      "branches": [
+        "arena/000-krea2-tuning-jobs"
+      ],
+      "receipt_status": "no_receipt",
+      "kind": "krea2",
+      "note": "bubu r13 d28 remake 05/10 (denoise 0.28)",
+      "created_at": "2026-12-11T00:29:23+00:00",
+      "timeout_s": 1200,
+      "action": "experiments",
+      "requests_branch_change": false
+    },
+    {
+      "repository": "hukeying85-ux/0fuye",
+      "id": "20261211T002925-cdf7",
+      "blob": "896473bf43cfdaaeb6ada224f8fdf53dd006cbec",
+      "path": "inbox/20261211T002925-cdf7.json",
+      "branches": [
+        "arena/000-krea2-tuning-jobs"
+      ],
+      "receipt_status": "no_receipt",
+      "kind": "krea2",
+      "note": "bubu r13 d28 remake 06/10 (denoise 0.28)",
+      "created_at": "2026-12-11T00:29:25+00:00",
+      "timeout_s": 1200,
+      "action": "experiments",
+      "requests_branch_change": false
+    },
+    {
+      "repository": "hukeying85-ux/0fuye",
+      "id": "20261211T002927-a7df",
+      "blob": "dcccbdd80eb7b9c40b81a8ba0af058f61f95db35",
+      "path": "inbox/20261211T002927-a7df.json",
+      "branches": [
+        "arena/000-krea2-tuning-jobs"
+      ],
+      "receipt_status": "no_receipt",
+      "kind": "krea2",
+      "note": "bubu r13 d28 remake 07/10 (denoise 0.28)",
+      "created_at": "2026-12-11T00:29:27+00:00",
+      "timeout_s": 1200,
+      "action": "experiments",
+      "requests_branch_change": false
+    },
+    {
+      "repository": "hukeying85-ux/0fuye",
+      "id": "20261211T002928-2a42",
+      "blob": "c439dbc3417639b6207c6a0895fc1669632e2f9a",
+      "path": "inbox/20261211T002928-2a42.json",
+      "branches": [
+        "arena/000-krea2-tuning-jobs"
+      ],
+      "receipt_status": "no_receipt",
+      "kind": "krea2",
+      "note": "bubu r13 d28 remake 08/10 (denoise 0.28)",
+      "created_at": "2026-12-11T00:29:28+00:00",
+      "timeout_s": 1200,
+      "action": "experiments",
+      "requests_branch_change": false
+    },
+    {
+      "repository": "hukeying85-ux/0fuye",
+      "id": "20261211T002930-fc1f",
+      "blob": "c86003848221983b2fb8bb6ff0646b972d8bbb71",
+      "path": "inbox/20261211T002930-fc1f.json",
+      "branches": [
+        "arena/000-krea2-tuning-jobs"
+      ],
+      "receipt_status": "no_receipt",
+      "kind": "krea2",
+      "note": "bubu r13 d28 remake 09/10 (denoise 0.28)",
+      "created_at": "2026-12-11T00:29:30+00:00",
+      "timeout_s": 1200,
+      "action": "experiments",
+      "requests_branch_change": false
+    },
+    {
+      "repository": "hukeying85-ux/0fuye",
+      "id": "20261211T002931-f006",
+      "blob": "3302430a38fc9b7e9fcb4de2ff7b7fa601d8b30a",
+      "path": "inbox/20261211T002931-f006.json",
+      "branches": [
+        "arena/000-krea2-tuning-jobs"
+      ],
+      "receipt_status": "no_receipt",
+      "kind": "krea2",
+      "note": "bubu r13 d28 remake 10/10 (denoise 0.28)",
+      "created_at": "2026-12-11T00:29:31+00:00",
+      "timeout_s": 1200,
+      "action": "experiments",
+      "requests_branch_change": false
+    },
+    {
+      "repository": "hukeying85-ux/0fuye",
+      "id": "20261211T003335-815f",
+      "blob": "8e32d41411c6ba8b903138b7e3858cf5518c99be",
+      "path": "inbox/20261211T003335-815f.json",
+      "branches": [
+        "arena/000-krea2-tuning-jobs"
+      ],
+      "receipt_status": "no_receipt",
+      "kind": "deskfix",
+      "note": "wake: restart poll + self-heal for d28 batch",
+      "created_at": "2026-12-11T00:33:35+00:00",
+      "timeout_s": 700,
+      "action": null,
+      "requests_branch_change": false
+    },
+    {
+      "repository": "hukeying85-ux/0fuye",
+      "id": "20261211T011129-86e3",
+      "blob": "3d90b3ff659da754bab240c1978f0e1246c3a70b",
+      "path": "inbox/20261211T011129-86e3.json",
+      "branches": [
+        "arena/7de2a812-0fuye-jobs"
+      ],
+      "receipt_status": "no_receipt",
+      "kind": "deskfix",
+      "note": "desk watchdog: alive retry of 20261209T085013-22c3",
+      "created_at": "2026-12-11T01:11:29+00:00",
+      "timeout_s": 900,
+      "action": null,
+      "requests_branch_change": true
+    },
+    {
+      "repository": "hukeying85-ux/0fuye",
+      "id": "20261211T020134-6433",
+      "blob": "f85f75e7b7925caf1e95fa83e3c2fb0e323bd10c",
+      "path": "inbox/20261211T020134-6433.json",
+      "branches": [
+        "arena/7de2a812-0fuye-jobs"
+      ],
+      "receipt_status": "no_receipt",
+      "kind": "deskfix",
+      "note": "desk watchdog: stale retry of 20261209T085013-22c3",
+      "created_at": "2026-12-11T02:01:34+00:00",
+      "timeout_s": 900,
+      "action": null,
+      "requests_branch_change": true
+    },
+    {
+      "repository": "hukeying85-ux/0fuye",
+      "id": "20261211T022910-f0da",
+      "blob": "60057630b6e8e6243b3854c62f15bfdb76cd667f",
+      "path": "inbox/20261211T022910-f0da.json",
+      "branches": [
+        "arena/71b0ac68-0fuye-jobs"
+      ],
+      "receipt_status": "no_receipt",
+      "kind": "ping",
+      "note": "Test desktop connection after node change",
+      "created_at": "2026-12-11T02:29:10+00:00",
+      "timeout_s": 90,
+      "action": null,
+      "requests_branch_change": false
+    },
+    {
+      "repository": "hukeying85-ux/0fuye",
+      "id": "20261211T023403-fbbd",
+      "blob": "722f4fdd7f69ba7254b56aa8d8eb57b167b924f9",
+      "path": "inbox/20261211T023403-fbbd.json",
+      "branches": [
+        "arena/9f31a401-0fuye-jobs"
+      ],
+      "receipt_status": "no_receipt",
+      "kind": "ping",
+      "note": "Active-branch connectivity check requested by user before continuing video work",
+      "created_at": "2026-12-11T02:34:03+00:00",
+      "timeout_s": 240,
+      "action": null,
+      "requests_branch_change": false
+    },
+    {
+      "repository": "hukeying85-ux/0fuye",
+      "id": "20261211T030444-b0fd",
+      "blob": "dc69445a4917e3367324de36599b2d8a9e20dfee",
+      "path": "inbox/20261211T030444-b0fd.json",
+      "branches": [
+        "arena/7de2a812-0fuye-jobs"
+      ],
+      "receipt_status": "no_receipt",
+      "kind": "deskfix",
+      "note": "desk watchdog: stale retry of 20261209T085013-22c3",
+      "created_at": "2026-12-11T03:04:44+00:00",
+      "timeout_s": 900,
+      "action": null,
+      "requests_branch_change": true
+    },
+    {
+      "repository": "hukeying85-ux/0fuye",
+      "id": "20261211T031314-81e2",
+      "blob": "4a6a2e4d218daf85d36d367566c6e7b4b52a707b",
+      "path": "inbox/20261211T031314-81e2.json",
+      "branches": [
+        "arena/7de2a812-0fuye-jobs"
+      ],
+      "receipt_status": "no_receipt",
+      "kind": "deskfix",
+      "note": "desk watchdog: stale retry of 20261209T085013-22c3",
+      "created_at": "2026-12-11T03:13:14+00:00",
+      "timeout_s": 900,
+      "action": null,
+      "requests_branch_change": true
+    },
+    {
+      "repository": "hukeying85-ux/0fuye",
+      "id": "20261211T031358-1ab5",
+      "blob": "68feff65d0ddd24e78ef23da7b4e75b2b2198d7b",
+      "path": "inbox/20261211T031358-1ab5.json",
+      "branches": [
+        "arena/7de2a812-0fuye-jobs"
+      ],
+      "receipt_status": "no_receipt",
+      "kind": "deskfix",
+      "note": "desk watchdog: stale retry of 20261209T085013-22c3",
+      "created_at": "2026-12-11T03:13:58+00:00",
+      "timeout_s": 900,
+      "action": null,
+      "requests_branch_change": true
+    },
+    {
+      "repository": "hukeying85-ux/0fuye",
+      "id": "20261211T032157-d7705e",
+      "blob": "ef3a2a2f166074ccee280087cb8a98b9072cd4b4",
+      "path": "inbox/20261211T032157-d7705e.json",
+      "branches": [
+        "arena/5fd0d580-0fuye"
+      ],
+      "receipt_status": "no_receipt",
+      "kind": "ping",
+      "note": "Read-only desktop connectivity probe from the current branch. No deploy, repair, or GPU job.",
+      "created_at": "2026-12-11T03:21:57+00:00",
+      "timeout_s": 120,
+      "action": null,
+      "requests_branch_change": false
+    }
+  ],
+  "current_branch": "arena/5fd0d580-0fuye",
+  "observed_at": "2026-12-11T03:26:52+00:00",
+  "connection": {
+    "desk_branch": "arena/9f31a401-0fuye",
+    "desk_sha": "0fd260d48813e10fd84ce3a6e49cee75d6350ee2",
+    "alive": false,
+    "age_minutes": 522.1,
+    "report_age_minutes": 800.7,
+    "selfheal_age_minutes": 136.0,
+    "desk_commit_age_minutes": 135.8,
+    "liveness": "none",
+    "allow_shell": false,
+    "heartbeat": {
+      "host": "DESKTOP-IEUDGS5",
+      "at": "2026-12-11T02:44:46+08:00",
+      "branch": "arena/9f31a401-0fuye",
+      "head": "f57461be2",
+      "state": "idle",
+      "poll_count": 96
+    },
+    "selfheal": {
+      "generated_at": "2026-12-11T09:10:54+08:00",
+      "host": "DESKTOP-IEUDGS5",
+      "branch": "arena/9f31a401-0fuye",
+      "head": "71733a057",
+      "status": "broken",
+      "repaired": [
+        "power"
+      ]
+    },
+    "selfheal_checks": [
+      {
+        "name": "poll-task",
+        "status": "ok",
+        "detail": "Ready, last run 0.1 min ago (result 0)"
+      },
+      {
+        "name": "watchdog-task",
+        "status": "ok",
+        "detail": "present, state Ready"
+      },
+      {
+        "name": "poll-diagnostics",
+        "status": "warn",
+        "detail": "worker report age 663.1 min |  | Untracked files: |   (use \"git add <file>...\" to include in what will be committed) | \tcode/panel/data/ |  | nothing added to commit but untracked files present (use \"git add\" to track) | 2026-12-11 09:09:07 [INFO] poll start branch=arena/9f31a401-0fuye repo=C:\\cgmd\\0fuye | 2026-12-11 09:09:10 [WARN] discarding local changes before sync: ?? code/panel/data/ | 2026-12-11 09:09:10 [INFO] synced to origin/arena/9f31a401-0fuye | 2026-12-11 09:09:10 [INFO] self-heal: a heal request arrived on the branch, answering it now"
+      },
+      {
+        "name": "panel",
+        "status": "broken",
+        "detail": "127.0.0.1:18765 still closed | arena-desk-panel started; launch_panel.ps1 run"
+      }
+    ]
+  },
+  "probe": {
+    "id": "20261211T032157-d7705e",
+    "branch": "arena/5fd0d580-0fuye",
+    "path": "inbox/20261211T032157-d7705e.json",
+    "created_at": "2026-12-11T03:21:57+00:00",
+    "job_ref": "arena/5fd0d580-0fuye",
+    "answer_ref": "hub/mailbox",
+    "receipt_received": false,
+    "status": "queued_no_receipt",
+    "client_wait_seconds": 183.8,
+    "client_wait_outcome": "timeout_no_receipt",
+    "note": "The timeout is a client observation, not a desktop result or proof of power state.",
+    "publication_commit": "b5fff7510dc46c7b4d157a20ac9380a8e0db2a2c"
+  },
+  "pending_batch_format_checks": [
+    {
+      "id": "20261211T002917-70c3",
+      "valid_json": true,
+      "ascii_transport": true,
+      "schema": "cgmd.mailbox.request.v1",
+      "action": "experiments",
+      "spec_keys": [
+        "experiments",
+        "prompt",
+        "source_dir",
+        "source_index"
+      ],
+      "experiment_count": 1,
+      "denoise": [
+        0.28
+      ]
+    },
+    {
+      "id": "20261211T002919-9fa8",
+      "valid_json": true,
+      "ascii_transport": true,
+      "schema": "cgmd.mailbox.request.v1",
+      "action": "experiments",
+      "spec_keys": [
+        "experiments",
+        "prompt",
+        "source_dir",
+        "source_index"
+      ],
+      "experiment_count": 1,
+      "denoise": [
+        0.28
+      ]
+    },
+    {
+      "id": "20261211T002920-88d0",
+      "valid_json": true,
+      "ascii_transport": true,
+      "schema": "cgmd.mailbox.request.v1",
+      "action": "experiments",
+      "spec_keys": [
+        "experiments",
+        "prompt",
+        "source_dir",
+        "source_index"
+      ],
+      "experiment_count": 1,
+      "denoise": [
+        0.28
+      ]
+    },
+    {
+      "id": "20261211T002922-bde9",
+      "valid_json": true,
+      "ascii_transport": true,
+      "schema": "cgmd.mailbox.request.v1",
+      "action": "experiments",
+      "spec_keys": [
+        "experiments",
+        "prompt",
+        "source_dir",
+        "source_index"
+      ],
+      "experiment_count": 1,
+      "denoise": [
+        0.28
+      ]
+    },
+    {
+      "id": "20261211T002923-2d40",
+      "valid_json": true,
+      "ascii_transport": true,
+      "schema": "cgmd.mailbox.request.v1",
+      "action": "experiments",
+      "spec_keys": [
+        "experiments",
+        "prompt",
+        "source_dir",
+        "source_index"
+      ],
+      "experiment_count": 1,
+      "denoise": [
+        0.28
+      ]
+    },
+    {
+      "id": "20261211T002925-cdf7",
+      "valid_json": true,
+      "ascii_transport": true,
+      "schema": "cgmd.mailbox.request.v1",
+      "action": "experiments",
+      "spec_keys": [
+        "experiments",
+        "prompt",
+        "source_dir",
+        "source_index"
+      ],
+      "experiment_count": 1,
+      "denoise": [
+        0.28
+      ]
+    },
+    {
+      "id": "20261211T002927-a7df",
+      "valid_json": true,
+      "ascii_transport": true,
+      "schema": "cgmd.mailbox.request.v1",
+      "action": "experiments",
+      "spec_keys": [
+        "experiments",
+        "prompt",
+        "source_dir",
+        "source_index"
+      ],
+      "experiment_count": 1,
+      "denoise": [
+        0.28
+      ]
+    },
+    {
+      "id": "20261211T002928-2a42",
+      "valid_json": true,
+      "ascii_transport": true,
+      "schema": "cgmd.mailbox.request.v1",
+      "action": "experiments",
+      "spec_keys": [
+        "experiments",
+        "prompt",
+        "source_dir",
+        "source_index"
+      ],
+      "experiment_count": 1,
+      "denoise": [
+        0.28
+      ]
+    },
+    {
+      "id": "20261211T002930-fc1f",
+      "valid_json": true,
+      "ascii_transport": true,
+      "schema": "cgmd.mailbox.request.v1",
+      "action": "experiments",
+      "spec_keys": [
+        "experiments",
+        "prompt",
+        "source_dir",
+        "source_index"
+      ],
+      "experiment_count": 1,
+      "denoise": [
+        0.28
+      ]
+    },
+    {
+      "id": "20261211T002931-f006",
+      "valid_json": true,
+      "ascii_transport": true,
+      "schema": "cgmd.mailbox.request.v1",
+      "action": "experiments",
+      "spec_keys": [
+        "experiments",
+        "prompt",
+        "source_dir",
+        "source_index"
+      ],
+      "experiment_count": 1,
+      "denoise": [
+        0.28
+      ]
+    }
+  ],
+  "pending_batch_format_checks_scope": "JSON/schema/ASCII/one-experiment-per-job/denoise only. Desktop source paths, model files and actual execution are unverified.",
+  "deployed_worker_excluded_refs": [
+    "arena/71b0ac68-0fuye",
+    "arena/71b0ac68-0fuye-jobs",
+    "arena/7de2a812-0fuye",
+    "arena/7de2a812-0fuye-jobs"
+  ],
+  "actions_taken": [
+    "Archived this branch's inherited, unreceipted branch-changing request 20261209T024219-1610 outside inbox; did not cancel other copies.",
+    "Committed and pushed one ASCII read-only ping to the current branch only.",
+    "Preserved original GPU job IDs and queues; no redeploy, branch switch, new GPU jobs or duplicate repair jobs.",
+    "38 offline mailbox/client tests passed; not an online desktop test."
+  ]
+}
