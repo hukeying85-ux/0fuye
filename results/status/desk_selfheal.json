@@ -1,45 +1,57 @@
 {
     "schema":  "cgmd.desk.selfheal.v1",
-    "generated_at":  "2026-12-11T21:50:28+08:00",
+    "generated_at":  "2026-12-11T21:52:03+08:00",
     "host":  "DESKTOP-IEUDGS5",
     "branch":  "arena/7de2a812-0fuye",
-    "head":  "17a1670b0",
-    "trigger":  "poll",
-    "status":  "repaired",
+    "head":  "0d72d7132",
+    "trigger":  "scheduled",
+    "status":  "healthy",
     "repaired":  [
-                     "poll-task"
+
                  ],
     "checks":  [
                    {
                        "name":  "poll-task",
-                       "status":  "repaired",
-                       "detail":  "last run -0.4 min ago (result 0), started now",
-                       "seconds":  1.3
+                       "status":  "ok",
+                       "detail":  "Ready, last run 0.2 min ago (result 0)",
+                       "seconds":  1.84
                    },
                    {
                        "name":  "watchdog-task",
                        "status":  "ok",
                        "detail":  "present, state Ready",
-                       "seconds":  0.76
+                       "seconds":  0.82
                    },
                    {
                        "name":  "poll-lock",
                        "status":  "ok",
-                       "detail":  "holder pid 27784 alive=True, age 0.1 min",
-                       "seconds":  0.04
+                       "detail":  "holder pid 0 alive=False, age 1.7 min",
+                       "seconds":  0.02
                    },
                    {
                        "name":  "mailbox",
                        "status":  "ok",
                        "detail":  "worker state ran, queued 0",
-                       "seconds":  0.01
+                       "seconds":  0
                    },
                    {
                        "name":  "poll-diagnostics",
                        "status":  "ok",
-                       "detail":  "worker report age 5.6 min",
+                       "detail":  "worker report age 7.1 min",
                        "seconds":  0.01
+                   },
+                   {
+                       "name":  "power",
+                       "status":  "ok",
+                       "detail":  "checked 15 min ago, AC sleep stays off",
+                       "seconds":  0.01
+                   },
+                   {
+                       "name":  "panel",
+                       "status":  "ok",
+                       "detail":  "127.0.0.1:18765 answering",
+                       "seconds":  2.19
                    }
                ],
-    "signature":  "{\"schema\":\"cgmd.desk.selfheal.v1\",\"generated_at\":\"2026-12-11T21:50:28+08:00\",\"host\":\"DESKTOP-IEUDGS5\",\"branch\":\"arena/7de2a812-0fuye\",\"head\":\"17a1670b0\",\"trigger\":\"poll\",\"status\":\"repaired\",\"repaired\":[\"poll-task\"],\"checks\":[{\"name\":\"poll-task\",\"status\":\"repaired\",\"detail\":\"last run -0.4 min ago (result 0), started now\",\"seconds\":1.3},{\"name\":\"watchdog-task\",\"status\":\"ok\",\"detail\":\"present, state Ready\",\"seconds\":0.76},{\"name\":\"poll-lock\",\"status\":\"ok\",\"detail\":\"holder pid 27784 alive=True, age 0.1 min\",\"seconds\":0.04},{\"name\":\"mailbox\",\"status\":\"ok\",\"detail\":\"worker state ran, queued 0\",\"seconds\":0.01},{\"name\":\"poll-diagnostics\",\"status\":\"ok\",\"detail\":\"worker report age 5.6 min\",\"seconds\":0.01}]}"
+    "signature":  "{\"schema\":\"cgmd.desk.selfheal.v1\",\"generated_at\":\"2026-12-11T21:52:03+08:00\",\"host\":\"DESKTOP-IEUDGS5\",\"branch\":\"arena/7de2a812-0fuye\",\"head\":\"0d72d7132\",\"trigger\":\"scheduled\",\"status\":\"healthy\",\"repaired\":[],\"checks\":[{\"name\":\"poll-task\",\"status\":\"ok\",\"detail\":\"Ready, last run 0.2 min ago (result 0)\",\"seconds\":1.84},{\"name\":\"watchdog-task\",\"status\":\"ok\",\"detail\":\"present, state Ready\",\"seconds\":0.82},{\"name\":\"poll-lock\",\"status\":\"ok\",\"detail\":\"holder pid 0 alive=False, age 1.7 min\",\"seconds\":0.02},{\"name\":\"mailbox\",\"status\":\"ok\",\"detail\":\"worker state ran, queued 0\",\"seconds\":0},{\"name\":\"poll-diagnostics\",\"status\":\"ok\",\"detail\":\"worker report age 7.1 min\",\"seconds\":0.01},{\"name\":\"power\",\"status\":\"ok\",\"detail\":\"checked 15 min ago, AC sleep stays off\",\"seconds\":0.01},{\"name\":\"panel\",\"status\":\"ok\",\"detail\":\"127.0.0.1:18765 answering\",\"seconds\":2.19}]}"
 }
