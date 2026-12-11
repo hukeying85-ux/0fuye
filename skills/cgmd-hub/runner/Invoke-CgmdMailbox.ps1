@@ -63,6 +63,8 @@ $script:Worktree = Join-Path $script:StateDir 'mailbox'
 $script:LedgerPath = Join-Path $script:StateDir 'mailbox-ledger.json'
 $script:AttemptsPath = Join-Path $script:StateDir 'mailbox-attempts.json'
 $script:PeerCursorPath = Join-Path $script:StateDir 'mailbox-peer-cursor.json'
+$script:PeerRefsPath = Join-Path $script:StateDir 'peer-refs.json'
+$script:PeerRotationPath = Join-Path $script:StateDir 'peer-rotation.json'
 $script:PeerBurstLimit = 3
 $script:MaxAttempts = 3
 $script:LastPath = Join-Path $script:StateDir 'mailbox-last.json'
@@ -150,6 +152,41 @@ function Invoke-Git {
         $ErrorActionPreference = $previous
     }
     return [pscustomobject]@{ Code = $code; Output = $output.Trim() }
+}
+
+function Format-ProcessArg {
+    param([string]$Value)
+    if ($null -eq $Value) { return '""' }
+    if ($Value -eq '') { return '""' }
+    if ($Value -notmatch '[\s"]') { return $Value }
+    $escaped = [regex]::Replace($Value, '(\\*)"', '$1$1\"')
+    $escaped = [regex]::Replace($escaped, '(\\+)$', '$1$1')
+    return ('"' + $escaped + '"')
+}
+
+function Invoke-GitStdoutUtf8 {
+    param([string]$Directory, [string[]]$GitArgs)
+    $psi = New-Object System.Diagnostics.ProcessStartInfo
+    $psi.FileName = 'git'
+    $allArgs = @('-C', $Directory) + @($GitArgs)
+    $psi.Arguments = (@($allArgs | ForEach-Object { Format-ProcessArg -Value ([string]$_) }) -join ' ')
+    $psi.UseShellExecute = $false
+    $psi.CreateNoWindow = $true
+    $psi.RedirectStandardOutput = $true
+    $psi.RedirectStandardError = $true
+    $psi.StandardOutputEncoding = [System.Text.Encoding]::UTF8
+    $psi.StandardErrorEncoding = [System.Text.Encoding]::UTF8
+    $proc = New-Object System.Diagnostics.Process
+    $proc.StartInfo = $psi
+    try {
+        $null = $proc.Start()
+        $stdout = $proc.StandardOutput.ReadToEnd()
+        $stderr = $proc.StandardError.ReadToEnd()
+        $proc.WaitForExit()
+        return [pscustomobject]@{ Code = $proc.ExitCode; Output = $stdout; Error = $stderr.Trim() }
+    } finally {
+        $proc.Dispose()
+    }
 }
 
 function Get-HubConfig {
@@ -243,36 +280,68 @@ function Get-PeerRepos {
     foreach ($item in @($value)) {
         $text = [string]$item
         if (-not $text) { continue }
-        $ref = $Ref
+        # PowerShell variables are case-insensitive: $ref would overwrite the
+        # script-level $Ref parameter ('hub/mailbox') on the first owner/repo#ref.
+        $peerRef = [string]$Ref
         $base = $text
         if ($text.Contains('#')) {
             $parts = $text.Split('#')
             $base = $parts[0]
-            if ($parts.Count -gt 1 -and $parts[1]) { $ref = $parts[1] }
+            if ($parts.Count -gt 1 -and $parts[1]) { $peerRef = $parts[1] }
         }
         $url = $base
         if ($base -notmatch '^[a-zA-Z][a-zA-Z0-9+.-]*://' -and $base -match '^[^/]+/[^/]+$') {
             $url = 'https://github.com/' + $base + '.git'
         }
-        $out += [pscustomobject]@{ Label = $text; Url = $url; Ref = $ref }
+        $out += [pscustomobject]@{ Label = $text; Url = $url; Ref = $peerRef }
     }
     return $out
 }
 
 function Fetch-PeerRef {
-    param([string]$Url, [string]$PeerRef, [string]$Tracking)
+    param([string]$Url, [string[]]$WantedRefs, [string]$Tracking)
+    $wanted = @($WantedRefs | Where-Object { $_ })
+    if ($wanted.Count -eq 0) {
+        return [pscustomobject]@{ Code = 0; Output = '' }
+    }
+    $blobLimitKb = [int](Get-Property $script:Config 'peer_blob_limit_kb' 64)
+    if ($blobLimitKb -lt 4) { $blobLimitKb = 4 }
+    $lowSpeed = [int](Get-Property $script:Config 'peer_low_speed_seconds' 30)
+    if ($lowSpeed -lt 5) { $lowSpeed = 5 }
     $previous = $env:GIT_TERMINAL_PROMPT
     $env:GIT_TERMINAL_PROMPT = '0'
     try {
-        # Anonymous first: every peer repository is public, and the desk's own
-        # stored credential belongs to one repo only.  A private peer then gets
-        # a second chance with whatever helper the machine already has.
-        $spec = ('+refs/heads/{0}:{1}/{0}' -f $PeerRef, $Tracking)
-        $anon = Invoke-Git -Directory $RepoPath -GitArgs @('-c', 'credential.helper=', 'fetch', '--quiet', '--no-tags', $Url, $spec)
-        if ($anon.Code -eq 0) { return $anon }
-        $retry = Invoke-Git -Directory $RepoPath -GitArgs @('fetch', '--quiet', '--no-tags', $Url, $spec)
-        if ($retry.Code -eq 0) { return $retry }
-        return $retry
+        # Fetch all wanted heads in a single shallow call, skipping heavy blobs
+        # (dataset trajectories, weights, video).  A peer like leanrea has 3.6 GB
+        # of history; inbox/*.json payloads are a few KB and arrive in seconds.
+        $chunkSize = 40
+        $lastResult = [pscustomobject]@{ Code = 0; Output = '' }
+        for ($offset = 0; $offset -lt $wanted.Count; $offset += $chunkSize) {
+            $end = [Math]::Min($offset + $chunkSize - 1, $wanted.Count - 1)
+            $specs = @()
+            foreach ($branch in @($wanted[$offset..$end])) {
+                $specs += ('+refs/heads/{0}:{1}/{0}' -f $branch, $Tracking)
+            }
+            $baseOpts = @('-c', 'http.lowSpeedLimit=1024', '-c', ('http.lowSpeedTime=' + $lowSpeed))
+            # Anonymous first: every peer repository is public, and the desk's
+            # stored credential belongs to one repo only.
+            $anonFilter = Invoke-Git -Directory $RepoPath -GitArgs ($baseOpts + @('-c', 'credential.helper=',
+                'fetch', '--quiet', '--no-tags', '--depth', '1',
+                ('--filter=blob:limit=' + $blobLimitKb + 'k'), $Url) + $specs)
+            if ($anonFilter.Code -eq 0) { $lastResult = $anonFilter; continue }
+            $anonShallow = Invoke-Git -Directory $RepoPath -GitArgs ($baseOpts + @('-c', 'credential.helper=',
+                'fetch', '--quiet', '--no-tags', '--depth', '1', $Url) + $specs)
+            if ($anonShallow.Code -eq 0) { $lastResult = $anonShallow; continue }
+            $retryFilter = Invoke-Git -Directory $RepoPath -GitArgs ($baseOpts + @(
+                'fetch', '--quiet', '--no-tags', '--depth', '1',
+                ('--filter=blob:limit=' + $blobLimitKb + 'k'), $Url) + $specs)
+            if ($retryFilter.Code -eq 0) { $lastResult = $retryFilter; continue }
+            $retry = Invoke-Git -Directory $RepoPath -GitArgs ($baseOpts + @(
+                'fetch', '--quiet', '--no-tags', '--depth', '1', $Url) + $specs)
+            if ($retry.Code -ne 0) { return $retry }
+            $lastResult = $retry
+        }
+        return $lastResult
     } finally {
         $env:GIT_TERMINAL_PROMPT = $previous
     }
@@ -284,53 +353,102 @@ function Get-PeerRefs {
     # can only push to the branch its own session owns, so a session that cannot
     # use hub/mailbox still gets served by queueing on its arena/<id> branch.
     param($Peer)
-    $refs = @()
     $configured = [string]$Peer.Ref
+    $refs = @()
     if ($configured) { $refs += $configured }
+    $ttlMinutes = [int](Get-Property $script:Config 'peer_refresh_minutes' 3)
+    if ($ttlMinutes -lt 1) { $ttlMinutes = 1 }
+    $cache = Read-JsonFile -Path $script:PeerRefsPath
+    $cacheMap = @{}
+    if ($null -ne $cache) {
+        foreach ($prop in $cache.PSObject.Properties) {
+            $cacheMap[[string]$prop.Name] = $prop.Value
+        }
+    }
+    $entry = $null
+    if ($cacheMap.ContainsKey($Peer.Label)) { $entry = $cacheMap[$Peer.Label] }
+    $cachedRefs = @(Get-Property $entry 'refs' @())
+    $cachedAt = [string](Get-Property $entry 'at' '')
+    $fresh = $false
+    if ($cachedAt -and $cachedRefs.Count -gt 0) {
+        try {
+            $age = ((Get-Date) - [DateTimeOffset]::Parse($cachedAt).LocalDateTime).TotalMinutes
+            if ($age -lt $ttlMinutes) { $fresh = $true }
+        } catch { $fresh = $false }
+    }
+    if ($fresh) {
+        foreach ($name in $cachedRefs) {
+            $text = [string]$name
+            if ($text -and ($refs -notcontains $text)) { $refs += $text }
+        }
+        return $refs
+    }
+    $lowSpeed = [int](Get-Property $script:Config 'peer_low_speed_seconds' 30)
+    if ($lowSpeed -lt 5) { $lowSpeed = 5 }
+    $previous = $env:GIT_TERMINAL_PROMPT
+    $env:GIT_TERMINAL_PROMPT = '0'
+    $discovered = $false
     try {
-        $heads = Invoke-Git -Directory $RepoPath -GitArgs @('-c', 'credential.helper=', 'ls-remote',
-            '--heads', $Peer.Url, 'refs/heads/arena/*')
-        if ($heads.Code -eq 0 -and $heads.Output) {
-            foreach ($line in @($heads.Output -split "`r?`n")) {
+        $patterns = @('refs/heads/arena/*')
+        if ($configured) { $patterns += ('refs/heads/' + $configured) }
+        $heads = Invoke-Git -Directory $RepoPath -GitArgs (@('-c', 'credential.helper=',
+            '-c', 'http.lowSpeedLimit=1024', '-c', ('http.lowSpeedTime=' + $lowSpeed),
+            'ls-remote', '--heads', $Peer.Url) + $patterns)
+        if ($heads.Code -ne 0) {
+            $heads = Invoke-Git -Directory $RepoPath -GitArgs (@(
+                '-c', 'http.lowSpeedLimit=1024', '-c', ('http.lowSpeedTime=' + $lowSpeed),
+                'ls-remote', '--heads', $Peer.Url) + $patterns)
+        }
+        if ($heads.Code -eq 0) {
+            $discovered = $true
+            $liveSet = @{}
+            foreach ($line in @(([string]$heads.Output) -split "`r?`n")) {
                 $match = [regex]::Match([string]$line, 'refs/heads/(\S+)$')
                 if ($match.Success) {
                     $name = [string]$match.Groups[1].Value
-                    if ($refs -notcontains $name) { $refs += $name }
+                    $liveSet[$name] = $true
                 }
             }
+            $filtered = @()
+            if ($configured -and $liveSet.ContainsKey($configured)) { $filtered += $configured }
+            foreach ($name in ($liveSet.Keys | Sort-Object)) {
+                if ($filtered -notcontains $name) { $filtered += $name }
+            }
+            $refs = $filtered
+            $cacheMap[$Peer.Label] = [ordered]@{ at = Get-BeijingStamp; refs = @($refs) }
+            $cacheOut = [ordered]@{}
+            foreach ($key in ($cacheMap.Keys | Sort-Object)) { $cacheOut[$key] = $cacheMap[$key] }
+            try { Write-JsonFile -Path $script:PeerRefsPath -Data $cacheOut } catch { }
         }
-    } catch { }
+    } catch {
+    } finally {
+        $env:GIT_TERMINAL_PROMPT = $previous
+    }
+    if (-not $discovered -and $cachedRefs.Count -gt 0) {
+        foreach ($name in $cachedRefs) {
+            $text = [string]$name
+            if ($text -and ($refs -notcontains $text)) { $refs += $text }
+        }
+    }
     return $refs
 }
 
 function Receive-PeerRefJobs {
-    # Claim (at most $Budget) requests from one peer branch and publish the
-    # answers onto our own mailbox outbox, so the caller reads them by job id.
+    # Claim (at most $Budget) requests from one already-fetched peer branch and
+    # publish the answers onto our own mailbox outbox, so the caller reads them by job id.
     param([string]$Url, [string]$PeerRef, [string]$Label, [string]$Tracking,
           [int]$Budget = 1, $Ledger = $null, [string]$OutboxDir)
 
     $result = [ordered]@{ ran = 0; status = 'skipped'; note = ''; empty = $false; waiting = $false }
-    $ls = Invoke-Git -Directory $RepoPath -GitArgs @('-c', 'credential.helper=', 'ls-remote',
-        '--heads', $Url, ('refs/heads/' + $PeerRef))
-    if ($ls.Code -ne 0) {
-        $result.status = 'unreachable'
-        $result.note = ([string]$ls.Output).Trim()
-        return $result
-    }
-    if ($ls.Output -notmatch [regex]::Escape('refs/heads/' + $PeerRef)) {
+    $refPath = $Tracking + '/' + $PeerRef
+    $verify = Invoke-Git -Directory $RepoPath -GitArgs @('rev-parse', '--verify', '--quiet', ($refPath + '^{commit}'))
+    if ($verify.Code -ne 0) {
         $result.status = 'waiting'
-        $result.note = 'branch not published yet'
+        $result.note = 'branch not fetched'
         $result.waiting = $true
         return $result
     }
-    $fetch = Fetch-PeerRef -Url $Url -PeerRef $PeerRef -Tracking $Tracking
-    if ($fetch.Code -ne 0) {
-        $result.status = 'unreachable'
-        $result.note = ([string]$fetch.Output).Trim()
-        return $result
-    }
-    $refPath = $Tracking + '/' + $PeerRef
-    $tree = Invoke-Git -Directory $RepoPath -GitArgs @('ls-tree', '-r', '--name-only', $refPath, 'inbox/')
+    $tree = Invoke-GitStdoutUtf8 -Directory $RepoPath -GitArgs @('ls-tree', '-r', '--name-only', $refPath, 'inbox/')
     $names = @()
     if ($tree.Code -eq 0 -and $tree.Output) {
         $names = @(($tree.Output -split "`r?`n") | Where-Object { $_ -match '^inbox/.+\.json$' } | Sort-Object)
@@ -346,15 +464,39 @@ function Receive-PeerRefJobs {
         $answerPath = Join-Path $OutboxDir ($jobId + '.json')
         if (Test-Path -LiteralPath $answerPath) { continue }
         if ($null -ne $Ledger -and $Ledger.Contains($jobId)) { continue }
-        $raw = Invoke-Git -Directory $RepoPath -GitArgs @('show', ($refPath + ':' + $name))
-        if ($raw.Code -ne 0) { continue }
+        # Use UTF-8 stdout-only reader so git stderr warnings and PowerShell 5.1
+        # non-UTF8 console code pages (e.g. CP936) never corrupt valid JSON.
+        $raw = Invoke-GitStdoutUtf8 -Directory $RepoPath -GitArgs @('show', ($refPath + ':' + $name))
+        if ($raw.Code -ne 0) {
+            # If the blob was larger than peer_blob_limit_kb and skipped by
+            # --filter, fetch just this branch without a blob filter before giving up.
+            $full = Invoke-Git -Directory $RepoPath -GitArgs @('-c', 'credential.helper=',
+                'fetch', '--quiet', '--no-tags', '--depth', '1', $Url,
+                ('+refs/heads/{0}:{1}' -f $PeerRef, $refPath))
+            if ($full.Code -eq 0) {
+                $raw = Invoke-GitStdoutUtf8 -Directory $RepoPath -GitArgs @('show', ($refPath + ':' + $name))
+            }
+        }
         $request = $null
-        try { $request = $raw.Output | ConvertFrom-Json } catch { $request = $null }
+        $parseErr = ''
+        if ($raw.Code -ne 0) {
+            $parseErr = ('git show failed (exit {0}): {1}' -f $raw.Code, $raw.Error)
+        } else {
+            try {
+                $cleanText = ([string]$raw.Output).TrimStart([char]0xFEFF)
+                $request = $cleanText | ConvertFrom-Json
+            } catch {
+                $request = $null
+                $parseErr = $_.Exception.Message
+            }
+        }
         $started = Get-Date
         $outcome = $null
         try {
             if ($null -eq $request) {
-                $outcome = [ordered]@{ status = 'error'; summary = 'peer request JSON could not be parsed' }
+                $detailMsg = 'peer request JSON could not be parsed'
+                if ($parseErr) { $detailMsg = $detailMsg + ': ' + $parseErr }
+                $outcome = [ordered]@{ status = 'error'; summary = $detailMsg }
             } else {
                 $outcome = Invoke-Job -Request $request
             }
@@ -412,11 +554,35 @@ function Invoke-PeerCycle {
             $cursors[[string]$property.Name] = $property.Value
         }
     }
-    $index = 0
-    foreach ($peer in $peers) {
-        $index++
+    $rotDoc = Read-JsonFile -Path $script:PeerRotationPath
+    $rotMap = @{}
+    if ($null -ne $rotDoc) {
+        foreach ($property in $rotDoc.PSObject.Properties) {
+            $rotMap[[string]$property.Name] = $property.Value
+        }
+    }
+    $orderedPeers = @()
+    for ($idx = 0; $idx -lt $peers.Count; $idx++) {
+        $p = $peers[$idx]
+        $seen = ''
+        if ($rotMap.ContainsKey($p.Label)) { $seen = [string](Get-Property $rotMap[$p.Label] 'seenAt' '') }
+        $orderedPeers += [pscustomobject]@{ Peer = $p; Slot = ($idx + 1); Seen = $seen }
+    }
+    $orderedPeers = @($orderedPeers | Sort-Object -Property @{ Expression = { $_.Seen } }, @{ Expression = { $_.Slot } })
+
+    $cycleBudget = [int](Get-Property $script:Config 'peer_cycle_seconds' 120)
+    if ($cycleBudget -lt 15) { $cycleBudget = 15 }
+    $cycleStart = Get-Date
+    foreach ($item in $orderedPeers) {
+        $peer = $item.Peer
+        $slot = $item.Slot
         $label = [string]$peer.Label
         $entry = [ordered]@{ peer = $label; status = 'skipped'; ran = 0; note = ''; refs = @() }
+        if (((Get-Date) - $cycleStart).TotalSeconds -ge $cycleBudget) {
+            $entry.note = 'peer cycle time budget reached'
+            $script:PeerInfo += $entry
+            continue
+        }
         $remaining = $Budget - $entry.ran
         if ($remaining -le 0) {
             $script:PeerInfo += $entry
@@ -427,6 +593,16 @@ function Invoke-PeerCycle {
         $statuses = @()
         $notes = @()
         try {
+            $tracking = ('refs/remotes/peer-{0}' -f $slot)
+            $fetch = Fetch-PeerRef -Url $peer.Url -WantedRefs $refs -Tracking $tracking
+            if ($fetch.Code -ne 0) {
+                $entry.status = 'unreachable'
+                $entry.note = ([string]$fetch.Output).Trim()
+                Write-Log ('peer {0} unreachable: {1}' -f $label, $entry.note) 'WARN'
+                $rotMap[$label] = [ordered]@{ seenAt = Get-BeijingStamp }
+                $script:PeerInfo += $entry
+                continue
+            }
             $start = 0
             $burst = 0
             if ($refs.Count -gt 0) {
@@ -454,9 +630,6 @@ function Invoke-PeerCycle {
             foreach ($ref in $scanRefs) {
                 if ($entry.ran -ge $Budget) { break }
                 $position++
-                # A tracked ref is unique per (peer, branch, position) so two
-                # arena branches never overwrite each other's objects.
-                $tracking = ('refs/remotes/peer-{0}-{1}' -f $index, $position)
                 $outcome = Receive-PeerRefJobs -Url $peer.Url -PeerRef $ref -Label $label `
                     -Tracking $tracking -Budget ($Budget - $entry.ran) -Ledger $Ledger -OutboxDir $outboxDir
                 $entry.ran = $entry.ran + [int]$outcome.ran
@@ -483,6 +656,7 @@ function Invoke-PeerCycle {
                 }
                 $cursors[$label] = [ordered]@{ cursor = $nextCursor; burst = $nextBurst }
             }
+            $rotMap[$label] = [ordered]@{ seenAt = Get-BeijingStamp }
             if ($entry.ran -gt 0) {
                 $entry.status = 'ran'
             } elseif ($statuses -contains 'unreachable') {
@@ -509,6 +683,9 @@ function Invoke-PeerCycle {
     $cursorOut = [ordered]@{}
     foreach ($key in ($cursors.Keys | Sort-Object)) { $cursorOut[$key] = $cursors[$key] }
     try { Write-JsonFile -Path $script:PeerCursorPath -Data $cursorOut } catch { }
+    $rotOut = [ordered]@{}
+    foreach ($key in ($rotMap.Keys | Sort-Object)) { $rotOut[$key] = $rotMap[$key] }
+    try { Write-JsonFile -Path $script:PeerRotationPath -Data $rotOut } catch { }
     return @($script:PeerAnswers)
 }
 

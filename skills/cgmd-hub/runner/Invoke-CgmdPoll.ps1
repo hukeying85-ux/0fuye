@@ -136,7 +136,12 @@ function Write-PollPid {
 }
 
 function Clear-PollPid {
-    try { Remove-Item -LiteralPath $script:LockPidPath -Force -ErrorAction SilentlyContinue } catch { }
+    try {
+        $holder = Read-JsonFile -Path $script:LockPidPath
+        $ownerPid = [int](Get-Property $holder 'pid' 0)
+        if ($ownerPid -gt 0 -and $ownerPid -ne $PID) { return }
+        Remove-Item -LiteralPath $script:LockPidPath -Force -ErrorAction SilentlyContinue
+    } catch { }
 }
 
 function Repair-StatusFiles {
@@ -960,8 +965,8 @@ catch {
     exit 9
 }
 finally {
-    Clear-PollPid
     if ($null -ne $script:Lock) {
+        Clear-PollPid
         try { $script:Lock.Dispose() } catch { }
         try {
             if (Test-Path -LiteralPath $script:LockPath) { Remove-Item -LiteralPath $script:LockPath -Force }
