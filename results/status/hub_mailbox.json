@@ -1,6 +1,6 @@
 {
     "schema":  "cgmd.mailbox.worker.v1",
-    "generated_at":  "2026-12-11T20:05:00+08:00",
+    "generated_at":  "2026-12-11T20:14:54+08:00",
     "host":  "DESKTOP-IEUDGS5",
     "ref":  "hub/mailbox",
     "state":  "ran",
@@ -178,8 +178,6 @@
                      "selftest-20261210T132718":  1
                  },
     "log_tail":  [
-                     "2026-12-11 15:55:44 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-11 15:58:02 [INFO] job kind=deskfix",
                      "2026-12-11 15:58:29 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7de2a812-0fuye-jobs] job 20261211T030444-b0fd (deskfix) -\u003e ok: panel up | boot task trigger 1 | launched True | self-heal healthy | branch arena/7de2a812-0fuye",
                      "2026-12-11 16:02:44 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-11 16:05:04 [INFO] job kind=deskfix",
@@ -237,7 +235,9 @@
                      "2026-12-11 19:45:49 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-11 19:50:16 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/000-krea2-tuning-jobs] job 20261211T114930-f2e9 (unknown) -\u003e error: peer request JSON could not be parsed",
                      "2026-12-11 19:55:49 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-11 20:00:12 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/000-krea2-tuning-jobs] job 20261211T114931-8a5f (unknown) -\u003e error: peer request JSON could not be parsed"
+                     "2026-12-11 20:00:12 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/000-krea2-tuning-jobs] job 20261211T114931-8a5f (unknown) -\u003e error: peer request JSON could not be parsed",
+                     "2026-12-11 20:05:45 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-11 20:10:07 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/000-krea2-tuning-jobs] job 20261211T114933-b94c (unknown) -\u003e error: peer request JSON could not be parsed"
                  ],
     "call_tail":  [
 
@@ -405,13 +405,20 @@
               ],
     "processed":  [
                       {
-                          "id":  "20261211T114931-8a5f",
+                          "id":  "20261211T114933-b94c",
                           "kind":  "unknown",
                           "status":  "error",
                           "summary":  "peer request JSON could not be parsed"
                       }
                   ],
     "recent":  [
+                   {
+                       "id":  "20261211T114933-b94c",
+                       "kind":  "unknown",
+                       "status":  "error",
+                       "summary":  "peer request JSON could not be parsed",
+                       "finished_at":  "2026-12-11T20:10:07+08:00"
+                   },
                    {
                        "id":  "20261211T114931-8a5f",
                        "kind":  "unknown",
@@ -544,13 +551,6 @@
                        "status":  "ok",
                        "summary":  "panel up | boot task trigger 1 | launched True | self-heal repaired | branch arena/7de2a812-0fuye",
                        "finished_at":  "2026-12-11T16:05:39+08:00"
-                   },
-                   {
-                       "id":  "20261211T030444-b0fd",
-                       "kind":  "deskfix",
-                       "status":  "ok",
-                       "summary":  "panel up | boot task trigger 1 | launched True | self-heal healthy | branch arena/7de2a812-0fuye",
-                       "finished_at":  "2026-12-11T15:58:29+08:00"
                    }
                ]
 }
