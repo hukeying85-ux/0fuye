@@ -1,6 +1,6 @@
 {
     "schema":  "cgmd.mailbox.worker.v1",
-    "generated_at":  "2026-12-11T15:49:13+08:00",
+    "generated_at":  "2026-12-11T15:54:48+08:00",
     "host":  "DESKTOP-IEUDGS5",
     "ref":  "hub/mailbox",
     "state":  "ran",
@@ -178,9 +178,6 @@
                      "selftest-20261210T132718":  1
                  },
     "log_tail":  [
-                     "2026-12-11 15:22:41 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-11 15:24:23 [INFO] job kind=comic",
-                     "2026-12-11 15:24:29 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261211T042144-3306 (comic) -\u003e ok: comic auto -\u003e ok: models-survey exit 0; comic-deploy exit 0; models-install exit 0; models-verify exit 0",
                      "2026-12-11 15:25:33 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-11 15:25:55 [WARN] peer hukeying85-ux/leanrea unreachable: git.exe : fatal: couldn\u0027t find remote ref refs/heads/hub/mailbox",
                      "所在位置 C:\\cgmd\\0fuye\\skills\\cgmd-hub\\runner\\Invoke-CgmdMailbox.ps1:159 字符: 19",
@@ -237,7 +234,10 @@
                      "2026-12-11 15:41:11 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/000-krea2-tuning-jobs] job 20261211T002923-2d40 (krea2) -\u003e fail: krea2 experiments -\u003e fail: Krea2 experiment batch failed",
                      "2026-12-11 15:44:42 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-11 15:46:08 [INFO] job kind=krea2",
-                     "2026-12-11 15:46:09 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/000-krea2-tuning-jobs] job 20261211T002925-cdf7 (krea2) -\u003e fail: krea2 experiments -\u003e fail: Krea2 experiment batch failed"
+                     "2026-12-11 15:46:09 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/000-krea2-tuning-jobs] job 20261211T002925-cdf7 (krea2) -\u003e fail: krea2 experiments -\u003e fail: Krea2 experiment batch failed",
+                     "2026-12-11 15:49:46 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-11 15:51:21 [INFO] job kind=krea2",
+                     "2026-12-11 15:51:22 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/000-krea2-tuning-jobs] job 20261211T002927-a7df (krea2) -\u003e fail: krea2 experiments -\u003e fail: Krea2 experiment batch failed"
                  ],
     "call_tail":  [
 
@@ -405,13 +405,20 @@
               ],
     "processed":  [
                       {
-                          "id":  "20261211T002925-cdf7",
+                          "id":  "20261211T002927-a7df",
                           "kind":  "krea2",
                           "status":  "fail",
                           "summary":  "krea2 experiments -\u003e fail: Krea2 experiment batch failed"
                       }
                   ],
     "recent":  [
+                   {
+                       "id":  "20261211T002927-a7df",
+                       "kind":  "krea2",
+                       "status":  "fail",
+                       "summary":  "krea2 experiments -\u003e fail: Krea2 experiment batch failed",
+                       "finished_at":  "2026-12-11T15:51:22+08:00"
+                   },
                    {
                        "id":  "20261211T002925-cdf7",
                        "kind":  "krea2",
@@ -544,13 +551,6 @@
                        "status":  "error",
                        "summary":  "peer request JSON could not be parsed",
                        "finished_at":  "2026-12-10T21:50:36+08:00"
-                   },
-                   {
-                       "id":  "20261210T112311-1d7f",
-                       "kind":  "krea2",
-                       "status":  "ok",
-                       "summary":  "krea2 experiments -\u003e ok: 1/1 Krea2 experiments generated",
-                       "finished_at":  "2026-12-10T21:47:13+08:00"
                    }
                ]
 }
