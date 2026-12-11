@@ -1,0 +1,21 @@
+{
+    "schema":  "cgmd.mailbox.result.v1",
+    "id":  "20261211T090832-8081",
+    "kind":  "sync",
+    "status":  "fail",
+    "summary":  "sync exit 7 | panel restarted",
+    "detail":  {
+                   "exit_code":  7,
+                   "panel_restarted":  true
+               },
+    "logs_tail":  [
+                      "CGMD_EXIT_CODE=7 "
+                  ],
+    "note":  "force sync with -Force to clear dirty deploy churn",
+    "requested_by":  "user",
+    "peer":  "hukeying85-ux/0fuye#arena/7ed6241a-0fuye",
+    "worker":  "DESKTOP-IEUDGS5",
+    "started_at":  "2026-12-11T17:13:41+08:00",
+    "finished_at":  "2026-12-11T17:16:51+08:00",
+    "seconds":  190.84
+}
