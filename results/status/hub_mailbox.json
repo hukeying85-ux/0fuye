@@ -1,6 +1,6 @@
 {
     "schema":  "cgmd.mailbox.worker.v1",
-    "generated_at":  "2026-12-11T21:27:03+08:00",
+    "generated_at":  "2026-12-11T21:41:09+08:00",
     "host":  "DESKTOP-IEUDGS5",
     "ref":  "hub/mailbox",
     "state":  "ran",
@@ -178,11 +178,6 @@
                      "selftest-20261210T132718":  1
                  },
     "log_tail":  [
-                     "2026-12-11 16:39:48 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-11 16:44:35 [INFO] job kind=krea2",
-                     "2026-12-11 16:44:35 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/000-krea2-tuning-jobs] job 20261211T002931-f006 (krea2) -\u003e fail: krea2 experiments -\u003e fail: Krea2 experiment batch failed",
-                     "2026-12-11 16:50:51 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-11 16:54:03 [INFO] job kind=sync",
                      "2026-12-11 16:54:08 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7de2a812-0fuye-jobs] job 20261211T084256-e51f (sync) -\u003e fail: sync exit 8",
                      "2026-12-11 16:59:49 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-11 17:04:30 [INFO] job kind=deskfix",
@@ -237,7 +232,12 @@
                      "2026-12-11 21:13:36 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-11 21:18:28 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-11 21:23:37 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-11 21:25:00 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/000-krea2-tuning-jobs] job 20261211T132354-c382 (unknown) -\u003e error: peer request JSON could not be parsed"
+                     "2026-12-11 21:25:00 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/000-krea2-tuning-jobs] job 20261211T132354-c382 (unknown) -\u003e error: peer request JSON could not be parsed",
+                     "2026-12-11 21:27:28 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-11 21:32:38 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-11 21:37:41 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-11 21:38:57 [INFO] job kind=krea2",
+                     "2026-12-11 21:39:05 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/000-krea2-tuning-jobs] job 20261211T133641-05ca (krea2) -\u003e ok: krea2 survey -\u003e ok: Krea 2 survey: ok"
                  ],
     "call_tail":  [
 
@@ -405,13 +405,20 @@
               ],
     "processed":  [
                       {
-                          "id":  "20261211T132354-c382",
-                          "kind":  "unknown",
-                          "status":  "error",
-                          "summary":  "peer request JSON could not be parsed"
+                          "id":  "20261211T133641-05ca",
+                          "kind":  "krea2",
+                          "status":  "ok",
+                          "summary":  "krea2 survey -\u003e ok: Krea 2 survey: ok"
                       }
                   ],
     "recent":  [
+                   {
+                       "id":  "20261211T133641-05ca",
+                       "kind":  "krea2",
+                       "status":  "ok",
+                       "summary":  "krea2 survey -\u003e ok: Krea 2 survey: ok",
+                       "finished_at":  "2026-12-11T21:39:05+08:00"
+                   },
                    {
                        "id":  "20261211T132354-c382",
                        "kind":  "unknown",
@@ -544,13 +551,6 @@
                        "status":  "fail",
                        "summary":  "krea2 experiments -\u003e fail: Krea2 experiment batch failed",
                        "finished_at":  "2026-12-11T16:33:51+08:00"
-                   },
-                   {
-                       "id":  "20261211T002928-2a42",
-                       "kind":  "krea2",
-                       "status":  "fail",
-                       "summary":  "krea2 experiments -\u003e fail: Krea2 experiment batch failed",
-                       "finished_at":  "2026-12-11T16:23:16+08:00"
                    }
                ]
 }
