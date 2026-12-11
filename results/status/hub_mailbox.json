@@ -1,6 +1,6 @@
 {
     "schema":  "cgmd.mailbox.worker.v1",
-    "generated_at":  "2026-12-11T15:09:59+08:00",
+    "generated_at":  "2026-12-11T15:13:21+08:00",
     "host":  "DESKTOP-IEUDGS5",
     "ref":  "hub/mailbox",
     "state":  "ran",
@@ -178,9 +178,6 @@
                      "selftest-20261210T132718":  1
                  },
     "log_tail":  [
-                     "2026-12-11 02:29:16 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-11 02:33:16 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-11 02:37:16 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-11 02:41:16 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-11 02:45:16 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-11 02:48:05 [WARN] peer hukeying85-ux/leanrea unreachable: arena/b5b0a1ef-leanrea: git.exe : fatal: unable to access \u0027https://github.com/hukeying85-ux/leanrea.git/\u0027: Empty reply from server",
@@ -237,7 +234,10 @@
                      "2026-12-11 15:05:34 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/000-krea2-tuning-jobs] job 20261211T002919-9fa8 (krea2) -\u003e ok: krea2 experiments -\u003e ok: 1/1 Krea2 experiments generated",
                      "2026-12-11 15:06:42 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-11 15:08:08 [INFO] job kind=krea2",
-                     "2026-12-11 15:09:54 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/000-krea2-tuning-jobs] job 20261211T002920-88d0 (krea2) -\u003e ok: krea2 experiments -\u003e ok: 1/1 Krea2 experiments generated"
+                     "2026-12-11 15:09:54 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/000-krea2-tuning-jobs] job 20261211T002920-88d0 (krea2) -\u003e ok: krea2 experiments -\u003e ok: 1/1 Krea2 experiments generated",
+                     "2026-12-11 15:11:42 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-11 15:13:16 [INFO] job kind=ping",
+                     "2026-12-11 15:13:16 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/3bc5dd44-0fuye] job 20261211T033200-3bc5dd (ping) -\u003e ok: DESKTOP-IEUDGS5 alive, gmx 2025.1, 1 gpu(s)"
                  ],
     "call_tail":  [
 
@@ -400,13 +400,20 @@
               ],
     "processed":  [
                       {
-                          "id":  "20261211T002920-88d0",
-                          "kind":  "krea2",
+                          "id":  "20261211T033200-3bc5dd",
+                          "kind":  "ping",
                           "status":  "ok",
-                          "summary":  "krea2 experiments -\u003e ok: 1/1 Krea2 experiments generated"
+                          "summary":  "DESKTOP-IEUDGS5 alive, gmx 2025.1, 1 gpu(s)"
                       }
                   ],
     "recent":  [
+                   {
+                       "id":  "20261211T033200-3bc5dd",
+                       "kind":  "ping",
+                       "status":  "ok",
+                       "summary":  "DESKTOP-IEUDGS5 alive, gmx 2025.1, 1 gpu(s)",
+                       "finished_at":  "2026-12-11T15:13:16+08:00"
+                   },
                    {
                        "id":  "20261211T002920-88d0",
                        "kind":  "krea2",
@@ -539,13 +546,6 @@
                        "status":  "fail",
                        "summary":  "panel DOWN | boot task trigger 1 | launched False | self-heal broken | branch arena/9f31a401-0fuye",
                        "finished_at":  "2026-12-10T18:58:27+08:00"
-                   },
-                   {
-                       "id":  "20261210T104812-79d7",
-                       "kind":  "comic",
-                       "status":  "ok",
-                       "summary":  "comic auto -\u003e ok: models-survey exit 0; comic-deploy exit 0; models-install exit 0; models-verify exit 0",
-                       "finished_at":  "2026-12-10T18:50:42+08:00"
                    }
                ]
 }
