@@ -1,6 +1,6 @@
 {
     "schema":  "cgmd.mailbox.worker.v1",
-    "generated_at":  "2026-12-11T14:59:42+08:00",
+    "generated_at":  "2026-12-11T15:05:42+08:00",
     "host":  "DESKTOP-IEUDGS5",
     "ref":  "hub/mailbox",
     "state":  "ran",
@@ -178,9 +178,6 @@
                      "selftest-20261210T132718":  1
                  },
     "log_tail":  [
-                     "2026-12-11 02:05:16 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-11 02:09:16 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-11 02:13:15 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-11 02:17:16 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-11 02:21:16 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-11 02:25:16 [INFO] mailbox: 0 queued, running at most 1",
@@ -237,7 +234,10 @@
                      "    + FullyQualifiedErrorId : NativeCommandError",
                      "2026-12-11 14:57:28 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-11 14:57:41 [INFO] job kind=ping",
-                     "2026-12-11 14:57:42 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/9f31a401-0fuye-jobs] job 20261211T023403-fbbd (ping) -\u003e ok: DESKTOP-IEUDGS5 alive, gmx 2025.1, 1 gpu(s)"
+                     "2026-12-11 14:57:42 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/9f31a401-0fuye-jobs] job 20261211T023403-fbbd (ping) -\u003e ok: DESKTOP-IEUDGS5 alive, gmx 2025.1, 1 gpu(s)",
+                     "2026-12-11 15:00:30 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-11 15:01:17 [INFO] job kind=krea2",
+                     "2026-12-11 15:05:34 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/000-krea2-tuning-jobs] job 20261211T002919-9fa8 (krea2) -\u003e ok: krea2 experiments -\u003e ok: 1/1 Krea2 experiments generated"
                  ],
     "call_tail":  [
 
@@ -253,6 +253,46 @@
                        "hukeying85-ux/AgentArena"
                    ],
     "peers":  [
+                  {
+                      "peer":  "hukeying85-ux/FDE-the-Guidance-Book-of-Forward-Deployed-Engineer",
+                      "status":  "empty",
+                      "ran":  0,
+                      "note":  "1 branch(es) scanned",
+                      "refs":  [
+                                   "arena/e6ffa903-fde-the-guidance-book-of-forwa"
+                               ]
+                  },
+                  {
+                      "peer":  "hukeying85-ux/skills",
+                      "status":  "empty",
+                      "ran":  0,
+                      "note":  "2 branch(es) scanned",
+                      "refs":  [
+                                   "arena/8aa53e4c-skills",
+                                   "arena/d0c000c7-skills"
+                               ]
+                  },
+                  {
+                      "peer":  "hukeying85-ux/mu",
+                      "status":  "empty",
+                      "ran":  0,
+                      "note":  "1 branch(es) scanned",
+                      "refs":  [
+                                   "arena/ff671749-mu"
+                               ]
+                  },
+                  {
+                      "peer":  "hukeying85-ux/AgentArena",
+                      "status":  "empty",
+                      "ran":  0,
+                      "note":  "4 branch(es) scanned",
+                      "refs":  [
+                                   "arena/01a090f5-agentarena",
+                                   "arena/01a09141-agentarena",
+                                   "arena/01a094c1-agentarena",
+                                   "arena/amp-prediction"
+                               ]
+                  },
                   {
                       "peer":  "hukeying85-ux/0fuye#arena/7ed6241a-0fuye",
                       "status":  "ran",
@@ -300,92 +340,24 @@
                   },
                   {
                       "peer":  "hukeying85-ux/JevHarness",
-                      "status":  "empty",
+                      "status":  "skipped",
                       "ran":  0,
-                      "note":  "6 branch(es) scanned",
+                      "note":  "peer cycle time budget reached",
                       "refs":  [
-                                   "hub/mailbox",
-                                   "arena/03860148-jevharness",
-                                   "arena/80c9d20f-jevharness",
-                                   "arena/a68e89ca-jevharness",
-                                   "arena/dbb45ab5-jevharness",
-                                   "arena/f5038599-jevharness"
+
                                ]
                   },
                   {
                       "peer":  "hukeying85-ux/leanrea",
-                      "status":  "empty",
+                      "status":  "skipped",
                       "ran":  0,
-                      "note":  "26 branch(es) scanned",
+                      "note":  "peer cycle time budget reached",
                       "refs":  [
-                                   "arena/05f05bf8-leanrea",
-                                   "arena/065d5f74-leanrea",
-                                   "arena/06f0f224-leanrea",
-                                   "arena/090752b9-leanrea",
-                                   "arena/0e18f542-leanrea",
-                                   "arena/13373733-leanrea",
-                                   "arena/241ceae6-leanrea",
-                                   "arena/26659d1a-leanrea",
-                                   "arena/2dccf77c-leanrea",
-                                   "arena/3ebcddc4-leanrea",
-                                   "arena/4ecb70f1-leanrea",
-                                   "arena/521d9762-leanrea",
-                                   "arena/63459e2c-leanrea",
-                                   "arena/6467c7b2-leanrea",
-                                   "arena/7779dfa9-leanrea",
-                                   "arena/7d4f5f8e-leanrea",
-                                   "arena/97fb271a-leanrea",
-                                   "arena/a19fa7ea-leanrea",
-                                   "arena/a323fe7e-leanrea",
-                                   "arena/a436c0d4-leanrea",
-                                   "arena/ab98b92a-leanrea",
-                                   "arena/b52f9716-leanrea",
-                                   "arena/b5b0a1ef-leanrea",
-                                   "arena/b6ff0b95-leanrea",
-                                   "arena/de28dcec-leanrea",
-                                   "arena/ed6c462d-leanrea"
+
                                ]
                   },
                   {
                       "peer":  "hukeying85-ux/EAgentX",
-                      "status":  "empty",
-                      "ran":  0,
-                      "note":  "3 branch(es) scanned",
-                      "refs":  [
-                                   "arena/0808b701-eagentx",
-                                   "arena/94e0e2ce-eagentx",
-                                   "arena/d9e40fd0-eagentx"
-                               ]
-                  },
-                  {
-                      "peer":  "hukeying85-ux/FDE-the-Guidance-Book-of-Forward-Deployed-Engineer",
-                      "status":  "skipped",
-                      "ran":  0,
-                      "note":  "peer cycle time budget reached",
-                      "refs":  [
-
-                               ]
-                  },
-                  {
-                      "peer":  "hukeying85-ux/skills",
-                      "status":  "skipped",
-                      "ran":  0,
-                      "note":  "peer cycle time budget reached",
-                      "refs":  [
-
-                               ]
-                  },
-                  {
-                      "peer":  "hukeying85-ux/mu",
-                      "status":  "skipped",
-                      "ran":  0,
-                      "note":  "peer cycle time budget reached",
-                      "refs":  [
-
-                               ]
-                  },
-                  {
-                      "peer":  "hukeying85-ux/AgentArena",
                       "status":  "skipped",
                       "ran":  0,
                       "note":  "peer cycle time budget reached",
@@ -396,13 +368,20 @@
               ],
     "processed":  [
                       {
-                          "id":  "20261211T023403-fbbd",
-                          "kind":  "ping",
+                          "id":  "20261211T002919-9fa8",
+                          "kind":  "krea2",
                           "status":  "ok",
-                          "summary":  "DESKTOP-IEUDGS5 alive, gmx 2025.1, 1 gpu(s)"
+                          "summary":  "krea2 experiments -\u003e ok: 1/1 Krea2 experiments generated"
                       }
                   ],
     "recent":  [
+                   {
+                       "id":  "20261211T002919-9fa8",
+                       "kind":  "krea2",
+                       "status":  "ok",
+                       "summary":  "krea2 experiments -\u003e ok: 1/1 Krea2 experiments generated",
+                       "finished_at":  "2026-12-11T15:05:34+08:00"
+                   },
                    {
                        "id":  "20261211T023403-fbbd",
                        "kind":  "ping",
@@ -535,13 +514,6 @@
                        "status":  "ok",
                        "summary":  "krea2 -\u003e ok: packaged 3 file(s), 2492248 bytes from 20261210-172734",
                        "finished_at":  "2026-12-10T17:41:57+08:00"
-                   },
-                   {
-                       "id":  "20261210T092135-fa2c",
-                       "kind":  "krea2",
-                       "status":  "ok",
-                       "summary":  "krea2 experiments -\u003e ok: 1/1 Krea2 experiments generated",
-                       "finished_at":  "2026-12-10T17:31:10+08:00"
                    }
                ]
 }
