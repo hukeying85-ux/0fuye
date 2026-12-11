@@ -1,0 +1,63 @@
+{
+    "schema":  "cgmd.mailbox.result.v1",
+    "id":  "20261211T141643-f90e",
+    "kind":  "krea2",
+    "status":  "ok",
+    "summary":  "krea2 experiments -\u003e ok: 1/1 Krea2 experiments generated",
+    "detail":  {
+                   "receipt":  {
+                                   "schema":  "cgmd.krea2.experiments.v1",
+                                   "ok":  true,
+                                   "experiments":  [
+                                                       {
+                                                           "name":  "d28remake124_r2",
+                                                           "width":  832,
+                                                           "height":  1376,
+                                                           "denoise":  0.28,
+                                                           "seed":  77095003,
+                                                           "steps":  10,
+                                                           "cfg":  1.0,
+                                                           "sampler":  "res_multistep",
+                                                           "scheduler":  "simple",
+                                                           "prompt":  "Faithful redraw of this exact children\u0027s picture-book panel: keep everything identical to the source image - the same two cute bear characters (a white bear with tiny round black ears, a black neck scarf, black dot eyes and pink oval cheeks; a light-brown bear with round ears and yellow cheeks), the same poses, expressions and outfits, the same scene, background objects, composition and warm pastel palette; keep the white rounded speech bubbles with bold Chinese text unchanged; cleaner thick warm-brown outlines, smooth flat fills, crisp details, sharper, no blur, no noise, do not redesign, do not move anything, no watermark. Scene: warm bakery interior, white bear sleeping on a giant baguette pillow, brown bear holding a red-white gingham blanket, bread shelves and bun trays.",
+                                                           "loras":  [
+
+                                                                     ],
+                                                           "shift":  3.1,
+                                                           "ok":  true,
+                                                           "started_at":  "2026-12-11T14:18:40Z",
+                                                           "prompt_id":  "4ac50dfe-1430-441f-82b9-c8fbbc048a45",
+                                                           "sample":  "C:\\cgmd\\0fuye\\media\\krea2\\20261211-221823\\krea2_d28remake124_r2_seed77095003_832x1376_denoise0_28_steps10_res_multistep.png",
+                                                           "bytes":  1751689,
+                                                           "sha256":  "a29a8f4b6711213d3628d7db43de90d90747e9c5815e2c148b191db5ebec79b2",
+                                                           "seconds":  52.24
+                                                       }
+                                                   ],
+                                   "source":  "C:\\cgmd\\0fuye\\media\\refs\\yierbubu\\round13\\ref124.png",
+                                   "source_sha256":  "2c987e322538c826924aba2e03a6006b1006b3a49d9cb9e7dc249f76607dc2c7",
+                                   "prompt":  "Faithful redraw of this exact children\u0027s picture-book panel: keep everything identical to the source image - the same two cute bear characters (a white bear with tiny round black ears, a black neck scarf, black dot eyes and pink oval cheeks; a light-brown bear with round ears and yellow cheeks), the same poses, expressions and outfits, the same scene, background objects, composition and warm pastel palette; keep the white rounded speech bubbles with bold Chinese text unchanged; cleaner thick warm-brown outlines, smooth flat fills, crisp details, sharper, no blur, no noise, do not redesign, do not move anything, no watermark.",
+                                   "model":  "krea2_turbo_fp8_scaled.safetensors",
+                                   "text_encoder":  "qwen3vl_4b_fp8_scaled.safetensors",
+                                   "vae":  "qwen_image_vae.safetensors",
+                                   "loras":  [
+
+                                             ],
+                                   "summary":  "1/1 Krea2 experiments generated",
+                                   "seconds":  69.59
+                               },
+                   "exit_code":  0,
+                   "seconds":  69.8634477,
+                   "outdir":  "C:\\cgmd\\0fuye\\results\\cgmd\\krea2\\20261211-221823",
+                   "media_dir":  "C:\\cgmd\\0fuye\\media\\krea2\\20261211-221823"
+               },
+    "logs_tail":  [
+                      "CGMD_EXIT_CODE=0 "
+                  ],
+    "note":  "bubu r13 d28 REAL redo 124",
+    "requested_by":  "user",
+    "peer":  "hukeying85-ux/0fuye#arena/7ed6241a-0fuye",
+    "worker":  "DESKTOP-IEUDGS5",
+    "started_at":  "2026-12-11T22:18:23+08:00",
+    "finished_at":  "2026-12-11T22:19:33+08:00",
+    "seconds":  70.2
+}
