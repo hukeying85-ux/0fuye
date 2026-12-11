@@ -174,7 +174,8 @@
                      "20261208T064949-8a94":  1,
                      "20261208T065159-6297":  1,
                      "20261208T065348-9441":  1,
-                     "20261208T065542-765c":  1
+                     "20261208T065542-765c":  1,
+                     "selftest-20261210T132718":  1
                  },
     "log_tail":  [
                      ", SSL/TLS connection failed",
@@ -253,20 +254,6 @@
                    ],
     "peers":  [
                   {
-                      "peer":  "hukeying85-ux/JevHarness",
-                      "status":  "empty",
-                      "ran":  0,
-                      "note":  "6 branch(es) scanned",
-                      "refs":  [
-                                   "hub/mailbox",
-                                   "arena/03860148-jevharness",
-                                   "arena/80c9d20f-jevharness",
-                                   "arena/a68e89ca-jevharness",
-                                   "arena/dbb45ab5-jevharness",
-                                   "arena/f5038599-jevharness"
-                               ]
-                  },
-                  {
                       "peer":  "hukeying85-ux/0fuye#arena/7ed6241a-0fuye",
                       "status":  "ran",
                       "ran":  1,
@@ -286,16 +273,14 @@
                                    "arena/696fc06f-0fuye",
                                    "arena/696fc06f-0fuye-jobs",
                                    "arena/6d1134b9-0fuye",
-                                   "arena/71b0ac68-0fuye",
-                                   "arena/71b0ac68-0fuye-jobs",
                                    "arena/75ec1e4b-0fuye",
                                    "arena/7a7d9004-0fuye",
                                    "arena/7a7d9004-0fuye-jobs",
-                                   "arena/7de2a812-0fuye",
-                                   "arena/7de2a812-0fuye-jobs",
                                    "arena/88ba3795-0fuye",
                                    "arena/95a370ee-0fuye",
                                    "arena/95a370ee-0fuye-jobs",
+                                   "arena/9f31a401-0fuye",
+                                   "arena/9f31a401-0fuye-jobs",
                                    "arena/ddd00a95-0fuye",
                                    "arena/ddd00a95-0fuye-jobs",
                                    "arena/e0596827-0fuye",
@@ -303,6 +288,21 @@
                                    "arena/e4e7e264-0fuye",
                                    "arena/e4e7e264-0fuye-jobs",
                                    "arena/e82f33bb-0fuye"
+                               ]
+                  },
+                  {
+                      "peer":  "hukeying85-ux/JevHarness",
+                      "status":  "empty",
+                      "ran":  0,
+                      "cancelled":  0,
+                      "note":  "6 branch(es) scanned",
+                      "refs":  [
+                                   "hub/mailbox",
+                                   "arena/03860148-jevharness",
+                                   "arena/80c9d20f-jevharness",
+                                   "arena/a68e89ca-jevharness",
+                                   "arena/dbb45ab5-jevharness",
+                                   "arena/f5038599-jevharness"
                                ]
                   },
                   {
@@ -344,6 +344,7 @@
                       "peer":  "hukeying85-ux/EAgentX",
                       "status":  "waiting",
                       "ran":  0,
+                      "cancelled":  0,
                       "note":  "arena/7ed6241a-0fuye: branch not published yet",
                       "refs":  [
                                    "arena/7ed6241a-0fuye",
@@ -356,6 +357,7 @@
                       "peer":  "hukeying85-ux/FDE-the-Guidance-Book-of-Forward-Deployed-Engineer",
                       "status":  "waiting",
                       "ran":  0,
+                      "cancelled":  0,
                       "note":  "arena/7ed6241a-0fuye: branch not published yet",
                       "refs":  [
                                    "arena/7ed6241a-0fuye",
@@ -366,6 +368,7 @@
                       "peer":  "hukeying85-ux/skills",
                       "status":  "waiting",
                       "ran":  0,
+                      "cancelled":  0,
                       "note":  "arena/7ed6241a-0fuye: branch not published yet",
                       "refs":  [
                                    "arena/7ed6241a-0fuye",
@@ -377,6 +380,7 @@
                       "peer":  "hukeying85-ux/mu",
                       "status":  "waiting",
                       "ran":  0,
+                      "cancelled":  0,
                       "note":  "arena/7ed6241a-0fuye: branch not published yet",
                       "refs":  [
                                    "arena/7ed6241a-0fuye",
@@ -387,6 +391,7 @@
                       "peer":  "hukeying85-ux/AgentArena",
                       "status":  "waiting",
                       "ran":  0,
+                      "cancelled":  0,
                       "note":  "arena/7ed6241a-0fuye: branch not published yet",
                       "refs":  [
                                    "arena/7ed6241a-0fuye",
@@ -523,24 +528,17 @@
                        "kind":  "unknown",
                        "status":  "error",
                        "summary":  "peer request JSON could not be parsed",
-                       "finished_at":  "2026-12-09T17:31:41+08:00"
+                       "finished_at":  "2026-12-10T22:03:34+08:00"
                    },
                    {
-                       "id":  "20261209T092520-7832",
-                       "kind":  "krea2",
-                       "status":  "fail",
-                       "summary":  "krea2 experiments -\u003e fail: Krea2 experiment batch failed",
-                       "finished_at":  "2026-12-09T17:26:38+08:00"
-                   },
-                   {
-                       "id":  "20261209T092115-2887",
+                       "id":  "20261210T115623-260d",
                        "kind":  "unknown",
                        "status":  "error",
                        "summary":  "peer request JSON could not be parsed",
-                       "finished_at":  "2026-12-09T17:21:33+08:00"
+                       "finished_at":  "2026-12-10T21:59:55+08:00"
                    },
                    {
-                       "id":  "20261209T091724-d5dc",
+                       "id":  "20261210T115622-7b64",
                        "kind":  "unknown",
                        "status":  "error",
                        "summary":  "peer request JSON could not be parsed",

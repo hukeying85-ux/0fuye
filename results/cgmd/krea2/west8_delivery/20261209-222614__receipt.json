@@ -1,0 +1,36 @@
+{
+  "schema": "cgmd.krea2.experiments.v1",
+  "ok": true,
+  "experiments": [
+    {
+      "name": "west8_ref03",
+      "width": 1792,
+      "height": 1008,
+      "denoise": 0.45,
+      "seed": 77094284,
+      "steps": 10,
+      "cfg": 1.0,
+      "sampler": "res_multistep",
+      "scheduler": "simple",
+      "prompt": "masterpiece, best quality, very aesthetic, Highly detailed gothic anime portrait of an elegant young woman with long silver-white hair, white roses, black lace choker and dark elegant dress, ruby lips, pale skin, soft dark background, delicate flowers and jewelry, cinematic rim lighting, preserve the reference composition and facial structure, no text, no logo, no signature, no watermark.",
+      "loras": [],
+      "shift": 3.1,
+      "ok": true,
+      "started_at": "2026-12-09T14:26:36Z",
+      "prompt_id": "a07e2d04-cebf-4da4-a293-0c464288205f",
+      "sample": "C:\\cgmd\\0fuye\\media\\krea2\\20261209-222614\\krea2_west8_ref03_seed77094284_1792x1008_denoise0_45_steps10_res_multistep.png",
+      "bytes": 2317022,
+      "sha256": "fc63106fca4c002011a44b5e0693b65289846418bfddef09b36b6787fae0cede",
+      "seconds": 212.63
+    }
+  ],
+  "source": "C:\\cgmd\\0fuye\\media\\refs\\douyin\\20261209-103206\\原片_03_3840x2160.jpg",
+  "source_sha256": "6c79373fb52330961a298e56d0749205120ca52e3e6f960857d02e4c492c6faa",
+  "prompt": "masterpiece, best quality, very aesthetic, Highly detailed gothic anime portrait of an elegant young woman with long silver-white hair, white roses, black lace choker and dark elegant dress, ruby lips, pale skin, soft dark background, delicate flowers and jewelry, cinematic rim lighting, preserve the reference composition and facial structure, no text, no logo, no signature, no watermark.",
+  "model": "krea2_turbo_fp8_scaled.safetensors",
+  "text_encoder": "qwen3vl_4b_fp8_scaled.safetensors",
+  "vae": "qwen_image_vae.safetensors",
+  "loras": [],
+  "summary": "1/1 Krea2 experiments generated",
+  "seconds": 234.96
+}

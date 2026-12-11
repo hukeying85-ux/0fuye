@@ -1,0 +1,25 @@
+{
+  "source_dir": "C:/cgmd/0fuye/media/refs/yierbubu/round13_agent",
+  "source_index": 10,
+  "prompt": "Exact high-fidelity recreation of the attached reference image. Preserve the exact composition, both characters, faces, outfits, poses, props, background, colors, lighting, and vertical picture-book style. Keep both Chinese speech bubbles and their exact text: 晚安多少钱？ / 一个抱抱！. Only subtle cleanup and sharper detail; no redesign, no new elements, no extra characters, no logo, no watermark.",
+  "experiments": [
+    {
+      "name": "agent_ref130",
+      "width": 848,
+      "height": 1264,
+      "denoise": 0.15,
+      "seed": 77094414,
+      "steps": 10,
+      "cfg": 1.0,
+      "sampler": "res_multistep",
+      "scheduler": "simple",
+      "shift": 3.1,
+      "prompt": "Exact high-fidelity recreation of the attached reference image. Preserve the exact composition, both characters, faces, outfits, poses, props, background, colors, lighting, and vertical picture-book style. Keep both Chinese speech bubbles and their exact text: 晚安多少钱？ / 一个抱抱！. Only subtle cleanup and sharper detail; no redesign, no new elements, no extra characters, no logo, no watermark."
+    }
+  ],
+  "notes_zh": {
+    "source_number": 130,
+    "reference": "agent-generated clean recreation",
+    "dialogue": "晚安多少钱？ / 一个抱抱！"
+  }
+}

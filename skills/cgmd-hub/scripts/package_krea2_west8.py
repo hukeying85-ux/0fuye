@@ -61,7 +61,7 @@ def comparison_sheet(records: list[dict], target: Path, repo: Path) -> list[str]
     wanted = [
         ('west8_ref01', '1792x1008 native'),
         ('west8_ref01_4k_native', '3840x2160 native attempt'),
-        ('res10_d45_4k', '3840x2160 delivery upscale'),
+        ('west8_ref01_4k_delivery', '3840x2160 delivery upscale'),
     ]
     chosen = []
     for name, label in wanted:
@@ -102,7 +102,8 @@ def collect(repo: Path) -> dict:
         batch = receipt_path.parent.name
         for experiment in receipt.get('experiments', []):
             name = experiment.get('name', '')
-            if name not in FINAL_NAMES and name not in TUNE_NAMES and name != 'west8_ref01_4k_native':
+            if (name not in FINAL_NAMES and name not in TUNE_NAMES
+                    and name not in ('west8_ref01_4k_native', 'west8_ref01_4k_delivery')):
                 continue
             if not experiment.get('ok') or not experiment.get('sample'):
                 continue
@@ -123,7 +124,7 @@ def collect(repo: Path) -> dict:
             category = 'final'
             if name == 'west8_ref01_4k_native':
                 category = 'native_4k_attempt'
-            elif name == 'res10_d45_4k':
+            elif name in ('res10_d45_4k', 'west8_ref01_4k_delivery'):
                 category = 'delivery_4k_upscale'
             elif name in TUNE_NAMES:
                 category = 'tune'
@@ -172,7 +173,7 @@ def collect(repo: Path) -> dict:
         '## 验收状态', '',
         '- 八张最终图：%s' % ('齐全' if complete else '缺少 ' + '、'.join(missing)),
         '- 4K 原生测试：%s' % ('已执行' if any(r['name'] == 'west8_ref01_4k_native' for r in records) else '未执行或失败'),
-        '- 4K 交付放大：%s' % ('已执行' if any(r['name'] == 'res10_d45_4k' for r in records) else '未执行或失败'),
+        '- 4K 交付放大：%s' % ('已执行' if any(r['name'] in ('res10_d45_4k', 'west8_ref01_4k_delivery') for r in records) else '未执行或失败'),
         '- 原生 4K 与放大 4K 分开记录，不能把 1792×1008 放大到 3840×2160 称为原生 4K。', '',
         '## 逐图耗时', '',
         '| 图 | 原生尺寸 | 交付尺寸 | 秒 | 类型 |',

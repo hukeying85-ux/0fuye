@@ -1,0 +1,53 @@
+{
+  "source_dir": "C:/cgmd/0fuye/media/refs/yierbubu/round13",
+  "source_index": 1,
+  "prompt": "high quality, very aesthetic, cute children's picture-book illustration, single vertical comic panel, exactly two characters, no additional characters, the exact same two characters as the reference image: a small white panda-like bear with round black ears, a black neck scarf, tiny black eyes and pink cheeks, and a small light-brown bear with round ears and yellow cheeks; keep their faces, body proportions, colors and outfits identical to the reference; thick clean outlines, soft pastel colors, gentle shading, warm storybook lighting, charming miniature magical everyday scene; ",
+  "experiments": [
+    {
+      "name": "ref121_rainy_window",
+      "width": 768,
+      "height": 1376,
+      "denoise": 0.58,
+      "seed": 77094384,
+      "steps": 10,
+      "cfg": 1.0,
+      "sampler": "res_multistep",
+      "scheduler": "simple",
+      "shift": 3.1,
+      "prompt": "high quality, very aesthetic, cute children's picture-book illustration, single vertical comic panel, exactly two characters, no additional characters, the exact same two characters as the reference image: a small white panda-like bear with round black ears, a black neck scarf, tiny black eyes and pink cheeks, and a small light-brown bear with round ears and yellow cheeks; keep their faces, body proportions, colors and outfits identical to the reference; thick clean outlines, soft pastel colors, gentle shading, warm storybook lighting, charming miniature magical everyday scene; a cozy apartment hallway on a rainy day, the white bear holds a transparent umbrella over a tiny potted flower while the brown bear carries yellow rain boots, puddles reflect the window light; both main characters fully visible, balanced composition, clean background, wordless illustration, no logo, no watermark."
+    },
+    {
+      "name": "ref121_star_jar",
+      "width": 768,
+      "height": 1376,
+      "denoise": 0.58,
+      "seed": 77094385,
+      "steps": 10,
+      "cfg": 1.0,
+      "sampler": "res_multistep",
+      "scheduler": "simple",
+      "shift": 3.1,
+      "prompt": "high quality, very aesthetic, cute children's picture-book illustration, single vertical comic panel, exactly two characters, no additional characters, the exact same two characters as the reference image: a small white panda-like bear with round black ears, a black neck scarf, tiny black eyes and pink cheeks, and a small light-brown bear with round ears and yellow cheeks; keep their faces, body proportions, colors and outfits identical to the reference; thick clean outlines, soft pastel colors, gentle shading, warm storybook lighting, charming miniature magical everyday scene; a peaceful bedroom at night, the white bear places a dark worry cloud into a glowing star jar while the brown bear tucks in a soft blanket, moonlight and floating stars; both main characters fully visible, balanced composition, clean background, wordless illustration, no logo, no watermark."
+    }
+  ],
+  "notes_zh": {
+    "source_number": 121,
+    "variant_count": 2,
+    "variants": [
+      {
+        "slug": "rainy_window",
+        "scene_zh": "雨天门廊：白熊撑透明小伞护住盆栽，棕熊提着黄色雨靴"
+      },
+      {
+        "slug": "star_jar",
+        "scene_zh": "夜晚卧室：白熊把烦恼云装进星光罐，棕熊掖好毯子"
+      }
+    ]
+  },
+  "source_crop": [
+    80,
+    280,
+    608,
+    1088
+  ]
+}

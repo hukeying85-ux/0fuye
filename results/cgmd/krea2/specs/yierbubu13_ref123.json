@@ -1,0 +1,53 @@
+{
+  "source_dir": "C:/cgmd/0fuye/media/refs/yierbubu/round13",
+  "source_index": 3,
+  "prompt": "high quality, very aesthetic, cute children's picture-book illustration, single vertical comic panel, exactly two characters, no additional characters, the exact same two characters as the reference image: a small white panda-like bear with round black ears, a black neck scarf, tiny black eyes and pink cheeks, and a small light-brown bear with round ears and yellow cheeks; keep their faces, body proportions, colors and outfits identical to the reference; thick clean outlines, soft pastel colors, gentle shading, warm storybook lighting, charming miniature magical everyday scene; ",
+  "experiments": [
+    {
+      "name": "ref123_snow_sled",
+      "width": 848,
+      "height": 1264,
+      "denoise": 0.58,
+      "seed": 77094584,
+      "steps": 10,
+      "cfg": 1.0,
+      "sampler": "res_multistep",
+      "scheduler": "simple",
+      "shift": 3.1,
+      "prompt": "high quality, very aesthetic, cute children's picture-book illustration, single vertical comic panel, exactly two characters, no additional characters, the exact same two characters as the reference image: a small white panda-like bear with round black ears, a black neck scarf, tiny black eyes and pink cheeks, and a small light-brown bear with round ears and yellow cheeks; keep their faces, body proportions, colors and outfits identical to the reference; thick clean outlines, soft pastel colors, gentle shading, warm storybook lighting, charming miniature magical everyday scene; a snowy forest delivery route, the two bears push a tiny sled filled with wrapped gifts, snowflakes and pine trees, one bear points to a distant cabin; both main characters fully visible, balanced composition, clean background, wordless illustration, no logo, no watermark."
+    },
+    {
+      "name": "ref123_seed_garden",
+      "width": 848,
+      "height": 1264,
+      "denoise": 0.58,
+      "seed": 77094585,
+      "steps": 10,
+      "cfg": 1.0,
+      "sampler": "res_multistep",
+      "scheduler": "simple",
+      "shift": 3.1,
+      "prompt": "high quality, very aesthetic, cute children's picture-book illustration, single vertical comic panel, exactly two characters, no additional characters, the exact same two characters as the reference image: a small white panda-like bear with round black ears, a black neck scarf, tiny black eyes and pink cheeks, and a small light-brown bear with round ears and yellow cheeks; keep their faces, body proportions, colors and outfits identical to the reference; thick clean outlines, soft pastel colors, gentle shading, warm storybook lighting, charming miniature magical everyday scene; a sunny spring garden delivery, the two bears carry a wheelbarrow of flower seeds and watering cans, seedlings and butterflies, one bear waves to a ladybug; both main characters fully visible, balanced composition, clean background, wordless illustration, no logo, no watermark."
+    }
+  ],
+  "notes_zh": {
+    "source_number": 123,
+    "variant_count": 2,
+    "variants": [
+      {
+        "slug": "snow_sled",
+        "scene_zh": "雪林快递：两人拉着礼物雪橇，白熊指向远处木屋"
+      },
+      {
+        "slug": "seed_garden",
+        "scene_zh": "春日花园：两人推着花种小车，白熊向瓢虫挥手"
+      }
+    ]
+  },
+  "source_crop": [
+    88,
+    240,
+    672,
+    1008
+  ]
+}

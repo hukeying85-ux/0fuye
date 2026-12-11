@@ -1,0 +1,53 @@
+{
+  "source_dir": "C:/cgmd/0fuye/media/refs/yierbubu/round13",
+  "source_index": 5,
+  "prompt": "high quality, very aesthetic, cute children's picture-book illustration, single vertical comic panel, exactly two characters, no additional characters, the exact same two characters as the reference image: a small white panda-like bear with round black ears, a black neck scarf, tiny black eyes and pink cheeks, and a small light-brown bear with round ears and yellow cheeks; keep their faces, body proportions, colors and outfits identical to the reference; thick clean outlines, soft pastel colors, gentle shading, warm storybook lighting, charming miniature magical everyday scene; ",
+  "experiments": [
+    {
+      "name": "ref125_bubble_aquarium",
+      "width": 848,
+      "height": 1264,
+      "denoise": 0.58,
+      "seed": 77094784,
+      "steps": 10,
+      "cfg": 1.0,
+      "sampler": "res_multistep",
+      "scheduler": "simple",
+      "shift": 3.1,
+      "prompt": "high quality, very aesthetic, cute children's picture-book illustration, single vertical comic panel, exactly two characters, no additional characters, the exact same two characters as the reference image: a small white panda-like bear with round black ears, a black neck scarf, tiny black eyes and pink cheeks, and a small light-brown bear with round ears and yellow cheeks; keep their faces, body proportions, colors and outfits identical to the reference; thick clean outlines, soft pastel colors, gentle shading, warm storybook lighting, charming miniature magical everyday scene; a pastel underwater aquarium gacha shop, the brown bear turns the machine crank while the white bear holds a glowing bubble capsule containing a tiny heart, fish and bubbles; both main characters fully visible, balanced composition, clean background, wordless illustration, no logo, no watermark."
+    },
+    {
+      "name": "ref125_snow_lantern",
+      "width": 848,
+      "height": 1264,
+      "denoise": 0.58,
+      "seed": 77094785,
+      "steps": 10,
+      "cfg": 1.0,
+      "sampler": "res_multistep",
+      "scheduler": "simple",
+      "shift": 3.1,
+      "prompt": "high quality, very aesthetic, cute children's picture-book illustration, single vertical comic panel, exactly two characters, no additional characters, the exact same two characters as the reference image: a small white panda-like bear with round black ears, a black neck scarf, tiny black eyes and pink cheeks, and a small light-brown bear with round ears and yellow cheeks; keep their faces, body proportions, colors and outfits identical to the reference; thick clean outlines, soft pastel colors, gentle shading, warm storybook lighting, charming miniature magical everyday scene; a snowy night gacha shop, the two bears in matching scarves receive a tiny glowing lantern capsule from the machine, warm windows and falling snow; both main characters fully visible, balanced composition, clean background, wordless illustration, no logo, no watermark."
+    }
+  ],
+  "notes_zh": {
+    "source_number": 125,
+    "variant_count": 2,
+    "variants": [
+      {
+        "slug": "bubble_aquarium",
+        "scene_zh": "水下扭蛋店：棕熊转动机器，白熊接到装着爱心的泡泡胶囊"
+      },
+      {
+        "slug": "snow_lantern",
+        "scene_zh": "雪夜扭蛋店：两人戴着围巾，接到一盏小灯笼胶囊"
+      }
+    ]
+  },
+  "source_crop": [
+    88,
+    240,
+    672,
+    1008
+  ]
+}

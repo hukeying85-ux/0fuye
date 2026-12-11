@@ -1,0 +1,53 @@
+{
+  "source_dir": "C:/cgmd/0fuye/media/refs/yierbubu/round13",
+  "source_index": 10,
+  "prompt": "high quality, very aesthetic, cute children's picture-book illustration, single vertical comic panel, exactly two characters, no additional characters, the exact same two characters as the reference image: a small white panda-like bear with round black ears, a black neck scarf, tiny black eyes and pink cheeks, and a small light-brown bear with round ears and yellow cheeks; keep their faces, body proportions, colors and outfits identical to the reference; thick clean outlines, soft pastel colors, gentle shading, warm storybook lighting, charming miniature magical everyday scene; ",
+  "experiments": [
+    {
+      "name": "ref130_winter_cocoa",
+      "width": 848,
+      "height": 1264,
+      "denoise": 0.58,
+      "seed": 77095284,
+      "steps": 10,
+      "cfg": 1.0,
+      "sampler": "res_multistep",
+      "scheduler": "simple",
+      "shift": 3.1,
+      "prompt": "high quality, very aesthetic, cute children's picture-book illustration, single vertical comic panel, exactly two characters, no additional characters, the exact same two characters as the reference image: a small white panda-like bear with round black ears, a black neck scarf, tiny black eyes and pink cheeks, and a small light-brown bear with round ears and yellow cheeks; keep their faces, body proportions, colors and outfits identical to the reference; thick clean outlines, soft pastel colors, gentle shading, warm storybook lighting, charming miniature magical everyday scene; a winter night good-night vending machine, the white bear receives a warm scarf while the brown bear holds a cup of cocoa, snow and glowing hearts; both main characters fully visible, balanced composition, clean background, wordless illustration, no logo, no watermark."
+    },
+    {
+      "name": "ref130_space_dreams",
+      "width": 848,
+      "height": 1264,
+      "denoise": 0.58,
+      "seed": 77095285,
+      "steps": 10,
+      "cfg": 1.0,
+      "sampler": "res_multistep",
+      "scheduler": "simple",
+      "shift": 3.1,
+      "prompt": "high quality, very aesthetic, cute children's picture-book illustration, single vertical comic panel, exactly two characters, no additional characters, the exact same two characters as the reference image: a small white panda-like bear with round black ears, a black neck scarf, tiny black eyes and pink cheeks, and a small light-brown bear with round ears and yellow cheeks; keep their faces, body proportions, colors and outfits identical to the reference; thick clean outlines, soft pastel colors, gentle shading, warm storybook lighting, charming miniature magical everyday scene; a space station good-night vending machine, the two bears in soft pajamas catch a falling dream star, planets and zero-gravity sparkles; both main characters fully visible, balanced composition, clean background, wordless illustration, no logo, no watermark."
+    }
+  ],
+  "notes_zh": {
+    "source_number": 130,
+    "variant_count": 2,
+    "variants": [
+      {
+        "slug": "winter_cocoa",
+        "scene_zh": "冬夜贩卖机：白熊接到暖围巾，棕熊拿着热可可"
+      },
+      {
+        "slug": "space_dreams",
+        "scene_zh": "空间站贩卖机：两人穿着睡衣接住一颗梦境星星"
+      }
+    ]
+  },
+  "source_crop": [
+    88,
+    240,
+    672,
+    1008
+  ]
+}

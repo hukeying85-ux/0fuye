@@ -1,0 +1,53 @@
+{
+  "source_dir": "C:/cgmd/0fuye/media/refs/yierbubu/round13",
+  "source_index": 4,
+  "prompt": "high quality, very aesthetic, cute children's picture-book illustration, single vertical comic panel, exactly two characters, no additional characters, the exact same two characters as the reference image: a small white panda-like bear with round black ears, a black neck scarf, tiny black eyes and pink cheeks, and a small light-brown bear with round ears and yellow cheeks; keep their faces, body proportions, colors and outfits identical to the reference; thick clean outlines, soft pastel colors, gentle shading, warm storybook lighting, charming miniature magical everyday scene; ",
+  "experiments": [
+    {
+      "name": "ref124_cloud_bakery",
+      "width": 848,
+      "height": 1264,
+      "denoise": 0.58,
+      "seed": 77094684,
+      "steps": 10,
+      "cfg": 1.0,
+      "sampler": "res_multistep",
+      "scheduler": "simple",
+      "shift": 3.1,
+      "prompt": "high quality, very aesthetic, cute children's picture-book illustration, single vertical comic panel, exactly two characters, no additional characters, the exact same two characters as the reference image: a small white panda-like bear with round black ears, a black neck scarf, tiny black eyes and pink cheeks, and a small light-brown bear with round ears and yellow cheeks; keep their faces, body proportions, colors and outfits identical to the reference; thick clean outlines, soft pastel colors, gentle shading, warm storybook lighting, charming miniature magical everyday scene; a midnight cloud bakery, the white bear hugs a warm bread pillow while the brown bear arranges soft pillows on a cloud bed, shelves of bread and golden lights; both main characters fully visible, balanced composition, clean background, wordless illustration, no logo, no watermark."
+    },
+    {
+      "name": "ref124_rooftop_breakfast",
+      "width": 848,
+      "height": 1264,
+      "denoise": 0.58,
+      "seed": 77094685,
+      "steps": 10,
+      "cfg": 1.0,
+      "sampler": "res_multistep",
+      "scheduler": "simple",
+      "shift": 3.1,
+      "prompt": "high quality, very aesthetic, cute children's picture-book illustration, single vertical comic panel, exactly two characters, no additional characters, the exact same two characters as the reference image: a small white panda-like bear with round black ears, a black neck scarf, tiny black eyes and pink cheeks, and a small light-brown bear with round ears and yellow cheeks; keep their faces, body proportions, colors and outfits identical to the reference; thick clean outlines, soft pastel colors, gentle shading, warm storybook lighting, charming miniature magical everyday scene; a sunrise rooftop breakfast, the two bears carry a basket of bread pillows and jam, a small table with cups, birds and morning clouds; both main characters fully visible, balanced composition, clean background, wordless illustration, no logo, no watermark."
+    }
+  ],
+  "notes_zh": {
+    "source_number": 124,
+    "variant_count": 2,
+    "variants": [
+      {
+        "slug": "cloud_bakery",
+        "scene_zh": "午夜云朵面包店：白熊抱着面包枕头，棕熊整理云朵床铺"
+      },
+      {
+        "slug": "rooftop_breakfast",
+        "scene_zh": "日出屋顶早餐：两人提着面包枕头和果酱篮"
+      }
+    ]
+  },
+  "source_crop": [
+    88,
+    240,
+    672,
+    1008
+  ]
+}

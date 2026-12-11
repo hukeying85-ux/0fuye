@@ -1,0 +1,39 @@
+{
+  "schema": "cgmd.krea2.experiments.v1",
+  "ok": true,
+  "experiments": [
+    {
+      "name": "west8_ref01_4k_delivery",
+      "width": 1792,
+      "height": 1008,
+      "denoise": 0.45,
+      "seed": 77094284,
+      "steps": 10,
+      "cfg": 1.0,
+      "sampler": "res_multistep",
+      "scheduler": "simple",
+      "prompt": "masterpiece, best quality, very aesthetic, Highly detailed gothic anime portrait of an elegant young woman with long black hair, red roses and white lilies, iridescent butterfly wings, teal and blue jewels, black lace and ornate ribbons, deep dark background, intricate petals, crisp eyes, luminous skin, cinematic rim lighting, preserve the reference composition and facial structure, no text, no logo, no signature, no watermark.",
+      "loras": [],
+      "shift": 3.1,
+      "delivery_width": 3840,
+      "delivery_height": 2160,
+      "delivery_method": "lanczos",
+      "ok": true,
+      "started_at": "2026-12-09T16:34:26Z",
+      "prompt_id": "14e38cf8-0c64-4918-baed-b8bc0c01e5c4",
+      "sample": "C:\\cgmd\\0fuye\\media\\krea2\\20261210-003403\\krea2_west8_ref01_4k_delivery_seed77094284_1792x1008_denoise0_45_steps10_res_multistep_delivery3840x2160.png",
+      "bytes": 6028288,
+      "sha256": "3c9b80eee253d37ed3f1755cd31157549861e054ae28186e7b37f8748c9bc4ec",
+      "seconds": 216.26
+    }
+  ],
+  "source": "C:\\cgmd\\0fuye\\media\\refs\\douyin\\20261209-103206\\原片_01_3840x2160.jpg",
+  "source_sha256": "3ab73157f18dbbeb45664e7b4feedc025bc9c14dd2ecf7be0e7d3693a10f2e80",
+  "prompt": "masterpiece, best quality, very aesthetic, Highly detailed gothic anime portrait of an elegant young woman with long black hair, red roses and white lilies, iridescent butterfly wings, teal and blue jewels, black lace and ornate ribbons, deep dark background, intricate petals, crisp eyes, luminous skin, cinematic rim lighting, preserve the reference composition and facial structure, no text, no logo, no signature, no watermark.",
+  "model": "krea2_turbo_fp8_scaled.safetensors",
+  "text_encoder": "qwen3vl_4b_fp8_scaled.safetensors",
+  "vae": "qwen_image_vae.safetensors",
+  "loras": [],
+  "summary": "1/1 Krea2 experiments generated",
+  "seconds": 238.58
+}

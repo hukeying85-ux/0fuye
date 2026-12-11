@@ -1,0 +1,8 @@
+{
+  "schema": "cgmd.krea2.experiments.v1",
+  "ok": false,
+  "experiments": [],
+  "error": "ValueError: spec.experiments must contain 1..6 entries",
+  "summary": "Krea2 experiment batch failed",
+  "seconds": 0.0
+}

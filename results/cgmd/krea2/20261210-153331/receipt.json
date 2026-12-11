@@ -1,0 +1,39 @@
+{
+  "schema": "cgmd.krea2.experiments.v1",
+  "ok": true,
+  "experiments": [
+    {
+      "name": "remake127",
+      "width": 832,
+      "height": 1376,
+      "denoise": 0.42,
+      "seed": 77095006,
+      "steps": 10,
+      "cfg": 1.0,
+      "sampler": "res_multistep",
+      "scheduler": "simple",
+      "prompt": "Faithful redraw of this exact children's picture-book panel: keep everything identical to the source image - the same two cute bear characters (a white bear with tiny round black ears, a black neck scarf, black dot eyes and pink oval cheeks; a light-brown bear with round ears and yellow cheeks), the same poses, expressions and outfits, the same scene, background objects, composition and warm pastel palette; keep the white rounded speech bubbles with bold Chinese text unchanged; cleaner thick warm-brown outlines, smooth flat fills, crisp details, sharper, no blur, no noise, do not redesign, do not move anything, no watermark. Scene: night balcony, glowing crescent moon lamp, pink heart-shaped charger, potted flowers, starry deep-blue sky.",
+      "loras": [],
+      "shift": 3.1,
+      "delivery_width": 1248,
+      "delivery_height": 2064,
+      "delivery_method": "lanczos",
+      "ok": true,
+      "started_at": "2026-12-10T07:33:54Z",
+      "prompt_id": "842c3f17-eb0b-4362-9d9b-489069b68130",
+      "sample": "C:\\cgmd\\0fuye\\media\\krea2\\20261210-153331\\krea2_remake127_seed77095006_832x1376_denoise0_42_steps10_res_multistep_delivery1248x2064.png",
+      "bytes": 2398517,
+      "sha256": "b477af4b74dcf2963e754ca4040a50fb3fa6f7d5325cbab2b642c7251c12a5d2",
+      "seconds": 196.72
+    }
+  ],
+  "source": "C:\\cgmd\\0fuye\\media\\refs\\yierbubu\\round13\\ref127.png",
+  "source_sha256": "4e0a8264f771e8ee4c81f36ae271e1d923e9f1a74b492fb4dc1e91c7ac02ef69",
+  "prompt": "Faithful redraw of this exact children's picture-book panel: keep everything identical to the source image - the same two cute bear characters (a white bear with tiny round black ears, a black neck scarf, black dot eyes and pink oval cheeks; a light-brown bear with round ears and yellow cheeks), the same poses, expressions and outfits, the same scene, background objects, composition and warm pastel palette; keep the white rounded speech bubbles with bold Chinese text unchanged; cleaner thick warm-brown outlines, smooth flat fills, crisp details, sharper, no blur, no noise, do not redesign, do not move anything, no watermark.",
+  "model": "krea2_turbo_fp8_scaled.safetensors",
+  "text_encoder": "qwen3vl_4b_fp8_scaled.safetensors",
+  "vae": "qwen_image_vae.safetensors",
+  "loras": [],
+  "summary": "1/1 Krea2 experiments generated",
+  "seconds": 219.04
+}

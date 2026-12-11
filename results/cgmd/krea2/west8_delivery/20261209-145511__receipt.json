@@ -1,0 +1,15 @@
+{
+  "schema": "cgmd.krea2.sample.v1",
+  "ok": false,
+  "steps": 8,
+  "cfg": 1.0,
+  "denoise": 0.2,
+  "seed": 77094284,
+  "native_size": [
+    1280,
+    1456
+  ],
+  "prompt": "Anime illustration of Hu Tao in a snowy street at night, holding a warm drink beside a lit vending machine. Preserve the original character, face, hat, coat, pose, composition, lighting and colors.",
+  "error": "RuntimeError: non-watermarked JPEG source candidate not found",
+  "summary": "Krea2 sample failed"
+}

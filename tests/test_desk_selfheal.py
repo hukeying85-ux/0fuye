@@ -119,7 +119,36 @@ def test_a_stale_lock_held_by_a_wedged_poll_is_force_released(watchdog_source):
     assert "CgmdPoll\\.vbs" in watchdog_source
     assert "Stop-Process -Id $proc.ProcessId -Force" in watchdog_source
     assert "if (Test-Path -LiteralPath $lock)" in watchdog_source
+    assert "[int]$OrphanMinutes = 2" in watchdog_source
+    assert "((-not $alive) -and $age -ge $OrphanMinutes)" in watchdog_source
     assert "still held after process cleanup" in watchdog_source
+
+
+def test_an_overlapping_poll_cannot_clear_the_lock_owners_pid(poll_source):
+    """A scheduled loser reaches finally too; only the lock owner cleans up."""
+    clear_body = re.search(
+        r"function Clear-PollPid\s*\{(.*?)\n\}", poll_source, re.S
+    ).group(1)
+    assert "if ($null -eq $script:Lock) { return }" in clear_body
+    assert "$ownerPid -ne $PID" in clear_body
+
+    finally_body = poll_source.rsplit("\nfinally {", 1)[1]
+    assert re.search(
+        r"if \(\$null -ne \$script:Lock\)\s*\{\s*Clear-PollPid",
+        finally_body,
+    )
+
+
+def test_operator_excluded_peer_branches_are_cancelled_not_run():
+    source = _read(MAILBOX)
+    for branch in ("arena/71b0ac68-0fuye", "arena/7de2a812-0fuye"):
+        assert "'" + branch + "'" in source
+        assert "'" + branch + "-jobs'" in source
+    assert "function Cancel-PeerRefJobs" in source
+    assert "cancelled per operator request; branch removed from the queue" in source
+    assert "$script:SkippedPeerRefs -notcontains" in source
+    assert "$activeJobRef = $activeBranch + '-jobs'" in source
+    assert "-PeerRef $cancelRef" in source
 
 
 # ---------------------------------------------------------------------------

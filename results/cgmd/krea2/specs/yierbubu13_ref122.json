@@ -1,0 +1,53 @@
+{
+  "source_dir": "C:/cgmd/0fuye/media/refs/yierbubu/round13",
+  "source_index": 2,
+  "prompt": "high quality, very aesthetic, cute children's picture-book illustration, single vertical comic panel, exactly two characters, no additional characters, the exact same two characters as the reference image: a small white panda-like bear with round black ears, a black neck scarf, tiny black eyes and pink cheeks, and a small light-brown bear with round ears and yellow cheeks; keep their faces, body proportions, colors and outfits identical to the reference; thick clean outlines, soft pastel colors, gentle shading, warm storybook lighting, charming miniature magical everyday scene; ",
+  "experiments": [
+    {
+      "name": "ref122_cloud_cafe",
+      "width": 768,
+      "height": 1376,
+      "denoise": 0.58,
+      "seed": 77094484,
+      "steps": 10,
+      "cfg": 1.0,
+      "sampler": "res_multistep",
+      "scheduler": "simple",
+      "shift": 3.1,
+      "prompt": "high quality, very aesthetic, cute children's picture-book illustration, single vertical comic panel, exactly two characters, no additional characters, the exact same two characters as the reference image: a small white panda-like bear with round black ears, a black neck scarf, tiny black eyes and pink cheeks, and a small light-brown bear with round ears and yellow cheeks; keep their faces, body proportions, colors and outfits identical to the reference; thick clean outlines, soft pastel colors, gentle shading, warm storybook lighting, charming miniature magical everyday scene; a rooftop cloud cafe, the white bear catches a fluffy cloud cotton candy in a paper cup while the brown bear steadies a tiny ladder, pastel sky and birds; both main characters fully visible, balanced composition, clean background, wordless illustration, no logo, no watermark."
+    },
+    {
+      "name": "ref122_moon_picnic",
+      "width": 768,
+      "height": 1376,
+      "denoise": 0.58,
+      "seed": 77094485,
+      "steps": 10,
+      "cfg": 1.0,
+      "sampler": "res_multistep",
+      "scheduler": "simple",
+      "shift": 3.1,
+      "prompt": "high quality, very aesthetic, cute children's picture-book illustration, single vertical comic panel, exactly two characters, no additional characters, the exact same two characters as the reference image: a small white panda-like bear with round black ears, a black neck scarf, tiny black eyes and pink cheeks, and a small light-brown bear with round ears and yellow cheeks; keep their faces, body proportions, colors and outfits identical to the reference; thick clean outlines, soft pastel colors, gentle shading, warm storybook lighting, charming miniature magical everyday scene; a moonlit picnic on a hill, the two bears share cloud cotton candy that turns into tiny glowing stars, a checked blanket and warm lantern; both main characters fully visible, balanced composition, clean background, wordless illustration, no logo, no watermark."
+    }
+  ],
+  "notes_zh": {
+    "source_number": 122,
+    "variant_count": 2,
+    "variants": [
+      {
+        "slug": "cloud_cafe",
+        "scene_zh": "云端咖啡店：白熊接住云朵棉花糖，棕熊扶住小梯子"
+      },
+      {
+        "slug": "moon_picnic",
+        "scene_zh": "月光野餐：两人分享会变成星星的云朵棉花糖"
+      }
+    ]
+  },
+  "source_crop": [
+    80,
+    280,
+    608,
+    1088
+  ]
+}

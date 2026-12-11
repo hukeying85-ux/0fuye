@@ -968,6 +968,7 @@ finally {
     if ($null -ne $script:Lock) {
         Clear-PollPid
         try { $script:Lock.Dispose() } catch { }
+        $script:Lock = $null
         try {
             if (Test-Path -LiteralPath $script:LockPath) { Remove-Item -LiteralPath $script:LockPath -Force }
         } catch { }
