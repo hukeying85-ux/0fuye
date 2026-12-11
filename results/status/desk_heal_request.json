@@ -1,0 +1,21 @@
+{
+  "schema": "cgmd.desk.heal.v1",
+  "id": "heal-20261211T011131",
+  "requested_at": "2026-12-11T09:11:31+08:00",
+  "requested_by": "desk-watchdog",
+  "reason": "verdict=alive, silent 0.4 min, 11 unanswered job(s)",
+  "actions": [
+    "poll-task",
+    "watchdog-task",
+    "power-plan",
+    "panel",
+    "mailbox"
+  ],
+  "evidence": {
+    "heartbeat_at": "2026-12-11T02:44:46+08:00",
+    "report_age_minutes": 665.3,
+    "desk_tip_age_minutes": 0.4,
+    "desk_head": "f57461b"
+  },
+  "expires_minutes": 1440
+}
