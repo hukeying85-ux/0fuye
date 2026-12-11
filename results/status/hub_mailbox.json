@@ -1,6 +1,6 @@
 {
     "schema":  "cgmd.mailbox.worker.v1",
-    "generated_at":  "2026-12-11T18:07:02+08:00",
+    "generated_at":  "2026-12-11T18:18:10+08:00",
     "host":  "DESKTOP-IEUDGS5",
     "ref":  "hub/mailbox",
     "state":  "ran",
@@ -178,8 +178,6 @@
                      "selftest-20261210T132718":  1
                  },
     "log_tail":  [
-                     "2026-12-11 15:29:57 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7de2a812-0fuye-jobs] job 20261211T011129-86e3 (deskfix) -\u003e ok: panel up | boot task trigger 1 | launched True | self-heal warn | branch arena/7de2a812-0fuye",
-                     "2026-12-11 15:30:33 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-11 15:31:17 [INFO] job kind=deskfix",
                      "2026-12-11 15:31:41 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7de2a812-0fuye-jobs] job 20261211T020134-6433 (deskfix) -\u003e ok: panel up | boot task trigger 1 | launched True | self-heal repaired | branch arena/7de2a812-0fuye",
                      "2026-12-11 15:33:16 [WARN] peer hukeying85-ux/leanrea unreachable: arena/241ceae6-leanrea: git.exe : fatal: unable to access \u0027https://github.com/hukeying85-ux/leanrea.git/\u0027: schannel: failed to receive handshak",
@@ -237,7 +235,9 @@
                      "2026-12-11 17:51:09 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/000-krea2-tuning-jobs] job 20261211T080128-7c8f (krea2) -\u003e ok: krea2 survey -\u003e ok: Krea 2 survey: ok",
                      "2026-12-11 17:56:51 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-11 18:01:45 [INFO] job kind=krea2",
-                     "2026-12-11 18:02:01 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/000-krea2-tuning-jobs] job 20261211T080130-c0ea (krea2) -\u003e ok: krea2 survey -\u003e ok: Krea 2 survey: ok"
+                     "2026-12-11 18:02:01 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/000-krea2-tuning-jobs] job 20261211T080130-c0ea (krea2) -\u003e ok: krea2 survey -\u003e ok: Krea 2 survey: ok",
+                     "2026-12-11 18:07:46 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-11 18:12:54 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/000-krea2-tuning-jobs] job 20261211T093449-a6e4 (unknown) -\u003e error: peer request JSON could not be parsed"
                  ],
     "call_tail":  [
 
@@ -405,13 +405,20 @@
               ],
     "processed":  [
                       {
-                          "id":  "20261211T080130-c0ea",
-                          "kind":  "krea2",
-                          "status":  "ok",
-                          "summary":  "krea2 survey -\u003e ok: Krea 2 survey: ok"
+                          "id":  "20261211T093449-a6e4",
+                          "kind":  "unknown",
+                          "status":  "error",
+                          "summary":  "peer request JSON could not be parsed"
                       }
                   ],
     "recent":  [
+                   {
+                       "id":  "20261211T093449-a6e4",
+                       "kind":  "unknown",
+                       "status":  "error",
+                       "summary":  "peer request JSON could not be parsed",
+                       "finished_at":  "2026-12-11T18:12:54+08:00"
+                   },
                    {
                        "id":  "20261211T080130-c0ea",
                        "kind":  "krea2",
@@ -544,13 +551,6 @@
                        "status":  "ok",
                        "summary":  "panel up | boot task trigger 1 | launched True | self-heal warn | branch arena/7de2a812-0fuye",
                        "finished_at":  "2026-12-11T15:29:57+08:00"
-                   },
-                   {
-                       "id":  "20261211T042854-a4f1",
-                       "kind":  "deskfix",
-                       "status":  "ok",
-                       "summary":  "panel up | boot task trigger 1 | launched True | self-heal healthy | branch arena/9f31a401-0fuye",
-                       "finished_at":  "2026-12-11T15:27:07+08:00"
                    }
                ]
 }
