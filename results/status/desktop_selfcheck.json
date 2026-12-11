@@ -1,6 +1,6 @@
 {
     "schema":  "cgmd.selfcheck.v1",
-    "checked_at":  "2026-12-09T16:00:10+08:00",
+    "checked_at":  "2026-12-11T17:16:37+08:00",
     "overall":  "fail",
     "exit_code":  7,
     "config":  "C:\\cgmd\\0fuye\\skills\\cgmd-hub\\config\\cgmd_hub.local.json",
@@ -10,7 +10,7 @@
                  "powershell":  "5.1.19041.6456",
                  "os":  "Microsoft Windows 10 专业版",
                  "repo":  "C:\\cgmd\\0fuye",
-                 "branch":  "arena/71b0ac68-0fuye",
+                 "branch":  "arena/7de2a812-0fuye",
                  "wsl_distro":  "Ubuntu-18.04",
                  "gpu_id":  0
              },
@@ -30,14 +30,14 @@
                  "panel_dir":  "C:\\cgmd\\0fuye\\code\\panel",
                  "root":  "C:\\0apps\\ArenaDesk",
                  "version":  "2.8.0",
-                 "http":  "down"
+                 "http":  "up"
              },
     "summary":  {
                     "checks":  18,
-                    "passed":  13,
-                    "warnings":  4,
+                    "passed":  14,
+                    "warnings":  3,
                     "failed":  1,
-                    "seconds":  31.9
+                    "seconds":  127.8
                 },
     "checks":  [
                    {
@@ -45,35 +45,35 @@
                        "title":  "repository clone",
                        "status":  "pass",
                        "detail":  "C:\\cgmd\\0fuye",
-                       "seconds":  0.05
+                       "seconds":  0.04
                    },
                    {
                        "id":  "origin",
                        "title":  "origin lock",
                        "status":  "pass",
                        "detail":  "https://github.com/hukeying85-ux/0fuye.git",
-                       "seconds":  0.11
+                       "seconds":  0.05
                    },
                    {
                        "id":  "branch",
                        "title":  "branch synchronisation",
                        "status":  "pass",
-                       "detail":  "arena/71b0ac68-0fuye @ 9bffcf387 (ahead 0, behind 0)",
-                       "seconds":  1.63
+                       "detail":  "arena/7de2a812-0fuye @ 5c0c6e0e0 (ahead 0, behind 0)",
+                       "seconds":  3.14
                    },
                    {
                        "id":  "creds",
                        "title":  "git credentials",
                        "status":  "pass",
                        "detail":  "hukeying85-ux / store --file=C:/cgmd/0fuye/skills/cgmd-hub/state/git-credentials",
-                       "seconds":  0.09
+                       "seconds":  0.08
                    },
                    {
                        "id":  "wsl",
                        "title":  "WSL2 distro",
                        "status":  "pass",
                        "detail":  "Ubuntu-18.04 | Ubuntu 18.04.6 LTS | 48 cores | 31.2 GB RAM",
-                       "seconds":  22.43
+                       "seconds":  115.34
                    },
                    {
                        "id":  "gpu",
@@ -114,7 +114,7 @@
                        "id":  "disk",
                        "title":  "free space",
                        "status":  "pass",
-                       "detail":  "855.5 GB free in WSL home (workdir ~/cgmd-runs)",
+                       "detail":  "855.6 GB free in WSL home (workdir ~/cgmd-runs)",
                        "seconds":  0
                    },
                    {
@@ -141,8 +141,8 @@
                    {
                        "id":  "desk-http",
                        "title":  "Arena Desk panel",
-                       "status":  "warn",
-                       "detail":  "no answer on 127.0.0.1:18765 | start it with code/panel/launch_panel.ps1",
+                       "status":  "pass",
+                       "detail":  "127.0.0.1:18765 | version 2.8.0 | 8 tasks | /mobile 200 | /assets/boot-mascot.jpg 200 | /style.css 200",
                        "seconds":  0
                    },
                    {
@@ -156,7 +156,7 @@
                        "id":  "task",
                        "title":  "poll task",
                        "status":  "pass",
-                       "detail":  "CGMD-Hub-Poll | state Ready | last run 12/09/2026 16:00:00 | result 0",
+                       "detail":  "CGMD-Hub-Poll | state Ready | last run 12/11/2026 17:16:16 | result 0",
                        "seconds":  0
                    },
                    {
