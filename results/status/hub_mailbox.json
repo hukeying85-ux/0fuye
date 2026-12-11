@@ -6,12 +6,13 @@
     "state":  "ran",
     "branch_created":  false,
     "init_note":  "",
-    "worktree":  "C:\\cgmd\\0fuye\\skills\\cgmd-hub\\state\\mailbox",
-    "queued":  0,
+    "worktree":  "F:\\cgmd\\0fuye\\skills\\cgmd-hub\\state\\mailbox",
+    "queued":  2,
     "max_jobs":  1,
     "allow_shell":  false,
     "inbox":  [
-
+                  "20261208T065159-6297.json",
+                  "selftest-20261208T145246.json"
               ],
     "attempts":  {
                      "20261029T063704-9a27":  1,

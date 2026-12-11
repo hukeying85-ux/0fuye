@@ -196,7 +196,7 @@
                        "stderr_tail":  [
                                            "Writing final coordinates.",
                                            "               Core t (s)   Wall t (s)        (%)",
-                                           "       Time:      360.000       15.000     2400.0",
+                                           "       Time:      456.000       19.000     2400.0",
                                            "                 (ns/day)    (hour/ns)",
                                            "Performance:      576.012        0.042",
                                            "GROMACS reminds you: \"The Path Of the Righteous Man is Beset On All Sides With the Iniquities Of the Selfish and the Tyranny Of Evil Men.\" (Pulp Fiction)"
@@ -224,7 +224,7 @@
                                            "Step 0  Warning: pressure scaling more than 1%, mu: 0.989242 0.989242 0.989242",
                                            "Writing final coordinates.",
                                            "               Core t (s)   Wall t (s)        (%)",
-                                           "       Time:      360.000       15.000     2400.0",
+                                           "       Time:      456.000       19.000     2400.0",
                                            "                 (ns/day)    (hour/ns)",
                                            "Performance:      576.012        0.042",
                                            "GROMACS reminds you: \"The Path Of the Righteous Man is Beset On All Sides With the Iniquities Of the Selfish and the Tyranny Of Evil Men.\" (Pulp Fiction)"
@@ -332,7 +332,7 @@
                                 }
                },
     "mdrun":  {
-                  "performance_ns_per_day":  576.012,
+                  "performance_ns_per_day":  454.746,
                   "steps_requested":  50000,
                   "dt_ps":  0.002,
                   "simulated_ps":  100,
@@ -388,7 +388,7 @@
                      "--------------------------------------------------------------------------------",
                      "",
                      "               Core t (s)   Wall t (s)        (%)",
-                     "       Time:      360.000       15.000     2400.0",
+                     "       Time:      456.000       19.000     2400.0",
                      "                 (ns/day)    (hour/ns)",
                      "Performance:      576.012        0.042",
                      "Finished mdrun on rank 0 Thu Dec 10 15:06:52 2026",

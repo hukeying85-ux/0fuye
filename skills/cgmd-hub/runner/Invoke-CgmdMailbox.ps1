@@ -362,6 +362,9 @@ function Get-PeerRefs {
     # desk also scans every arena/* branch of that repository: an Arena session
     # can only push to the branch its own session owns, so a session that cannot
     # use hub/mailbox still gets served by queueing on its arena/<id> branch.
+    # The branch *list* is cached for peer_refresh_minutes: one ls-remote per
+    # peer per minute times eight peers ate most of the 60 s poll interval, and
+    # a brand new arena branch is worth discovering a few minutes late.
     param($Peer)
     $configured = [string]$Peer.Ref
     $refs = @()
@@ -672,8 +675,30 @@ function Invoke-PeerCycle {
             $script:PeerInfo += $entry
             continue
         }
+        if ($budgetSeconds -gt 0 -and $clock.Elapsed.TotalSeconds -ge $budgetSeconds) {
+            $entry.status = 'deferred'
+            $entry.note = ('cycle budget of {0} s spent, first in line next poll' -f $budgetSeconds)
+            $script:PeerInfo += $entry
+            continue
+        }
+        $seenAt[$label] = (Get-Date).ToUniversalTime().ToString('o')
         $refs = @(Get-PeerRefs -Peer $peer)
         $entry['refs'] = @($refs)
+        # Stable per peer: rotation must not move a peer onto another tracking
+        # ref, or every cycle would refetch what the last one already had.
+        $slot = [int]$stableIndex[$label]
+        if ($slot -le 0) { $slot = $index }
+        $tracking = ('refs/remotes/peer-{0}' -f $slot)
+        $fetch = Fetch-PeerRef -Url $peer.Url -Wanted $refs -Tracking $tracking
+        if ($fetch.Code -ne 0) {
+            $entry.status = 'unreachable'
+            $note = ([string]$fetch.Output).Trim()
+            if ($note.Length -gt 160) { $note = $note.Substring(0, 160) }
+            $entry.note = $note
+            Write-Log ('peer {0} unreachable: {1}' -f $label, $note) 'WARN'
+            $script:PeerInfo += $entry
+            continue
+        }
         $statuses = @()
         $notes = @()
         $repoLabel = ([string]$peer.Label -split '#', 2)[0]
@@ -3042,6 +3067,15 @@ try {
             $jobs += $result
         }
 
+        # Publish this branch's own answers *before* touching any peer: a slow or
+        # huge peer repository (leanrea is 3.6 GB) must never delay a receipt for
+        # the branch that asked.
+        $published = 0
+        if ($jobs.Count -gt 0) {
+            $null = Publish-MailboxChanges -Message ('mailbox: {0} answer(s) from {1}' -f $jobs.Count, $env:COMPUTERNAME)
+            $published = $jobs.Count
+        }
+
         # Peers: other projects cannot push into this repo (their session token
         # only covers their own repository), so the desk pulls their mailbox and
         # answers here.  Anonymous read is enough - every peer repo is public.
@@ -3055,8 +3089,8 @@ try {
             Write-Log ('peer cycle failed: ' + $_.Exception.Message) 'WARN'
         }
 
-        if ($jobs.Count -gt 0) {
-            $null = Publish-MailboxChanges -Message ('mailbox: {0} answer(s) from {1}' -f $jobs.Count, $env:COMPUTERNAME)
+        if ($jobs.Count -gt $published) {
+            $null = Publish-MailboxChanges -Message ('mailbox: {0} answer(s) from {1}' -f ($jobs.Count - $published), $env:COMPUTERNAME)
         }
         try { Write-JsonFile -Path $script:AttemptsPath -Data $attempts } catch {
             Write-Log ('attempt ledger write failed: ' + $_.Exception.Message) 'WARN'
