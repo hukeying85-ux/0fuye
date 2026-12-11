@@ -1,0 +1,33 @@
+{
+    "schema":  "cgmd.mailbox.result.v1",
+    "id":  "20261211T002928-2a42",
+    "kind":  "krea2",
+    "status":  "fail",
+    "summary":  "krea2 experiments -\u003e fail: Krea2 experiment batch failed",
+    "detail":  {
+                   "receipt":  {
+                                   "schema":  "cgmd.krea2.experiments.v1",
+                                   "ok":  false,
+                                   "experiments":  [
+
+                                                   ],
+                                   "error":  "ValueError: spec.source_dir must stay under the Douyin results root",
+                                   "summary":  "Krea2 experiment batch failed",
+                                   "seconds":  0.0
+                               },
+                   "exit_code":  1,
+                   "seconds":  0.2779828,
+                   "outdir":  "C:\\cgmd\\0fuye\\results\\cgmd\\krea2\\20261211-162316",
+                   "media_dir":  "C:\\cgmd\\0fuye\\media\\krea2\\20261211-162316"
+               },
+    "logs_tail":  [
+                      "CGMD_EXIT_CODE=1 "
+                  ],
+    "note":  "bubu r13 d28 remake 08/10 (denoise 0.28)",
+    "requested_by":  "user",
+    "peer":  "hukeying85-ux/0fuye#arena/7ed6241a-0fuye",
+    "worker":  "DESKTOP-IEUDGS5",
+    "started_at":  "2026-12-11T16:23:16+08:00",
+    "finished_at":  "2026-12-11T16:23:16+08:00",
+    "seconds":  0.62
+}
