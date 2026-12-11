@@ -1,6 +1,6 @@
 {
     "schema":  "cgmd.mailbox.worker.v1",
-    "generated_at":  "2026-12-11T19:03:12+08:00",
+    "generated_at":  "2026-12-11T19:55:03+08:00",
     "host":  "DESKTOP-IEUDGS5",
     "ref":  "hub/mailbox",
     "state":  "ran",
@@ -178,12 +178,6 @@
                      "selftest-20261210T132718":  1
                  },
     "log_tail":  [
-                     "2026-12-11 15:41:10 [INFO] job kind=krea2",
-                     "2026-12-11 15:41:11 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/000-krea2-tuning-jobs] job 20261211T002923-2d40 (krea2) -\u003e fail: krea2 experiments -\u003e fail: Krea2 experiment batch failed",
-                     "2026-12-11 15:44:42 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-11 15:46:08 [INFO] job kind=krea2",
-                     "2026-12-11 15:46:09 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/000-krea2-tuning-jobs] job 20261211T002925-cdf7 (krea2) -\u003e fail: krea2 experiments -\u003e fail: Krea2 experiment batch failed",
-                     "2026-12-11 15:49:46 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-11 15:51:21 [INFO] job kind=krea2",
                      "2026-12-11 15:51:22 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/000-krea2-tuning-jobs] job 20261211T002927-a7df (krea2) -\u003e fail: krea2 experiments -\u003e fail: Krea2 experiment batch failed",
                      "2026-12-11 15:55:44 [INFO] mailbox: 0 queued, running at most 1",
@@ -237,7 +231,13 @@
                      "2026-12-11 18:46:57 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/000-krea2-tuning-jobs] job 20261211T093454-e0cc (unknown) -\u003e error: peer request JSON could not be parsed",
                      "2026-12-11 18:52:50 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-11 18:57:49 [INFO] job kind=krea2",
-                     "2026-12-11 18:58:11 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/000-krea2-tuning-jobs] job 20261211T102814-c001 (krea2) -\u003e ok: krea2 survey -\u003e ok: Krea 2 survey: ok"
+                     "2026-12-11 18:58:11 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/000-krea2-tuning-jobs] job 20261211T102814-c001 (krea2) -\u003e ok: krea2 survey -\u003e ok: Krea 2 survey: ok",
+                     "2026-12-11 19:03:46 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-11 19:13:46 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-11 19:23:45 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-11 19:34:50 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-11 19:45:49 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-11 19:50:16 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/000-krea2-tuning-jobs] job 20261211T114930-f2e9 (unknown) -\u003e error: peer request JSON could not be parsed"
                  ],
     "call_tail":  [
 
@@ -405,13 +405,20 @@
               ],
     "processed":  [
                       {
-                          "id":  "20261211T102814-c001",
-                          "kind":  "krea2",
-                          "status":  "ok",
-                          "summary":  "krea2 survey -\u003e ok: Krea 2 survey: ok"
+                          "id":  "20261211T114930-f2e9",
+                          "kind":  "unknown",
+                          "status":  "error",
+                          "summary":  "peer request JSON could not be parsed"
                       }
                   ],
     "recent":  [
+                   {
+                       "id":  "20261211T114930-f2e9",
+                       "kind":  "unknown",
+                       "status":  "error",
+                       "summary":  "peer request JSON could not be parsed",
+                       "finished_at":  "2026-12-11T19:50:16+08:00"
+                   },
                    {
                        "id":  "20261211T102814-c001",
                        "kind":  "krea2",
@@ -544,13 +551,6 @@
                        "status":  "fail",
                        "summary":  "krea2 experiments -\u003e fail: Krea2 experiment batch failed",
                        "finished_at":  "2026-12-11T15:51:22+08:00"
-                   },
-                   {
-                       "id":  "20261211T002925-cdf7",
-                       "kind":  "krea2",
-                       "status":  "fail",
-                       "summary":  "krea2 experiments -\u003e fail: Krea2 experiment batch failed",
-                       "finished_at":  "2026-12-11T15:46:09+08:00"
                    }
                ]
 }
