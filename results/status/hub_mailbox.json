@@ -1,6 +1,6 @@
 {
     "schema":  "cgmd.mailbox.worker.v1",
-    "generated_at":  "2026-12-11T15:30:04+08:00",
+    "generated_at":  "2026-12-11T15:34:11+08:00",
     "host":  "DESKTOP-IEUDGS5",
     "ref":  "hub/mailbox",
     "state":  "ran",
@@ -179,12 +179,6 @@
                  },
     "log_tail":  [
                      "    + FullyQualifiedErrorId : NativeCommandError",
-                     "2026-12-11 15:21:36 [WARN] peer hukeying85-ux/mu unreachable: git.exe : fatal: couldn\u0027t find remote ref refs/heads/hub/mailbox",
-                     "所在位置 C:\\cgmd\\0fuye\\skills\\cgmd-hub\\runner\\Invoke-CgmdMailbox.ps1:159 字符: 19",
-                     "+         $output = \u0026 git -C $Directory @GitArgs 2\u003e\u00261 | Out-String",
-                     "+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
-                     "    + CategoryInfo          : NotSpecified: (fatal: couldn\u0027t...ads/hub/mailbox:String) [], RemoteException",
-                     "    + FullyQualifiedErrorId : NativeCommandError",
                      "2026-12-11 15:21:45 [WARN] peer hukeying85-ux/AgentArena unreachable: git.exe : fatal: couldn\u0027t find remote ref refs/heads/hub/mailbox",
                      "所在位置 C:\\cgmd\\0fuye\\skills\\cgmd-hub\\runner\\Invoke-CgmdMailbox.ps1:159 字符: 19",
                      "+         $output = \u0026 git -C $Directory @GitArgs 2\u003e\u00261 | Out-String",
@@ -237,7 +231,13 @@
                      "2026-12-11 15:27:07 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261211T042854-a4f1 (deskfix) -\u003e ok: panel up | boot task trigger 1 | launched True | self-heal healthy | branch arena/9f31a401-0fuye",
                      "2026-12-11 15:27:41 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-11 15:29:25 [INFO] job kind=deskfix",
-                     "2026-12-11 15:29:57 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7de2a812-0fuye-jobs] job 20261211T011129-86e3 (deskfix) -\u003e ok: panel up | boot task trigger 1 | launched True | self-heal warn | branch arena/7de2a812-0fuye"
+                     "2026-12-11 15:29:57 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7de2a812-0fuye-jobs] job 20261211T011129-86e3 (deskfix) -\u003e ok: panel up | boot task trigger 1 | launched True | self-heal warn | branch arena/7de2a812-0fuye",
+                     "2026-12-11 15:30:33 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-11 15:31:17 [INFO] job kind=deskfix",
+                     "2026-12-11 15:31:41 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7de2a812-0fuye-jobs] job 20261211T020134-6433 (deskfix) -\u003e ok: panel up | boot task trigger 1 | launched True | self-heal repaired | branch arena/7de2a812-0fuye",
+                     "2026-12-11 15:33:16 [WARN] peer hukeying85-ux/leanrea unreachable: arena/241ceae6-leanrea: git.exe : fatal: unable to access \u0027https://github.com/hukeying85-ux/leanrea.git/\u0027: schannel: failed to receive handshak",
+                     "e, SSL/TLS connection failed",
+                     "所在位置 C:\\c | arena/7ed6241a-0fuye: branch not published yet"
                  ],
     "call_tail":  [
 
@@ -265,91 +265,6 @@
                                    "arena/a68e89ca-jevharness",
                                    "arena/dbb45ab5-jevharness",
                                    "arena/f5038599-jevharness"
-                               ]
-                  },
-                  {
-                      "peer":  "hukeying85-ux/leanrea",
-                      "status":  "empty",
-                      "ran":  0,
-                      "note":  "26 branch(es) scanned",
-                      "refs":  [
-                                   "arena/05f05bf8-leanrea",
-                                   "arena/065d5f74-leanrea",
-                                   "arena/06f0f224-leanrea",
-                                   "arena/090752b9-leanrea",
-                                   "arena/0e18f542-leanrea",
-                                   "arena/13373733-leanrea",
-                                   "arena/241ceae6-leanrea",
-                                   "arena/26659d1a-leanrea",
-                                   "arena/2dccf77c-leanrea",
-                                   "arena/3ebcddc4-leanrea",
-                                   "arena/4ecb70f1-leanrea",
-                                   "arena/521d9762-leanrea",
-                                   "arena/63459e2c-leanrea",
-                                   "arena/6467c7b2-leanrea",
-                                   "arena/7779dfa9-leanrea",
-                                   "arena/7d4f5f8e-leanrea",
-                                   "arena/97fb271a-leanrea",
-                                   "arena/a19fa7ea-leanrea",
-                                   "arena/a323fe7e-leanrea",
-                                   "arena/a436c0d4-leanrea",
-                                   "arena/ab98b92a-leanrea",
-                                   "arena/b52f9716-leanrea",
-                                   "arena/b5b0a1ef-leanrea",
-                                   "arena/b6ff0b95-leanrea",
-                                   "arena/de28dcec-leanrea",
-                                   "arena/ed6c462d-leanrea"
-                               ]
-                  },
-                  {
-                      "peer":  "hukeying85-ux/EAgentX",
-                      "status":  "empty",
-                      "ran":  0,
-                      "note":  "3 branch(es) scanned",
-                      "refs":  [
-                                   "arena/0808b701-eagentx",
-                                   "arena/94e0e2ce-eagentx",
-                                   "arena/d9e40fd0-eagentx"
-                               ]
-                  },
-                  {
-                      "peer":  "hukeying85-ux/FDE-the-Guidance-Book-of-Forward-Deployed-Engineer",
-                      "status":  "empty",
-                      "ran":  0,
-                      "note":  "1 branch(es) scanned",
-                      "refs":  [
-                                   "arena/e6ffa903-fde-the-guidance-book-of-forwa"
-                               ]
-                  },
-                  {
-                      "peer":  "hukeying85-ux/skills",
-                      "status":  "empty",
-                      "ran":  0,
-                      "note":  "2 branch(es) scanned",
-                      "refs":  [
-                                   "arena/8aa53e4c-skills",
-                                   "arena/d0c000c7-skills"
-                               ]
-                  },
-                  {
-                      "peer":  "hukeying85-ux/mu",
-                      "status":  "empty",
-                      "ran":  0,
-                      "note":  "1 branch(es) scanned",
-                      "refs":  [
-                                   "arena/ff671749-mu"
-                               ]
-                  },
-                  {
-                      "peer":  "hukeying85-ux/AgentArena",
-                      "status":  "empty",
-                      "ran":  0,
-                      "note":  "4 branch(es) scanned",
-                      "refs":  [
-                                   "arena/01a090f5-agentarena",
-                                   "arena/01a09141-agentarena",
-                                   "arena/01a094c1-agentarena",
-                                   "arena/amp-prediction"
                                ]
                   },
                   {
@@ -394,19 +309,116 @@
                                    "arena/e4e7e264-0fuye",
                                    "arena/e4e7e264-0fuye-jobs",
                                    "arena/e82f33bb-0fuye"
-                               ],
-                      "cancelled":  0
+                               ]
+                  },
+                  {
+                      "peer":  "hukeying85-ux/leanrea",
+                      "status":  "unreachable",
+                      "ran":  0,
+                      "note":  "arena/241ceae6-leanrea: git.exe : fatal: unable to access \u0027https://github.com/hukeying85-ux/leanrea.git/\u0027: schannel: failed to receive handshak\r\ne, SSL/TLS connection failed\r\n所在位置 C:\\c | arena/7ed6241a-0fuye: branch not published yet",
+                      "refs":  [
+                                   "arena/7ed6241a-0fuye",
+                                   "arena/05f05bf8-leanrea",
+                                   "arena/065d5f74-leanrea",
+                                   "arena/06f0f224-leanrea",
+                                   "arena/090752b9-leanrea",
+                                   "arena/0e18f542-leanrea",
+                                   "arena/13373733-leanrea",
+                                   "arena/241ceae6-leanrea",
+                                   "arena/26659d1a-leanrea",
+                                   "arena/2dccf77c-leanrea",
+                                   "arena/3ebcddc4-leanrea",
+                                   "arena/4ecb70f1-leanrea",
+                                   "arena/521d9762-leanrea",
+                                   "arena/63459e2c-leanrea",
+                                   "arena/6467c7b2-leanrea",
+                                   "arena/7779dfa9-leanrea",
+                                   "arena/7d4f5f8e-leanrea",
+                                   "arena/97fb271a-leanrea",
+                                   "arena/a19fa7ea-leanrea",
+                                   "arena/a323fe7e-leanrea",
+                                   "arena/a436c0d4-leanrea",
+                                   "arena/ab98b92a-leanrea",
+                                   "arena/b52f9716-leanrea",
+                                   "arena/b5b0a1ef-leanrea",
+                                   "arena/b6ff0b95-leanrea",
+                                   "arena/de28dcec-leanrea",
+                                   "arena/ed6c462d-leanrea"
+                               ]
+                  },
+                  {
+                      "peer":  "hukeying85-ux/EAgentX",
+                      "status":  "waiting",
+                      "ran":  0,
+                      "note":  "arena/7ed6241a-0fuye: branch not published yet",
+                      "refs":  [
+                                   "arena/7ed6241a-0fuye",
+                                   "arena/0808b701-eagentx",
+                                   "arena/94e0e2ce-eagentx",
+                                   "arena/d9e40fd0-eagentx"
+                               ]
+                  },
+                  {
+                      "peer":  "hukeying85-ux/FDE-the-Guidance-Book-of-Forward-Deployed-Engineer",
+                      "status":  "waiting",
+                      "ran":  0,
+                      "note":  "arena/7ed6241a-0fuye: branch not published yet",
+                      "refs":  [
+                                   "arena/7ed6241a-0fuye",
+                                   "arena/e6ffa903-fde-the-guidance-book-of-forwa"
+                               ]
+                  },
+                  {
+                      "peer":  "hukeying85-ux/skills",
+                      "status":  "waiting",
+                      "ran":  0,
+                      "note":  "arena/7ed6241a-0fuye: branch not published yet",
+                      "refs":  [
+                                   "arena/7ed6241a-0fuye",
+                                   "arena/8aa53e4c-skills",
+                                   "arena/d0c000c7-skills"
+                               ]
+                  },
+                  {
+                      "peer":  "hukeying85-ux/mu",
+                      "status":  "waiting",
+                      "ran":  0,
+                      "note":  "arena/7ed6241a-0fuye: branch not published yet",
+                      "refs":  [
+                                   "arena/7ed6241a-0fuye",
+                                   "arena/ff671749-mu"
+                               ]
+                  },
+                  {
+                      "peer":  "hukeying85-ux/AgentArena",
+                      "status":  "waiting",
+                      "ran":  0,
+                      "note":  "arena/7ed6241a-0fuye: branch not published yet",
+                      "refs":  [
+                                   "arena/7ed6241a-0fuye",
+                                   "arena/01a090f5-agentarena",
+                                   "arena/01a09141-agentarena",
+                                   "arena/01a094c1-agentarena",
+                                   "arena/amp-prediction"
+                               ]
                   }
               ],
     "processed":  [
                       {
-                          "id":  "20261211T011129-86e3",
+                          "id":  "20261211T020134-6433",
                           "kind":  "deskfix",
                           "status":  "ok",
-                          "summary":  "panel up | boot task trigger 1 | launched True | self-heal warn | branch arena/7de2a812-0fuye"
+                          "summary":  "panel up | boot task trigger 1 | launched True | self-heal repaired | branch arena/7de2a812-0fuye"
                       }
                   ],
     "recent":  [
+                   {
+                       "id":  "20261211T020134-6433",
+                       "kind":  "deskfix",
+                       "status":  "ok",
+                       "summary":  "panel up | boot task trigger 1 | launched True | self-heal repaired | branch arena/7de2a812-0fuye",
+                       "finished_at":  "2026-12-11T15:31:41+08:00"
+                   },
                    {
                        "id":  "20261211T011129-86e3",
                        "kind":  "deskfix",
@@ -539,13 +551,6 @@
                        "status":  "ok",
                        "summary":  "krea2 experiments -\u003e ok: 1/1 Krea2 experiments generated",
                        "finished_at":  "2026-12-10T20:00:10+08:00"
-                   },
-                   {
-                       "id":  "20261210T112305-6a76",
-                       "kind":  "krea2",
-                       "status":  "ok",
-                       "summary":  "krea2 experiments -\u003e ok: 1/1 Krea2 experiments generated",
-                       "finished_at":  "2026-12-10T19:53:05+08:00"
                    }
                ]
 }
