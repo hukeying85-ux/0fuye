@@ -1,6 +1,6 @@
 {
     "schema":  "cgmd.mailbox.worker.v1",
-    "generated_at":  "2026-12-11T16:28:10+08:00",
+    "generated_at":  "2026-12-11T16:38:51+08:00",
     "host":  "DESKTOP-IEUDGS5",
     "ref":  "hub/mailbox",
     "state":  "ran",
@@ -178,9 +178,6 @@
                      "selftest-20261210T132718":  1
                  },
     "log_tail":  [
-                     "所在位置 C:\\cgmd\\0fuye\\skills\\cgmd-hub\\runner\\Invoke-CgmdMailbox.ps1:159 字符: 19",
-                     "+         $output = \u0026 git -C $Directory @GitArgs 2\u003e\u00261 | Out-String",
-                     "+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
                      "    + CategoryInfo          : NotSpecified: (fatal: couldn\u0027t...ads/hub/mailbox:String) [], RemoteException",
                      "    + FullyQualifiedErrorId : NativeCommandError",
                      "2026-12-11 15:26:25 [WARN] peer hukeying85-ux/skills unreachable: git.exe : fatal: couldn\u0027t find remote ref refs/heads/hub/mailbox",
@@ -237,7 +234,10 @@
                      "2026-12-11 16:23:16 [INFO] job kind=krea2",
                      "2026-12-11 16:23:16 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/000-krea2-tuning-jobs] job 20261211T002928-2a42 (krea2) -\u003e fail: krea2 experiments -\u003e fail: Krea2 experiment batch failed",
                      "2026-12-11 16:28:03 [WARN] peer hukeying85-ux/AgentArena unreachable: arena/7ed6241a-0fuye: branch not published yet | arena/01a090f5-agentarena: git.exe : fatal: unable to access \u0027https://github.com/hukeying85-ux/AgentArena.git/\u0027: Empty reply from server",
-                     "所在位置 C:\\cgmd\\0fuye\\skills\\cgmd-hub\\runner\\Invoke-"
+                     "所在位置 C:\\cgmd\\0fuye\\skills\\cgmd-hub\\runner\\Invoke-",
+                     "2026-12-11 16:28:46 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-11 16:33:50 [INFO] job kind=krea2",
+                     "2026-12-11 16:33:51 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/000-krea2-tuning-jobs] job 20261211T002930-fc1f (krea2) -\u003e fail: krea2 experiments -\u003e fail: Krea2 experiment batch failed"
                  ],
     "call_tail":  [
 
@@ -391,9 +391,9 @@
                   },
                   {
                       "peer":  "hukeying85-ux/AgentArena",
-                      "status":  "unreachable",
+                      "status":  "waiting",
                       "ran":  0,
-                      "note":  "arena/7ed6241a-0fuye: branch not published yet | arena/01a090f5-agentarena: git.exe : fatal: unable to access \u0027https://github.com/hukeying85-ux/AgentArena.git/\u0027: Empty reply from server\r\n所在位置 C:\\cgmd\\0fuye\\skills\\cgmd-hub\\runner\\Invoke-",
+                      "note":  "arena/7ed6241a-0fuye: branch not published yet",
                       "refs":  [
                                    "arena/7ed6241a-0fuye",
                                    "arena/01a090f5-agentarena",
@@ -405,13 +405,20 @@
               ],
     "processed":  [
                       {
-                          "id":  "20261211T002928-2a42",
+                          "id":  "20261211T002930-fc1f",
                           "kind":  "krea2",
                           "status":  "fail",
                           "summary":  "krea2 experiments -\u003e fail: Krea2 experiment batch failed"
                       }
                   ],
     "recent":  [
+                   {
+                       "id":  "20261211T002930-fc1f",
+                       "kind":  "krea2",
+                       "status":  "fail",
+                       "summary":  "krea2 experiments -\u003e fail: Krea2 experiment batch failed",
+                       "finished_at":  "2026-12-11T16:33:51+08:00"
+                   },
                    {
                        "id":  "20261211T002928-2a42",
                        "kind":  "krea2",
@@ -544,13 +551,6 @@
                        "status":  "ok",
                        "summary":  "DESKTOP-IEUDGS5 alive, gmx 2025.1, 1 gpu(s)",
                        "finished_at":  "2026-12-11T14:57:42+08:00"
-                   },
-                   {
-                       "id":  "20261211T002917-70c3",
-                       "kind":  "krea2",
-                       "status":  "ok",
-                       "summary":  "krea2 experiments -\u003e ok: 1/1 Krea2 experiments generated",
-                       "finished_at":  "2026-12-11T09:16:20+08:00"
                    }
                ]
 }
