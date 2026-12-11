@@ -1,6 +1,6 @@
 {
     "schema":  "cgmd.mailbox.worker.v1",
-    "generated_at":  "2026-12-11T15:13:21+08:00",
+    "generated_at":  "2026-12-11T15:16:16+08:00",
     "host":  "DESKTOP-IEUDGS5",
     "ref":  "hub/mailbox",
     "state":  "ran",
@@ -178,45 +178,6 @@
                      "selftest-20261210T132718":  1
                  },
     "log_tail":  [
-                     "2026-12-11 02:41:16 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-11 02:45:16 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-11 02:48:05 [WARN] peer hukeying85-ux/leanrea unreachable: arena/b5b0a1ef-leanrea: git.exe : fatal: unable to access \u0027https://github.com/hukeying85-ux/leanrea.git/\u0027: Empty reply from server",
-                     "所在位置 C:\\cgmd\\0fuye\\skills\\cgmd-hub\\runner\\Invoke-Cgm | arena/7ed6241a-0fuye: branch not published yet",
-                     "2026-12-11 02:49:16 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-11 02:53:16 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-11 02:57:16 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-11 03:01:16 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-11 03:05:16 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-11 03:09:15 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-11 03:13:15 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-11 03:17:15 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-11 03:20:43 [WARN] peer hukeying85-ux/AgentArena unreachable: arena/7ed6241a-0fuye: git.exe : fatal: unable to access \u0027https://github.com/hukeying85-ux/AgentArena.git/\u0027: schannel: failed to receive hands",
-                     "hake, SSL/TLS connection failed",
-                     "所在位置 C | arena/01a090f5-agentarena: git.exe : fatal: unable to access \u0027https://github.com/hukeying85-ux/AgentArena.git/\u0027: schannel: failed to receive hands",
-                     "hake, SSL/TLS connection failed",
-                     "所在位置 C",
-                     "2026-12-11 09:11:14 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-11 09:11:56 [INFO] job kind=krea2",
-                     "2026-12-11 09:16:20 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/000-krea2-tuning-jobs] job 20261211T002917-70c3 (krea2) -\u003e ok: krea2 experiments -\u003e ok: 1/1 Krea2 experiments generated",
-                     "2026-12-11 09:16:24 [WARN] peer hukeying85-ux/JevHarness unreachable: hub/mailbox: git.exe : fatal: unable to access \u0027https://github.com/hukeying85-ux/JevHarness.git/\u0027: Failed to connect to github.com p",
-                     "ort 443 via 127.0.0.1 after 2077 ms: Co",
-                     "2026-12-11 09:16:29 [WARN] peer hukeying85-ux/leanrea unreachable: arena/7ed6241a-0fuye: git.exe : fatal: unable to access \u0027https://github.com/hukeying85-ux/leanrea.git/\u0027: Failed to connect to github.com port",
-                     " 443 via 127.0.0.1 after 2064 ms: Could",
-                     "2026-12-11 09:16:33 [WARN] peer hukeying85-ux/EAgentX unreachable: arena/7ed6241a-0fuye: git.exe : fatal: unable to access \u0027https://github.com/hukeying85-ux/EAgentX.git/\u0027: Failed to connect to github.com port",
-                     " 443 via 127.0.0.1 after 2071 ms: Could",
-                     "2026-12-11 09:16:37 [WARN] peer hukeying85-ux/FDE-the-Guidance-Book-of-Forward-Deployed-Engineer unreachable: arena/7ed6241a-0fuye: git.exe : fatal: unable to access \u0027https://github.com/hukeying85-ux/FDE-the-Guidance-Book-of-Forward-Deployed-Engineer.",
-                     "git/\u0027: Failed to connect to github.com ",
-                     "2026-12-11 09:16:42 [WARN] peer hukeying85-ux/skills unreachable: arena/7ed6241a-0fuye: git.exe : fatal: unable to access \u0027https://github.com/hukeying85-ux/skills.git/\u0027: Failed to connect to github.com port ",
-                     "443 via 127.0.0.1 after 2067 ms: Could ",
-                     "2026-12-11 09:16:46 [WARN] peer hukeying85-ux/mu unreachable: arena/7ed6241a-0fuye: git.exe : fatal: unable to access \u0027https://github.com/hukeying85-ux/mu.git/\u0027: Failed to connect to github.com port 443 ",
-                     "via 127.0.0.1 after 2069 ms: Could not ",
-                     "2026-12-11 09:16:50 [WARN] peer hukeying85-ux/AgentArena unreachable: arena/7ed6241a-0fuye: git.exe : fatal: unable to access \u0027https://github.com/hukeying85-ux/AgentArena.git/\u0027: Failed to connect to github.com p",
-                     "ort 443 via 127.0.0.1 after 2059 ms: Co",
-                     "2026-12-11 09:16:53 [WARN] mailbox push rejected (attempt 1): git.exe : fatal: unable to access \u0027https://github.com/hukeying85-ux/0fuye.git/\u0027: Failed to connect to github.com port 4",
-                     "43 via 127.0.0.1 after 2062 ms: Could not connect to server",
-                     "所在位置 C:\\cgmd\\0fuye\\skills\\cgmd-hub\\runner\\Invoke-CgmdMailbox.ps1:157 字符: 19",
-                     "+         $output = \u0026 git -C $Directory @GitArgs 2\u003e\u00261 | Out-String",
-                     "+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
                      "    + CategoryInfo          : NotSpecified: (fatal: unable t...nnect to server:String) [], RemoteException",
                      "    + FullyQualifiedErrorId : NativeCommandError",
                      "2026-12-11 09:16:57 [WARN] mailbox rebase failed: git.exe : fatal: unable to access \u0027https://github.com/hukeying85-ux/0fuye.git/\u0027: Failed to connect to github.com port 4",
@@ -237,7 +198,46 @@
                      "2026-12-11 15:09:54 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/000-krea2-tuning-jobs] job 20261211T002920-88d0 (krea2) -\u003e ok: krea2 experiments -\u003e ok: 1/1 Krea2 experiments generated",
                      "2026-12-11 15:11:42 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-11 15:13:16 [INFO] job kind=ping",
-                     "2026-12-11 15:13:16 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/3bc5dd44-0fuye] job 20261211T033200-3bc5dd (ping) -\u003e ok: DESKTOP-IEUDGS5 alive, gmx 2025.1, 1 gpu(s)"
+                     "2026-12-11 15:13:16 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/3bc5dd44-0fuye] job 20261211T033200-3bc5dd (ping) -\u003e ok: DESKTOP-IEUDGS5 alive, gmx 2025.1, 1 gpu(s)",
+                     "2026-12-11 15:14:32 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-11 15:14:51 [WARN] peer hukeying85-ux/leanrea unreachable: git.exe : fatal: couldn\u0027t find remote ref refs/heads/hub/mailbox",
+                     "所在位置 C:\\cgmd\\0fuye\\skills\\cgmd-hub\\runner\\Invoke-CgmdMailbox.ps1:159 字符: 19",
+                     "+         $output = \u0026 git -C $Directory @GitArgs 2\u003e\u00261 | Out-String",
+                     "+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+                     "    + CategoryInfo          : NotSpecified: (fatal: couldn\u0027t...ads/hub/mailbox:String) [], RemoteException",
+                     "    + FullyQualifiedErrorId : NativeCommandError",
+                     "2026-12-11 15:15:00 [WARN] peer hukeying85-ux/EAgentX unreachable: git.exe : fatal: couldn\u0027t find remote ref refs/heads/hub/mailbox",
+                     "所在位置 C:\\cgmd\\0fuye\\skills\\cgmd-hub\\runner\\Invoke-CgmdMailbox.ps1:159 字符: 19",
+                     "+         $output = \u0026 git -C $Directory @GitArgs 2\u003e\u00261 | Out-String",
+                     "+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+                     "    + CategoryInfo          : NotSpecified: (fatal: couldn\u0027t...ads/hub/mailbox:String) [], RemoteException",
+                     "    + FullyQualifiedErrorId : NativeCommandError",
+                     "2026-12-11 15:15:09 [WARN] peer hukeying85-ux/FDE-the-Guidance-Book-of-Forward-Deployed-Engineer unreachable: git.exe : fatal: couldn\u0027t find remote ref refs/heads/hub/mailbox",
+                     "所在位置 C:\\cgmd\\0fuye\\skills\\cgmd-hub\\runner\\Invoke-CgmdMailbox.ps1:159 字符: 19",
+                     "+         $output = \u0026 git -C $Directory @GitArgs 2\u003e\u00261 | Out-String",
+                     "+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+                     "    + CategoryInfo          : NotSpecified: (fatal: couldn\u0027t...ads/hub/mailbox:String) [], RemoteException",
+                     "    + FullyQualifiedErrorId : NativeCommandError",
+                     "2026-12-11 15:15:19 [WARN] peer hukeying85-ux/skills unreachable: git.exe : fatal: couldn\u0027t find remote ref refs/heads/hub/mailbox",
+                     "所在位置 C:\\cgmd\\0fuye\\skills\\cgmd-hub\\runner\\Invoke-CgmdMailbox.ps1:159 字符: 19",
+                     "+         $output = \u0026 git -C $Directory @GitArgs 2\u003e\u00261 | Out-String",
+                     "+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+                     "    + CategoryInfo          : NotSpecified: (fatal: couldn\u0027t...ads/hub/mailbox:String) [], RemoteException",
+                     "    + FullyQualifiedErrorId : NativeCommandError",
+                     "2026-12-11 15:15:30 [WARN] peer hukeying85-ux/mu unreachable: git.exe : fatal: couldn\u0027t find remote ref refs/heads/hub/mailbox",
+                     "所在位置 C:\\cgmd\\0fuye\\skills\\cgmd-hub\\runner\\Invoke-CgmdMailbox.ps1:159 字符: 19",
+                     "+         $output = \u0026 git -C $Directory @GitArgs 2\u003e\u00261 | Out-String",
+                     "+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+                     "    + CategoryInfo          : NotSpecified: (fatal: couldn\u0027t...ads/hub/mailbox:String) [], RemoteException",
+                     "    + FullyQualifiedErrorId : NativeCommandError",
+                     "2026-12-11 15:15:39 [WARN] peer hukeying85-ux/AgentArena unreachable: git.exe : fatal: couldn\u0027t find remote ref refs/heads/hub/mailbox",
+                     "所在位置 C:\\cgmd\\0fuye\\skills\\cgmd-hub\\runner\\Invoke-CgmdMailbox.ps1:159 字符: 19",
+                     "+         $output = \u0026 git -C $Directory @GitArgs 2\u003e\u00261 | Out-String",
+                     "+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+                     "    + CategoryInfo          : NotSpecified: (fatal: couldn\u0027t...ads/hub/mailbox:String) [], RemoteException",
+                     "    + FullyQualifiedErrorId : NativeCommandError",
+                     "2026-12-11 15:15:47 [INFO] job kind=deskfix",
+                     "2026-12-11 15:16:11 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/3bc5dd44-0fuye-jobs] job 20261211T033722-c88e (deskfix) -\u003e ok: panel up | boot task trigger 1 | launched True | self-heal healthy | branch arena/9f31a401-0fuye"
                  ],
     "call_tail":  [
 
@@ -269,10 +269,11 @@
                   },
                   {
                       "peer":  "hukeying85-ux/leanrea",
-                      "status":  "empty",
+                      "status":  "unreachable",
                       "ran":  0,
-                      "note":  "26 branch(es) scanned",
+                      "note":  "git.exe : fatal: couldn\u0027t find remote ref refs/heads/hub/mailbox\r\n所在位置 C:\\cgmd\\0fuye\\skills\\cgmd-hub\\runner\\Invoke-CgmdMailbox.ps1:159 字符: 19\r\n+         $output = \u0026 git -C $Directory @GitArgs 2\u003e\u00261 | Out-String\r\n+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\r\n    + CategoryInfo          : NotSpecified: (fatal: couldn\u0027t...ads/hub/mailbox:String) [], RemoteException\r\n    + FullyQualifiedErrorId : NativeCommandError",
                       "refs":  [
+                                   "hub/mailbox",
                                    "arena/05f05bf8-leanrea",
                                    "arena/065d5f74-leanrea",
                                    "arena/06f0f224-leanrea",
@@ -303,10 +304,11 @@
                   },
                   {
                       "peer":  "hukeying85-ux/EAgentX",
-                      "status":  "empty",
+                      "status":  "unreachable",
                       "ran":  0,
-                      "note":  "3 branch(es) scanned",
+                      "note":  "git.exe : fatal: couldn\u0027t find remote ref refs/heads/hub/mailbox\r\n所在位置 C:\\cgmd\\0fuye\\skills\\cgmd-hub\\runner\\Invoke-CgmdMailbox.ps1:159 字符: 19\r\n+         $output = \u0026 git -C $Directory @GitArgs 2\u003e\u00261 | Out-String\r\n+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\r\n    + CategoryInfo          : NotSpecified: (fatal: couldn\u0027t...ads/hub/mailbox:String) [], RemoteException\r\n    + FullyQualifiedErrorId : NativeCommandError",
                       "refs":  [
+                                   "hub/mailbox",
                                    "arena/0808b701-eagentx",
                                    "arena/94e0e2ce-eagentx",
                                    "arena/d9e40fd0-eagentx"
@@ -314,38 +316,42 @@
                   },
                   {
                       "peer":  "hukeying85-ux/FDE-the-Guidance-Book-of-Forward-Deployed-Engineer",
-                      "status":  "empty",
+                      "status":  "unreachable",
                       "ran":  0,
-                      "note":  "1 branch(es) scanned",
+                      "note":  "git.exe : fatal: couldn\u0027t find remote ref refs/heads/hub/mailbox\r\n所在位置 C:\\cgmd\\0fuye\\skills\\cgmd-hub\\runner\\Invoke-CgmdMailbox.ps1:159 字符: 19\r\n+         $output = \u0026 git -C $Directory @GitArgs 2\u003e\u00261 | Out-String\r\n+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\r\n    + CategoryInfo          : NotSpecified: (fatal: couldn\u0027t...ads/hub/mailbox:String) [], RemoteException\r\n    + FullyQualifiedErrorId : NativeCommandError",
                       "refs":  [
+                                   "hub/mailbox",
                                    "arena/e6ffa903-fde-the-guidance-book-of-forwa"
                                ]
                   },
                   {
                       "peer":  "hukeying85-ux/skills",
-                      "status":  "empty",
+                      "status":  "unreachable",
                       "ran":  0,
-                      "note":  "2 branch(es) scanned",
+                      "note":  "git.exe : fatal: couldn\u0027t find remote ref refs/heads/hub/mailbox\r\n所在位置 C:\\cgmd\\0fuye\\skills\\cgmd-hub\\runner\\Invoke-CgmdMailbox.ps1:159 字符: 19\r\n+         $output = \u0026 git -C $Directory @GitArgs 2\u003e\u00261 | Out-String\r\n+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\r\n    + CategoryInfo          : NotSpecified: (fatal: couldn\u0027t...ads/hub/mailbox:String) [], RemoteException\r\n    + FullyQualifiedErrorId : NativeCommandError",
                       "refs":  [
+                                   "hub/mailbox",
                                    "arena/8aa53e4c-skills",
                                    "arena/d0c000c7-skills"
                                ]
                   },
                   {
                       "peer":  "hukeying85-ux/mu",
-                      "status":  "empty",
+                      "status":  "unreachable",
                       "ran":  0,
-                      "note":  "1 branch(es) scanned",
+                      "note":  "git.exe : fatal: couldn\u0027t find remote ref refs/heads/hub/mailbox\r\n所在位置 C:\\cgmd\\0fuye\\skills\\cgmd-hub\\runner\\Invoke-CgmdMailbox.ps1:159 字符: 19\r\n+         $output = \u0026 git -C $Directory @GitArgs 2\u003e\u00261 | Out-String\r\n+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\r\n    + CategoryInfo          : NotSpecified: (fatal: couldn\u0027t...ads/hub/mailbox:String) [], RemoteException\r\n    + FullyQualifiedErrorId : NativeCommandError",
                       "refs":  [
+                                   "hub/mailbox",
                                    "arena/ff671749-mu"
                                ]
                   },
                   {
                       "peer":  "hukeying85-ux/AgentArena",
-                      "status":  "empty",
+                      "status":  "unreachable",
                       "ran":  0,
-                      "note":  "4 branch(es) scanned",
+                      "note":  "git.exe : fatal: couldn\u0027t find remote ref refs/heads/hub/mailbox\r\n所在位置 C:\\cgmd\\0fuye\\skills\\cgmd-hub\\runner\\Invoke-CgmdMailbox.ps1:159 字符: 19\r\n+         $output = \u0026 git -C $Directory @GitArgs 2\u003e\u00261 | Out-String\r\n+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\r\n    + CategoryInfo          : NotSpecified: (fatal: couldn\u0027t...ads/hub/mailbox:String) [], RemoteException\r\n    + FullyQualifiedErrorId : NativeCommandError",
                       "refs":  [
+                                   "hub/mailbox",
                                    "arena/01a090f5-agentarena",
                                    "arena/01a09141-agentarena",
                                    "arena/01a094c1-agentarena",
@@ -400,13 +406,20 @@
               ],
     "processed":  [
                       {
-                          "id":  "20261211T033200-3bc5dd",
-                          "kind":  "ping",
+                          "id":  "20261211T033722-c88e",
+                          "kind":  "deskfix",
                           "status":  "ok",
-                          "summary":  "DESKTOP-IEUDGS5 alive, gmx 2025.1, 1 gpu(s)"
+                          "summary":  "panel up | boot task trigger 1 | launched True | self-heal healthy | branch arena/9f31a401-0fuye"
                       }
                   ],
     "recent":  [
+                   {
+                       "id":  "20261211T033722-c88e",
+                       "kind":  "deskfix",
+                       "status":  "ok",
+                       "summary":  "panel up | boot task trigger 1 | launched True | self-heal healthy | branch arena/9f31a401-0fuye",
+                       "finished_at":  "2026-12-11T15:16:11+08:00"
+                   },
                    {
                        "id":  "20261211T033200-3bc5dd",
                        "kind":  "ping",
@@ -539,13 +552,6 @@
                        "status":  "error",
                        "summary":  "peer request JSON could not be parsed",
                        "finished_at":  "2026-12-10T19:24:33+08:00"
-                   },
-                   {
-                       "id":  "20261210T105337-8dbf",
-                       "kind":  "deskfix",
-                       "status":  "fail",
-                       "summary":  "panel DOWN | boot task trigger 1 | launched False | self-heal broken | branch arena/9f31a401-0fuye",
-                       "finished_at":  "2026-12-10T18:58:27+08:00"
                    }
                ]
 }
