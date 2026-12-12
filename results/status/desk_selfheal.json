@@ -1,31 +1,31 @@
 {
     "schema":  "cgmd.desk.selfheal.v1",
-    "generated_at":  "2026-12-12T18:47:04+08:00",
+    "generated_at":  "2026-12-12T18:52:04+08:00",
     "host":  "DESKTOP-IEUDGS5",
     "branch":  "arena/7de2a812-0fuye",
-    "head":  "e2201f5d4",
+    "head":  "b10d348f1",
     "trigger":  "scheduled",
-    "status":  "healthy",
+    "status":  "repaired",
     "repaired":  [
-
+                     "power"
                  ],
     "checks":  [
                    {
                        "name":  "poll-task",
                        "status":  "ok",
                        "detail":  "Ready, last run 0.2 min ago (result 0)",
-                       "seconds":  1.32
+                       "seconds":  1.35
                    },
                    {
                        "name":  "watchdog-task",
                        "status":  "ok",
                        "detail":  "present, state Ready",
-                       "seconds":  0.79
+                       "seconds":  0.76
                    },
                    {
                        "name":  "poll-lock",
                        "status":  "ok",
-                       "detail":  "holder pid 0 alive=False, age 0.7 min",
+                       "detail":  "holder pid 0 alive=False, age 1.7 min",
                        "seconds":  0.02
                    },
                    {
@@ -37,21 +37,21 @@
                    {
                        "name":  "poll-diagnostics",
                        "status":  "ok",
-                       "detail":  "worker report age 6.7 min",
+                       "detail":  "worker report age 11.7 min",
                        "seconds":  0.01
                    },
                    {
                        "name":  "power",
-                       "status":  "ok",
-                       "detail":  "checked 55 min ago, AC sleep stays off",
-                       "seconds":  0.01
+                       "status":  "repaired",
+                       "detail":  "standby/hibernate timeouts on AC and DC set to 0 (never); a sleeping desk is a silent desk",
+                       "seconds":  0.21
                    },
                    {
                        "name":  "panel",
                        "status":  "ok",
                        "detail":  "127.0.0.1:18765 answering",
-                       "seconds":  2.28
+                       "seconds":  2.2
                    }
                ],
-    "signature":  "{\"schema\":\"cgmd.desk.selfheal.v1\",\"generated_at\":\"2026-12-12T18:47:04+08:00\",\"host\":\"DESKTOP-IEUDGS5\",\"branch\":\"arena/7de2a812-0fuye\",\"head\":\"e2201f5d4\",\"trigger\":\"scheduled\",\"status\":\"healthy\",\"repaired\":[],\"checks\":[{\"name\":\"poll-task\",\"status\":\"ok\",\"detail\":\"Ready, last run 0.2 min ago (result 0)\",\"seconds\":1.32},{\"name\":\"watchdog-task\",\"status\":\"ok\",\"detail\":\"present, state Ready\",\"seconds\":0.79},{\"name\":\"poll-lock\",\"status\":\"ok\",\"detail\":\"holder pid 0 alive=False, age 0.7 min\",\"seconds\":0.02},{\"name\":\"mailbox\",\"status\":\"ok\",\"detail\":\"worker state ran, queued 0\",\"seconds\":0.01},{\"name\":\"poll-diagnostics\",\"status\":\"ok\",\"detail\":\"worker report age 6.7 min\",\"seconds\":0.01},{\"name\":\"power\",\"status\":\"ok\",\"detail\":\"checked 55 min ago, AC sleep stays off\",\"seconds\":0.01},{\"name\":\"panel\",\"status\":\"ok\",\"detail\":\"127.0.0.1:18765 answering\",\"seconds\":2.28}]}"
+    "signature":  "{\"schema\":\"cgmd.desk.selfheal.v1\",\"generated_at\":\"2026-12-12T18:52:04+08:00\",\"host\":\"DESKTOP-IEUDGS5\",\"branch\":\"arena/7de2a812-0fuye\",\"head\":\"b10d348f1\",\"trigger\":\"scheduled\",\"status\":\"repaired\",\"repaired\":[\"power\"],\"checks\":[{\"name\":\"poll-task\",\"status\":\"ok\",\"detail\":\"Ready, last run 0.2 min ago (result 0)\",\"seconds\":1.35},{\"name\":\"watchdog-task\",\"status\":\"ok\",\"detail\":\"present, state Ready\",\"seconds\":0.76},{\"name\":\"poll-lock\",\"status\":\"ok\",\"detail\":\"holder pid 0 alive=False, age 1.7 min\",\"seconds\":0.02},{\"name\":\"mailbox\",\"status\":\"ok\",\"detail\":\"worker state ran, queued 0\",\"seconds\":0.01},{\"name\":\"poll-diagnostics\",\"status\":\"ok\",\"detail\":\"worker report age 11.7 min\",\"seconds\":0.01},{\"name\":\"power\",\"status\":\"repaired\",\"detail\":\"standby/hibernate timeouts on AC and DC set to 0 (never); a sleeping desk is a silent desk\",\"seconds\":0.21},{\"name\":\"panel\",\"status\":\"ok\",\"detail\":\"127.0.0.1:18765 answering\",\"seconds\":2.2}]}"
 }
