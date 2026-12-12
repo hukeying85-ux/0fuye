@@ -1,0 +1,43 @@
+{
+  "source_dir": "C:/cgmd/0fuye/media/refs/yierbubu/round13_agent",
+  "source_index": 1,
+  "prompt": "Create a new cherry blossom park picnic scene with the same two characters in the reference. Keep both characters identical to the reference: same facial features, head and body shapes, ears, colors, proportions, expressions, black bow, linework and picture-book style. Replace the laundry room with a sunny park, pink cherry blossoms, picnic blanket and fruit. No text, no lettering, no watermark.",
+  "experiments": [
+    {
+      "name": "identity_sweep_d35",
+      "width": 768,
+      "height": 1376,
+      "denoise": 0.35,
+      "seed": 77095001,
+      "steps": 10,
+      "cfg": 1.0,
+      "sampler": "res_multistep",
+      "scheduler": "simple",
+      "shift": 3.1
+    },
+    {
+      "name": "identity_sweep_d50",
+      "width": 768,
+      "height": 1376,
+      "denoise": 0.5,
+      "seed": 77095001,
+      "steps": 10,
+      "cfg": 1.0,
+      "sampler": "res_multistep",
+      "scheduler": "simple",
+      "shift": 3.1
+    },
+    {
+      "name": "identity_sweep_d65",
+      "width": 768,
+      "height": 1376,
+      "denoise": 0.65,
+      "seed": 77095001,
+      "steps": 10,
+      "cfg": 1.0,
+      "sampler": "res_multistep",
+      "scheduler": "simple",
+      "shift": 3.1
+    }
+  ]
+}
