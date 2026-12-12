@@ -1,0 +1,33 @@
+{
+    "schema":  "cgmd.mailbox.result.v1",
+    "id":  "20261212T043857-00a9",
+    "kind":  "krea2",
+    "status":  "fail",
+    "summary":  "krea2 experiments -\u003e fail: Krea2 experiment batch failed",
+    "detail":  {
+                   "receipt":  {
+                                   "schema":  "cgmd.krea2.experiments.v1",
+                                   "ok":  false,
+                                   "experiments":  [
+
+                                                   ],
+                                   "error":  "RuntimeError: source image not found: C:\\cgmd\\0fuye\\media\\refs\\yierbubu\\round3_inpaint\\wonky_cup_facealpha.png",
+                                   "summary":  "Krea2 experiment batch failed",
+                                   "seconds":  0.0
+                               },
+                   "exit_code":  1,
+                   "seconds":  0.236364,
+                   "outdir":  "C:\\cgmd\\0fuye\\results\\cgmd\\krea2\\20261212-124025",
+                   "media_dir":  "C:\\cgmd\\0fuye\\media\\krea2\\20261212-124025"
+               },
+    "logs_tail":  [
+                      "CGMD_EXIT_CODE=1 "
+                  ],
+    "note":  "Krea2 masked inpaint method pilot; capture a real desktop screenshot during the active run",
+    "requested_by":  "user",
+    "peer":  "hukeying85-ux/0fuye#arena/7ed6241a-0fuye",
+    "worker":  "DESKTOP-IEUDGS5",
+    "started_at":  "2026-12-12T12:40:25+08:00",
+    "finished_at":  "2026-12-12T12:40:26+08:00",
+    "seconds":  0.52
+}
