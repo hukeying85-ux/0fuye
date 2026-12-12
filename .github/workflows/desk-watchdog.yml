@@ -1,0 +1,130 @@
+name: desk watchdog
+
+# Why this workflow exists
+# ------------------------
+# `desk zero-touch` deploys and dispatches; it assumes the desk answers.  On
+# 2026-12-03 the desk went silent for three hours - heartbeat 179 min old, six
+# queued jobs without receipts - and nothing noticed, nothing healed, nobody was
+# told.  This workflow is the off-machine half of the self-heal chain:
+#
+#   1. check   read the stamps the desk publishes and decide alive/stale/down
+#              (core/desk_watchdog.py).  Read-only, ~20 s.
+#   2. heal    when the desk is not answering: queue a `deskfix` job on the
+#              caller's own jobs ref, drop `results/status/desk_heal_request.json`
+#              on the branch the desk actually polls - the one channel the poll
+#              loop reads *before* the mailbox worker, so a wedged worker cannot
+#              hide it - and escalate to the phone over ntfy once the silence is
+#              older than the threshold.
+#   3. record  publish `results/status/desk_watchdog.json` on `hub/watchdog`, so
+#              the next reader sees the evidence instead of guessing.
+#
+# It cannot boot a machine that is powered off.  What it can do is leave a repair
+# on every branch the desk reads, tell the phone, and keep the record.
+#
+# Schedules only fire for a workflow that exists on the default branch, so until
+# this file is merged into `main` it is driven by `workflow_dispatch` (and by the
+# desk-side CGMD-Hub-Watchdog task, which needs no schedule at all).
+
+on:
+  schedule:
+    # every 15 minutes, offset from desk-zero-touch (13,43) so the two never
+    # queue up behind each other
+    - cron: "7,22,37,52 * * * *"
+  workflow_dispatch:
+    inputs:
+      heal:
+        description: "heal when the desk is not answering"
+        type: boolean
+        default: true
+      notify:
+        description: "escalate to the phone (ntfy) when the desk is silent"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+concurrency:
+  # a heal in flight must not be cancelled by the next tick: it is the thing that
+  # leaves a repair on the branch. Queued ticks are dropped instead.
+  group: desk-watchdog
+  cancel-in-progress: false
+
+env:
+  PYTHONUNBUFFERED: "1"
+  # Only used as the scheduled run's starting checkout; the step below replaces it
+  # with whatever branch actually carries the watchdog.
+  WORKER_BRANCH: arena/7a7d9004-0fuye
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: "checkout (the watchdog reads refs, so any tree with the file works)"
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          # A scheduled run starts on the default branch, which may be months old
+          # and may not carry the watchdog at all; the next step replaces it with
+          # whatever branch does.  A dispatch always starts on its own branch.
+          ref: ${{ github.event_name == 'schedule' && env.WORKER_BRANCH || github.ref }}
+
+      - name: "make sure the checkout carries the watchdog"
+        run: |
+          set -euo pipefail
+          git fetch --quiet --no-tags origin '+refs/heads/*:refs/remotes/origin/*' || true
+          if [ ! -f core/desk_watchdog.py ]; then
+            # The default branch is a month old and the scheduled ref may have
+            # been deleted: fall back to the newest branch that carries the module.
+            for branch in $(git for-each-ref --sort=-committerdate --format='%(refname:short)' 'refs/remotes/origin/arena/*'); do
+              if git cat-file -e "${branch}:core/desk_watchdog.py" 2>/dev/null; then
+                git switch --quiet --detach "${branch}"
+                echo "watchdog loaded from ${branch}"
+                break
+              fi
+            done
+          fi
+          test -f core/desk_watchdog.py || { echo "::error::no branch carries core/desk_watchdog.py"; exit 1; }
+
+      - name: offline tests for the watchdog
+        run: |
+          python3 -m pip install --quiet pytest pyyaml
+          tests=""
+          for candidate in tests/test_desk_watchdog.py tests/test_desk_selfheal.py; do
+            [ -f "$candidate" ] && tests="$tests $candidate"
+          done
+          if [ -n "$tests" ]; then
+            # shellcheck disable=SC2086
+            python3 -m pytest -q $tests
+          else
+            echo "::warning::no watchdog tests on this branch, skipping"
+          fi
+
+      - name: "check the desk (read-only)"
+        id: check
+        continue-on-error: true   # exit 10/11/12 are the diagnosis, not a failure
+        run: |
+          python3 -m core.desk_watchdog check --json | tee /tmp/watchdog.json || true
+          verdict=$(python3 -c 'import json;print(json.load(open("/tmp/watchdog.json")).get("verdict","unknown"))' 2>/dev/null || echo unknown)
+          echo "verdict=$verdict" >> "$GITHUB_OUTPUT"
+          echo "### desk watchdog: $verdict" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: "heal: queue a deskfix, drop a heal request, escalate to the phone"
+        if: steps.check.outputs.verdict != 'alive' && (github.event_name != 'workflow_dispatch' || inputs.heal)
+        continue-on-error: true
+        run: |
+          notify_flag=""
+          if [ "${{ github.event_name != 'workflow_dispatch' || inputs.notify }}" = "false" ]; then
+            notify_flag="--no-notify"
+          fi
+          python3 -m core.desk_watchdog heal --json $notify_flag --origin "github-actions:${GITHUB_REF_NAME}" | tee /tmp/heal.json || true
+          {
+            echo '```json'
+            cat /tmp/heal.json 2>/dev/null || echo '{}'
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: "nothing to do"
+        if: steps.check.outputs.verdict == 'alive'
+        run: echo "the desk answered recently; no heal dispatched" | tee -a "$GITHUB_STEP_SUMMARY"

@@ -1,0 +1,88 @@
+{
+ "action": "experiments",
+ "spec": {
+  "source_dir": "C:/cgmd/0fuye/media/refs/yierbubu/round13",
+  "source_index": 1,
+  "prompt": "masterpiece, best quality, very aesthetic, cute picture-book bears",
+  "experiments": [
+   {
+    "name": "ref127_star_charging",
+    "width": 768,
+    "height": 1376,
+    "denoise": 0.58,
+    "seed": 77094060,
+    "steps": 10,
+    "cfg": 1.0,
+    "sampler": "res_multistep",
+    "scheduler": "simple",
+    "shift": 3.1,
+    "prompt": "masterpiece, best quality, very aesthetic, cute children's picture-book illustration, single vertical comic panel, the exact same two characters as the reference image: a small white panda-like bear with round black ears, a black neck scarf, tiny black eyes and pink cheeks, and a small light-brown bear with round ears and yellow cheeks; keep their faces, body proportions, colors and outfits identical to the reference; thick clean outlines, soft pastel colors, gentle shading, warm storybook lighting, charming miniature magical everyday scene; a rooftop at night, the two bears plug a string of little stars into a heart-shaped charger while the sleepy moon watches, glowing cables; both characters fully visible, balanced composition, clean background, no text, no letters, no speech bubbles, no logo, no watermark."
+   },
+   {
+    "name": "ref127_dawn_delivery",
+    "width": 768,
+    "height": 1376,
+    "denoise": 0.58,
+    "seed": 77094061,
+    "steps": 10,
+    "cfg": 1.0,
+    "sampler": "res_multistep",
+    "scheduler": "simple",
+    "shift": 3.1,
+    "prompt": "masterpiece, best quality, very aesthetic, cute children's picture-book illustration, single vertical comic panel, the exact same two characters as the reference image: a small white panda-like bear with round black ears, a black neck scarf, tiny black eyes and pink cheeks, and a small light-brown bear with round ears and yellow cheeks; keep their faces, body proportions, colors and outfits identical to the reference; thick clean outlines, soft pastel colors, gentle shading, warm storybook lighting, charming miniature magical everyday scene; a windowsill at first light, the white bear lifts the fully charged moon back into the sky while the brown bear hands up a tiny wrench, pink dawn clouds; both characters fully visible, balanced composition, clean background, no text, no letters, no speech bubbles, no logo, no watermark."
+   },
+   {
+    "name": "ref128_rainbow_tailor",
+    "width": 768,
+    "height": 1376,
+    "denoise": 0.58,
+    "seed": 77094070,
+    "steps": 10,
+    "cfg": 1.0,
+    "sampler": "res_multistep",
+    "scheduler": "simple",
+    "shift": 3.1,
+    "prompt": "masterpiece, best quality, very aesthetic, cute children's picture-book illustration, single vertical comic panel, the exact same two characters as the reference image: a small white panda-like bear with round black ears, a black neck scarf, tiny black eyes and pink cheeks, and a small light-brown bear with round ears and yellow cheeks; keep their faces, body proportions, colors and outfits identical to the reference; thick clean outlines, soft pastel colors, gentle shading, warm storybook lighting, charming miniature magical everyday scene; a tailor workshop full of hanging rainbow fabrics, the white bear pedals a sewing machine while the brown bear irons a rainbow scarf, spools and buttons; both characters fully visible, balanced composition, clean background, no text, no letters, no speech bubbles, no logo, no watermark."
+   },
+   {
+    "name": "ref128_kite_mending",
+    "width": 768,
+    "height": 1376,
+    "denoise": 0.58,
+    "seed": 77094071,
+    "steps": 10,
+    "cfg": 1.0,
+    "sampler": "res_multistep",
+    "scheduler": "simple",
+    "shift": 3.1,
+    "prompt": "masterpiece, best quality, very aesthetic, cute children's picture-book illustration, single vertical comic panel, the exact same two characters as the reference image: a small white panda-like bear with round black ears, a black neck scarf, tiny black eyes and pink cheeks, and a small light-brown bear with round ears and yellow cheeks; keep their faces, body proportions, colors and outfits identical to the reference; thick clean outlines, soft pastel colors, gentle shading, warm storybook lighting, charming miniature magical everyday scene; a breezy meadow, the two bears mend a torn rainbow kite and test its tail together, kite string loops in the wind; both characters fully visible, balanced composition, clean background, no text, no letters, no speech bubbles, no logo, no watermark."
+   },
+   {
+    "name": "ref129_deep_sea",
+    "width": 768,
+    "height": 1376,
+    "denoise": 0.58,
+    "seed": 77094080,
+    "steps": 10,
+    "cfg": 1.0,
+    "sampler": "res_multistep",
+    "scheduler": "simple",
+    "shift": 3.1,
+    "prompt": "masterpiece, best quality, very aesthetic, cute children's picture-book illustration, single vertical comic panel, the exact same two characters as the reference image: a small white panda-like bear with round black ears, a black neck scarf, tiny black eyes and pink cheeks, and a small light-brown bear with round ears and yellow cheeks; keep their faces, body proportions, colors and outfits identical to the reference; thick clean outlines, soft pastel colors, gentle shading, warm storybook lighting, charming miniature magical everyday scene; a coral sea adventure, the bubble submarine glides past coral and little fish, the white bear steers while the brown bear waves at a seahorse, bubbles rising; both characters fully visible, balanced composition, clean background, no text, no letters, no speech bubbles, no logo, no watermark."
+   },
+   {
+    "name": "ref129_beach_castle",
+    "width": 768,
+    "height": 1376,
+    "denoise": 0.58,
+    "seed": 77094081,
+    "steps": 10,
+    "cfg": 1.0,
+    "sampler": "res_multistep",
+    "scheduler": "simple",
+    "shift": 3.1,
+    "prompt": "masterpiece, best quality, very aesthetic, cute children's picture-book illustration, single vertical comic panel, the exact same two characters as the reference image: a small white panda-like bear with round black ears, a black neck scarf, tiny black eyes and pink cheeks, and a small light-brown bear with round ears and yellow cheeks; keep their faces, body proportions, colors and outfits identical to the reference; thick clean outlines, soft pastel colors, gentle shading, warm storybook lighting, charming miniature magical everyday scene; a sunny beach, the bubble submarine rests like a glass dome on the sand while the two bears build a sandcastle beside it, a small crab watches; both characters fully visible, balanced composition, clean background, no text, no letters, no speech bubbles, no logo, no watermark."
+   }
+  ]
+ }
+}

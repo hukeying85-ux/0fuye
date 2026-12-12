@@ -1,0 +1,178 @@
+{
+  "branches": [
+    {
+      "arena_scan": true,
+      "branch": "arena/32cd826e-0fuye",
+      "client": true,
+      "desk_branch": true,
+      "is_arena": true,
+      "queued": 0,
+      "sha": "7291a84",
+      "worker": true
+    },
+    {
+      "arena_scan": true,
+      "branch": "arena/3a8e0140-0fuye",
+      "client": false,
+      "desk_branch": false,
+      "is_arena": true,
+      "queued": 0,
+      "sha": "38688dd",
+      "worker": true
+    },
+    {
+      "arena_scan": true,
+      "branch": "arena/41f575b6-0fuye",
+      "client": false,
+      "desk_branch": false,
+      "is_arena": true,
+      "queued": 0,
+      "sha": "044413e",
+      "worker": true
+    },
+    {
+      "arena_scan": false,
+      "branch": "arena/47e29393-0fuye",
+      "client": false,
+      "desk_branch": false,
+      "is_arena": true,
+      "queued": 0,
+      "sha": "8b1d3a4",
+      "worker": true
+    },
+    {
+      "arena_scan": true,
+      "branch": "arena/5308c7fc-0fuye",
+      "client": false,
+      "desk_branch": false,
+      "is_arena": true,
+      "queued": 0,
+      "sha": "8b045bc",
+      "worker": true
+    },
+    {
+      "arena_scan": true,
+      "branch": "arena/6d1134b9-0fuye",
+      "client": false,
+      "desk_branch": false,
+      "is_arena": true,
+      "queued": 0,
+      "sha": "e96f3a2",
+      "worker": true
+    },
+    {
+      "arena_scan": true,
+      "branch": "arena/7a7d9004-0fuye",
+      "client": true,
+      "desk_branch": false,
+      "is_arena": true,
+      "queued": 0,
+      "sha": "c23887d",
+      "worker": true
+    },
+    {
+      "arena_scan": false,
+      "branch": "arena/7a7d9004-0fuye-jobs",
+      "client": false,
+      "desk_branch": false,
+      "is_arena": true,
+      "queued": 1,
+      "sha": "4c0f0e5",
+      "worker": false
+    },
+    {
+      "arena_scan": false,
+      "branch": "arena/7ed6241a-0fuye",
+      "client": false,
+      "desk_branch": false,
+      "is_arena": true,
+      "queued": 1,
+      "sha": "df9a7e7",
+      "worker": false
+    },
+    {
+      "arena_scan": true,
+      "branch": "arena/88ba3795-0fuye",
+      "client": false,
+      "desk_branch": false,
+      "is_arena": true,
+      "queued": 0,
+      "sha": "2cc819d",
+      "worker": true
+    },
+    {
+      "arena_scan": true,
+      "branch": "arena/e0596827-0fuye",
+      "client": false,
+      "desk_branch": false,
+      "is_arena": true,
+      "queued": 0,
+      "sha": "2228076",
+      "worker": true
+    },
+    {
+      "arena_scan": false,
+      "branch": "arena/e45a6b66-0fuye",
+      "client": false,
+      "desk_branch": false,
+      "is_arena": true,
+      "queued": 0,
+      "sha": "957f2f9",
+      "worker": true
+    },
+    {
+      "arena_scan": false,
+      "branch": "hub/mailbox",
+      "client": false,
+      "desk_branch": false,
+      "is_arena": false,
+      "queued": 0,
+      "sha": "69293e4",
+      "worker": false
+    },
+    {
+      "arena_scan": true,
+      "branch": "main",
+      "client": false,
+      "desk_branch": false,
+      "is_arena": false,
+      "queued": 0,
+      "sha": "73d0fa4",
+      "worker": true
+    }
+  ],
+  "desk": {
+    "age_minutes": 2.1,
+    "alive": true,
+    "all_branches": true,
+    "branch": "arena/32cd826e-0fuye",
+    "caps": {
+      "arena_scan": true,
+      "files": true,
+      "kinds": [
+        "comic",
+        "deskdiag",
+        "deskfix",
+        "files",
+        "gmx",
+        "ping",
+        "pipeline",
+        "selfcheck",
+        "shell",
+        "smoke",
+        "sync"
+      ],
+      "pipeline": true,
+      "shell": true,
+      "shell_kind": true,
+      "source": "skills/cgmd-hub/runner/Invoke-CgmdMailbox.ps1",
+      "worker": true
+    },
+    "peer_repos": [
+      "hukeying85-ux/JevHarness",
+      "hukeying85-ux/0fuye#arena/7ed6241a-0fuye"
+    ]
+  },
+  "generated_at": "2026-12-02T01:46:52+00:00",
+  "schema": "cgmd.desk.reach.v1"
+}

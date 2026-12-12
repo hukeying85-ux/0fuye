@@ -1,0 +1,8 @@
+{
+  "schema": "cgmd.krea2.experiments.v1",
+  "ok": false,
+  "experiments": [],
+  "error": "ValueError: spec.source_index is outside the available image list (C:\\cgmd\\0fuye\\media\\refs\\yierbubu\\round13_agent, C:\\cgmd\\0fuye\\results\\cgmd\\douyin\\round13_agent, C:\\cgmd\\0fuye\\media\\refs\\douyin\\round13_agent)",
+  "summary": "Krea2 experiment batch failed",
+  "seconds": 0.0
+}

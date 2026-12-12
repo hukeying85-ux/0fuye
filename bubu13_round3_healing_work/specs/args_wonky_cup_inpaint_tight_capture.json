@@ -1,0 +1,56 @@
+{
+  "action": "experiments",
+  "spec": {
+    "source": "C:/cgmd/0fuye/media/refs/yierbubu/round3_inpaint/wonky_cup_facealpha_tight.png",
+    "capture_desktop": true,
+    "prompt": "On the transparent oval only, paint one continuous warm medium-caramel fur surface matching the immediately surrounding face color and its subtle paper grain. Keep the oval flat and seamless with the surrounding caramel face; it is not a separate muzzle, snout, or light-colored patch. Place exactly one tiny thin dark-brown upward-curved smile stroke near the lower center of the oval. No nose and no other facial marks. Preserve both existing eyes, both golden cheek circles, the face outline, all opaque source pixels, and every scene detail. Kani2reR.",
+    "loras": [],
+    "experiments": [
+      {
+        "name": "wonky_cup_inpaint_tight_d72",
+        "seed": 88116001,
+        "width": 1024,
+        "height": 1536,
+        "denoise": 0.72,
+        "steps": 20,
+        "cfg": 1.0,
+        "sampler": "res_multistep",
+        "scheduler": "simple",
+        "shift": 3.1,
+        "inpaint": true,
+        "grow_mask_by": 0,
+        "loras": []
+      },
+      {
+        "name": "wonky_cup_inpaint_tight_d88",
+        "seed": 88116001,
+        "width": 1024,
+        "height": 1536,
+        "denoise": 0.88,
+        "steps": 20,
+        "cfg": 1.0,
+        "sampler": "res_multistep",
+        "scheduler": "simple",
+        "shift": 3.1,
+        "inpaint": true,
+        "grow_mask_by": 0,
+        "loras": []
+      },
+      {
+        "name": "wonky_cup_inpaint_tight_d98",
+        "seed": 88116001,
+        "width": 1024,
+        "height": 1536,
+        "denoise": 0.98,
+        "steps": 20,
+        "cfg": 1.0,
+        "sampler": "res_multistep",
+        "scheduler": "simple",
+        "shift": 3.1,
+        "inpaint": true,
+        "grow_mask_by": 0,
+        "loras": []
+      }
+    ]
+  }
+}

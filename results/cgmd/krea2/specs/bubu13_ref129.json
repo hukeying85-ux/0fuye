@@ -1,0 +1,47 @@
+{
+  "source_dir": "C:/cgmd/0fuye/media/refs/yierbubu/round13",
+  "source_index": 9,
+  "prompt": "masterpiece, best quality, very aesthetic, cute children's picture-book illustration, single vertical comic panel, the exact same two characters as the reference image: a small white panda-like bear with round black ears, a black neck scarf, tiny black eyes and pink cheeks, and a small light-brown bear with round ears and yellow cheeks; keep their faces, body proportions, colors and outfits identical to the reference; thick clean outlines, soft pastel colors, gentle shading, warm storybook lighting, charming miniature magical everyday scene;",
+  "experiments": [
+    {
+      "name": "ref129_deep_sea",
+      "width": 768,
+      "height": 1376,
+      "denoise": 0.58,
+      "seed": 77094080,
+      "steps": 10,
+      "cfg": 1.0,
+      "sampler": "res_multistep",
+      "scheduler": "simple",
+      "shift": 3.1,
+      "prompt": "masterpiece, best quality, very aesthetic, cute children's picture-book illustration, single vertical comic panel, the exact same two characters as the reference image: a small white panda-like bear with round black ears, a black neck scarf, tiny black eyes and pink cheeks, and a small light-brown bear with round ears and yellow cheeks; keep their faces, body proportions, colors and outfits identical to the reference; thick clean outlines, soft pastel colors, gentle shading, warm storybook lighting, charming miniature magical everyday scene; a coral sea adventure, the bubble submarine glides past coral and little fish, the white bear steers while the brown bear waves at a seahorse, bubbles rising; both characters fully visible, balanced composition, clean background, no text, no letters, no speech bubbles, no logo, no watermark."
+    },
+    {
+      "name": "ref129_beach_castle",
+      "width": 768,
+      "height": 1376,
+      "denoise": 0.58,
+      "seed": 77094081,
+      "steps": 10,
+      "cfg": 1.0,
+      "sampler": "res_multistep",
+      "scheduler": "simple",
+      "shift": 3.1,
+      "prompt": "masterpiece, best quality, very aesthetic, cute children's picture-book illustration, single vertical comic panel, the exact same two characters as the reference image: a small white panda-like bear with round black ears, a black neck scarf, tiny black eyes and pink cheeks, and a small light-brown bear with round ears and yellow cheeks; keep their faces, body proportions, colors and outfits identical to the reference; thick clean outlines, soft pastel colors, gentle shading, warm storybook lighting, charming miniature magical everyday scene; a sunny beach, the bubble submarine rests like a glass dome on the sand while the two bears build a sandcastle beside it, a small crab watches; both characters fully visible, balanced composition, clean background, no text, no letters, no speech bubbles, no logo, no watermark."
+    }
+  ],
+  "notes_zh": {
+    "source_number": 129,
+    "variant_count": 2,
+    "variants": [
+      {
+        "slug": "deep_sea",
+        "scene_zh_note": "a coral sea adventure, the bubble submarine glides past coral and little fish, the white bear steers while the brown bear waves at a seahorse, bubbles rising"
+      },
+      {
+        "slug": "beach_castle",
+        "scene_zh_note": "a sunny beach, the bubble submarine rests like a glass dome on the sand while the two bears build a sandcastle beside it, a small crab watches"
+      }
+    ]
+  }
+}

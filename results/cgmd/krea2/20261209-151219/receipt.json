@@ -1,0 +1,8 @@
+{
+  "schema": "cgmd.krea2.experiments.v1",
+  "ok": false,
+  "experiments": [],
+  "error": "RuntimeError: source image not found: C:\\cgmd\\0fuye\\results\\cgmd\\douyin\\20261208-164315\\鍘熺墖_03_2541x1440.jpg",
+  "summary": "Krea2 experiment batch failed",
+  "seconds": 0.0
+}

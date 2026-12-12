@@ -1,0 +1,8 @@
+{
+  "schema": "cgmd.krea2.experiments.v1",
+  "ok": false,
+  "experiments": [],
+  "error": "RuntimeError: LoRA file(s) missing from F:\\cgmd\\models\\ComfyUI\\models\\loras: anime_in_real (available: Krea_2_in_real_krea2_3320272_epoch_20.safetensors, krea2-masterpieces-v51.safetensors)",
+  "summary": "Krea2 experiment batch failed",
+  "seconds": 0.0
+}

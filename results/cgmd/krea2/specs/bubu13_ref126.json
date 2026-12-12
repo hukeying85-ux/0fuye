@@ -1,0 +1,47 @@
+{
+  "source_dir": "C:/cgmd/0fuye/media/refs/yierbubu/round13",
+  "source_index": 6,
+  "prompt": "masterpiece, best quality, very aesthetic, cute children's picture-book illustration, single vertical comic panel, the exact same two characters as the reference image: a small white panda-like bear with round black ears, a black neck scarf, tiny black eyes and pink cheeks, and a small light-brown bear with round ears and yellow cheeks; keep their faces, body proportions, colors and outfits identical to the reference; thick clean outlines, soft pastel colors, gentle shading, warm storybook lighting, charming miniature magical everyday scene;",
+  "experiments": [
+    {
+      "name": "ref126_berry_station",
+      "width": 768,
+      "height": 1376,
+      "denoise": 0.58,
+      "seed": 77094050,
+      "steps": 10,
+      "cfg": 1.0,
+      "sampler": "res_multistep",
+      "scheduler": "simple",
+      "shift": 3.1,
+      "prompt": "masterpiece, best quality, very aesthetic, cute children's picture-book illustration, single vertical comic panel, the exact same two characters as the reference image: a small white panda-like bear with round black ears, a black neck scarf, tiny black eyes and pink cheeks, and a small light-brown bear with round ears and yellow cheeks; keep their faces, body proportions, colors and outfits identical to the reference; thick clean outlines, soft pastel colors, gentle shading, warm storybook lighting, charming miniature magical everyday scene; a tiny strawberry train station, the brown bear waves a conductor flag while the white bear checks little leaf tickets, berry-bunting overhead; both characters fully visible, balanced composition, clean background, no text, no letters, no speech bubbles, no logo, no watermark."
+    },
+    {
+      "name": "ref126_blueberry_tunnel",
+      "width": 768,
+      "height": 1376,
+      "denoise": 0.58,
+      "seed": 77094051,
+      "steps": 10,
+      "cfg": 1.0,
+      "sampler": "res_multistep",
+      "scheduler": "simple",
+      "shift": 3.1,
+      "prompt": "masterpiece, best quality, very aesthetic, cute children's picture-book illustration, single vertical comic panel, the exact same two characters as the reference image: a small white panda-like bear with round black ears, a black neck scarf, tiny black eyes and pink cheeks, and a small light-brown bear with round ears and yellow cheeks; keep their faces, body proportions, colors and outfits identical to the reference; thick clean outlines, soft pastel colors, gentle shading, warm storybook lighting, charming miniature magical everyday scene; the strawberry train speeding through a blueberry tunnel, the white bear shines the headlight while the brown bear watches berry-lights streak past the window; both characters fully visible, balanced composition, clean background, no text, no letters, no speech bubbles, no logo, no watermark."
+    }
+  ],
+  "notes_zh": {
+    "source_number": 126,
+    "variant_count": 2,
+    "variants": [
+      {
+        "slug": "berry_station",
+        "scene_zh_note": "a tiny strawberry train station, the brown bear waves a conductor flag while the white bear checks little leaf tickets, berry-bunting overhead"
+      },
+      {
+        "slug": "blueberry_tunnel",
+        "scene_zh_note": "the strawberry train speeding through a blueberry tunnel, the white bear shines the headlight while the brown bear watches berry-lights streak past the window"
+      }
+    ]
+  }
+}

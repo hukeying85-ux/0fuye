@@ -1,0 +1,47 @@
+{
+  "source_dir": "C:/cgmd/0fuye/media/refs/yierbubu/round13",
+  "source_index": 2,
+  "prompt": "masterpiece, best quality, very aesthetic, cute children's picture-book illustration, single vertical comic panel, the exact same two characters as the reference image: a small white panda-like bear with round black ears, a black neck scarf, tiny black eyes and pink cheeks, and a small light-brown bear with round ears and yellow cheeks; keep their faces, body proportions, colors and outfits identical to the reference; thick clean outlines, soft pastel colors, gentle shading, warm storybook lighting, charming miniature magical everyday scene;",
+  "experiments": [
+    {
+      "name": "ref122_cloud_shepherd",
+      "width": 768,
+      "height": 1376,
+      "denoise": 0.58,
+      "seed": 77094010,
+      "steps": 10,
+      "cfg": 1.0,
+      "sampler": "res_multistep",
+      "scheduler": "simple",
+      "shift": 3.1,
+      "prompt": "masterpiece, best quality, very aesthetic, cute children's picture-book illustration, single vertical comic panel, the exact same two characters as the reference image: a small white panda-like bear with round black ears, a black neck scarf, tiny black eyes and pink cheeks, and a small light-brown bear with round ears and yellow cheeks; keep their faces, body proportions, colors and outfits identical to the reference; thick clean outlines, soft pastel colors, gentle shading, warm storybook lighting, charming miniature magical everyday scene; green hillside at dusk, the white bear herds tiny fluffy cloud-sheep with a cotton-candy wand while the brown bear cuddles one cloud-sheep, pastel sunset sky; both characters fully visible, balanced composition, clean background, no text, no letters, no speech bubbles, no logo, no watermark."
+    },
+    {
+      "name": "ref122_cloud_castle",
+      "width": 768,
+      "height": 1376,
+      "denoise": 0.58,
+      "seed": 77094011,
+      "steps": 10,
+      "cfg": 1.0,
+      "sampler": "res_multistep",
+      "scheduler": "simple",
+      "shift": 3.1,
+      "prompt": "masterpiece, best quality, very aesthetic, cute children's picture-book illustration, single vertical comic panel, the exact same two characters as the reference image: a small white panda-like bear with round black ears, a black neck scarf, tiny black eyes and pink cheeks, and a small light-brown bear with round ears and yellow cheeks; keep their faces, body proportions, colors and outfits identical to the reference; thick clean outlines, soft pastel colors, gentle shading, warm storybook lighting, charming miniature magical everyday scene; a castle built of cotton-candy bricks on a big cloud, the two bears stack candy bricks together with a sugar ladder hanging down, dreamy blue sky; both characters fully visible, balanced composition, clean background, no text, no letters, no speech bubbles, no logo, no watermark."
+    }
+  ],
+  "notes_zh": {
+    "source_number": 122,
+    "variant_count": 2,
+    "variants": [
+      {
+        "slug": "cloud_shepherd",
+        "scene_zh_note": "green hillside at dusk, the white bear herds tiny fluffy cloud-sheep with a cotton-candy wand while the brown bear cuddles one cloud-sheep, pastel sunset sky"
+      },
+      {
+        "slug": "cloud_castle",
+        "scene_zh_note": "a castle built of cotton-candy bricks on a big cloud, the two bears stack candy bricks together with a sugar ladder hanging down, dreamy blue sky"
+      }
+    ]
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "source_dir": "C:/cgmd/0fuye/media/refs/yierbubu/round13",
+  "source_index": 3,
+  "prompt": "masterpiece, best quality, very aesthetic, cute children's picture-book illustration, single vertical comic panel, the exact same two characters as the reference image: a small white panda-like bear with round black ears, a black neck scarf, tiny black eyes and pink cheeks, and a small light-brown bear with round ears and yellow cheeks; keep their faces, body proportions, colors and outfits identical to the reference; thick clean outlines, soft pastel colors, gentle shading, warm storybook lighting, charming miniature magical everyday scene;",
+  "experiments": [
+    {
+      "name": "ref123_rainy_train",
+      "width": 768,
+      "height": 1376,
+      "denoise": 0.58,
+      "seed": 77094020,
+      "steps": 10,
+      "cfg": 1.0,
+      "sampler": "res_multistep",
+      "scheduler": "simple",
+      "shift": 3.1,
+      "prompt": "masterpiece, best quality, very aesthetic, cute children's picture-book illustration, single vertical comic panel, the exact same two characters as the reference image: a small white panda-like bear with round black ears, a black neck scarf, tiny black eyes and pink cheeks, and a small light-brown bear with round ears and yellow cheeks; keep their faces, body proportions, colors and outfits identical to the reference; thick clean outlines, soft pastel colors, gentle shading, warm storybook lighting, charming miniature magical everyday scene; a rainy train platform, the two bears load a little rain-cloud parcel onto a paper-box train and wave goodbye under a clear umbrella, puddles reflect lantern light; both characters fully visible, balanced composition, clean background, no text, no letters, no speech bubbles, no logo, no watermark."
+    },
+    {
+      "name": "ref123_puddle_postman",
+      "width": 768,
+      "height": 1376,
+      "denoise": 0.58,
+      "seed": 77094021,
+      "steps": 10,
+      "cfg": 1.0,
+      "sampler": "res_multistep",
+      "scheduler": "simple",
+      "shift": 3.1,
+      "prompt": "masterpiece, best quality, very aesthetic, cute children's picture-book illustration, single vertical comic panel, the exact same two characters as the reference image: a small white panda-like bear with round black ears, a black neck scarf, tiny black eyes and pink cheeks, and a small light-brown bear with round ears and yellow cheeks; keep their faces, body proportions, colors and outfits identical to the reference; thick clean outlines, soft pastel colors, gentle shading, warm storybook lighting, charming miniature magical everyday scene; an alley after rain, the white bear carries a satchel and delivers a letter while the brown bear splashes in puddles, a faint rainbow in the wet street; both characters fully visible, balanced composition, clean background, no text, no letters, no speech bubbles, no logo, no watermark."
+    }
+  ],
+  "notes_zh": {
+    "source_number": 123,
+    "variant_count": 2,
+    "variants": [
+      {
+        "slug": "rainy_train",
+        "scene_zh_note": "a rainy train platform, the two bears load a little rain-cloud parcel onto a paper-box train and wave goodbye under a clear umbrella, puddles reflect lantern light"
+      },
+      {
+        "slug": "puddle_postman",
+        "scene_zh_note": "an alley after rain, the white bear carries a satchel and delivers a letter while the brown bear splashes in puddles, a faint rainbow in the wet street"
+      }
+    ]
+  }
+}

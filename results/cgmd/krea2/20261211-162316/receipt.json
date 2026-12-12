@@ -1,0 +1,8 @@
+{
+  "schema": "cgmd.krea2.experiments.v1",
+  "ok": false,
+  "experiments": [],
+  "error": "ValueError: spec.source_dir must stay under the Douyin results root",
+  "summary": "Krea2 experiment batch failed",
+  "seconds": 0.0
+}

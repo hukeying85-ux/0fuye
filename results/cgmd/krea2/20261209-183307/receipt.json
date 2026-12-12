@@ -1,0 +1,133 @@
+{
+  "schema": "cgmd.krea2.loras.v1",
+  "action": "download",
+  "loras_root": "F:\\cgmd\\models\\ComfyUI\\models\\loras",
+  "items": [
+    {
+      "id": "anime_in_real",
+      "trigger_hint": "Kani2reR",
+      "civitai_model": 1979448,
+      "civitai_version": 3341474,
+      "file_name": "Krea_2_in_real_krea2_3320272_epoch_20.safetensors",
+      "version_name": "v2.0 - Krea2",
+      "trained_words": [
+        "Kani2reR"
+      ],
+      "base_model": "Krea 2",
+      "expected_bytes": 228588976,
+      "expected_sha256": "3A7D75595231AE8221505C5FE92C3D51E868C2CECBC006791D27F4FBAD57C0D8",
+      "path": "F:\\cgmd\\models\\ComfyUI\\models\\loras\\Krea_2_in_real_krea2_3320272_epoch_20.safetensors",
+      "download": {
+        "ok": true,
+        "path": "F:\\cgmd\\models\\ComfyUI\\models\\loras\\Krea_2_in_real_krea2_3320272_epoch_20.safetensors",
+        "bytes": 228588976,
+        "attempts": [
+          {
+            "url": "https://huggingface.co/Bakanayatsu/noobai-loras/resolve/main/Krea_2_in_real_krea2_3320272_epoch_20.safetensors",
+            "ok": true,
+            "error": null
+          }
+        ]
+      },
+      "bytes": 228588976,
+      "sha256": "3A7D75595231AE8221505C5FE92C3D51E868C2CECBC006791D27F4FBAD57C0D8",
+      "verified": true,
+      "status": "downloaded"
+    },
+    {
+      "id": "nijisis",
+      "trigger_hint": "NijiSIS",
+      "civitai_model": 2863875,
+      "civitai_version": 3375347,
+      "file_name": "NIJISIS_krea2_V_2.safetensors",
+      "version_name": "Krea V.2",
+      "trained_words": [
+        "NijiSIS"
+      ],
+      "base_model": "Krea 2",
+      "expected_bytes": 457113272,
+      "expected_sha256": "9AE9D31A99EC51072D4D639AF6B05B3025CDE1E4FBC2CC0A71D60269F27D3B82",
+      "path": "F:\\cgmd\\models\\ComfyUI\\models\\loras\\NIJISIS_krea2_V_2.safetensors",
+      "download": {
+        "ok": false,
+        "errors": [
+          "https://civitai.com/api/download/models/3375347?fileId=3263606 -> HTTP 401"
+        ],
+        "attempts": [
+          {
+            "url": "https://civitai.com/api/download/models/3375347?fileId=3263606",
+            "ok": false,
+            "error": "https://civitai.com/api/download/models/3375347?fileId=3263606 -> HTTP 401"
+          }
+        ]
+      },
+      "status": "error",
+      "error": "RuntimeError: download failed: unknown"
+    },
+    {
+      "id": "kazutake",
+      "trigger_hint": "kazutake",
+      "civitai_model": 2210902,
+      "civitai_version": 3145974,
+      "file_name": "kazutake-hazano_k2_v1.safetensors",
+      "version_name": "Krea2 v1.0",
+      "trained_words": [
+        "4x0style"
+      ],
+      "base_model": "Krea 2",
+      "expected_bytes": 234702288,
+      "expected_sha256": "0A5AD18D74C9A2AB2DC46C660F12D20E49122B6A789EC4017B4FD0E1F4781C33",
+      "path": "F:\\cgmd\\models\\ComfyUI\\models\\loras\\kazutake-hazano_k2_v1.safetensors",
+      "download": {
+        "ok": false,
+        "errors": [
+          "https://civitai.com/api/download/models/3145974?fileId=3026423 -> HTTP 401"
+        ],
+        "attempts": [
+          {
+            "url": "https://civitai.com/api/download/models/3145974?fileId=3026423",
+            "ok": false,
+            "error": "https://civitai.com/api/download/models/3145974?fileId=3026423 -> HTTP 401"
+          }
+        ]
+      },
+      "status": "error",
+      "error": "RuntimeError: download failed: unknown"
+    },
+    {
+      "id": "masterpiece",
+      "trigger_hint": "masterpiece very aesthetic",
+      "civitai_model": 929497,
+      "civitai_version": 3077110,
+      "file_name": "krea2-masterpieces-v51.safetensors",
+      "version_name": "v5.1 [krea2]",
+      "trained_words": [
+        "masterpiece",
+        "very aesthetic"
+      ],
+      "base_model": "Krea 2",
+      "expected_bytes": 214750256,
+      "expected_sha256": "43C97C9EBFD6F7BBD78D93E15F9B70A7B03667698FB2A9CDEEF83FA84FA7D767",
+      "path": "F:\\cgmd\\models\\ComfyUI\\models\\loras\\krea2-masterpieces-v51.safetensors",
+      "download": {
+        "ok": true,
+        "path": "F:\\cgmd\\models\\ComfyUI\\models\\loras\\krea2-masterpieces-v51.safetensors",
+        "bytes": 214750256,
+        "attempts": [
+          {
+            "url": "https://huggingface.co/k2loras/krea2-lora-archive/resolve/main/2026-06-28/Krea-2/929497_Aesthetic-Quality-Modifiers---Masterpiece/3077110/krea2-masterpieces-v51.safetensors",
+            "ok": true,
+            "error": null
+          }
+        ]
+      },
+      "bytes": 214750256,
+      "sha256": "43C97C9EBFD6F7BBD78D93E15F9B70A7B03667698FB2A9CDEEF83FA84FA7D767",
+      "verified": true,
+      "status": "downloaded"
+    }
+  ],
+  "ok": false,
+  "summary": "download: 2/4 ready (downloaded, error, error, downloaded)",
+  "seconds": 143.26
+}

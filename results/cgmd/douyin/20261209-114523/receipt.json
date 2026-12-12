@@ -1,0 +1,22 @@
+{
+  "ok": false,
+  "schema": "cgmd.douyin.v1",
+  "action": "video",
+  "stage": "video-download",
+  "url": "https://v.douyin.com/fsubHUc4TYA/",
+  "final_url": "https://www.iesdouyin.com/share/video/7702027727570855346/?from_ssr=1&video_share_track_ver=&did=MS4wLjABAAAAYe19KxLn30xW_4AE1gqq56SBTm6RIblbwRFEvG-M3EU&mid=7702027722302049087&ts=1796708357&share_track_info=%7B%22link_description_type%22:%22%22%7D&region=CN&share_sign=.amQAdF6kM5VIED0eTXzufaS5m01nUyxrRrvGTTnWho-&tt_from=copy&with_sec_did=1&from_aid=1128&titleType=title&utm_source=copy&utm_medium=ios&activity_info=%7B%22social_share_time%22:%221796708503%22,%22social_author_id%22:%22111262338100%22,%22social_share_id%22:%221414446414568560_1796708503%22,%22social_share_user_id%22:%221414446414568560%22%7D&timestamp=1796708504&share_version=410100&ug_share_id=c968c2c99777_1796708508089&u_code=1b36l197cbf1&iid=MS4wLjABAAAA6N_Dz-DI4v-DAjW9UZ6to6AWuYg77vSysGCiXifZzCVuj6QOWaDG09T7zFYhT6k3&utm_campaign=client_share&app=aweme",
+  "note_id": "7702027727570855346",
+  "title": "",
+  "author": "",
+  "outdir": "C:\\cgmd\\0fuye\\results\\cgmd\\douyin\\20261209-114523",
+  "count": 0,
+  "files": [],
+  "attempts": [
+    {
+      "engine": "yt-dlp",
+      "error": "RuntimeError: yt-dlp is not installed or not on PATH"
+    }
+  ],
+  "summary": "0 个视频候选（未证实无水印/原始上传） -> C:\\cgmd\\0fuye\\results\\cgmd\\douyin\\20261209-114523",
+  "seconds": 0.1
+}
