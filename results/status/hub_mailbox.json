@@ -1,6 +1,6 @@
 {
     "schema":  "cgmd.mailbox.worker.v1",
-    "generated_at":  "2026-12-12T19:53:01+08:00",
+    "generated_at":  "2026-12-12T19:58:12+08:00",
     "host":  "DESKTOP-IEUDGS5",
     "ref":  "hub/mailbox",
     "state":  "ran",
@@ -178,9 +178,6 @@
                      "selftest-20261210T132718":  1
                  },
     "log_tail":  [
-                     "所在位置 C:\\cgmd\\0fuye\\skills\\cgmd-hub\\runner\\Invoke-Cgm | arena/7ed6241a-0fuye: branch not published yet",
-                     "2026-12-12 17:01:37 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-12 17:06:37 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-12 17:10:29 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-12 17:14:37 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-12 17:18:29 [INFO] mailbox: 0 queued, running at most 1",
@@ -237,14 +234,18 @@
                      "2026-12-12 19:43:39 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-12 19:45:51 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/4e1c3d5c-0fuye] job 20261212T114540-c001 (unknown) -\u003e error: peer request JSON could not be parsed",
                      "2026-12-12 19:48:39 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-12 19:50:54 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/4e1c3d5c-0fuye] job 20261212T114540-c002 (unknown) -\u003e error: peer request JSON could not be parsed"
+                     "2026-12-12 19:50:54 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/4e1c3d5c-0fuye] job 20261212T114540-c002 (unknown) -\u003e error: peer request JSON could not be parsed",
+                     "2026-12-12 19:53:29 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-12 19:55:33 [INFO] job kind=deskfix",
+                     "2026-12-12 19:56:00 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/4e1c3d5c-0fuye] job 20261212T115141-d001 (deskfix) -\u003e ok: panel up | boot task trigger 1 | launched True | self-heal repaired | branch arena/4e1c3d5c-0fuye"
                  ],
     "call_tail":  [
 
                   ],
     "peer_repos":  [
-                       "hukeying85-ux/JevHarness",
+                       "hukeying85-ux/0fuye#arena/4e1c3d5c-0fuye",
                        "hukeying85-ux/0fuye#arena/7ed6241a-0fuye",
+                       "hukeying85-ux/JevHarness",
                        "hukeying85-ux/leanrea",
                        "hukeying85-ux/EAgentX",
                        "hukeying85-ux/FDE-the-Guidance-Book-of-Forward-Deployed-Engineer",
@@ -406,13 +407,20 @@
               ],
     "processed":  [
                       {
-                          "id":  "20261212T114540-c002",
-                          "kind":  "unknown",
-                          "status":  "error",
-                          "summary":  "peer request JSON could not be parsed"
+                          "id":  "20261212T115141-d001",
+                          "kind":  "deskfix",
+                          "status":  "ok",
+                          "summary":  "panel up | boot task trigger 1 | launched True | self-heal repaired | branch arena/4e1c3d5c-0fuye"
                       }
                   ],
     "recent":  [
+                   {
+                       "id":  "20261212T115141-d001",
+                       "kind":  "deskfix",
+                       "status":  "ok",
+                       "summary":  "panel up | boot task trigger 1 | launched True | self-heal repaired | branch arena/4e1c3d5c-0fuye",
+                       "finished_at":  "2026-12-12T19:56:00+08:00"
+                   },
                    {
                        "id":  "20261212T114540-c002",
                        "kind":  "unknown",
@@ -545,13 +553,6 @@
                        "status":  "ok",
                        "summary":  "krea2 experiments -\u003e ok: 4/4 Krea2 experiments generated",
                        "finished_at":  "2026-12-12T11:49:17+08:00"
-                   },
-                   {
-                       "id":  "20261212T033213-9d71",
-                       "kind":  "krea2",
-                       "status":  "ok",
-                       "summary":  "krea2 experiments -\u003e ok: 4/4 Krea2 experiments generated",
-                       "finished_at":  "2026-12-12T11:40:15+08:00"
                    }
                ]
 }
