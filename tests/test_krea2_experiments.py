@@ -246,4 +246,5 @@ def test_desktop_capture_helper_uses_an_interactive_task_and_real_screen_capture
     assert 'Start-ScheduledTask' in helper
     assert 'CopyFromScreen' in helper
     assert 'http://127.0.0.1:8197/' in helper
+    assert 'Start-Sleep -Seconds 20' in helper
     assert 'Unregister-ScheduledTask' in helper

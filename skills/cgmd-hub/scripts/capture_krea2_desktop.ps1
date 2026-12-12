@@ -40,7 +40,10 @@ function Capture-InteractiveScreen {
     # Open the local ComfyUI UI while the first Krea2 sampler is active, so the
     # photo documents a real run state rather than a synthetic status card.
     Start-Process -FilePath 'http://127.0.0.1:8197/' | Out-Null
-    Start-Sleep -Seconds 5
+    # The first ComfyUI frontend load can take longer than the sampler startup.
+    # Wait for it to leave its loading splash so the physical capture can show
+    # the active UI/queue state, not just a browser navigation in progress.
+    Start-Sleep -Seconds 20
 
     $screen = [System.Windows.Forms.Screen]::PrimaryScreen
     if ($null -eq $screen) {
