@@ -268,6 +268,18 @@ def ffmpeg_path(log=None) -> Optional[str]:
         return None
 
 
+def unet_motion_api() -> Dict[str, Any]:
+    """Report the installed AnimateDiff UNet signature without loading weights."""
+    try:
+        import inspect
+        from diffusers.models.unets.unet_motion_model import UNetMotionModel
+        parameters = list(inspect.signature(UNetMotionModel.forward).parameters)
+        return {"class": "UNetMotionModel", "forward_parameters": parameters,
+                "accepts_num_frames": "num_frames" in parameters}
+    except Exception as exc:                           # noqa: BLE001 - survey is read-only
+        return {"error": "%s: %s" % (type(exc).__name__, str(exc)[:240])}
+
+
 def gpu_info() -> Dict[str, Any]:
     report: Dict[str, Any] = {"nvidia_smi": None, "devices": [], "torch": None}
     exe = shutil.which("nvidia-smi")
@@ -316,6 +328,7 @@ def survey(root: Path, work: Path) -> Dict[str, Any]:
         "packages": {name: module_version(name) for name in
                      ("torch", "diffusers", "transformers", "accelerate",
                       "imageio", "imageio-ffmpeg", "safetensors")},
+        "unet_motion_api": unet_motion_api(),
         "ffmpeg": ffmpeg_path(), "models": files,
         "free_bytes": models.free_bytes(work), "free_human": models.human(models.free_bytes(work)),
         "time": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
@@ -648,11 +661,13 @@ with torch.no_grad():
     for t in timesteps[start_idx:]:
         model_in = torch.cat([latents, latents])
         model_in = pipe.scheduler.scale_model_input(model_in, t)
-        # AnimateDiff flattens the frame axis into the batch here. Its temporal
-        # transformer must receive the original frame count to reconstruct that
-        # axis; the UNet default is num_frames=1 and mismatches 3D latents.
+        # Diffusers' UNetMotionModel accepts the 5D [batch, channels, frames,
+        # height, width] latent and infers frames from sample.shape[2]. It then
+        # flattens frames internally and passes the count to temporal blocks.
+        # Do not pass num_frames here: in the installed 0.32.2 API that is not
+        # a forward argument, and the 5D input already carries the frame axis.
         pred = pipe.unet(model_in, t, encoder_hidden_states=prompt_embeds,
-                         num_frames=frames_n, return_dict=False)[0]
+                         return_dict=False)[0]
         n_uncond, n_text = pred.chunk(2)
         pred = n_uncond + guidance * (n_text - n_uncond)
         latents = pipe.scheduler.step(pred, t, latents, return_dict=False)[0]
