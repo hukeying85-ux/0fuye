@@ -1,6 +1,6 @@
 {
     "schema":  "cgmd.mailbox.worker.v1",
-    "generated_at":  "2026-12-12T10:12:47+08:00",
+    "generated_at":  "2026-12-12T10:16:06+08:00",
     "host":  "DESKTOP-IEUDGS5",
     "ref":  "hub/mailbox",
     "state":  "ran",
@@ -178,9 +178,6 @@
                      "selftest-20261210T132718":  1
                  },
     "log_tail":  [
-                     "    + FullyQualifiedErrorId : NativeCommandError",
-                     "2026-12-12 10:03:08 [WARN] peer hukeying85-ux/mu unreachable: git.exe : fatal: couldn\u0027t find remote ref refs/heads/hub/mailbox",
-                     "所在位置 C:\\cgmd\\0fuye\\skills\\cgmd-hub\\runner\\Invoke-CgmdMailbox.ps1:159 字符: 19",
                      "+         $output = \u0026 git -C $Directory @GitArgs 2\u003e\u00261 | Out-String",
                      "+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
                      "    + CategoryInfo          : NotSpecified: (fatal: couldn\u0027t...ads/hub/mailbox:String) [], RemoteException",
@@ -237,7 +234,10 @@
                      "2026-12-12 10:09:31 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7de2a812-0fuye-jobs] job 20261212T020718-5d40 (krea2) -\u003e ok: krea2 experiments -\u003e ok: 1/1 Krea2 experiments generated",
                      "2026-12-12 10:10:28 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-12 10:11:32 [INFO] job kind=krea2",
-                     "2026-12-12 10:12:43 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7de2a812-0fuye-jobs] job 20261212T020719-d98b (krea2) -\u003e ok: krea2 experiments -\u003e ok: 1/1 Krea2 experiments generated"
+                     "2026-12-12 10:12:43 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7de2a812-0fuye-jobs] job 20261212T020719-d98b (krea2) -\u003e ok: krea2 experiments -\u003e ok: 1/1 Krea2 experiments generated",
+                     "2026-12-12 10:13:36 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-12 10:14:45 [INFO] job kind=krea2",
+                     "2026-12-12 10:16:03 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7de2a812-0fuye-jobs] job 20261212T020721-dfec (krea2) -\u003e ok: krea2 experiments -\u003e ok: 1/1 Krea2 experiments generated"
                  ],
     "call_tail":  [
 
@@ -400,13 +400,20 @@
               ],
     "processed":  [
                       {
-                          "id":  "20261212T020719-d98b",
+                          "id":  "20261212T020721-dfec",
                           "kind":  "krea2",
                           "status":  "ok",
                           "summary":  "krea2 experiments -\u003e ok: 1/1 Krea2 experiments generated"
                       }
                   ],
     "recent":  [
+                   {
+                       "id":  "20261212T020721-dfec",
+                       "kind":  "krea2",
+                       "status":  "ok",
+                       "summary":  "krea2 experiments -\u003e ok: 1/1 Krea2 experiments generated",
+                       "finished_at":  "2026-12-12T10:16:03+08:00"
+                   },
                    {
                        "id":  "20261212T020719-d98b",
                        "kind":  "krea2",
@@ -539,13 +546,6 @@
                        "status":  "ok",
                        "summary":  "krea2 survey -\u003e ok: Krea 2 survey: ok",
                        "finished_at":  "2026-12-11T21:39:05+08:00"
-                   },
-                   {
-                       "id":  "20261211T132354-c382",
-                       "kind":  "unknown",
-                       "status":  "error",
-                       "summary":  "peer request JSON could not be parsed",
-                       "finished_at":  "2026-12-11T21:25:00+08:00"
                    }
                ]
 }
