@@ -1,0 +1,51 @@
+{
+  "args": {
+    "action": "experiments",
+    "spec": {
+      "capture_desktop": true,
+      "experiments": [
+        {
+          "cfg": 1.0,
+          "denoise": 0.68,
+          "grow_mask_by": 8,
+          "height": 1536,
+          "inpaint": true,
+          "loras": [],
+          "name": "wonky_cup_inpaint_d68",
+          "sampler": "res_multistep",
+          "scheduler": "simple",
+          "seed": 88115001,
+          "shift": 3.1,
+          "steps": 20,
+          "width": 1024
+        },
+        {
+          "cfg": 1.0,
+          "denoise": 0.86,
+          "grow_mask_by": 8,
+          "height": 1536,
+          "inpaint": true,
+          "loras": [],
+          "name": "wonky_cup_inpaint_d86",
+          "sampler": "res_multistep",
+          "scheduler": "simple",
+          "seed": 88115002,
+          "shift": 3.1,
+          "steps": 20,
+          "width": 1024
+        }
+      ],
+      "loras": [],
+      "prompt": "Edit only the transparent masked oval on the caramel companion's face; preserve every unmasked pixel and the existing illustration. Within the mask, continue one uninterrupted warm medium-caramel-brown fur color from the forehead across the cheeks, muzzle area, jaw, and chin, matching the surrounding fur and its subtle paper texture. Keep the face simple: two tiny black dot eyes already outside the mask, two flat round golden-yellow cheek circles already outside the mask, and one tiny simple dark curved mouth directly on caramel fur. No cream, ivory, beige, white, pale, or lighter oval/muzzle patch on the face; no separate snout. The ivory bib belongs only on the chest below the face. Do not change the face outline, golden cheeks, eyes, head size, ears, pose, lighting, pottery scene, Bubu, props, or any content outside the transparent mask. Kani2reR.",
+      "source": "C:/cgmd/0fuye/media/refs/yierbubu/round3_inpaint/wonky_cup_facealpha.png"
+    }
+  },
+  "created_at": "2026-12-12T04:38:57+00:00",
+  "from": "user",
+  "host": "e2b.local",
+  "id": "20261212T043857-00a9",
+  "kind": "krea2",
+  "note": "Krea2 masked inpaint method pilot; capture a real desktop screenshot during the active run",
+  "schema": "cgmd.mailbox.request.v1",
+  "timeout_s": 900
+}
