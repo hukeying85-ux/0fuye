@@ -1,0 +1,15 @@
+{
+  "schema": "cgmd.krea2.experiments.v1",
+  "ok": false,
+  "experiments": [],
+  "source": "C:\\cgmd\\0fuye\\media\\refs\\yierbubu\\round13_agent\\ref123.png",
+  "source_sha256": "9109979b8fa2786d039b15b51675dba23f37ac303f83bfc4a5683321b8abfcd3",
+  "prompt": "Exact high-fidelity recreation of the attached reference image. Preserve the exact composition, both characters, faces, outfits, poses, props, background, colors, lighting, and vertical picture-book style. Keep both Chinese speech bubbles and their exact text: 包裹下雨啦！ / 小花喝饱啦！. Only subtle cleanup and sharper detail; no redesign, no new elements, no extra characters, no logo, no watermark.",
+  "model": "krea2_turbo_fp8_scaled.safetensors",
+  "text_encoder": "qwen3vl_4b_fp8_scaled.safetensors",
+  "vae": "qwen_image_vae.safetensors",
+  "loras": [],
+  "error": "RuntimeError: port 8197 already in use; stop the other service before running",
+  "summary": "Krea2 experiment batch failed",
+  "seconds": 0.01
+}

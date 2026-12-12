@@ -1,0 +1,36 @@
+{
+  "schema": "cgmd.krea2.experiments.v1",
+  "ok": true,
+  "experiments": [
+    {
+      "name": "agent_ref121",
+      "width": 768,
+      "height": 1376,
+      "denoise": 0.15,
+      "seed": 77094405,
+      "steps": 10,
+      "cfg": 1.0,
+      "sampler": "res_multistep",
+      "scheduler": "simple",
+      "prompt": "Exact high-fidelity recreation of the attached reference image. Preserve the exact composition, both characters, faces, outfits, poses, props, background, colors, lighting, and vertical picture-book style. Keep both Chinese speech bubbles and their exact text: 烦恼洗掉！ / 快乐烘干！. Only subtle cleanup and sharper detail; no redesign, no new elements, no extra characters, no logo, no watermark.",
+      "loras": [],
+      "shift": 3.1,
+      "ok": true,
+      "started_at": "2026-12-12T12:08:13Z",
+      "prompt_id": "ad31012b-75d3-44e2-af6e-0d101448cf09",
+      "sample": "C:\\cgmd\\0fuye\\media\\krea2\\20261212-200730\\krea2_agent_ref121_seed77094405_768x1376_denoise0_15_steps10_res_multistep.png",
+      "bytes": 1047750,
+      "sha256": "cb4fcbb93681bdba59d8d9d2edf9a9d684930c34dae45778d31d3eba38221b7b",
+      "seconds": 68.25
+    }
+  ],
+  "source": "C:\\cgmd\\0fuye\\media\\refs\\yierbubu\\round13_agent\\ref121.png",
+  "source_sha256": "1b4f6e4496c5e991e8476520559c5329fc6a9515f44647c94b963161868e6f3b",
+  "prompt": "Exact high-fidelity recreation of the attached reference image. Preserve the exact composition, both characters, faces, outfits, poses, props, background, colors, lighting, and vertical picture-book style. Keep both Chinese speech bubbles and their exact text: 烦恼洗掉！ / 快乐烘干！. Only subtle cleanup and sharper detail; no redesign, no new elements, no extra characters, no logo, no watermark.",
+  "model": "krea2_turbo_fp8_scaled.safetensors",
+  "text_encoder": "qwen3vl_4b_fp8_scaled.safetensors",
+  "vae": "qwen_image_vae.safetensors",
+  "loras": [],
+  "summary": "1/1 Krea2 experiments generated",
+  "seconds": 111.28
+}

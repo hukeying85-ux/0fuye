@@ -1,0 +1,36 @@
+{
+  "schema": "cgmd.krea2.experiments.v1",
+  "ok": true,
+  "experiments": [
+    {
+      "name": "agent_ref124",
+      "width": 848,
+      "height": 1264,
+      "denoise": 0.15,
+      "seed": 77094408,
+      "steps": 10,
+      "cfg": 1.0,
+      "sampler": "res_multistep",
+      "scheduler": "simple",
+      "prompt": "Exact high-fidelity recreation of the attached reference image. Preserve the exact composition, both characters, faces, outfits, poses, props, background, colors, lighting, and vertical picture-book style. Keep both Chinese speech bubbles and their exact text: 那是面包呀！ / 枕头好香！. Only subtle cleanup and sharper detail; no redesign, no new elements, no extra characters, no logo, no watermark.",
+      "loras": [],
+      "shift": 3.1,
+      "ok": true,
+      "started_at": "2026-12-12T12:09:40Z",
+      "prompt_id": "df79709d-c58d-47aa-b65a-fb7e12a28720",
+      "sample": "C:\\cgmd\\0fuye\\media\\krea2\\20261212-200923\\krea2_agent_ref124_seed77094408_848x1264_denoise0_15_steps10_res_multistep.png",
+      "bytes": 1591200,
+      "sha256": "db64b6c411d1f9e15081aa65a5d60e1fbddb4335214af090c00c23904e61359a",
+      "seconds": 52.23
+    }
+  ],
+  "source": "C:\\cgmd\\0fuye\\media\\refs\\yierbubu\\round13_agent\\ref124.png",
+  "source_sha256": "b5039db2b881eabd883c8fdd200d08a077685a62e424dbf2d583fe941e5030c4",
+  "prompt": "Exact high-fidelity recreation of the attached reference image. Preserve the exact composition, both characters, faces, outfits, poses, props, background, colors, lighting, and vertical picture-book style. Keep both Chinese speech bubbles and their exact text: 那是面包呀！ / 枕头好香！. Only subtle cleanup and sharper detail; no redesign, no new elements, no extra characters, no logo, no watermark.",
+  "model": "krea2_turbo_fp8_scaled.safetensors",
+  "text_encoder": "qwen3vl_4b_fp8_scaled.safetensors",
+  "vae": "qwen_image_vae.safetensors",
+  "loras": [],
+  "summary": "1/1 Krea2 experiments generated",
+  "seconds": 69.56
+}
