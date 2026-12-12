@@ -1,0 +1,36 @@
+{
+  "schema": "cgmd.krea2.experiments.v1",
+  "ok": true,
+  "experiments": [
+    {
+      "name": "first_leaf",
+      "width": 1024,
+      "height": 1536,
+      "denoise": 0.94,
+      "seed": 88113001,
+      "steps": 16,
+      "cfg": 1.0,
+      "sampler": "res_multistep",
+      "scheduler": "simple",
+      "prompt": "Create a completely original new illustration, not a redraw or copy of the supplied image. Use the supplied image only as visual reference for the two established character designs and warm picture-book line/color style; discard its scene, objects, dialogue, poses, layout and camera. Keep exactly these two characters consistent. Bubu is a small plain white storybook bear, not a realistic panda: round white head, clean white face, white torso, white arms, white legs and white paws. Only the two tiny round ears are solid dark brown-black and the tiny neck bow/scarf is dark; no dark eye patches, no black shoulders, no black arms or feet, no other spots or markings. The face has only two tiny black dot eyes, two flat solid round pink cheek circles, and one tiny simple curved mouth directly on the white face; no separate nose, whiskers or teeth. The friend is a small rounded caramel plush-bear character with smooth one-piece caramel-brown face and body, exactly the same color from forehead to chin and across its arms, legs and paws; only the inner ear circles are darker. Its face has only two tiny black dot eyes, two flat solid golden-yellow cheek circles, and one tiny simple mouth stroke directly on the caramel face. No snout, no lighter face/muzzle patch, no nose, no whiskers and no dark paw markings. Cute rounded proportions, simple clean faces, warm cocoa-brown outlines, smooth pastel painting, subtle paper texture, delicate crisp details, thoughtful cozy props, and soft luminous lighting. Keep both characters recognizable and anatomically simple with uncut ears and paws. A tender, reassuring mood with a little visual storytelling. One standalone full-bleed vertical 2:3 picture-book illustration, freshly composed for this scene. Absolutely no speech balloons, no captions, no letters or readable writing, no logos, no watermark, no panel border, no copied laundry-room/background elements. Kani2reR. Scene: a tiny sunlit apartment greenhouse on a calm spring morning. Bubu gently waters one small sprout in a blue ceramic pot while the brown bear kneels nearby and proudly notices the first new leaf. Shelves hold a few herbs, a little watering can and seed packets with blank fronts; dew shines on the window, warm morning rays fall across the floor. Medium-wide child-eye view, fresh mint green, butter yellow and soft coral accents.",
+      "loras": [],
+      "shift": 3.1,
+      "ok": true,
+      "started_at": "2026-12-12T03:19:54Z",
+      "prompt_id": "5d2a4a9b-7442-4a71-8705-c90b34ff5dcb",
+      "sample": "C:\\cgmd\\0fuye\\media\\krea2\\20261212-111937\\krea2_first_leaf_seed88113001_1024x1536_denoise0_94_steps16_res_multistep.png",
+      "bytes": 2017465,
+      "sha256": "6eb86d26b6433fcd864cdbb24dd645e24c91df6955504a749c80bbd5b4e1c780",
+      "seconds": 92.7
+    }
+  ],
+  "source": "C:\\cgmd\\0fuye\\media\\refs\\yierbubu\\round13\\ref121.png",
+  "source_sha256": "b16c16ada9e3b1effb13c2bc63ad894d3001c6ea99d3f00ed45153a0815fb913",
+  "prompt": "Create a completely original new illustration, not a redraw or copy of the supplied image. Use the supplied image only as visual reference for the two established character designs and warm picture-book line/color style; discard its scene, objects, dialogue, poses, layout and camera. Keep exactly these two characters consistent. Bubu is a small plain white storybook bear, not a realistic panda: round white head, clean white face, white torso, white arms, white legs and white paws. Only the two tiny round ears are solid dark brown-black and the tiny neck bow/scarf is dark; no dark eye patches, no black shoulders, no black arms or feet, no other spots or markings. The face has only two tiny black dot eyes, two flat solid round pink cheek circles, and one tiny simple curved mouth directly on the white face; no separate nose, whiskers or teeth. The friend is a small rounded caramel plush-bear character with smooth one-piece caramel-brown face and body, exactly the same color from forehead to chin and across its arms, legs and paws; only the inner ear circles are darker. Its face has only two tiny black dot eyes, two flat solid golden-yellow cheek circles, and one tiny simple mouth stroke directly on the caramel face. No snout, no lighter face/muzzle patch, no nose, no whiskers and no dark paw markings. Cute rounded proportions, simple clean faces, warm cocoa-brown outlines, smooth pastel painting, subtle paper texture, delicate crisp details, thoughtful cozy props, and soft luminous lighting. Keep both characters recognizable and anatomically simple with uncut ears and paws. A tender, reassuring mood with a little visual storytelling. One standalone full-bleed vertical 2:3 picture-book illustration, freshly composed for this scene. Absolutely no speech balloons, no captions, no letters or readable writing, no logos, no watermark, no panel border, no copied laundry-room/background elements. Kani2reR. Scene: a tiny sunlit apartment greenhouse on a calm spring morning. Bubu gently waters one small sprout in a blue ceramic pot while the brown bear kneels nearby and proudly notices the first new leaf. Shelves hold a few herbs, a little watering can and seed packets with blank fronts; dew shines on the window, warm morning rays fall across the floor. Medium-wide child-eye view, fresh mint green, butter yellow and soft coral accents.",
+  "model": "krea2_turbo_fp8_scaled.safetensors",
+  "text_encoder": "qwen3vl_4b_fp8_scaled.safetensors",
+  "vae": "qwen_image_vae.safetensors",
+  "loras": [],
+  "summary": "1/1 Krea2 experiments generated",
+  "seconds": 110.02
+}
