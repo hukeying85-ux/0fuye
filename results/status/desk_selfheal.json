@@ -1,45 +1,57 @@
 {
     "schema":  "cgmd.desk.selfheal.v1",
-    "generated_at":  "2026-12-13T00:27:28+08:00",
+    "generated_at":  "2026-12-13T00:32:05+08:00",
     "host":  "DESKTOP-IEUDGS5",
     "branch":  "arena/4e1c3d5c-0fuye",
-    "head":  "388b2a727",
-    "trigger":  "poll",
-    "status":  "warn",
+    "head":  "4c353b08b",
+    "trigger":  "scheduled",
+    "status":  "repaired",
     "repaired":  [
-
+                     "poll-lock"
                  ],
     "checks":  [
                    {
                        "name":  "poll-task",
                        "status":  "ok",
-                       "detail":  "Ready, last run 0.0 min ago (result 0)",
-                       "seconds":  1.49
+                       "detail":  "Ready, last run 0.5 min ago (result 0)",
+                       "seconds":  1.9
                    },
                    {
                        "name":  "watchdog-task",
                        "status":  "ok",
                        "detail":  "present, state Ready",
-                       "seconds":  0.84
+                       "seconds":  0.81
                    },
                    {
                        "name":  "poll-lock",
-                       "status":  "ok",
-                       "detail":  "holder pid 12100 alive=True, age 0.1 min",
-                       "seconds":  0.04
+                       "status":  "repaired",
+                       "detail":  "holder pid 0 alive=False, lock was 3.7 min old, removed, stopped powershell.exe:8936",
+                       "seconds":  1.07
                    },
                    {
                        "name":  "mailbox",
                        "status":  "ok",
                        "detail":  "worker state ran, queued 0",
-                       "seconds":  0.01
+                       "seconds":  0.03
                    },
                    {
                        "name":  "poll-diagnostics",
                        "status":  "warn",
-                       "detail":  "worker report age 176.6 min | 2026-12-13 00:23:22 [WARN] another poll is running, exiting | 2026-12-13 00:24:22 [WARN] breaking a stale poll lock: holder pid 0, alive False, age 2.0 min | 2026-12-13 00:24:22 [WARN] another poll is running, exiting | 2026-12-13 00:25:22 [WARN] breaking a stale poll lock: holder pid 0, alive False, age 3.0 min | 2026-12-13 00:25:22 [WARN] another poll is running, exiting | 2026-12-13 00:26:22 [WARN] breaking a stale poll lock: holder pid 0, alive False, age 4.0 min | 2026-12-13 00:26:22 [WARN] another poll is running, exiting | 2026-12-13 00:27:22 [INFO] poll start branch=arena/4e1c3d5c-0fuye repo=C:\\cgmd\\0fuye | 2026-12-13 00:27:24 [WARN] discarding local changes before sync: ?? code/panel/data/ | 2026-12-13 00:27:24 [INFO] synced to origin/arena/4e1c3d5c-0fuye",
-                       "seconds":  0.06
+                       "detail":  "worker report age 181.2 min | 2026-12-13 00:27:32 [INFO] task idle status=idle | 2026-12-13 00:27:32 [INFO] task is not pending, idling | 2026-12-13 00:28:22 [INFO] poll start branch=arena/4e1c3d5c-0fuye repo=C:\\cgmd\\0fuye | 2026-12-13 00:28:24 [WARN] discarding local changes before sync: ?? code/panel/data/ | 2026-12-13 00:28:24 [INFO] synced to origin/arena/4e1c3d5c-0fuye | 2026-12-13 00:29:22 [WARN] another poll is running, exiting | 2026-12-13 00:30:22 [WARN] breaking a stale poll lock: holder pid 0, alive False, age 2.0 min | 2026-12-13 00:30:22 [WARN] another poll is running, exiting | 2026-12-13 00:31:22 [WARN] breaking a stale poll lock: holder pid 0, alive False, age 3.0 min | 2026-12-13 00:31:22 [WARN] another poll is running, exiting",
+                       "seconds":  0.05
+                   },
+                   {
+                       "name":  "power",
+                       "status":  "ok",
+                       "detail":  "checked 30 min ago, AC sleep stays off",
+                       "seconds":  0.01
+                   },
+                   {
+                       "name":  "panel",
+                       "status":  "ok",
+                       "detail":  "127.0.0.1:18765 answering",
+                       "seconds":  2.18
                    }
                ],
-    "signature":  "{\"schema\":\"cgmd.desk.selfheal.v1\",\"generated_at\":\"2026-12-13T00:27:28+08:00\",\"host\":\"DESKTOP-IEUDGS5\",\"branch\":\"arena/4e1c3d5c-0fuye\",\"head\":\"388b2a727\",\"trigger\":\"poll\",\"status\":\"warn\",\"repaired\":[],\"checks\":[{\"name\":\"poll-task\",\"status\":\"ok\",\"detail\":\"Ready, last run 0.0 min ago (result 0)\",\"seconds\":1.49},{\"name\":\"watchdog-task\",\"status\":\"ok\",\"detail\":\"present, state Ready\",\"seconds\":0.84},{\"name\":\"poll-lock\",\"status\":\"ok\",\"detail\":\"holder pid 12100 alive=True, age 0.1 min\",\"seconds\":0.04},{\"name\":\"mailbox\",\"status\":\"ok\",\"detail\":\"worker state ran, queued 0\",\"seconds\":0.01},{\"name\":\"poll-diagnostics\",\"status\":\"warn\",\"detail\":\"worker report age 176.6 min | 2026-12-13 00:23:22 [WARN] another poll is running, exiting | 2026-12-13 00:24:22 [WARN] breaking a stale poll lock: holder pid 0, alive False, age 2.0 min | 2026-12-13 00:24:22 [WARN] another poll is running, exiting | 2026-12-13 00:25:22 [WARN] breaking a stale poll lock: holder pid 0, alive False, age 3.0 min | 2026-12-13 00:25:22 [WARN] another poll is running, exiting | 2026-12-13 00:26:22 [WARN] breaking a stale poll lock: holder pid 0, alive False, age 4.0 min | 2026-12-13 00:26:22 [WARN] another poll is running, exiting | 2026-12-13 00:27:22 [INFO] poll start branch=arena/4e1c3d5c-0fuye repo=C:\\\\cgmd\\\\0fuye | 2026-12-13 00:27:24 [WARN] discarding local changes before sync: ?? code/panel/data/ | 2026-12-13 00:27:24 [INFO] synced to origin/arena/4e1c3d5c-0fuye\",\"seconds\":0.06}]}"
+    "signature":  "{\"schema\":\"cgmd.desk.selfheal.v1\",\"generated_at\":\"2026-12-13T00:32:05+08:00\",\"host\":\"DESKTOP-IEUDGS5\",\"branch\":\"arena/4e1c3d5c-0fuye\",\"head\":\"4c353b08b\",\"trigger\":\"scheduled\",\"status\":\"repaired\",\"repaired\":[\"poll-lock\"],\"checks\":[{\"name\":\"poll-task\",\"status\":\"ok\",\"detail\":\"Ready, last run 0.5 min ago (result 0)\",\"seconds\":1.9},{\"name\":\"watchdog-task\",\"status\":\"ok\",\"detail\":\"present, state Ready\",\"seconds\":0.81},{\"name\":\"poll-lock\",\"status\":\"repaired\",\"detail\":\"holder pid 0 alive=False, lock was 3.7 min old, removed, stopped powershell.exe:8936\",\"seconds\":1.07},{\"name\":\"mailbox\",\"status\":\"ok\",\"detail\":\"worker state ran, queued 0\",\"seconds\":0.03},{\"name\":\"poll-diagnostics\",\"status\":\"warn\",\"detail\":\"worker report age 181.2 min | 2026-12-13 00:27:32 [INFO] task idle status=idle | 2026-12-13 00:27:32 [INFO] task is not pending, idling | 2026-12-13 00:28:22 [INFO] poll start branch=arena/4e1c3d5c-0fuye repo=C:\\\\cgmd\\\\0fuye | 2026-12-13 00:28:24 [WARN] discarding local changes before sync: ?? code/panel/data/ | 2026-12-13 00:28:24 [INFO] synced to origin/arena/4e1c3d5c-0fuye | 2026-12-13 00:29:22 [WARN] another poll is running, exiting | 2026-12-13 00:30:22 [WARN] breaking a stale poll lock: holder pid 0, alive False, age 2.0 min | 2026-12-13 00:30:22 [WARN] another poll is running, exiting | 2026-12-13 00:31:22 [WARN] breaking a stale poll lock: holder pid 0, alive False, age 3.0 min | 2026-12-13 00:31:22 [WARN] another poll is running, exiting\",\"seconds\":0.05},{\"name\":\"power\",\"status\":\"ok\",\"detail\":\"checked 30 min ago, AC sleep stays off\",\"seconds\":0.01},{\"name\":\"panel\",\"status\":\"ok\",\"detail\":\"127.0.0.1:18765 answering\",\"seconds\":2.18}]}"
 }
