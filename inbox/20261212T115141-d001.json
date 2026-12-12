@@ -1,0 +1,26 @@
+{
+  "args": {
+    "action": "deskfix",
+    "branch": "arena/4e1c3d5c-0fuye",
+    "peer_repos": [
+      "hukeying85-ux/0fuye#arena/4e1c3d5c-0fuye",
+      "hukeying85-ux/0fuye#arena/7ed6241a-0fuye",
+      "hukeying85-ux/JevHarness",
+      "hukeying85-ux/leanrea",
+      "hukeying85-ux/EAgentX",
+      "hukeying85-ux/FDE-the-Guidance-Book-of-Forward-Deployed-Engineer",
+      "hukeying85-ux/skills",
+      "hukeying85-ux/mu",
+      "hukeying85-ux/AgentArena"
+    ],
+    "timeout_s": 900
+  },
+  "created_at": "2026-12-12T11:51:41+00:00",
+  "from": "user",
+  "host": "e2b.local",
+  "id": "20261212T115141-d001",
+  "kind": "deskfix",
+  "note": "align desk to krea2 one to one branch",
+  "schema": "cgmd.mailbox.request.v1",
+  "timeout_s": 900
+}
