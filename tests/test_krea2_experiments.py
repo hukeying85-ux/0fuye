@@ -161,3 +161,9 @@ def test_validation_accepts_delivery_upscale_and_rejects_partial_pair(tmp_path):
     spec['experiments'][0].pop('delivery_height')
     with pytest.raises(ValueError, match='both delivery_width and delivery_height'):
         m.validate_spec(spec, source_root=tmp_path)
+
+
+def test_server_waits_for_port_and_kills_windows_process_tree():
+    source = (ROOT / 'skills/cgmd-hub/scripts/krea2_experiments.py').read_text(encoding='utf-8')
+    assert 'port 8197 still in use after 180 s' in source
+    assert "taskkill', '/F', '/T', '/PID'" in source

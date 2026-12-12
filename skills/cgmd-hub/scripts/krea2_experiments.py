@@ -308,10 +308,19 @@ def start_server():
     RUNS.mkdir(parents=True, exist_ok=True)
     config = RUNS / 'extra_model_paths.yaml'
     config.write_text('cgmd_krea2:\n    base_path: F:/cgmd/models/ComfyUI/models\n    diffusion_models: diffusion_models\n    text_encoders: text_encoders\n    vae: vae\n    loras: loras\n', encoding='utf8')
-    with socket.socket() as sock:
-        sock.settimeout(2)
-        if sock.connect_ex(('127.0.0.1', PORT)) == 0:
-            raise RuntimeError('port 8197 already in use; stop the other service before running')
+    # A previous batch job may still be releasing the loopback port.  Wait for
+    # it instead of failing the whole one-image job: six of ten 1:1 jobs failed
+    # this way when the desk drained a batch in a single poll.
+    deadline = time.time() + 180
+    while True:
+        with socket.socket() as sock:
+            sock.settimeout(2)
+            busy = sock.connect_ex(('127.0.0.1', PORT)) == 0
+        if not busy:
+            break
+        if time.time() >= deadline:
+            raise RuntimeError('port 8197 still in use after 180 s; stop the other service before running')
+        time.sleep(5)
     log_handle = open(RUNS / 'server.log', 'ab')
     flags = (0x00000008 | 0x00000200 | 0x08000000) if sys.platform == 'win32' else 0
     proc = subprocess.Popen([sys.executable, 'main.py', '--listen', '127.0.0.1', '--port', str(PORT),
@@ -491,7 +500,17 @@ def run(spec_path, outdir, timeout, receipt_path):
         return result
     finally:
         if proc is not None:
-            proc.terminate()
+            if sys.platform == 'win32':
+                # ComfyUI spawns workers that keep port 8197 bound after the
+                # parent exits.  Kill the whole tree so the next job can start.
+                try:
+                    subprocess.run(['taskkill', '/F', '/T', '/PID', str(proc.pid)],
+                                   stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+                                   timeout=30)
+                except Exception:
+                    proc.terminate()
+            else:
+                proc.terminate()
         if log_handle:
             log_handle.close()
 
