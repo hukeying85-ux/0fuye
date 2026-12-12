@@ -1,0 +1,121 @@
+{
+    "schema":  "cgmd.mailbox.result.v1",
+    "id":  "20261212T040846-8aec",
+    "kind":  "krea2",
+    "status":  "ok",
+    "summary":  "krea2 experiments -\u003e ok: 3/3 Krea2 experiments generated",
+    "detail":  {
+                   "receipt":  {
+                                   "schema":  "cgmd.krea2.experiments.v1",
+                                   "ok":  true,
+                                   "experiments":  [
+                                                       {
+                                                           "name":  "wonky_cup_strict_crop_cfg15",
+                                                           "width":  1024,
+                                                           "height":  1536,
+                                                           "denoise":  0.9,
+                                                           "seed":  88114033,
+                                                           "steps":  18,
+                                                           "cfg":  1.5,
+                                                           "sampler":  "res_multistep",
+                                                           "scheduler":  "simple",
+                                                           "prompt":  "Create an original picture-book illustration, freshly composed for a new scene; do not redraw the reference. Use the reference ONLY for the two character identities and the gentle hand-painted line/color style. Discard the reference laundry room, props, layout, speech bubbles and all text. Character identity is strict. Bubu is a small round plain-white bear: white face, head, torso, arms, legs and paws; only the two small outer ears are dark brown-black and the tiny bow at the neck is dark. No eye patches, no dark shoulders or limbs, no other marks. Face: exactly two tiny black dot eyes, two simple round pink cheeks, and one tiny dark curved open mouth with at most a tiny pink tongue; no separate nose or whiskers. The companion is a small rounded caramel-brown plush bear. Its entire face is one smooth uninterrupted caramel-brown color from forehead through the area below the eyes, center of muzzle, cheeks, chin and jaw, exactly matching its head/body. The center of the face under the eyes is caramel, not cream. No protruding snout, no nose, and absolutely no pale, white, cream, beige or peach patch on the face. It has only two tiny dark dot eyes, two flat round golden-yellow cheek circles, and one tiny dark curved mouth, optionally a tiny pink tongue. The companion\u0027s original design has one soft fluffy ivory bib on the chest ONLY, clearly below the chin and separate from the face; body, arms, legs and paws remain caramel brown, with only the inner ear circles darker. No dark paw markings. Keep both bears recognizable, simple, cleanly colored and anatomically complete, with uncut ears and paws. Warm cocoa outlines, rich but soft pastel colors, layered paper texture, delicate crisp details, cozy lighting, thoughtful props, tender reassuring mood. One standalone full-bleed vertical 2:3 illustration. Absolutely no speech balloon, caption, letters, readable writing, logo, watermark, border, or extra animal. Kani2reR. Scene: in a cheerful pottery studio, Bubu shapes a small slightly wonky cup on a low pottery wheel while the caramel bear gently presses tiny flower patterns into another clay cup. Both delight in the imperfect handmade cup. Shelves of simple ceramics, paint brushes, a water jar and soft terracotta clay dust; afternoon light through a round window. Three-quarter medium view, lovely terracotta, cream and muted teal palette.",
+                                                           "loras":  [
+
+                                                                     ],
+                                                           "shift":  3.1,
+                                                           "source_crop":  [
+                                                                               64,
+                                                                               480,
+                                                                               640,
+                                                                               896
+                                                                           ],
+                                                           "ok":  true,
+                                                           "started_at":  "2026-12-12T04:09:50Z",
+                                                           "prompt_id":  "a7ed329b-ec47-4e53-94c2-f46d4e95b9c4",
+                                                           "sample":  "C:\\cgmd\\0fuye\\media\\krea2\\20261212-120933\\krea2_wonky_cup_strict_crop_cfg15_seed88114033_1024x1536_denoise0_9_steps18_res_multistep.png",
+                                                           "bytes":  2103474,
+                                                           "sha256":  "cee6b76113fd4954d6a4c91dbb8100e745d7937d17e884f04b962dfdd2a4bc75",
+                                                           "seconds":  192.78
+                                                       },
+                                                       {
+                                                           "name":  "wonky_cup_strict_crop_cfg20",
+                                                           "width":  1024,
+                                                           "height":  1536,
+                                                           "denoise":  0.94,
+                                                           "seed":  88114034,
+                                                           "steps":  20,
+                                                           "cfg":  2.0,
+                                                           "sampler":  "res_multistep",
+                                                           "scheduler":  "simple",
+                                                           "prompt":  "Create an original picture-book illustration, freshly composed for a new scene; do not redraw the reference. Use the reference ONLY for the two character identities and the gentle hand-painted line/color style. Discard the reference laundry room, props, layout, speech bubbles and all text. Character identity is strict. Bubu is a small round plain-white bear: white face, head, torso, arms, legs and paws; only the two small outer ears are dark brown-black and the tiny bow at the neck is dark. No eye patches, no dark shoulders or limbs, no other marks. Face: exactly two tiny black dot eyes, two simple round pink cheeks, and one tiny dark curved open mouth with at most a tiny pink tongue; no separate nose or whiskers. The companion is a small rounded caramel-brown plush bear. Its entire face is one smooth uninterrupted caramel-brown color from forehead through the area below the eyes, center of muzzle, cheeks, chin and jaw, exactly matching its head/body. The center of the face under the eyes is caramel, not cream. No protruding snout, no nose, and absolutely no pale, white, cream, beige or peach patch on the face. It has only two tiny dark dot eyes, two flat round golden-yellow cheek circles, and one tiny dark curved mouth, optionally a tiny pink tongue. The companion\u0027s original design has one soft fluffy ivory bib on the chest ONLY, clearly below the chin and separate from the face; body, arms, legs and paws remain caramel brown, with only the inner ear circles darker. No dark paw markings. Keep both bears recognizable, simple, cleanly colored and anatomically complete, with uncut ears and paws. Warm cocoa outlines, rich but soft pastel colors, layered paper texture, delicate crisp details, cozy lighting, thoughtful props, tender reassuring mood. One standalone full-bleed vertical 2:3 illustration. Absolutely no speech balloon, caption, letters, readable writing, logo, watermark, border, or extra animal. Kani2reR. Scene: in a cheerful pottery studio, Bubu shapes a small slightly wonky cup on a low pottery wheel while the caramel bear gently presses tiny flower patterns into another clay cup. Both delight in the imperfect handmade cup. Shelves of simple ceramics, paint brushes, a water jar and soft terracotta clay dust; afternoon light through a round window. Three-quarter medium view, lovely terracotta, cream and muted teal palette.",
+                                                           "loras":  [
+
+                                                                     ],
+                                                           "shift":  3.1,
+                                                           "source_crop":  [
+                                                                               64,
+                                                                               480,
+                                                                               640,
+                                                                               896
+                                                                           ],
+                                                           "ok":  true,
+                                                           "started_at":  "2026-12-12T04:13:03Z",
+                                                           "prompt_id":  "98674a0f-aa4e-4289-a6d5-be9705389946",
+                                                           "sample":  "C:\\cgmd\\0fuye\\media\\krea2\\20261212-120933\\krea2_wonky_cup_strict_crop_cfg20_seed88114034_1024x1536_denoise0_94_steps20_res_multistep.png",
+                                                           "bytes":  2628169,
+                                                           "sha256":  "ec48a0c7523d66eca2fe943aa92defe6822910e9d9d8fbda972da189394ae6e4",
+                                                           "seconds":  212.73
+                                                       },
+                                                       {
+                                                           "name":  "wonky_cup_strict_full_cfg20",
+                                                           "width":  1024,
+                                                           "height":  1536,
+                                                           "denoise":  0.94,
+                                                           "seed":  88114035,
+                                                           "steps":  20,
+                                                           "cfg":  2.0,
+                                                           "sampler":  "res_multistep",
+                                                           "scheduler":  "simple",
+                                                           "prompt":  "Create an original picture-book illustration, freshly composed for a new scene; do not redraw the reference. Use the reference ONLY for the two character identities and the gentle hand-painted line/color style. Discard the reference laundry room, props, layout, speech bubbles and all text. Character identity is strict. Bubu is a small round plain-white bear: white face, head, torso, arms, legs and paws; only the two small outer ears are dark brown-black and the tiny bow at the neck is dark. No eye patches, no dark shoulders or limbs, no other marks. Face: exactly two tiny black dot eyes, two simple round pink cheeks, and one tiny dark curved open mouth with at most a tiny pink tongue; no separate nose or whiskers. The companion is a small rounded caramel-brown plush bear. Its entire face is one smooth uninterrupted caramel-brown color from forehead through the area below the eyes, center of muzzle, cheeks, chin and jaw, exactly matching its head/body. The center of the face under the eyes is caramel, not cream. No protruding snout, no nose, and absolutely no pale, white, cream, beige or peach patch on the face. It has only two tiny dark dot eyes, two flat round golden-yellow cheek circles, and one tiny dark curved mouth, optionally a tiny pink tongue. The companion\u0027s original design has one soft fluffy ivory bib on the chest ONLY, clearly below the chin and separate from the face; body, arms, legs and paws remain caramel brown, with only the inner ear circles darker. No dark paw markings. Keep both bears recognizable, simple, cleanly colored and anatomically complete, with uncut ears and paws. Warm cocoa outlines, rich but soft pastel colors, layered paper texture, delicate crisp details, cozy lighting, thoughtful props, tender reassuring mood. One standalone full-bleed vertical 2:3 illustration. Absolutely no speech balloon, caption, letters, readable writing, logo, watermark, border, or extra animal. Kani2reR. Scene: in a cheerful pottery studio, Bubu shapes a small slightly wonky cup on a low pottery wheel while the caramel bear gently presses tiny flower patterns into another clay cup. Both delight in the imperfect handmade cup. Shelves of simple ceramics, paint brushes, a water jar and soft terracotta clay dust; afternoon light through a round window. Three-quarter medium view, lovely terracotta, cream and muted teal palette.",
+                                                           "loras":  [
+
+                                                                     ],
+                                                           "shift":  3.1,
+                                                           "ok":  true,
+                                                           "started_at":  "2026-12-12T04:16:36Z",
+                                                           "prompt_id":  "0d420dd8-efbc-4896-8cd6-9a532e7316f8",
+                                                           "sample":  "C:\\cgmd\\0fuye\\media\\krea2\\20261212-120933\\krea2_wonky_cup_strict_full_cfg20_seed88114035_1024x1536_denoise0_94_steps20_res_multistep.png",
+                                                           "bytes":  2556834,
+                                                           "sha256":  "18aa59f7a0b80974fee255cf875b0329e5fd674a4a42f966f0570dadf738a986",
+                                                           "seconds":  204.81
+                                                       }
+                                                   ],
+                                   "source":  "C:\\cgmd\\0fuye\\media\\refs\\yierbubu\\round13\\ref121.png",
+                                   "source_sha256":  "b16c16ada9e3b1effb13c2bc63ad894d3001c6ea99d3f00ed45153a0815fb913",
+                                   "prompt":  "Create an original picture-book illustration, freshly composed for a new scene; do not redraw the reference. Use the reference ONLY for the two character identities and the gentle hand-painted line/color style. Discard the reference laundry room, props, layout, speech bubbles and all text. Character identity is strict. Bubu is a small round plain-white bear: white face, head, torso, arms, legs and paws; only the two small outer ears are dark brown-black and the tiny bow at the neck is dark. No eye patches, no dark shoulders or limbs, no other marks. Face: exactly two tiny black dot eyes, two simple round pink cheeks, and one tiny dark curved open mouth with at most a tiny pink tongue; no separate nose or whiskers. The companion is a small rounded caramel-brown plush bear. Its entire face is one smooth uninterrupted caramel-brown color from forehead through the area below the eyes, center of muzzle, cheeks, chin and jaw, exactly matching its head/body. The center of the face under the eyes is caramel, not cream. No protruding snout, no nose, and absolutely no pale, white, cream, beige or peach patch on the face. It has only two tiny dark dot eyes, two flat round golden-yellow cheek circles, and one tiny dark curved mouth, optionally a tiny pink tongue. The companion\u0027s original design has one soft fluffy ivory bib on the chest ONLY, clearly below the chin and separate from the face; body, arms, legs and paws remain caramel brown, with only the inner ear circles darker. No dark paw markings. Keep both bears recognizable, simple, cleanly colored and anatomically complete, with uncut ears and paws. Warm cocoa outlines, rich but soft pastel colors, layered paper texture, delicate crisp details, cozy lighting, thoughtful props, tender reassuring mood. One standalone full-bleed vertical 2:3 illustration. Absolutely no speech balloon, caption, letters, readable writing, logo, watermark, border, or extra animal. Kani2reR. Scene: in a cheerful pottery studio, Bubu shapes a small slightly wonky cup on a low pottery wheel while the caramel bear gently presses tiny flower patterns into another clay cup. Both delight in the imperfect handmade cup. Shelves of simple ceramics, paint brushes, a water jar and soft terracotta clay dust; afternoon light through a round window. Three-quarter medium view, lovely terracotta, cream and muted teal palette.",
+                                   "model":  "krea2_turbo_fp8_scaled.safetensors",
+                                   "text_encoder":  "qwen3vl_4b_fp8_scaled.safetensors",
+                                   "vae":  "qwen_image_vae.safetensors",
+                                   "loras":  [
+
+                                             ],
+                                   "summary":  "3/3 Krea2 experiments generated",
+                                   "seconds":  627.62
+                               },
+                   "exit_code":  0,
+                   "seconds":  627.90526119999993,
+                   "outdir":  "C:\\cgmd\\0fuye\\results\\cgmd\\krea2\\20261212-120933",
+                   "media_dir":  "C:\\cgmd\\0fuye\\media\\krea2\\20261212-120933"
+               },
+    "logs_tail":  [
+                      "CGMD_EXIT_CODE=0 "
+                  ],
+    "note":  "strict character-fidelity pilot; use reference crop to keep Bubu and caramel friend on model, collect generated image output for monitor task",
+    "requested_by":  "user",
+    "peer":  "hukeying85-ux/0fuye#arena/7ed6241a-0fuye",
+    "worker":  "DESKTOP-IEUDGS5",
+    "started_at":  "2026-12-12T12:09:32+08:00",
+    "finished_at":  "2026-12-12T12:20:01+08:00",
+    "seconds":  628.24
+}
