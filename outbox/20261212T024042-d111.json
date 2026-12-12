@@ -1,0 +1,149 @@
+{
+    "schema":  "cgmd.mailbox.result.v1",
+    "id":  "20261212T024042-d111",
+    "kind":  "krea2",
+    "status":  "ok",
+    "summary":  "krea2 experiments -\u003e ok: 4/4 Krea2 experiments generated",
+    "detail":  {
+                   "receipt":  {
+                                   "schema":  "cgmd.krea2.experiments.v1",
+                                   "ok":  true,
+                                   "experiments":  [
+                                                       {
+                                                           "name":  "face_d22_12_nolora",
+                                                           "width":  832,
+                                                           "height":  1376,
+                                                           "denoise":  0.22,
+                                                           "seed":  77096000,
+                                                           "steps":  12,
+                                                           "cfg":  1.0,
+                                                           "sampler":  "res_multistep",
+                                                           "scheduler":  "simple",
+                                                           "prompt":  "masterpiece, best quality, very aesthetic, faithful redraw of this exact children\u0027s picture-book panel. Keep the source image unchanged in composition, camera, poses, proportions, expressions, clothes, scene objects, palette, and all positions. The two bears must keep their exact reference identities: a small white bear with round black ears, black neck scarf, tiny black dot eyes, pink cheeks, and a small mouth; a light-brown bear with round ears, yellow cheeks, and its original small mouth. Facial fidelity is critical: copy each bear\u0027s eye and mouth geometry from the reference exactly, including mouth position, width, curve, and the tiny pink tongue only where it is present in the source. No added teeth, no enlarged mouth, no human lips, no extra facial marks, no duplicated features, no changed expression. Preserve the same rounded white speech balloons in the same locations; do not invent lettering. Clean crisp warm-brown outlines, smooth pastel fills, clearer fine details on the laundry-room objects, no blur, no noise, no watermark. Scene: cozy laundry room with washing machine, laundry baskets and hanging clothes. Kani2reR",
+                                                           "loras":  [
+
+                                                                     ],
+                                                           "shift":  3.1,
+                                                           "ok":  true,
+                                                           "started_at":  "2026-12-12T02:42:31Z",
+                                                           "prompt_id":  "f9f74d34-a1e2-4c37-aa9b-703379938250",
+                                                           "sample":  "C:\\cgmd\\0fuye\\media\\krea2\\20261212-104213\\krea2_face_d22_12_nolora_seed77096000_832x1376_denoise0_22_steps12_res_multistep.png",
+                                                           "bytes":  1157293,
+                                                           "sha256":  "321db0b2051b01ce6b5de727be15004dec81e95626b3a636f7edeae213035ee3",
+                                                           "seconds":  52.36
+                                                       },
+                                                       {
+                                                           "name":  "face_d18_12_nolora",
+                                                           "width":  832,
+                                                           "height":  1376,
+                                                           "denoise":  0.18,
+                                                           "seed":  77096000,
+                                                           "steps":  12,
+                                                           "cfg":  1.0,
+                                                           "sampler":  "res_multistep",
+                                                           "scheduler":  "simple",
+                                                           "prompt":  "masterpiece, best quality, very aesthetic, faithful redraw of this exact children\u0027s picture-book panel. Keep the source image unchanged in composition, camera, poses, proportions, expressions, clothes, scene objects, palette, and all positions. The two bears must keep their exact reference identities: a small white bear with round black ears, black neck scarf, tiny black dot eyes, pink cheeks, and a small mouth; a light-brown bear with round ears, yellow cheeks, and its original small mouth. Facial fidelity is critical: copy each bear\u0027s eye and mouth geometry from the reference exactly, including mouth position, width, curve, and the tiny pink tongue only where it is present in the source. No added teeth, no enlarged mouth, no human lips, no extra facial marks, no duplicated features, no changed expression. Preserve the same rounded white speech balloons in the same locations; do not invent lettering. Clean crisp warm-brown outlines, smooth pastel fills, clearer fine details on the laundry-room objects, no blur, no noise, no watermark. Scene: cozy laundry room with washing machine, laundry baskets and hanging clothes. Kani2reR",
+                                                           "loras":  [
+
+                                                                     ],
+                                                           "shift":  3.1,
+                                                           "ok":  true,
+                                                           "started_at":  "2026-12-12T02:43:23Z",
+                                                           "prompt_id":  "d57de22d-fdb2-4413-9f40-8e0fb59fef27",
+                                                           "sample":  "C:\\cgmd\\0fuye\\media\\krea2\\20261212-104213\\krea2_face_d18_12_nolora_seed77096000_832x1376_denoise0_18_steps12_res_multistep.png",
+                                                           "bytes":  1168000,
+                                                           "sha256":  "1e57b0644b69dc7f863df4c40cd8a51c3b50feec3da477a0d21e8c7a919dcea0",
+                                                           "seconds":  40.19
+                                                       },
+                                                       {
+                                                           "name":  "face_d22_masterpiece035",
+                                                           "width":  832,
+                                                           "height":  1376,
+                                                           "denoise":  0.22,
+                                                           "seed":  77096000,
+                                                           "steps":  12,
+                                                           "cfg":  1.0,
+                                                           "sampler":  "res_multistep",
+                                                           "scheduler":  "simple",
+                                                           "prompt":  "masterpiece, best quality, very aesthetic, faithful redraw of this exact children\u0027s picture-book panel. Keep the source image unchanged in composition, camera, poses, proportions, expressions, clothes, scene objects, palette, and all positions. The two bears must keep their exact reference identities: a small white bear with round black ears, black neck scarf, tiny black dot eyes, pink cheeks, and a small mouth; a light-brown bear with round ears, yellow cheeks, and its original small mouth. Facial fidelity is critical: copy each bear\u0027s eye and mouth geometry from the reference exactly, including mouth position, width, curve, and the tiny pink tongue only where it is present in the source. No added teeth, no enlarged mouth, no human lips, no extra facial marks, no duplicated features, no changed expression. Preserve the same rounded white speech balloons in the same locations; do not invent lettering. Clean crisp warm-brown outlines, smooth pastel fills, clearer fine details on the laundry-room objects, no blur, no noise, no watermark. Scene: cozy laundry room with washing machine, laundry baskets and hanging clothes. Kani2reR",
+                                                           "loras":  [
+                                                                         {
+                                                                             "name":  "krea2-masterpieces-v51.safetensors",
+                                                                             "strength_model":  0.35,
+                                                                             "strength_clip":  0.35,
+                                                                             "requested_name":  "masterpiece"
+                                                                         }
+                                                                     ],
+                                                           "shift":  3.1,
+                                                           "ok":  true,
+                                                           "started_at":  "2026-12-12T02:44:03Z",
+                                                           "prompt_id":  "d483e881-6869-4ec6-a520-fcfef258ca03",
+                                                           "sample":  "C:\\cgmd\\0fuye\\media\\krea2\\20261212-104213\\krea2_face_d22_masterpiece035_seed77096000_832x1376_denoise0_22_steps12_res_multistep_lora1-412d1a.png",
+                                                           "bytes":  1163171,
+                                                           "sha256":  "aa6f36a0eb70792a2ec2bd3ffc55193a8db9f88a77bd79ba6467a0a7ccca732b",
+                                                           "seconds":  60.31
+                                                       },
+                                                       {
+                                                           "name":  "face_d22_chain025_035",
+                                                           "width":  832,
+                                                           "height":  1376,
+                                                           "denoise":  0.22,
+                                                           "seed":  77096000,
+                                                           "steps":  12,
+                                                           "cfg":  1.0,
+                                                           "sampler":  "res_multistep",
+                                                           "scheduler":  "simple",
+                                                           "prompt":  "masterpiece, best quality, very aesthetic, faithful redraw of this exact children\u0027s picture-book panel. Keep the source image unchanged in composition, camera, poses, proportions, expressions, clothes, scene objects, palette, and all positions. The two bears must keep their exact reference identities: a small white bear with round black ears, black neck scarf, tiny black dot eyes, pink cheeks, and a small mouth; a light-brown bear with round ears, yellow cheeks, and its original small mouth. Facial fidelity is critical: copy each bear\u0027s eye and mouth geometry from the reference exactly, including mouth position, width, curve, and the tiny pink tongue only where it is present in the source. No added teeth, no enlarged mouth, no human lips, no extra facial marks, no duplicated features, no changed expression. Preserve the same rounded white speech balloons in the same locations; do not invent lettering. Clean crisp warm-brown outlines, smooth pastel fills, clearer fine details on the laundry-room objects, no blur, no noise, no watermark. Scene: cozy laundry room with washing machine, laundry baskets and hanging clothes. Kani2reR",
+                                                           "loras":  [
+                                                                         {
+                                                                             "name":  "Krea_2_in_real_krea2_3320272_epoch_20.safetensors",
+                                                                             "strength_model":  0.25,
+                                                                             "strength_clip":  0.25,
+                                                                             "requested_name":  "anime_in_real"
+                                                                         },
+                                                                         {
+                                                                             "name":  "krea2-masterpieces-v51.safetensors",
+                                                                             "strength_model":  0.35,
+                                                                             "strength_clip":  0.35,
+                                                                             "requested_name":  "masterpiece"
+                                                                         }
+                                                                     ],
+                                                           "shift":  3.1,
+                                                           "ok":  true,
+                                                           "started_at":  "2026-12-12T02:45:04Z",
+                                                           "prompt_id":  "d1ae21d3-86c9-47c9-a5d1-a52ae790547b",
+                                                           "sample":  "C:\\cgmd\\0fuye\\media\\krea2\\20261212-104213\\krea2_face_d22_chain025_035_seed77096000_832x1376_denoise0_22_steps12_res_multistep_lora2-b29e0d.png",
+                                                           "bytes":  1161726,
+                                                           "sha256":  "8262855840af762aed08cf6fa29f53f8eed720bd84862b5ceb8a1468c81ec158",
+                                                           "seconds":  60.36
+                                                       }
+                                                   ],
+                                   "source":  "C:\\cgmd\\0fuye\\media\\refs\\yierbubu\\round13\\ref121.png",
+                                   "source_sha256":  "b16c16ada9e3b1effb13c2bc63ad894d3001c6ea99d3f00ed45153a0815fb913",
+                                   "prompt":  "masterpiece, best quality, very aesthetic, faithful redraw of this exact children\u0027s picture-book panel. Keep the source image unchanged in composition, camera, poses, proportions, expressions, clothes, scene objects, palette, and all positions. The two bears must keep their exact reference identities: a small white bear with round black ears, black neck scarf, tiny black dot eyes, pink cheeks, and a small mouth; a light-brown bear with round ears, yellow cheeks, and its original small mouth. Facial fidelity is critical: copy each bear\u0027s eye and mouth geometry from the reference exactly, including mouth position, width, curve, and the tiny pink tongue only where it is present in the source. No added teeth, no enlarged mouth, no human lips, no extra facial marks, no duplicated features, no changed expression. Preserve the same rounded white speech balloons in the same locations; do not invent lettering. Clean crisp warm-brown outlines, smooth pastel fills, clearer fine details on the laundry-room objects, no blur, no noise, no watermark. Scene: cozy laundry room with washing machine, laundry baskets and hanging clothes. Kani2reR",
+                                   "model":  "krea2_turbo_fp8_scaled.safetensors",
+                                   "text_encoder":  "qwen3vl_4b_fp8_scaled.safetensors",
+                                   "vae":  "qwen_image_vae.safetensors",
+                                   "loras":  [
+                                                 "Krea_2_in_real_krea2_3320272_epoch_20.safetensors",
+                                                 "krea2-masterpieces-v51.safetensors"
+                                             ],
+                                   "summary":  "4/4 Krea2 experiments generated",
+                                   "seconds":  230.53
+                               },
+                   "exit_code":  0,
+                   "seconds":  230.7702597,
+                   "outdir":  "C:\\cgmd\\0fuye\\results\\cgmd\\krea2\\20261212-104213",
+                   "media_dir":  "C:\\cgmd\\0fuye\\media\\krea2\\20261212-104213"
+               },
+    "logs_tail":  [
+                      "CGMD_EXIT_CODE=0 "
+                  ],
+    "note":  "",
+    "requested_by":  "user",
+    "peer":  "hukeying85-ux/0fuye#arena/7ed6241a-0fuye",
+    "worker":  "DESKTOP-IEUDGS5",
+    "started_at":  "2026-12-12T10:42:13+08:00",
+    "finished_at":  "2026-12-12T10:46:04+08:00",
+    "seconds":  231.1
+}
