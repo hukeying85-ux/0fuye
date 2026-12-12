@@ -351,7 +351,7 @@ def capture_desktop_screenshot(path):
             ['powershell.exe', '-NoProfile', '-ExecutionPolicy', 'Bypass',
              '-File', str(script), '-OutputPath', str(target)],
             stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
-            text=True, timeout=45, check=False,
+            text=True, timeout=75, check=False,
         )
     except Exception as exc:
         return {'ok': False, 'error': type(exc).__name__ + ': ' + str(exc)}
