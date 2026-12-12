@@ -1,0 +1,36 @@
+{
+  "schema": "cgmd.krea2.experiments.v1",
+  "ok": true,
+  "experiments": [
+    {
+      "name": "face_d18_ref129",
+      "width": 832,
+      "height": 1376,
+      "denoise": 0.18,
+      "seed": 77096108,
+      "steps": 12,
+      "cfg": 1.0,
+      "sampler": "res_multistep",
+      "scheduler": "simple",
+      "prompt": "Faithful redraw of this exact children's picture-book panel: keep everything identical to the source image - the same two cute bear characters (a white bear with tiny round black ears, a black neck scarf, black dot eyes and pink oval cheeks; a light-brown bear with round ears and yellow cheeks), the same poses, expressions and outfits, the same scene, background objects, composition and warm pastel palette; keep the white rounded speech balloons in exactly the same locations and with the same shape; restore lettering from the source image after rendering; Facial likeness is critical: preserve each bear face exactly from the reference, including the same tiny dot eyes, nose/mouth placement, mouth width and curve, and only the tiny pink tongue that is already present in the source. No added teeth, no enlarged mouth, no human lips, no extra face marks, no duplicated features, and do not change the expression. cleaner thick warm-brown outlines, smooth flat fills, crisp details, sharper, no blur, no noise, do not redesign, do not move anything, no watermark. Scene: round glass bubble submarine in a bubbly bathtub sea, yellow rubber duck, teal tiles, bath toys.",
+      "loras": [],
+      "shift": 3.1,
+      "ok": true,
+      "started_at": "2026-12-12T02:29:27Z",
+      "prompt_id": "6e9e1326-af34-4bc1-b4aa-3bcd3b7cb34e",
+      "sample": "C:\\cgmd\\0fuye\\media\\krea2\\20261212-102909\\krea2_face_d18_ref129_seed77096108_832x1376_denoise0_18_steps12_res_multistep.png",
+      "bytes": 1319490,
+      "sha256": "c1d339c734f0c3f8d0c804d32bd9f4194515fc17b3c0b5a8a232c46bff5c261a",
+      "seconds": 56.3
+    }
+  ],
+  "source": "C:\\cgmd\\0fuye\\media\\refs\\yierbubu\\round13\\ref129.png",
+  "source_sha256": "9a37dd9cf93ff918b5f53200e56ee2360c63aa074d8f9a1f3837883b46d9188a",
+  "prompt": "Faithful redraw of this exact children's picture-book panel: keep everything identical to the source image - the same two cute bear characters (a white bear with tiny round black ears, a black neck scarf, black dot eyes and pink oval cheeks; a light-brown bear with round ears and yellow cheeks), the same poses, expressions and outfits, the same scene, background objects, composition and warm pastel palette; keep the white rounded speech bubbles with bold Chinese text unchanged; cleaner thick warm-brown outlines, smooth flat fills, crisp details, sharper, no blur, no noise, do not redesign, do not move anything, no watermark.",
+  "model": "krea2_turbo_fp8_scaled.safetensors",
+  "text_encoder": "qwen3vl_4b_fp8_scaled.safetensors",
+  "vae": "qwen_image_vae.safetensors",
+  "loras": [],
+  "summary": "1/1 Krea2 experiments generated",
+  "seconds": 73.61
+}
