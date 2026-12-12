@@ -1,10 +1,10 @@
 {
     "schema":  "cgmd.desk.selfheal.v1",
-    "generated_at":  "2026-12-12T19:12:04+08:00",
+    "generated_at":  "2026-12-12T19:15:28+08:00",
     "host":  "DESKTOP-IEUDGS5",
     "branch":  "arena/7de2a812-0fuye",
-    "head":  "b9966d85e",
-    "trigger":  "scheduled",
+    "head":  "099a164d4",
+    "trigger":  "poll",
     "status":  "healthy",
     "repaired":  [
 
@@ -13,45 +13,33 @@
                    {
                        "name":  "poll-task",
                        "status":  "ok",
-                       "detail":  "Ready, last run 0.8 min ago (result 0)",
-                       "seconds":  1.9
+                       "detail":  "Ready, last run 0.2 min ago (result 0)",
+                       "seconds":  1.36
                    },
                    {
                        "name":  "watchdog-task",
                        "status":  "ok",
                        "detail":  "present, state Ready",
-                       "seconds":  0.86
+                       "seconds":  0.78
                    },
                    {
                        "name":  "poll-lock",
                        "status":  "ok",
-                       "detail":  "holder pid 0 alive=False, age 1.7 min",
-                       "seconds":  0.01
+                       "detail":  "holder pid 30000 alive=True, age 0.1 min",
+                       "seconds":  0.04
                    },
                    {
                        "name":  "mailbox",
                        "status":  "ok",
                        "detail":  "worker state ran, queued 0",
-                       "seconds":  0
+                       "seconds":  0.01
                    },
                    {
                        "name":  "poll-diagnostics",
                        "status":  "ok",
-                       "detail":  "worker report age 1.9 min",
+                       "detail":  "worker report age 5.3 min",
                        "seconds":  0.01
-                   },
-                   {
-                       "name":  "power",
-                       "status":  "ok",
-                       "detail":  "checked 20 min ago, AC sleep stays off",
-                       "seconds":  0.01
-                   },
-                   {
-                       "name":  "panel",
-                       "status":  "ok",
-                       "detail":  "127.0.0.1:18765 answering",
-                       "seconds":  2.34
                    }
                ],
-    "signature":  "{\"schema\":\"cgmd.desk.selfheal.v1\",\"generated_at\":\"2026-12-12T19:12:04+08:00\",\"host\":\"DESKTOP-IEUDGS5\",\"branch\":\"arena/7de2a812-0fuye\",\"head\":\"b9966d85e\",\"trigger\":\"scheduled\",\"status\":\"healthy\",\"repaired\":[],\"checks\":[{\"name\":\"poll-task\",\"status\":\"ok\",\"detail\":\"Ready, last run 0.8 min ago (result 0)\",\"seconds\":1.9},{\"name\":\"watchdog-task\",\"status\":\"ok\",\"detail\":\"present, state Ready\",\"seconds\":0.86},{\"name\":\"poll-lock\",\"status\":\"ok\",\"detail\":\"holder pid 0 alive=False, age 1.7 min\",\"seconds\":0.01},{\"name\":\"mailbox\",\"status\":\"ok\",\"detail\":\"worker state ran, queued 0\",\"seconds\":0},{\"name\":\"poll-diagnostics\",\"status\":\"ok\",\"detail\":\"worker report age 1.9 min\",\"seconds\":0.01},{\"name\":\"power\",\"status\":\"ok\",\"detail\":\"checked 20 min ago, AC sleep stays off\",\"seconds\":0.01},{\"name\":\"panel\",\"status\":\"ok\",\"detail\":\"127.0.0.1:18765 answering\",\"seconds\":2.34}]}"
+    "signature":  "{\"schema\":\"cgmd.desk.selfheal.v1\",\"generated_at\":\"2026-12-12T19:15:28+08:00\",\"host\":\"DESKTOP-IEUDGS5\",\"branch\":\"arena/7de2a812-0fuye\",\"head\":\"099a164d4\",\"trigger\":\"poll\",\"status\":\"healthy\",\"repaired\":[],\"checks\":[{\"name\":\"poll-task\",\"status\":\"ok\",\"detail\":\"Ready, last run 0.2 min ago (result 0)\",\"seconds\":1.36},{\"name\":\"watchdog-task\",\"status\":\"ok\",\"detail\":\"present, state Ready\",\"seconds\":0.78},{\"name\":\"poll-lock\",\"status\":\"ok\",\"detail\":\"holder pid 30000 alive=True, age 0.1 min\",\"seconds\":0.04},{\"name\":\"mailbox\",\"status\":\"ok\",\"detail\":\"worker state ran, queued 0\",\"seconds\":0.01},{\"name\":\"poll-diagnostics\",\"status\":\"ok\",\"detail\":\"worker report age 5.3 min\",\"seconds\":0.01}]}"
 }
