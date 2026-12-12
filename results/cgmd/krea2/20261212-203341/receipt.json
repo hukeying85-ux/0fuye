@@ -1,12 +1,36 @@
 {
   "schema": "cgmd.krea2.experiments.v1",
-  "ok": false,
-  "experiments": [],
+  "ok": true,
+  "experiments": [
+    {
+      "name": "agent_ref129",
+      "width": 848,
+      "height": 1264,
+      "denoise": 0.15,
+      "seed": 77094413,
+      "steps": 10,
+      "cfg": 1.0,
+      "sampler": "res_multistep",
+      "scheduler": "simple",
+      "prompt": "Exact high-fidelity recreation of the attached reference image. Preserve the exact composition, both characters, faces, outfits, poses, props, background, colors, lighting, and vertical picture-book style. Keep both Chinese speech bubbles and their exact text: 潜水出发！ / 小鸭让路！. Only subtle cleanup and sharper detail; no redesign, no new elements, no extra characters, no logo, no watermark.",
+      "loras": [],
+      "shift": 3.1,
+      "ok": true,
+      "started_at": "2026-12-12T12:34:03Z",
+      "prompt_id": "acb17d69-1dea-48eb-819d-2f348aa34669",
+      "sample": "C:\\cgmd\\0fuye\\media\\krea2\\20261212-203341\\krea2_agent_ref129_seed77094413_848x1264_denoise0_15_steps10_res_multistep.png",
+      "bytes": 1303914,
+      "sha256": "efd584edb110aeb34d0f0c2ee7e9a8ffe1c27e81167a46f12346dcff40155489",
+      "seconds": 52.24
+    }
+  ],
   "source": "C:\\cgmd\\0fuye\\media\\refs\\yierbubu\\round13_agent\\ref129.png",
   "source_sha256": "3f5060043c9934c7456b510616ff5dd9b507f93372d2d3f5d34a8f91815779a3",
   "prompt": "Exact high-fidelity recreation of the attached reference image. Preserve the exact composition, both characters, faces, outfits, poses, props, background, colors, lighting, and vertical picture-book style. Keep both Chinese speech bubbles and their exact text: 潜水出发！ / 小鸭让路！. Only subtle cleanup and sharper detail; no redesign, no new elements, no extra characters, no logo, no watermark.",
   "model": "krea2_turbo_fp8_scaled.safetensors",
   "text_encoder": "qwen3vl_4b_fp8_scaled.safetensors",
   "vae": "qwen_image_vae.safetensors",
-  "loras": []
+  "loras": [],
+  "summary": "1/1 Krea2 experiments generated",
+  "seconds": 74.54
 }
