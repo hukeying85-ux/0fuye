@@ -1,0 +1,63 @@
+{
+    "schema":  "cgmd.mailbox.result.v1",
+    "id":  "20261212T020721-dfec",
+    "kind":  "krea2",
+    "status":  "ok",
+    "summary":  "krea2 experiments -\u003e ok: 1/1 Krea2 experiments generated",
+    "detail":  {
+                   "receipt":  {
+                                   "schema":  "cgmd.krea2.experiments.v1",
+                                   "ok":  true,
+                                   "experiments":  [
+                                                       {
+                                                           "name":  "face_d18_ref124",
+                                                           "width":  832,
+                                                           "height":  1376,
+                                                           "denoise":  0.18,
+                                                           "seed":  77096103,
+                                                           "steps":  12,
+                                                           "cfg":  1.0,
+                                                           "sampler":  "res_multistep",
+                                                           "scheduler":  "simple",
+                                                           "prompt":  "Faithful redraw of this exact children\u0027s picture-book panel: keep everything identical to the source image - the same two cute bear characters (a white bear with tiny round black ears, a black neck scarf, black dot eyes and pink oval cheeks; a light-brown bear with round ears and yellow cheeks), the same poses, expressions and outfits, the same scene, background objects, composition and warm pastel palette; keep the white rounded speech balloons in exactly the same locations and with the same shape; restore lettering from the source image after rendering; Facial likeness is critical: preserve each bear face exactly from the reference, including the same tiny dot eyes, nose/mouth placement, mouth width and curve, and only the tiny pink tongue that is already present in the source. No added teeth, no enlarged mouth, no human lips, no extra face marks, no duplicated features, and do not change the expression. cleaner thick warm-brown outlines, smooth flat fills, crisp details, sharper, no blur, no noise, do not redesign, do not move anything, no watermark. Scene: warm bakery interior, white bear sleeping on a giant baguette pillow, brown bear holding a red-white gingham blanket, bread shelves and bun trays.",
+                                                           "loras":  [
+
+                                                                     ],
+                                                           "shift":  3.1,
+                                                           "ok":  true,
+                                                           "started_at":  "2026-12-12T02:15:02Z",
+                                                           "prompt_id":  "402ff214-55c3-4fe2-9f60-10e8e3d250d4",
+                                                           "sample":  "C:\\cgmd\\0fuye\\media\\krea2\\20261212-101445\\krea2_face_d18_ref124_seed77096103_832x1376_denoise0_18_steps12_res_multistep.png",
+                                                           "bytes":  1773393,
+                                                           "sha256":  "e9173480f61766502a968725f54c4f9af5dea076fcf2e14c51e8d94f921ba74f",
+                                                           "seconds":  60.35
+                                                       }
+                                                   ],
+                                   "source":  "C:\\cgmd\\0fuye\\media\\refs\\yierbubu\\round13\\ref124.png",
+                                   "source_sha256":  "2c987e322538c826924aba2e03a6006b1006b3a49d9cb9e7dc249f76607dc2c7",
+                                   "prompt":  "Faithful redraw of this exact children\u0027s picture-book panel: keep everything identical to the source image - the same two cute bear characters (a white bear with tiny round black ears, a black neck scarf, black dot eyes and pink oval cheeks; a light-brown bear with round ears and yellow cheeks), the same poses, expressions and outfits, the same scene, background objects, composition and warm pastel palette; keep the white rounded speech bubbles with bold Chinese text unchanged; cleaner thick warm-brown outlines, smooth flat fills, crisp details, sharper, no blur, no noise, do not redesign, do not move anything, no watermark.",
+                                   "model":  "krea2_turbo_fp8_scaled.safetensors",
+                                   "text_encoder":  "qwen3vl_4b_fp8_scaled.safetensors",
+                                   "vae":  "qwen_image_vae.safetensors",
+                                   "loras":  [
+
+                                             ],
+                                   "summary":  "1/1 Krea2 experiments generated",
+                                   "seconds":  77.67
+                               },
+                   "exit_code":  0,
+                   "seconds":  77.910973599999991,
+                   "outdir":  "C:\\cgmd\\0fuye\\results\\cgmd\\krea2\\20261212-101445",
+                   "media_dir":  "C:\\cgmd\\0fuye\\media\\krea2\\20261212-101445"
+               },
+    "logs_tail":  [
+                      "CGMD_EXIT_CODE=0 "
+                  ],
+    "note":  "Bubu round2 final render 04/10 ref124 d0.18 face fidelity",
+    "requested_by":  "user",
+    "peer":  "hukeying85-ux/0fuye#arena/7ed6241a-0fuye",
+    "worker":  "DESKTOP-IEUDGS5",
+    "started_at":  "2026-12-12T10:14:45+08:00",
+    "finished_at":  "2026-12-12T10:16:03+08:00",
+    "seconds":  78.21
+}
