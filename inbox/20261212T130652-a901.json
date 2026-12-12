@@ -1,0 +1,1 @@
+{"schema":"cgmd.mailbox.request.v1","id":"20261212T130652-a901","kind":"krea2","args":{"action":"experiments","spec_path":"results/cgmd/krea2/specs/yierbubu_ip_scene_pilot.json","timeout_s":900},"note":"ip scene pilot","timeout_s":900}
