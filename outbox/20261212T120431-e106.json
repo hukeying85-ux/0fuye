@@ -1,0 +1,42 @@
+{
+    "schema":  "cgmd.mailbox.result.v1",
+    "id":  "20261212T120431-e106",
+    "kind":  "krea2",
+    "status":  "fail",
+    "summary":  "krea2 experiments -\u003e fail: Krea2 experiment batch failed",
+    "detail":  {
+                   "receipt":  {
+                                   "schema":  "cgmd.krea2.experiments.v1",
+                                   "ok":  false,
+                                   "experiments":  [
+
+                                                   ],
+                                   "source":  "C:\\cgmd\\0fuye\\media\\refs\\yierbubu\\round13_agent\\ref126.png",
+                                   "source_sha256":  "ee872b0c26dc7029c5154f92714c9bb7ede7942716edf8d936409d73e472c559",
+                                   "prompt":  "Exact high-fidelity recreation of the attached reference image. Preserve the exact composition, both characters, faces, outfits, poses, props, background, colors, lighting, and vertical picture-book style. Keep both Chinese speech bubbles and their exact text: 开去哪里？ / 开往开心！. Only subtle cleanup and sharper detail; no redesign, no new elements, no extra characters, no logo, no watermark.",
+                                   "model":  "krea2_turbo_fp8_scaled.safetensors",
+                                   "text_encoder":  "qwen3vl_4b_fp8_scaled.safetensors",
+                                   "vae":  "qwen_image_vae.safetensors",
+                                   "loras":  [
+
+                                             ],
+                                   "error":  "RuntimeError: port 8197 already in use; stop the other service before running",
+                                   "summary":  "Krea2 experiment batch failed",
+                                   "seconds":  0.01
+                               },
+                   "exit_code":  1,
+                   "seconds":  0.2441468,
+                   "outdir":  "C:\\cgmd\\0fuye\\results\\cgmd\\krea2\\20261212-201033",
+                   "media_dir":  "C:\\cgmd\\0fuye\\media\\krea2\\20261212-201033"
+               },
+    "logs_tail":  [
+                      "CGMD_EXIT_CODE=1 "
+                  ],
+    "note":  "krea2 one to one ref126",
+    "requested_by":  "user",
+    "peer":  "hukeying85-ux/0fuye#arena/4e1c3d5c-0fuye",
+    "worker":  "DESKTOP-IEUDGS5",
+    "started_at":  "2026-12-12T20:10:33+08:00",
+    "finished_at":  "2026-12-12T20:10:33+08:00",
+    "seconds":  0.36
+}
