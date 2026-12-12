@@ -1,0 +1,63 @@
+{
+    "schema":  "cgmd.mailbox.result.v1",
+    "id":  "20261212T130652-a901",
+    "kind":  "krea2",
+    "status":  "ok",
+    "summary":  "krea2 experiments -\u003e ok: 1/1 Krea2 experiments generated",
+    "detail":  {
+                   "receipt":  {
+                                   "schema":  "cgmd.krea2.experiments.v1",
+                                   "ok":  true,
+                                   "experiments":  [
+                                                       {
+                                                           "name":  "ip_new_scene_picnic_test",
+                                                           "width":  768,
+                                                           "height":  1376,
+                                                           "denoise":  0.72,
+                                                           "seed":  77095001,
+                                                           "steps":  10,
+                                                           "cfg":  1.0,
+                                                           "sampler":  "res_multistep",
+                                                           "scheduler":  "simple",
+                                                           "prompt":  "A new scene with the exact same two cute bear characters from the reference: white round panda with dark round ears and small black bow tie, and warm brown round bear with small round ears, dot eyes and tiny mouth. Preserve character identity, proportions, facial features, colors and illustration style. The two friends are having a picnic together under cherry blossom trees in a sunny park, on a picnic blanket with fruit and sandwiches. Entirely new park setting, no washing machine, no laundry. Vertical pastel picture book illustration, full bodies visible, no speech bubbles, no text, no watermark.",
+                                                           "loras":  [
+
+                                                                     ],
+                                                           "shift":  3.1,
+                                                           "ok":  true,
+                                                           "started_at":  "2026-12-12T13:09:39Z",
+                                                           "prompt_id":  "e3157849-aecd-4762-a77f-2bfb66567252",
+                                                           "sample":  "C:\\cgmd\\0fuye\\media\\krea2\\20261212-210922\\krea2_ip_new_scene_picnic_test_seed77095001_768x1376_denoise0_72_steps10_res_multistep.png",
+                                                           "bytes":  1134294,
+                                                           "sha256":  "1a8be4ae93743e6161220859bc73319fb6529322c7ef72c18fa0ac2a066373a3",
+                                                           "seconds":  52.24
+                                                       }
+                                                   ],
+                                   "source":  "C:\\cgmd\\0fuye\\media\\refs\\yierbubu\\round13_agent\\ref121.png",
+                                   "source_sha256":  "1b4f6e4496c5e991e8476520559c5329fc6a9515f44647c94b963161868e6f3b",
+                                   "prompt":  "A new scene with the exact same two cute bear characters from the reference: white round panda with dark round ears and small black bow tie, and warm brown round bear with small round ears, dot eyes and tiny mouth. Preserve character identity, proportions, facial features, colors and illustration style. The two friends are having a picnic together under cherry blossom trees in a sunny park, on a picnic blanket with fruit and sandwiches. Entirely new park setting, no washing machine, no laundry. Vertical pastel picture book illustration, full bodies visible, no speech bubbles, no text, no watermark.",
+                                   "model":  "krea2_turbo_fp8_scaled.safetensors",
+                                   "text_encoder":  "qwen3vl_4b_fp8_scaled.safetensors",
+                                   "vae":  "qwen_image_vae.safetensors",
+                                   "loras":  [
+
+                                             ],
+                                   "summary":  "1/1 Krea2 experiments generated",
+                                   "seconds":  69.56
+                               },
+                   "exit_code":  0,
+                   "seconds":  69.9542728,
+                   "outdir":  "C:\\cgmd\\0fuye\\results\\cgmd\\krea2\\20261212-210922",
+                   "media_dir":  "C:\\cgmd\\0fuye\\media\\krea2\\20261212-210922"
+               },
+    "logs_tail":  [
+                      "CGMD_EXIT_CODE=0 "
+                  ],
+    "note":  "ip scene pilot",
+    "requested_by":  "peer",
+    "peer":  "hukeying85-ux/0fuye#arena/4e1c3d5c-0fuye",
+    "worker":  "DESKTOP-IEUDGS5",
+    "started_at":  "2026-12-12T21:09:22+08:00",
+    "finished_at":  "2026-12-12T21:10:32+08:00",
+    "seconds":  70.32
+}
