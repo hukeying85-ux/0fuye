@@ -1,6 +1,6 @@
 {
     "schema":  "cgmd.mailbox.worker.v1",
-    "generated_at":  "2026-12-12T19:33:31+08:00",
+    "generated_at":  "2026-12-12T19:37:37+08:00",
     "host":  "DESKTOP-IEUDGS5",
     "ref":  "hub/mailbox",
     "state":  "ran",
@@ -178,9 +178,6 @@
                      "selftest-20261210T132718":  1
                  },
     "log_tail":  [
-                     "2026-12-12 16:16:37 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-12 16:21:36 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-12 16:26:37 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-12 16:31:39 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-12 16:36:40 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-12 16:41:40 [INFO] mailbox: 0 queued, running at most 1",
@@ -237,7 +234,10 @@
                      "2026-12-12 19:27:15 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/4e1c3d5c-0fuye] job 20261212T112538-3a21 (unknown) -\u003e error: peer request JSON could not be parsed",
                      "2026-12-12 19:30:40 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-12 19:31:12 [INFO] job kind=comic",
-                     "2026-12-12 19:31:17 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261212T112928-badb (comic) -\u003e ok: comic auto -\u003e ok: models-survey exit 0; comic-deploy exit 0; models-install exit 0; models-verify exit 0"
+                     "2026-12-12 19:31:17 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261212T112928-badb (comic) -\u003e ok: comic auto -\u003e ok: models-survey exit 0; comic-deploy exit 0; models-install exit 0; models-verify exit 0",
+                     "2026-12-12 19:34:30 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-12 19:35:02 [INFO] job kind=deskfix",
+                     "2026-12-12 19:35:23 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261212T113333-9b1c (deskfix) -\u003e ok: panel up | boot task trigger 1 | launched True | self-heal healthy | branch arena/7de2a812-0fuye"
                  ],
     "call_tail":  [
 
@@ -406,13 +406,20 @@
               ],
     "processed":  [
                       {
-                          "id":  "20261212T112928-badb",
-                          "kind":  "comic",
+                          "id":  "20261212T113333-9b1c",
+                          "kind":  "deskfix",
                           "status":  "ok",
-                          "summary":  "comic auto -\u003e ok: models-survey exit 0; comic-deploy exit 0; models-install exit 0; models-verify exit 0"
+                          "summary":  "panel up | boot task trigger 1 | launched True | self-heal healthy | branch arena/7de2a812-0fuye"
                       }
                   ],
     "recent":  [
+                   {
+                       "id":  "20261212T113333-9b1c",
+                       "kind":  "deskfix",
+                       "status":  "ok",
+                       "summary":  "panel up | boot task trigger 1 | launched True | self-heal healthy | branch arena/7de2a812-0fuye",
+                       "finished_at":  "2026-12-12T19:35:23+08:00"
+                   },
                    {
                        "id":  "20261212T112928-badb",
                        "kind":  "comic",
@@ -545,13 +552,6 @@
                        "status":  "ok",
                        "summary":  "krea2 experiments -\u003e ok: 1/1 Krea2 experiments generated",
                        "finished_at":  "2026-12-12T11:17:33+08:00"
-                   },
-                   {
-                       "id":  "20261212T031120-c9d9",
-                       "kind":  "krea2",
-                       "status":  "ok",
-                       "summary":  "krea2 experiments -\u003e ok: 1/1 Krea2 experiments generated",
-                       "finished_at":  "2026-12-12T11:13:24+08:00"
                    }
                ]
 }
