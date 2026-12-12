@@ -1,0 +1,1 @@
+{"experiments":[{"cfg":1.0,"denoise":0.15,"height":1376,"name":"agent_ref121","sampler":"res_multistep","scheduler":"simple","seed":77094405,"shift":3.1,"steps":10,"width":768}],"prompt":"Match the reference exactly. Sharpen only. Do not alter any text.","source_dir":"C:/cgmd/0fuye/media/refs/yierbubu/round13_agent","source_index":1}
