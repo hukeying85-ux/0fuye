@@ -1,0 +1,122 @@
+{
+    "schema":  "cgmd.mailbox.result.v1",
+    "id":  "20261212T054942-5f16",
+    "kind":  "krea2",
+    "status":  "ok",
+    "summary":  "krea2 experiments -\u003e ok: 3/3 Krea2 experiments generated",
+    "detail":  {
+                   "receipt":  {
+                                   "schema":  "cgmd.krea2.experiments.v1",
+                                   "ok":  true,
+                                   "experiments":  [
+                                                       {
+                                                           "name":  "wonky_cup_inpaint_tight_d72",
+                                                           "width":  1024,
+                                                           "height":  1536,
+                                                           "denoise":  0.72,
+                                                           "seed":  88116001,
+                                                           "steps":  20,
+                                                           "cfg":  1.0,
+                                                           "sampler":  "res_multistep",
+                                                           "scheduler":  "simple",
+                                                           "prompt":  "On the transparent oval only, paint one continuous warm medium-caramel fur surface matching the immediately surrounding face color and its subtle paper grain. Keep the oval flat and seamless with the surrounding caramel face; it is not a separate muzzle, snout, or light-colored patch. Place exactly one tiny thin dark-brown upward-curved smile stroke near the lower center of the oval. No nose and no other facial marks. Preserve both existing eyes, both golden cheek circles, the face outline, all opaque source pixels, and every scene detail. Kani2reR.",
+                                                           "loras":  [
+
+                                                                     ],
+                                                           "shift":  3.1,
+                                                           "inpaint":  true,
+                                                           "grow_mask_by":  0,
+                                                           "ok":  true,
+                                                           "started_at":  "2026-12-12T05:53:27Z",
+                                                           "prompt_id":  "d692be23-3773-4662-a8ba-dea595c0f61b",
+                                                           "sample":  "C:\\cgmd\\0fuye\\media\\krea2\\20261212-135244\\krea2_wonky_cup_inpaint_tight_d72_seed88116001_1024x1536_denoise0_72_steps20_res_multistep.png",
+                                                           "bytes":  1994464,
+                                                           "sha256":  "2a72d04bdb6cf7c577e5d80dffa68ddf6e62d18dec18e325aaa99a286d2bb692",
+                                                           "seconds":  117.3
+                                                       },
+                                                       {
+                                                           "name":  "wonky_cup_inpaint_tight_d88",
+                                                           "width":  1024,
+                                                           "height":  1536,
+                                                           "denoise":  0.88,
+                                                           "seed":  88116001,
+                                                           "steps":  20,
+                                                           "cfg":  1.0,
+                                                           "sampler":  "res_multistep",
+                                                           "scheduler":  "simple",
+                                                           "prompt":  "On the transparent oval only, paint one continuous warm medium-caramel fur surface matching the immediately surrounding face color and its subtle paper grain. Keep the oval flat and seamless with the surrounding caramel face; it is not a separate muzzle, snout, or light-colored patch. Place exactly one tiny thin dark-brown upward-curved smile stroke near the lower center of the oval. No nose and no other facial marks. Preserve both existing eyes, both golden cheek circles, the face outline, all opaque source pixels, and every scene detail. Kani2reR.",
+                                                           "loras":  [
+
+                                                                     ],
+                                                           "shift":  3.1,
+                                                           "inpaint":  true,
+                                                           "grow_mask_by":  0,
+                                                           "ok":  true,
+                                                           "started_at":  "2026-12-12T05:55:24Z",
+                                                           "prompt_id":  "eec1c6c0-ab7d-4a25-9bf3-c43761d293ba",
+                                                           "sample":  "C:\\cgmd\\0fuye\\media\\krea2\\20261212-135244\\krea2_wonky_cup_inpaint_tight_d88_seed88116001_1024x1536_denoise0_88_steps20_res_multistep.png",
+                                                           "bytes":  1994953,
+                                                           "sha256":  "95c7330b909eaa820bc1624ae0c8fc5ffa5f453f5469481ee46afa7de4254595",
+                                                           "seconds":  112.38
+                                                       },
+                                                       {
+                                                           "name":  "wonky_cup_inpaint_tight_d98",
+                                                           "width":  1024,
+                                                           "height":  1536,
+                                                           "denoise":  0.98,
+                                                           "seed":  88116001,
+                                                           "steps":  20,
+                                                           "cfg":  1.0,
+                                                           "sampler":  "res_multistep",
+                                                           "scheduler":  "simple",
+                                                           "prompt":  "On the transparent oval only, paint one continuous warm medium-caramel fur surface matching the immediately surrounding face color and its subtle paper grain. Keep the oval flat and seamless with the surrounding caramel face; it is not a separate muzzle, snout, or light-colored patch. Place exactly one tiny thin dark-brown upward-curved smile stroke near the lower center of the oval. No nose and no other facial marks. Preserve both existing eyes, both golden cheek circles, the face outline, all opaque source pixels, and every scene detail. Kani2reR.",
+                                                           "loras":  [
+
+                                                                     ],
+                                                           "shift":  3.1,
+                                                           "inpaint":  true,
+                                                           "grow_mask_by":  0,
+                                                           "ok":  true,
+                                                           "started_at":  "2026-12-12T05:57:17Z",
+                                                           "prompt_id":  "63364a8f-0900-4739-8b67-0e988ddfca22",
+                                                           "sample":  "C:\\cgmd\\0fuye\\media\\krea2\\20261212-135244\\krea2_wonky_cup_inpaint_tight_d98_seed88116001_1024x1536_denoise0_98_steps20_res_multistep.png",
+                                                           "bytes":  1995144,
+                                                           "sha256":  "0d8914a782c55673cb70ff1f082c7d52353696f05ae60d7cd2d74fd52cbf1668",
+                                                           "seconds":  108.44
+                                                       }
+                                                   ],
+                                   "source":  "C:\\cgmd\\0fuye\\media\\refs\\yierbubu\\round3_inpaint\\wonky_cup_facealpha_tight.png",
+                                   "source_sha256":  "1122c1428a27bdc3e09530ac7d4f7a09bfb58a08a28e779d3589fb04701c84a4",
+                                   "prompt":  "On the transparent oval only, paint one continuous warm medium-caramel fur surface matching the immediately surrounding face color and its subtle paper grain. Keep the oval flat and seamless with the surrounding caramel face; it is not a separate muzzle, snout, or light-colored patch. Place exactly one tiny thin dark-brown upward-curved smile stroke near the lower center of the oval. No nose and no other facial marks. Preserve both existing eyes, both golden cheek circles, the face outline, all opaque source pixels, and every scene detail. Kani2reR.",
+                                   "model":  "krea2_turbo_fp8_scaled.safetensors",
+                                   "text_encoder":  "qwen3vl_4b_fp8_scaled.safetensors",
+                                   "vae":  "qwen_image_vae.safetensors",
+                                   "loras":  [
+
+                                             ],
+                                   "desktop_screenshot":  {
+                                                              "ok":  true,
+                                                              "path":  "C:\\cgmd\\0fuye\\media\\krea2\\20261212-135244\\krea2_desktop_run_state.png",
+                                                              "bytes":  2410093,
+                                                              "sha256":  "e1a452276bd24ff6127ab1f2894ed896cb43671a6041427f36ff63e11047e6c4",
+                                                              "output":  "\nFullName                                                               Length\n--------                                                               ------\nC:\\cgmd\\0fuye\\media\\krea2\\20261212-135244\\krea2_desktop_run_state.png 2410093\n\n\n"
+                                                          },
+                                   "summary":  "3/3 Krea2 experiments generated",
+                                   "seconds":  381.16
+                               },
+                   "exit_code":  0,
+                   "seconds":  381.6620208,
+                   "outdir":  "C:\\cgmd\\0fuye\\results\\cgmd\\krea2\\20261212-135244",
+                   "media_dir":  "C:\\cgmd\\0fuye\\media\\krea2\\20261212-135244"
+               },
+    "logs_tail":  [
+                      "CGMD_EXIT_CODE=0 "
+                  ],
+    "note":  "Tight transparent face-oval-only inpaint sweep; preserve opaque artwork, capture the interactive desktop during active Krea2 sampling",
+    "requested_by":  "user",
+    "peer":  "hukeying85-ux/0fuye#arena/7ed6241a-0fuye",
+    "worker":  "DESKTOP-IEUDGS5",
+    "started_at":  "2026-12-12T13:52:43+08:00",
+    "finished_at":  "2026-12-12T13:59:05+08:00",
+    "seconds":  382.07
+}
