@@ -1,0 +1,13 @@
+{
+  "args": {
+    "action": "survey"
+  },
+  "created_at": "2026-12-12T09:34:37+00:00",
+  "from": "user",
+  "host": "e2b.local",
+  "id": "20261212T093437-a8be",
+  "kind": "video",
+  "note": "Read-only inspect of desktop diffusers runtime before fixing AnimateDiff I2V call",
+  "schema": "cgmd.mailbox.request.v1",
+  "timeout_s": 180
+}
