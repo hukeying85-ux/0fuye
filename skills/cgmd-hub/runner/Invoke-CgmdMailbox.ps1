@@ -63,7 +63,7 @@ $script:Worktree = Join-Path $script:StateDir 'mailbox'
 $script:LedgerPath = Join-Path $script:StateDir 'mailbox-ledger.json'
 $script:AttemptsPath = Join-Path $script:StateDir 'mailbox-attempts.json'
 $script:PeerCursorPath = Join-Path $script:StateDir 'mailbox-peer-cursor.json'
-$script:PeerBurstLimit = 3
+$script:PeerBurstLimit = 12
 $script:MaxAttempts = 3
 $script:LastPath = Join-Path $script:StateDir 'mailbox-last.json'
 $script:Stopped = $false
@@ -2712,7 +2712,10 @@ try {
         # only covers their own repository), so the desk pulls their mailbox and
         # answers here.  Anonymous read is enough - every peer repo is public.
         try {
-            $peerBudget = [int](Get-Property $script:Config 'peer_jobs_per_poll' 1)
+            # A 1:1 image batch owns up to ten single-reference jobs.  Let the
+            # first peer drain them in one poll instead of rotating away after
+            # three and making the caller wait a full arena/* scan cycle.
+            $peerBudget = [math]::Max(10, [int](Get-Property $script:Config 'peer_jobs_per_poll' 1))
             if ($peerBudget -gt 0) {
                 $peerAnswers = @(Invoke-PeerCycle -Budget $peerBudget -Ledger $ledger)
                 if ($peerAnswers.Count -gt 0) { $jobs += $peerAnswers }
