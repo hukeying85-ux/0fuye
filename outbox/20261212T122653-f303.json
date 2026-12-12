@@ -1,0 +1,63 @@
+{
+    "schema":  "cgmd.mailbox.result.v1",
+    "id":  "20261212T122653-f303",
+    "kind":  "krea2",
+    "status":  "ok",
+    "summary":  "krea2 experiments -\u003e ok: 1/1 Krea2 experiments generated",
+    "detail":  {
+                   "receipt":  {
+                                   "schema":  "cgmd.krea2.experiments.v1",
+                                   "ok":  true,
+                                   "experiments":  [
+                                                       {
+                                                           "name":  "agent_ref125",
+                                                           "width":  848,
+                                                           "height":  1264,
+                                                           "denoise":  0.15,
+                                                           "seed":  77094409,
+                                                           "steps":  10,
+                                                           "cfg":  1.0,
+                                                           "sampler":  "res_multistep",
+                                                           "scheduler":  "simple",
+                                                           "prompt":  "Exact high-fidelity recreation of the attached reference image. Preserve the exact composition, both characters, faces, outfits, poses, props, background, colors, lighting, and vertical picture-book style. Keep both Chinese speech bubbles and their exact text: 抽到什么？ / 一颗勇气！. Only subtle cleanup and sharper detail; no redesign, no new elements, no extra characters, no logo, no watermark.",
+                                                           "loras":  [
+
+                                                                     ],
+                                                           "shift":  3.1,
+                                                           "ok":  true,
+                                                           "started_at":  "2026-12-12T12:30:18Z",
+                                                           "prompt_id":  "061533a1-f3a7-4593-ab69-fe7f3e31125b",
+                                                           "sample":  "C:\\cgmd\\0fuye\\media\\krea2\\20261212-202955\\krea2_agent_ref125_seed77094409_848x1264_denoise0_15_steps10_res_multistep.png",
+                                                           "bytes":  1195824,
+                                                           "sha256":  "f8a96e02e450640c575925fbb76cb77fa2d61f596d4ade0c2beee53d7f88e86a",
+                                                           "seconds":  52.27
+                                                       }
+                                                   ],
+                                   "source":  "C:\\cgmd\\0fuye\\media\\refs\\yierbubu\\round13_agent\\ref125.png",
+                                   "source_sha256":  "22734e748234c1cabfaebaf8b17b859548efc514f47bc275d5c172f8ab861b32",
+                                   "prompt":  "Exact high-fidelity recreation of the attached reference image. Preserve the exact composition, both characters, faces, outfits, poses, props, background, colors, lighting, and vertical picture-book style. Keep both Chinese speech bubbles and their exact text: 抽到什么？ / 一颗勇气！. Only subtle cleanup and sharper detail; no redesign, no new elements, no extra characters, no logo, no watermark.",
+                                   "model":  "krea2_turbo_fp8_scaled.safetensors",
+                                   "text_encoder":  "qwen3vl_4b_fp8_scaled.safetensors",
+                                   "vae":  "qwen_image_vae.safetensors",
+                                   "loras":  [
+
+                                             ],
+                                   "summary":  "1/1 Krea2 experiments generated",
+                                   "seconds":  74.62
+                               },
+                   "exit_code":  0,
+                   "seconds":  74.99478959999999,
+                   "outdir":  "C:\\cgmd\\0fuye\\results\\cgmd\\krea2\\20261212-202955",
+                   "media_dir":  "C:\\cgmd\\0fuye\\media\\krea2\\20261212-202955"
+               },
+    "logs_tail":  [
+                      "CGMD_EXIT_CODE=0 "
+                  ],
+    "note":  "retry125",
+    "requested_by":  "peer",
+    "peer":  "hukeying85-ux/0fuye#arena/4e1c3d5c-0fuye",
+    "worker":  "DESKTOP-IEUDGS5",
+    "started_at":  "2026-12-12T20:29:55+08:00",
+    "finished_at":  "2026-12-12T20:31:10+08:00",
+    "seconds":  75.11
+}

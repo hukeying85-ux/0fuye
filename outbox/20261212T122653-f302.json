@@ -1,0 +1,63 @@
+{
+    "schema":  "cgmd.mailbox.result.v1",
+    "id":  "20261212T122653-f302",
+    "kind":  "krea2",
+    "status":  "ok",
+    "summary":  "krea2 experiments -\u003e ok: 1/1 Krea2 experiments generated",
+    "detail":  {
+                   "receipt":  {
+                                   "schema":  "cgmd.krea2.experiments.v1",
+                                   "ok":  true,
+                                   "experiments":  [
+                                                       {
+                                                           "name":  "agent_ref123",
+                                                           "width":  848,
+                                                           "height":  1264,
+                                                           "denoise":  0.15,
+                                                           "seed":  77094407,
+                                                           "steps":  10,
+                                                           "cfg":  1.0,
+                                                           "sampler":  "res_multistep",
+                                                           "scheduler":  "simple",
+                                                           "prompt":  "Exact high-fidelity recreation of the attached reference image. Preserve the exact composition, both characters, faces, outfits, poses, props, background, colors, lighting, and vertical picture-book style. Keep both Chinese speech bubbles and their exact text: 包裹下雨啦！ / 小花喝饱啦！. Only subtle cleanup and sharper detail; no redesign, no new elements, no extra characters, no logo, no watermark.",
+                                                           "loras":  [
+
+                                                                     ],
+                                                           "shift":  3.1,
+                                                           "ok":  true,
+                                                           "started_at":  "2026-12-12T12:29:06Z",
+                                                           "prompt_id":  "1e17b24c-d317-41f6-aa7e-57b8bd7218fa",
+                                                           "sample":  "C:\\cgmd\\0fuye\\media\\krea2\\20261212-202843\\krea2_agent_ref123_seed77094407_848x1264_denoise0_15_steps10_res_multistep.png",
+                                                           "bytes":  1104649,
+                                                           "sha256":  "43ac0caa248b906ff61ecfc061f42b526e4e59081937ac0337263fa9432187e8",
+                                                           "seconds":  49.12
+                                                       }
+                                                   ],
+                                   "source":  "C:\\cgmd\\0fuye\\media\\refs\\yierbubu\\round13_agent\\ref123.png",
+                                   "source_sha256":  "9109979b8fa2786d039b15b51675dba23f37ac303f83bfc4a5683321b8abfcd3",
+                                   "prompt":  "Exact high-fidelity recreation of the attached reference image. Preserve the exact composition, both characters, faces, outfits, poses, props, background, colors, lighting, and vertical picture-book style. Keep both Chinese speech bubbles and their exact text: 包裹下雨啦！ / 小花喝饱啦！. Only subtle cleanup and sharper detail; no redesign, no new elements, no extra characters, no logo, no watermark.",
+                                   "model":  "krea2_turbo_fp8_scaled.safetensors",
+                                   "text_encoder":  "qwen3vl_4b_fp8_scaled.safetensors",
+                                   "vae":  "qwen_image_vae.safetensors",
+                                   "loras":  [
+
+                                             ],
+                                   "summary":  "1/1 Krea2 experiments generated",
+                                   "seconds":  71.5
+                               },
+                   "exit_code":  0,
+                   "seconds":  71.8979506,
+                   "outdir":  "C:\\cgmd\\0fuye\\results\\cgmd\\krea2\\20261212-202843",
+                   "media_dir":  "C:\\cgmd\\0fuye\\media\\krea2\\20261212-202843"
+               },
+    "logs_tail":  [
+                      "CGMD_EXIT_CODE=0 "
+                  ],
+    "note":  "retry123",
+    "requested_by":  "peer",
+    "peer":  "hukeying85-ux/0fuye#arena/4e1c3d5c-0fuye",
+    "worker":  "DESKTOP-IEUDGS5",
+    "started_at":  "2026-12-12T20:28:43+08:00",
+    "finished_at":  "2026-12-12T20:29:55+08:00",
+    "seconds":  72.02
+}
