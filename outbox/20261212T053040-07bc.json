@@ -1,0 +1,72 @@
+{
+    "schema":  "cgmd.mailbox.result.v1",
+    "id":  "20261212T053040-07bc",
+    "kind":  "krea2",
+    "status":  "ok",
+    "summary":  "krea2 experiments -\u003e ok: 1/1 Krea2 experiments generated",
+    "detail":  {
+                   "receipt":  {
+                                   "schema":  "cgmd.krea2.experiments.v1",
+                                   "ok":  true,
+                                   "experiments":  [
+                                                       {
+                                                           "name":  "wonky_cup_inpaint_v3_d68",
+                                                           "width":  1024,
+                                                           "height":  1536,
+                                                           "denoise":  0.68,
+                                                           "seed":  88115003,
+                                                           "steps":  20,
+                                                           "cfg":  1.0,
+                                                           "sampler":  "res_multistep",
+                                                           "scheduler":  "simple",
+                                                           "prompt":  "On the transparent face oval, continue the same uninterrupted medium warm caramel-brown fur color and fine paper texture from the surrounding face. It is one flat fur surface, not a separate color shape. Add exactly one tiny thin dark-brown curved smile stroke directly on this caramel fur; no dark nose dot. Keep the existing eyes, golden cheek circles, ears, face outline, body, pose, pottery, lighting, and every other illustration detail as they are. The ivory bib remains only below the face on the chest. Do not introduce any cream, ivory, beige, white, pale yellow, or lighter-colored shape into the masked oval. Edit only the transparent mask; preserve all unmasked illustration content. Kani2reR.",
+                                                           "loras":  [
+
+                                                                     ],
+                                                           "shift":  3.1,
+                                                           "inpaint":  true,
+                                                           "grow_mask_by":  8,
+                                                           "ok":  true,
+                                                           "started_at":  "2026-12-12T05:36:02Z",
+                                                           "prompt_id":  "d6953de5-f1c4-43fb-9e0a-e5e2a17ac6ae",
+                                                           "sample":  "C:\\cgmd\\0fuye\\media\\krea2\\20261212-133545\\krea2_wonky_cup_inpaint_v3_d68_seed88115003_1024x1536_denoise0_68_steps20_res_multistep.png",
+                                                           "bytes":  1994508,
+                                                           "sha256":  "c83b36a0babb906684a0f0e55feacb32d1843455493898c164eca5c4d027d7e9",
+                                                           "seconds":  114.44
+                                                       }
+                                                   ],
+                                   "source":  "C:\\cgmd\\0fuye\\media\\refs\\yierbubu\\round3_inpaint\\wonky_cup_facealpha.png",
+                                   "source_sha256":  "83dee89d6dc2c88199ffda0aec5d61011388f970491ddfb949c0d9f84d2a0f27",
+                                   "prompt":  "On the transparent face oval, continue the same uninterrupted medium warm caramel-brown fur color and fine paper texture from the surrounding face. It is one flat fur surface, not a separate color shape. Add exactly one tiny thin dark-brown curved smile stroke directly on this caramel fur; no dark nose dot. Keep the existing eyes, golden cheek circles, ears, face outline, body, pose, pottery, lighting, and every other illustration detail as they are. The ivory bib remains only below the face on the chest. Do not introduce any cream, ivory, beige, white, pale yellow, or lighter-colored shape into the masked oval. Edit only the transparent mask; preserve all unmasked illustration content. Kani2reR.",
+                                   "model":  "krea2_turbo_fp8_scaled.safetensors",
+                                   "text_encoder":  "qwen3vl_4b_fp8_scaled.safetensors",
+                                   "vae":  "qwen_image_vae.safetensors",
+                                   "loras":  [
+
+                                             ],
+                                   "desktop_screenshot":  {
+                                                              "ok":  true,
+                                                              "path":  "C:\\cgmd\\0fuye\\media\\krea2\\20261212-133545\\krea2_desktop_run_state.png",
+                                                              "bytes":  2312204,
+                                                              "sha256":  "7d037c6947f414a1b86ad1ad8228fc3df44090f3dd31ed130fceb7e1e0369dc9",
+                                                              "output":  "\nFullName                                                               Length\n--------                                                               ------\nC:\\cgmd\\0fuye\\media\\krea2\\20261212-133545\\krea2_desktop_run_state.png 2312204\n\n\n"
+                                                          },
+                                   "summary":  "1/1 Krea2 experiments generated",
+                                   "seconds":  131.78
+                               },
+                   "exit_code":  0,
+                   "seconds":  132.0647864,
+                   "outdir":  "C:\\cgmd\\0fuye\\results\\cgmd\\krea2\\20261212-133545",
+                   "media_dir":  "C:\\cgmd\\0fuye\\media\\krea2\\20261212-133545"
+               },
+    "logs_tail":  [
+                      "CGMD_EXIT_CODE=0 "
+                  ],
+    "note":  "Krea2 masked-face inpaint v3 with revised fur-only prompt; verify interactive desktop screenshot during active sampling",
+    "requested_by":  "user",
+    "peer":  "hukeying85-ux/0fuye#arena/7ed6241a-0fuye",
+    "worker":  "DESKTOP-IEUDGS5",
+    "started_at":  "2026-12-12T13:35:44+08:00",
+    "finished_at":  "2026-12-12T13:37:57+08:00",
+    "seconds":  132.42
+}
