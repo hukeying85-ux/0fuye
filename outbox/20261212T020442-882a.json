@@ -1,0 +1,18 @@
+{
+    "schema":  "cgmd.mailbox.result.v1",
+    "id":  "20261212T020442-882a",
+    "kind":  "krea2",
+    "status":  "error",
+    "summary":  "peer job crashed: 无法将值“\\\\”转换为类型“System.Char”。错误:“字符串的长度只能为一个字符。”",
+    "detail":  null,
+    "logs_tail":  [
+
+                  ],
+    "note":  "Preserve Bubu ref121 render in tracked samples immediately after generation",
+    "requested_by":  "user",
+    "peer":  "hukeying85-ux/0fuye#arena/7ed6241a-0fuye",
+    "worker":  "DESKTOP-IEUDGS5",
+    "started_at":  "2026-12-12T10:06:32+08:00",
+    "finished_at":  "2026-12-12T10:06:32+08:00",
+    "seconds":  0.11
+}
