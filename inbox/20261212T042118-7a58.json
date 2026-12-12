@@ -1,0 +1,55 @@
+{
+  "args": {
+    "action": "experiments",
+    "spec": {
+      "experiments": [
+        {
+          "cfg": 1.2,
+          "denoise": 0.88,
+          "height": 1536,
+          "loras": [],
+          "name": "wonky_cup_positive_crop_v2",
+          "prompt": "Compose a brand-new, original storybook illustration for the pottery scene; the reference is only for the two character designs and gentle hand-painted line/color. Fresh staging, fresh props and a fresh camera angle. Bubu is a small rounded storybook bear with an uninterrupted pure-white face and body: white head, torso, arms, legs and paws. The only dark parts of Bubu are the two small dark-brown outer ears and a tiny dark neck bow. The face has two tiny black dot eyes, two simple round pink cheeks and a tiny dark curved mouth with a little pink tongue. Keep the white fur clean and continuous across the cheeks and body. The friend is a small rounded plush bear in warm medium caramel brown. Its entire circular face is filled with the exact same caramel-brown color as the forehead, jaw and chin; the same caramel color continues directly around the tiny mouth. The face is a smooth, single, unbroken caramel field. Add exactly two tiny black dot eyes, two flat round golden-yellow cheeks and one tiny dark curved mouth. Its body is caramel brown with one fluffy ivory bib worn as a separate chest accessory below the neck; the face stays caramel. Inner ear circles are slightly darker caramel. The bears are consistently colored, simple and round, with clean facial features and complete paws/ears. Warm cocoa outlines, soft picture-book painting, rich pastel color, subtle paper texture, clear details and cozy light. One full-bleed vertical 2:3 image. No readable text, lettering, speech balloons, logo, watermark, border or extra animals. Kani2reR. Scene: in a cheerful pottery studio, Bubu shapes a small slightly wonky cup on a low pottery wheel while the caramel bear gently presses tiny flower patterns into another clay cup. Both delight in the imperfect handmade cup. Shelves of simple ceramics, paint brushes, a water jar and soft terracotta clay dust; afternoon light through a round window. Three-quarter medium view, lovely terracotta, cream and muted teal palette.",
+          "sampler": "res_multistep",
+          "scheduler": "simple",
+          "seed": 88114036,
+          "shift": 3.1,
+          "source_crop": [
+            64,
+            480,
+            640,
+            896
+          ],
+          "steps": 18,
+          "width": 1024
+        },
+        {
+          "cfg": 1.2,
+          "denoise": 0.94,
+          "height": 1536,
+          "loras": [],
+          "name": "wonky_cup_positive_full_v2",
+          "prompt": "Compose a brand-new, original storybook illustration for the pottery scene; the reference is only for the two character designs and gentle hand-painted line/color. Fresh staging, fresh props and a fresh camera angle. Bubu is a small rounded storybook bear with an uninterrupted pure-white face and body: white head, torso, arms, legs and paws. The only dark parts of Bubu are the two small dark-brown outer ears and a tiny dark neck bow. The face has two tiny black dot eyes, two simple round pink cheeks and a tiny dark curved mouth with a little pink tongue. Keep the white fur clean and continuous across the cheeks and body. The friend is a small rounded plush bear in warm medium caramel brown. Its entire circular face is filled with the exact same caramel-brown color as the forehead, jaw and chin; the same caramel color continues directly around the tiny mouth. The face is a smooth, single, unbroken caramel field. Add exactly two tiny black dot eyes, two flat round golden-yellow cheeks and one tiny dark curved mouth. Its body is caramel brown with one fluffy ivory bib worn as a separate chest accessory below the neck; the face stays caramel. Inner ear circles are slightly darker caramel. The bears are consistently colored, simple and round, with clean facial features and complete paws/ears. Warm cocoa outlines, soft picture-book painting, rich pastel color, subtle paper texture, clear details and cozy light. One full-bleed vertical 2:3 image. No readable text, lettering, speech balloons, logo, watermark, border or extra animals. Kani2reR. Scene: in a cheerful pottery studio, Bubu shapes a small slightly wonky cup on a low pottery wheel while the caramel bear gently presses tiny flower patterns into another clay cup. Both delight in the imperfect handmade cup. Shelves of simple ceramics, paint brushes, a water jar and soft terracotta clay dust; afternoon light through a round window. Three-quarter medium view, lovely terracotta, cream and muted teal palette.",
+          "sampler": "res_multistep",
+          "scheduler": "simple",
+          "seed": 88114037,
+          "shift": 3.1,
+          "steps": 18,
+          "width": 1024
+        }
+      ],
+      "loras": [],
+      "prompt": "Compose a brand-new, original storybook illustration for the pottery scene; the reference is only for the two character designs and gentle hand-painted line/color. Fresh staging, fresh props and a fresh camera angle. Bubu is a small rounded storybook bear with an uninterrupted pure-white face and body: white head, torso, arms, legs and paws. The only dark parts of Bubu are the two small dark-brown outer ears and a tiny dark neck bow. The face has two tiny black dot eyes, two simple round pink cheeks and a tiny dark curved mouth with a little pink tongue. Keep the white fur clean and continuous across the cheeks and body. The friend is a small rounded plush bear in warm medium caramel brown. Its entire circular face is filled with the exact same caramel-brown color as the forehead, jaw and chin; the same caramel color continues directly around the tiny mouth. The face is a smooth, single, unbroken caramel field. Add exactly two tiny black dot eyes, two flat round golden-yellow cheeks and one tiny dark curved mouth. Its body is caramel brown with one fluffy ivory bib worn as a separate chest accessory below the neck; the face stays caramel. Inner ear circles are slightly darker caramel. The bears are consistently colored, simple and round, with clean facial features and complete paws/ears. Warm cocoa outlines, soft picture-book painting, rich pastel color, subtle paper texture, clear details and cozy light. One full-bleed vertical 2:3 image. No readable text, lettering, speech balloons, logo, watermark, border or extra animals. Kani2reR. Scene: in a cheerful pottery studio, Bubu shapes a small slightly wonky cup on a low pottery wheel while the caramel bear gently presses tiny flower patterns into another clay cup. Both delight in the imperfect handmade cup. Shelves of simple ceramics, paint brushes, a water jar and soft terracotta clay dust; afternoon light through a round window. Three-quarter medium view, lovely terracotta, cream and muted teal palette.",
+      "source_dir": "C:/cgmd/0fuye/media/refs/yierbubu/round13",
+      "source_index": 1
+    }
+  },
+  "created_at": "2026-12-12T04:21:18+00:00",
+  "from": "user",
+  "host": "e2b.local",
+  "id": "20261212T042118-7a58",
+  "kind": "krea2",
+  "note": "strict fidelity follow-up pilot v2; test positive-only character wording and capture real Krea2 samples for visual review",
+  "schema": "cgmd.mailbox.request.v1",
+  "timeout_s": 1200
+}
