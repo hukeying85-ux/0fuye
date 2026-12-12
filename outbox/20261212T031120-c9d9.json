@@ -1,0 +1,63 @@
+{
+    "schema":  "cgmd.mailbox.result.v1",
+    "id":  "20261212T031120-c9d9",
+    "kind":  "krea2",
+    "status":  "ok",
+    "summary":  "krea2 experiments -\u003e ok: 1/1 Krea2 experiments generated",
+    "detail":  {
+                   "receipt":  {
+                                   "schema":  "cgmd.krea2.experiments.v1",
+                                   "ok":  true,
+                                   "experiments":  [
+                                                       {
+                                                           "name":  "first_leaf",
+                                                           "width":  1024,
+                                                           "height":  1536,
+                                                           "denoise":  0.94,
+                                                           "seed":  88113001,
+                                                           "steps":  16,
+                                                           "cfg":  1.0,
+                                                           "sampler":  "res_multistep",
+                                                           "scheduler":  "simple",
+                                                           "prompt":  "Create a completely original new illustration, not a redraw or copy of the supplied image. Use the supplied image only as reference for the recurring character designs and the warm, gentle picture-book line and color style; discard its scene, objects, dialogue, poses, layout, and camera composition. The same two characters must stay consistent: Bubu is a small white panda-like bear with a round white head and body, little round black ears, tiny black dot eyes, soft pink blush cheeks, a tiny simple mouth, and a small dark neck bow/scarf; the friend is a small warm caramel-brown bear with rounded ears and darker inner ears, tiny dot eyes, golden yellow cheek blush, and a tiny gentle mouth. Cute rounded proportions, simple clean faces, warm cocoa-brown outlines, smooth pastel painting, subtle paper texture, delicate crisp details, thoughtful cozy props, and soft luminous lighting. Keep both bears recognizable and anatomically simple, with uncut ears and paws. A tender, reassuring mood with a little visual storytelling. One standalone full-bleed vertical 2:3 picture-book illustration, freshly composed for this scene. Absolutely no speech balloons, no captions, no letters or readable writing, no logos, no watermark, no panel border, no copied laundry-room/background elements. Kani2reR. Scene: a tiny sunlit apartment greenhouse on a calm spring morning. Bubu gently waters one small sprout in a blue ceramic pot while the brown bear kneels nearby and proudly notices the first new leaf. Shelves hold a few herbs, a little watering can and seed packets with blank fronts; dew shines on the window, warm morning rays fall across the floor. Medium-wide child-eye view, fresh mint green, butter yellow and soft coral accents.",
+                                                           "loras":  [
+
+                                                                     ],
+                                                           "shift":  3.1,
+                                                           "ok":  true,
+                                                           "started_at":  "2026-12-12T03:12:00Z",
+                                                           "prompt_id":  "762f14ba-9f87-441d-9468-7c6a952b63d4",
+                                                           "sample":  "C:\\cgmd\\0fuye\\media\\krea2\\20261212-111142\\krea2_first_leaf_seed88113001_1024x1536_denoise0_94_steps16_res_multistep.png",
+                                                           "bytes":  1965679,
+                                                           "sha256":  "630350b37e972b7bb53ec9f6779728bd16ef069895d0934115759a3ff673c028",
+                                                           "seconds":  84.43
+                                                       }
+                                                   ],
+                                   "source":  "C:\\cgmd\\0fuye\\media\\refs\\yierbubu\\round13\\ref121.png",
+                                   "source_sha256":  "b16c16ada9e3b1effb13c2bc63ad894d3001c6ea99d3f00ed45153a0815fb913",
+                                   "prompt":  "Create a completely original new illustration, not a redraw or copy of the supplied image. Use the supplied image only as reference for the recurring character designs and the warm, gentle picture-book line and color style; discard its scene, objects, dialogue, poses, layout, and camera composition. The same two characters must stay consistent: Bubu is a small white panda-like bear with a round white head and body, little round black ears, tiny black dot eyes, soft pink blush cheeks, a tiny simple mouth, and a small dark neck bow/scarf; the friend is a small warm caramel-brown bear with rounded ears and darker inner ears, tiny dot eyes, golden yellow cheek blush, and a tiny gentle mouth. Cute rounded proportions, simple clean faces, warm cocoa-brown outlines, smooth pastel painting, subtle paper texture, delicate crisp details, thoughtful cozy props, and soft luminous lighting. Keep both bears recognizable and anatomically simple, with uncut ears and paws. A tender, reassuring mood with a little visual storytelling. One standalone full-bleed vertical 2:3 picture-book illustration, freshly composed for this scene. Absolutely no speech balloons, no captions, no letters or readable writing, no logos, no watermark, no panel border, no copied laundry-room/background elements. Kani2reR. Scene: a tiny sunlit apartment greenhouse on a calm spring morning. Bubu gently waters one small sprout in a blue ceramic pot while the brown bear kneels nearby and proudly notices the first new leaf. Shelves hold a few herbs, a little watering can and seed packets with blank fronts; dew shines on the window, warm morning rays fall across the floor. Medium-wide child-eye view, fresh mint green, butter yellow and soft coral accents.",
+                                   "model":  "krea2_turbo_fp8_scaled.safetensors",
+                                   "text_encoder":  "qwen3vl_4b_fp8_scaled.safetensors",
+                                   "vae":  "qwen_image_vae.safetensors",
+                                   "loras":  [
+
+                                             ],
+                                   "summary":  "1/1 Krea2 experiments generated",
+                                   "seconds":  101.81
+                               },
+                   "exit_code":  0,
+                   "seconds":  102.04482639999999,
+                   "outdir":  "C:\\cgmd\\0fuye\\results\\cgmd\\krea2\\20261212-111142",
+                   "media_dir":  "C:\\cgmd\\0fuye\\media\\krea2\\20261212-111142"
+               },
+    "logs_tail":  [
+                      "CGMD_EXIT_CODE=0 "
+                  ],
+    "note":  "",
+    "requested_by":  "user",
+    "peer":  "hukeying85-ux/0fuye#arena/7ed6241a-0fuye",
+    "worker":  "DESKTOP-IEUDGS5",
+    "started_at":  "2026-12-12T11:11:42+08:00",
+    "finished_at":  "2026-12-12T11:13:24+08:00",
+    "seconds":  102.34
+}
