@@ -2,8 +2,10 @@
 """Run a bounded batch of local Krea 2 img2img experiments on the desktop.
 
 The worker starts one isolated, loopback-only ComfyUI on port 8197, uploads one
-validated reference image, and runs a small JSON-defined experiment list.  The
-receipt is updated after every image so a partial batch is still auditable.
+validated reference image, and runs a small JSON-defined experiment list.  It
+also supports alpha-mask VAE inpainting and an opt-in physical desktop capture
+of the active ComfyUI run.  The receipt is updated after every image so a partial
+batch is still auditable.
 
 This is the arena/71b0ac68-0fuye experiment harness plus a LoRA chain layer:
 each experiment may load up to four LoRAs (LoraLoader chain on model+clip) and
@@ -34,7 +36,8 @@ RUNS = Path('F:/cgmd/runs/krea2')
 # arena/71b0ac68-0fuye.  Accept either so every queued spec keeps working.
 SOURCE_ROOT = Path('C:/cgmd/0fuye/results/cgmd/douyin')
 SOURCE_ROOTS = (Path('C:/cgmd/0fuye/results/cgmd/douyin'),
-                Path('C:/cgmd/0fuye/media/refs/douyin'))
+                Path('C:/cgmd/0fuye/media/refs/douyin'),
+                Path('C:/cgmd/0fuye/media/refs/yierbubu'))
 MODEL_FILES = {
     'unet': MODEL_ROOT / 'diffusion_models/krea2_turbo_fp8_scaled.safetensors',
     'clip': MODEL_ROOT / 'text_encoders/qwen3vl_4b_fp8_scaled.safetensors',
@@ -58,13 +61,22 @@ def request(path, data=None, content_type='application/json', timeout=30):
 def graph(image_name, params):
     loras = params.get('loras') or []
     crop = params.get('source_crop')
+    if params.get('inpaint') and crop:
+        raise ValueError('source_crop is not supported with alpha-mask inpainting')
+    encode = (
+        {'class_type': 'VAEEncodeForInpaint', 'inputs': {
+            'pixels': ['5', 0], 'vae': ['3', 0], 'mask': ['4', 1],
+            'grow_mask_by': params.get('grow_mask_by', 6)}}
+        if params.get('inpaint') else
+        {'class_type': 'VAEEncode', 'inputs': {'pixels': ['5', 0], 'vae': ['3', 0]}}
+    )
     g = {
         '1': {'class_type': 'UNETLoader', 'inputs': {'unet_name': 'krea2_turbo_fp8_scaled.safetensors', 'weight_dtype': 'default'}},
         '2': {'class_type': 'CLIPLoader', 'inputs': {'clip_name': 'qwen3vl_4b_fp8_scaled.safetensors', 'type': 'krea2', 'device': 'default'}},
         '3': {'class_type': 'VAELoader', 'inputs': {'vae_name': 'qwen_image_vae.safetensors'}},
         '4': {'class_type': 'LoadImage', 'inputs': {'image': image_name}},
         '5': {'class_type': 'ImageScale', 'inputs': {'image': ['4', 0], 'upscale_method': 'lanczos', 'width': params['width'], 'height': params['height'], 'crop': 'disabled'}},
-        '6': {'class_type': 'VAEEncode', 'inputs': {'pixels': ['5', 0], 'vae': ['3', 0]}},
+        '6': encode,
         '7': {'class_type': 'CLIPTextEncode', 'inputs': {'clip': ['2', 0], 'text': params['prompt']}},
         '8': {'class_type': 'ConditioningZeroOut', 'inputs': {'conditioning': ['7', 0]}},
         '9': {'class_type': 'KSampler', 'inputs': {
@@ -230,6 +242,9 @@ def validate_spec(spec, source_root=None):
         raise ValueError('spec.source must stay under the Douyin results root')
     if src.suffix.lower() not in {'.jpg', '.jpeg', '.png', '.webp'}:
         raise ValueError('spec.source must be jpg, jpeg, png or webp')
+    capture_desktop = spec.get('capture_desktop', False)
+    if not isinstance(capture_desktop, bool):
+        raise ValueError('spec.capture_desktop must be a boolean')
     prompt = _prompt(spec.get('prompt'), 'spec.prompt')
     batch_loras = _validate_loras(spec.get('loras'), 'spec.loras')
     batch_crop = _validate_crop(spec.get('source_crop'), 'spec.source_crop')
@@ -275,6 +290,15 @@ def validate_spec(spec, source_root=None):
         if item.get('source_crop') is not None:
             params['source_crop'] = _validate_crop(item.get('source_crop'),
                                                    'experiment %d source_crop' % index)
+        inpaint = item.get('inpaint', False)
+        if not isinstance(inpaint, bool):
+            raise ValueError('experiment %d inpaint must be a boolean' % index)
+        if inpaint:
+            if batch_crop or params.get('source_crop'):
+                raise ValueError('experiment %d alpha-mask inpainting cannot be combined with source_crop' % index)
+            params['inpaint'] = True
+            params['grow_mask_by'] = _number(
+                item.get('grow_mask_by', 6), 'grow_mask_by', 0, 64, integer=True)
         delivery_width = item.get('delivery_width')
         delivery_height = item.get('delivery_height')
         if (delivery_width is None) != (delivery_height is None):
@@ -301,6 +325,42 @@ def upload(path):
             path.read_bytes() +
             ('\r\n--' + boundary + '\r\nContent-Disposition: form-data; name="overwrite"\r\n\r\ntrue\r\n--' + boundary + '--\r\n').encode('ascii'))
     return request('/upload/image', body, 'multipart/form-data; boundary=' + boundary, timeout=120)['name']
+
+
+def png_has_alpha(path):
+    """Check the PNG IHDR color type without requiring Pillow on the desktop."""
+    try:
+        header = Path(path).read_bytes()[:26]
+    except OSError:
+        return False
+    return (len(header) >= 26 and header[:8] == b'\x89PNG\r\n\x1a\n'
+            and header[25] in (4, 6))
+
+
+def capture_desktop_screenshot(path):
+    """Capture the physical Windows primary screen while the Krea2 job is active."""
+    target = Path(path)
+    if sys.platform != 'win32':
+        return {'ok': False, 'error': 'desktop screenshot capture requires Windows'}
+    script = Path(__file__).with_name('capture_krea2_desktop.ps1')
+    if not script.is_file():
+        return {'ok': False, 'error': 'capture_krea2_desktop.ps1 is missing'}
+    target.parent.mkdir(parents=True, exist_ok=True)
+    try:
+        completed = subprocess.run(
+            ['powershell.exe', '-NoProfile', '-ExecutionPolicy', 'Bypass',
+             '-File', str(script), '-OutputPath', str(target)],
+            stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+            text=True, timeout=45, check=False,
+        )
+    except Exception as exc:
+        return {'ok': False, 'error': type(exc).__name__ + ': ' + str(exc)}
+    if completed.returncode != 0 or not target.is_file() or target.stat().st_size < 4096:
+        return {'ok': False, 'error': 'PowerShell screen capture failed',
+                'exit_code': completed.returncode, 'output': completed.stdout[-1000:]}
+    return {'ok': True, 'path': str(target), 'bytes': target.stat().st_size,
+            'sha256': hashlib.sha256(target.read_bytes()).hexdigest(),
+            'output': completed.stdout[-500:]}
 
 
 def start_server():
@@ -480,6 +540,8 @@ def run(spec_path, outdir, timeout, receipt_path):
         src, prompt, experiments = validate_spec(spec)
         if not src.is_file():
             raise RuntimeError('source image not found: %s' % src)
+        if any(params.get('inpaint') for params in experiments) and not png_has_alpha(src):
+            raise RuntimeError('alpha-mask inpainting requires a PNG source with an alpha channel')
         missing = [str(path) for path in MODEL_FILES.values() if not path.is_file()]
         if missing:
             raise RuntimeError('Krea model components are incomplete: ' + ', '.join(missing))
@@ -514,6 +576,13 @@ def run(spec_path, outdir, timeout, receipt_path):
                 job = request('/prompt', json.dumps({'prompt': graph(image_name, params), 'client_id': uuid.uuid4().hex}).encode('utf8'))
                 prompt_id = job['prompt_id']
                 row['prompt_id'] = prompt_id
+                if spec.get('capture_desktop') and not result.get('desktop_screenshot'):
+                    # Allow the first Krea2 sampler to start before opening the
+                    # local ComfyUI page and capturing the physical monitor.
+                    time.sleep(10)
+                    screenshot = outdir / 'krea2_desktop_run_state.png'
+                    result['desktop_screenshot'] = capture_desktop_screenshot(screenshot)
+                    write_receipt(receipt_path, result)
                 deadline = min(time.time() + 900, started + timeout)
                 while time.time() < deadline:
                     history = request('/history/' + prompt_id)

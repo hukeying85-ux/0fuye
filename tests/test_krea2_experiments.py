@@ -49,6 +49,59 @@ def test_validation_accepts_a_bounded_three_way_denoise_sweep(tmp_path):
     assert [item['denoise'] for item in experiments] == [0.15, 0.20, 0.25]
 
 
+def test_graph_uses_png_alpha_as_inpaint_mask():
+    params = {'name': 'masked', 'width': 1024, 'height': 1536, 'denoise': 0.65,
+              'seed': 42, 'steps': 18, 'cfg': 1.0, 'sampler': 'res_multistep',
+              'scheduler': 'simple', 'prompt': 'caramel fur', 'inpaint': True,
+              'grow_mask_by': 10}
+    g = m.graph('alpha.png', params)
+    assert g['6']['class_type'] == 'VAEEncodeForInpaint'
+    assert g['6']['inputs']['pixels'] == ['5', 0]
+    assert g['6']['inputs']['mask'] == ['4', 1]
+    assert g['6']['inputs']['grow_mask_by'] == 10
+
+
+def test_validation_bounds_alpha_mask_inpainting(tmp_path):
+    source = tmp_path / 'source.png'
+    source.write_bytes(b'png')
+    spec = _spec(source)
+    spec['experiments'] = spec['experiments'][:1]
+    spec['experiments'][0].update(inpaint=True, grow_mask_by=12)
+    _, _, experiments = m.validate_spec(spec, source_root=tmp_path)
+    assert experiments[0]['inpaint'] is True
+    assert experiments[0]['grow_mask_by'] == 12
+    spec['experiments'][0]['source_crop'] = [0, 0, 512, 512]
+    with pytest.raises(ValueError, match='cannot be combined with source_crop'):
+        m.validate_spec(spec, source_root=tmp_path)
+
+
+def test_validation_rejects_invalid_inpaint_flags_and_mask_growth(tmp_path):
+    source = tmp_path / 'source.png'
+    source.write_bytes(b'png')
+    spec = _spec(source)
+    spec['experiments'] = spec['experiments'][:1]
+    spec['experiments'][0]['inpaint'] = 'yes'
+    with pytest.raises(ValueError, match='inpaint must be a boolean'):
+        m.validate_spec(spec, source_root=tmp_path)
+    spec['experiments'][0].update(inpaint=True, grow_mask_by=65)
+    with pytest.raises(ValueError, match='grow_mask_by must be between 0 and 64'):
+        m.validate_spec(spec, source_root=tmp_path)
+
+
+def test_png_alpha_probe_and_screenshot_spec_validation(tmp_path):
+    import struct
+    source = tmp_path / 'source.png'
+    rgba_header = (b'\x89PNG\r\n\x1a\n' + struct.pack('>I', 13) + b'IHDR'
+                   + struct.pack('>II', 1, 1) + bytes([8, 6]))
+    source.write_bytes(rgba_header)
+    assert m.png_has_alpha(source)
+    assert not m.png_has_alpha(tmp_path / 'missing.png')
+    spec = _spec(source)
+    spec['capture_desktop'] = 'yes'
+    with pytest.raises(ValueError, match='capture_desktop must be a boolean'):
+        m.validate_spec(spec, source_root=tmp_path)
+
+
 def test_ascii_directory_and_index_resolve_the_unicode_filename(tmp_path):
     (tmp_path / '原片_01.jpg').write_bytes(b'one')
     (tmp_path / '原片_02.jpg').write_bytes(b'two')
