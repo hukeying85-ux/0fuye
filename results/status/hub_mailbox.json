@@ -1,6 +1,6 @@
 {
     "schema":  "cgmd.mailbox.worker.v1",
-    "generated_at":  "2026-12-12T19:58:12+08:00",
+    "generated_at":  "2026-12-12T20:24:04+08:00",
     "host":  "DESKTOP-IEUDGS5",
     "ref":  "hub/mailbox",
     "state":  "ran",
@@ -178,35 +178,6 @@
                      "selftest-20261210T132718":  1
                  },
     "log_tail":  [
-                     "2026-12-12 17:10:29 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-12 17:14:37 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-12 17:18:29 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-12 17:22:37 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-12 17:27:28 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-12 17:31:38 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-12 17:35:29 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-12 17:37:03 [INFO] job kind=video",
-                     "2026-12-12 17:37:08 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/9f31a401-0fuye-jobs] job 20261212T093437-a8be (video) -\u003e ok: video survey -\u003e ok: survey: NVIDIA RTX A4000, torch 2.14.1+cu126 cuda=True, ffmpeg yes, models 3/3, 1.3 TB free",
-                     "2026-12-12 17:39:38 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-12 17:43:29 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-12 17:44:58 [INFO] job kind=video",
-                     "2026-12-12 17:45:02 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/9f31a401-0fuye-jobs] job 20261212T094202-28a7 (video) -\u003e ok: video survey -\u003e ok: survey: NVIDIA RTX A4000, torch 2.14.1+cu126 cuda=True, ffmpeg yes, models 3/3, 1.3 TB free",
-                     "2026-12-12 17:47:38 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-12 17:51:28 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-12 17:55:39 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-12 17:59:29 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-12 18:03:37 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-12 18:08:38 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-12 18:13:37 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-12 18:18:36 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-12 18:22:25 [WARN] peer hukeying85-ux/AgentArena unreachable: arena/7ed6241a-0fuye: branch not published yet | arena/01a090f5-agentarena: git.exe : fatal: unable to access \u0027https://github.com/hukeying85-ux/AgentArena.git/\u0027: schannel: next InitializeSecurity",
-                     "Context failed: SEC_E_ILLEGAL_MESSAGE (",
-                     "2026-12-12 18:23:37 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-12 18:28:39 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-12 18:33:40 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-12 18:34:25 [INFO] job kind=krea2",
-                     "2026-12-12 18:34:25 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/71b0ac68-0fuye-jobs] job 20261212T103141-16c6 (krea2) -\u003e unsupported: krea2: experiments needs args.spec",
-                     "2026-12-12 18:37:30 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-12 18:38:15 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/71b0ac68-0fuye-jobs] job 20261212T103638-66c0 (unknown) -\u003e error: peer request JSON could not be parsed",
                      "2026-12-12 18:41:39 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-12 18:46:39 [INFO] mailbox: 0 queued, running at most 1",
@@ -237,7 +208,36 @@
                      "2026-12-12 19:50:54 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/4e1c3d5c-0fuye] job 20261212T114540-c002 (unknown) -\u003e error: peer request JSON could not be parsed",
                      "2026-12-12 19:53:29 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-12 19:55:33 [INFO] job kind=deskfix",
-                     "2026-12-12 19:56:00 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/4e1c3d5c-0fuye] job 20261212T115141-d001 (deskfix) -\u003e ok: panel up | boot task trigger 1 | launched True | self-heal repaired | branch arena/4e1c3d5c-0fuye"
+                     "2026-12-12 19:56:00 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/4e1c3d5c-0fuye] job 20261212T115141-d001 (deskfix) -\u003e ok: panel up | boot task trigger 1 | launched True | self-heal repaired | branch arena/4e1c3d5c-0fuye",
+                     "2026-12-12 19:58:29 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-12 20:05:30 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-12 20:07:30 [INFO] job kind=krea2",
+                     "2026-12-12 20:09:22 [INFO] peer hukeying85-ux/0fuye#arena/4e1c3d5c-0fuye [arena/4e1c3d5c-0fuye] job 20261212T120431-e101 (krea2) -\u003e ok: krea2 experiments -\u003e ok: 1/1 Krea2 experiments generated",
+                     "2026-12-12 20:09:22 [INFO] job kind=krea2",
+                     "2026-12-12 20:09:22 [INFO] peer hukeying85-ux/0fuye#arena/4e1c3d5c-0fuye [arena/4e1c3d5c-0fuye] job 20261212T120431-e102 (krea2) -\u003e fail: krea2 experiments -\u003e fail: Krea2 experiment batch failed",
+                     "2026-12-12 20:09:22 [INFO] job kind=krea2",
+                     "2026-12-12 20:09:23 [INFO] peer hukeying85-ux/0fuye#arena/4e1c3d5c-0fuye [arena/4e1c3d5c-0fuye] job 20261212T120431-e103 (krea2) -\u003e fail: krea2 experiments -\u003e fail: Krea2 experiment batch failed",
+                     "2026-12-12 20:09:23 [INFO] job kind=krea2",
+                     "2026-12-12 20:10:33 [INFO] peer hukeying85-ux/0fuye#arena/4e1c3d5c-0fuye [arena/4e1c3d5c-0fuye] job 20261212T120431-e104 (krea2) -\u003e ok: krea2 experiments -\u003e ok: 1/1 Krea2 experiments generated",
+                     "2026-12-12 20:10:33 [INFO] job kind=krea2",
+                     "2026-12-12 20:10:33 [INFO] peer hukeying85-ux/0fuye#arena/4e1c3d5c-0fuye [arena/4e1c3d5c-0fuye] job 20261212T120431-e105 (krea2) -\u003e fail: krea2 experiments -\u003e fail: Krea2 experiment batch failed",
+                     "2026-12-12 20:10:33 [INFO] job kind=krea2",
+                     "2026-12-12 20:10:33 [INFO] peer hukeying85-ux/0fuye#arena/4e1c3d5c-0fuye [arena/4e1c3d5c-0fuye] job 20261212T120431-e106 (krea2) -\u003e fail: krea2 experiments -\u003e fail: Krea2 experiment batch failed",
+                     "2026-12-12 20:10:34 [INFO] job kind=krea2",
+                     "2026-12-12 20:11:39 [INFO] peer hukeying85-ux/0fuye#arena/4e1c3d5c-0fuye [arena/4e1c3d5c-0fuye] job 20261212T120431-e107 (krea2) -\u003e ok: krea2 experiments -\u003e ok: 1/1 Krea2 experiments generated",
+                     "2026-12-12 20:11:39 [INFO] job kind=krea2",
+                     "2026-12-12 20:11:40 [INFO] peer hukeying85-ux/0fuye#arena/4e1c3d5c-0fuye [arena/4e1c3d5c-0fuye] job 20261212T120431-e108 (krea2) -\u003e fail: krea2 experiments -\u003e fail: Krea2 experiment batch failed",
+                     "2026-12-12 20:11:40 [INFO] job kind=krea2",
+                     "2026-12-12 20:11:40 [INFO] peer hukeying85-ux/0fuye#arena/4e1c3d5c-0fuye [arena/4e1c3d5c-0fuye] job 20261212T120431-e109 (krea2) -\u003e fail: krea2 experiments -\u003e fail: Krea2 experiment batch failed",
+                     "2026-12-12 20:11:40 [INFO] job kind=krea2",
+                     "2026-12-12 20:12:46 [INFO] peer hukeying85-ux/0fuye#arena/4e1c3d5c-0fuye [arena/4e1c3d5c-0fuye] job 20261212T120431-e10a (krea2) -\u003e ok: krea2 experiments -\u003e ok: 1/1 Krea2 experiments generated",
+                     "2026-12-12 20:17:29 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-12 20:21:11 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/4e1c3d5c-0fuye] job 20261212T121942-f201 (unknown) -\u003e error: peer request JSON could not be parsed",
+                     "2026-12-12 20:21:15 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/4e1c3d5c-0fuye] job 20261212T121942-f202 (unknown) -\u003e error: peer request JSON could not be parsed",
+                     "2026-12-12 20:21:19 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/4e1c3d5c-0fuye] job 20261212T121942-f203 (unknown) -\u003e error: peer request JSON could not be parsed",
+                     "2026-12-12 20:21:23 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/4e1c3d5c-0fuye] job 20261212T121942-f204 (unknown) -\u003e error: peer request JSON could not be parsed",
+                     "2026-12-12 20:21:27 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/4e1c3d5c-0fuye] job 20261212T121942-f205 (unknown) -\u003e error: peer request JSON could not be parsed",
+                     "2026-12-12 20:21:31 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/4e1c3d5c-0fuye] job 20261212T121942-f206 (unknown) -\u003e error: peer request JSON could not be parsed"
                  ],
     "call_tail":  [
 
@@ -255,23 +255,54 @@
                    ],
     "peers":  [
                   {
-                      "peer":  "hukeying85-ux/JevHarness",
+                      "peer":  "hukeying85-ux/0fuye#arena/4e1c3d5c-0fuye",
                       "status":  "empty",
                       "ran":  0,
-                      "note":  "6 branch(es) scanned",
+                      "note":  "37 branch(es) scanned",
                       "refs":  [
-                                   "hub/mailbox",
-                                   "arena/03860148-jevharness",
-                                   "arena/80c9d20f-jevharness",
-                                   "arena/a68e89ca-jevharness",
-                                   "arena/dbb45ab5-jevharness",
-                                   "arena/f5038599-jevharness"
+                                   "arena/4e1c3d5c-0fuye",
+                                   "arena/000-deploy-jobs",
+                                   "arena/000-krea2-tuning-jobs",
+                                   "arena/32cd826e-0fuye",
+                                   "arena/3a8e0140-0fuye",
+                                   "arena/3bc5dd44-0fuye",
+                                   "arena/3bc5dd44-0fuye-jobs",
+                                   "arena/41f575b6-0fuye",
+                                   "arena/47e29393-0fuye",
+                                   "arena/4dd6f102-0fuye",
+                                   "arena/4dd6f102-0fuye-jobs",
+                                   "arena/5308c7fc-0fuye",
+                                   "arena/5f5a3716-0fuye",
+                                   "arena/5fd0d580-0fuye",
+                                   "arena/696fc06f-0fuye",
+                                   "arena/696fc06f-0fuye-jobs",
+                                   "arena/6d1134b9-0fuye",
+                                   "arena/71b0ac68-0fuye",
+                                   "arena/71b0ac68-0fuye-jobs",
+                                   "arena/75ec1e4b-0fuye",
+                                   "arena/7a7d9004-0fuye",
+                                   "arena/7a7d9004-0fuye-jobs",
+                                   "arena/7de2a812-0fuye",
+                                   "arena/7de2a812-0fuye-jobs",
+                                   "arena/7ed6241a-0fuye",
+                                   "arena/88ba3795-0fuye",
+                                   "arena/95a370ee-0fuye",
+                                   "arena/95a370ee-0fuye-jobs",
+                                   "arena/9f31a401-0fuye",
+                                   "arena/9f31a401-0fuye-jobs",
+                                   "arena/ddd00a95-0fuye",
+                                   "arena/ddd00a95-0fuye-jobs",
+                                   "arena/e0596827-0fuye",
+                                   "arena/e45a6b66-0fuye",
+                                   "arena/e4e7e264-0fuye",
+                                   "arena/e4e7e264-0fuye-jobs",
+                                   "arena/e82f33bb-0fuye"
                                ]
                   },
                   {
                       "peer":  "hukeying85-ux/0fuye#arena/7ed6241a-0fuye",
                       "status":  "ran",
-                      "ran":  1,
+                      "ran":  6,
                       "note":  "37 branch(es) scanned",
                       "refs":  [
                                    "arena/7ed6241a-0fuye",
@@ -311,6 +342,20 @@
                                    "arena/e4e7e264-0fuye",
                                    "arena/e4e7e264-0fuye-jobs",
                                    "arena/e82f33bb-0fuye"
+                               ]
+                  },
+                  {
+                      "peer":  "hukeying85-ux/JevHarness",
+                      "status":  "waiting",
+                      "ran":  0,
+                      "note":  "arena/7ed6241a-0fuye: branch not published yet",
+                      "refs":  [
+                                   "arena/7ed6241a-0fuye",
+                                   "arena/03860148-jevharness",
+                                   "arena/80c9d20f-jevharness",
+                                   "arena/a68e89ca-jevharness",
+                                   "arena/dbb45ab5-jevharness",
+                                   "arena/f5038599-jevharness"
                                ]
                   },
                   {
@@ -407,13 +452,155 @@
               ],
     "processed":  [
                       {
-                          "id":  "20261212T115141-d001",
-                          "kind":  "deskfix",
-                          "status":  "ok",
-                          "summary":  "panel up | boot task trigger 1 | launched True | self-heal repaired | branch arena/4e1c3d5c-0fuye"
+                          "id":  "20261212T121942-f201",
+                          "kind":  "unknown",
+                          "status":  "error",
+                          "summary":  "peer request JSON could not be parsed"
+                      },
+                      {
+                          "id":  "20261212T121942-f202",
+                          "kind":  "unknown",
+                          "status":  "error",
+                          "summary":  "peer request JSON could not be parsed"
+                      },
+                      {
+                          "id":  "20261212T121942-f203",
+                          "kind":  "unknown",
+                          "status":  "error",
+                          "summary":  "peer request JSON could not be parsed"
+                      },
+                      {
+                          "id":  "20261212T121942-f204",
+                          "kind":  "unknown",
+                          "status":  "error",
+                          "summary":  "peer request JSON could not be parsed"
+                      },
+                      {
+                          "id":  "20261212T121942-f205",
+                          "kind":  "unknown",
+                          "status":  "error",
+                          "summary":  "peer request JSON could not be parsed"
+                      },
+                      {
+                          "id":  "20261212T121942-f206",
+                          "kind":  "unknown",
+                          "status":  "error",
+                          "summary":  "peer request JSON could not be parsed"
                       }
                   ],
     "recent":  [
+                   {
+                       "id":  "20261212T121942-f201",
+                       "kind":  "unknown",
+                       "status":  "error",
+                       "summary":  "peer request JSON could not be parsed",
+                       "finished_at":  "2026-12-12T20:21:11+08:00"
+                   },
+                   {
+                       "id":  "20261212T121942-f202",
+                       "kind":  "unknown",
+                       "status":  "error",
+                       "summary":  "peer request JSON could not be parsed",
+                       "finished_at":  "2026-12-12T20:21:15+08:00"
+                   },
+                   {
+                       "id":  "20261212T121942-f203",
+                       "kind":  "unknown",
+                       "status":  "error",
+                       "summary":  "peer request JSON could not be parsed",
+                       "finished_at":  "2026-12-12T20:21:19+08:00"
+                   },
+                   {
+                       "id":  "20261212T121942-f204",
+                       "kind":  "unknown",
+                       "status":  "error",
+                       "summary":  "peer request JSON could not be parsed",
+                       "finished_at":  "2026-12-12T20:21:23+08:00"
+                   },
+                   {
+                       "id":  "20261212T121942-f205",
+                       "kind":  "unknown",
+                       "status":  "error",
+                       "summary":  "peer request JSON could not be parsed",
+                       "finished_at":  "2026-12-12T20:21:27+08:00"
+                   },
+                   {
+                       "id":  "20261212T121942-f206",
+                       "kind":  "unknown",
+                       "status":  "error",
+                       "summary":  "peer request JSON could not be parsed",
+                       "finished_at":  "2026-12-12T20:21:31+08:00"
+                   },
+                   {
+                       "id":  "20261212T120431-e101",
+                       "kind":  "krea2",
+                       "status":  "ok",
+                       "summary":  "krea2 experiments -\u003e ok: 1/1 Krea2 experiments generated",
+                       "finished_at":  "2026-12-12T20:09:22+08:00"
+                   },
+                   {
+                       "id":  "20261212T120431-e102",
+                       "kind":  "krea2",
+                       "status":  "fail",
+                       "summary":  "krea2 experiments -\u003e fail: Krea2 experiment batch failed",
+                       "finished_at":  "2026-12-12T20:09:22+08:00"
+                   },
+                   {
+                       "id":  "20261212T120431-e103",
+                       "kind":  "krea2",
+                       "status":  "fail",
+                       "summary":  "krea2 experiments -\u003e fail: Krea2 experiment batch failed",
+                       "finished_at":  "2026-12-12T20:09:23+08:00"
+                   },
+                   {
+                       "id":  "20261212T120431-e104",
+                       "kind":  "krea2",
+                       "status":  "ok",
+                       "summary":  "krea2 experiments -\u003e ok: 1/1 Krea2 experiments generated",
+                       "finished_at":  "2026-12-12T20:10:33+08:00"
+                   },
+                   {
+                       "id":  "20261212T120431-e105",
+                       "kind":  "krea2",
+                       "status":  "fail",
+                       "summary":  "krea2 experiments -\u003e fail: Krea2 experiment batch failed",
+                       "finished_at":  "2026-12-12T20:10:33+08:00"
+                   },
+                   {
+                       "id":  "20261212T120431-e106",
+                       "kind":  "krea2",
+                       "status":  "fail",
+                       "summary":  "krea2 experiments -\u003e fail: Krea2 experiment batch failed",
+                       "finished_at":  "2026-12-12T20:10:33+08:00"
+                   },
+                   {
+                       "id":  "20261212T120431-e107",
+                       "kind":  "krea2",
+                       "status":  "ok",
+                       "summary":  "krea2 experiments -\u003e ok: 1/1 Krea2 experiments generated",
+                       "finished_at":  "2026-12-12T20:11:39+08:00"
+                   },
+                   {
+                       "id":  "20261212T120431-e108",
+                       "kind":  "krea2",
+                       "status":  "fail",
+                       "summary":  "krea2 experiments -\u003e fail: Krea2 experiment batch failed",
+                       "finished_at":  "2026-12-12T20:11:40+08:00"
+                   },
+                   {
+                       "id":  "20261212T120431-e109",
+                       "kind":  "krea2",
+                       "status":  "fail",
+                       "summary":  "krea2 experiments -\u003e fail: Krea2 experiment batch failed",
+                       "finished_at":  "2026-12-12T20:11:40+08:00"
+                   },
+                   {
+                       "id":  "20261212T120431-e10a",
+                       "kind":  "krea2",
+                       "status":  "ok",
+                       "summary":  "krea2 experiments -\u003e ok: 1/1 Krea2 experiments generated",
+                       "finished_at":  "2026-12-12T20:12:46+08:00"
+                   },
                    {
                        "id":  "20261212T115141-d001",
                        "kind":  "deskfix",
@@ -441,118 +628,6 @@
                        "status":  "ok",
                        "summary":  "DESKTOP-IEUDGS5 alive, gmx 2025.1, 1 gpu(s)",
                        "finished_at":  "2026-12-12T19:40:26+08:00"
-                   },
-                   {
-                       "id":  "20261212T113333-9b1c",
-                       "kind":  "deskfix",
-                       "status":  "ok",
-                       "summary":  "panel up | boot task trigger 1 | launched True | self-heal healthy | branch arena/7de2a812-0fuye",
-                       "finished_at":  "2026-12-12T19:35:23+08:00"
-                   },
-                   {
-                       "id":  "20261212T112928-badb",
-                       "kind":  "comic",
-                       "status":  "ok",
-                       "summary":  "comic auto -\u003e ok: models-survey exit 0; comic-deploy exit 0; models-install exit 0; models-verify exit 0",
-                       "finished_at":  "2026-12-12T19:31:17+08:00"
-                   },
-                   {
-                       "id":  "20261212T112538-3a21",
-                       "kind":  "unknown",
-                       "status":  "error",
-                       "summary":  "peer request JSON could not be parsed",
-                       "finished_at":  "2026-12-12T19:27:15+08:00"
-                   },
-                   {
-                       "id":  "20261212T110406-c824",
-                       "kind":  "krea2",
-                       "status":  "fail",
-                       "summary":  "krea2 experiments -\u003e fail: Krea2 experiment batch failed",
-                       "finished_at":  "2026-12-12T19:08:05+08:00"
-                   },
-                   {
-                       "id":  "20261212T103638-66c0",
-                       "kind":  "unknown",
-                       "status":  "error",
-                       "summary":  "peer request JSON could not be parsed",
-                       "finished_at":  "2026-12-12T18:38:15+08:00"
-                   },
-                   {
-                       "id":  "20261212T103141-16c6",
-                       "kind":  "krea2",
-                       "status":  "unsupported",
-                       "summary":  "krea2: experiments needs args.spec",
-                       "finished_at":  "2026-12-12T18:34:25+08:00"
-                   },
-                   {
-                       "id":  "20261212T094202-28a7",
-                       "kind":  "video",
-                       "status":  "ok",
-                       "summary":  "video survey -\u003e ok: survey: NVIDIA RTX A4000, torch 2.14.1+cu126 cuda=True, ffmpeg yes, models 3/3, 1.3 TB free",
-                       "finished_at":  "2026-12-12T17:45:02+08:00"
-                   },
-                   {
-                       "id":  "20261212T093437-a8be",
-                       "kind":  "video",
-                       "status":  "ok",
-                       "summary":  "video survey -\u003e ok: survey: NVIDIA RTX A4000, torch 2.14.1+cu126 cuda=True, ffmpeg yes, models 3/3, 1.3 TB free",
-                       "finished_at":  "2026-12-12T17:37:08+08:00"
-                   },
-                   {
-                       "id":  "20261212T054942-5f16",
-                       "kind":  "krea2",
-                       "status":  "ok",
-                       "summary":  "krea2 experiments -\u003e ok: 3/3 Krea2 experiments generated",
-                       "finished_at":  "2026-12-12T13:59:05+08:00"
-                   },
-                   {
-                       "id":  "20261212T053040-07bc",
-                       "kind":  "krea2",
-                       "status":  "ok",
-                       "summary":  "krea2 experiments -\u003e ok: 1/1 Krea2 experiments generated",
-                       "finished_at":  "2026-12-12T13:37:57+08:00"
-                   },
-                   {
-                       "id":  "20261212T051606-60a9",
-                       "kind":  "krea2",
-                       "status":  "ok",
-                       "summary":  "krea2 experiments -\u003e ok: 2/2 Krea2 experiments generated",
-                       "finished_at":  "2026-12-12T13:20:52+08:00"
-                   },
-                   {
-                       "id":  "20261212T051258-e112",
-                       "kind":  "deskfix",
-                       "status":  "ok",
-                       "summary":  "panel up | boot task trigger 1 | launched True | self-heal warn | branch arena/7de2a812-0fuye",
-                       "finished_at":  "2026-12-12T13:15:11+08:00"
-                   },
-                   {
-                       "id":  "20261212T043857-00a9",
-                       "kind":  "krea2",
-                       "status":  "fail",
-                       "summary":  "krea2 experiments -\u003e fail: Krea2 experiment batch failed",
-                       "finished_at":  "2026-12-12T12:40:26+08:00"
-                   },
-                   {
-                       "id":  "20261212T042118-7a58",
-                       "kind":  "krea2",
-                       "status":  "ok",
-                       "summary":  "krea2 experiments -\u003e ok: 2/2 Krea2 experiments generated",
-                       "finished_at":  "2026-12-12T12:28:30+08:00"
-                   },
-                   {
-                       "id":  "20261212T040846-8aec",
-                       "kind":  "krea2",
-                       "status":  "ok",
-                       "summary":  "krea2 experiments -\u003e ok: 3/3 Krea2 experiments generated",
-                       "finished_at":  "2026-12-12T12:20:01+08:00"
-                   },
-                   {
-                       "id":  "20261212T034108-cea5",
-                       "kind":  "krea2",
-                       "status":  "ok",
-                       "summary":  "krea2 experiments -\u003e ok: 4/4 Krea2 experiments generated",
-                       "finished_at":  "2026-12-12T11:49:17+08:00"
                    }
                ]
 }
