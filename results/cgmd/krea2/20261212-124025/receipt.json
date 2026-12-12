@@ -1,0 +1,8 @@
+{
+  "schema": "cgmd.krea2.experiments.v1",
+  "ok": false,
+  "experiments": [],
+  "error": "RuntimeError: source image not found: C:\\cgmd\\0fuye\\media\\refs\\yierbubu\\round3_inpaint\\wonky_cup_facealpha.png",
+  "summary": "Krea2 experiment batch failed",
+  "seconds": 0.0
+}
