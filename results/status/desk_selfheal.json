@@ -1,9 +1,9 @@
 {
     "schema":  "cgmd.desk.selfheal.v1",
-    "generated_at":  "2026-12-13T04:47:03+08:00",
+    "generated_at":  "2026-12-13T04:52:03+08:00",
     "host":  "DESKTOP-IEUDGS5",
     "branch":  "arena/4e1c3d5c-0fuye",
-    "head":  "4e084e757",
+    "head":  "3b187c5c9",
     "trigger":  "scheduled",
     "status":  "warn",
     "repaired":  [
@@ -14,7 +14,7 @@
                        "name":  "poll-task",
                        "status":  "ok",
                        "detail":  "Ready, last run 0.2 min ago (result 0)",
-                       "seconds":  1.29
+                       "seconds":  1.79
                    },
                    {
                        "name":  "watchdog-task",
@@ -25,33 +25,33 @@
                    {
                        "name":  "poll-lock",
                        "status":  "ok",
-                       "detail":  "holder pid 0 alive=False, age 0.6 min",
-                       "seconds":  0.02
+                       "detail":  "no poll lock",
+                       "seconds":  0
                    },
                    {
                        "name":  "mailbox",
                        "status":  "ok",
                        "detail":  "worker state ran, queued 0",
-                       "seconds":  0.01
+                       "seconds":  0
                    },
                    {
                        "name":  "poll-diagnostics",
                        "status":  "warn",
-                       "detail":  "worker report age 436.1 min | 2026-12-13 04:46:32 [INFO] self-heal output (tail): | CGMD_EXIT_CODE=6  | 2026-12-13 04:46:35 [ERROR] commit failed: On branch arena/4e1c3d5c-0fuye | Your branch is up to date with \u0027origin/arena/4e1c3d5c-0fuye\u0027. |  | Untracked files: |   (use \"git add \u003cfile\u003e...\" to include in what will be committed) | \tcode/panel/data/ |  | nothing added to commit but untracked files present (use \"git add\" to track)",
-                       "seconds":  0.06
+                       "detail":  "worker report age 441.1 min | 2026-12-13 04:48:22 [WARN] another poll is running, exiting | 2026-12-13 04:49:22 [WARN] breaking a stale poll lock: holder pid 0, alive False, age 3.0 min | 2026-12-13 04:49:22 [WARN] another poll is running, exiting | 2026-12-13 04:50:22 [WARN] breaking a stale poll lock: holder pid 0, alive False, age 4.0 min | 2026-12-13 04:50:22 [WARN] another poll is running, exiting | 2026-12-13 04:51:22 [WARN] breaking a stale poll lock: holder pid 0, alive False, age 5.0 min | 2026-12-13 04:51:22 [WARN] another poll is running, exiting | 2026-12-13 04:51:56 [INFO] mailbox worker exit 0 | 2026-12-13 04:51:56 [INFO] task idle status=idle | 2026-12-13 04:51:56 [INFO] task is not pending, idling",
+                       "seconds":  0.05
                    },
                    {
                        "name":  "power",
                        "status":  "ok",
-                       "detail":  "checked 35 min ago, AC sleep stays off",
+                       "detail":  "checked 40 min ago, AC sleep stays off",
                        "seconds":  0.01
                    },
                    {
                        "name":  "panel",
                        "status":  "ok",
                        "detail":  "127.0.0.1:18765 answering",
-                       "seconds":  2.2
+                       "seconds":  2.17
                    }
                ],
-    "signature":  "{\"schema\":\"cgmd.desk.selfheal.v1\",\"generated_at\":\"2026-12-13T04:47:03+08:00\",\"host\":\"DESKTOP-IEUDGS5\",\"branch\":\"arena/4e1c3d5c-0fuye\",\"head\":\"4e084e757\",\"trigger\":\"scheduled\",\"status\":\"warn\",\"repaired\":[],\"checks\":[{\"name\":\"poll-task\",\"status\":\"ok\",\"detail\":\"Ready, last run 0.2 min ago (result 0)\",\"seconds\":1.29},{\"name\":\"watchdog-task\",\"status\":\"ok\",\"detail\":\"present, state Ready\",\"seconds\":0.8},{\"name\":\"poll-lock\",\"status\":\"ok\",\"detail\":\"holder pid 0 alive=False, age 0.6 min\",\"seconds\":0.02},{\"name\":\"mailbox\",\"status\":\"ok\",\"detail\":\"worker state ran, queued 0\",\"seconds\":0.01},{\"name\":\"poll-diagnostics\",\"status\":\"warn\",\"detail\":\"worker report age 436.1 min | 2026-12-13 04:46:32 [INFO] self-heal output (tail): | CGMD_EXIT_CODE=6  | 2026-12-13 04:46:35 [ERROR] commit failed: On branch arena/4e1c3d5c-0fuye | Your branch is up to date with \\u0027origin/arena/4e1c3d5c-0fuye\\u0027. |  | Untracked files: |   (use \\\"git add \\u003cfile\\u003e...\\\" to include in what will be committed) | \\tcode/panel/data/ |  | nothing added to commit but untracked files present (use \\\"git add\\\" to track)\",\"seconds\":0.06},{\"name\":\"power\",\"status\":\"ok\",\"detail\":\"checked 35 min ago, AC sleep stays off\",\"seconds\":0.01},{\"name\":\"panel\",\"status\":\"ok\",\"detail\":\"127.0.0.1:18765 answering\",\"seconds\":2.2}]}"
+    "signature":  "{\"schema\":\"cgmd.desk.selfheal.v1\",\"generated_at\":\"2026-12-13T04:52:03+08:00\",\"host\":\"DESKTOP-IEUDGS5\",\"branch\":\"arena/4e1c3d5c-0fuye\",\"head\":\"3b187c5c9\",\"trigger\":\"scheduled\",\"status\":\"warn\",\"repaired\":[],\"checks\":[{\"name\":\"poll-task\",\"status\":\"ok\",\"detail\":\"Ready, last run 0.2 min ago (result 0)\",\"seconds\":1.79},{\"name\":\"watchdog-task\",\"status\":\"ok\",\"detail\":\"present, state Ready\",\"seconds\":0.8},{\"name\":\"poll-lock\",\"status\":\"ok\",\"detail\":\"no poll lock\",\"seconds\":0},{\"name\":\"mailbox\",\"status\":\"ok\",\"detail\":\"worker state ran, queued 0\",\"seconds\":0},{\"name\":\"poll-diagnostics\",\"status\":\"warn\",\"detail\":\"worker report age 441.1 min | 2026-12-13 04:48:22 [WARN] another poll is running, exiting | 2026-12-13 04:49:22 [WARN] breaking a stale poll lock: holder pid 0, alive False, age 3.0 min | 2026-12-13 04:49:22 [WARN] another poll is running, exiting | 2026-12-13 04:50:22 [WARN] breaking a stale poll lock: holder pid 0, alive False, age 4.0 min | 2026-12-13 04:50:22 [WARN] another poll is running, exiting | 2026-12-13 04:51:22 [WARN] breaking a stale poll lock: holder pid 0, alive False, age 5.0 min | 2026-12-13 04:51:22 [WARN] another poll is running, exiting | 2026-12-13 04:51:56 [INFO] mailbox worker exit 0 | 2026-12-13 04:51:56 [INFO] task idle status=idle | 2026-12-13 04:51:56 [INFO] task is not pending, idling\",\"seconds\":0.05},{\"name\":\"power\",\"status\":\"ok\",\"detail\":\"checked 40 min ago, AC sleep stays off\",\"seconds\":0.01},{\"name\":\"panel\",\"status\":\"ok\",\"detail\":\"127.0.0.1:18765 answering\",\"seconds\":2.17}]}"
 }
