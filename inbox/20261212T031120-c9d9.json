@@ -1,0 +1,35 @@
+{
+  "args": {
+    "action": "experiments",
+    "spec": {
+      "experiments": [
+        {
+          "cfg": 1.0,
+          "denoise": 0.94,
+          "height": 1536,
+          "loras": [],
+          "name": "first_leaf",
+          "prompt": "Create a completely original new illustration, not a redraw or copy of the supplied image. Use the supplied image only as reference for the recurring character designs and the warm, gentle picture-book line and color style; discard its scene, objects, dialogue, poses, layout, and camera composition. The same two characters must stay consistent: Bubu is a small white panda-like bear with a round white head and body, little round black ears, tiny black dot eyes, soft pink blush cheeks, a tiny simple mouth, and a small dark neck bow/scarf; the friend is a small warm caramel-brown bear with rounded ears and darker inner ears, tiny dot eyes, golden yellow cheek blush, and a tiny gentle mouth. Cute rounded proportions, simple clean faces, warm cocoa-brown outlines, smooth pastel painting, subtle paper texture, delicate crisp details, thoughtful cozy props, and soft luminous lighting. Keep both bears recognizable and anatomically simple, with uncut ears and paws. A tender, reassuring mood with a little visual storytelling. One standalone full-bleed vertical 2:3 picture-book illustration, freshly composed for this scene. Absolutely no speech balloons, no captions, no letters or readable writing, no logos, no watermark, no panel border, no copied laundry-room/background elements. Kani2reR. Scene: a tiny sunlit apartment greenhouse on a calm spring morning. Bubu gently waters one small sprout in a blue ceramic pot while the brown bear kneels nearby and proudly notices the first new leaf. Shelves hold a few herbs, a little watering can and seed packets with blank fronts; dew shines on the window, warm morning rays fall across the floor. Medium-wide child-eye view, fresh mint green, butter yellow and soft coral accents.",
+          "sampler": "res_multistep",
+          "scheduler": "simple",
+          "seed": 88113001,
+          "shift": 3.1,
+          "steps": 16,
+          "width": 1024
+        }
+      ],
+      "loras": [],
+      "prompt": "Create a completely original new illustration, not a redraw or copy of the supplied image. Use the supplied image only as reference for the recurring character designs and the warm, gentle picture-book line and color style; discard its scene, objects, dialogue, poses, layout, and camera composition. The same two characters must stay consistent: Bubu is a small white panda-like bear with a round white head and body, little round black ears, tiny black dot eyes, soft pink blush cheeks, a tiny simple mouth, and a small dark neck bow/scarf; the friend is a small warm caramel-brown bear with rounded ears and darker inner ears, tiny dot eyes, golden yellow cheek blush, and a tiny gentle mouth. Cute rounded proportions, simple clean faces, warm cocoa-brown outlines, smooth pastel painting, subtle paper texture, delicate crisp details, thoughtful cozy props, and soft luminous lighting. Keep both bears recognizable and anatomically simple, with uncut ears and paws. A tender, reassuring mood with a little visual storytelling. One standalone full-bleed vertical 2:3 picture-book illustration, freshly composed for this scene. Absolutely no speech balloons, no captions, no letters or readable writing, no logos, no watermark, no panel border, no copied laundry-room/background elements. Kani2reR. Scene: a tiny sunlit apartment greenhouse on a calm spring morning. Bubu gently waters one small sprout in a blue ceramic pot while the brown bear kneels nearby and proudly notices the first new leaf. Shelves hold a few herbs, a little watering can and seed packets with blank fronts; dew shines on the window, warm morning rays fall across the floor. Medium-wide child-eye view, fresh mint green, butter yellow and soft coral accents.",
+      "source_dir": "C:/cgmd/0fuye/media/refs/yierbubu/round13",
+      "source_index": 1
+    }
+  },
+  "created_at": "2026-12-12T03:11:20+00:00",
+  "from": "user",
+  "host": "e2b.local",
+  "id": "20261212T031120-c9d9",
+  "kind": "krea2",
+  "note": "",
+  "schema": "cgmd.mailbox.request.v1",
+  "timeout_s": 900
+}
