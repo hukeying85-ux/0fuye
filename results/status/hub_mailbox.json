@@ -1,6 +1,6 @@
 {
     "schema":  "cgmd.mailbox.worker.v1",
-    "generated_at":  "2026-12-12T18:36:26+08:00",
+    "generated_at":  "2026-12-12T18:40:19+08:00",
     "host":  "DESKTOP-IEUDGS5",
     "ref":  "hub/mailbox",
     "state":  "ran",
@@ -178,8 +178,6 @@
                      "selftest-20261210T132718":  1
                  },
     "log_tail":  [
-                     "2026-12-12 14:41:39 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-12 14:46:39 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-12 14:51:39 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-12 14:56:39 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-12 15:01:37 [INFO] mailbox: 0 queued, running at most 1",
@@ -237,7 +235,9 @@
                      "2026-12-12 18:28:39 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-12 18:33:40 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-12 18:34:25 [INFO] job kind=krea2",
-                     "2026-12-12 18:34:25 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/71b0ac68-0fuye-jobs] job 20261212T103141-16c6 (krea2) -\u003e unsupported: krea2: experiments needs args.spec"
+                     "2026-12-12 18:34:25 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/71b0ac68-0fuye-jobs] job 20261212T103141-16c6 (krea2) -\u003e unsupported: krea2: experiments needs args.spec",
+                     "2026-12-12 18:37:30 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-12 18:38:15 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/71b0ac68-0fuye-jobs] job 20261212T103638-66c0 (unknown) -\u003e error: peer request JSON could not be parsed"
                  ],
     "call_tail":  [
 
@@ -405,13 +405,20 @@
               ],
     "processed":  [
                       {
-                          "id":  "20261212T103141-16c6",
-                          "kind":  "krea2",
-                          "status":  "unsupported",
-                          "summary":  "krea2: experiments needs args.spec"
+                          "id":  "20261212T103638-66c0",
+                          "kind":  "unknown",
+                          "status":  "error",
+                          "summary":  "peer request JSON could not be parsed"
                       }
                   ],
     "recent":  [
+                   {
+                       "id":  "20261212T103638-66c0",
+                       "kind":  "unknown",
+                       "status":  "error",
+                       "summary":  "peer request JSON could not be parsed",
+                       "finished_at":  "2026-12-12T18:38:15+08:00"
+                   },
                    {
                        "id":  "20261212T103141-16c6",
                        "kind":  "krea2",
@@ -544,13 +551,6 @@
                        "status":  "ok",
                        "summary":  "krea2 experiments -\u003e ok: 1/1 Krea2 experiments generated",
                        "finished_at":  "2026-12-12T10:33:52+08:00"
-                   },
-                   {
-                       "id":  "20261212T020729-f381",
-                       "kind":  "krea2",
-                       "status":  "ok",
-                       "summary":  "krea2 experiments -\u003e ok: 1/1 Krea2 experiments generated",
-                       "finished_at":  "2026-12-12T10:30:23+08:00"
                    }
                ]
 }
