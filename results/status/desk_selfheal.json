@@ -1,50 +1,51 @@
 {
     "schema":  "cgmd.desk.selfheal.v1",
-    "generated_at":  "2026-12-13T21:27:03+08:00",
+    "generated_at":  "2026-12-13T21:32:04+08:00",
     "host":  "DESKTOP-IEUDGS5",
     "branch":  "arena/4e1c3d5c-0fuye",
-    "head":  "cc6d75b23",
+    "head":  "7912f65b8",
     "trigger":  "scheduled",
-    "status":  "warn",
+    "status":  "repaired",
     "repaired":  [
-
+                     "poll-lock",
+                     "power"
                  ],
     "checks":  [
                    {
                        "name":  "poll-task",
                        "status":  "ok",
-                       "detail":  "Ready, last run 0.6 min ago (result 0)",
-                       "seconds":  1.33
+                       "detail":  "Ready, last run 0.5 min ago (result 0)",
+                       "seconds":  1.34
                    },
                    {
                        "name":  "watchdog-task",
                        "status":  "ok",
                        "detail":  "present, state Ready",
-                       "seconds":  0.79
+                       "seconds":  0.73
                    },
                    {
                        "name":  "poll-lock",
-                       "status":  "ok",
-                       "detail":  "holder pid 0 alive=False, age 1.7 min",
-                       "seconds":  0.03
+                       "status":  "repaired",
+                       "detail":  "holder pid 0 alive=False, lock was 6.7 min old, removed, stopped powershell.exe:8632",
+                       "seconds":  1.11
                    },
                    {
                        "name":  "mailbox",
                        "status":  "ok",
                        "detail":  "worker state ran, queued 0",
-                       "seconds":  0.01
+                       "seconds":  0.04
                    },
                    {
                        "name":  "poll-diagnostics",
                        "status":  "warn",
-                       "detail":  "worker report age 599.1 min | 2026-12-13 21:24:21 [INFO] poll start branch=arena/4e1c3d5c-0fuye repo=C:\\cgmd\\0fuye | 2026-12-13 21:24:23 [WARN] discarding local changes before sync: ?? code/panel/data/ | 2026-12-13 21:24:23 [INFO] synced to origin/arena/4e1c3d5c-0fuye | 2026-12-13 21:24:24 [INFO] mailbox worker exit  | 2026-12-13 21:24:24 [INFO] task idle status=idle | 2026-12-13 21:24:24 [INFO] task is not pending, idling | 2026-12-13 21:25:21 [INFO] poll start branch=arena/4e1c3d5c-0fuye repo=C:\\cgmd\\0fuye | 2026-12-13 21:25:23 [WARN] discarding local changes before sync: ?? code/panel/data/ | 2026-12-13 21:25:23 [INFO] synced to origin/arena/4e1c3d5c-0fuye | 2026-12-13 21:26:21 [WARN] another poll is running, exiting",
+                       "detail":  "worker report age 604.1 min | 2026-12-13 21:28:21 [WARN] another poll is running, exiting | 2026-12-13 21:29:21 [WARN] breaking a stale poll lock: holder pid 0, alive False, age 4.0 min | 2026-12-13 21:29:21 [WARN] another poll is running, exiting | 2026-12-13 21:30:21 [WARN] breaking a stale poll lock: holder pid 0, alive False, age 5.0 min | 2026-12-13 21:30:21 [WARN] another poll is running, exiting | 2026-12-13 21:31:21 [WARN] breaking a stale poll lock: holder pid 0, alive False, age 6.0 min | 2026-12-13 21:31:21 [WARN] another poll is running, exiting | 2026-12-13 21:31:26 [INFO] mailbox worker exit 0 | 2026-12-13 21:31:26 [INFO] smoke schedule: queued an automatic 100 ps verification | 2026-12-13 21:31:26 [INFO] smoke requested: native gmx at F:\\gromacs-2025.1-SM86\\gromacs-2025.1-SM86\\bin\\gmx.exe, running 100 ps in Windows",
                        "seconds":  0.06
                    },
                    {
                        "name":  "power",
-                       "status":  "ok",
-                       "detail":  "checked 60 min ago, AC sleep stays off",
-                       "seconds":  0.01
+                       "status":  "repaired",
+                       "detail":  "standby/hibernate timeouts on AC and DC set to 0 (never); a sleeping desk is a silent desk",
+                       "seconds":  0.2
                    },
                    {
                        "name":  "panel",
@@ -53,5 +54,5 @@
                        "seconds":  2.25
                    }
                ],
-    "signature":  "{\"schema\":\"cgmd.desk.selfheal.v1\",\"generated_at\":\"2026-12-13T21:27:03+08:00\",\"host\":\"DESKTOP-IEUDGS5\",\"branch\":\"arena/4e1c3d5c-0fuye\",\"head\":\"cc6d75b23\",\"trigger\":\"scheduled\",\"status\":\"warn\",\"repaired\":[],\"checks\":[{\"name\":\"poll-task\",\"status\":\"ok\",\"detail\":\"Ready, last run 0.6 min ago (result 0)\",\"seconds\":1.33},{\"name\":\"watchdog-task\",\"status\":\"ok\",\"detail\":\"present, state Ready\",\"seconds\":0.79},{\"name\":\"poll-lock\",\"status\":\"ok\",\"detail\":\"holder pid 0 alive=False, age 1.7 min\",\"seconds\":0.03},{\"name\":\"mailbox\",\"status\":\"ok\",\"detail\":\"worker state ran, queued 0\",\"seconds\":0.01},{\"name\":\"poll-diagnostics\",\"status\":\"warn\",\"detail\":\"worker report age 599.1 min | 2026-12-13 21:24:21 [INFO] poll start branch=arena/4e1c3d5c-0fuye repo=C:\\\\cgmd\\\\0fuye | 2026-12-13 21:24:23 [WARN] discarding local changes before sync: ?? code/panel/data/ | 2026-12-13 21:24:23 [INFO] synced to origin/arena/4e1c3d5c-0fuye | 2026-12-13 21:24:24 [INFO] mailbox worker exit  | 2026-12-13 21:24:24 [INFO] task idle status=idle | 2026-12-13 21:24:24 [INFO] task is not pending, idling | 2026-12-13 21:25:21 [INFO] poll start branch=arena/4e1c3d5c-0fuye repo=C:\\\\cgmd\\\\0fuye | 2026-12-13 21:25:23 [WARN] discarding local changes before sync: ?? code/panel/data/ | 2026-12-13 21:25:23 [INFO] synced to origin/arena/4e1c3d5c-0fuye | 2026-12-13 21:26:21 [WARN] another poll is running, exiting\",\"seconds\":0.06},{\"name\":\"power\",\"status\":\"ok\",\"detail\":\"checked 60 min ago, AC sleep stays off\",\"seconds\":0.01},{\"name\":\"panel\",\"status\":\"ok\",\"detail\":\"127.0.0.1:18765 answering\",\"seconds\":2.25}]}"
+    "signature":  "{\"schema\":\"cgmd.desk.selfheal.v1\",\"generated_at\":\"2026-12-13T21:32:04+08:00\",\"host\":\"DESKTOP-IEUDGS5\",\"branch\":\"arena/4e1c3d5c-0fuye\",\"head\":\"7912f65b8\",\"trigger\":\"scheduled\",\"status\":\"repaired\",\"repaired\":[\"poll-lock\",\"power\"],\"checks\":[{\"name\":\"poll-task\",\"status\":\"ok\",\"detail\":\"Ready, last run 0.5 min ago (result 0)\",\"seconds\":1.34},{\"name\":\"watchdog-task\",\"status\":\"ok\",\"detail\":\"present, state Ready\",\"seconds\":0.73},{\"name\":\"poll-lock\",\"status\":\"repaired\",\"detail\":\"holder pid 0 alive=False, lock was 6.7 min old, removed, stopped powershell.exe:8632\",\"seconds\":1.11},{\"name\":\"mailbox\",\"status\":\"ok\",\"detail\":\"worker state ran, queued 0\",\"seconds\":0.04},{\"name\":\"poll-diagnostics\",\"status\":\"warn\",\"detail\":\"worker report age 604.1 min | 2026-12-13 21:28:21 [WARN] another poll is running, exiting | 2026-12-13 21:29:21 [WARN] breaking a stale poll lock: holder pid 0, alive False, age 4.0 min | 2026-12-13 21:29:21 [WARN] another poll is running, exiting | 2026-12-13 21:30:21 [WARN] breaking a stale poll lock: holder pid 0, alive False, age 5.0 min | 2026-12-13 21:30:21 [WARN] another poll is running, exiting | 2026-12-13 21:31:21 [WARN] breaking a stale poll lock: holder pid 0, alive False, age 6.0 min | 2026-12-13 21:31:21 [WARN] another poll is running, exiting | 2026-12-13 21:31:26 [INFO] mailbox worker exit 0 | 2026-12-13 21:31:26 [INFO] smoke schedule: queued an automatic 100 ps verification | 2026-12-13 21:31:26 [INFO] smoke requested: native gmx at F:\\\\gromacs-2025.1-SM86\\\\gromacs-2025.1-SM86\\\\bin\\\\gmx.exe, running 100 ps in Windows\",\"seconds\":0.06},{\"name\":\"power\",\"status\":\"repaired\",\"detail\":\"standby/hibernate timeouts on AC and DC set to 0 (never); a sleeping desk is a silent desk\",\"seconds\":0.2},{\"name\":\"panel\",\"status\":\"ok\",\"detail\":\"127.0.0.1:18765 answering\",\"seconds\":2.25}]}"
 }
