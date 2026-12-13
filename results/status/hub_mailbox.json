@@ -1,6 +1,6 @@
 {
     "schema":  "cgmd.mailbox.worker.v1",
-    "generated_at":  "2026-12-14T02:29:26+08:00",
+    "generated_at":  "2026-12-14T02:34:51+08:00",
     "host":  "DESKTOP-IEUDGS5",
     "ref":  "hub/mailbox",
     "state":  "ran",
@@ -208,7 +208,10 @@
                      "2026-12-14 02:19:29 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-14 02:25:31 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-14 02:25:35 [INFO] job kind=comic",
-                     "2026-12-14 02:25:40 [INFO] peer hukeying85-ux/0fuye#arena/4e1c3d5c-0fuye [arena/7a7d9004-0fuye-jobs] job 20261213T182429-60b9 (comic) -\u003e ok: comic auto -\u003e ok: models-survey exit 0; comic-deploy exit 0; models-install exit 0; models-verify exit 0"
+                     "2026-12-14 02:25:40 [INFO] peer hukeying85-ux/0fuye#arena/4e1c3d5c-0fuye [arena/7a7d9004-0fuye-jobs] job 20261213T182429-60b9 (comic) -\u003e ok: comic auto -\u003e ok: models-survey exit 0; comic-deploy exit 0; models-install exit 0; models-verify exit 0",
+                     "2026-12-14 02:30:39 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-14 02:30:44 [INFO] job kind=deskfix",
+                     "2026-12-14 02:31:04 [INFO] peer hukeying85-ux/0fuye#arena/4e1c3d5c-0fuye [arena/7a7d9004-0fuye-jobs] job 20261213T182937-2c82 (deskfix) -\u003e ok: panel up | boot task trigger 1 | launched True | self-heal healthy | branch arena/4e1c3d5c-0fuye"
                  ],
     "call_tail":  [
 
@@ -423,13 +426,20 @@
               ],
     "processed":  [
                       {
-                          "id":  "20261213T182429-60b9",
-                          "kind":  "comic",
+                          "id":  "20261213T182937-2c82",
+                          "kind":  "deskfix",
                           "status":  "ok",
-                          "summary":  "comic auto -\u003e ok: models-survey exit 0; comic-deploy exit 0; models-install exit 0; models-verify exit 0"
+                          "summary":  "panel up | boot task trigger 1 | launched True | self-heal healthy | branch arena/4e1c3d5c-0fuye"
                       }
                   ],
     "recent":  [
+                   {
+                       "id":  "20261213T182937-2c82",
+                       "kind":  "deskfix",
+                       "status":  "ok",
+                       "summary":  "panel up | boot task trigger 1 | launched True | self-heal healthy | branch arena/4e1c3d5c-0fuye",
+                       "finished_at":  "2026-12-14T02:31:04+08:00"
+                   },
                    {
                        "id":  "20261213T182429-60b9",
                        "kind":  "comic",
@@ -562,13 +572,6 @@
                        "status":  "fail",
                        "summary":  "krea2 experiments -\u003e fail: Krea2 experiment batch failed",
                        "finished_at":  "2026-12-12T20:09:22+08:00"
-                   },
-                   {
-                       "id":  "20261212T120431-e103",
-                       "kind":  "krea2",
-                       "status":  "fail",
-                       "summary":  "krea2 experiments -\u003e fail: Krea2 experiment batch failed",
-                       "finished_at":  "2026-12-12T20:09:23+08:00"
                    }
                ]
 }
