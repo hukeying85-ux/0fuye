@@ -1,45 +1,57 @@
 {
     "schema":  "cgmd.desk.selfheal.v1",
-    "generated_at":  "2026-12-13T14:58:29+08:00",
+    "generated_at":  "2026-12-13T15:02:04+08:00",
     "host":  "DESKTOP-IEUDGS5",
     "branch":  "arena/4e1c3d5c-0fuye",
-    "head":  "c791f245c",
-    "trigger":  "poll",
-    "status":  "repaired",
+    "head":  "f14f09090",
+    "trigger":  "scheduled",
+    "status":  "warn",
     "repaired":  [
-                     "poll-task"
+
                  ],
     "checks":  [
                    {
                        "name":  "poll-task",
-                       "status":  "repaired",
-                       "detail":  "last run -0.5 min ago (result 0), started now",
-                       "seconds":  1.37
+                       "status":  "ok",
+                       "detail":  "Ready, last run 1.0 min ago (result 0)",
+                       "seconds":  1.92
                    },
                    {
                        "name":  "watchdog-task",
                        "status":  "ok",
                        "detail":  "present, state Ready",
-                       "seconds":  0.79
+                       "seconds":  0.84
                    },
                    {
                        "name":  "poll-lock",
                        "status":  "ok",
-                       "detail":  "holder pid 28772 alive=True, age 0.1 min",
-                       "seconds":  0.05
+                       "detail":  "holder pid 25960 alive=True, age 0.7 min",
+                       "seconds":  0.07
                    },
                    {
                        "name":  "mailbox",
                        "status":  "ok",
                        "detail":  "worker state ran, queued 0",
-                       "seconds":  0.01
+                       "seconds":  0
                    },
                    {
                        "name":  "poll-diagnostics",
                        "status":  "warn",
-                       "detail":  "worker report age 210.5 min | 2026-12-13 14:56:22 [WARN] another poll is running, exiting | 2026-12-13 14:57:22 [INFO] poll start branch=arena/4e1c3d5c-0fuye repo=C:\\cgmd\\0fuye | 2026-12-13 14:57:24 [WARN] discarding local changes before sync: ?? code/panel/data/ | 2026-12-13 14:57:24 [INFO] synced to origin/arena/4e1c3d5c-0fuye | 2026-12-13 14:57:25 [INFO] mailbox worker exit  | 2026-12-13 14:57:25 [INFO] task idle status=idle | 2026-12-13 14:57:25 [INFO] task is not pending, idling | 2026-12-13 14:58:22 [INFO] poll start branch=arena/4e1c3d5c-0fuye repo=C:\\cgmd\\0fuye | 2026-12-13 14:58:24 [WARN] discarding local changes before sync: ?? code/panel/data/ | 2026-12-13 14:58:25 [INFO] synced to origin/arena/4e1c3d5c-0fuye",
-                       "seconds":  0.06
+                       "detail":  "worker report age 214.1 min | 2026-12-13 14:59:25 [INFO] task is not pending, idling | 2026-12-13 15:00:22 [INFO] poll start branch=arena/4e1c3d5c-0fuye repo=C:\\cgmd\\0fuye | 2026-12-13 15:00:24 [WARN] discarding local changes before sync: ?? code/panel/data/ | 2026-12-13 15:00:25 [INFO] synced to origin/arena/4e1c3d5c-0fuye | 2026-12-13 15:00:25 [INFO] mailbox worker exit  | 2026-12-13 15:00:25 [INFO] task idle status=idle | 2026-12-13 15:00:25 [INFO] task is not pending, idling | 2026-12-13 15:01:22 [INFO] poll start branch=arena/4e1c3d5c-0fuye repo=C:\\cgmd\\0fuye | 2026-12-13 15:01:24 [WARN] discarding local changes before sync: ?? code/panel/data/ | 2026-12-13 15:01:24 [INFO] synced to origin/arena/4e1c3d5c-0fuye",
+                       "seconds":  0.05
+                   },
+                   {
+                       "name":  "power",
+                       "status":  "ok",
+                       "detail":  "checked 40 min ago, AC sleep stays off",
+                       "seconds":  0.01
+                   },
+                   {
+                       "name":  "panel",
+                       "status":  "ok",
+                       "detail":  "127.0.0.1:18765 answering",
+                       "seconds":  2.49
                    }
                ],
-    "signature":  "{\"schema\":\"cgmd.desk.selfheal.v1\",\"generated_at\":\"2026-12-13T14:58:29+08:00\",\"host\":\"DESKTOP-IEUDGS5\",\"branch\":\"arena/4e1c3d5c-0fuye\",\"head\":\"c791f245c\",\"trigger\":\"poll\",\"status\":\"repaired\",\"repaired\":[\"poll-task\"],\"checks\":[{\"name\":\"poll-task\",\"status\":\"repaired\",\"detail\":\"last run -0.5 min ago (result 0), started now\",\"seconds\":1.37},{\"name\":\"watchdog-task\",\"status\":\"ok\",\"detail\":\"present, state Ready\",\"seconds\":0.79},{\"name\":\"poll-lock\",\"status\":\"ok\",\"detail\":\"holder pid 28772 alive=True, age 0.1 min\",\"seconds\":0.05},{\"name\":\"mailbox\",\"status\":\"ok\",\"detail\":\"worker state ran, queued 0\",\"seconds\":0.01},{\"name\":\"poll-diagnostics\",\"status\":\"warn\",\"detail\":\"worker report age 210.5 min | 2026-12-13 14:56:22 [WARN] another poll is running, exiting | 2026-12-13 14:57:22 [INFO] poll start branch=arena/4e1c3d5c-0fuye repo=C:\\\\cgmd\\\\0fuye | 2026-12-13 14:57:24 [WARN] discarding local changes before sync: ?? code/panel/data/ | 2026-12-13 14:57:24 [INFO] synced to origin/arena/4e1c3d5c-0fuye | 2026-12-13 14:57:25 [INFO] mailbox worker exit  | 2026-12-13 14:57:25 [INFO] task idle status=idle | 2026-12-13 14:57:25 [INFO] task is not pending, idling | 2026-12-13 14:58:22 [INFO] poll start branch=arena/4e1c3d5c-0fuye repo=C:\\\\cgmd\\\\0fuye | 2026-12-13 14:58:24 [WARN] discarding local changes before sync: ?? code/panel/data/ | 2026-12-13 14:58:25 [INFO] synced to origin/arena/4e1c3d5c-0fuye\",\"seconds\":0.06}]}"
+    "signature":  "{\"schema\":\"cgmd.desk.selfheal.v1\",\"generated_at\":\"2026-12-13T15:02:04+08:00\",\"host\":\"DESKTOP-IEUDGS5\",\"branch\":\"arena/4e1c3d5c-0fuye\",\"head\":\"f14f09090\",\"trigger\":\"scheduled\",\"status\":\"warn\",\"repaired\":[],\"checks\":[{\"name\":\"poll-task\",\"status\":\"ok\",\"detail\":\"Ready, last run 1.0 min ago (result 0)\",\"seconds\":1.92},{\"name\":\"watchdog-task\",\"status\":\"ok\",\"detail\":\"present, state Ready\",\"seconds\":0.84},{\"name\":\"poll-lock\",\"status\":\"ok\",\"detail\":\"holder pid 25960 alive=True, age 0.7 min\",\"seconds\":0.07},{\"name\":\"mailbox\",\"status\":\"ok\",\"detail\":\"worker state ran, queued 0\",\"seconds\":0},{\"name\":\"poll-diagnostics\",\"status\":\"warn\",\"detail\":\"worker report age 214.1 min | 2026-12-13 14:59:25 [INFO] task is not pending, idling | 2026-12-13 15:00:22 [INFO] poll start branch=arena/4e1c3d5c-0fuye repo=C:\\\\cgmd\\\\0fuye | 2026-12-13 15:00:24 [WARN] discarding local changes before sync: ?? code/panel/data/ | 2026-12-13 15:00:25 [INFO] synced to origin/arena/4e1c3d5c-0fuye | 2026-12-13 15:00:25 [INFO] mailbox worker exit  | 2026-12-13 15:00:25 [INFO] task idle status=idle | 2026-12-13 15:00:25 [INFO] task is not pending, idling | 2026-12-13 15:01:22 [INFO] poll start branch=arena/4e1c3d5c-0fuye repo=C:\\\\cgmd\\\\0fuye | 2026-12-13 15:01:24 [WARN] discarding local changes before sync: ?? code/panel/data/ | 2026-12-13 15:01:24 [INFO] synced to origin/arena/4e1c3d5c-0fuye\",\"seconds\":0.05},{\"name\":\"power\",\"status\":\"ok\",\"detail\":\"checked 40 min ago, AC sleep stays off\",\"seconds\":0.01},{\"name\":\"panel\",\"status\":\"ok\",\"detail\":\"127.0.0.1:18765 answering\",\"seconds\":2.49}]}"
 }
