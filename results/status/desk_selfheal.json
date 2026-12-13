@@ -1,32 +1,32 @@
 {
     "schema":  "cgmd.desk.selfheal.v1",
-    "generated_at":  "2026-12-14T05:42:03+08:00",
+    "generated_at":  "2026-12-14T05:47:03+08:00",
     "host":  "DESKTOP-IEUDGS5",
     "branch":  "arena/4e1c3d5c-0fuye",
-    "head":  "6dfdb3021",
+    "head":  "b04c9f0f4",
     "trigger":  "scheduled",
-    "status":  "repaired",
+    "status":  "warn",
     "repaired":  [
-                     "power"
+
                  ],
     "checks":  [
                    {
                        "name":  "poll-task",
                        "status":  "ok",
-                       "detail":  "Ready, last run 0.3 min ago (result 0)",
-                       "seconds":  1.31
+                       "detail":  "Ready, last run 0.2 min ago (result 0)",
+                       "seconds":  1.91
                    },
                    {
                        "name":  "watchdog-task",
                        "status":  "ok",
                        "detail":  "present, state Ready",
-                       "seconds":  0.8
+                       "seconds":  0.77
                    },
                    {
                        "name":  "poll-lock",
                        "status":  "ok",
-                       "detail":  "holder pid 0 alive=False, age 0.7 min",
-                       "seconds":  0.03
+                       "detail":  "no poll lock",
+                       "seconds":  0
                    },
                    {
                        "name":  "mailbox",
@@ -37,14 +37,14 @@
                    {
                        "name":  "poll-diagnostics",
                        "status":  "warn",
-                       "detail":  "worker report age 187.2 min | 2026-12-14 05:41:32 [INFO] self-heal output (tail): | CGMD_EXIT_CODE=6  | 2026-12-14 05:41:34 [ERROR] commit failed: On branch arena/4e1c3d5c-0fuye | Your branch is up to date with \u0027origin/arena/4e1c3d5c-0fuye\u0027. |  | Untracked files: |   (use \"git add \u003cfile\u003e...\" to include in what will be committed) | \tcode/panel/data/ |  | nothing added to commit but untracked files present (use \"git add\" to track)",
-                       "seconds":  0.06
+                       "detail":  "worker report age 192.2 min | 2026-12-14 05:43:21 [WARN] another poll is running, exiting | 2026-12-14 05:44:21 [WARN] breaking a stale poll lock: holder pid 0, alive False, age 3.0 min | 2026-12-14 05:44:21 [WARN] another poll is running, exiting | 2026-12-14 05:45:21 [WARN] breaking a stale poll lock: holder pid 0, alive False, age 4.0 min | 2026-12-14 05:45:21 [WARN] another poll is running, exiting | 2026-12-14 05:46:21 [WARN] breaking a stale poll lock: holder pid 0, alive False, age 5.0 min | 2026-12-14 05:46:21 [WARN] another poll is running, exiting | 2026-12-14 05:46:59 [INFO] mailbox worker exit 0 | 2026-12-14 05:46:59 [INFO] task idle status=idle | 2026-12-14 05:46:59 [INFO] task is not pending, idling",
+                       "seconds":  0.04
                    },
                    {
                        "name":  "power",
-                       "status":  "repaired",
-                       "detail":  "standby/hibernate timeouts on AC and DC set to 0 (never); a sleeping desk is a silent desk",
-                       "seconds":  0.22
+                       "status":  "ok",
+                       "detail":  "checked 5 min ago, AC sleep stays off",
+                       "seconds":  0.01
                    },
                    {
                        "name":  "panel",
@@ -53,5 +53,5 @@
                        "seconds":  2.15
                    }
                ],
-    "signature":  "{\"schema\":\"cgmd.desk.selfheal.v1\",\"generated_at\":\"2026-12-14T05:42:03+08:00\",\"host\":\"DESKTOP-IEUDGS5\",\"branch\":\"arena/4e1c3d5c-0fuye\",\"head\":\"6dfdb3021\",\"trigger\":\"scheduled\",\"status\":\"repaired\",\"repaired\":[\"power\"],\"checks\":[{\"name\":\"poll-task\",\"status\":\"ok\",\"detail\":\"Ready, last run 0.3 min ago (result 0)\",\"seconds\":1.31},{\"name\":\"watchdog-task\",\"status\":\"ok\",\"detail\":\"present, state Ready\",\"seconds\":0.8},{\"name\":\"poll-lock\",\"status\":\"ok\",\"detail\":\"holder pid 0 alive=False, age 0.7 min\",\"seconds\":0.03},{\"name\":\"mailbox\",\"status\":\"ok\",\"detail\":\"worker state ran, queued 0\",\"seconds\":0.01},{\"name\":\"poll-diagnostics\",\"status\":\"warn\",\"detail\":\"worker report age 187.2 min | 2026-12-14 05:41:32 [INFO] self-heal output (tail): | CGMD_EXIT_CODE=6  | 2026-12-14 05:41:34 [ERROR] commit failed: On branch arena/4e1c3d5c-0fuye | Your branch is up to date with \\u0027origin/arena/4e1c3d5c-0fuye\\u0027. |  | Untracked files: |   (use \\\"git add \\u003cfile\\u003e...\\\" to include in what will be committed) | \\tcode/panel/data/ |  | nothing added to commit but untracked files present (use \\\"git add\\\" to track)\",\"seconds\":0.06},{\"name\":\"power\",\"status\":\"repaired\",\"detail\":\"standby/hibernate timeouts on AC and DC set to 0 (never); a sleeping desk is a silent desk\",\"seconds\":0.22},{\"name\":\"panel\",\"status\":\"ok\",\"detail\":\"127.0.0.1:18765 answering\",\"seconds\":2.15}]}"
+    "signature":  "{\"schema\":\"cgmd.desk.selfheal.v1\",\"generated_at\":\"2026-12-14T05:47:03+08:00\",\"host\":\"DESKTOP-IEUDGS5\",\"branch\":\"arena/4e1c3d5c-0fuye\",\"head\":\"b04c9f0f4\",\"trigger\":\"scheduled\",\"status\":\"warn\",\"repaired\":[],\"checks\":[{\"name\":\"poll-task\",\"status\":\"ok\",\"detail\":\"Ready, last run 0.2 min ago (result 0)\",\"seconds\":1.91},{\"name\":\"watchdog-task\",\"status\":\"ok\",\"detail\":\"present, state Ready\",\"seconds\":0.77},{\"name\":\"poll-lock\",\"status\":\"ok\",\"detail\":\"no poll lock\",\"seconds\":0},{\"name\":\"mailbox\",\"status\":\"ok\",\"detail\":\"worker state ran, queued 0\",\"seconds\":0.01},{\"name\":\"poll-diagnostics\",\"status\":\"warn\",\"detail\":\"worker report age 192.2 min | 2026-12-14 05:43:21 [WARN] another poll is running, exiting | 2026-12-14 05:44:21 [WARN] breaking a stale poll lock: holder pid 0, alive False, age 3.0 min | 2026-12-14 05:44:21 [WARN] another poll is running, exiting | 2026-12-14 05:45:21 [WARN] breaking a stale poll lock: holder pid 0, alive False, age 4.0 min | 2026-12-14 05:45:21 [WARN] another poll is running, exiting | 2026-12-14 05:46:21 [WARN] breaking a stale poll lock: holder pid 0, alive False, age 5.0 min | 2026-12-14 05:46:21 [WARN] another poll is running, exiting | 2026-12-14 05:46:59 [INFO] mailbox worker exit 0 | 2026-12-14 05:46:59 [INFO] task idle status=idle | 2026-12-14 05:46:59 [INFO] task is not pending, idling\",\"seconds\":0.04},{\"name\":\"power\",\"status\":\"ok\",\"detail\":\"checked 5 min ago, AC sleep stays off\",\"seconds\":0.01},{\"name\":\"panel\",\"status\":\"ok\",\"detail\":\"127.0.0.1:18765 answering\",\"seconds\":2.15}]}"
 }
