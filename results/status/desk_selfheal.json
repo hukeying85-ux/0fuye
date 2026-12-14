@@ -1,57 +1,45 @@
 {
     "schema":  "cgmd.desk.selfheal.v1",
-    "generated_at":  "2026-12-14T12:02:05+08:00",
+    "generated_at":  "2026-12-14T12:02:28+08:00",
     "host":  "DESKTOP-IEUDGS5",
     "branch":  "arena/4e1c3d5c-0fuye",
-    "head":  "c6270e228",
-    "trigger":  "scheduled",
-    "status":  "repaired",
+    "head":  "a91e1fee6",
+    "trigger":  "poll",
+    "status":  "healthy",
     "repaired":  [
-                     "poll-lock"
+
                  ],
     "checks":  [
                    {
                        "name":  "poll-task",
                        "status":  "ok",
-                       "detail":  "Ready, last run 1.0 min ago (result 0)",
-                       "seconds":  1.38
+                       "detail":  "Ready, last run 0.4 min ago (result 0)",
+                       "seconds":  1.52
                    },
                    {
                        "name":  "watchdog-task",
                        "status":  "ok",
                        "detail":  "present, state Ready",
-                       "seconds":  0.79
+                       "seconds":  0.85
                    },
                    {
                        "name":  "poll-lock",
-                       "status":  "repaired",
-                       "detail":  "holder pid 0 alive=False, lock was 3.7 min old, removed, stopped powershell.exe:23436",
-                       "seconds":  1.08
+                       "status":  "ok",
+                       "detail":  "holder pid 25160 alive=True, age 0.1 min",
+                       "seconds":  0.04
                    },
                    {
                        "name":  "mailbox",
                        "status":  "ok",
                        "detail":  "worker state ran, queued 0",
-                       "seconds":  0.03
+                       "seconds":  0.01
                    },
                    {
                        "name":  "poll-diagnostics",
                        "status":  "ok",
-                       "detail":  "worker report age 33.5 min",
+                       "detail":  "worker report age 33.9 min",
                        "seconds":  0.01
-                   },
-                   {
-                       "name":  "power",
-                       "status":  "ok",
-                       "detail":  "checked 20 min ago, AC sleep stays off",
-                       "seconds":  0.01
-                   },
-                   {
-                       "name":  "panel",
-                       "status":  "ok",
-                       "detail":  "127.0.0.1:18765 answering",
-                       "seconds":  2.43
                    }
                ],
-    "signature":  "{\"schema\":\"cgmd.desk.selfheal.v1\",\"generated_at\":\"2026-12-14T12:02:05+08:00\",\"host\":\"DESKTOP-IEUDGS5\",\"branch\":\"arena/4e1c3d5c-0fuye\",\"head\":\"c6270e228\",\"trigger\":\"scheduled\",\"status\":\"repaired\",\"repaired\":[\"poll-lock\"],\"checks\":[{\"name\":\"poll-task\",\"status\":\"ok\",\"detail\":\"Ready, last run 1.0 min ago (result 0)\",\"seconds\":1.38},{\"name\":\"watchdog-task\",\"status\":\"ok\",\"detail\":\"present, state Ready\",\"seconds\":0.79},{\"name\":\"poll-lock\",\"status\":\"repaired\",\"detail\":\"holder pid 0 alive=False, lock was 3.7 min old, removed, stopped powershell.exe:23436\",\"seconds\":1.08},{\"name\":\"mailbox\",\"status\":\"ok\",\"detail\":\"worker state ran, queued 0\",\"seconds\":0.03},{\"name\":\"poll-diagnostics\",\"status\":\"ok\",\"detail\":\"worker report age 33.5 min\",\"seconds\":0.01},{\"name\":\"power\",\"status\":\"ok\",\"detail\":\"checked 20 min ago, AC sleep stays off\",\"seconds\":0.01},{\"name\":\"panel\",\"status\":\"ok\",\"detail\":\"127.0.0.1:18765 answering\",\"seconds\":2.43}]}"
+    "signature":  "{\"schema\":\"cgmd.desk.selfheal.v1\",\"generated_at\":\"2026-12-14T12:02:28+08:00\",\"host\":\"DESKTOP-IEUDGS5\",\"branch\":\"arena/4e1c3d5c-0fuye\",\"head\":\"a91e1fee6\",\"trigger\":\"poll\",\"status\":\"healthy\",\"repaired\":[],\"checks\":[{\"name\":\"poll-task\",\"status\":\"ok\",\"detail\":\"Ready, last run 0.4 min ago (result 0)\",\"seconds\":1.52},{\"name\":\"watchdog-task\",\"status\":\"ok\",\"detail\":\"present, state Ready\",\"seconds\":0.85},{\"name\":\"poll-lock\",\"status\":\"ok\",\"detail\":\"holder pid 25160 alive=True, age 0.1 min\",\"seconds\":0.04},{\"name\":\"mailbox\",\"status\":\"ok\",\"detail\":\"worker state ran, queued 0\",\"seconds\":0.01},{\"name\":\"poll-diagnostics\",\"status\":\"ok\",\"detail\":\"worker report age 33.9 min\",\"seconds\":0.01}]}"
 }
