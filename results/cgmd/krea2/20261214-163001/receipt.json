@@ -1,0 +1,12 @@
+{
+  "schema": "cgmd.krea2.experiments.v1",
+  "ok": false,
+  "experiments": [],
+  "source": "C:\\cgmd\\0fuye\\media\\refs\\yierbubu\\round13\\ref121.png",
+  "source_sha256": "b16c16ada9e3b1effb13c2bc63ad894d3001c6ea99d3f00ed45153a0815fb913",
+  "prompt": "Faithful recreation of the reference, same composition and two characters. Left: white panda-like bear, black ears, pink cheeks, black scarf, tangled dark worry cloud in paws. Right: light brown bear, round ears, pink cheeks, fluffy cream towel in arms. White front-loading washer, towels and baskets, warm beige room, thick brown outlines, pastel colors. Preserve the two original speech bubbles and all existing Chinese lettering exactly; do not add text, watermark or logo.",
+  "model": "krea2_turbo_fp8_scaled.safetensors",
+  "text_encoder": "qwen3vl_4b_fp8_scaled.safetensors",
+  "vae": "qwen_image_vae.safetensors",
+  "loras": []
+}
