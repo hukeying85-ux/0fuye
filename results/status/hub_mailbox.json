@@ -1,6 +1,6 @@
 {
     "schema":  "cgmd.mailbox.worker.v1",
-    "generated_at":  "2026-12-14T16:23:10+08:00",
+    "generated_at":  "2026-12-14T16:28:26+08:00",
     "host":  "DESKTOP-IEUDGS5",
     "ref":  "hub/mailbox",
     "state":  "ran",
@@ -178,10 +178,6 @@
                      "selftest-20261210T132718":  1
                  },
     "log_tail":  [
-                     "2026-12-14 11:25:53 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/1469c1af-0fuye-jobs] job 20261214T032308-a9f0 (unknown) -\u003e error: peer request JSON could not be parsed",
-                     "2026-12-14 11:29:41 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-14 11:31:52 [WARN] peer hukeying85-ux/0fuye#arena/4e1c3d5c-0fuye unreachable: arena/9f31a401-0fuye-jobs: git.exe : fatal: unable to access \u0027https://github.com/hukeying85-ux/0fuye.git/\u0027: schannel: next InitializeSecurityConte",
-                     "xt failed: SEC_E_ILLEGAL_MESSAGE (0x800",
                      "2026-12-14 11:37:29 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-14 11:44:29 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-14 11:51:29 [INFO] mailbox: 0 queued, running at most 1",
@@ -237,7 +233,11 @@
                      "2026-12-14 16:18:33 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-14 16:18:42 [INFO] job kind=comic",
                      "2026-12-14 16:18:48 [INFO] peer hukeying85-ux/0fuye#arena/4e1c3d5c-0fuye [arena/7a7d9004-0fuye-jobs] job 20261214T081557-5532 (comic) -\u003e ok: comic auto -\u003e ok: models-survey exit 0; comic-deploy exit 0; models-install exit 0; models-verify exit 0",
-                     "2026-12-14 16:20:26 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/90e5f729-0fuye] job 20261214T080700-a005 (unknown) -\u003e error: peer request JSON could not be parsed"
+                     "2026-12-14 16:20:26 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/90e5f729-0fuye] job 20261214T080700-a005 (unknown) -\u003e error: peer request JSON could not be parsed",
+                     "2026-12-14 16:23:35 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-14 16:23:44 [INFO] job kind=deskfix",
+                     "2026-12-14 16:24:06 [INFO] peer hukeying85-ux/0fuye#arena/4e1c3d5c-0fuye [arena/7a7d9004-0fuye-jobs] job 20261214T082305-ddb7 (deskfix) -\u003e ok: panel up | boot task trigger 1 | launched True | self-heal healthy | branch arena/4e1c3d5c-0fuye",
+                     "2026-12-14 16:25:47 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/90e5f729-0fuye] job 20261214T080701-a008 (unknown) -\u003e error: peer request JSON could not be parsed"
                  ],
     "call_tail":  [
 
@@ -466,19 +466,33 @@
               ],
     "processed":  [
                       {
-                          "id":  "20261214T081557-5532",
-                          "kind":  "comic",
+                          "id":  "20261214T082305-ddb7",
+                          "kind":  "deskfix",
                           "status":  "ok",
-                          "summary":  "comic auto -\u003e ok: models-survey exit 0; comic-deploy exit 0; models-install exit 0; models-verify exit 0"
+                          "summary":  "panel up | boot task trigger 1 | launched True | self-heal healthy | branch arena/4e1c3d5c-0fuye"
                       },
                       {
-                          "id":  "20261214T080700-a005",
+                          "id":  "20261214T080701-a008",
                           "kind":  "unknown",
                           "status":  "error",
                           "summary":  "peer request JSON could not be parsed"
                       }
                   ],
     "recent":  [
+                   {
+                       "id":  "20261214T082305-ddb7",
+                       "kind":  "deskfix",
+                       "status":  "ok",
+                       "summary":  "panel up | boot task trigger 1 | launched True | self-heal healthy | branch arena/4e1c3d5c-0fuye",
+                       "finished_at":  "2026-12-14T16:24:06+08:00"
+                   },
+                   {
+                       "id":  "20261214T080701-a008",
+                       "kind":  "unknown",
+                       "status":  "error",
+                       "summary":  "peer request JSON could not be parsed",
+                       "finished_at":  "2026-12-14T16:25:47+08:00"
+                   },
                    {
                        "id":  "20261214T081557-5532",
                        "kind":  "comic",
@@ -604,20 +618,6 @@
                        "status":  "error",
                        "summary":  "peer request JSON could not be parsed",
                        "finished_at":  "2026-12-13T11:17:54+08:00"
-                   },
-                   {
-                       "id":  "20261212T131951-b901",
-                       "kind":  "krea2",
-                       "status":  "ok",
-                       "summary":  "krea2 experiments -\u003e ok: 3/3 Krea2 experiments generated",
-                       "finished_at":  "2026-12-12T21:26:24+08:00"
-                   },
-                   {
-                       "id":  "20261212T130652-a901",
-                       "kind":  "krea2",
-                       "status":  "ok",
-                       "summary":  "krea2 experiments -\u003e ok: 1/1 Krea2 experiments generated",
-                       "finished_at":  "2026-12-12T21:10:32+08:00"
                    }
                ]
 }
