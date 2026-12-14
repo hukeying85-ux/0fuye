@@ -1,0 +1,35 @@
+{
+  "schema": "cgmd.krea2.experiments.v1",
+  "ok": false,
+  "experiments": [
+    {
+      "name": "drive_ref121_d28",
+      "width": 768,
+      "height": 1376,
+      "denoise": 0.28,
+      "seed": 88121001,
+      "steps": 10,
+      "cfg": 1.0,
+      "sampler": "res_multistep",
+      "scheduler": "simple",
+      "prompt": "Faithful recreation of the supplied reference, not a new scene: a small white panda-like bear on the left with round black ears, tiny black eyes, pink cheeks, short black scarf and a small round dark tangled worry cloud in its paws; a light-brown bear on the right with round ears, tiny eyes, pink cheeks and a fluffy cream towel in its arms; exactly two characters, preserve their faces, proportions and positions. Cozy laundry room, white front-loading washing machine on the left, folded towels and wicker baskets, warm beige walls and floor, thick clean brown outlines, flat pastel storybook colors, gentle shading. Preserve the two white speech bubbles and their original placement, no extra speech bubbles or added text, no watermark, no logo. Match the reference composition and aspect ratio, clean illustration.",
+      "loras": [],
+      "shift": 3.1,
+      "ok": false,
+      "started_at": "2026-12-14T07:59:25Z",
+      "prompt_id": "1acff850-641b-4255-a08a-23cda0ab854b",
+      "error": "RuntimeError: generation timed out",
+      "seconds": 76.27
+    }
+  ],
+  "source": "C:\\cgmd\\0fuye\\media\\refs\\yierbubu\\round13\\ref121.png",
+  "source_sha256": "b16c16ada9e3b1effb13c2bc63ad894d3001c6ea99d3f00ed45153a0815fb913",
+  "prompt": "Faithful recreation of the supplied reference, not a new scene: a small white panda-like bear on the left with round black ears, tiny black eyes, pink cheeks, short black scarf and a small round dark tangled worry cloud in its paws; a light-brown bear on the right with round ears, tiny eyes, pink cheeks and a fluffy cream towel in its arms; exactly two characters, preserve their faces, proportions and positions. Cozy laundry room, white front-loading washing machine on the left, folded towels and wicker baskets, warm beige walls and floor, thick clean brown outlines, flat pastel storybook colors, gentle shading. Preserve the two white speech bubbles and their original placement, no extra speech bubbles or added text, no watermark, no logo. Match the reference composition and aspect ratio, clean illustration.",
+  "model": "krea2_turbo_fp8_scaled.safetensors",
+  "text_encoder": "qwen3vl_4b_fp8_scaled.safetensors",
+  "vae": "qwen_image_vae.safetensors",
+  "loras": [],
+  "summary": "Krea2 experiment batch failed",
+  "error": "RuntimeError: batch timeout before experiment drive_ref121_d42",
+  "seconds": 120.29
+}
