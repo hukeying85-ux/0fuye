@@ -1,0 +1,18 @@
+{
+    "schema":  "cgmd.mailbox.result.v1",
+    "id":  "20261214T081900-c001",
+    "kind":  "unknown",
+    "status":  "error",
+    "summary":  "peer request JSON could not be parsed",
+    "detail":  null,
+    "logs_tail":  [
+
+                  ],
+    "note":  "",
+    "requested_by":  "peer",
+    "peer":  "hukeying85-ux/0fuye#arena/4e1c3d5c-0fuye",
+    "worker":  "DESKTOP-IEUDGS5",
+    "started_at":  "2026-12-14T16:40:03+08:00",
+    "finished_at":  "2026-12-14T16:40:03+08:00",
+    "seconds":  0
+}
