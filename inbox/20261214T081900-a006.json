@@ -1,0 +1,19 @@
+{
+  "args": {
+    "action": "embed",
+    "chunk_bytes": 4000000,
+    "embed_max_bytes": 20000000,
+    "file": "F:\\cgmd\\runs\\comfy-20261214-160838\\preview\\upscaled\\u_src_00075.png",
+    "jpeg_quality": 3,
+    "timeout_s": 300,
+    "to_jpeg": true
+  },
+  "created_at": "2026-12-14T08:19:00+00:00",
+  "from": "user",
+  "host": "e2b.local",
+  "id": "20261214T081900-a006",
+  "kind": "comfy",
+  "note": "Transfer a 4K middle-frame JPEG from the current ComfyUI video benchmark for quality review.",
+  "schema": "cgmd.mailbox.request.v1",
+  "timeout_s": 2400
+}

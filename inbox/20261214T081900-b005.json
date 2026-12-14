@@ -1,0 +1,18 @@
+{
+  "args": {
+    "action": "embed",
+    "chunk_bytes": 3000000,
+    "embed_max_bytes": 20000000,
+    "file": "F:\\cgmd\\runs\\comfy-20261214-160838\\preview\\frames-4k.mp4",
+    "offset": 12000000,
+    "timeout_s": 300
+  },
+  "created_at": "2026-12-14T08:19:00+00:00",
+  "from": "user",
+  "host": "e2b.local",
+  "id": "20261214T081900-b005",
+  "kind": "comfy",
+  "note": "Transfer current ComfyUI 4K video chunk 5/6; reassemble by offset and verify SHA256.",
+  "schema": "cgmd.mailbox.request.v1",
+  "timeout_s": 2400
+}
