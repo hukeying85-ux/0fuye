@@ -1,57 +1,58 @@
 {
     "schema":  "cgmd.desk.selfheal.v1",
-    "generated_at":  "2026-12-14T12:42:04+08:00",
+    "generated_at":  "2026-12-14T12:47:05+08:00",
     "host":  "DESKTOP-IEUDGS5",
     "branch":  "arena/4e1c3d5c-0fuye",
-    "head":  "5f25c84f7",
+    "head":  "c775f027c",
     "trigger":  "scheduled",
-    "status":  "healthy",
+    "status":  "repaired",
     "repaired":  [
-
+                     "poll-lock",
+                     "power"
                  ],
     "checks":  [
                    {
                        "name":  "poll-task",
                        "status":  "ok",
                        "detail":  "Ready, last run 0.3 min ago (result 0)",
-                       "seconds":  1.37
+                       "seconds":  1.36
                    },
                    {
                        "name":  "watchdog-task",
                        "status":  "ok",
                        "detail":  "present, state Ready",
-                       "seconds":  0.8
+                       "seconds":  0.78
                    },
                    {
                        "name":  "poll-lock",
-                       "status":  "ok",
-                       "detail":  "holder pid 0 alive=False, age 1.7 min",
-                       "seconds":  0.03
+                       "status":  "repaired",
+                       "detail":  "holder pid 0 alive=False, lock was 6.7 min old, removed, stopped powershell.exe:9828",
+                       "seconds":  1.08
                    },
                    {
                        "name":  "mailbox",
                        "status":  "ok",
                        "detail":  "worker state ran, queued 0",
-                       "seconds":  0.01
+                       "seconds":  0.03
                    },
                    {
                        "name":  "poll-diagnostics",
-                       "status":  "ok",
-                       "detail":  "worker report age 73.5 min",
-                       "seconds":  0.01
+                       "status":  "warn",
+                       "detail":  "worker report age 78.5 min | 2026-12-14 12:42:22 [WARN] breaking a stale poll lock: holder pid 0, alive False, age 2.0 min | 2026-12-14 12:42:22 [WARN] another poll is running, exiting | 2026-12-14 12:43:22 [WARN] breaking a stale poll lock: holder pid 0, alive False, age 3.0 min | 2026-12-14 12:43:22 [WARN] another poll is running, exiting | 2026-12-14 12:44:22 [WARN] breaking a stale poll lock: holder pid 0, alive False, age 4.0 min | 2026-12-14 12:44:22 [WARN] another poll is running, exiting | 2026-12-14 12:45:22 [WARN] breaking a stale poll lock: holder pid 0, alive False, age 5.0 min | 2026-12-14 12:45:22 [WARN] another poll is running, exiting | 2026-12-14 12:46:22 [WARN] breaking a stale poll lock: holder pid 0, alive False, age 6.0 min | 2026-12-14 12:46:22 [WARN] another poll is running, exiting",
+                       "seconds":  0.06
                    },
                    {
                        "name":  "power",
-                       "status":  "ok",
-                       "detail":  "checked 60 min ago, AC sleep stays off",
-                       "seconds":  0.01
+                       "status":  "repaired",
+                       "detail":  "standby/hibernate timeouts on AC and DC set to 0 (never); a sleeping desk is a silent desk",
+                       "seconds":  0.23
                    },
                    {
                        "name":  "panel",
                        "status":  "ok",
                        "detail":  "127.0.0.1:18765 answering",
-                       "seconds":  2.56
+                       "seconds":  2.33
                    }
                ],
-    "signature":  "{\"schema\":\"cgmd.desk.selfheal.v1\",\"generated_at\":\"2026-12-14T12:42:04+08:00\",\"host\":\"DESKTOP-IEUDGS5\",\"branch\":\"arena/4e1c3d5c-0fuye\",\"head\":\"5f25c84f7\",\"trigger\":\"scheduled\",\"status\":\"healthy\",\"repaired\":[],\"checks\":[{\"name\":\"poll-task\",\"status\":\"ok\",\"detail\":\"Ready, last run 0.3 min ago (result 0)\",\"seconds\":1.37},{\"name\":\"watchdog-task\",\"status\":\"ok\",\"detail\":\"present, state Ready\",\"seconds\":0.8},{\"name\":\"poll-lock\",\"status\":\"ok\",\"detail\":\"holder pid 0 alive=False, age 1.7 min\",\"seconds\":0.03},{\"name\":\"mailbox\",\"status\":\"ok\",\"detail\":\"worker state ran, queued 0\",\"seconds\":0.01},{\"name\":\"poll-diagnostics\",\"status\":\"ok\",\"detail\":\"worker report age 73.5 min\",\"seconds\":0.01},{\"name\":\"power\",\"status\":\"ok\",\"detail\":\"checked 60 min ago, AC sleep stays off\",\"seconds\":0.01},{\"name\":\"panel\",\"status\":\"ok\",\"detail\":\"127.0.0.1:18765 answering\",\"seconds\":2.56}]}"
+    "signature":  "{\"schema\":\"cgmd.desk.selfheal.v1\",\"generated_at\":\"2026-12-14T12:47:05+08:00\",\"host\":\"DESKTOP-IEUDGS5\",\"branch\":\"arena/4e1c3d5c-0fuye\",\"head\":\"c775f027c\",\"trigger\":\"scheduled\",\"status\":\"repaired\",\"repaired\":[\"poll-lock\",\"power\"],\"checks\":[{\"name\":\"poll-task\",\"status\":\"ok\",\"detail\":\"Ready, last run 0.3 min ago (result 0)\",\"seconds\":1.36},{\"name\":\"watchdog-task\",\"status\":\"ok\",\"detail\":\"present, state Ready\",\"seconds\":0.78},{\"name\":\"poll-lock\",\"status\":\"repaired\",\"detail\":\"holder pid 0 alive=False, lock was 6.7 min old, removed, stopped powershell.exe:9828\",\"seconds\":1.08},{\"name\":\"mailbox\",\"status\":\"ok\",\"detail\":\"worker state ran, queued 0\",\"seconds\":0.03},{\"name\":\"poll-diagnostics\",\"status\":\"warn\",\"detail\":\"worker report age 78.5 min | 2026-12-14 12:42:22 [WARN] breaking a stale poll lock: holder pid 0, alive False, age 2.0 min | 2026-12-14 12:42:22 [WARN] another poll is running, exiting | 2026-12-14 12:43:22 [WARN] breaking a stale poll lock: holder pid 0, alive False, age 3.0 min | 2026-12-14 12:43:22 [WARN] another poll is running, exiting | 2026-12-14 12:44:22 [WARN] breaking a stale poll lock: holder pid 0, alive False, age 4.0 min | 2026-12-14 12:44:22 [WARN] another poll is running, exiting | 2026-12-14 12:45:22 [WARN] breaking a stale poll lock: holder pid 0, alive False, age 5.0 min | 2026-12-14 12:45:22 [WARN] another poll is running, exiting | 2026-12-14 12:46:22 [WARN] breaking a stale poll lock: holder pid 0, alive False, age 6.0 min | 2026-12-14 12:46:22 [WARN] another poll is running, exiting\",\"seconds\":0.06},{\"name\":\"power\",\"status\":\"repaired\",\"detail\":\"standby/hibernate timeouts on AC and DC set to 0 (never); a sleeping desk is a silent desk\",\"seconds\":0.23},{\"name\":\"panel\",\"status\":\"ok\",\"detail\":\"127.0.0.1:18765 answering\",\"seconds\":2.33}]}"
 }
