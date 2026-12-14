@@ -181,6 +181,16 @@ def test_mailbox_worker_static_contract():
         assert "'%s'" % kind in source, kind
 
 
+def test_peer_requests_keep_their_own_timeout_and_long_json_is_not_wrapped():
+    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    path = os.path.join(root, "skills", "cgmd-hub", "runner", "Invoke-CgmdMailbox.ps1")
+    source = open(path, "rb").read().decode("ascii")
+    assert '$script:MailboxJobCeiling = $MaxJobSeconds' in source
+    assert '$script:MaxJobSeconds = $script:MailboxJobCeiling' in source
+    assert '[math]::Min($script:MailboxJobCeiling, $requested)' in source
+    assert 'Out-String -Width 32768' in source
+
+
 def test_poller_self_heals_without_a_human():
     root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     source = open(os.path.join(root, "skills", "cgmd-hub", "runner", "Invoke-CgmdPoll.ps1"),

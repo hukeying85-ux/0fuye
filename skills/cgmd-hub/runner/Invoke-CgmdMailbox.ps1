@@ -65,6 +65,8 @@ $script:AttemptsPath = Join-Path $script:StateDir 'mailbox-attempts.json'
 $script:PeerCursorPath = Join-Path $script:StateDir 'mailbox-peer-cursor.json'
 $script:PeerBurstLimit = 3
 $script:MaxAttempts = 3
+# Every peer request gets its own ceiling; a short job must not shrink the next.
+$script:MailboxJobCeiling = $MaxJobSeconds
 $script:LastPath = Join-Path $script:StateDir 'mailbox-last.json'
 $script:Stopped = $false
 $script:PeerJobs = @()
@@ -144,7 +146,9 @@ function Invoke-Git {
     $previous = $ErrorActionPreference
     $ErrorActionPreference = 'Continue'
     try {
-        $output = & git -C $Directory @GitArgs 2>&1 | Out-String
+        # Native git output can contain a long JSON string (prompts, base64).
+        # Do not let PowerShell's host width wrap it into invalid JSON.
+        $output = & git -C $Directory @GitArgs 2>&1 | Out-String -Width 32768
         $code = $LASTEXITCODE
     } finally {
         $ErrorActionPreference = $previous
@@ -2528,7 +2532,8 @@ function Invoke-Job {
     $kind = [string](Get-Property $Request 'kind' 'ping')
     $jobArgs = Get-Property $Request 'args' $null
     $requested = [int](Get-Property $Request 'timeout_s' 900)
-    if ($requested -gt 0) { $script:MaxJobSeconds = [math]::Min($MaxJobSeconds, $requested) }
+    $script:MaxJobSeconds = $script:MailboxJobCeiling
+    if ($requested -gt 0) { $script:MaxJobSeconds = [math]::Min($script:MailboxJobCeiling, $requested) }
     Write-Log ('job kind=' + $kind)
     switch ($kind) {
         'ping'      { return Invoke-JobPing }
