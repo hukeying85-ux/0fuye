@@ -1,6 +1,6 @@
 {
     "schema":  "cgmd.mailbox.worker.v1",
-    "generated_at":  "2026-12-14T16:45:36+08:00",
+    "generated_at":  "2026-12-14T16:52:41+08:00",
     "host":  "DESKTOP-IEUDGS5",
     "ref":  "hub/mailbox",
     "state":  "ran",
@@ -178,9 +178,6 @@
                      "selftest-20261210T132718":  1
                  },
     "log_tail":  [
-                     "2026-12-14 12:26:29 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-14 12:32:45 [WARN] peer hukeying85-ux/AgentArena unreachable: arena/01a090f5-agentarena: git.exe : fatal: unable to access \u0027https://github.com/hukeying85-ux/AgentArena.git/\u0027: schannel: next InitializeSecurity",
-                     "Context failed: SEC_E_ILLEGAL_MESSAGE ( | arena/7ed6241a-0fuye: branch not published yet",
                      "2026-12-14 12:33:29 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-14 12:40:30 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-14 12:48:30 [INFO] mailbox: 0 queued, running at most 1",
@@ -237,7 +234,10 @@
                      "2026-12-14 16:36:05 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/90e5f729-0fuye] job 20261214T081900-a006 (unknown) -\u003e error: peer request JSON could not be parsed",
                      "2026-12-14 16:39:30 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-14 16:40:03 [INFO] peer hukeying85-ux/0fuye#arena/4e1c3d5c-0fuye [arena/90e5f729-0fuye] job 20261214T081900-c001 (unknown) -\u003e error: peer request JSON could not be parsed",
-                     "2026-12-14 16:42:40 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/90e5f729-0fuye] job 20261214T081900-a010 (unknown) -\u003e error: peer request JSON could not be parsed"
+                     "2026-12-14 16:42:40 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/90e5f729-0fuye] job 20261214T081900-a010 (unknown) -\u003e error: peer request JSON could not be parsed",
+                     "2026-12-14 16:46:31 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-14 16:47:02 [INFO] peer hukeying85-ux/0fuye#arena/4e1c3d5c-0fuye [arena/90e5f729-0fuye] job 20261214T081900-c002 (unknown) -\u003e error: peer request JSON could not be parsed",
+                     "2026-12-14 16:49:45 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/90e5f729-0fuye] job 20261214T081901-d001 (unknown) -\u003e error: peer request JSON could not be parsed"
                  ],
     "call_tail":  [
 
@@ -466,19 +466,33 @@
               ],
     "processed":  [
                       {
-                          "id":  "20261214T081900-c001",
+                          "id":  "20261214T081900-c002",
                           "kind":  "unknown",
                           "status":  "error",
                           "summary":  "peer request JSON could not be parsed"
                       },
                       {
-                          "id":  "20261214T081900-a010",
+                          "id":  "20261214T081901-d001",
                           "kind":  "unknown",
                           "status":  "error",
                           "summary":  "peer request JSON could not be parsed"
                       }
                   ],
     "recent":  [
+                   {
+                       "id":  "20261214T081900-c002",
+                       "kind":  "unknown",
+                       "status":  "error",
+                       "summary":  "peer request JSON could not be parsed",
+                       "finished_at":  "2026-12-14T16:47:02+08:00"
+                   },
+                   {
+                       "id":  "20261214T081901-d001",
+                       "kind":  "unknown",
+                       "status":  "error",
+                       "summary":  "peer request JSON could not be parsed",
+                       "finished_at":  "2026-12-14T16:49:45+08:00"
+                   },
                    {
                        "id":  "20261214T081900-c001",
                        "kind":  "unknown",
@@ -604,20 +618,6 @@
                        "status":  "error",
                        "summary":  "peer request JSON could not be parsed",
                        "finished_at":  "2026-12-14T11:01:52+08:00"
-                   },
-                   {
-                       "id":  "20261214T025202-bfeb",
-                       "kind":  "unknown",
-                       "status":  "error",
-                       "summary":  "peer request JSON could not be parsed",
-                       "finished_at":  "2026-12-14T10:54:53+08:00"
-                   },
-                   {
-                       "id":  "20261214T021946-fd3d",
-                       "kind":  "unknown",
-                       "status":  "error",
-                       "summary":  "peer request JSON could not be parsed",
-                       "finished_at":  "2026-12-14T10:24:07+08:00"
                    }
                ]
 }
