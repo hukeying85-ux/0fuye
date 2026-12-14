@@ -1,0 +1,1 @@
+{"schema":"cgmd.mailbox.request.v1","from":"user","host":"e2b.local","created_at":"2026-12-14T08:19:01+00:00","kind":"comfy","timeout_s":2400,"id":"20261214T081901-d003","note":"Compact 4K transfer chunk 2 of 2.","args":{"action":"embed","file":"F:\\cgmd/runs/comfy-20261214-160838/preview/frames-4k.mp4","offset":8000000,"chunk_bytes":8000000,"timeout_s":300}}
