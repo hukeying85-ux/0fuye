@@ -1,0 +1,45 @@
+{
+  "args": {
+    "action": "experiments",
+    "spec": {
+      "experiments": [
+        {
+          "cfg": 1.0,
+          "denoise": 0.28,
+          "height": 1376,
+          "name": "drive_ref121_d28",
+          "sampler": "res_multistep",
+          "scheduler": "simple",
+          "seed": 88121001,
+          "shift": 3.1,
+          "steps": 10,
+          "width": 768
+        },
+        {
+          "cfg": 1.0,
+          "denoise": 0.42,
+          "height": 1376,
+          "name": "drive_ref121_d42",
+          "sampler": "res_multistep",
+          "scheduler": "simple",
+          "seed": 88121002,
+          "shift": 3.1,
+          "steps": 10,
+          "width": 768
+        }
+      ],
+      "loras": [],
+      "prompt": "Faithful recreation of the supplied reference, not a new scene: a small white panda-like bear on the left with round black ears, tiny black eyes, pink cheeks, short black scarf and a small round dark tangled worry cloud in its paws; a light-brown bear on the right with round ears, tiny eyes, pink cheeks and a fluffy cream towel in its arms; exactly two characters, preserve their faces, proportions and positions. Cozy laundry room, white front-loading washing machine on the left, folded towels and wicker baskets, warm beige walls and floor, thick clean brown outlines, flat pastel storybook colors, gentle shading. Preserve the two white speech bubbles and their original placement, no extra speech bubbles or added text, no watermark, no logo. Match the reference composition and aspect ratio, clean illustration.",
+      "source": "C:/cgmd/0fuye/media/refs/yierbubu/round13/ref121.png"
+    },
+    "timeout_s": 1800
+  },
+  "created_at": "2026-12-14T07:52:24+00:00",
+  "from": "user",
+  "host": "e2b.local",
+  "id": "20261214T075224-a002",
+  "kind": "krea2",
+  "note": "Recreate Google Drive ref121; hash-matched local source; two low-denoise fidelity variants.",
+  "schema": "cgmd.mailbox.request.v1",
+  "timeout_s": 1800
+}
