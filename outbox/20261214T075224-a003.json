@@ -1,0 +1,43 @@
+{
+    "schema":  "cgmd.mailbox.result.v1",
+    "id":  "20261214T075224-a003",
+    "kind":  "video",
+    "status":  "fail",
+    "summary":  "video animate -\u003e fail: video animate -\u003e fail: animate failed (exit 1, 1 attempt(s)):     hidden_states = attn_output + hidden_states;                     ~~~~~~~~~~~~^~~~~~~~~~~~~~~; RuntimeError: The size of tensor a (65536) must match the size of tensor b (4096) at non-singleton dimension 1",
+    "detail":  {
+                   "action":  "animate",
+                   "status":  "fail",
+                   "python":  "py -3",
+                   "rundir":  "F:\\cgmd\\runs\\video-20261214-160410",
+                   "work":  "F:\\cgmd\\video",
+                   "model_root":  "F:\\cgmd\\models",
+                   "prompt":  "two chibi anime characters with cat ears, left with short fluffy gray-brown hair and right with long golden-brown hair, facing each other with fists touching; gently move fists apart and back together, preserve exact faces, eyes, ears, hair and outfits; subtle blink and shoulder motion, clean 2D out",
+                   "frames":  16,
+                   "steps":  20,
+                   "size":  512,
+                   "fps":  8,
+                   "seed":  88121003,
+                   "seconds":  167.6,
+                   "budget_s":  1200,
+                   "command":  "py -3 \"C:\\cgmd\\0fuye\\skills\\cgmd-hub\\scripts\\deploy_video.py\" --action animate --root \"F:\\cgmd\\models\" --work \"F:\\cgmd\\video\" --deadline-seconds 1110 --frames 16 --steps 20 --size 512 --fps 8 --seed 88121003 --embed-max-bytes 3500000 --image \"stickers/anim/s18_fistbump.png\" --strength 0.45 --format mp4 --prompt \"two chibi anime characters with cat ears, left with short fluffy gray-brown hair and right with long golden-brown hair, facing each other with fists touching; gently move fists apart and back together, preserve exact faces, eyes, ears, hair and outfits; subtle blink and shoulder motion, clean 2D out\" --out \"F:\\cgmd\\runs\\video-20261214-160410\\video-receipt.json\" --quiet",
+                   "receipt":  {
+                                   "schema":  "cgmd.video.v1",
+                                   "action":  "animate",
+                                   "ok":  false,
+                                   "root":  "F:\\cgmd\\models",
+                                   "work":  "F:\\cgmd\\video",
+                                   "error":  "animate failed (exit 1, 1 attempt(s)):     hidden_states = attn_output + hidden_states;                     ~~~~~~~~~~~~^~~~~~~~~~~~~~~; RuntimeError: The size of tensor a (65536) must match the size of tensor b (4096) at non-singleton dimension 1",
+                                   "summary":  "video animate -\u003e fail: animate failed (exit 1, 1 attempt(s)):     hidden_states = attn_output + hidden_states;                     ~~~~~~~~~~~~^~~~~~~~~~~~~~~; RuntimeError: The size of tensor a (65536) must match the size of tensor b (4096) at non-singleton dimension 1"
+                               }
+               },
+    "logs_tail":  [
+                      "CGMD_EXIT_CODE=1 "
+                  ],
+    "note":  "AnimateDiff image-to-video benchmark using the existing square anime cat-ear fist-bump sticker; not a ComfyUI graph.",
+    "requested_by":  "user",
+    "peer":  "hukeying85-ux/0fuye#arena/4e1c3d5c-0fuye",
+    "worker":  "DESKTOP-IEUDGS5",
+    "started_at":  "2026-12-14T16:04:10+08:00",
+    "finished_at":  "2026-12-14T16:06:58+08:00",
+    "seconds":  167.88
+}
