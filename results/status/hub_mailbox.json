@@ -1,6 +1,6 @@
 {
     "schema":  "cgmd.mailbox.worker.v1",
-    "generated_at":  "2026-12-14T10:27:10+08:00",
+    "generated_at":  "2026-12-14T10:57:51+08:00",
     "host":  "DESKTOP-IEUDGS5",
     "ref":  "hub/mailbox",
     "state":  "ran",
@@ -178,11 +178,6 @@
                      "selftest-20261210T132718":  1
                  },
     "log_tail":  [
-                     "2026-12-14 04:35:29 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-14 04:41:39 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-14 04:47:39 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-14 04:53:29 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-14 04:59:29 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-14 05:05:29 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-14 05:11:37 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-14 05:17:38 [INFO] mailbox: 0 queued, running at most 1",
@@ -237,7 +232,12 @@
                      "text failed: SEC_E_ILLEGAL_MESSAGE (0x8 | arena/7ed6241a-0fuye: branch not published yet",
                      "2026-12-14 10:10:31 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-14 10:19:31 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-14 10:24:07 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/1469c1af-0fuye-jobs] job 20261214T021946-fd3d (unknown) -\u003e error: peer request JSON could not be parsed"
+                     "2026-12-14 10:24:07 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/1469c1af-0fuye-jobs] job 20261214T021946-fd3d (unknown) -\u003e error: peer request JSON could not be parsed",
+                     "2026-12-14 10:27:40 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-14 10:35:30 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-14 10:43:30 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-14 10:51:31 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-14 10:54:53 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7c0c2ad9-0fuye] job 20261214T025202-bfeb (unknown) -\u003e error: peer request JSON could not be parsed"
                  ],
     "call_tail":  [
 
@@ -258,11 +258,12 @@
                       "peer":  "hukeying85-ux/0fuye#arena/4e1c3d5c-0fuye",
                       "status":  "empty",
                       "ran":  0,
-                      "note":  "37 branch(es) scanned",
+                      "note":  "38 branch(es) scanned",
                       "refs":  [
                                    "arena/4e1c3d5c-0fuye",
                                    "arena/000-deploy-jobs",
                                    "arena/000-krea2-tuning-jobs",
+                                   "arena/1469c1af-0fuye-jobs",
                                    "arena/32cd826e-0fuye",
                                    "arena/3a8e0140-0fuye",
                                    "arena/3bc5dd44-0fuye",
@@ -303,7 +304,7 @@
                       "peer":  "hukeying85-ux/0fuye#arena/7ed6241a-0fuye",
                       "status":  "ran",
                       "ran":  1,
-                      "note":  "38 branch(es) scanned",
+                      "note":  "39 branch(es) scanned",
                       "refs":  [
                                    "arena/7ed6241a-0fuye",
                                    "arena/000-deploy-jobs",
@@ -329,6 +330,7 @@
                                    "arena/75ec1e4b-0fuye",
                                    "arena/7a7d9004-0fuye",
                                    "arena/7a7d9004-0fuye-jobs",
+                                   "arena/7c0c2ad9-0fuye",
                                    "arena/7de2a812-0fuye",
                                    "arena/7de2a812-0fuye-jobs",
                                    "arena/88ba3795-0fuye",
@@ -453,13 +455,20 @@
               ],
     "processed":  [
                       {
-                          "id":  "20261214T021946-fd3d",
+                          "id":  "20261214T025202-bfeb",
                           "kind":  "unknown",
                           "status":  "error",
                           "summary":  "peer request JSON could not be parsed"
                       }
                   ],
     "recent":  [
+                   {
+                       "id":  "20261214T025202-bfeb",
+                       "kind":  "unknown",
+                       "status":  "error",
+                       "summary":  "peer request JSON could not be parsed",
+                       "finished_at":  "2026-12-14T10:54:53+08:00"
+                   },
                    {
                        "id":  "20261214T021946-fd3d",
                        "kind":  "unknown",
@@ -592,13 +601,6 @@
                        "status":  "error",
                        "summary":  "peer request JSON could not be parsed",
                        "finished_at":  "2026-12-12T20:21:31+08:00"
-                   },
-                   {
-                       "id":  "20261212T120431-e101",
-                       "kind":  "krea2",
-                       "status":  "ok",
-                       "summary":  "krea2 experiments -\u003e ok: 1/1 Krea2 experiments generated",
-                       "finished_at":  "2026-12-12T20:09:22+08:00"
                    }
                ]
 }
