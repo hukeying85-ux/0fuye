@@ -1,6 +1,6 @@
 {
   "schema": "cgmd.krea2.experiments.v1",
-  "ok": false,
+  "ok": true,
   "experiments": [
     {
       "name": "ascii_ref121_d18",
@@ -43,6 +43,27 @@
       "bytes": 1069910,
       "sha256": "f70ceb37e657c33fc99e13e46921a5f43b03e1022711d13c4f3c7351a67833de",
       "seconds": 32.15
+    },
+    {
+      "name": "ascii_ref121_d42",
+      "width": 768,
+      "height": 1376,
+      "denoise": 0.42,
+      "seed": 88121002,
+      "steps": 10,
+      "cfg": 1.0,
+      "sampler": "res_multistep",
+      "scheduler": "simple",
+      "prompt": "Faithful recreation of the reference, same composition and two characters. Left: white panda-like bear, black ears, pink cheeks, black scarf, tangled dark worry cloud in paws. Right: light brown bear, round ears, pink cheeks, fluffy cream towel in arms. White front-loading washer, towels and baskets, warm beige room, thick brown outlines, pastel colors. Preserve the two original speech bubbles and all existing Chinese lettering exactly; do not add text, watermark or logo.",
+      "loras": [],
+      "shift": 3.1,
+      "ok": true,
+      "started_at": "2026-12-14T08:32:59Z",
+      "prompt_id": "81d06f55-e546-40bf-ba42-8dd622e94ab2",
+      "sample": "C:\\cgmd\\0fuye\\media\\krea2\\20261214-163001\\krea2_ascii_ref121_d42_seed88121002_768x1376_denoise0_42_steps10_res_multistep.png",
+      "bytes": 1068121,
+      "sha256": "a369d858bc6cd67404bd80531bbf028510be245ad6724dff914a859e60dd9406",
+      "seconds": 40.2
     }
   ],
   "source": "C:\\cgmd\\0fuye\\media\\refs\\yierbubu\\round13\\ref121.png",
@@ -52,5 +73,6 @@
   "text_encoder": "qwen3vl_4b_fp8_scaled.safetensors",
   "vae": "qwen_image_vae.safetensors",
   "loras": [],
-  "summary": "2/3 Krea2 experiments generated"
+  "summary": "3/3 Krea2 experiments generated",
+  "seconds": 218.2
 }
