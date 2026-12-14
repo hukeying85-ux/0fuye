@@ -6,7 +6,7 @@
     "fps": 8,
     "frames": 16,
     "image": "stickers/anim/s18_fistbump.png",
-    "prompt": "two cute cartoon bears, a white panda with black ears and a light brown bear with round ears, face each other, fists gently move toward each other and touch, then separate slightly; preserve exact face, eyes, ears, outfit and character identity; smooth 2D animation, clean outlines, simple pastel background, no text, no watermark",
+    "prompt": "two chibi anime characters with cat ears, left with short fluffy gray-brown hair and right with long golden-brown hair, facing each other with fists touching; gently move fists apart and back together, preserve exact faces, eyes, ears, hair and outfits; subtle blink and shoulder motion, clean 2D outlines, pastel peach background, heart sparkles, no text, no watermark",
     "seed": 88121003,
     "size": 512,
     "steps": 20,
@@ -18,7 +18,7 @@
   "host": "e2b.local",
   "id": "20261214T075224-a003",
   "kind": "video",
-  "note": "AnimateDiff image-to-video benchmark using the existing square fist-bump sticker; not a ComfyUI graph.",
+  "note": "AnimateDiff image-to-video benchmark using the existing square anime cat-ear fist-bump sticker; not a ComfyUI graph.",
   "schema": "cgmd.mailbox.request.v1",
   "timeout_s": 1200
 }
