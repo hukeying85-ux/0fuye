@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """The video stack script: wheel choice, resumable torch, clip receipt."""
 
+import ast
 import importlib.util
 import json
 from pathlib import Path
@@ -669,6 +670,29 @@ def test_render_fails_loudly_when_the_pipeline_errors(monkeypatch, tmp_path):
 # ---------------------------------------------------------------------------
 # ---------------------------------------------------------------------------
 # animate (image-to-video from the same weights)
+
+
+def test_image_render_repeats_cfg_embeddings_for_each_motion_frame():
+    """The 16-frame A4000 run failed when two embeddings met 32 frame inputs."""
+    tree = ast.parse(video.IMAGE_RENDER_SCRIPT)
+    assignment = next(node for node in ast.walk(tree)
+                      if isinstance(node, ast.Assign)
+                      and any(isinstance(target, ast.Name) and target.id == 'prompt_embeds'
+                              for target in node.targets))
+
+    class Embeddings(list):
+        def repeat_interleave(self, repeats, dim):
+            assert dim == 0
+            return [value for value in self for _ in range(repeats)]
+
+    class Torch:
+        @staticmethod
+        def cat(values):
+            return Embeddings(values)
+
+    context = {'torch': Torch(), 'enc': ['positive', 'negative'], 'frames_n': 16}
+    exec(compile(ast.Module(body=[assignment], type_ignores=[]), '<image-render>', 'exec'), context)
+    assert context['prompt_embeds'] == ['negative'] * 16 + ['positive'] * 16
 
 
 def test_animate_refuses_a_still_that_is_not_on_disk(monkeypatch, tmp_path):

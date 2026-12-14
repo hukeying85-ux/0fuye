@@ -1,0 +1,57 @@
+{
+  "args": {
+    "action": "experiments",
+    "spec": {
+      "experiments": [
+        {
+          "cfg": 1.0,
+          "denoise": 0.18,
+          "height": 1376,
+          "name": "final_ref121_d18",
+          "sampler": "res_multistep",
+          "scheduler": "simple",
+          "seed": 88121004,
+          "shift": 3.1,
+          "steps": 10,
+          "width": 768
+        },
+        {
+          "cfg": 1.0,
+          "denoise": 0.28,
+          "height": 1376,
+          "name": "final_ref121_d28",
+          "sampler": "res_multistep",
+          "scheduler": "simple",
+          "seed": 88121001,
+          "shift": 3.1,
+          "steps": 10,
+          "width": 768
+        },
+        {
+          "cfg": 1.0,
+          "denoise": 0.42,
+          "height": 1376,
+          "name": "final_ref121_d42",
+          "sampler": "res_multistep",
+          "scheduler": "simple",
+          "seed": 88121002,
+          "shift": 3.1,
+          "steps": 10,
+          "width": 768
+        }
+      ],
+      "loras": [],
+      "prompt": "Faithful recreation, same composition, two characters. Left: white panda-like bear, round black ears, tiny eyes, pink cheeks, black scarf, tangled dark worry cloud in paws. Right: light brown bear, round ears, tiny eyes, pink cheeks, fluffy cream towel in arms. White front-loading washer, folded towels, wicker baskets, warm beige room. Thick brown outlines, flat pastel colors. Two white speech bubbles in their original positions; preserve exact Chinese glyphs: left \u70e6\u607c\u6d17\u6389\uff01; right \u5feb\u4e50\u70d8\u5e72\uff01. No extra text, watermark or logo.",
+      "source": "C:/cgmd/0fuye/media/refs/yierbubu/round13/ref121.png"
+    },
+    "timeout_s": 2400
+  },
+  "created_at": "2026-12-14T08:07:01+00:00",
+  "from": "user",
+  "host": "e2b.local",
+  "id": "20261214T080701-a008",
+  "kind": "krea2",
+  "note": "Retry Krea2 ref121 with a compact prompt after the peer JSON parse failure; 3 denoise variants.",
+  "schema": "cgmd.mailbox.request.v1",
+  "timeout_s": 2400
+}

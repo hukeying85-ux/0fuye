@@ -641,7 +641,9 @@ latents = latents * alpha.sqrt() + noise * (1.0 - alpha).sqrt()
 
 enc = pipe.encode_prompt(args["prompt"], device, 1, True,
                          negative_prompt=args.get("negative", ""))
-prompt_embeds = torch.cat([enc[1], enc[0]])
+# UNetMotionModel flattens (batch, frame) before spatial attention.  Each CFG
+# branch must therefore have one embedding per frame, not one per video.
+prompt_embeds = torch.cat([enc[1], enc[0]]).repeat_interleave(repeats=frames_n, dim=0)
 guidance = float(args["guidance"])
 with torch.no_grad():
     for t in timesteps[start_idx:]:
