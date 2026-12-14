@@ -1,6 +1,6 @@
 {
     "schema":  "cgmd.mailbox.worker.v1",
-    "generated_at":  "2026-12-14T16:52:41+08:00",
+    "generated_at":  "2026-12-14T16:59:23+08:00",
     "host":  "DESKTOP-IEUDGS5",
     "ref":  "hub/mailbox",
     "state":  "ran",
@@ -178,11 +178,6 @@
                      "selftest-20261210T132718":  1
                  },
     "log_tail":  [
-                     "2026-12-14 12:33:29 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-14 12:40:30 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-14 12:48:30 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-14 12:55:30 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-14 13:02:39 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-14 13:10:30 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-14 13:17:39 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-14 13:25:32 [INFO] mailbox: 0 queued, running at most 1",
@@ -237,7 +232,12 @@
                      "2026-12-14 16:42:40 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/90e5f729-0fuye] job 20261214T081900-a010 (unknown) -\u003e error: peer request JSON could not be parsed",
                      "2026-12-14 16:46:31 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-14 16:47:02 [INFO] peer hukeying85-ux/0fuye#arena/4e1c3d5c-0fuye [arena/90e5f729-0fuye] job 20261214T081900-c002 (unknown) -\u003e error: peer request JSON could not be parsed",
-                     "2026-12-14 16:49:45 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/90e5f729-0fuye] job 20261214T081901-d001 (unknown) -\u003e error: peer request JSON could not be parsed"
+                     "2026-12-14 16:49:45 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/90e5f729-0fuye] job 20261214T081901-d001 (unknown) -\u003e error: peer request JSON could not be parsed",
+                     "2026-12-14 16:53:36 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-14 16:54:01 [INFO] job kind=comfy",
+                     "2026-12-14 16:54:03 [INFO] peer hukeying85-ux/0fuye#arena/4e1c3d5c-0fuye [arena/90e5f729-0fuye] job 20261214T081902-e001 (comfy) -\u003e ok: comfy embed -\u003e ok: embed: u_src_00075.png, 0..194723 of 194723 bytes",
+                     "2026-12-14 16:56:35 [INFO] job kind=comfy",
+                     "2026-12-14 16:56:36 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/90e5f729-0fuye] job 20261214T081902-e002 (comfy) -\u003e ok: comfy embed -\u003e ok: embed: frames-4k.mp4, 0..8000000 of 15649853 bytes, more to come"
                  ],
     "call_tail":  [
 
@@ -466,19 +466,33 @@
               ],
     "processed":  [
                       {
-                          "id":  "20261214T081900-c002",
-                          "kind":  "unknown",
-                          "status":  "error",
-                          "summary":  "peer request JSON could not be parsed"
+                          "id":  "20261214T081902-e001",
+                          "kind":  "comfy",
+                          "status":  "ok",
+                          "summary":  "comfy embed -\u003e ok: embed: u_src_00075.png, 0..194723 of 194723 bytes"
                       },
                       {
-                          "id":  "20261214T081901-d001",
-                          "kind":  "unknown",
-                          "status":  "error",
-                          "summary":  "peer request JSON could not be parsed"
+                          "id":  "20261214T081902-e002",
+                          "kind":  "comfy",
+                          "status":  "ok",
+                          "summary":  "comfy embed -\u003e ok: embed: frames-4k.mp4, 0..8000000 of 15649853 bytes, more to come"
                       }
                   ],
     "recent":  [
+                   {
+                       "id":  "20261214T081902-e001",
+                       "kind":  "comfy",
+                       "status":  "ok",
+                       "summary":  "comfy embed -\u003e ok: embed: u_src_00075.png, 0..194723 of 194723 bytes",
+                       "finished_at":  "2026-12-14T16:54:03+08:00"
+                   },
+                   {
+                       "id":  "20261214T081902-e002",
+                       "kind":  "comfy",
+                       "status":  "ok",
+                       "summary":  "comfy embed -\u003e ok: embed: frames-4k.mp4, 0..8000000 of 15649853 bytes, more to come",
+                       "finished_at":  "2026-12-14T16:56:36+08:00"
+                   },
                    {
                        "id":  "20261214T081900-c002",
                        "kind":  "unknown",
@@ -604,20 +618,6 @@
                        "status":  "ok",
                        "summary":  "panel up | boot task trigger 1 | launched True | self-heal repaired | branch arena/4e1c3d5c-0fuye",
                        "finished_at":  "2026-12-14T11:23:52+08:00"
-                   },
-                   {
-                       "id":  "20261214T032308-a9f0",
-                       "kind":  "unknown",
-                       "status":  "error",
-                       "summary":  "peer request JSON could not be parsed",
-                       "finished_at":  "2026-12-14T11:25:53+08:00"
-                   },
-                   {
-                       "id":  "20261214T030120-9002c5",
-                       "kind":  "unknown",
-                       "status":  "error",
-                       "summary":  "peer request JSON could not be parsed",
-                       "finished_at":  "2026-12-14T11:01:52+08:00"
                    }
                ]
 }
