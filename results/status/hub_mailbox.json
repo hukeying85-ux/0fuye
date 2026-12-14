@@ -1,6 +1,6 @@
 {
     "schema":  "cgmd.mailbox.worker.v1",
-    "generated_at":  "2026-12-14T16:28:26+08:00",
+    "generated_at":  "2026-12-14T16:38:49+08:00",
     "host":  "DESKTOP-IEUDGS5",
     "ref":  "hub/mailbox",
     "state":  "ran",
@@ -178,10 +178,6 @@
                      "selftest-20261210T132718":  1
                  },
     "log_tail":  [
-                     "2026-12-14 11:37:29 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-14 11:44:29 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-14 11:51:29 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-14 11:58:29 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-14 12:05:29 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-14 12:12:38 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-14 12:19:29 [INFO] mailbox: 0 queued, running at most 1",
@@ -237,7 +233,11 @@
                      "2026-12-14 16:23:35 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-14 16:23:44 [INFO] job kind=deskfix",
                      "2026-12-14 16:24:06 [INFO] peer hukeying85-ux/0fuye#arena/4e1c3d5c-0fuye [arena/7a7d9004-0fuye-jobs] job 20261214T082305-ddb7 (deskfix) -\u003e ok: panel up | boot task trigger 1 | launched True | self-heal healthy | branch arena/4e1c3d5c-0fuye",
-                     "2026-12-14 16:25:47 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/90e5f729-0fuye] job 20261214T080701-a008 (unknown) -\u003e error: peer request JSON could not be parsed"
+                     "2026-12-14 16:25:47 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/90e5f729-0fuye] job 20261214T080701-a008 (unknown) -\u003e error: peer request JSON could not be parsed",
+                     "2026-12-14 16:29:33 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-14 16:30:00 [INFO] job kind=krea2",
+                     "2026-12-14 16:33:39 [INFO] peer hukeying85-ux/0fuye#arena/4e1c3d5c-0fuye [arena/90e5f729-0fuye] job 20261214T080702-a009 (krea2) -\u003e ok: krea2 experiments -\u003e ok: 3/3 Krea2 experiments generated",
+                     "2026-12-14 16:36:05 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/90e5f729-0fuye] job 20261214T081900-a006 (unknown) -\u003e error: peer request JSON could not be parsed"
                  ],
     "call_tail":  [
 
@@ -466,19 +466,33 @@
               ],
     "processed":  [
                       {
-                          "id":  "20261214T082305-ddb7",
-                          "kind":  "deskfix",
+                          "id":  "20261214T080702-a009",
+                          "kind":  "krea2",
                           "status":  "ok",
-                          "summary":  "panel up | boot task trigger 1 | launched True | self-heal healthy | branch arena/4e1c3d5c-0fuye"
+                          "summary":  "krea2 experiments -\u003e ok: 3/3 Krea2 experiments generated"
                       },
                       {
-                          "id":  "20261214T080701-a008",
+                          "id":  "20261214T081900-a006",
                           "kind":  "unknown",
                           "status":  "error",
                           "summary":  "peer request JSON could not be parsed"
                       }
                   ],
     "recent":  [
+                   {
+                       "id":  "20261214T080702-a009",
+                       "kind":  "krea2",
+                       "status":  "ok",
+                       "summary":  "krea2 experiments -\u003e ok: 3/3 Krea2 experiments generated",
+                       "finished_at":  "2026-12-14T16:33:39+08:00"
+                   },
+                   {
+                       "id":  "20261214T081900-a006",
+                       "kind":  "unknown",
+                       "status":  "error",
+                       "summary":  "peer request JSON could not be parsed",
+                       "finished_at":  "2026-12-14T16:36:05+08:00"
+                   },
                    {
                        "id":  "20261214T082305-ddb7",
                        "kind":  "deskfix",
@@ -604,20 +618,6 @@
                        "status":  "ok",
                        "summary":  "comic auto -\u003e ok: models-survey exit 0; comic-deploy exit 0; models-install exit 0; models-verify exit 0",
                        "finished_at":  "2026-12-14T02:25:40+08:00"
-                   },
-                   {
-                       "id":  "20261213T032148-2ece",
-                       "kind":  "deskfix",
-                       "status":  "ok",
-                       "summary":  "panel up | boot task trigger 1 | launched True | self-heal healthy | branch arena/4e1c3d5c-0fuye",
-                       "finished_at":  "2026-12-13T11:24:12+08:00"
-                   },
-                   {
-                       "id":  "20261213T031656-39ab",
-                       "kind":  "unknown",
-                       "status":  "error",
-                       "summary":  "peer request JSON could not be parsed",
-                       "finished_at":  "2026-12-13T11:17:54+08:00"
                    }
                ]
 }
