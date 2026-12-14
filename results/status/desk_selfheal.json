@@ -1,9 +1,9 @@
 {
     "schema":  "cgmd.desk.selfheal.v1",
-    "generated_at":  "2026-12-14T22:47:03+08:00",
+    "generated_at":  "2026-12-14T22:52:03+08:00",
     "host":  "DESKTOP-IEUDGS5",
     "branch":  "arena/4e1c3d5c-0fuye",
-    "head":  "c820cce92",
+    "head":  "b8162e93e",
     "trigger":  "scheduled",
     "status":  "warn",
     "repaired":  [
@@ -14,13 +14,13 @@
                        "name":  "poll-task",
                        "status":  "ok",
                        "detail":  "Ready, last run 0.2 min ago (result 0)",
-                       "seconds":  1.77
+                       "seconds":  1.31
                    },
                    {
                        "name":  "watchdog-task",
                        "status":  "ok",
                        "detail":  "present, state Ready",
-                       "seconds":  0.79
+                       "seconds":  0.8
                    },
                    {
                        "name":  "poll-lock",
@@ -37,13 +37,13 @@
                    {
                        "name":  "poll-diagnostics",
                        "status":  "warn",
-                       "detail":  "worker report age 347.6 min | Your branch is up to date with \u0027origin/arena/4e1c3d5c-0fuye\u0027. |  | Untracked files: |   (use \"git add \u003cfile\u003e...\" to include in what will be committed) | \tcode/panel/data/ |  | nothing added to commit but untracked files present (use \"git add\" to track) | 2026-12-14 22:46:36 [INFO] mailbox worker exit  | 2026-12-14 22:46:36 [INFO] task idle status=idle | 2026-12-14 22:46:36 [INFO] task is not pending, idling",
-                       "seconds":  0.05
+                       "detail":  "worker report age 352.6 min | 2026-12-14 22:50:24 [INFO] synced to origin/arena/4e1c3d5c-0fuye | 2026-12-14 22:50:24 [INFO] mailbox worker exit  | 2026-12-14 22:50:24 [INFO] task idle status=idle | 2026-12-14 22:50:24 [INFO] task is not pending, idling | 2026-12-14 22:51:22 [INFO] poll start branch=arena/4e1c3d5c-0fuye repo=C:\\cgmd\\0fuye | 2026-12-14 22:51:24 [WARN] discarding local changes before sync: ?? code/panel/data/ | 2026-12-14 22:51:24 [INFO] synced to origin/arena/4e1c3d5c-0fuye | 2026-12-14 22:51:24 [INFO] mailbox worker exit  | 2026-12-14 22:51:24 [INFO] task idle status=idle | 2026-12-14 22:51:24 [INFO] task is not pending, idling",
+                       "seconds":  0.06
                    },
                    {
                        "name":  "power",
                        "status":  "ok",
-                       "detail":  "checked 40 min ago, AC sleep stays off",
+                       "detail":  "checked 45 min ago, AC sleep stays off",
                        "seconds":  0.01
                    },
                    {
@@ -53,5 +53,5 @@
                        "seconds":  2.33
                    }
                ],
-    "signature":  "{\"schema\":\"cgmd.desk.selfheal.v1\",\"generated_at\":\"2026-12-14T22:47:03+08:00\",\"host\":\"DESKTOP-IEUDGS5\",\"branch\":\"arena/4e1c3d5c-0fuye\",\"head\":\"c820cce92\",\"trigger\":\"scheduled\",\"status\":\"warn\",\"repaired\":[],\"checks\":[{\"name\":\"poll-task\",\"status\":\"ok\",\"detail\":\"Ready, last run 0.2 min ago (result 0)\",\"seconds\":1.77},{\"name\":\"watchdog-task\",\"status\":\"ok\",\"detail\":\"present, state Ready\",\"seconds\":0.79},{\"name\":\"poll-lock\",\"status\":\"ok\",\"detail\":\"no poll lock\",\"seconds\":0},{\"name\":\"mailbox\",\"status\":\"ok\",\"detail\":\"worker state ran, queued 0\",\"seconds\":0.01},{\"name\":\"poll-diagnostics\",\"status\":\"warn\",\"detail\":\"worker report age 347.6 min | Your branch is up to date with \\u0027origin/arena/4e1c3d5c-0fuye\\u0027. |  | Untracked files: |   (use \\\"git add \\u003cfile\\u003e...\\\" to include in what will be committed) | \\tcode/panel/data/ |  | nothing added to commit but untracked files present (use \\\"git add\\\" to track) | 2026-12-14 22:46:36 [INFO] mailbox worker exit  | 2026-12-14 22:46:36 [INFO] task idle status=idle | 2026-12-14 22:46:36 [INFO] task is not pending, idling\",\"seconds\":0.05},{\"name\":\"power\",\"status\":\"ok\",\"detail\":\"checked 40 min ago, AC sleep stays off\",\"seconds\":0.01},{\"name\":\"panel\",\"status\":\"ok\",\"detail\":\"127.0.0.1:18765 answering\",\"seconds\":2.33}]}"
+    "signature":  "{\"schema\":\"cgmd.desk.selfheal.v1\",\"generated_at\":\"2026-12-14T22:52:03+08:00\",\"host\":\"DESKTOP-IEUDGS5\",\"branch\":\"arena/4e1c3d5c-0fuye\",\"head\":\"b8162e93e\",\"trigger\":\"scheduled\",\"status\":\"warn\",\"repaired\":[],\"checks\":[{\"name\":\"poll-task\",\"status\":\"ok\",\"detail\":\"Ready, last run 0.2 min ago (result 0)\",\"seconds\":1.31},{\"name\":\"watchdog-task\",\"status\":\"ok\",\"detail\":\"present, state Ready\",\"seconds\":0.8},{\"name\":\"poll-lock\",\"status\":\"ok\",\"detail\":\"no poll lock\",\"seconds\":0},{\"name\":\"mailbox\",\"status\":\"ok\",\"detail\":\"worker state ran, queued 0\",\"seconds\":0.01},{\"name\":\"poll-diagnostics\",\"status\":\"warn\",\"detail\":\"worker report age 352.6 min | 2026-12-14 22:50:24 [INFO] synced to origin/arena/4e1c3d5c-0fuye | 2026-12-14 22:50:24 [INFO] mailbox worker exit  | 2026-12-14 22:50:24 [INFO] task idle status=idle | 2026-12-14 22:50:24 [INFO] task is not pending, idling | 2026-12-14 22:51:22 [INFO] poll start branch=arena/4e1c3d5c-0fuye repo=C:\\\\cgmd\\\\0fuye | 2026-12-14 22:51:24 [WARN] discarding local changes before sync: ?? code/panel/data/ | 2026-12-14 22:51:24 [INFO] synced to origin/arena/4e1c3d5c-0fuye | 2026-12-14 22:51:24 [INFO] mailbox worker exit  | 2026-12-14 22:51:24 [INFO] task idle status=idle | 2026-12-14 22:51:24 [INFO] task is not pending, idling\",\"seconds\":0.06},{\"name\":\"power\",\"status\":\"ok\",\"detail\":\"checked 45 min ago, AC sleep stays off\",\"seconds\":0.01},{\"name\":\"panel\",\"status\":\"ok\",\"detail\":\"127.0.0.1:18765 answering\",\"seconds\":2.33}]}"
 }
