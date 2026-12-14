@@ -364,9 +364,28 @@ function Get-HubConfig {
 function Invoke-Git {
     param([string]$Repo, [string[]]$GitArgs)
     $all = @('-C', $Repo) + $GitArgs
-    $output = & git @all 2>&1
-    $code = $LASTEXITCODE
-    return [pscustomobject]@{ Code = $code; Output = (($output | ForEach-Object { "$_" }) -join [Environment]::NewLine).Trim() }
+    $errFile = [System.IO.Path]::GetTempFileName()
+    try {
+        # Redirect native stderr to a file instead of 2>&1: on PS 5.1 2>&1 turns
+        # stderr into ErrorRecord objects that Out-String renders as error blocks,
+        # which corrupts structured stdout (e.g. JSON from git show).
+        $output = & git @all 2>$errFile | Out-String
+        $code = $LASTEXITCODE
+        $stderr = ''
+        if (Test-Path -LiteralPath $errFile) {
+            $stderr = [System.IO.File]::ReadAllText($errFile, [System.Text.Encoding]::UTF8)
+        }
+    } finally {
+        Remove-Item -LiteralPath $errFile -Force -ErrorAction SilentlyContinue
+    }
+    $stdout = $output.Trim()
+    $stderr = ([string]$stderr).Trim()
+    $text = $stdout
+    if ($code -ne 0) {
+        if ($stderr -and $stdout) { $text = ($stdout + "`n" + $stderr).Trim() }
+        elseif ($stderr) { $text = $stderr }
+    }
+    return [pscustomobject]@{ Code = $code; Output = $text }
 }
 
 function Convert-ToWslPath {

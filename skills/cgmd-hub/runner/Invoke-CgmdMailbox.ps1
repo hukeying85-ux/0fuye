@@ -143,13 +143,29 @@ function Invoke-Git {
     param([string]$Directory, [string[]]$GitArgs)
     $previous = $ErrorActionPreference
     $ErrorActionPreference = 'Continue'
+    $errFile = [System.IO.Path]::GetTempFileName()
     try {
-        $output = & git -C $Directory @GitArgs 2>&1 | Out-String
+        # Redirect native stderr to a file instead of 2>&1: on PS 5.1 2>&1 turns
+        # stderr into ErrorRecord objects that Out-String renders as error blocks,
+        # which corrupts structured stdout (e.g. JSON from git show).
+        $output = & git -C $Directory @GitArgs 2>$errFile | Out-String
         $code = $LASTEXITCODE
+        $stderr = ''
+        if (Test-Path -LiteralPath $errFile) {
+            $stderr = [System.IO.File]::ReadAllText($errFile, [System.Text.Encoding]::UTF8)
+        }
     } finally {
         $ErrorActionPreference = $previous
+        Remove-Item -LiteralPath $errFile -Force -ErrorAction SilentlyContinue
     }
-    return [pscustomobject]@{ Code = $code; Output = $output.Trim() }
+    $stdout = $output.Trim()
+    $stderr = ([string]$stderr).Trim()
+    $text = $stdout
+    if ($code -ne 0) {
+        if ($stderr -and $stdout) { $text = ($stdout + "`n" + $stderr).Trim() }
+        elseif ($stderr) { $text = $stderr }
+    }
+    return [pscustomobject]@{ Code = $code; Output = $text; Stdout = $stdout; Stderr = $stderr }
 }
 
 function Get-HubConfig {
@@ -349,12 +365,41 @@ function Receive-PeerRefJobs {
         $raw = Invoke-Git -Directory $RepoPath -GitArgs @('show', ($refPath + ':' + $name))
         if ($raw.Code -ne 0) { continue }
         $request = $null
-        try { $request = $raw.Output | ConvertFrom-Json } catch { $request = $null }
+        $parseError = ''
+        $rawText = [string]$raw.Output
+        if ([string]::IsNullOrWhiteSpace($rawText) -and $raw.PSObject.Properties['Stdout']) {
+            $rawText = [string]$raw.Stdout
+        }
+        # Strip a UTF-8 BOM if it survived the capture (PS 5.1 can keep one).
+        if ($rawText.Length -gt 0 -and [int]$rawText[0] -eq 0xFEFF) {
+            $rawText = $rawText.Substring(1)
+        }
+        try { $request = $rawText | ConvertFrom-Json } catch { $parseError = $_.Exception.Message; $request = $null }
+        if ($null -eq $request -and -not $parseError) {
+            # Some PS 5.1 hosts return $null for a valid object; retry via a temp file.
+            $tmpJson = ''
+            try {
+                $tmpJson = [System.IO.Path]::GetTempFileName()
+                [System.IO.File]::WriteAllText($tmpJson, $rawText, [System.Text.UTF8Encoding]::new($false))
+                $request = Read-JsonFile -Path $tmpJson
+            } catch {
+                if (-not $parseError) { $parseError = $_.Exception.Message }
+            } finally {
+                if ($tmpJson -and (Test-Path -LiteralPath $tmpJson)) {
+                    Remove-Item -LiteralPath $tmpJson -Force -ErrorAction SilentlyContinue
+                }
+            }
+        }
         $started = Get-Date
         $outcome = $null
         try {
             if ($null -eq $request) {
-                $outcome = [ordered]@{ status = 'error'; summary = 'peer request JSON could not be parsed' }
+                $snippet = $rawText
+                if ($snippet.Length -gt 160) { $snippet = $snippet.Substring(0, 160) + '...' }
+                $msg = 'peer request JSON could not be parsed'
+                if ($parseError) { $msg += ': ' + $parseError }
+                if ($snippet) { $msg += ' | saw: ' + $snippet.Replace("`r", ' ').Replace("`n", ' ') }
+                $outcome = [ordered]@{ status = 'error'; summary = $msg }
             } else {
                 $outcome = Invoke-Job -Request $request
             }
