@@ -420,6 +420,8 @@ def write_model_paths(repo: Path, models_root: Path, log=None) -> Dict[str, Any]
             "cgmd:\n"
             "    base_path: %s\n"
             "    checkpoints: checkpoints\n"
+            "    diffusion_models: diffusion_models\n"
+            "    text_encoders: text_encoders\n"
             "    vae: vae\n"
             "    loras: loras\n"
             "    upscale_models: upscale_models\n"
@@ -1214,7 +1216,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     parser = argparse.ArgumentParser(description="install, start and drive a local ComfyUI")
     parser.add_argument("--action", default="auto",
                         choices=["auto", "survey", "install", "start", "restart", "image",
-                                 "wallpaper", "embed", "video4k", "scene", "ipadapter"])
+                                 "wallpaper", "embed", "video4k", "wan_video", "scene", "ipadapter"])
     parser.add_argument("--apps", default="")
     parser.add_argument("--work", default="")
     parser.add_argument("--models", default="")
@@ -1225,8 +1227,8 @@ def main(argv: Optional[List[str]] = None) -> int:
     parser.add_argument("--steps", type=int, default=12)
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--checkpoint", default="")
-    parser.add_argument("--width", type=int, default=TARGET_W)
-    parser.add_argument("--height", type=int, default=TARGET_H)
+    parser.add_argument("--width", type=int, default=None)
+    parser.add_argument("--height", type=int, default=None)
     parser.add_argument("--out", default="")
     parser.add_argument("--outdir", default="")
     parser.add_argument("--file", default="", help="the file an embed action carries")
@@ -1234,6 +1236,13 @@ def main(argv: Optional[List[str]] = None) -> int:
     parser.add_argument("--offset", type=int, default=0)
     parser.add_argument("--crop", default="", help="W:H:X:Y, applied before upscaling")
     parser.add_argument("--fps", type=int, default=24)
+    parser.add_argument("--frames", type=int, default=49)
+    parser.add_argument("--cfg", type=float, default=5.0)
+    parser.add_argument("--shift", type=float, default=8.0)
+    parser.add_argument("--image", default="", help="Krea2 PNG for Wan image-to-video")
+    parser.add_argument("--survey-only", action="store_true")
+    parser.add_argument("--install-only", action="store_true")
+    parser.add_argument("--delivery4k", action="store_true")
     parser.add_argument("--count", type=int, default=3)
     parser.add_argument("--to-jpeg", dest="to_jpeg", action="store_true",
                         help="re-encode before carrying, so one push holds it")
@@ -1302,9 +1311,20 @@ def main(argv: Optional[List[str]] = None) -> int:
             _ensure_upscaler_visible(apps, work, models_root, log)
             outdir = Path(args.outdir) if args.outdir else apps / "preview"
             receipt = dict(render_video(Path(args.file), outdir, work, crop=args.crop,
-                                        width=args.width, height=args.height,
+                                        width=args.width or TARGET_W, height=args.height or TARGET_H,
                                         fps=args.fps, log=log),
                            stages=receipt["stages"])
+        elif args.action == "wan_video":
+            import comfy_wan_video as wan
+            outdir = Path(args.outdir) if args.outdir else apps / "preview"
+            receipt = dict(wan.run(apps, work, models_root, outdir, image=args.image,
+                                   prompt=args.prompt, negative=args.negative,
+                                   width=args.width or 1024, height=args.height or 576, frames=args.frames,
+                                   fps=args.fps, steps=args.steps, cfg=args.cfg, shift=args.shift,
+                                   seed=args.seed, survey_only=args.survey_only,
+                                   install_only=args.install_only, delivery4k=args.delivery4k,
+                                   deadline=deadline, receipt_path=Path(args.out) if args.out else None,
+                                   log=log), stages=receipt["stages"])
         elif args.action == "ipadapter":
             receipt = ensure_ipadapter(apps, models_root, work, log=log,
                                        deadline=deadline)

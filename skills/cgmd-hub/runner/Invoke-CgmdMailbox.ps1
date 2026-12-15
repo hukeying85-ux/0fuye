@@ -1477,10 +1477,10 @@ function Invoke-JobComfy {
     # where they already are (models_root) instead of being copied into apps.
     param($JobArgs)
     $action = [string](Get-Property $JobArgs 'action' 'auto')
-    $known = @('auto', 'survey', 'install', 'start', 'restart', 'image', 'wallpaper', 'embed', 'video4k', 'scene', 'ipadapter')
+    $known = @('auto', 'survey', 'install', 'start', 'restart', 'image', 'wallpaper', 'embed', 'video4k', 'wan_video', 'scene', 'ipadapter')
     if ($known -notcontains $action) {
         return [ordered]@{ status = 'unsupported'
-                           summary = ('comfy: unknown action "' + $action + '" (auto|survey|install|start|restart|image|wallpaper|embed|video4k|scene|ipadapter|browser)') }
+                           summary = ('comfy: unknown action "' + $action + '" (auto|survey|install|start|restart|image|wallpaper|embed|video4k|wan_video|scene|ipadapter|browser)') }
     }
     $scriptFile = Join-Path (Join-Path $RepoPath 'skills\cgmd-hub\scripts') 'deploy_comfy.py'
     if (-not (Test-Path -LiteralPath $scriptFile)) {
@@ -1539,6 +1539,37 @@ function Invoke-JobComfy {
         $count = [int](Get-Property $JobArgs 'count' 3)
         $count = [math]::Max(1, [math]::Min(8, $count))
         $line += ' --count ' + [string]$count
+    }
+    if ($action -eq 'wan_video') {
+        $wanted = [string](Get-Property $JobArgs 'image' '')
+        if ($wanted -and $wanted -notmatch '^latest:[A-Za-z0-9_,]+$' -and
+            ($wanted -notmatch '^[A-Za-z]:\\[^\r\n\"?*<>|]*\.(png|jpg|jpeg|webp)$' -or
+             $wanted -match '(^|\\)\.\.($|\\)')) {
+            return [ordered]@{ status = 'unsupported'; summary = ('comfy: invalid Wan image path ' + $wanted) }
+        }
+        $width = [int](Get-Property $JobArgs 'width' 1024)
+        $height = [int](Get-Property $JobArgs 'height' 576)
+        $frames = [int](Get-Property $JobArgs 'frames' 49)
+        $fps = [int](Get-Property $JobArgs 'fps' 24)
+        $cfg = [double](Get-Property $JobArgs 'cfg' 5.0)
+        $shift = [double](Get-Property $JobArgs 'shift' 8.0)
+        $width = [math]::Max(256, [math]::Min(1280, $width))
+        $height = [math]::Max(256, [math]::Min(720, $height))
+        $frames = [math]::Max(5, [math]::Min(121, $frames))
+        $fps = [math]::Max(1, [math]::Min(60, $fps))
+        $cfg = [math]::Max(0.0, [math]::Min(15.0, $cfg))
+        $shift = [math]::Max(0.1, [math]::Min(15.0, $shift))
+        if ($width % 32 -ne 0 -or $height % 32 -ne 0 -or ($frames - 1) % 4 -ne 0) {
+            return [ordered]@{ status = 'unsupported'; summary = 'comfy: Wan width/height must be multiples of 32 and frames must be 1 mod 4' }
+        }
+        $line += ' --width ' + [string]$width + ' --height ' + [string]$height
+        $line += ' --frames ' + [string]$frames + ' --fps ' + [string]$fps
+        $line += ' --cfg ' + $cfg.ToString('0.###', [System.Globalization.CultureInfo]::InvariantCulture)
+        $line += ' --shift ' + $shift.ToString('0.###', [System.Globalization.CultureInfo]::InvariantCulture)
+        if ($wanted) { $line += ' --image ' + $quote + $wanted + $quote }
+        if ([bool](Get-Property $JobArgs 'survey_only' $false)) { $line += ' --survey-only' }
+        if ([bool](Get-Property $JobArgs 'install_only' $false)) { $line += ' --install-only' }
+        if ([bool](Get-Property $JobArgs 'delivery4k' $false)) { $line += ' --delivery4k' }
     }
     if ($action -eq 'video4k') {
         # an absolute path only: the clip has to already live on this machine,

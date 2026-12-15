@@ -816,11 +816,11 @@ def test_the_worker_and_the_parser_agree_on_which_actions_exist():
     import re
     source = (SCRIPTS / "deploy_comfy.py").read_text(encoding="utf-8")
     block = re.search(r"choices=\[([^\]]+)\]\)", source).group(1)
-    parser_choices = set(re.findall(r'"([a-z]+)"', block))
+    parser_choices = set(re.findall(r'"([a-z0-9_]+)"', block))
     worker = (SCRIPTS.parent / "runner" / "Invoke-CgmdMailbox.ps1").read_text(encoding="utf-8")
     arm = worker[worker.index("function Invoke-JobComfy"):]
     known = re.search(r"\$known = @\(([^)]*)\)", arm).group(1)
-    worker_choices = set(re.findall(r"'([a-z]+)'", known))
+    worker_choices = set(re.findall(r"'([a-z0-9_]+)'", known))
     assert parser_choices == worker_choices
 
 
@@ -1057,4 +1057,4 @@ def test_ipadapter_leaves_a_weight_that_is_already_there(tmp_path, monkeypatch):
 def test_the_worker_accepts_the_ipadapter_action():
     worker = (SCRIPTS.parent / "runner" / "Invoke-CgmdMailbox.ps1").read_text(encoding="utf-8")
     assert "'ipadapter'" in worker
-    assert "video4k|scene|ipadapter" in worker
+    assert "video4k|wan_video|scene|ipadapter" in worker

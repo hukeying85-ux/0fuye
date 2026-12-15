@@ -1,0 +1,49 @@
+# West·Trail：Krea 2 新图 → ComfyUI Wan 视频
+
+## 参考与范围
+
+- Google Drive 参考目录：<https://drive.google.com/drive/folders/1DOQDRohglpRxVTZ7OnTLWxqe64r2C0JT>。
+- 八张参考均已列出；本地 `media/refs/douyin/20261209-103206/原片_01…08_*.jpg` 的 SHA-256 与 Drive 的 `取源说明.txt` 一致。它们是平台 `variant: template` 候选，不能证明为作者原始上传字节。
+- 这次不是复用历史产物。先由本机 Krea 2 生成新图，再以新图作为 ComfyUI Wan 2.2 TI2V-5B 的首帧；视频动作提示词由助手编写。历史文件只用作对照。
+
+## 为什么之前本地模型效果不好
+
+1. **旧的 West·Trail 八张最终图没有使用 LoRA。** 历史回执显示：1792×1008（第 8 张 1792×1024）、denoise 0.45、10 步、`res_multistep`、shift 3.1、同一个 seed、`loras: []`。教程展示的是多 LoRA 链；本地实际只验证下载了 `anime_in_real` 和 `masterpiece`，`NIJISIS` 和 `kazutake` 的历史下载返回 401。不能把教程示例当作本机已部署的完整链路。
+2. **旧提示词有错配。** 如 ref01 提示词写了白百合和蝶翼，但 ref01 主要是红花、黑发、深背景；ref04 写了“holding a peacock feather fan”，实际参考是孔雀羽饰遮住下半脸。提示词与图不一致会把模型推向错误元素。旧提示词又大量重复 `masterpiece, best quality, very aesthetic`，但没有针对画面的构图、材质与光影优先级做精细描述。
+3. **旧图不是纯复刻，也不是纯创作。** `denoise 0.45` 既足以改变五官、发丝和饰品，又不足以让模型完全重新设计画面；历史对照可见脸型和发丝明显变化。参考图是高细节候选，不能反推其原始模型、采样器或后处理；本地是 Krea 2 Turbo FP8 权重，不能承诺与参考完全相同。
+4. **4K 像素数不等于质量。** 历史 ref01 的 3840×2160 原生测试确实跑过（528.71 秒），但八张最终图大多是 1792 宽；部分 4K 是 Lanczos 交付放大。旧的 `comfy video4k` 则只是逐帧放大已有视频，不是生成视频。
+5. **旧 AnimateDiff 图生失败不是 Krea 2 图像质量问题。** 当时 `65536` 与 `4096` 的张量不匹配，未产出视频；本分支修复了条件重复并通过本地测试，但不能据此声称桌面已经验证。旧 `video` 路径也是 SD1.5 + AnimateDiff，不是本次的 ComfyUI Wan 图生视频。
+
+## 新生成方案
+
+### Krea 2 生图
+
+- h001：ref08，1792×1024，denoise 0.38，12 步，seed `88121508`。
+- h002：ref08，3840×2160 原生，denoise 0.32，10 步，同 seed；不是放大。
+- h003：ref04，1792×1008，denoise 0.38，12 步，seed `88121504`。
+- h004：ref01，1792×1008，denoise 0.38，12 步，seed `88121501`。
+- 全部 `res_multistep` / `simple` / CFG 1 / shift 3.1；使用已验证的 `anime_in_real` 0.7 + `masterpiece` 1.0。主视觉引导是 ref08 的银发、蓝眼、白百合、红玫瑰、蝶翼和冷暖对比；ref04/ref01 用作不同风格对照。八张已全部查看，不把八张输入误称为一次多图条件注入。
+
+ref08 提示词（英文，提交给 Krea 2）：
+
+> An original cinematic anime fantasy portrait of an elegant adult woman with silver hair and clear blue eyes, white lilies and crimson roses, translucent iridescent butterfly wings, dark teal night, fine flowing hair strands, luminous skin, intricate gold filigree and pearls, deep layered shadows, warm side light and cool blue rim light. Three-quarter close-up, airy negative space, poised expression, detailed eyelashes, clean readable silhouette. Kani2reR, masterpiece, very aesthetic.
+
+ref04/ref01 的完整提示词保存在对应 `inbox/20261215T010000-h003.json` 和 `h004.json` 中。
+
+### ComfyUI Wan 2.2 视频
+
+- h005：检查/断点续传安装 Wan 2.2 TI2V-5B、UMT5 文本编码器、Wan 2.2 VAE；仅使用官方 Comfy 工作流所列权重。
+- h006：从新 Krea 图自动选首帧，优先 ref08 原生 4K，再 ref08 1792，最后 ref04/ref01。不会选择历史 West·Trail 产物。
+- ComfyUI 原生视频：1024×576、49 帧、24fps、20 步、`uni_pc` / `simple`、CFG 5、shift 8；约 2.04 秒。使用 `Wan22ImageToVideoLatent`、`KSampler`、`CreateVideo`、`SaveVideo`，不依赖自定义视频节点。
+- 4K 交付：对新视频逐帧做 `4x-UltraSharp`，再 Lanczos 到 3840×2160；明确标为非原生 4K。若放大失败，原生视频仍保留。
+
+视频动作提示词（英文）：
+
+> A slow cinematic push-in on the silver-haired woman; hair and butterfly wings move gently in a soft breeze, petals drift, jewels catch shifting rim light, eyes blink once, subtle breathing; preserve her face, hairstyle, flowers and composition, steady camera, smooth natural motion, no rapid movement.
+
+负面提示词：`blurry, flicker, frame jitter, face morphing, identity change, extra fingers, deformed hands, duplicate faces, warped eyes, distorted jewelry, watermark, subtitle, text, logo, overexposure, flat lighting, static noise`。
+
+## 状态与验收
+
+- 本分支实现已通过本地单元测试；桌面执行结果必须以 `hub/mailbox` 回执、实际 PNG/MP4 和 SHA-256 为准。尚未把新视频说成已生成或已上传。
+- 旧视频原始上传是另一项未完成任务，不与新视频混淆；旧历史备用与 Lanczos 备用不算本轮 Comfy 原文件。
