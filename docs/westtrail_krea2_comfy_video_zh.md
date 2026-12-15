@@ -54,3 +54,9 @@ ref08 提示词（英文，提交给 Krea 2）：
 - 当前分支提交 `81cde193` 改为直接启动 PowerShell worker（不经过 `cmd.exe` 的共享 `.cmd`），显式拒绝空退出码，记录 stdout/stderr 和超时，并在失败时发布 mailbox 日志。相关本地测试 124 项通过，另 55 项桌面/监控测试通过；这不是台式机运行证明。
 - Google Drive 精确查询 `comfy4k-current-original.mp4` 和新交付名 `west-trail-wan-4k.mp4` / `west-trail-krea2-ref08.png`，均为 0 个结果。旧原片仍未取回；新图、新视频尚未生成或上传，不能用历史备用冒充。
 - `g000` 已是优先切换工单，要求台式机切到本分支；尚未重新排单。旧原片 1 MB 分块监控仍在运行。当前沙箱不会直接覆盖台式机正在轮询的另一条分支；修复已推到本分支，等待桌面实际加载。
+
+### 2026-12-15 恢复进展（15:48 北京时间）
+
+- 台式机最新自愈提交 `6853a925`，报告 `repaired (poll-task)`，但 15:47 日志仍为 `mailbox worker exit `（空退出码）；worker 报告年龄 `1,369.1` 分钟。`hub/mailbox` 仍 `d8599164`；`g000/g001/g002a/h001/h005/h006/h007/h008` 仍无回执。旧原片 watcher 仍 `running`，仅有 `first=8000000`，未取回完整原片。
+- 当前分支又补了独立 watchdog 直接拉起 worker、进程去重、worker 文件锁、空闲报告每小时刷新，以及 `Recover-CgmdMailbox.ps1`（只运行已有工单，不重新排单、不强推）。本地 86 项桌面/监控测试与 151 项相关测试通过；当前沙箱没有 Windows PowerShell，未做原生执行。台式机尚未加载补丁，不能把本地测试当成桌面恢复。
+- Tailscale connector 返回 `unsupported`；沙箱无 Tailscale 客户端/路由。历史 `100.84.137.117`、`100.109.207.34` 及其他历史地址的 18 个端口探测全超时；这不证明台式机离线，Git 心跳仍活跃。你自己已加入 tailnet 的终端可用 `tailscale ssh Administrator@100.84.137.117`；桌面上的一次性恢复命令见 `docs/desk_selfheal_zh.md` 第 6 节。

@@ -34,6 +34,7 @@ REGISTRAR = os.path.join(RUNNER, "Register-CgmdWatchdogTask.ps1")
 POLL_REGISTRAR = os.path.join(RUNNER, "Register-CgmdHubTask.ps1")
 POLL = os.path.join(RUNNER, "Invoke-CgmdPoll.ps1")
 MAILBOX = os.path.join(RUNNER, "Invoke-CgmdMailbox.ps1")
+RECOVERY = os.path.join(RUNNER, "Recover-CgmdMailbox.ps1")
 BOOTSTRAP = os.path.join(REPO_ROOT, "skills", "cgmd-hub", "bootstrap_desktop.ps1")
 WORKFLOW = os.path.join(REPO_ROOT, ".github", "workflows", "desk-watchdog.yml")
 PYTHON_SIDE = os.path.join(REPO_ROOT, "core", "desk_watchdog.py")
@@ -217,6 +218,75 @@ def test_mailbox_failures_publish_the_child_and_worker_logs(poll_source):
     assert "Publish-Diagnostics -Repo $Repo -Branch $Branch -Label 'mailbox-process'" in body
     assert "mailbox-call.log" in poll_source
     assert "mailbox-{0}.log" in poll_source
+
+
+def test_watchdog_recovers_a_stale_mailbox_without_the_poll_child(watchdog_source):
+    body = watchdog_source[watchdog_source.index("function Repair-StalledMailbox"):watchdog_source.index("function Inspect-PollHealth")]
+    for token in ("[int]$StaleMinutes = 30", "[int]$RetryMinutes = 15", "Get-MailboxAgeMinutes -Repo $Repo",
+                  "mailbox-recovery.json", "Test-MailboxProcessRunning -KnownPid $knownPid",
+                  "Start-Process -FilePath $exe", "-NoNewWindow -PassThru", "-RedirectStandardOutput $out",
+                  "-RedirectStandardError $err", "-NonInteractive", "-Quiet", "previous_report_age_minutes"):
+        assert token in body, token
+    assert "Repair-StalledMailbox -Repo $repo -Branch $branch" in watchdog_source
+    assert "mailbox_enabled" in watchdog_source
+    assert "mailbox_jobs_per_poll" in watchdog_source
+    assert "-ConfigPath $ConfigPath" in watchdog_source
+
+
+def test_watchdog_only_trusts_its_own_ledgers_and_publishes_direct_recovery_once(watchdog_source):
+    age = watchdog_source[watchdog_source.index("function Get-MailboxAgeMinutes"):watchdog_source.index("function Test-MailboxProcessRunning")]
+    assert "mailbox-last.json" in age and "hub_mailbox.json" in age
+    assert "$ledgerHost -ne $env:COMPUTERNAME" in age
+    assert "Measure-Object -Minimum" in age
+    publish = watchdog_source[watchdog_source.index("function Publish-RecoveredMailbox"):watchdog_source.index("function Repair-StalledMailbox")]
+    assert "$generated -eq $published" in publish
+    assert "[datetimeoffset]::Parse($generated) -lt [datetimeoffset]::Parse($started)" in publish
+    assert "'commit', '--only'" in publish
+    assert "'push', 'origin', ('HEAD:' + $Branch)" in publish
+    assert "'rebase', '--abort'" in publish
+
+
+def test_poll_skips_a_worker_already_started_by_watchdog(poll_source):
+    body = poll_source[poll_source.index("function Test-MailboxWorkerRunning"):poll_source.index("function Read-JsonFile")]
+    assert "Get-CimInstance Win32_Process" in body
+    assert "Get-WmiObject Win32_Process" in body
+    assert "Invoke-CgmdMailbox\\.ps1" in body
+    assert "if (Test-MailboxWorkerRunning)" in body
+    assert body.index("if (Test-MailboxWorkerRunning)") < body.index("Invoke-MailboxProcess -Worker")
+
+
+def test_idle_worker_refreshes_remote_liveness_hourly_not_every_minute(poll_source):
+    body = poll_source[poll_source.index("function Invoke-MailboxOnce"):poll_source.index("function Read-JsonFile")]
+    assert "$previousAge -lt 0 -or $previousAge -ge 60" in body
+    assert "$previousHost -ne $env:COMPUTERNAME" in body
+    assert "$unchanged = $false" in body
+    assert "if (-not $unchanged)" in body
+
+
+def test_worker_exclusive_lock_prevents_poll_watchdog_races():
+    source = _read(MAILBOX)
+    assert "mailbox-run.lock" in source
+    assert "[System.IO.File]::Open($lockPath, 'OpenOrCreate', 'ReadWrite', 'None')" in source
+    assert "$failure.InnerException" in source
+    assert "$native -eq 32 -or $native -eq 33" in source
+    assert "exit 7" in source
+    assert "$script:MailboxLock.Dispose()" in source
+    assert source.index("$script:MailboxLock.Dispose()") > source.index("$script:LastPath -Data")
+
+
+def test_tailscale_bootstrap_reuses_the_existing_job_and_never_force_pushes():
+    raw = open(RECOVERY, "rb").read()
+    raw.decode("ascii")
+    source = _read(RECOVERY)
+    for token in ("arena/90e5f729-0fuye", "20261214T113555-g000", "hub/mailbox", "Get-Receipt",
+                  "request.schema -ne 'cgmd.mailbox.request.v1'", "request.id -ne $TargetJob",
+                  "request.kind -ne 'deskfix'", "request.args.branch -ne $TargetBranch",
+                  "-NoLogo -NoProfile -NonInteractive -ExecutionPolicy Bypass -File $worker",
+                  "-Ref $MailboxRef -MaxJobs 1", "no new job will be queued", "GIT_TERMINAL_PROMPT"):
+        assert token in source, token
+    assert "push --force" not in source
+    assert "reset --hard" not in source
+    assert "checkout" not in source
 
 
 def test_the_bootstrap_installs_the_watchdog_task():

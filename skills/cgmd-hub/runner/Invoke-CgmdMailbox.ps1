@@ -72,11 +72,30 @@ $script:Stopped = $false
 $script:PeerJobs = @()
 $script:PeerAnswers = @()
 $script:PeerInfo = @()
+$script:MailboxLock = $null
 
 foreach ($dir in @($script:StateDir, $script:LogDir)) {
     if (-not (Test-Path -LiteralPath $dir)) {
         New-Item -ItemType Directory -Path $dir -Force | Out-Null
     }
+}
+
+# The poll and the watchdog can race at the same instant.  A real exclusive
+# file handle is the final arbiter; process names and stale PID files are not.
+# The empty file remains on disk but Windows releases its handle on exit.
+$lockPath = Join-Path $script:StateDir 'mailbox-run.lock'
+try {
+    $script:MailboxLock = [System.IO.File]::Open($lockPath, 'OpenOrCreate', 'ReadWrite', 'None')
+} catch {
+    $failure = $_.Exception
+    if ($failure.InnerException) { $failure = $failure.InnerException }
+    $native = [System.Runtime.InteropServices.Marshal]::GetHRForException($failure) -band 0xffff
+    if ($native -eq 32 -or $native -eq 33) {
+        if (-not $Quiet) { Write-Host 'another mailbox worker holds mailbox-run.lock; exiting without duplicating it' }
+        exit 0
+    }
+    if (-not $Quiet) { Write-Host ('cannot open mailbox-run.lock: ' + $_.Exception.Message) }
+    exit 7
 }
 
 function Get-BeijingStamp {
@@ -2910,4 +2929,5 @@ if (-not $Quiet) {
         processed = @($jobs | ForEach-Object { [ordered]@{ id = $_['id']; kind = $_['kind']; status = $_['status']; summary = $_['summary'] } })
     } | ConvertTo-Json -Depth 6))
 }
+if ($null -ne $script:MailboxLock) { try { $script:MailboxLock.Dispose() } catch { } }
 exit 0

@@ -2,7 +2,8 @@
 
 > 目标：**台式机坏了自己修，修不好自己喊人，喊完自己留证据。**
 > 本文记录 2026-12-03 那次「失联 3 小时」的完整诊断、三条自愈通道的设计与边界，
-> 以及每一条的验证方法。所有命令都不需要你在台式机上敲。
+> 以及每一条的验证方法。自动通道不需要你在台式机上敲；若沙箱不在你的 tailnet，
+> 第 6 节提供可选的一次性 Tailscale SSH bootstrap，需从你自己的终端发起。
 
 ---
 
@@ -236,6 +237,32 @@ powercfg.exe /change standby-timeout-dc 0
 （15:20 北京），此后**一条都没有**；`arena/7a7d9004-0fuye` 的 tip 也停在 `d02cbd0`。
 也就是说：机器在 15:20 之后就不再应答任何工单，而派单通道本身是好的——
 **缺的正是本文第一、二层**（机器自己发现并修）和**第三层**（机器外发现并喊人）。
+
+---
+
+## 6. 2026-12-15：轮询任务 Ready，mailbox 子进程退出码为空
+
+- 15:48 北京时间，台式机 `DESKTOP-IEUDGS5` 仍轮询 `arena/4e1c3d5c-0fuye`，自愈提交 `6853a925`。`CGMD-Hub-Poll` 被 watchdog 重启，任务 `Ready`，结果 `0`；同一分钟日志仍是 `mailbox worker exit `，没有退出码。worker 报告停在 `2026-12-14 16:59:23+08:00`，年龄 `1,369.1` 分钟。`hub/mailbox` 仍 `d8599164`；已有的 `g000`、旧原片分块、新 Krea/Wan 工单没有回执。
+- `81cde193` 已在当前分支改为直接启动 PowerShell worker，不复用 `last-run.cmd`，拒绝空退出码，并发布 stdout/stderr/超时诊断。后续补丁增加独立 watchdog 直接拉起 worker、进程去重、worker 文件锁、每小时刷新空闲 worker 证据，以及 Tailscale/本机一次性 bootstrap。代码在当前分支；**未部署到台式机，不能算自愈成功**。
+- 沙箱没有 Tailscale CLI、daemon、socket 或 tailnet 路由；Tailscale connector 返回 `unsupported`。历史地址 `100.84.137.117`、`100.109.207.34`、`192.168.1.109`、`192.168.110.226`、`172.20.32.1`、`172.17.240.1` 的 `22/3389/8765` 全部超时。不能据此断言台式机离线；Git 心跳仍活跃。不要覆盖另一条台式机分支的历史；当前分支与桌面 tip 直接合并有六处冲突。
+
+### 如果你有 Tailscale SSH 的本机入口
+
+在**你自己的、已加入同一 tailnet 的终端**上运行（不是 Arena 沙箱）：
+
+```powershell
+tailscale ssh Administrator@100.84.137.117
+```
+
+如果该地址不可达，可用历史备用 `100.109.207.34`；不要在聊天里提供密码或 token。进入台式机 PowerShell 后，一行一条运行：
+
+```powershell
+git -C C:\cgmd\0fuye fetch --quiet origin arena/90e5f729-0fuye
+git -C C:\cgmd\0fuye show origin/arena/90e5f729-0fuye:skills/cgmd-hub/runner/Recover-CgmdMailbox.ps1 | Set-Content -Encoding Ascii "$env:TEMP\Recover-CgmdMailbox.ps1"
+powershell -NoProfile -ExecutionPolicy Bypass -File "$env:TEMP\Recover-CgmdMailbox.ps1"
+```
+
+脚本只直接运行现有 worker，不新排单、不强推、不覆盖其他分支。它验证已有 `g000` 是切到 `arena/90e5f729-0fuye` 的 `deskfix`，最多跑 60 个短周期，找到已有回执就停。若 `g000` 已被台式机正常处理，脚本会直接打印回执。成功判断仍要看 `hub/mailbox` 回执、目标分支和新的 worker 报告；任务 `Ready` 或 Git 心跳都不算 mailbox 恢复。
 
 ---
 

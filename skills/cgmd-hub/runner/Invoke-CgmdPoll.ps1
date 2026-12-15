@@ -321,12 +321,37 @@ function Invoke-MailboxProcess {
     }
 }
 
+function Test-MailboxWorkerRunning {
+    # The independent watchdog may already be running the worker.  Do not
+    # launch a second process or wait on it: the scheduled poll must stay free.
+    try {
+        $rows = @(Get-CimInstance Win32_Process -ErrorAction Stop | Where-Object {
+            $_.ProcessId -ne $PID -and $_.Name -in @('powershell.exe', 'pwsh.exe') -and
+            $_.CommandLine -match 'Invoke-CgmdMailbox\.ps1'
+        })
+        if ($rows.Count -gt 0) { return $true }
+    } catch {
+        try {
+            $rows = @(Get-WmiObject Win32_Process -ErrorAction Stop | Where-Object {
+                $_.ProcessId -ne $PID -and $_.Name -in @('powershell.exe', 'pwsh.exe') -and
+                $_.CommandLine -match 'Invoke-CgmdMailbox\.ps1'
+            })
+            if ($rows.Count -gt 0) { return $true }
+        } catch { }
+    }
+    return $false
+}
+
 function Invoke-MailboxOnce {
     # Runs the worker in its own process so a broken job cannot take the poll
     # down, then copies its ledger into results/status for remote inspection.
     param([string]$Repo, [string]$Branch, [string]$Ref = '', [int]$MaxJobs = 1)
     $worker = Join-Path $PSScriptRoot 'Invoke-CgmdMailbox.ps1'
     if (-not (Test-Path -LiteralPath $worker)) { return }
+    if (Test-MailboxWorkerRunning) {
+        Write-HubLog 'mailbox worker already running (watchdog or another caller); not launching a duplicate'
+        return
+    }
     $log = Join-Path $script:StateDir 'mailbox-call.log'
     $code = Invoke-MailboxProcess -Worker $worker -Repo $Repo -Branch $Branch -Ref $Ref `
         -MaxJobs $MaxJobs -OutFile $log -TimeoutSeconds 5700
@@ -354,7 +379,14 @@ function Invoke-MailboxOnce {
     }
     $previous = Read-JsonFile -Path $target
     $unchanged = $false
+    $previousAge = -1.0
+    $previousHost = ''
     if ($null -ne $previous) {
+        $previousHost = [string](Get-Property $previous 'host' '')
+        $stamp = [string](Get-Property $previous 'generated_at' '')
+        if ($stamp) {
+            try { $previousAge = ([datetimeoffset]::Now - [datetimeoffset]::Parse($stamp)).TotalMinutes } catch { }
+        }
         $oldSignature = [ordered]@{
             state     = [string](Get-Property $previous 'state' '')
             queued    = [int](Get-Property $previous 'queued' 0)
@@ -363,6 +395,11 @@ function Invoke-MailboxOnce {
             processed = @(@(Get-Property $previous 'recent' @()) | ForEach-Object { [string](Get-Property $_ 'id' '') })
         }
         $unchanged = (($signature | ConvertTo-Json -Compress) -eq ($oldSignature | ConvertTo-Json -Compress))
+        # An idle worker still needs to prove it ran: suppress per-minute churn,
+        # but refresh at least hourly so the 75-minute remote liveness check
+        # cannot stay stale forever when the queue and recent jobs are unchanged.
+        if ($previousAge -lt 0 -or $previousAge -ge 60 -or
+            ($previousHost -and $previousHost -ne $env:COMPUTERNAME)) { $unchanged = $false }
     }
     if (-not $unchanged) {
         Write-JsonFile -Path $target -Data $last
