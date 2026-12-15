@@ -65,6 +65,8 @@ $script:AttemptsPath = Join-Path $script:StateDir 'mailbox-attempts.json'
 $script:PeerCursorPath = Join-Path $script:StateDir 'mailbox-peer-cursor.json'
 $script:PeerBurstLimit = 3
 $script:MaxAttempts = 3
+# Poll and watchdog can race; the worker itself is the final single-instance guard.
+$script:MailboxLock = $null
 $script:LastPath = Join-Path $script:StateDir 'mailbox-last.json'
 $script:Stopped = $false
 $script:PeerJobs = @()
@@ -75,6 +77,23 @@ foreach ($dir in @($script:StateDir, $script:LogDir)) {
     if (-not (Test-Path -LiteralPath $dir)) {
         New-Item -ItemType Directory -Path $dir -Force | Out-Null
     }
+}
+
+# An exclusive OS file handle prevents the regular poll and independent
+# watchdog from executing one mailbox job twice if they start together.
+$lockPath = Join-Path $script:StateDir 'mailbox-run.lock'
+try {
+    $script:MailboxLock = [System.IO.File]::Open($lockPath, 'OpenOrCreate', 'ReadWrite', 'None')
+} catch {
+    $failure = $_.Exception
+    if ($failure.InnerException) { $failure = $failure.InnerException }
+    $native = [System.Runtime.InteropServices.Marshal]::GetHRForException($failure) -band 0xffff
+    if ($native -eq 32 -or $native -eq 33) {
+        if (-not $Quiet) { Write-Host 'another mailbox worker holds mailbox-run.lock; exiting without duplicating it' }
+        exit 0
+    }
+    if (-not $Quiet) { Write-Host ('cannot open mailbox-run.lock: ' + $_.Exception.Message) }
+    exit 7
 }
 
 function Get-BeijingStamp {
@@ -2827,4 +2846,6 @@ if (-not $Quiet) {
         processed = @($jobs | ForEach-Object { [ordered]@{ id = $_['id']; kind = $_['kind']; status = $_['status']; summary = $_['summary'] } })
     } | ConvertTo-Json -Depth 6))
 }
+if ($null -ne $script:MailboxLock) { try { $script:MailboxLock.Dispose() } catch { } }
+
 exit 0
