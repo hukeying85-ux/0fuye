@@ -1508,9 +1508,23 @@ function Invoke-JobComfy {
         if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }
     }
     $prompt = [string](Get-Property $JobArgs 'prompt' 'anime style, a high school girl by the window, cel shading, soft light')
+    $negative = [string](Get-Property $JobArgs 'negative' '')
+    $promptPath = [string](Get-Property $JobArgs 'prompt_path' '')
+    if ($action -eq 'wan_video' -and $promptPath) {
+        if ($promptPath -notmatch '^results/cgmd/krea2/specs/[A-Za-z0-9_.-]+\.json$') {
+            return [ordered]@{ status = 'unsupported'; summary = 'comfy: invalid Wan prompt path' }
+        }
+        $fullPromptPath = Join-Path $RepoPath ($promptPath -replace '/', '\')
+        if (-not (Test-Path -LiteralPath $fullPromptPath -PathType Leaf)) {
+            return [ordered]@{ status = 'unsupported'; summary = 'comfy: Wan prompt file missing' }
+        }
+        $promptDoc = Read-JsonFile -Path $fullPromptPath
+        if ($null -eq $promptDoc) { return [ordered]@{ status = 'unsupported'; summary = 'comfy: Wan prompt file invalid' } }
+        $prompt = [string](Get-Property $promptDoc 'prompt' $prompt)
+        $negative = [string](Get-Property $promptDoc 'negative' $negative)
+    }
     $prompt = ($prompt -replace '[\r\n"]', ' ').Trim()
     if ($prompt.Length -gt 400) { $prompt = $prompt.Substring(0, 400) }
-    $negative = [string](Get-Property $JobArgs 'negative' '')
     $negative = ($negative -replace '[\r\n"]', ' ').Trim()
     if ($negative.Length -gt 300) { $negative = $negative.Substring(0, 300) }
     $size = [int](Get-Property $JobArgs 'size' 512)
@@ -1944,7 +1958,16 @@ function Invoke-JobKrea2 {
     } elseif ($action -eq 'experiments') {
         $spec = Get-Property $JobArgs 'spec' $null
         if ($null -eq $spec) {
-            return [ordered]@{ status = 'unsupported'; summary = 'krea2: experiments needs args.spec' }
+            $specPath = [string](Get-Property $JobArgs 'spec_path' '')
+            if ($specPath -match '^results/cgmd/krea2/specs/[A-Za-z0-9_.-]+\.json$') {
+                $fullSpecPath = Join-Path $RepoPath ($specPath -replace '/', '\')
+                if (Test-Path -LiteralPath $fullSpecPath -PathType Leaf) {
+                    $spec = Read-JsonFile -Path $fullSpecPath
+                }
+            }
+        }
+        if ($null -eq $spec) {
+            return [ordered]@{ status = 'unsupported'; summary = 'krea2: experiments needs args.spec or args.spec_path' }
         }
         $scriptFile = Join-Path (Join-Path $RepoPath 'skills\cgmd-hub\scripts') 'krea2_experiments.py'
         if (-not (Test-Path -LiteralPath $scriptFile)) {

@@ -189,6 +189,13 @@ def test_the_poll_loop_throttles_its_own_watchdog_calls(poll_source):
     assert "-FromPoll" in poll_source
 
 
+def test_poll_capture_uses_per_call_cmd_and_never_reuses_a_stale_exit(poll_source):
+    assert "[System.IO.Path]::ChangeExtension($OutFile, '.cmd')" in poll_source
+    assert "WriteAllText($OutFile, ''," in poll_source
+    assert "captured command returned no exit marker" in poll_source
+    assert "return -2" in poll_source
+
+
 def test_the_bootstrap_installs_the_watchdog_task():
     source = _read(BOOTSTRAP)
     assert "Register-CgmdWatchdogTask.ps1" in source

@@ -386,8 +386,13 @@ function Invoke-Captured {
     $content = '@echo off' + [Environment]::NewLine + $CommandLine + ' > "' + $OutFile + '" 2>&1' +
                [Environment]::NewLine + 'echo CGMD_EXIT_CODE=%ERRORLEVEL% >> "' + $OutFile + '"' +
                [Environment]::NewLine
-    [System.IO.File]::WriteAllText($script:CmdFile, $content, [System.Text.Encoding]::ASCII)
-    $proc = Start-Process -FilePath $env:ComSpec -ArgumentList ('/d /c ""{0}""' -f $script:CmdFile) `
+    # A call has its own .cmd path: a concurrent/self-heal call must never
+    # overwrite the file before cmd.exe opens it.  Clear stale output before
+    # launch so an earlier exit marker cannot masquerade as this run's result.
+    $cmdFile = [System.IO.Path]::ChangeExtension($OutFile, '.cmd')
+    [System.IO.File]::WriteAllText($cmdFile, $content, [System.Text.Encoding]::ASCII)
+    try { [System.IO.File]::WriteAllText($OutFile, '', (New-Object System.Text.UTF8Encoding($false))) } catch { }
+    $proc = Start-Process -FilePath $env:ComSpec -ArgumentList ('/d /s /c ""{0}""' -f $cmdFile) `
         -NoNewWindow -PassThru
     if ($TimeoutSeconds -gt 0) {
         if (-not $proc.WaitForExit($TimeoutSeconds * 1000)) {
@@ -409,7 +414,12 @@ function Invoke-Captured {
             if ($text -match 'Fatal error') { return 1 }
         } catch { }
     }
-    return $proc.ExitCode
+    try { $proc.Refresh() } catch { }
+    if ($null -ne $proc.ExitCode) { return [int]$proc.ExitCode }
+    $tail = ''
+    try { $tail = [System.IO.File]::ReadAllText($OutFile, [System.Text.Encoding]::UTF8) } catch { }
+    Write-HubLog ('captured command returned no exit marker: ' + $cmdFile + ' | ' + $tail.Substring(0, [math]::Min(400, $tail.Length))) 'WARN'
+    return -2
 }
 
 function Send-Beacon {

@@ -62,6 +62,13 @@ def test_deferred_is_progress(body):
     assert "if ($waiting.Count -gt 0) { $status = 'ok' }" in body
 
 
+def test_wan_motion_prompts_can_be_loaded_from_a_bounded_repo_spec(body):
+    assert "Get-Property $JobArgs 'prompt_path'" in body
+    assert 'results/cgmd/krea2/specs/' in body
+    assert "Get-Property $promptDoc 'prompt'" in body
+    assert "Get-Property $promptDoc 'negative'" in body
+
+
 def test_the_script_only_ever_talks_to_localhost():
     """Local inference only: the one fetch is the source, the rest is 127.0.0.1.
 

@@ -1,0 +1,31 @@
+{
+  "experiments": [
+    {
+      "cfg": 1.0,
+      "denoise": 0.38,
+      "height": 1008,
+      "name": "west_new04_1792",
+      "sampler": "res_multistep",
+      "scheduler": "simple",
+      "seed": 88121504,
+      "shift": 3.1,
+      "steps": 12,
+      "width": 1792
+    }
+  ],
+  "loras": [
+    {
+      "name": "anime_in_real",
+      "strength_clip": 0.7,
+      "strength_model": 0.7
+    },
+    {
+      "name": "masterpiece",
+      "strength_clip": 1.0,
+      "strength_model": 1.0
+    }
+  ],
+  "prompt": "An original dark baroque anime portrait of an elegant adult woman with blue-black hair, emerald eye makeup and a peacock feather fan, jewel-like iridescent feather barbs, ornate gold jewelry, black lace, ruby accents, dramatic side lighting and a restrained teal rim, deep layered shadows, luminous skin, delicate eyelashes, expressive eyes, three-quarter close-up, clear face and silhouette. Kani2reR, masterpiece, very aesthetic.",
+  "source_dir": "C:/cgmd/0fuye/media/refs/douyin/20261209-103206",
+  "source_index": 4
+}

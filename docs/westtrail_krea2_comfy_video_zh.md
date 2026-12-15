@@ -28,7 +28,7 @@ ref08 提示词（英文，提交给 Krea 2）：
 
 > An original cinematic anime fantasy portrait of an elegant adult woman with silver hair and clear blue eyes, white lilies and crimson roses, translucent iridescent butterfly wings, dark teal night, fine flowing hair strands, luminous skin, intricate gold filigree and pearls, deep layered shadows, warm side light and cool blue rim light. Three-quarter close-up, airy negative space, poised expression, detailed eyelashes, clean readable silhouette. Kani2reR, masterpiece, very aesthetic.
 
-ref04/ref01 的完整提示词保存在对应 `inbox/20261215T010000-h003.json` 和 `h004.json` 中。
+完整参数及提示词保存在 `results/cgmd/krea2/specs/west_new_01.json` 至 `west_new_04.json`；工单只引用短路径，避免 Windows PowerShell 在读取长 JSON 行时截断。
 
 ### ComfyUI Wan 2.2 视频
 

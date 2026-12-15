@@ -1,0 +1,31 @@
+{
+  "experiments": [
+    {
+      "cfg": 1.0,
+      "denoise": 0.38,
+      "height": 1008,
+      "name": "west_new01_1792",
+      "sampler": "res_multistep",
+      "scheduler": "simple",
+      "seed": 88121501,
+      "shift": 3.1,
+      "steps": 12,
+      "width": 1792
+    }
+  ],
+  "loras": [
+    {
+      "name": "anime_in_real",
+      "strength_clip": 0.7,
+      "strength_model": 0.7
+    },
+    {
+      "name": "masterpiece",
+      "strength_clip": 1.0,
+      "strength_model": 1.0
+    }
+  ],
+  "prompt": "An original cinematic gothic anime portrait of an elegant adult woman with flowing black hair, crimson roses and white lilies, iridescent butterfly wings, dark teal and gold jewelry, intricate black lace, luminous skin, precise eyes and eyelashes, layered shadows, soft red bounce light and cool cyan rim light, balanced close-up, clear silhouette, rich material detail. Kani2reR, masterpiece, very aesthetic.",
+  "source_dir": "C:/cgmd/0fuye/media/refs/douyin/20261209-103206",
+  "source_index": 1
+}

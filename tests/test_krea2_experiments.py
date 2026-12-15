@@ -158,6 +158,8 @@ def test_mailbox_handler_exposes_the_bounded_experiment_action():
     assert "west8_package" in source
     assert 'krea2_experiments.py' in source
     assert 'experiments needs args.spec' in source
+    assert "Get-Property $JobArgs 'spec_path'" in source
+    assert 'results/cgmd/krea2/specs/' in source
     assert "'media\\krea2'" in source or "('krea2\\' + $stamp)" in source
     poll = (ROOT / 'skills/cgmd-hub/runner/Invoke-CgmdPoll.ps1').read_text(encoding='utf-8')
     assert "'media\\krea2'" in poll
