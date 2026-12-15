@@ -1,0 +1,21 @@
+{
+  "schema": "cgmd.desk.heal.v1",
+  "id": "heal-20261215T082306",
+  "requested_at": "2026-12-15T16:23:06+08:00",
+  "requested_by": "arena-agent-selfheal",
+  "reason": "mailbox worker invocation exits with blank code; worker report age=1403.6 min; unanswered jobs=3; run full watchdog repair before next mailbox attempt",
+  "actions": [
+    "poll-task",
+    "watchdog-task",
+    "power-plan",
+    "panel",
+    "mailbox"
+  ],
+  "evidence": {
+    "heartbeat_at": "2026-12-15T16:20:25+08:00",
+    "report_age_minutes": 1403.6,
+    "desk_tip_age_minutes": 0.8,
+    "desk_head": "c55c0b1"
+  },
+  "expires_minutes": 1440
+}
