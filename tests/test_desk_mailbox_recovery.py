@@ -75,10 +75,11 @@ def test_mailbox_worker_has_an_exclusive_lock_for_the_poll_watchdog_race():
 
 def test_deploy_targets_one_verified_desk_and_does_not_enqueue_on_deploy_only():
     assert "DESK_BRANCH: arena/4e1c3d5c-0fuye" in WORKFLOW
+    assert "- arena/7de2a812-0fuye" in WORKFLOW
     assert "doctor_branch != published" in WORKFLOW
     assert "git merge-file -p" in WORKFLOW
     assert "only the three runner files" in WORKFLOW
     assert "if: github.event_name == 'workflow_dispatch' && inputs.dispatch" in WORKFLOW
-    assert "if: always() && (github.event_name != 'workflow_dispatch' || inputs.dispatch)" in WORKFLOW
+    assert "if: always() && github.event_name == 'workflow_dispatch' && inputs.dispatch" in WORKFLOW
     assert "git push --force" not in WORKFLOW
     assert "git merge --no-edit -X ours" not in WORKFLOW
