@@ -1,9 +1,9 @@
 {
     "schema":  "cgmd.desk.selfheal.v1",
-    "generated_at":  "2026-12-15T18:57:05+08:00",
+    "generated_at":  "2026-12-15T19:02:04+08:00",
     "host":  "DESKTOP-IEUDGS5",
     "branch":  "arena/4e1c3d5c-0fuye",
-    "head":  "8a64347e1",
+    "head":  "0b678b710",
     "trigger":  "scheduled",
     "status":  "warn",
     "repaired":  [
@@ -13,14 +13,14 @@
                    {
                        "name":  "poll-task",
                        "status":  "ok",
-                       "detail":  "Ready, last run 0.1 min ago (result 0)",
-                       "seconds":  1.74
+                       "detail":  "Ready, last run 1.0 min ago (result 0)",
+                       "seconds":  1.32
                    },
                    {
                        "name":  "watchdog-task",
                        "status":  "ok",
                        "detail":  "present, state Ready",
-                       "seconds":  0.74
+                       "seconds":  0.79
                    },
                    {
                        "name":  "poll-lock",
@@ -32,32 +32,32 @@
                        "name":  "mailbox",
                        "status":  "ok",
                        "detail":  "worker state ran, queued 0",
-                       "seconds":  0
+                       "seconds":  0.01
                    },
                    {
                        "name":  "poll-diagnostics",
                        "status":  "warn",
-                       "detail":  "worker report age 1,557.6 min | Your branch is up to date with \u0027origin/arena/4e1c3d5c-0fuye\u0027. |  | Untracked files: |   (use \"git add \u003cfile\u003e...\" to include in what will be committed) | \tcode/panel/data/ |  | nothing added to commit but untracked files present (use \"git add\" to track) | 2026-12-15 18:56:42 [INFO] mailbox worker already running (watchdog or another caller); not launching a duplicate | 2026-12-15 18:56:42 [INFO] task idle status=idle | 2026-12-15 18:56:42 [INFO] task is not pending, idling",
-                       "seconds":  0.07
+                       "detail":  "worker report age 1,562.6 min | 2026-12-15 19:00:24 [INFO] synced to origin/arena/4e1c3d5c-0fuye | 2026-12-15 19:00:25 [INFO] mailbox worker already running (watchdog or another caller); not launching a duplicate | 2026-12-15 19:00:25 [INFO] task idle status=idle | 2026-12-15 19:00:25 [INFO] task is not pending, idling | 2026-12-15 19:01:22 [INFO] poll start branch=arena/4e1c3d5c-0fuye repo=C:\\cgmd\\0fuye | 2026-12-15 19:01:24 [WARN] discarding local changes before sync: ?? code/panel/data/ | 2026-12-15 19:01:25 [INFO] synced to origin/arena/4e1c3d5c-0fuye | 2026-12-15 19:01:25 [INFO] mailbox worker already running (watchdog or another caller); not launching a duplicate | 2026-12-15 19:01:25 [INFO] task idle status=idle | 2026-12-15 19:01:25 [INFO] task is not pending, idling",
+                       "seconds":  0.09
                    },
                    {
                        "name":  "mailbox-recovery",
                        "status":  "warn",
                        "detail":  "mailbox process already running (pid 0); no duplicate launched",
-                       "seconds":  0.22
+                       "seconds":  0.24
                    },
                    {
                        "name":  "power",
                        "status":  "ok",
-                       "detail":  "checked 5 min ago, AC sleep stays off",
-                       "seconds":  0.02
+                       "detail":  "checked 10 min ago, AC sleep stays off",
+                       "seconds":  0.01
                    },
                    {
                        "name":  "panel",
                        "status":  "ok",
                        "detail":  "127.0.0.1:18765 answering",
-                       "seconds":  2.6
+                       "seconds":  2.51
                    }
                ],
-    "signature":  "{\"schema\":\"cgmd.desk.selfheal.v1\",\"generated_at\":\"2026-12-15T18:57:05+08:00\",\"host\":\"DESKTOP-IEUDGS5\",\"branch\":\"arena/4e1c3d5c-0fuye\",\"head\":\"8a64347e1\",\"trigger\":\"scheduled\",\"status\":\"warn\",\"repaired\":[],\"checks\":[{\"name\":\"poll-task\",\"status\":\"ok\",\"detail\":\"Ready, last run 0.1 min ago (result 0)\",\"seconds\":1.74},{\"name\":\"watchdog-task\",\"status\":\"ok\",\"detail\":\"present, state Ready\",\"seconds\":0.74},{\"name\":\"poll-lock\",\"status\":\"ok\",\"detail\":\"no poll lock\",\"seconds\":0},{\"name\":\"mailbox\",\"status\":\"ok\",\"detail\":\"worker state ran, queued 0\",\"seconds\":0},{\"name\":\"poll-diagnostics\",\"status\":\"warn\",\"detail\":\"worker report age 1,557.6 min | Your branch is up to date with \\u0027origin/arena/4e1c3d5c-0fuye\\u0027. |  | Untracked files: |   (use \\\"git add \\u003cfile\\u003e...\\\" to include in what will be committed) | \\tcode/panel/data/ |  | nothing added to commit but untracked files present (use \\\"git add\\\" to track) | 2026-12-15 18:56:42 [INFO] mailbox worker already running (watchdog or another caller); not launching a duplicate | 2026-12-15 18:56:42 [INFO] task idle status=idle | 2026-12-15 18:56:42 [INFO] task is not pending, idling\",\"seconds\":0.07},{\"name\":\"mailbox-recovery\",\"status\":\"warn\",\"detail\":\"mailbox process already running (pid 0); no duplicate launched\",\"seconds\":0.22},{\"name\":\"power\",\"status\":\"ok\",\"detail\":\"checked 5 min ago, AC sleep stays off\",\"seconds\":0.02},{\"name\":\"panel\",\"status\":\"ok\",\"detail\":\"127.0.0.1:18765 answering\",\"seconds\":2.6}]}"
+    "signature":  "{\"schema\":\"cgmd.desk.selfheal.v1\",\"generated_at\":\"2026-12-15T19:02:04+08:00\",\"host\":\"DESKTOP-IEUDGS5\",\"branch\":\"arena/4e1c3d5c-0fuye\",\"head\":\"0b678b710\",\"trigger\":\"scheduled\",\"status\":\"warn\",\"repaired\":[],\"checks\":[{\"name\":\"poll-task\",\"status\":\"ok\",\"detail\":\"Ready, last run 1.0 min ago (result 0)\",\"seconds\":1.32},{\"name\":\"watchdog-task\",\"status\":\"ok\",\"detail\":\"present, state Ready\",\"seconds\":0.79},{\"name\":\"poll-lock\",\"status\":\"ok\",\"detail\":\"no poll lock\",\"seconds\":0},{\"name\":\"mailbox\",\"status\":\"ok\",\"detail\":\"worker state ran, queued 0\",\"seconds\":0.01},{\"name\":\"poll-diagnostics\",\"status\":\"warn\",\"detail\":\"worker report age 1,562.6 min | 2026-12-15 19:00:24 [INFO] synced to origin/arena/4e1c3d5c-0fuye | 2026-12-15 19:00:25 [INFO] mailbox worker already running (watchdog or another caller); not launching a duplicate | 2026-12-15 19:00:25 [INFO] task idle status=idle | 2026-12-15 19:00:25 [INFO] task is not pending, idling | 2026-12-15 19:01:22 [INFO] poll start branch=arena/4e1c3d5c-0fuye repo=C:\\\\cgmd\\\\0fuye | 2026-12-15 19:01:24 [WARN] discarding local changes before sync: ?? code/panel/data/ | 2026-12-15 19:01:25 [INFO] synced to origin/arena/4e1c3d5c-0fuye | 2026-12-15 19:01:25 [INFO] mailbox worker already running (watchdog or another caller); not launching a duplicate | 2026-12-15 19:01:25 [INFO] task idle status=idle | 2026-12-15 19:01:25 [INFO] task is not pending, idling\",\"seconds\":0.09},{\"name\":\"mailbox-recovery\",\"status\":\"warn\",\"detail\":\"mailbox process already running (pid 0); no duplicate launched\",\"seconds\":0.24},{\"name\":\"power\",\"status\":\"ok\",\"detail\":\"checked 10 min ago, AC sleep stays off\",\"seconds\":0.01},{\"name\":\"panel\",\"status\":\"ok\",\"detail\":\"127.0.0.1:18765 answering\",\"seconds\":2.51}]}"
 }
