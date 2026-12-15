@@ -1477,10 +1477,10 @@ function Invoke-JobComfy {
     # where they already are (models_root) instead of being copied into apps.
     param($JobArgs)
     $action = [string](Get-Property $JobArgs 'action' 'auto')
-    $known = @('auto', 'survey', 'install', 'start', 'restart', 'image', 'wallpaper', 'embed', 'video4k', 'wan_video', 'scene', 'ipadapter')
+    $known = @('auto', 'survey', 'install', 'start', 'restart', 'image', 'wallpaper', 'embed', 'drive_stage', 'video4k', 'wan_video', 'scene', 'ipadapter')
     if ($known -notcontains $action) {
         return [ordered]@{ status = 'unsupported'
-                           summary = ('comfy: unknown action "' + $action + '" (auto|survey|install|start|restart|image|wallpaper|embed|video4k|wan_video|scene|ipadapter|browser)') }
+                           summary = ('comfy: unknown action "' + $action + '" (auto|survey|install|start|restart|image|wallpaper|embed|drive_stage|video4k|wan_video|scene|ipadapter|browser)') }
     }
     $scriptFile = Join-Path (Join-Path $RepoPath 'skills\cgmd-hub\scripts') 'deploy_comfy.py'
     if (-not (Test-Path -LiteralPath $scriptFile)) {
@@ -1601,6 +1601,29 @@ function Invoke-JobComfy {
         $rate = [math]::Max(1, [math]::Min(60, $rate))
         $line += ' --file ' + $quote + $wanted + $quote + ' --fps ' + [string]$rate
         if ($crop) { $line += ' --crop ' + $quote + $crop + $quote }
+    }
+    if ($action -eq 'drive_stage') {
+        $wanted = [string](Get-Property $JobArgs 'file' '')
+        if ($wanted -notmatch '^F:\\cgmd\\runs\\[^\r\n\"?*<>|]*\.(png|jpg|jpeg|webp|mp4)$' -or
+            $wanted -match '(^|\\)\.\.($|\\)') {
+            return [ordered]@{ status = 'unsupported'; summary = ('comfy: invalid Drive staging source ' + $wanted) }
+        }
+        $name = [string](Get-Property $JobArgs 'filename' '')
+        if ($name -and $name -notmatch '^[A-Za-z0-9_.-]{1,100}$') {
+            return [ordered]@{ status = 'unsupported'; summary = 'comfy: invalid Drive delivery filename' }
+        }
+        $hash = [string](Get-Property $JobArgs 'sha256' '')
+        if ($hash -and $hash -notmatch '^[A-Fa-f0-9]{64}$') {
+            return [ordered]@{ status = 'unsupported'; summary = 'comfy: invalid Drive staging SHA-256' }
+        }
+        $bytes = [long](Get-Property $JobArgs 'bytes' 0)
+        if ($bytes -lt 0 -or $bytes -gt 200000000) {
+            return [ordered]@{ status = 'unsupported'; summary = 'comfy: invalid Drive staging size' }
+        }
+        $line += ' --file ' + $quote + $wanted + $quote
+        if ($name) { $line += ' --drive-filename ' + $quote + $name + $quote }
+        if ($hash) { $line += ' --expected-sha256 ' + $hash }
+        if ($bytes) { $line += ' --expected-bytes ' + [string]$bytes }
     }
     if ($action -eq 'embed') {
         $wanted = [string](Get-Property $JobArgs 'file' '')

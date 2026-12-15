@@ -30,7 +30,7 @@ def test_the_only_program_it_can_start_is_the_shipped_script(body):
     assert "deploy_comfy.py" in body
     assert "Invoke-Expression" not in body
     assert ("$known = @('auto', 'survey', 'install', 'start', 'restart', 'image', "
-            "'wallpaper', 'embed', 'video4k', 'wan_video', 'scene', 'ipadapter')") in body
+            "'wallpaper', 'embed', 'drive_stage', 'video4k', 'wan_video', 'scene', 'ipadapter')") in body
     assert "Get-ComicPython" in body
 
 
@@ -67,6 +67,13 @@ def test_wan_motion_prompts_can_be_loaded_from_a_bounded_repo_spec(body):
     assert 'results/cgmd/krea2/specs/' in body
     assert "Get-Property $promptDoc 'prompt'" in body
     assert "Get-Property $promptDoc 'negative'" in body
+
+
+def test_drive_stage_is_bounded_and_never_claims_cloud_verification(body):
+    assert "if ($action -eq 'drive_stage')" in body
+    assert 'F:\\cgmd\\runs' in body
+    assert '--expected-sha256' in body
+    assert '--expected-bytes' in body
 
 
 def test_the_script_only_ever_talks_to_localhost():

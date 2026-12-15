@@ -1216,7 +1216,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     parser = argparse.ArgumentParser(description="install, start and drive a local ComfyUI")
     parser.add_argument("--action", default="auto",
                         choices=["auto", "survey", "install", "start", "restart", "image",
-                                 "wallpaper", "embed", "video4k", "wan_video", "scene", "ipadapter"])
+                                 "wallpaper", "embed", "drive_stage", "video4k", "wan_video", "scene", "ipadapter"])
     parser.add_argument("--apps", default="")
     parser.add_argument("--work", default="")
     parser.add_argument("--models", default="")
@@ -1231,7 +1231,10 @@ def main(argv: Optional[List[str]] = None) -> int:
     parser.add_argument("--height", type=int, default=None)
     parser.add_argument("--out", default="")
     parser.add_argument("--outdir", default="")
-    parser.add_argument("--file", default="", help="the file an embed action carries")
+    parser.add_argument("--file", default="", help="the file an embed or drive stage action carries")
+    parser.add_argument("--drive-filename", default="", help="safe filename in the Google Drive delivery folder")
+    parser.add_argument("--expected-sha256", default="")
+    parser.add_argument("--expected-bytes", type=int, default=0)
     parser.add_argument("--runs", default="", help="root that embed may read from")
     parser.add_argument("--offset", type=int, default=0)
     parser.add_argument("--crop", default="", help="W:H:X:Y, applied before upscaling")
@@ -1328,6 +1331,13 @@ def main(argv: Optional[List[str]] = None) -> int:
         elif args.action == "ipadapter":
             receipt = ensure_ipadapter(apps, models_root, work, log=log,
                                        deadline=deadline)
+        elif args.action == "drive_stage":
+            import comfy_drive_stage as drive
+            if not args.file:
+                raise ComfyError("drive_stage needs --file")
+            receipt = dict(drive.stage(Path(args.file), filename=args.drive_filename,
+                                       expected_sha256=args.expected_sha256,
+                                       expected_bytes=args.expected_bytes), stages=receipt["stages"])
         elif args.action == "embed":
             if not args.file:
                 raise ComfyError("embed needs --file")
