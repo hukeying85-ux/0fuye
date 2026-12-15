@@ -1604,8 +1604,9 @@ function Invoke-JobComfy {
     }
     if ($action -eq 'drive_stage') {
         $wanted = [string](Get-Property $JobArgs 'file' '')
-        if ($wanted -notmatch '^F:\\cgmd\\runs\\[^\r\n\"?*<>|]*\.(png|jpg|jpeg|webp|mp4)$' -or
-            $wanted -match '(^|\\)\.\.($|\\)') {
+        if ($wanted -notmatch '^latest:west_(wan4k|wan_native|krea08)$' -and
+            ($wanted -notmatch '^F:\\cgmd\\runs\\[^\r\n\"?*<>|]*\.(png|jpg|jpeg|webp|mp4)$' -or
+             $wanted -match '(^|\\)\.\.($|\\)')) {
             return [ordered]@{ status = 'unsupported'; summary = ('comfy: invalid Drive staging source ' + $wanted) }
         }
         $name = [string](Get-Property $JobArgs 'filename' '')

@@ -33,7 +33,7 @@ ref08 提示词（英文，提交给 Krea 2）：
 ### ComfyUI Wan 2.2 视频
 
 - h005：检查/断点续传安装 Wan 2.2 TI2V-5B、UMT5 文本编码器、Wan 2.2 VAE；仅使用官方 Comfy 工作流所列权重。
-- h006：从新 Krea 图自动选首帧，优先 ref08 原生 4K，再 ref08 1792，最后 ref04/ref01。不会选择历史 West·Trail 产物。
+- h006：从新 Krea 图自动选首帧，优先 ref08 原生 4K，再 ref08 1792，最后 ref04/ref01。不会选择历史 West·Trail 产物。h007/h008 会把新视频和新 ref08 图复制到桌面 Google Drive 同步目录；云端仍须核验。
 - ComfyUI 原生视频：1024×576、49 帧、24fps、20 步、`uni_pc` / `simple`、CFG 5、shift 8；约 2.04 秒。使用 `Wan22ImageToVideoLatent`、`KSampler`、`CreateVideo`、`SaveVideo`，不依赖自定义视频节点。
 - 4K 交付：对新视频逐帧做 `4x-UltraSharp`，再 Lanczos 到 3840×2160；明确标为非原生 4K。若放大失败，原生视频仍保留。
 

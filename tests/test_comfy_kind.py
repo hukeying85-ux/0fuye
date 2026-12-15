@@ -74,6 +74,7 @@ def test_drive_stage_is_bounded_and_never_claims_cloud_verification(body):
     assert 'F:\\cgmd\\runs' in body
     assert '--expected-sha256' in body
     assert '--expected-bytes' in body
+    assert 'latest:west_' in body
 
 
 def test_the_script_only_ever_talks_to_localhost():

@@ -2,6 +2,7 @@
 """Google Drive sync staging: bounded, verified, no false cloud claim."""
 import hashlib
 import importlib.util
+import json
 import pathlib
 import sys
 
@@ -51,3 +52,24 @@ def test_stage_rejects_missing_mount_and_bad_filename(tmp_path):
         module.stage(source, drive_root=tmp_path / 'missing', run_root=tmp_path)
     with pytest.raises(ValueError, match='invalid delivery filename'):
         module.stage(source, filename='../unsafe.mp4', drive_root=tmp_path, run_root=tmp_path)
+
+
+def test_latest_selectors_choose_only_new_west_outputs(tmp_path):
+    run = tmp_path / 'runs' / 'comfy-test'
+    run.mkdir(parents=True)
+    native = run / 'wan-native.mp4'
+    delivery = run / 'frames-4k.mp4'
+    native.write_bytes(b'native')
+    delivery.write_bytes(b'4k')
+    receipt = {'schema': 'cgmd.comfy.wan22.v1', 'ok': True,
+               'source_image': 'latest:west_new08,west_new04', 'delivery4k_ok': True,
+               'native_path': str(native), 'delivery4k_path': str(delivery)}
+    (run / 'comfy-receipt.json').write_text(json.dumps(receipt))
+    assert module.resolve_source('latest:west_wan4k', run_root=tmp_path / 'runs') == delivery
+    assert module.resolve_source('latest:west_wan_native', run_root=tmp_path / 'runs') == native
+    krea = tmp_path / 'krea'
+    (krea / 'stamp' / 'samples').mkdir(parents=True)
+    low = krea / 'stamp' / 'samples' / 'krea2_west_new08_1792.png'
+    native_image = krea / 'stamp' / 'samples' / 'krea2_west_new08_native4k.png'
+    low.write_bytes(b'low'); native_image.write_bytes(b'native')
+    assert module.resolve_source('latest:west_krea08', krea_roots=(krea,)) == native_image

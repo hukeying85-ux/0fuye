@@ -1335,7 +1335,7 @@ def main(argv: Optional[List[str]] = None) -> int:
             import comfy_drive_stage as drive
             if not args.file:
                 raise ComfyError("drive_stage needs --file")
-            receipt = dict(drive.stage(Path(args.file), filename=args.drive_filename,
+            receipt = dict(drive.stage(args.file, filename=args.drive_filename,
                                        expected_sha256=args.expected_sha256,
                                        expected_bytes=args.expected_bytes), stages=receipt["stages"])
         elif args.action == "embed":
