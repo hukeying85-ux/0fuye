@@ -1,0 +1,11 @@
+{
+  "args": {},
+  "created_at": "2026-12-15T08:12:07+00:00",
+  "from": "user",
+  "host": "e2b.local",
+  "id": "20261215T081207-8678",
+  "kind": "ping",
+  "note": "",
+  "schema": "cgmd.mailbox.request.v1",
+  "timeout_s": 1800
+}
