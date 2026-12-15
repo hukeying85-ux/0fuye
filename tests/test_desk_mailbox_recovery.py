@@ -10,6 +10,7 @@ RUNNER = ROOT / "skills/cgmd-hub/runner"
 POLL = (RUNNER / "Invoke-CgmdPoll.ps1").read_text(encoding="utf-8")
 WATCHDOG = (RUNNER / "Invoke-CgmdWatchdog.ps1").read_text(encoding="utf-8")
 MAILBOX = (RUNNER / "Invoke-CgmdMailbox.ps1").read_text(encoding="utf-8")
+WORKFLOW = (ROOT / ".github/workflows/desk-zero-touch.yml").read_text(encoding="utf-8")
 
 
 def between(source: str, start: str, end: str) -> str:
@@ -64,3 +65,20 @@ def test_mailbox_worker_has_an_exclusive_lock_for_the_poll_watchdog_race():
     assert "$native -eq 32 -or $native -eq 33" in MAILBOX
     assert "another mailbox worker holds mailbox-run.lock" in MAILBOX
     assert "if ($null -ne $script:MailboxLock) { try { $script:MailboxLock.Dispose() }" in MAILBOX
+    assert "$script:MailboxJobCeiling = $MaxJobSeconds" in MAILBOX
+    assert "$script:MaxJobSeconds = $script:MailboxJobCeiling" in MAILBOX
+    assert "Out-String -Width 32768" in MAILBOX
+    assert "args.spec_path" in MAILBOX
+    assert "'drive_stage'" not in MAILBOX
+    assert "'wan_video'" not in MAILBOX
+
+
+def test_deploy_targets_one_verified_desk_and_does_not_enqueue_on_deploy_only():
+    assert "DESK_BRANCH: arena/4e1c3d5c-0fuye" in WORKFLOW
+    assert "doctor_branch != published" in WORKFLOW
+    assert "git merge-file -p" in WORKFLOW
+    assert "only the three runner files" in WORKFLOW
+    assert "if: github.event_name == 'workflow_dispatch' && inputs.dispatch" in WORKFLOW
+    assert "if: always() && (github.event_name != 'workflow_dispatch' || inputs.dispatch)" in WORKFLOW
+    assert "git push --force" not in WORKFLOW
+    assert "git merge --no-edit -X ours" not in WORKFLOW

@@ -65,6 +65,8 @@ $script:AttemptsPath = Join-Path $script:StateDir 'mailbox-attempts.json'
 $script:PeerCursorPath = Join-Path $script:StateDir 'mailbox-peer-cursor.json'
 $script:PeerBurstLimit = 3
 $script:MaxAttempts = 3
+# Reset each request to the worker's full ceiling before applying its own timeout.
+$script:MailboxJobCeiling = $MaxJobSeconds
 # Poll and watchdog can race; the worker itself is the final single-instance guard.
 $script:MailboxLock = $null
 $script:LastPath = Join-Path $script:StateDir 'mailbox-last.json'
@@ -163,7 +165,7 @@ function Invoke-Git {
     $previous = $ErrorActionPreference
     $ErrorActionPreference = 'Continue'
     try {
-        $output = & git -C $Directory @GitArgs 2>&1 | Out-String
+        $output = & git -C $Directory @GitArgs 2>&1 | Out-String -Width 32768
         $code = $LASTEXITCODE
     } finally {
         $ErrorActionPreference = $previous
@@ -1928,7 +1930,16 @@ function Invoke-JobKrea2 {
     } elseif ($action -eq 'experiments') {
         $spec = Get-Property $JobArgs 'spec' $null
         if ($null -eq $spec) {
-            return [ordered]@{ status = 'unsupported'; summary = 'krea2: experiments needs args.spec' }
+            $specPath = [string](Get-Property $JobArgs 'spec_path' '')
+            if ($specPath -match '^results/cgmd/krea2/specs/[A-Za-z0-9_.-]+\.json$') {
+                $fullSpecPath = Join-Path $RepoPath ($specPath -replace '/', '\')
+                if (Test-Path -LiteralPath $fullSpecPath -PathType Leaf) {
+                    $spec = Read-JsonFile -Path $fullSpecPath
+                }
+            }
+        }
+        if ($null -eq $spec) {
+            return [ordered]@{ status = 'unsupported'; summary = 'krea2: experiments needs args.spec or args.spec_path' }
         }
         $scriptFile = Join-Path (Join-Path $RepoPath 'skills\cgmd-hub\scripts') 'krea2_experiments.py'
         if (-not (Test-Path -LiteralPath $scriptFile)) {
@@ -2547,7 +2558,8 @@ function Invoke-Job {
     $kind = [string](Get-Property $Request 'kind' 'ping')
     $jobArgs = Get-Property $Request 'args' $null
     $requested = [int](Get-Property $Request 'timeout_s' 900)
-    if ($requested -gt 0) { $script:MaxJobSeconds = [math]::Min($MaxJobSeconds, $requested) }
+    $script:MaxJobSeconds = $script:MailboxJobCeiling
+    if ($requested -gt 0) { $script:MaxJobSeconds = [math]::Min($script:MailboxJobCeiling, $requested) }
     Write-Log ('job kind=' + $kind)
     switch ($kind) {
         'ping'      { return Invoke-JobPing }
