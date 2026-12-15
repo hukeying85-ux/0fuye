@@ -65,6 +65,10 @@ $script:AttemptsPath = Join-Path $script:StateDir 'mailbox-attempts.json'
 $script:PeerCursorPath = Join-Path $script:StateDir 'mailbox-peer-cursor.json'
 $script:PeerBurstLimit = 3
 $script:MaxAttempts = 3
+# Reset each request to the worker's full ceiling before applying its own timeout.
+$script:MailboxJobCeiling = $MaxJobSeconds
+# Poll and watchdog can race; the worker itself is the final single-instance guard.
+$script:MailboxLock = $null
 $script:LastPath = Join-Path $script:StateDir 'mailbox-last.json'
 $script:Stopped = $false
 $script:PeerJobs = @()
@@ -75,6 +79,23 @@ foreach ($dir in @($script:StateDir, $script:LogDir)) {
     if (-not (Test-Path -LiteralPath $dir)) {
         New-Item -ItemType Directory -Path $dir -Force | Out-Null
     }
+}
+
+# An exclusive OS file handle prevents the regular poll and independent
+# watchdog from executing one mailbox job twice if they start together.
+$lockPath = Join-Path $script:StateDir 'mailbox-run.lock'
+try {
+    $script:MailboxLock = [System.IO.File]::Open($lockPath, 'OpenOrCreate', 'ReadWrite', 'None')
+} catch {
+    $failure = $_.Exception
+    if ($failure.InnerException) { $failure = $failure.InnerException }
+    $native = [System.Runtime.InteropServices.Marshal]::GetHRForException($failure) -band 0xffff
+    if ($native -eq 32 -or $native -eq 33) {
+        if (-not $Quiet) { Write-Host 'another mailbox worker holds mailbox-run.lock; exiting without duplicating it' }
+        exit 0
+    }
+    if (-not $Quiet) { Write-Host ('cannot open mailbox-run.lock: ' + $_.Exception.Message) }
+    exit 7
 }
 
 function Get-BeijingStamp {
@@ -144,7 +165,7 @@ function Invoke-Git {
     $previous = $ErrorActionPreference
     $ErrorActionPreference = 'Continue'
     try {
-        $output = & git -C $Directory @GitArgs 2>&1 | Out-String
+        $output = & git -C $Directory @GitArgs 2>&1 | Out-String -Width 32768
         $code = $LASTEXITCODE
     } finally {
         $ErrorActionPreference = $previous
@@ -1774,8 +1795,8 @@ function Invoke-JobBrowser {
 function Invoke-JobKrea2 {
     param($JobArgs)
     $action = [string](Get-Property $JobArgs 'action' 'survey')
-    if (@('survey', 'weights', 'sample', 'experiments', 'package', 'west8_package') -notcontains $action) {
-        return [ordered]@{ status = 'unsupported'; summary = 'krea2: action must be survey, weights, sample, experiments, package or west8_package' }
+    if (@('survey', 'weights', 'sample', 'experiments', 'loras', 'package', 'west8_package') -notcontains $action) {
+        return [ordered]@{ status = 'unsupported'; summary = 'krea2: action must be survey, weights, sample, experiments, loras, package or west8_package' }
     }
     if ($action -eq 'west8_package') {
         $python = Get-ComicPython
@@ -1857,15 +1878,34 @@ function Invoke-JobKrea2 {
         if ($files.Count -eq 0 -or $files.Count -gt 32 -or $totalBytes -gt 128MB) {
             return [ordered]@{ status = 'unsupported'; summary = ('krea2: package_dir exceeds bounds ({0} files, {1} bytes)' -f $files.Count, $totalBytes) }
         }
-        $relFiles = @($files | ForEach-Object { $_.FullName.Substring($RepoPath.Length).TrimStart([char[]]@('\', '/')) -replace '\\', '/' })
-        $add = Invoke-Git -Directory $RepoPath -GitArgs (@('add', '-f', '--') + $relFiles)
-        if ($add.Code -ne 0) {
-            return [ordered]@{ status = 'fail'; summary = ('krea2: package git add failed: ' + ([string]$add.Output).Trim()) }
+        $relFiles = @($files | ForEach-Object { $_.FullName.Substring($RepoPath.Length).TrimStart([char[]]@('\\', '/')) -replace '\\\\', '/' })
+        # Copy the media outputs into the (tracked) results tree instead of
+        # git-adding them here: `git add -f` of large binaries in this handler
+        # wedged the worker twice, while the next 'worker report' commit
+        # already carries everything under results/cgmd/krea2/<stamp>/.
+        $samplesDir = Join-Path $resultRoot 'samples'
+        $copied = @()
+        try {
+            if (-not (Test-Path -LiteralPath $samplesDir)) {
+                New-Item -ItemType Directory -Path $samplesDir -Force | Out-Null
+            }
+            foreach ($file in $files) {
+                if ($file.FullName.StartsWith($resultRoot, [System.StringComparison]::OrdinalIgnoreCase)) { continue }
+                Copy-Item -LiteralPath $file.FullName -Destination (Join-Path $samplesDir $file.Name) -Force
+                $copied += ('samples/' + $file.Name)
+            }
+        } catch {
+            return [ordered]@{ status = 'fail'; summary = ('krea2: package copy failed: ' + $_.Exception.Message) }
         }
         return [ordered]@{
             status  = 'ok'
             summary = ('krea2 -> ok: packaged {0} file(s), {1} bytes from {2}' -f $files.Count, $totalBytes, $packageDir)
-            detail  = [ordered]@{ package_dir = $packageDir; files = $relFiles; bytes = $totalBytes }
+            detail  = [ordered]@{
+                package_dir = $packageDir
+                files       = $copied
+                bytes       = $totalBytes
+                note        = 'media copied into results/cgmd/krea2/<stamp>/samples; the next worker report commit carries them'
+            }
         }
     }
     $python = Get-ComicPython
@@ -1908,12 +1948,35 @@ function Invoke-JobKrea2 {
         $specFile = Join-Path $outRoot 'spec.json'
         [System.IO.File]::WriteAllText($specFile, ($spec | ConvertTo-Json -Depth 12 -Compress), (New-Object System.Text.UTF8Encoding($false)))
         $line = $python + ' "' + $scriptFile + '" --spec "' + $specFile + '" --timeout ' + [string]([math]::Max(120, $limit - 300)) + ' --outdir "' + $mediaRoot + '" --out "' + $receiptFile + '"'
+    } elseif ($action -eq 'loras') {
+        $scriptFile = Join-Path (Join-Path $RepoPath 'skills\\cgmd-hub\\scripts') 'krea2_loras.py'
+        if (-not (Test-Path -LiteralPath $scriptFile)) {
+            return [ordered]@{ status = 'unsupported'; summary = 'krea2: krea2_loras.py is missing' }
+        }
+        $sub = [string](Get-Property $JobArgs 'download' 'survey')
+        if ($sub -eq '1' -or $sub -eq 'true') { $sub = 'download' } else { $sub = 'survey' }
+        $line = $python + ' "' + $scriptFile + '" --action ' + $sub + ' --budget ' + [string]$limit + ' --out "' + $receiptFile + '"'
     } else {
         $line = $python + ' "' + $scriptFile + '" --action ' + $action + ' --budget ' + [string]$limit + ' --out "' + $receiptFile + '"'
     }
     $watch = [System.Diagnostics.Stopwatch]::StartNew()
     $code = Invoke-Captured -CommandLine $line -OutFile $logFile -TimeoutSeconds $limit -WorkingDirectory $outRoot
     $watch.Stop()
+    # Auto-carry the generated images: copy them into the tracked results
+    # tree at generation time so the next 'worker report' commit brings them
+    # into the branch without any later package step (and before any checkout
+    # reset/clean can delete the untracked media copies).
+    if ($action -in @('sample', 'experiments') -and (Test-Path -LiteralPath $mediaRoot)) {
+        $samplesDir = Join-Path $outRoot 'samples'
+        try {
+            if (-not (Test-Path -LiteralPath $samplesDir)) {
+                New-Item -ItemType Directory -Path $samplesDir -Force | Out-Null
+            }
+            Get-ChildItem -LiteralPath $mediaRoot -File | Where-Object { $_.Extension -in @('.png', '.jpg', '.jpeg', '.webp') } | ForEach-Object {
+                Copy-Item -LiteralPath $_.FullName -Destination (Join-Path $samplesDir $_.Name) -Force
+            }
+        } catch { }
+    }
     $receipt = Read-JsonFile -Path $receiptFile
     $status = $(if ($code -eq 124) { 'timeout' } elseif ($code -eq 0) { 'ok' } else { 'fail' })
     $summary = 'krea2 ' + $action + ' -> ' + $status
@@ -2495,7 +2558,8 @@ function Invoke-Job {
     $kind = [string](Get-Property $Request 'kind' 'ping')
     $jobArgs = Get-Property $Request 'args' $null
     $requested = [int](Get-Property $Request 'timeout_s' 900)
-    if ($requested -gt 0) { $script:MaxJobSeconds = [math]::Min($MaxJobSeconds, $requested) }
+    $script:MaxJobSeconds = $script:MailboxJobCeiling
+    if ($requested -gt 0) { $script:MaxJobSeconds = [math]::Min($script:MailboxJobCeiling, $requested) }
     Write-Log ('job kind=' + $kind)
     switch ($kind) {
         'ping'      { return Invoke-JobPing }
@@ -2794,4 +2858,6 @@ if (-not $Quiet) {
         processed = @($jobs | ForEach-Object { [ordered]@{ id = $_['id']; kind = $_['kind']; status = $_['status']; summary = $_['summary'] } })
     } | ConvertTo-Json -Depth 6))
 }
+if ($null -ne $script:MailboxLock) { try { $script:MailboxLock.Dispose() } catch { } }
+
 exit 0

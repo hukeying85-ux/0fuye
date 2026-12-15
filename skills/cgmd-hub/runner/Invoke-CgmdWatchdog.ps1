@@ -508,19 +508,161 @@ function Repair-MailboxLedger {
     }
 }
 
+function Get-MailboxAgeMinutes {
+    param([string]$Repo)
+    $paths = @((Join-Path $script:StateDir 'mailbox-last.json'),
+               (Join-Path (Join-Path (Join-Path $Repo 'results') 'status') 'hub_mailbox.json'))
+    $ages = @()
+    foreach ($path in $paths) {
+        try {
+            $ledger = Read-JsonFile -Path $path
+            $stamp = [string](Get-Property $ledger 'generated_at' '')
+            $ledgerHost = [string](Get-Property $ledger 'host' '')
+            if ($ledgerHost -and $ledgerHost -ne $env:COMPUTERNAME) { continue }
+            if ($stamp) { $ages += ([datetimeoffset]::Now - [datetimeoffset]::Parse($stamp)).TotalMinutes }
+        } catch { }
+    }
+    if ($ages.Count -gt 0) { return [double]($ages | Measure-Object -Minimum).Minimum }
+    return -1.0
+}
+
+function Test-MailboxProcessRunning {
+    param([int]$KnownPid = 0)
+    try {
+        $rows = @(Get-CimInstance Win32_Process -ErrorAction Stop | Where-Object {
+            $_.ProcessId -ne $PID -and $_.Name -in @('powershell.exe', 'pwsh.exe') -and
+            $_.CommandLine -match 'Invoke-CgmdMailbox\.ps1'
+        })
+        if ($rows.Count -gt 0) { return $true }
+    } catch {
+        # A reused PID is not proof of a mailbox process.  Fall back only to
+        # checking the exact command line via WMI on older Windows versions.
+        try {
+            $rows = @(Get-WmiObject Win32_Process -ErrorAction Stop | Where-Object {
+                $_.ProcessId -ne $PID -and $_.Name -in @('powershell.exe', 'pwsh.exe') -and
+                $_.CommandLine -match 'Invoke-CgmdMailbox\.ps1'
+            })
+            if ($rows.Count -gt 0) { return $true }
+        } catch { }
+    }
+    if ($KnownPid -gt 0) {
+        try {
+            $row = Get-WmiObject Win32_Process -Filter ('ProcessId = {0}' -f $KnownPid) -ErrorAction Stop
+            if ($row -and $row.CommandLine -match 'Invoke-CgmdMailbox\.ps1') { return $true }
+        } catch { }
+    }
+    return $false
+}
+
+function Publish-RecoveredMailbox {
+    # The normal poll copies the ledger only when its signature changes.  If
+    # that poll cannot start the worker, the watchdog must publish a successful
+    # direct run itself.  Publish only once for a particular direct launch.
+    param([string]$Repo, [string]$Branch, [string]$MarkerPath, $Marker)
+    if (-not $Marker -or -not $Repo -or -not $Branch) { return $false }
+    $started = [string](Get-Property $Marker 'started_at' '')
+    $published = [string](Get-Property $Marker 'published_at' '')
+    if (-not $started) { return $false }
+    $local = Read-JsonFile -Path (Join-Path $script:StateDir 'mailbox-last.json')
+    $generated = [string](Get-Property $local 'generated_at' '')
+    if (-not $generated -or $generated -eq $published) { return $false }
+    try {
+        if ([datetimeoffset]::Parse($generated) -lt [datetimeoffset]::Parse($started)) { return $false }
+    } catch { return $false }
+    $target = Join-Path (Join-Path (Join-Path $Repo 'results') 'status') 'hub_mailbox.json'
+    $previous = Read-JsonFile -Path $target
+    try {
+        if ([string](Get-Property $previous 'generated_at' '') -ne $generated) {
+            Write-JsonFile -Path $target -Data $local
+        }
+        $null = Invoke-Git -Repo $Repo -GitArgs @('add', '--', 'results/status/hub_mailbox.json')
+        $commit = Invoke-Git -Repo $Repo -GitArgs @('commit', '--only', '-m', 'mailbox: watchdog recovery report [desktop hub]', '--', 'results/status/hub_mailbox.json')
+        if ($commit.Code -ne 0 -and $commit.Output -notmatch 'nothing to commit') { return $false }
+        for ($attempt = 1; $attempt -le 3; $attempt++) {
+            $push = Invoke-Git -Repo $Repo -GitArgs @('push', 'origin', ('HEAD:' + $Branch))
+            if ($push.Code -eq 0) {
+                $Marker | Add-Member -MemberType NoteProperty -Name published_at -Value $generated -Force
+                Write-JsonFile -Path $MarkerPath -Data $Marker
+                return $true
+            }
+            $pull = Invoke-Git -Repo $Repo -GitArgs @('pull', '--rebase', '--autostash', 'origin', $Branch)
+            if ($pull.Code -ne 0) { $null = Invoke-Git -Repo $Repo -GitArgs @('rebase', '--abort'); return $false }
+        }
+    } catch { Write-WatchLog ('could not publish direct mailbox report: ' + $_.Exception.Message) 'WARN' }
+    return $false
+}
+
+function Repair-StalledMailbox {
+    # Independent fallback: a poll task can be Ready while its cmd.exe child
+    # returns a blank exit and never starts the worker.  Do not wait here; the
+    # watchdog task must remain free to publish and to heal other components.
+    param([string]$Repo, [string]$Branch, [string]$Ref = '', [int]$MaxJobs = 1,
+          [string]$ConfigPath = '', [int]$StaleMinutes = 30, [int]$RetryMinutes = 15)
+    $watch = [Diagnostics.Stopwatch]::StartNew()
+    $worker = Join-Path $PSScriptRoot 'Invoke-CgmdMailbox.ps1'
+    if (-not (Test-Path -LiteralPath $worker)) {
+        Add-Check -Name 'mailbox-recovery' -Status 'broken' -Detail 'Invoke-CgmdMailbox.ps1 missing' -Seconds $watch.Elapsed.TotalSeconds
+        return
+    }
+    $age = Get-MailboxAgeMinutes -Repo $Repo
+    $markerPath = Join-Path $script:StateDir 'mailbox-recovery.json'
+    $marker = Read-JsonFile -Path $markerPath
+    $published = Publish-RecoveredMailbox -Repo $Repo -Branch $Branch -MarkerPath $markerPath -Marker $marker
+    if ($age -ge 0 -and $age -lt $StaleMinutes) {
+        $detail = ('worker report age {0:N1} min' -f $age)
+        if ($published) { $detail += '; direct report published' }
+        Add-Check -Name 'mailbox-recovery' -Status 'ok' -Detail $detail -Seconds $watch.Elapsed.TotalSeconds
+        return
+    }
+    $knownPid = [int](Get-Property $marker 'pid' 0)
+    if (Test-MailboxProcessRunning -KnownPid $knownPid) {
+        Add-Check -Name 'mailbox-recovery' -Status 'warn' -Detail ('mailbox process already running (pid {0}); no duplicate launched' -f $knownPid) -Seconds $watch.Elapsed.TotalSeconds
+        return
+    }
+    $lastAttempt = [string](Get-Property $marker 'started_at' '')
+    if ($lastAttempt) {
+        try {
+            $attemptAge = ([datetimeoffset]::Now - [datetimeoffset]::Parse($lastAttempt)).TotalMinutes
+            if ($attemptAge -lt $RetryMinutes) {
+                Add-Check -Name 'mailbox-recovery' -Status 'warn' -Detail ('last direct launch {0:N1} min ago; retry after {1} min' -f $attemptAge, $RetryMinutes) -Seconds $watch.Elapsed.TotalSeconds
+                return
+            }
+        } catch { }
+    }
+    $exe = Join-Path $PSHOME 'powershell.exe'
+    if (-not (Test-Path -LiteralPath $exe)) {
+        $core = Join-Path $PSHOME 'pwsh.exe'
+        if (Test-Path -LiteralPath $core) { $exe = $core } else { $exe = 'powershell.exe' }
+    }
+    $words = @('-NoLogo', '-NoProfile', '-NonInteractive', '-ExecutionPolicy', 'Bypass',
+               '-File', ('"{0}"' -f $worker), '-RepoPath', ('"{0}"' -f $Repo),
+               '-MaxJobs', [string]$MaxJobs, '-Quiet')
+    if ($Branch) { $words += @('-Branch', ('"{0}"' -f $Branch)) }
+    if ($Ref) { $words += @('-Ref', ('"{0}"' -f $Ref)) }
+    if ($ConfigPath) { $words += @('-ConfigPath', ('"{0}"' -f $ConfigPath)) }
+    $stamp = Get-Date -Format 'yyyyMMdd-HHmmss'
+    $out = Join-Path $script:LogDir ('mailbox-recovery-{0}.out.log' -f $stamp)
+    $err = Join-Path $script:LogDir ('mailbox-recovery-{0}.err.log' -f $stamp)
+    try {
+        $proc = Start-Process -FilePath $exe -ArgumentList ($words -join ' ') -WorkingDirectory $Repo `
+            -NoNewWindow -PassThru -RedirectStandardOutput $out -RedirectStandardError $err
+        Write-JsonFile -Path $markerPath -Data ([ordered]@{
+            pid = $proc.Id; started_at = Get-BeijingStamp; branch = $Branch; ref = $Ref;
+            worker = $worker; stdout = $out; stderr = $err; previous_report_age_minutes = $age
+        })
+        Add-Check -Name 'mailbox-recovery' -Status 'repaired' -Detail ('started direct mailbox pid {0}; previous report age {1:N1} min' -f $proc.Id, $age) -Seconds $watch.Elapsed.TotalSeconds
+    } catch {
+        Add-Check -Name 'mailbox-recovery' -Status 'broken' -Detail ('direct mailbox launch failed: ' + $_.Exception.Message) -Seconds $watch.Elapsed.TotalSeconds
+    }
+}
+
 function Inspect-PollHealth {
     # Scheduled-task success and an old mailbox ledger are not proof of a live
     # worker. Publish a bounded, credential-redacted poll log tail on stale runs
     # so the next recovery action is evidence-based, not a blind task restart.
     param([string]$Repo)
     $watch = [Diagnostics.Stopwatch]::StartNew()
-    $reportPath = Join-Path (Join-Path (Join-Path $Repo 'results') 'status') 'hub_mailbox.json'
-    $age = -1.0
-    try {
-        $ledger = Read-JsonFile -Path $reportPath
-        $stamp = [string](Get-Property $ledger 'generated_at' '')
-        if ($stamp) { $age = ([datetimeoffset]::Now - [datetimeoffset]::Parse($stamp)).TotalMinutes }
-    } catch { }
+    $age = Get-MailboxAgeMinutes -Repo $Repo
     if ($age -ge 0 -and $age -lt 75) {
         Add-Check -Name 'poll-diagnostics' -Status 'ok' -Detail ('worker report age {0:N1} min' -f $age) -Seconds $watch.Elapsed.TotalSeconds
         return
@@ -644,8 +786,17 @@ try {
     Repair-WatchdogTask
     # 3. a lock left behind by a killed poll blocks the next cycle
     Repair-PollLock
-    # 4. the mailbox ledger is the desk's own testimony (cheap, read-only)
-    if ($repo -and (Test-Path -LiteralPath $repo)) { Repair-MailboxLedger -Repo $repo; Inspect-PollHealth -Repo $repo }
+    # 4. the mailbox ledger is the desk's own testimony; when it is stale,
+    # launch the worker independently instead of trusting the poll task state.
+    if ($repo -and (Test-Path -LiteralPath $repo)) {
+        Repair-MailboxLedger -Repo $repo
+        Inspect-PollHealth -Repo $repo
+        if ([bool](Get-Property $cfg 'mailbox_enabled' $true)) {
+            Repair-StalledMailbox -Repo $repo -Branch $branch `
+                -Ref ([string](Get-Property $cfg 'mailbox_ref' 'hub/mailbox')) `
+                -MaxJobs ([int](Get-Property $cfg 'mailbox_jobs_per_poll' 1)) -ConfigPath $ConfigPath
+        }
+    }
     # 5. power and panel: the two things that make a healthy machine look dead
     if ($Force -or -not $FromPoll) { Repair-PowerPlan -ThrottleMinutes $PowerThrottleMinutes }
     if ($Force -or -not $FromPoll) { Repair-Panel -Port $panelPort }
