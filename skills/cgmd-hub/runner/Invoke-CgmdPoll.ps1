@@ -263,6 +263,64 @@ function Invoke-SelfHeal {
     }
 }
 
+function Invoke-MailboxProcess {
+    # Bypass cmd.exe and its shared .cmd/output files.  The scheduled poll has
+    # repeatedly returned a blank exit code while the worker ledger stayed old.
+    param([string]$Worker, [string]$Repo, [string]$Branch, [string]$Ref = '',
+          [int]$MaxJobs = 1, [string]$OutFile, [int]$TimeoutSeconds = 5700)
+    $exe = Join-Path $PSHOME 'powershell.exe'
+    if (-not (Test-Path -LiteralPath $exe)) {
+        $core = Join-Path $PSHOME 'pwsh.exe'
+        if (Test-Path -LiteralPath $core) { $exe = $core } else { $exe = 'powershell.exe' }
+    }
+    $words = @('-NoLogo', '-NoProfile', '-NonInteractive', '-ExecutionPolicy', 'Bypass',
+               '-File', ('"{0}"' -f $Worker), '-RepoPath', ('"{0}"' -f $Repo),
+               '-MaxJobs', [string]$MaxJobs, '-Quiet')
+    if ($Branch) { $words += @('-Branch', ('"{0}"' -f $Branch)) }
+    if ($Ref) { $words += @('-Ref', ('"{0}"' -f $Ref)) }
+    $info = New-Object System.Diagnostics.ProcessStartInfo
+    $info.FileName = $exe
+    $info.Arguments = ($words -join ' ')
+    $info.WorkingDirectory = $Repo
+    $info.UseShellExecute = $false
+    $info.CreateNoWindow = $true
+    $info.RedirectStandardOutput = $true
+    $info.RedirectStandardError = $true
+    $proc = New-Object System.Diagnostics.Process
+    $proc.StartInfo = $info
+    $started = Get-Date
+    try {
+        [System.IO.File]::WriteAllText($OutFile, ('mailbox process starting: ' + $started.ToString('s')),
+                                        (New-Object System.Text.UTF8Encoding($false)))
+        $null = $proc.Start()
+        $outTask = $proc.StandardOutput.ReadToEndAsync()
+        $errTask = $proc.StandardError.ReadToEndAsync()
+        if (-not $proc.WaitForExit($TimeoutSeconds * 1000)) {
+            $message = 'mailbox process exceeded {0} s (pid {1})' -f $TimeoutSeconds, $proc.Id
+            try { & taskkill.exe /F /T /PID $proc.Id 2>&1 | Out-Null } catch { }
+            Write-HubLog $message 'WARN'
+            try { [System.IO.File]::WriteAllText($OutFile, ($message + [Environment]::NewLine + 'CGMD_MAILBOX_EXIT=-1'), (New-Object System.Text.UTF8Encoding($false))) } catch { }
+            return -1
+        }
+        $rawCode = $proc.ExitCode
+        if ($null -eq $rawCode) { throw 'Process.ExitCode was empty after WaitForExit' }
+        $code = [int]$rawCode
+        $output = [string]$outTask.Result
+        $errors = [string]$errTask.Result
+        $text = @(('mailbox process pid={0} started={1}' -f $proc.Id, $started.ToString('s')),
+                  $output, $errors, ('CGMD_MAILBOX_EXIT={0}' -f $code)) -join [Environment]::NewLine
+        [System.IO.File]::WriteAllText($OutFile, $text, (New-Object System.Text.UTF8Encoding($false)))
+        return $code
+    } catch {
+        $message = 'mailbox process failed: ' + $_.Exception.Message
+        try { [System.IO.File]::WriteAllText($OutFile, ($message + [Environment]::NewLine + 'CGMD_MAILBOX_EXIT=-2'), (New-Object System.Text.UTF8Encoding($false))) } catch { }
+        Write-HubLog $message 'WARN'
+        return -2
+    } finally {
+        try { $proc.Dispose() } catch { }
+    }
+}
+
 function Invoke-MailboxOnce {
     # Runs the worker in its own process so a broken job cannot take the poll
     # down, then copies its ledger into results/status for remote inspection.
@@ -270,13 +328,13 @@ function Invoke-MailboxOnce {
     $worker = Join-Path $PSScriptRoot 'Invoke-CgmdMailbox.ps1'
     if (-not (Test-Path -LiteralPath $worker)) { return }
     $log = Join-Path $script:StateDir 'mailbox-call.log'
-    $line = 'powershell.exe -NoProfile -ExecutionPolicy Bypass -File "' + $worker + '" -RepoPath "' + $Repo + '" -MaxJobs ' + $MaxJobs + ' -Quiet'
-    if ($Branch) { $line += ' -Branch "' + $Branch + '"' }
-    if ($Ref) { $line += ' -Ref "' + $Ref + '"' }
-    # The worker may legitimately spend up to 5400 s on one job (a 100 ns
-    # Martini production segment), so the wrapper must not cut it short first.
-    $code = Invoke-Captured -CommandLine $line -OutFile $log -TimeoutSeconds 5700
+    $code = Invoke-MailboxProcess -Worker $worker -Repo $Repo -Branch $Branch -Ref $Ref `
+        -MaxJobs $MaxJobs -OutFile $log -TimeoutSeconds 5700
     Write-HubLog ('mailbox worker exit ' + $code)
+    if ($code -ne 0) {
+        Write-HubLog ('mailbox child did not finish successfully; see ' + $log) 'WARN'
+        if (-not $NoPublish) { Publish-Diagnostics -Repo $Repo -Branch $Branch -Label 'mailbox-process' }
+    }
     $last = Read-JsonFile -Path (Join-Path $script:StateDir 'mailbox-last.json')
     if ($null -eq $last) { return }
     $statusDir = Join-Path (Join-Path $Repo 'results') 'status'
@@ -499,6 +557,16 @@ function Publish-Diagnostics {
     if (Test-Path -LiteralPath $selfCheckLog) {
         $parts += '--- last selfcheck output (tail 120) ---'
         $parts += @([System.IO.File]::ReadAllLines($selfCheckLog, [System.Text.Encoding]::UTF8) | Select-Object -Last 120)
+    }
+    $mailboxCall = Join-Path $script:StateDir 'mailbox-call.log'
+    if (Test-Path -LiteralPath $mailboxCall) {
+        $parts += '--- last mailbox call output (tail 120) ---'
+        $parts += @([System.IO.File]::ReadAllLines($mailboxCall, [System.Text.Encoding]::UTF8) | Select-Object -Last 120)
+    }
+    $mailboxLog = Join-Path $script:LogDir ('mailbox-{0}.log' -f (Get-Date -Format 'yyyyMMdd'))
+    if (Test-Path -LiteralPath $mailboxLog) {
+        $parts += '--- mailbox worker log (tail 60) ---'
+        $parts += @([System.IO.File]::ReadAllLines($mailboxLog, [System.Text.Encoding]::UTF8) | Select-Object -Last 60)
     }
     $path = Join-Path $statusDir 'desktop_diagnostics.log'
     try {

@@ -196,6 +196,29 @@ def test_poll_capture_uses_per_call_cmd_and_never_reuses_a_stale_exit(poll_sourc
     assert "return -2" in poll_source
 
 
+def test_mailbox_bypasses_cmd_and_records_an_actual_child_exit(poll_source):
+    body = poll_source[poll_source.index("function Invoke-MailboxProcess"):poll_source.index("function Invoke-MailboxOnce")]
+    for token in ("System.Diagnostics.ProcessStartInfo", "$info.UseShellExecute = $false",
+                  "$info.CreateNoWindow = $true", "$info.RedirectStandardOutput = $true",
+                  "$info.RedirectStandardError = $true", "ReadToEndAsync()", "$proc.WaitForExit",
+                  "$proc.ExitCode", "CGMD_MAILBOX_EXIT", "return -1", "return -2", "$proc.Dispose()",
+                  "if ($null -eq $rawCode)", "Process.ExitCode was empty"):
+        assert token in body, token
+    assert "-NonInteractive" in body
+    assert "-Quiet" in body
+    assert "Start-Process" not in body
+    assert "$env:ComSpec" not in body
+    assert "Invoke-MailboxProcess -Worker $worker" in poll_source
+
+
+def test_mailbox_failures_publish_the_child_and_worker_logs(poll_source):
+    body = poll_source[poll_source.index("function Invoke-MailboxOnce"):poll_source.index("function Read-JsonFile")]
+    assert "if ($code -ne 0)" in body
+    assert "Publish-Diagnostics -Repo $Repo -Branch $Branch -Label 'mailbox-process'" in body
+    assert "mailbox-call.log" in poll_source
+    assert "mailbox-{0}.log" in poll_source
+
+
 def test_the_bootstrap_installs_the_watchdog_task():
     source = _read(BOOTSTRAP)
     assert "Register-CgmdWatchdogTask.ps1" in source
