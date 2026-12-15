@@ -1,10 +1,10 @@
 {
     "schema":  "cgmd.desk.selfheal.v1",
-    "generated_at":  "2026-12-15T23:17:04+08:00",
+    "generated_at":  "2026-12-15T23:18:29+08:00",
     "host":  "DESKTOP-IEUDGS5",
     "branch":  "arena/4e1c3d5c-0fuye",
-    "head":  "98067de02",
-    "trigger":  "scheduled",
+    "head":  "b4ddea2b1",
+    "trigger":  "poll",
     "status":  "warn",
     "repaired":  [
 
@@ -13,20 +13,20 @@
                    {
                        "name":  "poll-task",
                        "status":  "ok",
-                       "detail":  "Ready, last run 0.7 min ago (result 0)",
-                       "seconds":  1.36
+                       "detail":  "Ready, last run 0.2 min ago (result 0)",
+                       "seconds":  1.46
                    },
                    {
                        "name":  "watchdog-task",
                        "status":  "ok",
                        "detail":  "present, state Ready",
-                       "seconds":  0.79
+                       "seconds":  0.81
                    },
                    {
                        "name":  "poll-lock",
                        "status":  "ok",
-                       "detail":  "no poll lock",
-                       "seconds":  0.03
+                       "detail":  "holder pid 20892 alive=True, age 0.1 min",
+                       "seconds":  0.06
                    },
                    {
                        "name":  "mailbox",
@@ -37,27 +37,15 @@
                    {
                        "name":  "poll-diagnostics",
                        "status":  "warn",
-                       "detail":  "worker report age 1,817.6 min | 2026-12-15 23:16:22 [INFO] poll start branch=arena/4e1c3d5c-0fuye repo=C:\\cgmd\\0fuye | 2026-12-15 23:16:24 [WARN] discarding local changes before sync: ?? code/panel/data/ | 2026-12-15 23:16:25 [INFO] synced to origin/arena/4e1c3d5c-0fuye | 2026-12-15 23:16:25 [INFO] mailbox worker already running (watchdog or another caller); not launching a duplicate | 2026-12-15 23:16:25 [INFO] smoke requested: native gmx at F:\\gromacs-2025.1-SM86\\gromacs-2025.1-SM86\\bin\\gmx.exe, running 100 ps in Windows | 2026-12-15 23:16:59 [INFO] native smoke finished with exit code 0 | 2026-12-15 23:16:59 [INFO] native smoke output (tail): | CGMD_EXIT_CODE=0  | 2026-12-15 23:17:00 [ERROR] unhandled error: 浣跨敤鈥?鈥濅釜鍙傛暟璋冪敤鈥淩eadAllLines鈥濇椂鍙戠敓寮傚父:鈥滄枃浠垛€淐:\\cgmd\\0fuye\\skills\\cgmd-hub\\state\\mailbox-call.log鈥濇鐢卞彟涓€杩涚▼浣跨敤锛屽洜姝よ杩涚▼鏃犳硶璁块棶姝ゆ枃浠躲€傗€?| 鍦?Publish-Diagnostics銆丆:\\cgmd\\0fuye\\skills\\cgmd-hub\\runner\\I | 鍦?\u003cScriptBlock\u003e銆丆:\\cgmd\\0fuye\\skills\\cgmd-hub\\runner\\Invoke-CgmdPoll.ps1 涓? 绗?852 琛?",
+                       "detail":  "worker report age 1,819.1 min | 2026-12-15 23:17:24 [INFO] mailbox worker already running (watchdog or another caller); not launching a duplicate | 2026-12-15 23:17:25 [INFO] smoke requested: native gmx at F:\\gromacs-2025.1-SM86\\gromacs-2025.1-SM86\\bin\\gmx.exe, running 100 ps in Windows | 2026-12-15 23:17:57 [INFO] native smoke finished with exit code 0 | 2026-12-15 23:17:57 [INFO] native smoke output (tail): | CGMD_EXIT_CODE=0  | 2026-12-15 23:17:58 [ERROR] unhandled error: 浣跨敤鈥?鈥濅釜鍙傛暟璋冪敤鈥淩eadAllLines鈥濇椂鍙戠敓寮傚父:鈥滄枃浠垛€淐:\\cgmd\\0fuye\\skills\\cgmd-hub\\state\\mailbox-call.log鈥濇鐢卞彟涓€杩涚▼浣跨敤锛屽洜姝よ杩涚▼鏃犳硶璁块棶姝ゆ枃浠躲€傗€?| 鍦?Publish-Diagnostics銆丆:\\cgmd\\0fuye\\skills\\cgmd-hub\\runner\\I | 鍦?\u003cScriptBlock\u003e銆丆:\\cgmd\\0fuye\\skills\\cgmd-hub\\runner\\Invoke-CgmdPoll.ps1 涓? 绗?852 琛? | 2026-12-15 23:18:22 [INFO] poll start branch=arena/4e1c3d5c-0fuye repo=C:\\cgmd\\0fuye | 2026-12-15 23:18:24 [WARN] discarding local changes before sync: ?? code/panel/data/ | 2026-12-15 23:18:24 [INFO] synced to origin/arena/4e1c3d5c-0fuye",
                        "seconds":  0.1
                    },
                    {
                        "name":  "mailbox-recovery",
                        "status":  "warn",
                        "detail":  "mailbox process already running (pid 0); no duplicate launched",
-                       "seconds":  0.26
-                   },
-                   {
-                       "name":  "power",
-                       "status":  "ok",
-                       "detail":  "checked 20 min ago, AC sleep stays off",
-                       "seconds":  0.01
-                   },
-                   {
-                       "name":  "panel",
-                       "status":  "ok",
-                       "detail":  "127.0.0.1:18765 answering",
-                       "seconds":  2.34
+                       "seconds":  0.25
                    }
                ],
-    "signature":  "{\"schema\":\"cgmd.desk.selfheal.v1\",\"generated_at\":\"2026-12-15T23:17:04+08:00\",\"host\":\"DESKTOP-IEUDGS5\",\"branch\":\"arena/4e1c3d5c-0fuye\",\"head\":\"98067de02\",\"trigger\":\"scheduled\",\"status\":\"warn\",\"repaired\":[],\"checks\":[{\"name\":\"poll-task\",\"status\":\"ok\",\"detail\":\"Ready, last run 0.7 min ago (result 0)\",\"seconds\":1.36},{\"name\":\"watchdog-task\",\"status\":\"ok\",\"detail\":\"present, state Ready\",\"seconds\":0.79},{\"name\":\"poll-lock\",\"status\":\"ok\",\"detail\":\"no poll lock\",\"seconds\":0.03},{\"name\":\"mailbox\",\"status\":\"ok\",\"detail\":\"worker state ran, queued 0\",\"seconds\":0.01},{\"name\":\"poll-diagnostics\",\"status\":\"warn\",\"detail\":\"worker report age 1,817.6 min | 2026-12-15 23:16:22 [INFO] poll start branch=arena/4e1c3d5c-0fuye repo=C:\\\\cgmd\\\\0fuye | 2026-12-15 23:16:24 [WARN] discarding local changes before sync: ?? code/panel/data/ | 2026-12-15 23:16:25 [INFO] synced to origin/arena/4e1c3d5c-0fuye | 2026-12-15 23:16:25 [INFO] mailbox worker already running (watchdog or another caller); not launching a duplicate | 2026-12-15 23:16:25 [INFO] smoke requested: native gmx at F:\\\\gromacs-2025.1-SM86\\\\gromacs-2025.1-SM86\\\\bin\\\\gmx.exe, running 100 ps in Windows | 2026-12-15 23:16:59 [INFO] native smoke finished with exit code 0 | 2026-12-15 23:16:59 [INFO] native smoke output (tail): | CGMD_EXIT_CODE=0  | 2026-12-15 23:17:00 [ERROR] unhandled error: 浣跨敤鈥?鈥濅釜鍙傛暟璋冪敤鈥淩eadAllLines鈥濇椂鍙戠敓寮傚父:鈥滄枃浠垛€淐:\\\\cgmd\\\\0fuye\\\\skills\\\\cgmd-hub\\\\state\\\\mailbox-call.log鈥濇鐢卞彟涓€杩涚▼浣跨敤锛屽洜姝よ杩涚▼鏃犳硶璁块棶姝ゆ枃浠躲€傗€?| 鍦?Publish-Diagnostics銆丆:\\\\cgmd\\\\0fuye\\\\skills\\\\cgmd-hub\\\\runner\\\\I | 鍦?\\u003cScriptBlock\\u003e銆丆:\\\\cgmd\\\\0fuye\\\\skills\\\\cgmd-hub\\\\runner\\\\Invoke-CgmdPoll.ps1 涓? 绗?852 琛?\",\"seconds\":0.1},{\"name\":\"mailbox-recovery\",\"status\":\"warn\",\"detail\":\"mailbox process already running (pid 0); no duplicate launched\",\"seconds\":0.26},{\"name\":\"power\",\"status\":\"ok\",\"detail\":\"checked 20 min ago, AC sleep stays off\",\"seconds\":0.01},{\"name\":\"panel\",\"status\":\"ok\",\"detail\":\"127.0.0.1:18765 answering\",\"seconds\":2.34}]}"
+    "signature":  "{\"schema\":\"cgmd.desk.selfheal.v1\",\"generated_at\":\"2026-12-15T23:18:29+08:00\",\"host\":\"DESKTOP-IEUDGS5\",\"branch\":\"arena/4e1c3d5c-0fuye\",\"head\":\"b4ddea2b1\",\"trigger\":\"poll\",\"status\":\"warn\",\"repaired\":[],\"checks\":[{\"name\":\"poll-task\",\"status\":\"ok\",\"detail\":\"Ready, last run 0.2 min ago (result 0)\",\"seconds\":1.46},{\"name\":\"watchdog-task\",\"status\":\"ok\",\"detail\":\"present, state Ready\",\"seconds\":0.81},{\"name\":\"poll-lock\",\"status\":\"ok\",\"detail\":\"holder pid 20892 alive=True, age 0.1 min\",\"seconds\":0.06},{\"name\":\"mailbox\",\"status\":\"ok\",\"detail\":\"worker state ran, queued 0\",\"seconds\":0.01},{\"name\":\"poll-diagnostics\",\"status\":\"warn\",\"detail\":\"worker report age 1,819.1 min | 2026-12-15 23:17:24 [INFO] mailbox worker already running (watchdog or another caller); not launching a duplicate | 2026-12-15 23:17:25 [INFO] smoke requested: native gmx at F:\\\\gromacs-2025.1-SM86\\\\gromacs-2025.1-SM86\\\\bin\\\\gmx.exe, running 100 ps in Windows | 2026-12-15 23:17:57 [INFO] native smoke finished with exit code 0 | 2026-12-15 23:17:57 [INFO] native smoke output (tail): | CGMD_EXIT_CODE=0  | 2026-12-15 23:17:58 [ERROR] unhandled error: 浣跨敤鈥?鈥濅釜鍙傛暟璋冪敤鈥淩eadAllLines鈥濇椂鍙戠敓寮傚父:鈥滄枃浠垛€淐:\\\\cgmd\\\\0fuye\\\\skills\\\\cgmd-hub\\\\state\\\\mailbox-call.log鈥濇鐢卞彟涓€杩涚▼浣跨敤锛屽洜姝よ杩涚▼鏃犳硶璁块棶姝ゆ枃浠躲€傗€?| 鍦?Publish-Diagnostics銆丆:\\\\cgmd\\\\0fuye\\\\skills\\\\cgmd-hub\\\\runner\\\\I | 鍦?\\u003cScriptBlock\\u003e銆丆:\\\\cgmd\\\\0fuye\\\\skills\\\\cgmd-hub\\\\runner\\\\Invoke-CgmdPoll.ps1 涓? 绗?852 琛? | 2026-12-15 23:18:22 [INFO] poll start branch=arena/4e1c3d5c-0fuye repo=C:\\\\cgmd\\\\0fuye | 2026-12-15 23:18:24 [WARN] discarding local changes before sync: ?? code/panel/data/ | 2026-12-15 23:18:24 [INFO] synced to origin/arena/4e1c3d5c-0fuye\",\"seconds\":0.1},{\"name\":\"mailbox-recovery\",\"status\":\"warn\",\"detail\":\"mailbox process already running (pid 0); no duplicate launched\",\"seconds\":0.25}]}"
 }
