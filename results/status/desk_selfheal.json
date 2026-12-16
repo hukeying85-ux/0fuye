@@ -1,9 +1,9 @@
 {
     "schema":  "cgmd.desk.selfheal.v1",
-    "generated_at":  "2026-12-16T16:32:05+08:00",
+    "generated_at":  "2026-12-16T16:37:04+08:00",
     "host":  "DESKTOP-IEUDGS5",
     "branch":  "arena/4e1c3d5c-0fuye",
-    "head":  "33f4a01f0",
+    "head":  "f3f19d56d",
     "trigger":  "scheduled",
     "status":  "warn",
     "repaired":  [
@@ -13,20 +13,20 @@
                    {
                        "name":  "poll-task",
                        "status":  "ok",
-                       "detail":  "Ready, last run 0.5 min ago (result 0)",
-                       "seconds":  1.65
+                       "detail":  "Ready, last run 0.4 min ago (result 0)",
+                       "seconds":  1.32
                    },
                    {
                        "name":  "watchdog-task",
                        "status":  "ok",
                        "detail":  "present, state Ready",
-                       "seconds":  0.9
+                       "seconds":  0.83
                    },
                    {
                        "name":  "poll-lock",
                        "status":  "ok",
-                       "detail":  "holder pid 0 alive=False, age 0.7 min",
-                       "seconds":  0.05
+                       "detail":  "holder pid 27040 alive=True, age 0.6 min",
+                       "seconds":  0.07
                    },
                    {
                        "name":  "mailbox",
@@ -37,27 +37,27 @@
                    {
                        "name":  "poll-diagnostics",
                        "status":  "warn",
-                       "detail":  "worker report age 2,852.7 min | 2026-12-16 16:31:37 [ERROR] commit failed: On branch arena/4e1c3d5c-0fuye | Your branch is up to date with \u0027origin/arena/4e1c3d5c-0fuye\u0027. |  | Untracked files: |   (use \"git add \u003cfile\u003e...\" to include in what will be committed) | \tcode/panel/data/ |  | nothing added to commit but untracked files present (use \"git add\" to track) | 2026-12-16 16:31:37 [INFO] mailbox worker already running (watchdog or another caller); not launching a duplicate | 2026-12-16 16:31:37 [INFO] smoke requested: native gmx at F:\\gromacs-2025.1-SM86\\gromacs-2025.1-SM86\\bin\\gmx.exe, running 100 ps in Windows",
-                       "seconds":  0.07
+                       "detail":  "worker report age 2,857.6 min | 2026-12-16 16:36:22 [INFO] poll start branch=arena/4e1c3d5c-0fuye repo=C:\\cgmd\\0fuye | 2026-12-16 16:36:24 [WARN] discarding local changes before sync: ?? code/panel/data/ | 2026-12-16 16:36:24 [INFO] synced to origin/arena/4e1c3d5c-0fuye | 2026-12-16 16:36:25 [INFO] mailbox worker already running (watchdog or another caller); not launching a duplicate | 2026-12-16 16:36:25 [INFO] smoke requested: native gmx at F:\\gromacs-2025.1-SM86\\gromacs-2025.1-SM86\\bin\\gmx.exe, running 100 ps in Windows | 2026-12-16 16:37:00 [INFO] native smoke finished with exit code 0 | 2026-12-16 16:37:00 [INFO] native smoke output (tail): | CGMD_EXIT_CODE=0  | 2026-12-16 16:37:01 [ERROR] unhandled error: 浣跨敤鈥?鈥濅釜鍙傛暟璋冪敤鈥淩eadAllLines鈥濇椂鍙戠敓寮傚父:鈥滄枃浠垛€淐:\\cgmd\\0fuye\\skills\\cgmd-hub\\state\\mailbox-call.log鈥濇鐢卞彟涓€杩涚▼浣跨敤锛屽洜姝よ杩涚▼鏃犳硶璁块棶姝ゆ枃浠躲€傗€?| 鍦?Publish-Diagnostics銆丆:\\cgmd\\0fuye\\skills\\cgmd-hub\\runner\\I | 鍦?\u003cScriptBlock\u003e銆丆:\\cgmd\\0fuye\\skills\\cgmd-hub\\runner\\Invoke-CgmdPoll.ps1 涓? 绗?852 琛?",
+                       "seconds":  0.1
                    },
                    {
                        "name":  "mailbox-recovery",
                        "status":  "warn",
                        "detail":  "mailbox process already running (pid 0); no duplicate launched",
-                       "seconds":  0.3
+                       "seconds":  0.25
                    },
                    {
                        "name":  "power",
                        "status":  "ok",
-                       "detail":  "checked 20 min ago, AC sleep stays off",
-                       "seconds":  0.02
+                       "detail":  "checked 25 min ago, AC sleep stays off",
+                       "seconds":  0.01
                    },
                    {
                        "name":  "panel",
                        "status":  "ok",
                        "detail":  "127.0.0.1:18765 answering",
-                       "seconds":  2.67
+                       "seconds":  2.63
                    }
                ],
-    "signature":  "{\"schema\":\"cgmd.desk.selfheal.v1\",\"generated_at\":\"2026-12-16T16:32:05+08:00\",\"host\":\"DESKTOP-IEUDGS5\",\"branch\":\"arena/4e1c3d5c-0fuye\",\"head\":\"33f4a01f0\",\"trigger\":\"scheduled\",\"status\":\"warn\",\"repaired\":[],\"checks\":[{\"name\":\"poll-task\",\"status\":\"ok\",\"detail\":\"Ready, last run 0.5 min ago (result 0)\",\"seconds\":1.65},{\"name\":\"watchdog-task\",\"status\":\"ok\",\"detail\":\"present, state Ready\",\"seconds\":0.9},{\"name\":\"poll-lock\",\"status\":\"ok\",\"detail\":\"holder pid 0 alive=False, age 0.7 min\",\"seconds\":0.05},{\"name\":\"mailbox\",\"status\":\"ok\",\"detail\":\"worker state ran, queued 0\",\"seconds\":0.01},{\"name\":\"poll-diagnostics\",\"status\":\"warn\",\"detail\":\"worker report age 2,852.7 min | 2026-12-16 16:31:37 [ERROR] commit failed: On branch arena/4e1c3d5c-0fuye | Your branch is up to date with \\u0027origin/arena/4e1c3d5c-0fuye\\u0027. |  | Untracked files: |   (use \\\"git add \\u003cfile\\u003e...\\\" to include in what will be committed) | \\tcode/panel/data/ |  | nothing added to commit but untracked files present (use \\\"git add\\\" to track) | 2026-12-16 16:31:37 [INFO] mailbox worker already running (watchdog or another caller); not launching a duplicate | 2026-12-16 16:31:37 [INFO] smoke requested: native gmx at F:\\\\gromacs-2025.1-SM86\\\\gromacs-2025.1-SM86\\\\bin\\\\gmx.exe, running 100 ps in Windows\",\"seconds\":0.07},{\"name\":\"mailbox-recovery\",\"status\":\"warn\",\"detail\":\"mailbox process already running (pid 0); no duplicate launched\",\"seconds\":0.3},{\"name\":\"power\",\"status\":\"ok\",\"detail\":\"checked 20 min ago, AC sleep stays off\",\"seconds\":0.02},{\"name\":\"panel\",\"status\":\"ok\",\"detail\":\"127.0.0.1:18765 answering\",\"seconds\":2.67}]}"
+    "signature":  "{\"schema\":\"cgmd.desk.selfheal.v1\",\"generated_at\":\"2026-12-16T16:37:04+08:00\",\"host\":\"DESKTOP-IEUDGS5\",\"branch\":\"arena/4e1c3d5c-0fuye\",\"head\":\"f3f19d56d\",\"trigger\":\"scheduled\",\"status\":\"warn\",\"repaired\":[],\"checks\":[{\"name\":\"poll-task\",\"status\":\"ok\",\"detail\":\"Ready, last run 0.4 min ago (result 0)\",\"seconds\":1.32},{\"name\":\"watchdog-task\",\"status\":\"ok\",\"detail\":\"present, state Ready\",\"seconds\":0.83},{\"name\":\"poll-lock\",\"status\":\"ok\",\"detail\":\"holder pid 27040 alive=True, age 0.6 min\",\"seconds\":0.07},{\"name\":\"mailbox\",\"status\":\"ok\",\"detail\":\"worker state ran, queued 0\",\"seconds\":0.01},{\"name\":\"poll-diagnostics\",\"status\":\"warn\",\"detail\":\"worker report age 2,857.6 min | 2026-12-16 16:36:22 [INFO] poll start branch=arena/4e1c3d5c-0fuye repo=C:\\\\cgmd\\\\0fuye | 2026-12-16 16:36:24 [WARN] discarding local changes before sync: ?? code/panel/data/ | 2026-12-16 16:36:24 [INFO] synced to origin/arena/4e1c3d5c-0fuye | 2026-12-16 16:36:25 [INFO] mailbox worker already running (watchdog or another caller); not launching a duplicate | 2026-12-16 16:36:25 [INFO] smoke requested: native gmx at F:\\\\gromacs-2025.1-SM86\\\\gromacs-2025.1-SM86\\\\bin\\\\gmx.exe, running 100 ps in Windows | 2026-12-16 16:37:00 [INFO] native smoke finished with exit code 0 | 2026-12-16 16:37:00 [INFO] native smoke output (tail): | CGMD_EXIT_CODE=0  | 2026-12-16 16:37:01 [ERROR] unhandled error: 浣跨敤鈥?鈥濅釜鍙傛暟璋冪敤鈥淩eadAllLines鈥濇椂鍙戠敓寮傚父:鈥滄枃浠垛€淐:\\\\cgmd\\\\0fuye\\\\skills\\\\cgmd-hub\\\\state\\\\mailbox-call.log鈥濇鐢卞彟涓€杩涚▼浣跨敤锛屽洜姝よ杩涚▼鏃犳硶璁块棶姝ゆ枃浠躲€傗€?| 鍦?Publish-Diagnostics銆丆:\\\\cgmd\\\\0fuye\\\\skills\\\\cgmd-hub\\\\runner\\\\I | 鍦?\\u003cScriptBlock\\u003e銆丆:\\\\cgmd\\\\0fuye\\\\skills\\\\cgmd-hub\\\\runner\\\\Invoke-CgmdPoll.ps1 涓? 绗?852 琛?\",\"seconds\":0.1},{\"name\":\"mailbox-recovery\",\"status\":\"warn\",\"detail\":\"mailbox process already running (pid 0); no duplicate launched\",\"seconds\":0.25},{\"name\":\"power\",\"status\":\"ok\",\"detail\":\"checked 25 min ago, AC sleep stays off\",\"seconds\":0.01},{\"name\":\"panel\",\"status\":\"ok\",\"detail\":\"127.0.0.1:18765 answering\",\"seconds\":2.63}]}"
 }
