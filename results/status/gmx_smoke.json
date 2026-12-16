@@ -1,11 +1,11 @@
 {
     "schema":  "cgmd.gmxsmoke.v1",
-    "generated_at":  "2026-12-16T15:01:28+08:00",
+    "generated_at":  "2026-12-16T15:02:28+08:00",
     "status":  "ok",
     "ok":  true,
     "ps_requested":  100,
     "ps_completed":  100,
-    "workdir":  "C:\\Users\\BNI\\cgmd-runs\\smoke-native-20261216-150128",
+    "workdir":  "C:\\Users\\BNI\\cgmd-runs\\smoke-native-20261216-150228",
     "gpu_id":  0,
     "temperature_K":  300,
     "dt_ps":  0.002,
@@ -25,7 +25,7 @@
                                            "Number of solvent molecules:    510   ",
                                            "Processing topology",
                                            "Back Off! I just backed up smoke_box.top to ./#smoke_box.top.1#",
-                                           "GROMACS reminds you: \"All You Need is Greed\" (Aztec Camera)"
+                                           "GROMACS reminds you: \"An intellectual is someone who has found something more interesting than sex.\" (Edgar Wallace)"
                                        ],
                        "missing_markers":  [
 
@@ -33,24 +33,24 @@
                    },
                    {
                        "stage":  "grompp-em",
-                       "command":  "gmx grompp -f smoke_em.mdp -c smoke_box.gro -p C:\\Users\\BNI\\cgmd-runs\\smoke-native-20261216-150128\\smoke_box.top -o smoke_em.tpr -maxwarn 2",
+                       "command":  "gmx grompp -f smoke_em.mdp -c smoke_box.gro -p C:\\Users\\BNI\\cgmd-runs\\smoke-native-20261216-150228\\smoke_box.top -o smoke_em.tpr -maxwarn 2",
                        "returncode":  -1073741819,
-                       "seconds":  3.35,
+                       "seconds":  3.43,
                        "stderr_tail":  [
                                            "Executable:   F:\\gromacs-2025.1-SM86\\gromacs-2025.1-SM86\\bin\\gmx.exe",
                                            "Data prefix:  F:\\gromacs-2025.1-SM86\\gromacs-2025.1-SM86",
-                                           "Working dir:  C:\\Users\\BNI\\cgmd-runs\\smoke-native-20261216-150128",
+                                           "Working dir:  C:\\Users\\BNI\\cgmd-runs\\smoke-native-20261216-150228",
                                            "Command line:",
-                                           "  gmx grompp -f smoke_em.mdp -c smoke_box.gro -p C:\\Users\\BNI\\cgmd-runs\\smoke-native-20261216-150128\\smoke_box.top -o smoke_em.tpr -maxwarn 2",
+                                           "  gmx grompp -f smoke_em.mdp -c smoke_box.gro -p C:\\Users\\BNI\\cgmd-runs\\smoke-native-20261216-150228\\smoke_box.top -o smoke_em.tpr -maxwarn 2",
                                            "Generating 1-4 interactions: fudge = 0.5"
                                        ],
                        "output_tail":  [
                                            ":-) GROMACS - gmx grompp, 2025.1 (-:",
                                            "Executable:   F:\\gromacs-2025.1-SM86\\gromacs-2025.1-SM86\\bin\\gmx.exe",
                                            "Data prefix:  F:\\gromacs-2025.1-SM86\\gromacs-2025.1-SM86",
-                                           "Working dir:  C:\\Users\\BNI\\cgmd-runs\\smoke-native-20261216-150128",
+                                           "Working dir:  C:\\Users\\BNI\\cgmd-runs\\smoke-native-20261216-150228",
                                            "Command line:",
-                                           "  gmx grompp -f smoke_em.mdp -c smoke_box.gro -p C:\\Users\\BNI\\cgmd-runs\\smoke-native-20261216-150128\\smoke_box.top -o smoke_em.tpr -maxwarn 2",
+                                           "  gmx grompp -f smoke_em.mdp -c smoke_box.gro -p C:\\Users\\BNI\\cgmd-runs\\smoke-native-20261216-150228\\smoke_box.top -o smoke_em.tpr -maxwarn 2",
                                            "Generating 1-4 interactions: fudge = 0.5"
                                        ],
                        "missing_markers":  [
@@ -59,19 +59,19 @@
                    },
                    {
                        "stage":  "grompp-em-inline",
-                       "command":  "gmx grompp -f smoke_em.mdp -c smoke_box.gro -p C:\\Users\\BNI\\cgmd-runs\\smoke-native-20261216-150128\\smoke_box_inline.top -o smoke_em.tpr -maxwarn 2",
+                       "command":  "gmx grompp -f smoke_em.mdp -c smoke_box.gro -p C:\\Users\\BNI\\cgmd-runs\\smoke-native-20261216-150228\\smoke_box_inline.top -o smoke_em.tpr -maxwarn 2",
                        "returncode":  0,
                        "seconds":  0.09,
                        "stderr_tail":  [
-                                           "Working dir:  C:\\Users\\BNI\\cgmd-runs\\smoke-native-20261216-150128",
+                                           "Working dir:  C:\\Users\\BNI\\cgmd-runs\\smoke-native-20261216-150228",
                                            "Command line:",
-                                           "  gmx grompp -f smoke_em.mdp -c smoke_box.gro -p C:\\Users\\BNI\\cgmd-runs\\smoke-native-20261216-150128\\smoke_box_inline.top -o smoke_em.tpr -maxwarn 2",
+                                           "  gmx grompp -f smoke_em.mdp -c smoke_box.gro -p C:\\Users\\BNI\\cgmd-runs\\smoke-native-20261216-150228\\smoke_box_inline.top -o smoke_em.tpr -maxwarn 2",
                                            "Number of degrees of freedom in T-Coupling group rest is 3057.00",
                                            "The integrator does not provide a ensemble temperature, there is no system ensemble temperature",
-                                           "GROMACS reminds you: \"Science and everyday life cannot and should not be separated.\" (Rosalind Franklin)"
+                                           "GROMACS reminds you: \"Nada e organico, e tudo programado\" (Pitty)"
                                        ],
                        "output_tail":  [
-                                           "Setting the LD random seed to -12865",
+                                           "Setting the LD random seed to 894659578",
                                            "Generated 3 of the 3 non-bonded parameter combinations",
                                            "Excluding 2 bonded neighbours molecule type \u0027SOL\u0027",
                                            "Analysing residue names:",
@@ -84,12 +84,12 @@
                                            ":-) GROMACS - gmx grompp, 2025.1 (-:",
                                            "Executable:   F:\\gromacs-2025.1-SM86\\gromacs-2025.1-SM86\\bin\\gmx.exe",
                                            "Data prefix:  F:\\gromacs-2025.1-SM86\\gromacs-2025.1-SM86",
-                                           "Working dir:  C:\\Users\\BNI\\cgmd-runs\\smoke-native-20261216-150128",
+                                           "Working dir:  C:\\Users\\BNI\\cgmd-runs\\smoke-native-20261216-150228",
                                            "Command line:",
-                                           "  gmx grompp -f smoke_em.mdp -c smoke_box.gro -p C:\\Users\\BNI\\cgmd-runs\\smoke-native-20261216-150128\\smoke_box_inline.top -o smoke_em.tpr -maxwarn 2",
+                                           "  gmx grompp -f smoke_em.mdp -c smoke_box.gro -p C:\\Users\\BNI\\cgmd-runs\\smoke-native-20261216-150228\\smoke_box_inline.top -o smoke_em.tpr -maxwarn 2",
                                            "Number of degrees of freedom in T-Coupling group rest is 3057.00",
                                            "The integrator does not provide a ensemble temperature, there is no system ensemble temperature",
-                                           "GROMACS reminds you: \"Science and everyday life cannot and should not be separated.\" (Rosalind Franklin)"
+                                           "GROMACS reminds you: \"Nada e organico, e tudo programado\" (Pitty)"
                                        ],
                        "missing_markers":  [
 
@@ -99,14 +99,14 @@
                        "stage":  "mdrun-em",
                        "command":  "gmx mdrun -deffnm smoke_em -nb cpu",
                        "returncode":  0,
-                       "seconds":  1.04,
+                       "seconds":  1.07,
                        "stderr_tail":  [
                                            "writing lowest energy coordinates.",
                                            "Steepest Descents converged to Fmax \u003c 100 in 239 steps",
-                                           "Potential Energy  = -2.7886242e+04",
-                                           "Maximum force     =  9.7481300e+01 on atom 487",
-                                           "Norm of force     =  9.1704418e+00",
-                                           "GROMACS reminds you: \"I have no responsibility to live up to what others expect of me. That\u0027s their mistake, not my failing.\" (Richard Feynman)"
+                                           "Potential Energy  = -2.7885928e+04",
+                                           "Maximum force     =  9.7543068e+01 on atom 487",
+                                           "Norm of force     =  9.1768425e+00",
+                                           "GROMACS reminds you: \"I think it\u0027s very important to get more women into computing. My slogan is: Computing is too important to be left to men.\" (Karen Jones)"
                                        ],
                        "output_tail":  [
                                            "step 11: One or more water molecules can not be settled.",
@@ -135,10 +135,10 @@
                                            "Wrote pdb files with previous and current coordinates",
                                            "writing lowest energy coordinates.",
                                            "Steepest Descents converged to Fmax \u003c 100 in 239 steps",
-                                           "Potential Energy  = -2.7886242e+04",
-                                           "Maximum force     =  9.7481300e+01 on atom 487",
-                                           "Norm of force     =  9.1704418e+00",
-                                           "GROMACS reminds you: \"I have no responsibility to live up to what others expect of me. That\u0027s their mistake, not my failing.\" (Richard Feynman)"
+                                           "Potential Energy  = -2.7885928e+04",
+                                           "Maximum force     =  9.7543068e+01 on atom 487",
+                                           "Norm of force     =  9.1768425e+00",
+                                           "GROMACS reminds you: \"I think it\u0027s very important to get more women into computing. My slogan is: Computing is too important to be left to men.\" (Karen Jones)"
                                        ],
                        "missing_markers":  [
 
@@ -146,23 +146,23 @@
                    },
                    {
                        "stage":  "grompp-md",
-                       "command":  "gmx grompp -f smoke_md.mdp -c smoke_em.gro -p C:\\Users\\BNI\\cgmd-runs\\smoke-native-20261216-150128\\smoke_box_inline.top -o smoke_md.tpr -maxwarn 2",
+                       "command":  "gmx grompp -f smoke_md.mdp -c smoke_em.gro -p C:\\Users\\BNI\\cgmd-runs\\smoke-native-20261216-150228\\smoke_box_inline.top -o smoke_md.tpr -maxwarn 2",
                        "returncode":  0,
-                       "seconds":  0.09,
+                       "seconds":  0.08,
                        "stderr_tail":  [
                                            "Data prefix:  F:\\gromacs-2025.1-SM86\\gromacs-2025.1-SM86",
-                                           "Working dir:  C:\\Users\\BNI\\cgmd-runs\\smoke-native-20261216-150128",
+                                           "Working dir:  C:\\Users\\BNI\\cgmd-runs\\smoke-native-20261216-150228",
                                            "Command line:",
-                                           "  gmx grompp -f smoke_md.mdp -c smoke_em.gro -p C:\\Users\\BNI\\cgmd-runs\\smoke-native-20261216-150128\\smoke_box_inline.top -o smoke_md.tpr -maxwarn 2",
+                                           "  gmx grompp -f smoke_md.mdp -c smoke_em.gro -p C:\\Users\\BNI\\cgmd-runs\\smoke-native-20261216-150228\\smoke_box_inline.top -o smoke_md.tpr -maxwarn 2",
                                            "Number of degrees of freedom in T-Coupling group System is 3057.00",
-                                           "GROMACS reminds you: \"I have no responsibility to live up to what others expect of me. That\u0027s their mistake, not my failing.\" (Richard Feynman)"
+                                           "GROMACS reminds you: \"I think it\u0027s very important to get more women into computing. My slogan is: Computing is too important to be left to men.\" (Karen Jones)"
                                        ],
                        "output_tail":  [
-                                           "Setting the LD random seed to -285639121",
+                                           "Setting the LD random seed to -289554693",
                                            "Generated 3 of the 3 non-bonded parameter combinations",
                                            "Excluding 2 bonded neighbours molecule type \u0027SOL\u0027",
                                            "turning H bonds into constraints...",
-                                           "Setting gen_seed to -411307027",
+                                           "Setting gen_seed to -25460739",
                                            "Velocities were taken from a Maxwell distribution at 300 K",
                                            "Analysing residue names:",
                                            "There are:   510      Water residues",
@@ -178,11 +178,11 @@
                                            ":-) GROMACS - gmx grompp, 2025.1 (-:",
                                            "Executable:   F:\\gromacs-2025.1-SM86\\gromacs-2025.1-SM86\\bin\\gmx.exe",
                                            "Data prefix:  F:\\gromacs-2025.1-SM86\\gromacs-2025.1-SM86",
-                                           "Working dir:  C:\\Users\\BNI\\cgmd-runs\\smoke-native-20261216-150128",
+                                           "Working dir:  C:\\Users\\BNI\\cgmd-runs\\smoke-native-20261216-150228",
                                            "Command line:",
-                                           "  gmx grompp -f smoke_md.mdp -c smoke_em.gro -p C:\\Users\\BNI\\cgmd-runs\\smoke-native-20261216-150128\\smoke_box_inline.top -o smoke_md.tpr -maxwarn 2",
+                                           "  gmx grompp -f smoke_md.mdp -c smoke_em.gro -p C:\\Users\\BNI\\cgmd-runs\\smoke-native-20261216-150228\\smoke_box_inline.top -o smoke_md.tpr -maxwarn 2",
                                            "Number of degrees of freedom in T-Coupling group System is 3057.00",
-                                           "GROMACS reminds you: \"I have no responsibility to live up to what others expect of me. That\u0027s their mistake, not my failing.\" (Richard Feynman)"
+                                           "GROMACS reminds you: \"I think it\u0027s very important to get more women into computing. My slogan is: Computing is too important to be left to men.\" (Karen Jones)"
                                        ],
                        "missing_markers":  [
 
@@ -192,20 +192,20 @@
                        "stage":  "mdrun-md-gpu",
                        "command":  "gmx mdrun -deffnm smoke_md -nb gpu -gpu_id 0",
                        "returncode":  0,
-                       "seconds":  18.5,
+                       "seconds":  18.45,
                        "stderr_tail":  [
                                            "Writing final coordinates.",
                                            "               Core t (s)   Wall t (s)        (%)",
                                            "       Time:      432.000       18.000     2400.0",
                                            "                 (ns/day)    (hour/ns)",
                                            "Performance:      480.010        0.050",
-                                           "GROMACS reminds you: \"Science and everyday life cannot and should not be separated.\" (Rosalind Franklin)"
+                                           "GROMACS reminds you: \"Heard a talk introducing a new language called Swift, from a guy named Wozniak, and it had nothing to do with Apple!\" (Adam Cadien)"
                                        ],
                        "output_tail":  [
                                            ":-) GROMACS - gmx mdrun, 2025.1 (-:",
                                            "Executable:   F:\\gromacs-2025.1-SM86\\gromacs-2025.1-SM86\\bin\\gmx.exe",
                                            "Data prefix:  F:\\gromacs-2025.1-SM86\\gromacs-2025.1-SM86",
-                                           "Working dir:  C:\\Users\\BNI\\cgmd-runs\\smoke-native-20261216-150128",
+                                           "Working dir:  C:\\Users\\BNI\\cgmd-runs\\smoke-native-20261216-150228",
                                            "Command line:",
                                            "  gmx mdrun -deffnm smoke_md -nb gpu -gpu_id 0",
                                            "Compiled SIMD is AVX2_256, but CPU also supports AVX_512 (see log).",
@@ -221,12 +221,15 @@
                                            "Using 24 OpenMP threads ",
                                            "starting mdrun \u0027CGMD smoke test -- SPC water\u0027",
                                            "50000 steps,    100.0 ps.",
+                                           "Step 0  Warning: pressure scaling more than 1%, mu: 0.988803 0.988803 0.988803",
+                                           "Step 10600  Warning: pressure scaling more than 1%, mu: 1.01003 1.01003 1.01003",
+                                           "Step 19600  Warning: pressure scaling more than 1%, mu: 1.01136 1.01136 1.01136",
                                            "Writing final coordinates.",
                                            "               Core t (s)   Wall t (s)        (%)",
                                            "       Time:      432.000       18.000     2400.0",
                                            "                 (ns/day)    (hour/ns)",
                                            "Performance:      480.010        0.050",
-                                           "GROMACS reminds you: \"Science and everyday life cannot and should not be separated.\" (Rosalind Franklin)"
+                                           "GROMACS reminds you: \"Heard a talk introducing a new language called Swift, from a guy named Wozniak, and it had nothing to do with Apple!\" (Adam Cadien)"
                                        ],
                        "missing_markers":  [
 
@@ -238,7 +241,7 @@
                   "grompp failed on the bundled oplsaa.ff, retried with an inline SPC topology"
               ],
     "software":  {
-                     "generated_at":  "2026-12-16T15:01:28+08:00",
+                     "generated_at":  "2026-12-16T15:02:28+08:00",
                      "hostname":  "DESKTOP-IEUDGS5",
                      "platform":  "Microsoft Windows 10 专业版",
                      "machine":  "AMD64",
@@ -322,8 +325,8 @@
                                   2.5,
                                   2.5
                               ],
-                   "gro":  "C:\\Users\\BNI\\cgmd-runs\\smoke-native-20261216-150128\\smoke_box.gro",
-                   "top":  "C:\\Users\\BNI\\cgmd-runs\\smoke-native-20261216-150128\\smoke_box_inline.top",
+                   "gro":  "C:\\Users\\BNI\\cgmd-runs\\smoke-native-20261216-150228\\smoke_box.gro",
+                   "top":  "C:\\Users\\BNI\\cgmd-runs\\smoke-native-20261216-150228\\smoke_box_inline.top",
                    "topology":  {
                                     "force_field":  "inline (self-contained SPC parameters)",
                                     "water":  "SPC/E, SETTLE on OW",
@@ -340,7 +343,7 @@
                   "fatal":  null
               },
     "accelerator":  "gpu",
-    "seconds_total":  24.44,
+    "seconds_total":  24.47,
     "host":  {
                  "hostname":  "DESKTOP-IEUDGS5",
                  "platform":  "Microsoft Windows 10 专业版",
@@ -372,25 +375,25 @@
                                   }
                     },
     "log_tail":  [
-                     " Constraints               1   24          2       0.000          0.008   0.0",
-                     " GPU constr. setup         1   24          1       0.000          0.008   0.0",
-                     " Kinetic energy            1   24      10001       0.067          3.764   0.4",
-                     " Rest                                              0.906         51.116   5.0",
+                     " Constraints               1   24          2       0.000          0.009   0.0",
+                     " GPU constr. setup         1   24          1       0.000          0.009   0.0",
+                     " Kinetic energy            1   24      10001       0.240         13.476   1.3",
+                     " Rest                                              0.993         55.733   5.5",
                      "--------------------------------------------------------------------------------",
-                     " Total                                            18.000       1015.056 100.0",
+                     " Total                                            18.000       1010.332 100.0",
                      "--------------------------------------------------------------------------------",
                      " Breakdown of PME mesh activities",
                      "--------------------------------------------------------------------------------",
-                     " Wait PME GPU gather       1   24      50001       0.434         24.452   2.4",
-                     " Reduce GPU PME F          1   24      50001       0.029          1.646   0.2",
-                     " Launch PME GPU ops.       1   24     450009       2.361        133.165  13.1",
+                     " Wait PME GPU gather       1   24      50001       0.426         23.902   2.4",
+                     " Reduce GPU PME F          1   24      50001       0.109          6.112   0.6",
+                     " Launch PME GPU ops.       1   24     450009       2.646        148.521  14.7",
                      "--------------------------------------------------------------------------------",
                      "",
                      "               Core t (s)   Wall t (s)        (%)",
                      "       Time:      432.000       18.000     2400.0",
                      "                 (ns/day)    (hour/ns)",
                      "Performance:      480.010        0.050",
-                     "Finished mdrun on rank 0 Wed Dec 16 15:01:52 2026",
+                     "Finished mdrun on rank 0 Wed Dec 16 15:02:52 2026",
                      ""
                  ],
     "files":  [
@@ -433,5 +436,5 @@
                   "step39b_n8.pdb",
                   "step39c_n8.pdb"
               ],
-    "stages_seconds":  23.16
+    "stages_seconds":  23.21
 }
