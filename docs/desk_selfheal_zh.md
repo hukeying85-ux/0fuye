@@ -244,6 +244,7 @@ powercfg.exe /change standby-timeout-dc 0
 
 - 15:48 北京时间，台式机 `DESKTOP-IEUDGS5` 仍轮询 `arena/4e1c3d5c-0fuye`，自愈提交 `6853a925`。`CGMD-Hub-Poll` 被 watchdog 重启，任务 `Ready`，结果 `0`；同一分钟日志仍是 `mailbox worker exit `，没有退出码。worker 报告停在 `2026-12-14 16:59:23+08:00`，年龄 `1,369.1` 分钟。`hub/mailbox` 仍 `d8599164`；已有的 `g000`、旧原片分块、新 Krea/Wan 工单没有回执。
 - `81cde193` 已在当前分支改为直接启动 PowerShell worker，不复用 `last-run.cmd`，拒绝空退出码，并发布 stdout/stderr/超时诊断。后续补丁增加独立 watchdog 直接拉起 worker、进程去重、worker 文件锁、每小时刷新空闲 worker 证据，以及 Tailscale/本机一次性 bootstrap。代码在当前分支；**未部署到台式机，不能算自愈成功**。
+- 远程后来还出现了 `mailbox process already running (pid 0)` 和 `mailbox-call.log` 共享冲突。当前补丁用精确 `-File Invoke-CgmdMailbox.ps1` 识别进程、报告真实 PID/父 PID/运行时长，只终止明确超过 120 分钟的旧进程；诊断读取改为共享读、逐文件容错，不能再让轮询中断。peer 扫描改为按仓库缓存 ref、只抓变更、浅层且限制 blob、Git stdout/stderr 分离；一次性恢复直接取已有 `g000`，不扫全部 peer、不排自测单。
 - 沙箱没有 Tailscale CLI、daemon、socket 或 tailnet 路由；Tailscale connector 返回 `unsupported`。历史地址 `100.84.137.117`、`100.109.207.34`、`192.168.1.109`、`192.168.110.226`、`172.20.32.1`、`172.17.240.1` 的 `22/3389/8765` 全部超时。不能据此断言台式机离线；Git 心跳仍活跃。不要覆盖另一条台式机分支的历史；当前分支与桌面 tip 直接合并有六处冲突。
 
 ### 如果你有 Tailscale SSH 的本机入口
@@ -257,12 +258,20 @@ tailscale ssh Administrator@100.84.137.117
 如果该地址不可达，可用历史备用 `100.109.207.34`；不要在聊天里提供密码或 token。进入台式机 PowerShell 后，一行一条运行：
 
 ```powershell
-git -C C:\cgmd\0fuye fetch --quiet origin arena/90e5f729-0fuye
+git -C C:\cgmd\0fuye fetch --quiet --no-tags origin "+refs/heads/arena/90e5f729-0fuye:refs/remotes/origin/arena/90e5f729-0fuye"
 git -C C:\cgmd\0fuye show origin/arena/90e5f729-0fuye:skills/cgmd-hub/runner/Recover-CgmdMailbox.ps1 | Set-Content -Encoding Ascii "$env:TEMP\Recover-CgmdMailbox.ps1"
 powershell -NoProfile -ExecutionPolicy Bypass -File "$env:TEMP\Recover-CgmdMailbox.ps1"
 ```
 
-脚本只直接运行现有 worker，不新排单、不强推、不覆盖其他分支。它验证已有 `g000` 是切到 `arena/90e5f729-0fuye` 的 `deskfix`，最多跑 60 个短周期，找到已有回执就停。若 `g000` 已被台式机正常处理，脚本会直接打印回执。成功判断仍要看 `hub/mailbox` 回执、目标分支和新的 worker 报告；任务 `Ready` 或 Git 心跳都不算 mailbox 恢复。
+脚本从目标分支取最新 worker 到临时目录，使用现有本机配置/状态，只处理已有 `g000`，不新排单、不强推、不覆盖其他分支。它验证 `g000` 是切到 `arena/90e5f729-0fuye` 的 `deskfix`；最多跑 60 个周期，发现已有回执就停。若 `g000` 已被台式机正常处理，脚本会直接打印回执。成功判断仍要看 `hub/mailbox` 回执、目标分支和新的 worker 报告；任务 `Ready` 或 Git 心跳都不算 mailbox 恢复。
+
+如果你只有台式机的 **CMD**，下面三行也能运行（CMD 调用 Windows 自带 `powershell.exe`；若 PowerShell 被系统禁用，当前 worker 不能执行）：
+
+```bat
+git -C C:\cgmd\0fuye fetch --quiet --no-tags origin "+refs/heads/arena/90e5f729-0fuye:refs/remotes/origin/arena/90e5f729-0fuye"
+git -C C:\cgmd\0fuye show origin/arena/90e5f729-0fuye:skills/cgmd-hub/runner/Recover-CgmdMailbox.ps1 > "%TEMP%\Recover-CgmdMailbox.ps1"
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File "%TEMP%\Recover-CgmdMailbox.ps1"
+```
 
 ---
 

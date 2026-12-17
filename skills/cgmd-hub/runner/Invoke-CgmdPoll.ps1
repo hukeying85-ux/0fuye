@@ -243,7 +243,7 @@ function Invoke-SelfHeal {
     Write-HubLog ('self-heal pass finished with exit code ' + $code)
     if (Test-Path -LiteralPath $log) {
         try {
-            $tail = ([System.IO.File]::ReadAllLines($log, [System.Text.Encoding]::UTF8) | Select-Object -Last 12) -join [Environment]::NewLine
+            $tail = (Get-LogTailSafe -Path $log -Count 12) -join [Environment]::NewLine
             if ($tail) { Write-HubLog ('self-heal output (tail):' + [Environment]::NewLine + $tail) }
         } catch { }
     }
@@ -321,22 +321,35 @@ function Invoke-MailboxProcess {
     }
 }
 
+function Test-MailboxCommandLine {
+    param([string]$CommandLine)
+    if (-not $CommandLine -or $CommandLine -match '(?i)(?:^|\s)-(?:Command|EncodedCommand|Enc|c|e)(?:\s|=|$)') { return $false }
+    return $CommandLine -match '(?i)(?:^|\s)-File(?:\s+|=)(?:\x22(?:[^\x22]*[\\/])?Invoke-CgmdMailbox\.ps1\x22|\x27(?:[^\x27]*[\\/])?Invoke-CgmdMailbox\.ps1\x27|(?:[^\x22\x27\s]*[\\/])?Invoke-CgmdMailbox\.ps1(?=\s|$))'
+}
+
 function Test-MailboxWorkerRunning {
     # The independent watchdog may already be running the worker.  Do not
     # launch a second process or wait on it: the scheduled poll must stay free.
+    $script:MailboxRunningPids = @()
     try {
         $rows = @(Get-CimInstance Win32_Process -ErrorAction Stop | Where-Object {
             $_.ProcessId -ne $PID -and $_.Name -in @('powershell.exe', 'pwsh.exe') -and
-            $_.CommandLine -match 'Invoke-CgmdMailbox\.ps1'
+            $_.CommandLine -match 'Invoke-CgmdMailbox\.ps1' -and (Test-MailboxCommandLine -CommandLine $_.CommandLine)
         })
-        if ($rows.Count -gt 0) { return $true }
+        if ($rows.Count -gt 0) {
+            $script:MailboxRunningPids = @($rows | ForEach-Object { [int]$_.ProcessId })
+            return $true
+        }
     } catch {
         try {
             $rows = @(Get-WmiObject Win32_Process -ErrorAction Stop | Where-Object {
                 $_.ProcessId -ne $PID -and $_.Name -in @('powershell.exe', 'pwsh.exe') -and
-                $_.CommandLine -match 'Invoke-CgmdMailbox\.ps1'
+                $_.CommandLine -match 'Invoke-CgmdMailbox\.ps1' -and (Test-MailboxCommandLine -CommandLine $_.CommandLine)
             })
-            if ($rows.Count -gt 0) { return $true }
+            if ($rows.Count -gt 0) {
+                $script:MailboxRunningPids = @($rows | ForEach-Object { [int]$_.ProcessId })
+                return $true
+            }
         } catch { }
     }
     return $false
@@ -349,7 +362,8 @@ function Invoke-MailboxOnce {
     $worker = Join-Path $PSScriptRoot 'Invoke-CgmdMailbox.ps1'
     if (-not (Test-Path -LiteralPath $worker)) { return }
     if (Test-MailboxWorkerRunning) {
-        Write-HubLog 'mailbox worker already running (watchdog or another caller); not launching a duplicate'
+        $pids = @($script:MailboxRunningPids) -join ','
+        Write-HubLog ('mailbox worker already running (pids {0}; watchdog or another caller); not launching a duplicate' -f $pids)
         return
     }
     $log = Join-Path $script:StateDir 'mailbox-call.log'
@@ -565,49 +579,69 @@ function Publish-Results {
     return $false
 }
 
+function Get-LogTailSafe {
+    # Windows cmd.exe can hold a redirected log with FileShare.None.  Reading
+    # diagnostics must never abort the poll or prevent a completed request from
+    # being removed.  Share read/write/delete, and return a marker on failure.
+    param([string]$Path, [int]$Count = 120)
+    if (-not $Path -or -not (Test-Path -LiteralPath $Path)) { return @() }
+    $stream = $null
+    $reader = $null
+    try {
+        $share = [System.IO.FileShare]::ReadWrite -bor [System.IO.FileShare]::Delete
+        $stream = [System.IO.File]::Open($Path, 'Open', 'Read', $share)
+        $reader = New-Object System.IO.StreamReader($stream, [System.Text.Encoding]::UTF8, $true)
+        $queue = New-Object 'System.Collections.Generic.Queue[string]'
+        while ($null -ne ($line = $reader.ReadLine())) {
+            $queue.Enqueue($line)
+            if ($queue.Count -gt $Count) { $null = $queue.Dequeue() }
+        }
+        return @($queue.ToArray())
+    } catch {
+        return @('[log unavailable: ' + $_.Exception.Message + ']')
+    } finally {
+        if ($null -ne $reader) { try { $reader.Dispose() } catch { } }
+        if ($null -ne $stream) { try { $stream.Dispose() } catch { } }
+    }
+}
+
 function Publish-Diagnostics {
     param([string]$Repo, [string]$Branch, [string]$Label = 'poll')
-    # Copies the tail of today's hub log plus the last captured call into the
-    # repository, so a failure on the workstation is diagnosable from git.
+    # Copies bounded tails into git.  An occupied log is a diagnostic fact,
+    # never a fatal poll error; the completed request must still be cleaned up.
     if ($NoPublish) { return }
-    $statusDir = Join-Path (Join-Path $Repo 'results') 'status'
-    if (-not (Test-Path -LiteralPath $statusDir)) {
-        New-Item -ItemType Directory -Path $statusDir -Force | Out-Null
-    }
-    $today = Join-Path $script:LogDir ('hub-{0}.log' -f (Get-Date -Format 'yyyyMMdd'))
-    $parts = @('# CGMD hub diagnostics (' + $Label + ') at ' + (Get-BeijingStamp))
-    if (Test-Path -LiteralPath $today) {
-        $parts += '--- hub log (tail 120) ---'
-        $parts += @([System.IO.File]::ReadAllLines($today, [System.Text.Encoding]::UTF8) | Select-Object -Last 120)
-    }
-    $callLog = Join-Path $script:StateDir 'last-run.log'
-    if (Test-Path -LiteralPath $callLog) {
-        $parts += '--- last call output (tail 120) ---'
-        $parts += @([System.IO.File]::ReadAllLines($callLog, [System.Text.Encoding]::UTF8) | Select-Object -Last 120)
-    }
-    $smokeLog = Join-Path $script:StateDir 'smoke-call.log'
-    if (Test-Path -LiteralPath $smokeLog) {
-        $parts += '--- last smoke output (tail 120) ---'
-        $parts += @([System.IO.File]::ReadAllLines($smokeLog, [System.Text.Encoding]::UTF8) | Select-Object -Last 120)
-    }
-    $selfCheckLog = Join-Path $script:StateDir 'selfcheck-call.log'
-    if (Test-Path -LiteralPath $selfCheckLog) {
-        $parts += '--- last selfcheck output (tail 120) ---'
-        $parts += @([System.IO.File]::ReadAllLines($selfCheckLog, [System.Text.Encoding]::UTF8) | Select-Object -Last 120)
-    }
-    $mailboxCall = Join-Path $script:StateDir 'mailbox-call.log'
-    if (Test-Path -LiteralPath $mailboxCall) {
-        $parts += '--- last mailbox call output (tail 120) ---'
-        $parts += @([System.IO.File]::ReadAllLines($mailboxCall, [System.Text.Encoding]::UTF8) | Select-Object -Last 120)
-    }
-    $mailboxLog = Join-Path $script:LogDir ('mailbox-{0}.log' -f (Get-Date -Format 'yyyyMMdd'))
-    if (Test-Path -LiteralPath $mailboxLog) {
-        $parts += '--- mailbox worker log (tail 60) ---'
-        $parts += @([System.IO.File]::ReadAllLines($mailboxLog, [System.Text.Encoding]::UTF8) | Select-Object -Last 60)
-    }
-    $path = Join-Path $statusDir 'desktop_diagnostics.log'
     try {
+        $statusDir = Join-Path (Join-Path $Repo 'results') 'status'
+        if (-not (Test-Path -LiteralPath $statusDir)) {
+            New-Item -ItemType Directory -Path $statusDir -Force | Out-Null
+        }
+        $today = Join-Path $script:LogDir ('hub-{0}.log' -f (Get-Date -Format 'yyyyMMdd'))
+        $parts = @('# CGMD hub diagnostics (' + $Label + ') at ' + (Get-BeijingStamp))
+        foreach ($item in @(
+            @{ title = 'hub log'; path = $today; count = 120 },
+            @{ title = 'last call output'; path = (Join-Path $script:StateDir 'last-run.log'); count = 120 },
+            @{ title = 'last smoke output'; path = (Join-Path $script:StateDir 'smoke-call.log'); count = 120 },
+            @{ title = 'last selfcheck output'; path = (Join-Path $script:StateDir 'selfcheck-call.log'); count = 120 },
+            @{ title = 'last mailbox call output'; path = (Join-Path $script:StateDir 'mailbox-call.log'); count = 120 },
+            @{ title = 'mailbox worker log'; path = (Join-Path $script:LogDir ('mailbox-{0}.log' -f (Get-Date -Format 'yyyyMMdd'))); count = 60 }
+        )) {
+            if (Test-Path -LiteralPath $item.path) {
+                $parts += ('--- {0} (tail {1}) ---' -f $item.title, $item.count)
+                $parts += @(Get-LogTailSafe -Path $item.path -Count $item.count)
+            }
+        }
+        $parts = @($parts | ForEach-Object {
+            $line = ([string]$_) -replace 'https?://[^ ]+', '[url-redacted]'
+            $line = $line -replace '(?i)(token|password|secret|authorization)(\s*[:=]\s*)[^\s,;]+', '$1$2[redacted]'
+            $line = $line -replace '(?i)Bearer\s+[A-Za-z0-9._-]+', 'Bearer [redacted]'
+            if ($line.Length -gt 1000) { $line = $line.Substring(0, 1000) }
+            $line
+        })
+        $path = Join-Path $statusDir 'desktop_diagnostics.log'
         [System.IO.File]::WriteAllText($path, ($parts -join [Environment]::NewLine), (New-Object System.Text.UTF8Encoding($false)))
+        # The repository ignores *.log globally; force-add only this bounded,
+        # redacted status artifact so the desktop's diagnosis is visible remotely.
+        $null = Invoke-Git -Repo $Repo -GitArgs @('add', '-f', '--', 'results/status/desktop_diagnostics.log')
         $null = Publish-Results -Repo $Repo -Branch $Branch -Message ('diag: ' + $Label + ' [desktop hub]')
     } catch {
         Write-HubLog ('diagnostics publish failed: ' + $_.Exception.Message) 'WARN'
@@ -829,7 +863,7 @@ try {
                 $nativeCode = Invoke-Captured -CommandLine $nativeLine -OutFile $nativeLog -TimeoutSeconds 1900
                 Write-HubLog ("native smoke finished with exit code {0}" -f $nativeCode)
                 if (Test-Path -LiteralPath $nativeLog) {
-                    $nativeTail = ([System.IO.File]::ReadAllLines($nativeLog, [System.Text.Encoding]::UTF8) | Select-Object -Last 30) -join [Environment]::NewLine
+                    $nativeTail = (Get-LogTailSafe -Path $nativeLog -Count 30) -join [Environment]::NewLine
                     Write-HubLog ("native smoke output (tail):" + [Environment]::NewLine + $nativeTail)
                 }
                 $nativeReport = Read-JsonFile -Path (Join-Path $repo 'results\status\gmx_smoke.json')
@@ -849,8 +883,12 @@ try {
                     if ($nativeStatus -eq 'ok') { $nativeTags = @('white_check_mark') }
                 }
                 Send-Beacon -Title '[CGMD] gmx smoke result' -Message $nativeMessage -Tags $nativeTags
-                Publish-Diagnostics -Repo $repo -Branch $branch -Label 'gmx-smoke-native'
+                # Diagnostics are optional; a locked log must not leave the request
+                # behind and rerun the same smoke every minute.
                 Remove-Item -LiteralPath $requestFile -Force -ErrorAction SilentlyContinue
+                try { Publish-Diagnostics -Repo $repo -Branch $branch -Label 'gmx-smoke-native' } catch {
+                    Write-HubLog ('native smoke diagnostics failed: ' + $_.Exception.Message) 'WARN'
+                }
                 if (-not $NoPublish) {
                     $null = Publish-Results -Repo $repo -Branch $branch -Message 'smoke: gmx 100 ps report (native) [desktop hub]'
                 }
@@ -875,7 +913,7 @@ try {
             $smokeCode = Invoke-Captured -CommandLine $smokeCommand -OutFile $smokeLog -TimeoutSeconds 1260
             Write-HubLog ("smoke finished with exit code {0}" -f $smokeCode)
             if (Test-Path -LiteralPath $smokeLog) {
-                $smokeTail = ([System.IO.File]::ReadAllLines($smokeLog, [System.Text.Encoding]::UTF8) | Select-Object -Last 30) -join [Environment]::NewLine
+                $smokeTail = (Get-LogTailSafe -Path $smokeLog -Count 30) -join [Environment]::NewLine
                 Write-HubLog ("smoke output (tail):" + [Environment]::NewLine + $smokeTail)
             }
             $smokeReport = Read-JsonFile -Path (Join-Path $repo 'results\status\gmx_smoke.json')
@@ -1002,7 +1040,7 @@ try {
 
     $runnerJson = $null
     if (Test-Path -LiteralPath $script:RunOut) {
-        $lines = [System.IO.File]::ReadAllLines($script:RunOut, [System.Text.Encoding]::UTF8)
+        $lines = @(Get-LogTailSafe -Path $script:RunOut -Count 1000)
         for ($i = $lines.Length - 1; $i -ge 0; $i--) {
             $line = $lines[$i].Trim()
             if ($line.StartsWith('{') -and $line.EndsWith('}')) {

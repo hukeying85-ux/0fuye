@@ -352,7 +352,7 @@ function Repair-PollLock {
     # A poll killed by the watchdog (or by a reboot mid-run) leaves poll.lock
     # behind; the poll breaks it itself, but only once it is allowed to start.
     # If the file is held by a wedged poll process, stop that process first.
-    param([int]$StaleMinutes = 45)
+    param([int]$StaleMinutes = 45, [int]$OrphanMinutes = 2)
     $watch = [Diagnostics.Stopwatch]::StartNew()
     $lock = Join-Path $script:StateDir 'poll.lock'
     if (-not (Test-Path -LiteralPath $lock)) {
@@ -365,7 +365,7 @@ function Repair-PollLock {
     $holderPid = [int](Get-Property $holder 'pid' 0)
     $alive = $false
     if ($holderPid -gt 0) { $alive = $null -ne (Get-Process -Id $holderPid -ErrorAction SilentlyContinue) }
-    if ($age -ge $StaleMinutes) {
+    if ($age -ge $StaleMinutes -or ($holderPid -gt 0 -and -not $alive -and $age -ge $OrphanMinutes)) {
         Remove-Item -LiteralPath $lock -Force -ErrorAction SilentlyContinue
         if (Test-Path -LiteralPath $lock) {
             $killed = @(Stop-StalePollProcesses)
@@ -526,32 +526,64 @@ function Get-MailboxAgeMinutes {
     return -1.0
 }
 
-function Test-MailboxProcessRunning {
-    param([int]$KnownPid = 0)
+function Test-MailboxCommandLine {
+    param([string]$CommandLine)
+    if (-not $CommandLine -or $CommandLine -match '(?i)(?:^|\s)-(?:Command|EncodedCommand|Enc|c|e)(?:\s|=|$)') { return $false }
+    return $CommandLine -match '(?i)(?:^|\s)-File(?:\s+|=)(?:\x22(?:[^\x22]*[\\/])?Invoke-CgmdMailbox\.ps1\x22|\x27(?:[^\x27]*[\\/])?Invoke-CgmdMailbox\.ps1\x27|(?:[^\x22\x27\s]*[\\/])?Invoke-CgmdMailbox\.ps1(?=\s|$))'
+}
+
+function Get-MailboxProcesses {
+    param([int]$KnownPid = 0, [string]$KnownStarted = '')
+    $rows = @()
     try {
         $rows = @(Get-CimInstance Win32_Process -ErrorAction Stop | Where-Object {
             $_.ProcessId -ne $PID -and $_.Name -in @('powershell.exe', 'pwsh.exe') -and
-            $_.CommandLine -match 'Invoke-CgmdMailbox\.ps1'
+            (Test-MailboxCommandLine -CommandLine $_.CommandLine)
         })
-        if ($rows.Count -gt 0) { return $true }
     } catch {
         # A reused PID is not proof of a mailbox process.  Fall back only to
         # checking the exact command line via WMI on older Windows versions.
         try {
             $rows = @(Get-WmiObject Win32_Process -ErrorAction Stop | Where-Object {
                 $_.ProcessId -ne $PID -and $_.Name -in @('powershell.exe', 'pwsh.exe') -and
-                $_.CommandLine -match 'Invoke-CgmdMailbox\.ps1'
+                (Test-MailboxCommandLine -CommandLine $_.CommandLine)
             })
-            if ($rows.Count -gt 0) { return $true }
         } catch { }
     }
-    if ($KnownPid -gt 0) {
+    if ($rows.Count -eq 0 -and $KnownPid -gt 0) {
         try {
             $row = Get-WmiObject Win32_Process -Filter ('ProcessId = {0}' -f $KnownPid) -ErrorAction Stop
-            if ($row -and $row.CommandLine -match 'Invoke-CgmdMailbox\.ps1') { return $true }
+            if ($row -and (Test-MailboxCommandLine -CommandLine $row.CommandLine)) { $rows = @($row) }
         } catch { }
     }
-    return $false
+    $result = @()
+    foreach ($row in $rows) {
+        $created = $null
+        try {
+            if ($row.CreationDate -is [datetime]) { $created = $row.CreationDate }
+            elseif ($row.CreationDate) { $created = [System.Management.ManagementDateTimeConverter]::ToDateTime([string]$row.CreationDate) }
+        } catch { }
+        if ($null -eq $created) {
+            try { $created = (Get-Process -Id $row.ProcessId -ErrorAction Stop).StartTime } catch { }
+        }
+        if ($null -eq $created -and $KnownPid -eq $row.ProcessId -and $KnownStarted) {
+            try { $created = [datetimeoffset]::Parse($KnownStarted).LocalDateTime } catch { }
+        }
+        $age = -1.0
+        if ($null -ne $created) { $age = ((Get-Date) - $created).TotalMinutes }
+        $command = ([string]$row.CommandLine) -replace 'https?://[^ ]+', '[url-redacted]'
+        if ($command.Length -gt 300) { $command = $command.Substring(0, 300) }
+        $result += [pscustomobject]@{
+            pid = [int]$row.ProcessId; parent_pid = [int]$row.ParentProcessId; age_minutes = $age;
+            created_at = $(if ($created) { $created.ToString('yyyy-MM-ddTHH:mm:sszzz') } else { '' }); command = $command
+        }
+    }
+    return $result
+}
+
+function Test-MailboxProcessRunning {
+    param([int]$KnownPid = 0)
+    return (@(Get-MailboxProcesses -KnownPid $KnownPid).Count -gt 0)
 }
 
 function Publish-RecoveredMailbox {
@@ -597,7 +629,8 @@ function Repair-StalledMailbox {
     # returns a blank exit and never starts the worker.  Do not wait here; the
     # watchdog task must remain free to publish and to heal other components.
     param([string]$Repo, [string]$Branch, [string]$Ref = '', [int]$MaxJobs = 1,
-          [string]$ConfigPath = '', [int]$StaleMinutes = 30, [int]$RetryMinutes = 15)
+          [string]$ConfigPath = '', [int]$StaleMinutes = 30, [int]$RetryMinutes = 15,
+          [int]$ProcessStaleMinutes = 120)
     $watch = [Diagnostics.Stopwatch]::StartNew()
     $worker = Join-Path $PSScriptRoot 'Invoke-CgmdMailbox.ps1'
     if (-not (Test-Path -LiteralPath $worker)) {
@@ -615,12 +648,40 @@ function Repair-StalledMailbox {
         return
     }
     $knownPid = [int](Get-Property $marker 'pid' 0)
-    if (Test-MailboxProcessRunning -KnownPid $knownPid) {
-        Add-Check -Name 'mailbox-recovery' -Status 'warn' -Detail ('mailbox process already running (pid {0}); no duplicate launched' -f $knownPid) -Seconds $watch.Elapsed.TotalSeconds
+    $knownStarted = [string](Get-Property $marker 'started_at' '')
+    $running = @(Get-MailboxProcesses -KnownPid $knownPid -KnownStarted $knownStarted)
+    if ($running.Count -eq 0 -and (Test-MailboxProcessRunning -KnownPid $knownPid)) {
+        Add-Check -Name 'mailbox-recovery' -Status 'warn' -Detail 'mailbox process appeared during the scan; no duplicate launched' -Seconds $watch.Elapsed.TotalSeconds
         return
     }
+    $killed = @()
+    if ($running.Count -gt 0) {
+        $fresh = @($running | Where-Object { $_.age_minutes -lt 0 -or $_.age_minutes -lt $ProcessStaleMinutes })
+        $stale = @($running | Where-Object { $_.age_minutes -ge $ProcessStaleMinutes })
+        foreach ($row in $stale) {
+            try {
+                & taskkill.exe /F /T /PID $row.pid 2>&1 | Out-Null
+                Start-Sleep -Seconds 2
+                if ($null -eq (Get-Process -Id $row.pid -ErrorAction SilentlyContinue)) {
+                    $killed += ('pid {0} age {1:N1} min' -f $row.pid, $row.age_minutes)
+                }
+            } catch { }
+        }
+        if ($fresh.Count -gt 0) {
+            $detail = @($fresh | ForEach-Object {
+                'pid {0} parent {1} age {2:N1} min' -f $_.pid, $_.parent_pid, $_.age_minutes
+            }) -join '; '
+            if ($killed.Count -gt 0) { $detail += ('; stopped stale ' + ($killed -join ', ')) }
+            Add-Check -Name 'mailbox-recovery' -Status 'warn' -Detail ('mailbox process already running: ' + $detail + '; no duplicate launched') -Seconds $watch.Elapsed.TotalSeconds
+            return
+        }
+        if ($killed.Count -eq 0) {
+            Add-Check -Name 'mailbox-recovery' -Status 'broken' -Detail ('stale mailbox process could not be stopped: ' + (($stale | ForEach-Object { [string]$_.pid }) -join ',')) -Seconds $watch.Elapsed.TotalSeconds
+            return
+        }
+    }
     $lastAttempt = [string](Get-Property $marker 'started_at' '')
-    if ($lastAttempt) {
+    if ($lastAttempt -and $killed.Count -eq 0) {
         try {
             $attemptAge = ([datetimeoffset]::Now - [datetimeoffset]::Parse($lastAttempt)).TotalMinutes
             if ($attemptAge -lt $RetryMinutes) {
@@ -650,7 +711,9 @@ function Repair-StalledMailbox {
             pid = $proc.Id; started_at = Get-BeijingStamp; branch = $Branch; ref = $Ref;
             worker = $worker; stdout = $out; stderr = $err; previous_report_age_minutes = $age
         })
-        Add-Check -Name 'mailbox-recovery' -Status 'repaired' -Detail ('started direct mailbox pid {0}; previous report age {1:N1} min' -f $proc.Id, $age) -Seconds $watch.Elapsed.TotalSeconds
+        $detail = ('started direct mailbox pid {0}; previous report age {1:N1} min' -f $proc.Id, $age)
+        if ($killed.Count -gt 0) { $detail += ('; stopped stale ' + ($killed -join ', ')) }
+        Add-Check -Name 'mailbox-recovery' -Status 'repaired' -Detail $detail -Seconds $watch.Elapsed.TotalSeconds
     } catch {
         Add-Check -Name 'mailbox-recovery' -Status 'broken' -Detail ('direct mailbox launch failed: ' + $_.Exception.Message) -Seconds $watch.Elapsed.TotalSeconds
     }
