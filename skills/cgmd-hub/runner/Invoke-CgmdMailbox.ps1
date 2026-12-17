@@ -2597,6 +2597,9 @@ function Invoke-JobDeskfix {
     param($JobArgs)
     $deskRoot = Find-DeskRoot
     $notes = @()
+    $actualBranch = ''
+    $actualHead = ''
+    $branchSwitchOk = $false
     $peerValue = Get-Property $JobArgs 'peer_repos' $null
     if ($null -ne $peerValue) {
         try {
@@ -2628,14 +2631,22 @@ function Invoke-JobDeskfix {
             if ($fetch.Code -ne 0) {
                 $notes += ('branch fetch failed: ' + ([string]$fetch.Output).Trim().Substring(0, [math]::Min(200, ([string]$fetch.Output).Trim().Length)))
             } else {
-                $null = Invoke-Git -Directory $RepoPath -GitArgs @('checkout', '--quiet', '--force', $branchValue)
-                $reset = Invoke-Git -Directory $RepoPath -GitArgs @('reset', '--hard', ('origin/' + $branchValue))
-                if ($reset.Code -eq 0) {
-                    $head = Invoke-Git -Directory $RepoPath -GitArgs @('rev-parse', '--short', 'HEAD')
-                    $notes += ('checkout reset to origin/' + $branchValue + ' @ ' + ([string]$head.Output).Trim())
-                    $script:Branch = $branchValue
+                $checkout = Invoke-Git -Directory $RepoPath -GitArgs @('checkout', '--quiet', '--force', $branchValue)
+                if ($checkout.Code -ne 0) {
+                    $notes += ('branch checkout failed; refusing to reset the current branch: ' + ([string]$checkout.Output).Trim())
                 } else {
-                    $notes += ('branch reset failed: ' + ([string]$reset.Output).Trim())
+                    $reset = Invoke-Git -Directory $RepoPath -GitArgs @('reset', '--hard', ('origin/' + $branchValue))
+                    if ($reset.Code -eq 0) {
+                        $head = Invoke-Git -Directory $RepoPath -GitArgs @('rev-parse', '--short', 'HEAD')
+                        $actualHead = ([string]$head.Output).Trim()
+                        $current = Invoke-Git -Directory $RepoPath -GitArgs @('rev-parse', '--abbrev-ref', 'HEAD')
+                        $actualBranch = ([string]$current.Output).Trim()
+                        $branchSwitchOk = ($current.Code -eq 0 -and $actualBranch -eq $branchValue)
+                        $notes += ('checkout reset to origin/' + $branchValue + ' @ ' + $actualHead + '; HEAD branch=' + $actualBranch)
+                        if ($branchSwitchOk) { $script:Branch = $branchValue }
+                    } else {
+                        $notes += ('branch reset failed: ' + ([string]$reset.Output).Trim())
+                    }
                 }
             }
         } catch {
@@ -2644,7 +2655,8 @@ function Invoke-JobDeskfix {
     }
     if (-not $deskRoot) {
         return [ordered]@{ status = 'fail'; summary = 'Arena Desk is not deployed on any drive'; detail = [ordered]@{
-            branch = [string](Get-Property $script:Config 'branch' $Branch); notes = $notes
+            branch = [string](Get-Property $script:Config 'branch' $Branch); git_branch = $actualBranch; git_head = $actualHead;
+            branch_switch_ok = $branchSwitchOk; notes = $notes
         } }
     }
     $exePath = Join-Path $deskRoot 'ArenaDesk.exe'
@@ -2762,7 +2774,8 @@ function Invoke-JobDeskfix {
         [string](Get-Property $selfHeal 'status' 'not-run'),
         [string](Get-Property $script:Config 'branch' $Branch))
     $status = 'ok'
-    if (-not $panelUp) { $status = 'fail' }
+    if ($branchValue -and -not $branchSwitchOk) { $status = 'fail'; $notes += 'requested branch switch not confirmed from git HEAD' }
+    elseif (-not $panelUp) { $status = 'fail' }
     elseif (-not $bootRegistered -or @($boot['triggers']).Count -eq 0) { $status = 'fail' }
     elseif (-not $launched) { $status = 'warn' }
     return [ordered]@{
@@ -2776,6 +2789,9 @@ function Invoke-JobDeskfix {
             selfheal  = $selfHeal
             peer_repos = @(Get-Property $script:Config 'peer_repos' @())
             branch    = [string](Get-Property $script:Config 'branch' $Branch)
+            git_branch = $actualBranch
+            git_head = $actualHead
+            branch_switch_ok = $branchSwitchOk
             tasks     = $tasks
             notes     = $notes
         }

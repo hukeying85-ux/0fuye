@@ -263,7 +263,7 @@ git -C C:\cgmd\0fuye show origin/arena/90e5f729-0fuye:skills/cgmd-hub/runner/Rec
 powershell -NoProfile -ExecutionPolicy Bypass -File "$env:TEMP\Recover-CgmdMailbox.ps1"
 ```
 
-脚本从目标分支取最新 worker 到临时目录，使用现有本机配置/状态，只处理已有 `g000`，不新排单、不强推、不覆盖其他分支。它验证 `g000` 是切到 `arena/90e5f729-0fuye` 的 `deskfix`；最多跑 60 个周期，发现已有回执就停。若 `g000` 已被台式机正常处理，脚本会直接打印回执。成功判断仍要看 `hub/mailbox` 回执、目标分支和新的 worker 报告；任务 `Ready` 或 Git 心跳都不算 mailbox 恢复。
+脚本从目标分支取最新 worker 到临时目录，使用现有本机配置/状态，只处理已有 `g000`，不新排单、不强推、不覆盖其他分支。它验证 `g000` 是切到 `arena/90e5f729-0fuye` 的 `deskfix`；最多跑 60 个周期，发现已有回执就停。新回执除了配置里的分支，还会记录 Git `HEAD` 实际所在分支；若 checkout 失败，不会 reset 当前分支。若 `g000` 已被台式机正常处理，脚本会直接打印回执。成功判断仍要看 `hub/mailbox` 回执、目标分支和新的 worker 报告；任务 `Ready` 或 Git 心跳都不算 mailbox 恢复。
 
 如果你只有台式机的 **CMD**，下面三行也能运行（CMD 调用 Windows 自带 `powershell.exe`；若 PowerShell 被系统禁用，当前 worker 不能执行）：
 

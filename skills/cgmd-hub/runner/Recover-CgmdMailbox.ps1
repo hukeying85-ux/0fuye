@@ -92,10 +92,15 @@ function Test-Receipt {
     if ($null -eq $Receipt) { return 1 }
     Say ('receipt: ' + ($Receipt | ConvertTo-Json -Depth 8 -Compress))
     $branch = [string]$Receipt.detail.branch
+    $gitBranch = [string]$Receipt.detail.git_branch
     if ($Receipt.schema -eq 'cgmd.mailbox.result.v1' -and $Receipt.id -eq $TargetJob -and
-        $Receipt.kind -eq 'deskfix' -and $branch -eq $TargetBranch -and $Receipt.status -in @('ok', 'warn')) {
+        $Receipt.kind -eq 'deskfix' -and $branch -eq $TargetBranch -and $gitBranch -eq $TargetBranch -and
+        $Receipt.status -in @('ok', 'warn')) {
         Say 'deskfix reached the target branch; verify a fresh worker ledger and subsequent receipts separately'
         return 0
+    }
+    if ($branch -eq $TargetBranch -and -not $gitBranch) {
+        Say 'receipt confirms config only, not git HEAD; inspect branch switch failure or a legacy receipt'; return 7
     }
     if ($branch -eq $TargetBranch) { Say 'branch reached, but the receipt reports a failure; inspect it before retrying' }
     else { Say 'receipt exists but does not confirm the target branch; inspect it before retrying' }

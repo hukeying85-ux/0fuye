@@ -73,6 +73,8 @@ def test_recovery_downloads_latest_worker_and_runs_only_the_existing_job():
     assert "request.schema -ne 'cgmd.mailbox.request.v1'" in text
     assert "request.kind -ne 'deskfix'" in text
     assert "request.args.branch -ne $TargetBranch" in text
+    assert "$gitBranch -eq $TargetBranch" in text
+    assert "receipt confirms config only, not git HEAD" in text
     assert "no new job will be queued" in text
     assert "push --force" not in text and "reset --hard" not in text
 
@@ -91,6 +93,12 @@ def test_target_mode_never_scans_peers_or_queues_a_selftest():
     assert "request.args.branch -ne $TargetBranch" in target
     assert "Invoke-GitStdoutUtf8 -Directory $RepoPath -GitArgs @('show', $path) -TimeoutSeconds 30" in target
     assert "Write-JsonFile -Path $answerPath -Data $answer" in target
+    deskfix = text[text.index("function Invoke-JobDeskfix"):text.index("function Invoke-JobShell")]
+    assert "if ($checkout.Code -ne 0)" in deskfix
+    assert "refusing to reset the current branch" in deskfix
+    assert "$branchSwitchOk = ($current.Code -eq 0 -and $actualBranch -eq $branchValue)" in deskfix
+    assert "git_branch = $actualBranch" in deskfix
+    assert "if ($branchValue -and -not $branchSwitchOk)" in deskfix
 
 
 def test_peer_fetch_is_bounded_batched_utf8_and_case_safe():
