@@ -1,6 +1,6 @@
 {
     "schema":  "cgmd.mailbox.worker.v1",
-    "generated_at":  "2026-12-21T17:21:53+08:00",
+    "generated_at":  "2026-12-21T17:25:57+08:00",
     "host":  "DESKTOP-IEUDGS5",
     "ref":  "hub/mailbox",
     "state":  "ran",
@@ -179,10 +179,6 @@
                      "selftest-20261221T144953":  1
                  },
     "log_tail":  [
-                     "2026-12-21 16:58:30 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-21 16:58:44 [INFO] job kind=comic",
-                     "2026-12-21 16:58:49 [INFO] peer hukeying85-ux/0fuye#arena/4e1c3d5c-0fuye [arena/7a7d9004-0fuye-jobs] job 20261219T023754-6c52 (comic) -\u003e ok: comic auto -\u003e ok: models-survey exit 0; comic-deploy exit 0; models-install exit 0; models-verify exit 0",
-                     "2026-12-21 16:58:58 [INFO] job kind=deskfix",
                      "2026-12-21 16:59:20 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261219T024506-46fe (deskfix) -\u003e ok: panel up | boot task trigger 1 | launched True | self-heal healthy | branch arena/90e5f729-0fuye",
                      "2026-12-21 17:00:30 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-21 17:00:40 [INFO] job kind=comic",
@@ -238,10 +234,14 @@
                      "2026-12-21 17:20:50 [INFO] job kind=comic",
                      "2026-12-21 17:20:55 [INFO] peer hukeying85-ux/0fuye#arena/4e1c3d5c-0fuye [arena/7a7d9004-0fuye-jobs] job 20261221T052315-d8bb (comic) -\u003e ok: comic auto -\u003e ok: models-survey exit 0; comic-deploy exit 0; models-install exit 0; models-verify exit 0",
                      "2026-12-21 17:21:04 [INFO] job kind=deskfix",
-                     "2026-12-21 17:21:26 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261221T053025-4150 (deskfix) -\u003e fail: panel up | boot task trigger 1 | launched False | self-heal healthy | branch arena/90e5f729-0fuye"
+                     "2026-12-21 17:21:26 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261221T053025-4150 (deskfix) -\u003e fail: panel up | boot task trigger 1 | launched False | self-heal healthy | branch arena/90e5f729-0fuye",
+                     "2026-12-21 17:22:31 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-21 17:23:31 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-21 17:24:31 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-21 17:25:30 [INFO] mailbox: 0 queued, running at most 1"
                  ],
     "call_tail":  [
-                      "mailbox process starting: 2026-12-21T17:20:35"
+                      "mailbox process starting: 2026-12-21T17:25:24"
                   ],
     "peer_repos":  [
                        "hukeying85-ux/0fuye#arena/4e1c3d5c-0fuye",
@@ -257,8 +257,8 @@
     "peers":  [
                   {
                       "peer":  "hukeying85-ux/0fuye#arena/4e1c3d5c-0fuye",
-                      "status":  "ran",
-                      "ran":  1,
+                      "status":  "empty",
+                      "ran":  0,
                       "note":  "44 branch(es) scanned",
                       "refs":  [
                                    "arena/4e1c3d5c-0fuye",
@@ -309,8 +309,8 @@
                   },
                   {
                       "peer":  "hukeying85-ux/0fuye#arena/7ed6241a-0fuye",
-                      "status":  "ran",
-                      "ran":  1,
+                      "status":  "empty",
+                      "ran":  0,
                       "note":  "44 branch(es) scanned",
                       "refs":  [
                                    "arena/7ed6241a-0fuye",
@@ -469,18 +469,7 @@
     "target_job":  "",
     "target_receipt":  null,
     "processed":  [
-                      {
-                          "id":  "20261221T052315-d8bb",
-                          "kind":  "comic",
-                          "status":  "ok",
-                          "summary":  "comic auto -\u003e ok: models-survey exit 0; comic-deploy exit 0; models-install exit 0; models-verify exit 0"
-                      },
-                      {
-                          "id":  "20261221T053025-4150",
-                          "kind":  "deskfix",
-                          "status":  "fail",
-                          "summary":  "panel up | boot task trigger 1 | launched False | self-heal healthy | branch arena/90e5f729-0fuye"
-                      }
+
                   ],
     "recent":  [
                    {
