@@ -1,6 +1,6 @@
 {
     "schema":  "cgmd.mailbox.worker.v1",
-    "generated_at":  "2026-12-21T21:31:22+08:00",
+    "generated_at":  "2026-12-21T21:36:31+08:00",
     "host":  "DESKTOP-IEUDGS5",
     "ref":  "hub/mailbox",
     "state":  "ran",
@@ -179,10 +179,6 @@
                      "selftest-20261221T144953":  1
                  },
     "log_tail":  [
-                     "2026-12-21 20:28:45 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-21 20:29:31 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-21 20:30:31 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-21 20:31:32 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-21 20:32:32 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-21 20:33:30 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-21 20:34:45 [INFO] mailbox: 0 queued, running at most 1",
@@ -238,10 +234,14 @@
                      "2026-12-21 21:29:30 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-21 21:30:30 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-21 21:30:43 [INFO] job kind=comic",
-                     "2026-12-21 21:30:49 [INFO] peer hukeying85-ux/0fuye#arena/4e1c3d5c-0fuye [arena/7a7d9004-0fuye-jobs] job 20261221T132958-ee19 (comic) -\u003e ok: comic auto -\u003e ok: models-survey exit 0; comic-deploy exit 0; models-install exit 0; models-verify exit 0"
+                     "2026-12-21 21:30:49 [INFO] peer hukeying85-ux/0fuye#arena/4e1c3d5c-0fuye [arena/7a7d9004-0fuye-jobs] job 20261221T132958-ee19 (comic) -\u003e ok: comic auto -\u003e ok: models-survey exit 0; comic-deploy exit 0; models-install exit 0; models-verify exit 0",
+                     "2026-12-21 21:32:43 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-21 21:33:30 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-21 21:34:30 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-21 21:36:31 [WARN] peer hukeying85-ux/0fuye#arena/4e1c3d5c-0fuye fetch failed: git timed out after 116 s"
                  ],
     "call_tail":  [
-                      "mailbox process starting: 2026-12-21T21:30:24"
+                      "mailbox process starting: 2026-12-21T21:34:24"
                   ],
     "peer_repos":  [
                        "hukeying85-ux/0fuye#arena/4e1c3d5c-0fuye",
@@ -257,8 +257,8 @@
     "peers":  [
                   {
                       "peer":  "hukeying85-ux/0fuye#arena/4e1c3d5c-0fuye",
-                      "status":  "ran",
-                      "ran":  1,
+                      "status":  "idle",
+                      "ran":  0,
                       "note":  "44 branch(es) scanned",
                       "refs":  [
                                    "arena/4e1c3d5c-0fuye",
@@ -305,163 +305,6 @@
                                    "arena/e4e7e264-0fuye",
                                    "arena/e4e7e264-0fuye-jobs",
                                    "arena/e82f33bb-0fuye"
-                               ]
-                  },
-                  {
-                      "peer":  "hukeying85-ux/0fuye#arena/7ed6241a-0fuye",
-                      "status":  "empty",
-                      "ran":  0,
-                      "note":  "44 branch(es) scanned",
-                      "refs":  [
-                                   "arena/7ed6241a-0fuye",
-                                   "arena/000-deploy-jobs",
-                                   "arena/000-krea2-tuning-jobs",
-                                   "arena/1469c1af-0fuye",
-                                   "arena/1469c1af-0fuye-jobs",
-                                   "arena/32cd826e-0fuye",
-                                   "arena/3570c4b5-0fuye",
-                                   "arena/3570c4b5-0fuye-jobs",
-                                   "arena/3a8e0140-0fuye",
-                                   "arena/3bc5dd44-0fuye",
-                                   "arena/3bc5dd44-0fuye-jobs",
-                                   "arena/41f575b6-0fuye",
-                                   "arena/47e29393-0fuye",
-                                   "arena/4dd6f102-0fuye",
-                                   "arena/4dd6f102-0fuye-jobs",
-                                   "arena/4e1c3d5c-0fuye",
-                                   "arena/5308c7fc-0fuye",
-                                   "arena/5f5a3716-0fuye",
-                                   "arena/5fd0d580-0fuye",
-                                   "arena/696fc06f-0fuye",
-                                   "arena/696fc06f-0fuye-jobs",
-                                   "arena/6d1134b9-0fuye",
-                                   "arena/71b0ac68-0fuye",
-                                   "arena/71b0ac68-0fuye-jobs",
-                                   "arena/75ec1e4b-0fuye",
-                                   "arena/7a7d9004-0fuye",
-                                   "arena/7a7d9004-0fuye-jobs",
-                                   "arena/7c0c2ad9-0fuye",
-                                   "arena/7c0c2ad9-0fuye-jobs",
-                                   "arena/7de2a812-0fuye",
-                                   "arena/7de2a812-0fuye-jobs",
-                                   "arena/88ba3795-0fuye",
-                                   "arena/90e5f729-0fuye",
-                                   "arena/95a370ee-0fuye",
-                                   "arena/95a370ee-0fuye-jobs",
-                                   "arena/9f31a401-0fuye",
-                                   "arena/9f31a401-0fuye-jobs",
-                                   "arena/ddd00a95-0fuye",
-                                   "arena/ddd00a95-0fuye-jobs",
-                                   "arena/e0596827-0fuye",
-                                   "arena/e45a6b66-0fuye",
-                                   "arena/e4e7e264-0fuye",
-                                   "arena/e4e7e264-0fuye-jobs",
-                                   "arena/e82f33bb-0fuye"
-                               ]
-                  },
-                  {
-                      "peer":  "hukeying85-ux/JevHarness",
-                      "status":  "empty",
-                      "ran":  0,
-                      "note":  "6 branch(es) scanned",
-                      "refs":  [
-                                   "hub/mailbox",
-                                   "arena/03860148-jevharness",
-                                   "arena/80c9d20f-jevharness",
-                                   "arena/a68e89ca-jevharness",
-                                   "arena/dbb45ab5-jevharness",
-                                   "arena/f5038599-jevharness"
-                               ]
-                  },
-                  {
-                      "peer":  "hukeying85-ux/leanrea",
-                      "status":  "waiting",
-                      "ran":  0,
-                      "note":  "hub/mailbox: branch not published yet",
-                      "refs":  [
-                                   "hub/mailbox",
-                                   "arena/05f05bf8-leanrea",
-                                   "arena/065d5f74-leanrea",
-                                   "arena/06f0f224-leanrea",
-                                   "arena/090752b9-leanrea",
-                                   "arena/0e18f542-leanrea",
-                                   "arena/13373733-leanrea",
-                                   "arena/241ceae6-leanrea",
-                                   "arena/26659d1a-leanrea",
-                                   "arena/2dccf77c-leanrea",
-                                   "arena/3ebcddc4-leanrea",
-                                   "arena/4ecb70f1-leanrea",
-                                   "arena/521d9762-leanrea",
-                                   "arena/63459e2c-leanrea",
-                                   "arena/6467c7b2-leanrea",
-                                   "arena/7779dfa9-leanrea",
-                                   "arena/7d4f5f8e-leanrea",
-                                   "arena/97fb271a-leanrea",
-                                   "arena/a19fa7ea-leanrea",
-                                   "arena/a323fe7e-leanrea",
-                                   "arena/a436c0d4-leanrea",
-                                   "arena/ab98b92a-leanrea",
-                                   "arena/b52f9716-leanrea",
-                                   "arena/b5b0a1ef-leanrea",
-                                   "arena/b6ff0b95-leanrea",
-                                   "arena/de28dcec-leanrea",
-                                   "arena/ed6c462d-leanrea"
-                               ]
-                  },
-                  {
-                      "peer":  "hukeying85-ux/EAgentX",
-                      "status":  "waiting",
-                      "ran":  0,
-                      "note":  "hub/mailbox: branch not published yet",
-                      "refs":  [
-                                   "hub/mailbox",
-                                   "arena/0808b701-eagentx",
-                                   "arena/94e0e2ce-eagentx",
-                                   "arena/d9e40fd0-eagentx"
-                               ]
-                  },
-                  {
-                      "peer":  "hukeying85-ux/FDE-the-Guidance-Book-of-Forward-Deployed-Engineer",
-                      "status":  "waiting",
-                      "ran":  0,
-                      "note":  "hub/mailbox: branch not published yet",
-                      "refs":  [
-                                   "hub/mailbox",
-                                   "arena/e6ffa903-fde-the-guidance-book-of-forwa"
-                               ]
-                  },
-                  {
-                      "peer":  "hukeying85-ux/skills",
-                      "status":  "waiting",
-                      "ran":  0,
-                      "note":  "hub/mailbox: branch not published yet",
-                      "refs":  [
-                                   "hub/mailbox",
-                                   "arena/8aa53e4c-skills",
-                                   "arena/d0c000c7-skills"
-                               ]
-                  },
-                  {
-                      "peer":  "hukeying85-ux/mu",
-                      "status":  "waiting",
-                      "ran":  0,
-                      "note":  "hub/mailbox: branch not published yet",
-                      "refs":  [
-                                   "hub/mailbox",
-                                   "arena/ff671749-mu"
-                               ]
-                  },
-                  {
-                      "peer":  "hukeying85-ux/AgentArena",
-                      "status":  "waiting",
-                      "ran":  0,
-                      "note":  "hub/mailbox: branch not published yet",
-                      "refs":  [
-                                   "hub/mailbox",
-                                   "arena/01a090f5-agentarena",
-                                   "arena/01a09141-agentarena",
-                                   "arena/01a094c1-agentarena",
-                                   "arena/amp-prediction"
                                ]
                   }
               ],
@@ -469,12 +312,7 @@
     "target_job":  "",
     "target_receipt":  null,
     "processed":  [
-                      {
-                          "id":  "20261221T132958-ee19",
-                          "kind":  "comic",
-                          "status":  "ok",
-                          "summary":  "comic auto -\u003e ok: models-survey exit 0; comic-deploy exit 0; models-install exit 0; models-verify exit 0"
-                      }
+
                   ],
     "recent":  [
                    {
