@@ -1,9 +1,9 @@
 {
     "schema":  "cgmd.desk.selfheal.v1",
-    "generated_at":  "2026-12-21T17:17:05+08:00",
+    "generated_at":  "2026-12-21T17:19:11+08:00",
     "host":  "DESKTOP-IEUDGS5",
     "branch":  "arena/90e5f729-0fuye",
-    "head":  "7b716935e",
+    "head":  "3205205ca",
     "trigger":  "scheduled",
     "status":  "healthy",
     "repaired":  [
@@ -14,7 +14,7 @@
                        "name":  "poll-task",
                        "status":  "ok",
                        "detail":  "Ready, last run 0.8 min ago (result 0)",
-                       "seconds":  1.85
+                       "seconds":  1.8
                    },
                    {
                        "name":  "watchdog-task",
@@ -25,8 +25,8 @@
                    {
                        "name":  "poll-lock",
                        "status":  "ok",
-                       "detail":  "holder pid 10984 alive=True, age 0.7 min",
-                       "seconds":  0.04
+                       "detail":  "holder pid 8408 alive=True, age 0.8 min",
+                       "seconds":  0.07
                    },
                    {
                        "name":  "mailbox",
@@ -37,27 +37,27 @@
                    {
                        "name":  "poll-diagnostics",
                        "status":  "ok",
-                       "detail":  "worker report age 1.3 min",
+                       "detail":  "worker report age 1.6 min",
                        "seconds":  0.05
                    },
                    {
                        "name":  "mailbox-recovery",
                        "status":  "ok",
-                       "detail":  "worker report age 1.3 min",
+                       "detail":  "worker report age 1.6 min",
                        "seconds":  0.25
                    },
                    {
                        "name":  "power",
                        "status":  "ok",
-                       "detail":  "checked 25 min ago, AC sleep stays off",
+                       "detail":  "checked 27 min ago, AC sleep stays off",
                        "seconds":  0.01
                    },
                    {
                        "name":  "panel",
                        "status":  "ok",
                        "detail":  "127.0.0.1:18765 answering",
-                       "seconds":  2.53
+                       "seconds":  2.56
                    }
                ],
-    "signature":  "{\"schema\":\"cgmd.desk.selfheal.v1\",\"generated_at\":\"2026-12-21T17:17:05+08:00\",\"host\":\"DESKTOP-IEUDGS5\",\"branch\":\"arena/90e5f729-0fuye\",\"head\":\"7b716935e\",\"trigger\":\"scheduled\",\"status\":\"healthy\",\"repaired\":[],\"checks\":[{\"name\":\"poll-task\",\"status\":\"ok\",\"detail\":\"Ready, last run 0.8 min ago (result 0)\",\"seconds\":1.85},{\"name\":\"watchdog-task\",\"status\":\"ok\",\"detail\":\"present, state Ready\",\"seconds\":0.78},{\"name\":\"poll-lock\",\"status\":\"ok\",\"detail\":\"holder pid 10984 alive=True, age 0.7 min\",\"seconds\":0.04},{\"name\":\"mailbox\",\"status\":\"ok\",\"detail\":\"worker state ran, queued 0\",\"seconds\":0.01},{\"name\":\"poll-diagnostics\",\"status\":\"ok\",\"detail\":\"worker report age 1.3 min\",\"seconds\":0.05},{\"name\":\"mailbox-recovery\",\"status\":\"ok\",\"detail\":\"worker report age 1.3 min\",\"seconds\":0.25},{\"name\":\"power\",\"status\":\"ok\",\"detail\":\"checked 25 min ago, AC sleep stays off\",\"seconds\":0.01},{\"name\":\"panel\",\"status\":\"ok\",\"detail\":\"127.0.0.1:18765 answering\",\"seconds\":2.53}]}"
+    "signature":  "{\"schema\":\"cgmd.desk.selfheal.v1\",\"generated_at\":\"2026-12-21T17:19:11+08:00\",\"host\":\"DESKTOP-IEUDGS5\",\"branch\":\"arena/90e5f729-0fuye\",\"head\":\"3205205ca\",\"trigger\":\"scheduled\",\"status\":\"healthy\",\"repaired\":[],\"checks\":[{\"name\":\"poll-task\",\"status\":\"ok\",\"detail\":\"Ready, last run 0.8 min ago (result 0)\",\"seconds\":1.8},{\"name\":\"watchdog-task\",\"status\":\"ok\",\"detail\":\"present, state Ready\",\"seconds\":0.78},{\"name\":\"poll-lock\",\"status\":\"ok\",\"detail\":\"holder pid 8408 alive=True, age 0.8 min\",\"seconds\":0.07},{\"name\":\"mailbox\",\"status\":\"ok\",\"detail\":\"worker state ran, queued 0\",\"seconds\":0.01},{\"name\":\"poll-diagnostics\",\"status\":\"ok\",\"detail\":\"worker report age 1.6 min\",\"seconds\":0.05},{\"name\":\"mailbox-recovery\",\"status\":\"ok\",\"detail\":\"worker report age 1.6 min\",\"seconds\":0.25},{\"name\":\"power\",\"status\":\"ok\",\"detail\":\"checked 27 min ago, AC sleep stays off\",\"seconds\":0.01},{\"name\":\"panel\",\"status\":\"ok\",\"detail\":\"127.0.0.1:18765 answering\",\"seconds\":2.56}]}"
 }
