@@ -1,6 +1,6 @@
 {
     "schema":  "cgmd.mailbox.worker.v1",
-    "generated_at":  "2026-12-21T15:26:48+08:00",
+    "generated_at":  "2026-12-21T15:28:32+08:00",
     "host":  "DESKTOP-IEUDGS5",
     "ref":  "hub/mailbox",
     "state":  "ran",
@@ -179,11 +179,6 @@
                      "selftest-20261221T144953":  1
                  },
     "log_tail":  [
-                     "+         $output = \u0026 git -C $Directory @GitArgs 2\u003e\u00261 | Out-String -Wid ...",
-                     "+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
-                     "    + CategoryInfo          : NotSpecified: (fatal: unable t...nnect to server:String) [], RemoteException",
-                     "    + FullyQualifiedErrorId : NativeCommandError",
-                     "2026-12-21 14:17:09 [INFO] mailbox branch does not exist on origin yet, creating it",
                      "2026-12-21 14:17:11 [WARN] mailbox branch creation failed: git.exe : fatal: unable to access \u0027https://github.com/hukeying85-ux/0fuye.git/\u0027: Failed to connect to github.com port 443 via 127.0.0.1 after 2055 ms: Could not connect to server",
                      "所在位置 C:\\cgmd\\0fuye\\skills\\cgmd-hub\\runner\\Invoke-CgmdMailbox.ps1:168 字符: 19",
                      "+         $output = \u0026 git -C $Directory @GitArgs 2\u003e\u00261 | Out-String -Wid ...",
@@ -238,10 +233,15 @@
                      "2026-12-21 15:25:53 [INFO] job kind=comic",
                      "2026-12-21 15:25:58 [INFO] peer hukeying85-ux/0fuye#arena/4e1c3d5c-0fuye [arena/7a7d9004-0fuye-jobs] job 20261216T214126-8f40 (comic) -\u003e ok: comic auto -\u003e ok: models-survey exit 0; comic-deploy exit 0; models-install exit 0; models-verify exit 0",
                      "2026-12-21 15:26:06 [INFO] job kind=deskfix",
-                     "2026-12-21 15:26:28 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261216T214836-0c4d (deskfix) -\u003e ok: panel up | boot task trigger 1 | launched True | self-heal healthy | branch arena/90e5f729-0fuye"
+                     "2026-12-21 15:26:28 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261216T214836-0c4d (deskfix) -\u003e ok: panel up | boot task trigger 1 | launched True | self-heal healthy | branch arena/90e5f729-0fuye",
+                     "2026-12-21 15:27:30 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-21 15:27:39 [INFO] job kind=comic",
+                     "2026-12-21 15:27:44 [INFO] peer hukeying85-ux/0fuye#arena/4e1c3d5c-0fuye [arena/7a7d9004-0fuye-jobs] job 20261217T015555-5356 (comic) -\u003e ok: comic auto -\u003e ok: models-survey exit 0; comic-deploy exit 0; models-install exit 0; models-verify exit 0",
+                     "2026-12-21 15:27:52 [INFO] job kind=deskfix",
+                     "2026-12-21 15:28:14 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261217T020304-aba5 (deskfix) -\u003e ok: panel up | boot task trigger 1 | launched True | self-heal healthy | branch arena/90e5f729-0fuye"
                  ],
     "call_tail":  [
-                      "mailbox process starting: 2026-12-21T15:25:34"
+                      "mailbox process starting: 2026-12-21T15:27:25"
                   ],
     "peer_repos":  [
                        "hukeying85-ux/0fuye#arena/4e1c3d5c-0fuye",
@@ -470,19 +470,33 @@
     "target_receipt":  null,
     "processed":  [
                       {
-                          "id":  "20261216T214126-8f40",
+                          "id":  "20261217T015555-5356",
                           "kind":  "comic",
                           "status":  "ok",
                           "summary":  "comic auto -\u003e ok: models-survey exit 0; comic-deploy exit 0; models-install exit 0; models-verify exit 0"
                       },
                       {
-                          "id":  "20261216T214836-0c4d",
+                          "id":  "20261217T020304-aba5",
                           "kind":  "deskfix",
                           "status":  "ok",
                           "summary":  "panel up | boot task trigger 1 | launched True | self-heal healthy | branch arena/90e5f729-0fuye"
                       }
                   ],
     "recent":  [
+                   {
+                       "id":  "20261217T015555-5356",
+                       "kind":  "comic",
+                       "status":  "ok",
+                       "summary":  "comic auto -\u003e ok: models-survey exit 0; comic-deploy exit 0; models-install exit 0; models-verify exit 0",
+                       "finished_at":  "2026-12-21T15:27:43+08:00"
+                   },
+                   {
+                       "id":  "20261217T020304-aba5",
+                       "kind":  "deskfix",
+                       "status":  "ok",
+                       "summary":  "panel up | boot task trigger 1 | launched True | self-heal healthy | branch arena/90e5f729-0fuye",
+                       "finished_at":  "2026-12-21T15:28:14+08:00"
+                   },
                    {
                        "id":  "20261216T214126-8f40",
                        "kind":  "comic",
@@ -608,20 +622,6 @@
                        "status":  "ok",
                        "summary":  "DESKTOP-IEUDGS5 alive, gmx 2025.1, 1 gpu(s)",
                        "finished_at":  "2026-12-21T14:51:01+08:00"
-                   },
-                   {
-                       "id":  "20261217T085239-4324",
-                       "kind":  "deskfix",
-                       "status":  "ok",
-                       "summary":  "panel up | boot task trigger 1 | launched True | self-heal repaired | branch arena/7de2a812-0fuye",
-                       "finished_at":  "2026-12-21T14:52:46+08:00"
-                   },
-                   {
-                       "id":  "20261214T081902-e001",
-                       "kind":  "comfy",
-                       "status":  "ok",
-                       "summary":  "comfy embed -\u003e ok: embed: u_src_00075.png, 0..194723 of 194723 bytes",
-                       "finished_at":  "2026-12-14T16:54:03+08:00"
                    }
                ]
 }
