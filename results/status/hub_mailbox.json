@@ -1,6 +1,6 @@
 {
     "schema":  "cgmd.mailbox.worker.v1",
-    "generated_at":  "2026-12-21T16:49:40+08:00",
+    "generated_at":  "2026-12-21T16:51:37+08:00",
     "host":  "DESKTOP-IEUDGS5",
     "ref":  "hub/mailbox",
     "state":  "ran",
@@ -179,11 +179,6 @@
                      "selftest-20261221T144953":  1
                  },
     "log_tail":  [
-                     "2026-12-21 15:25:40 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-21 15:25:53 [INFO] job kind=comic",
-                     "2026-12-21 15:25:58 [INFO] peer hukeying85-ux/0fuye#arena/4e1c3d5c-0fuye [arena/7a7d9004-0fuye-jobs] job 20261216T214126-8f40 (comic) -\u003e ok: comic auto -\u003e ok: models-survey exit 0; comic-deploy exit 0; models-install exit 0; models-verify exit 0",
-                     "2026-12-21 15:26:06 [INFO] job kind=deskfix",
-                     "2026-12-21 15:26:28 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261216T214836-0c4d (deskfix) -\u003e ok: panel up | boot task trigger 1 | launched True | self-heal healthy | branch arena/90e5f729-0fuye",
                      "2026-12-21 15:27:30 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-21 15:27:39 [INFO] job kind=comic",
                      "2026-12-21 15:27:44 [INFO] peer hukeying85-ux/0fuye#arena/4e1c3d5c-0fuye [arena/7a7d9004-0fuye-jobs] job 20261217T015555-5356 (comic) -\u003e ok: comic auto -\u003e ok: models-survey exit 0; comic-deploy exit 0; models-install exit 0; models-verify exit 0",
@@ -238,10 +233,15 @@
                      "2026-12-21 16:36:39 [INFO] job kind=comfy",
                      "2026-12-21 16:49:09 [INFO] peer hukeying85-ux/0fuye#arena/4e1c3d5c-0fuye [arena/90e5f729-0fuye] job 20261215T010000-h006 (comfy) -\u003e ok: comfy wan_video -\u003e ok: Wan 2.2 weights incomplete; resumable download",
                      "2026-12-21 16:49:13 [INFO] job kind=comfy",
-                     "2026-12-21 16:49:16 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/90e5f729-0fuye] job 20261215T010000-h007 (comfy) -\u003e fail: comfy drive_stage -\u003e fail: comfy drive_stage -\u003e fail: ValueError: no completed West Trail Wan output found for west_wan4k"
+                     "2026-12-21 16:49:16 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/90e5f729-0fuye] job 20261215T010000-h007 (comfy) -\u003e fail: comfy drive_stage -\u003e fail: comfy drive_stage -\u003e fail: ValueError: no completed West Trail Wan output found for west_wan4k",
+                     "2026-12-21 16:50:42 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-21 16:50:49 [INFO] job kind=comfy",
+                     "2026-12-21 16:50:50 [INFO] peer hukeying85-ux/0fuye#arena/4e1c3d5c-0fuye [arena/90e5f729-0fuye] job 20261215T010000-h008 (comfy) -\u003e fail: comfy drive_stage -\u003e fail: comfy drive_stage -\u003e fail: ValueError: Google Drive mount is unavailable: I:\\我的云端硬盘",
+                     "2026-12-21 16:50:59 [INFO] job kind=deskfix",
+                     "2026-12-21 16:51:21 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261218T024937-6044 (deskfix) -\u003e ok: panel up | boot task trigger 1 | launched True | self-heal healthy | branch arena/90e5f729-0fuye"
                  ],
     "call_tail":  [
-                      "mailbox process starting: 2026-12-21T16:36:25"
+                      "mailbox process starting: 2026-12-21T16:50:36"
                   ],
     "peer_repos":  [
                        "hukeying85-ux/0fuye#arena/4e1c3d5c-0fuye",
@@ -470,19 +470,33 @@
     "target_receipt":  null,
     "processed":  [
                       {
-                          "id":  "20261215T010000-h006",
-                          "kind":  "comfy",
-                          "status":  "ok",
-                          "summary":  "comfy wan_video -\u003e ok: Wan 2.2 weights incomplete; resumable download"
-                      },
-                      {
-                          "id":  "20261215T010000-h007",
+                          "id":  "20261215T010000-h008",
                           "kind":  "comfy",
                           "status":  "fail",
-                          "summary":  "comfy drive_stage -\u003e fail: comfy drive_stage -\u003e fail: ValueError: no completed West Trail Wan output found for west_wan4k"
+                          "summary":  "comfy drive_stage -\u003e fail: comfy drive_stage -\u003e fail: ValueError: Google Drive mount is unavailable: I:\\我的云端硬盘"
+                      },
+                      {
+                          "id":  "20261218T024937-6044",
+                          "kind":  "deskfix",
+                          "status":  "ok",
+                          "summary":  "panel up | boot task trigger 1 | launched True | self-heal healthy | branch arena/90e5f729-0fuye"
                       }
                   ],
     "recent":  [
+                   {
+                       "id":  "20261215T010000-h008",
+                       "kind":  "comfy",
+                       "status":  "fail",
+                       "summary":  "comfy drive_stage -\u003e fail: comfy drive_stage -\u003e fail: ValueError: Google Drive mount is unavailable: I:\\我的云端硬盘",
+                       "finished_at":  "2026-12-21T16:50:50+08:00"
+                   },
+                   {
+                       "id":  "20261218T024937-6044",
+                       "kind":  "deskfix",
+                       "status":  "ok",
+                       "summary":  "panel up | boot task trigger 1 | launched True | self-heal healthy | branch arena/90e5f729-0fuye",
+                       "finished_at":  "2026-12-21T16:51:21+08:00"
+                   },
                    {
                        "id":  "20261215T010000-h006",
                        "kind":  "comfy",
@@ -608,20 +622,6 @@
                        "status":  "ok",
                        "summary":  "comfy embed -\u003e ok: embed: frames-4k.mp4, 14000000..15000000 of 15649853 bytes, more to come",
                        "finished_at":  "2026-12-21T15:31:51+08:00"
-                   },
-                   {
-                       "id":  "20261217T082129-3eb8",
-                       "kind":  "comic",
-                       "status":  "ok",
-                       "summary":  "comic auto -\u003e ok: models-survey exit 0; comic-deploy exit 0; models-install exit 0; models-verify exit 0",
-                       "finished_at":  "2026-12-21T15:29:48+08:00"
-                   },
-                   {
-                       "id":  "20261217T082837-e566",
-                       "kind":  "deskfix",
-                       "status":  "ok",
-                       "summary":  "panel up | boot task trigger 1 | launched True | self-heal healthy | branch arena/90e5f729-0fuye",
-                       "finished_at":  "2026-12-21T15:30:18+08:00"
                    }
                ]
 }
