@@ -1,6 +1,6 @@
 {
     "schema":  "cgmd.mailbox.worker.v1",
-    "generated_at":  "2026-12-22T07:43:06+08:00",
+    "generated_at":  "2026-12-22T07:46:55+08:00",
     "host":  "DESKTOP-IEUDGS5",
     "ref":  "hub/mailbox",
     "state":  "ran",
@@ -179,10 +179,6 @@
                      "selftest-20261221T144953":  1
                  },
     "log_tail":  [
-                     "2026-12-22 06:44:42 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-22 06:45:28 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-22 06:46:30 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-22 06:47:28 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-22 06:48:30 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-22 06:49:44 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-22 06:50:19 [WARN] peer hukeying85-ux/mu unreachable: hub/mailbox: fatal: unable to access \u0027https://github.com/hukeying85-ux/mu.git/\u0027: Empty reply from server",
@@ -238,10 +234,14 @@
                      "2026-12-22 07:39:30 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-22 07:40:29 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-22 07:41:29 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-22 07:42:29 [INFO] mailbox: 0 queued, running at most 1"
+                     "2026-12-22 07:42:29 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-22 07:43:44 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-22 07:44:28 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-22 07:45:31 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-22 07:46:29 [INFO] mailbox: 0 queued, running at most 1"
                  ],
     "call_tail":  [
-                      "mailbox process starting: 2026-12-22T07:42:24"
+                      "mailbox process starting: 2026-12-22T07:46:24"
                   ],
     "peer_repos":  [
                        "hukeying85-ux/0fuye#arena/4e1c3d5c-0fuye",
