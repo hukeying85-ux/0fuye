@@ -1,6 +1,6 @@
 {
     "schema":  "cgmd.mailbox.worker.v1",
-    "generated_at":  "2026-12-21T15:21:54+08:00",
+    "generated_at":  "2026-12-21T15:23:06+08:00",
     "host":  "DESKTOP-IEUDGS5",
     "ref":  "hub/mailbox",
     "state":  "ran",
@@ -179,11 +179,6 @@
                      "selftest-20261221T144953":  1
                  },
     "log_tail":  [
-                     "所在位置 C:\\cgmd\\0fuye\\skills\\cgmd-hub\\runner\\Invoke-CgmdMailbox.ps1:168 字符: 19",
-                     "+         $output = \u0026 git -C $Directory @GitArgs 2\u003e\u00261 | Out-String -Wid ...",
-                     "+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
-                     "    + CategoryInfo          : NotSpecified: (fatal: unable t...nnect to server:String) [], RemoteException",
-                     "    + FullyQualifiedErrorId : NativeCommandError",
                      "2026-12-21 13:42:08 [INFO] mailbox branch does not exist on origin yet, creating it",
                      "2026-12-21 13:42:11 [WARN] mailbox branch creation failed: git.exe : fatal: unable to access \u0027https://github.com/hukeying85-ux/0fuye.git/\u0027: Failed to connect to github.com port 443 via 127.0.0.1 after 2063 ms: Could not connect to server",
                      "所在位置 C:\\cgmd\\0fuye\\skills\\cgmd-hub\\runner\\Invoke-CgmdMailbox.ps1:168 字符: 19",
@@ -238,10 +233,15 @@
                      "2026-12-21 15:21:34 [INFO] job kind=comfy",
                      "2026-12-21 15:21:35 [INFO] peer hukeying85-ux/0fuye#arena/4e1c3d5c-0fuye [arena/90e5f729-0fuye] job 20261214T113555-g002a (comfy) -\u003e fail: comfy drive_stage -\u003e fail: comfy drive_stage -\u003e fail: ValueError: Google Drive mount is unavailable: I:\\我的云端硬盘",
                      "2026-12-21 15:21:38 [INFO] job kind=comfy",
-                     "2026-12-21 15:21:39 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/90e5f729-0fuye] job 20261214T113555-g003 (comfy) -\u003e ok: comfy embed -\u003e ok: embed: frames-4k.mp4, 10000000..11000000 of 15649853 bytes, more to come"
+                     "2026-12-21 15:21:39 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/90e5f729-0fuye] job 20261214T113555-g003 (comfy) -\u003e ok: comfy embed -\u003e ok: embed: frames-4k.mp4, 10000000..11000000 of 15649853 bytes, more to come",
+                     "2026-12-21 15:22:30 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-21 15:22:38 [INFO] job kind=comfy",
+                     "2026-12-21 15:22:39 [INFO] peer hukeying85-ux/0fuye#arena/4e1c3d5c-0fuye [arena/90e5f729-0fuye] job 20261214T113555-g004 (comfy) -\u003e ok: comfy embed -\u003e ok: embed: frames-4k.mp4, 11000000..12000000 of 15649853 bytes, more to come",
+                     "2026-12-21 15:22:43 [INFO] job kind=comfy",
+                     "2026-12-21 15:22:43 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/90e5f729-0fuye] job 20261214T113555-g005 (comfy) -\u003e ok: comfy embed -\u003e ok: embed: frames-4k.mp4, 12000000..13000000 of 15649853 bytes, more to come"
                  ],
     "call_tail":  [
-                      "mailbox process starting: 2026-12-21T15:21:24"
+                      "mailbox process starting: 2026-12-21T15:22:24"
                   ],
     "peer_repos":  [
                        "hukeying85-ux/0fuye#arena/4e1c3d5c-0fuye",
@@ -470,19 +470,33 @@
     "target_receipt":  null,
     "processed":  [
                       {
-                          "id":  "20261214T113555-g002a",
-                          "kind":  "comfy",
-                          "status":  "fail",
-                          "summary":  "comfy drive_stage -\u003e fail: comfy drive_stage -\u003e fail: ValueError: Google Drive mount is unavailable: I:\\我的云端硬盘"
-                      },
-                      {
-                          "id":  "20261214T113555-g003",
+                          "id":  "20261214T113555-g004",
                           "kind":  "comfy",
                           "status":  "ok",
-                          "summary":  "comfy embed -\u003e ok: embed: frames-4k.mp4, 10000000..11000000 of 15649853 bytes, more to come"
+                          "summary":  "comfy embed -\u003e ok: embed: frames-4k.mp4, 11000000..12000000 of 15649853 bytes, more to come"
+                      },
+                      {
+                          "id":  "20261214T113555-g005",
+                          "kind":  "comfy",
+                          "status":  "ok",
+                          "summary":  "comfy embed -\u003e ok: embed: frames-4k.mp4, 12000000..13000000 of 15649853 bytes, more to come"
                       }
                   ],
     "recent":  [
+                   {
+                       "id":  "20261214T113555-g004",
+                       "kind":  "comfy",
+                       "status":  "ok",
+                       "summary":  "comfy embed -\u003e ok: embed: frames-4k.mp4, 11000000..12000000 of 15649853 bytes, more to come",
+                       "finished_at":  "2026-12-21T15:22:39+08:00"
+                   },
+                   {
+                       "id":  "20261214T113555-g005",
+                       "kind":  "comfy",
+                       "status":  "ok",
+                       "summary":  "comfy embed -\u003e ok: embed: frames-4k.mp4, 12000000..13000000 of 15649853 bytes, more to come",
+                       "finished_at":  "2026-12-21T15:22:43+08:00"
+                   },
                    {
                        "id":  "20261214T113555-g002a",
                        "kind":  "comfy",
@@ -608,20 +622,6 @@
                        "status":  "error",
                        "summary":  "peer request JSON could not be parsed",
                        "finished_at":  "2026-12-14T16:40:03+08:00"
-                   },
-                   {
-                       "id":  "20261214T081900-a010",
-                       "kind":  "unknown",
-                       "status":  "error",
-                       "summary":  "peer request JSON could not be parsed",
-                       "finished_at":  "2026-12-14T16:42:40+08:00"
-                   },
-                   {
-                       "id":  "20261214T080702-a009",
-                       "kind":  "krea2",
-                       "status":  "ok",
-                       "summary":  "krea2 experiments -\u003e ok: 3/3 Krea2 experiments generated",
-                       "finished_at":  "2026-12-14T16:33:39+08:00"
                    }
                ]
 }
