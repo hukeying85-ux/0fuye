@@ -1,6 +1,6 @@
 {
     "schema":  "cgmd.mailbox.worker.v1",
-    "generated_at":  "2026-12-21T15:52:28+08:00",
+    "generated_at":  "2026-12-21T16:27:20+08:00",
     "host":  "DESKTOP-IEUDGS5",
     "ref":  "hub/mailbox",
     "state":  "ran",
@@ -179,11 +179,6 @@
                      "selftest-20261221T144953":  1
                  },
     "log_tail":  [
-                     "2026-12-21 15:04:41 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-21 15:06:54 [INFO] job kind=comic",
-                     "2026-12-21 15:06:59 [INFO] peer hukeying85-ux/0fuye#arena/4e1c3d5c-0fuye [arena/7a7d9004-0fuye-jobs] job 20261216T013122-8eae (comic) -\u003e ok: comic auto -\u003e ok: models-survey exit 0; comic-deploy exit 0; models-install exit 0; models-verify exit 0",
-                     "2026-12-21 15:09:15 [INFO] job kind=deskfix",
-                     "2026-12-21 15:09:43 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261216T013833-5779 (deskfix) -\u003e ok: panel up | boot task trigger 1 | launched True | self-heal healthy | branch arena/7de2a812-0fuye",
                      "2026-12-21 15:13:39 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-21 15:13:55 [INFO] job kind=ping",
                      "2026-12-21 15:13:55 [INFO] peer hukeying85-ux/0fuye#arena/4e1c3d5c-0fuye [arena/7de2a812-0fuye-jobs] job 20261215T081207-8678 (ping) -\u003e ok: DESKTOP-IEUDGS5 alive, gmx 2025.1, 1 gpu(s)",
@@ -238,10 +233,15 @@
                      "2026-12-21 15:38:50 [INFO] job kind=krea2",
                      "2026-12-21 15:48:03 [INFO] peer hukeying85-ux/0fuye#arena/4e1c3d5c-0fuye [arena/90e5f729-0fuye] job 20261215T010000-h002 (krea2) -\u003e ok: krea2 experiments -\u003e ok: 1/1 Krea2 experiments generated",
                      "2026-12-21 15:48:07 [INFO] job kind=krea2",
-                     "2026-12-21 15:52:03 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/90e5f729-0fuye] job 20261215T010000-h003 (krea2) -\u003e ok: krea2 experiments -\u003e ok: 1/1 Krea2 experiments generated"
+                     "2026-12-21 15:52:03 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/90e5f729-0fuye] job 20261215T010000-h003 (krea2) -\u003e ok: krea2 experiments -\u003e ok: 1/1 Krea2 experiments generated",
+                     "2026-12-21 15:53:42 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-21 15:53:51 [INFO] job kind=krea2",
+                     "2026-12-21 15:57:47 [INFO] peer hukeying85-ux/0fuye#arena/4e1c3d5c-0fuye [arena/90e5f729-0fuye] job 20261215T010000-h004 (krea2) -\u003e ok: krea2 experiments -\u003e ok: 1/1 Krea2 experiments generated",
+                     "2026-12-21 15:57:50 [INFO] job kind=comfy",
+                     "2026-12-21 16:26:55 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/90e5f729-0fuye] job 20261215T010000-h005 (comfy) -\u003e ok: comfy wan_video -\u003e ok: Wan 2.2 weights incomplete; resumable download"
                  ],
     "call_tail":  [
-                      "mailbox process starting: 2026-12-21T15:38:36"
+                      "mailbox process starting: 2026-12-21T15:53:36"
                   ],
     "peer_repos":  [
                        "hukeying85-ux/0fuye#arena/4e1c3d5c-0fuye",
@@ -470,19 +470,33 @@
     "target_receipt":  null,
     "processed":  [
                       {
-                          "id":  "20261215T010000-h002",
+                          "id":  "20261215T010000-h004",
                           "kind":  "krea2",
                           "status":  "ok",
                           "summary":  "krea2 experiments -\u003e ok: 1/1 Krea2 experiments generated"
                       },
                       {
-                          "id":  "20261215T010000-h003",
-                          "kind":  "krea2",
+                          "id":  "20261215T010000-h005",
+                          "kind":  "comfy",
                           "status":  "ok",
-                          "summary":  "krea2 experiments -\u003e ok: 1/1 Krea2 experiments generated"
+                          "summary":  "comfy wan_video -\u003e ok: Wan 2.2 weights incomplete; resumable download"
                       }
                   ],
     "recent":  [
+                   {
+                       "id":  "20261215T010000-h004",
+                       "kind":  "krea2",
+                       "status":  "ok",
+                       "summary":  "krea2 experiments -\u003e ok: 1/1 Krea2 experiments generated",
+                       "finished_at":  "2026-12-21T15:57:47+08:00"
+                   },
+                   {
+                       "id":  "20261215T010000-h005",
+                       "kind":  "comfy",
+                       "status":  "ok",
+                       "summary":  "comfy wan_video -\u003e ok: Wan 2.2 weights incomplete; resumable download",
+                       "finished_at":  "2026-12-21T16:26:55+08:00"
+                   },
                    {
                        "id":  "20261215T010000-h002",
                        "kind":  "krea2",
@@ -608,20 +622,6 @@
                        "status":  "ok",
                        "summary":  "comfy embed -\u003e ok: embed: frames-4k.mp4, 10000000..11000000 of 15649853 bytes, more to come",
                        "finished_at":  "2026-12-21T15:21:39+08:00"
-                   },
-                   {
-                       "id":  "20261214T113555-g001",
-                       "kind":  "comfy",
-                       "status":  "ok",
-                       "summary":  "comfy embed -\u003e ok: embed: frames-4k.mp4, 8000000..9000000 of 15649853 bytes, more to come",
-                       "finished_at":  "2026-12-21T15:19:03+08:00"
-                   },
-                   {
-                       "id":  "20261214T113555-g002",
-                       "kind":  "comfy",
-                       "status":  "ok",
-                       "summary":  "comfy embed -\u003e ok: embed: frames-4k.mp4, 9000000..10000000 of 15649853 bytes, more to come",
-                       "finished_at":  "2026-12-21T15:19:07+08:00"
                    }
                ]
 }

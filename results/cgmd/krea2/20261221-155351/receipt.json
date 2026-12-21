@@ -1,0 +1,52 @@
+{
+  "schema": "cgmd.krea2.experiments.v1",
+  "ok": true,
+  "experiments": [
+    {
+      "name": "west_new01_1792",
+      "width": 1792,
+      "height": 1008,
+      "denoise": 0.38,
+      "seed": 88121501,
+      "steps": 12,
+      "cfg": 1.0,
+      "sampler": "res_multistep",
+      "scheduler": "simple",
+      "prompt": "An original cinematic gothic anime portrait of an elegant adult woman with flowing black hair, crimson roses and white lilies, iridescent butterfly wings, dark teal and gold jewelry, intricate black lace, luminous skin, precise eyes and eyelashes, layered shadows, soft red bounce light and cool cyan rim light, balanced close-up, clear silhouette, rich material detail. Kani2reR, masterpiece, very aesthetic.",
+      "loras": [
+        {
+          "name": "Krea_2_in_real_krea2_3320272_epoch_20.safetensors",
+          "strength_model": 0.7,
+          "strength_clip": 0.7,
+          "requested_name": "anime_in_real"
+        },
+        {
+          "name": "krea2-masterpieces-v51.safetensors",
+          "strength_model": 1.0,
+          "strength_clip": 1.0,
+          "requested_name": "masterpiece"
+        }
+      ],
+      "shift": 3.1,
+      "ok": true,
+      "started_at": "2026-12-21T07:54:14Z",
+      "prompt_id": "64f52f79-9747-4e33-82af-060cdc0c0a7d",
+      "sample": "C:\\cgmd\\0fuye\\media\\krea2\\20261221-155351\\krea2_west_new01_1792_seed88121501_1792x1008_denoise0_38_steps12_res_multistep_lora2-b29e0d.png",
+      "bytes": 2080025,
+      "sha256": "94af0e442d40b2d9f7f0da408e1bd8259cba7cba4915b36f6978b0eaf313fb08",
+      "seconds": 212.86
+    }
+  ],
+  "source": "C:\\cgmd\\0fuye\\media\\refs\\douyin\\20261209-103206\\原片_01_3840x2160.jpg",
+  "source_sha256": "3ab73157f18dbbeb45664e7b4feedc025bc9c14dd2ecf7be0e7d3693a10f2e80",
+  "prompt": "An original cinematic gothic anime portrait of an elegant adult woman with flowing black hair, crimson roses and white lilies, iridescent butterfly wings, dark teal and gold jewelry, intricate black lace, luminous skin, precise eyes and eyelashes, layered shadows, soft red bounce light and cool cyan rim light, balanced close-up, clear silhouette, rich material detail. Kani2reR, masterpiece, very aesthetic.",
+  "model": "krea2_turbo_fp8_scaled.safetensors",
+  "text_encoder": "qwen3vl_4b_fp8_scaled.safetensors",
+  "vae": "qwen_image_vae.safetensors",
+  "loras": [
+    "Krea_2_in_real_krea2_3320272_epoch_20.safetensors",
+    "krea2-masterpieces-v51.safetensors"
+  ],
+  "summary": "1/1 Krea2 experiments generated",
+  "seconds": 235.21
+}
