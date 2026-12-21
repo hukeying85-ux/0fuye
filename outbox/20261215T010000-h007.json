@@ -1,0 +1,45 @@
+{
+    "schema":  "cgmd.mailbox.result.v1",
+    "id":  "20261215T010000-h007",
+    "kind":  "comfy",
+    "status":  "fail",
+    "summary":  "comfy drive_stage -\u003e fail: comfy drive_stage -\u003e fail: ValueError: no completed West Trail Wan output found for west_wan4k",
+    "detail":  {
+                   "action":  "drive_stage",
+                   "status":  "fail",
+                   "python":  "py -3",
+                   "rundir":  "F:\\cgmd\\runs\\comfy-20261221-164913",
+                   "apps_root":  "F:\\apps\\ComfyUI",
+                   "model_root":  "F:\\cgmd\\models\\ComfyUI\\models",
+                   "work":  "F:\\cgmd\\comfy",
+                   "prompt":  "anime style, a high school girl by the window, cel shading, soft light",
+                   "size":  512,
+                   "steps":  12,
+                   "seed":  42,
+                   "seconds":  2.6,
+                   "budget_s":  900,
+                   "command":  "py -3 \"C:\\cgmd\\0fuye\\skills\\cgmd-hub\\scripts\\deploy_comfy.py\" --action drive_stage --apps \"F:\\apps\\ComfyUI\" --work \"F:\\cgmd\\comfy\" --models \"F:\\cgmd\\models\\ComfyUI\\models\" --deadline-seconds 810 --size 512 --steps 12 --seed 42 --prompt \"anime style, a high school girl by the window, cel shading, soft light\" --outdir \"F:\\cgmd\\runs\\comfy-20261221-164913\\preview\" --file \"latest:west_wan4k\" --drive-filename \"west-trail-wan-4k.mp4\" --out \"F:\\cgmd\\runs\\comfy-20261221-164913\\comfy-receipt.json\" --quiet",
+                   "receipt":  {
+                                   "schema":  "cgmd.comfy.v1",
+                                   "action":  "drive_stage",
+                                   "apps":  "F:\\apps\\ComfyUI",
+                                   "work":  "F:\\cgmd\\comfy",
+                                   "stages":  [
+
+                                              ],
+                                   "ok":  false,
+                                   "error":  "ValueError: no completed West Trail Wan output found for west_wan4k",
+                                   "summary":  "comfy drive_stage -\u003e fail: ValueError: no completed West Trail Wan output found for west_wan4k"
+                               }
+               },
+    "logs_tail":  [
+                      "CGMD_EXIT_CODE=1 "
+                  ],
+    "note":  "Stage new West Trail output to Drive sync folder.",
+    "requested_by":  "user",
+    "peer":  "hukeying85-ux/0fuye#arena/7ed6241a-0fuye",
+    "worker":  "DESKTOP-IEUDGS5",
+    "started_at":  "2026-12-21T16:49:13+08:00",
+    "finished_at":  "2026-12-21T16:49:16+08:00",
+    "seconds":  2.73
+}
