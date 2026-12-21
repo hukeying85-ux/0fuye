@@ -1,6 +1,6 @@
 {
     "schema":  "cgmd.mailbox.worker.v1",
-    "generated_at":  "2026-12-22T06:41:55+08:00",
+    "generated_at":  "2026-12-22T06:44:05+08:00",
     "host":  "DESKTOP-IEUDGS5",
     "ref":  "hub/mailbox",
     "state":  "ran",
@@ -179,8 +179,6 @@
                      "selftest-20261221T144953":  1
                  },
     "log_tail":  [
-                     "2026-12-22 05:45:28 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-22 05:46:30 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-22 05:47:39 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-22 05:48:28 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-22 05:49:30 [INFO] mailbox: 0 queued, running at most 1",
@@ -238,10 +236,12 @@
                      "2026-12-22 06:38:29 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-22 06:39:44 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-22 06:40:30 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-22 06:41:30 [INFO] mailbox: 0 queued, running at most 1"
+                     "2026-12-22 06:41:30 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-22 06:42:29 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-22 06:43:28 [INFO] mailbox: 0 queued, running at most 1"
                  ],
     "call_tail":  [
-                      "mailbox process starting: 2026-12-22T06:41:24"
+                      "mailbox process starting: 2026-12-22T06:43:23"
                   ],
     "peer_repos":  [
                        "hukeying85-ux/0fuye#arena/4e1c3d5c-0fuye",
