@@ -1,6 +1,6 @@
 {
     "schema":  "cgmd.mailbox.worker.v1",
-    "generated_at":  "2026-12-21T22:37:57+08:00",
+    "generated_at":  "2026-12-21T22:41:55+08:00",
     "host":  "DESKTOP-IEUDGS5",
     "ref":  "hub/mailbox",
     "state":  "ran",
@@ -179,9 +179,6 @@
                      "selftest-20261221T144953":  1
                  },
     "log_tail":  [
-                     "2026-12-21 21:30:49 [INFO] peer hukeying85-ux/0fuye#arena/4e1c3d5c-0fuye [arena/7a7d9004-0fuye-jobs] job 20261221T132958-ee19 (comic) -\u003e ok: comic auto -\u003e ok: models-survey exit 0; comic-deploy exit 0; models-install exit 0; models-verify exit 0",
-                     "2026-12-21 21:32:43 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-21 21:33:30 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-21 21:34:30 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-21 21:36:31 [WARN] peer hukeying85-ux/0fuye#arena/4e1c3d5c-0fuye fetch failed: git timed out after 116 s",
                      "2026-12-21 21:37:30 [INFO] mailbox: 0 queued, running at most 1",
@@ -238,10 +235,13 @@
                      "2026-12-21 22:34:31 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-21 22:35:31 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-21 22:36:31 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-21 22:37:31 [INFO] mailbox: 0 queued, running at most 1"
+                     "2026-12-21 22:37:31 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-21 22:38:46 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-21 22:40:32 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-21 22:41:29 [INFO] mailbox: 0 queued, running at most 1"
                  ],
     "call_tail":  [
-                      "mailbox process starting: 2026-12-21T22:37:25"
+                      "mailbox process starting: 2026-12-21T22:41:24"
                   ],
     "peer_repos":  [
                        "hukeying85-ux/0fuye#arena/4e1c3d5c-0fuye",
