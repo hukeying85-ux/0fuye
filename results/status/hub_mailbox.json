@@ -1,6 +1,6 @@
 {
     "schema":  "cgmd.mailbox.worker.v1",
-    "generated_at":  "2026-12-21T19:46:31+08:00",
+    "generated_at":  "2026-12-21T19:50:57+08:00",
     "host":  "DESKTOP-IEUDGS5",
     "ref":  "hub/mailbox",
     "state":  "ran",
@@ -179,10 +179,6 @@
                      "selftest-20261221T144953":  1
                  },
     "log_tail":  [
-                     "2026-12-21 18:42:30 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-21 18:43:31 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-21 18:44:31 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-21 18:45:30 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-21 18:46:47 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-21 18:47:30 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-21 18:48:31 [INFO] mailbox: 0 queued, running at most 1",
@@ -238,10 +234,14 @@
                      "2026-12-21 19:42:30 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-21 19:43:30 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-21 19:44:32 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-21 19:45:48 [INFO] mailbox: 0 queued, running at most 1"
+                     "2026-12-21 19:45:48 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-21 19:47:30 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-21 19:48:32 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-21 19:49:32 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-21 19:50:30 [INFO] mailbox: 0 queued, running at most 1"
                  ],
     "call_tail":  [
-                      "mailbox process starting: 2026-12-21T19:45:42"
+                      "mailbox process starting: 2026-12-21T19:50:24"
                   ],
     "peer_repos":  [
                        "hukeying85-ux/0fuye#arena/4e1c3d5c-0fuye",
