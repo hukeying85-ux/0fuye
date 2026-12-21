@@ -1,0 +1,52 @@
+{
+  "schema": "cgmd.krea2.experiments.v1",
+  "ok": true,
+  "experiments": [
+    {
+      "name": "west_new04_1792",
+      "width": 1792,
+      "height": 1008,
+      "denoise": 0.38,
+      "seed": 88121504,
+      "steps": 12,
+      "cfg": 1.0,
+      "sampler": "res_multistep",
+      "scheduler": "simple",
+      "prompt": "An original dark baroque anime portrait of an elegant adult woman with blue-black hair, emerald eye makeup and a peacock feather fan, jewel-like iridescent feather barbs, ornate gold jewelry, black lace, ruby accents, dramatic side lighting and a restrained teal rim, deep layered shadows, luminous skin, delicate eyelashes, expressive eyes, three-quarter close-up, clear face and silhouette. Kani2reR, masterpiece, very aesthetic.",
+      "loras": [
+        {
+          "name": "Krea_2_in_real_krea2_3320272_epoch_20.safetensors",
+          "strength_model": 0.7,
+          "strength_clip": 0.7,
+          "requested_name": "anime_in_real"
+        },
+        {
+          "name": "krea2-masterpieces-v51.safetensors",
+          "strength_model": 1.0,
+          "strength_clip": 1.0,
+          "requested_name": "masterpiece"
+        }
+      ],
+      "shift": 3.1,
+      "ok": true,
+      "started_at": "2026-12-21T07:48:29Z",
+      "prompt_id": "451894e5-f3e0-42ef-b32a-a71929c8af28",
+      "sample": "C:\\cgmd\\0fuye\\media\\krea2\\20261221-154807\\krea2_west_new04_1792_seed88121504_1792x1008_denoise0_38_steps12_res_multistep_lora2-b29e0d.png",
+      "bytes": 2387696,
+      "sha256": "a39c20101f0fc9a3f1c6bee37c2ce763e1e9491bf7a8971b13dd3ee6229196fb",
+      "seconds": 212.98
+    }
+  ],
+  "source": "C:\\cgmd\\0fuye\\media\\refs\\douyin\\20261209-103206\\原片_04_3840x2160.jpg",
+  "source_sha256": "66d7c8d46a2896f5c6508de9b8bb518c3d7b10f91a0bb040525352feb3561d6b",
+  "prompt": "An original dark baroque anime portrait of an elegant adult woman with blue-black hair, emerald eye makeup and a peacock feather fan, jewel-like iridescent feather barbs, ornate gold jewelry, black lace, ruby accents, dramatic side lighting and a restrained teal rim, deep layered shadows, luminous skin, delicate eyelashes, expressive eyes, three-quarter close-up, clear face and silhouette. Kani2reR, masterpiece, very aesthetic.",
+  "model": "krea2_turbo_fp8_scaled.safetensors",
+  "text_encoder": "qwen3vl_4b_fp8_scaled.safetensors",
+  "vae": "qwen_image_vae.safetensors",
+  "loras": [
+    "Krea_2_in_real_krea2_3320272_epoch_20.safetensors",
+    "krea2-masterpieces-v51.safetensors"
+  ],
+  "summary": "1/1 Krea2 experiments generated",
+  "seconds": 235.33
+}
