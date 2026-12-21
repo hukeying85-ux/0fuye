@@ -1,6 +1,6 @@
 {
     "schema":  "cgmd.mailbox.worker.v1",
-    "generated_at":  "2026-12-21T16:31:41+08:00",
+    "generated_at":  "2026-12-21T16:33:32+08:00",
     "host":  "DESKTOP-IEUDGS5",
     "ref":  "hub/mailbox",
     "state":  "ran",
@@ -179,11 +179,6 @@
                      "selftest-20261221T144953":  1
                  },
     "log_tail":  [
-                     "2026-12-21 15:21:30 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-21 15:21:34 [INFO] job kind=comfy",
-                     "2026-12-21 15:21:35 [INFO] peer hukeying85-ux/0fuye#arena/4e1c3d5c-0fuye [arena/90e5f729-0fuye] job 20261214T113555-g002a (comfy) -\u003e fail: comfy drive_stage -\u003e fail: comfy drive_stage -\u003e fail: ValueError: Google Drive mount is unavailable: I:\\我的云端硬盘",
-                     "2026-12-21 15:21:38 [INFO] job kind=comfy",
-                     "2026-12-21 15:21:39 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/90e5f729-0fuye] job 20261214T113555-g003 (comfy) -\u003e ok: comfy embed -\u003e ok: embed: frames-4k.mp4, 10000000..11000000 of 15649853 bytes, more to come",
                      "2026-12-21 15:22:30 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-21 15:22:38 [INFO] job kind=comfy",
                      "2026-12-21 15:22:39 [INFO] peer hukeying85-ux/0fuye#arena/4e1c3d5c-0fuye [arena/90e5f729-0fuye] job 20261214T113555-g004 (comfy) -\u003e ok: comfy embed -\u003e ok: embed: frames-4k.mp4, 11000000..12000000 of 15649853 bytes, more to come",
@@ -238,10 +233,15 @@
                      "2026-12-21 16:30:40 [INFO] job kind=deskfix",
                      "2026-12-21 16:31:02 [INFO] peer hukeying85-ux/0fuye#arena/4e1c3d5c-0fuye [arena/7a7d9004-0fuye-jobs] job 20261217T152908-469f (deskfix) -\u003e ok: panel up | boot task trigger 1 | launched True | self-heal healthy | branch arena/90e5f729-0fuye",
                      "2026-12-21 16:31:11 [INFO] job kind=comic",
-                     "2026-12-21 16:31:15 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261217T195709-d09f (comic) -\u003e ok: comic auto -\u003e ok: models-survey exit 0; comic-deploy exit 0; models-install exit 0; models-verify exit 0"
+                     "2026-12-21 16:31:15 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261217T195709-d09f (comic) -\u003e ok: comic auto -\u003e ok: models-survey exit 0; comic-deploy exit 0; models-install exit 0; models-verify exit 0",
+                     "2026-12-21 16:32:31 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-21 16:32:44 [INFO] job kind=deskfix",
+                     "2026-12-21 16:33:06 [INFO] peer hukeying85-ux/0fuye#arena/4e1c3d5c-0fuye [arena/7a7d9004-0fuye-jobs] job 20261217T200419-ceca (deskfix) -\u003e ok: panel up | boot task trigger 1 | launched True | self-heal healthy | branch arena/90e5f729-0fuye",
+                     "2026-12-21 16:33:14 [INFO] job kind=comic",
+                     "2026-12-21 16:33:19 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261217T233518-f855 (comic) -\u003e ok: comic auto -\u003e ok: models-survey exit 0; comic-deploy exit 0; models-install exit 0; models-verify exit 0"
                  ],
     "call_tail":  [
-                      "mailbox process starting: 2026-12-21T16:30:25"
+                      "mailbox process starting: 2026-12-21T16:32:25"
                   ],
     "peer_repos":  [
                        "hukeying85-ux/0fuye#arena/4e1c3d5c-0fuye",
@@ -470,19 +470,33 @@
     "target_receipt":  null,
     "processed":  [
                       {
-                          "id":  "20261217T152908-469f",
+                          "id":  "20261217T200419-ceca",
                           "kind":  "deskfix",
                           "status":  "ok",
                           "summary":  "panel up | boot task trigger 1 | launched True | self-heal healthy | branch arena/90e5f729-0fuye"
                       },
                       {
-                          "id":  "20261217T195709-d09f",
+                          "id":  "20261217T233518-f855",
                           "kind":  "comic",
                           "status":  "ok",
                           "summary":  "comic auto -\u003e ok: models-survey exit 0; comic-deploy exit 0; models-install exit 0; models-verify exit 0"
                       }
                   ],
     "recent":  [
+                   {
+                       "id":  "20261217T200419-ceca",
+                       "kind":  "deskfix",
+                       "status":  "ok",
+                       "summary":  "panel up | boot task trigger 1 | launched True | self-heal healthy | branch arena/90e5f729-0fuye",
+                       "finished_at":  "2026-12-21T16:33:06+08:00"
+                   },
+                   {
+                       "id":  "20261217T233518-f855",
+                       "kind":  "comic",
+                       "status":  "ok",
+                       "summary":  "comic auto -\u003e ok: models-survey exit 0; comic-deploy exit 0; models-install exit 0; models-verify exit 0",
+                       "finished_at":  "2026-12-21T16:33:19+08:00"
+                   },
                    {
                        "id":  "20261217T152908-469f",
                        "kind":  "deskfix",
@@ -608,20 +622,6 @@
                        "status":  "ok",
                        "summary":  "panel up | boot task trigger 1 | launched True | self-heal healthy | branch arena/90e5f729-0fuye",
                        "finished_at":  "2026-12-21T15:26:28+08:00"
-                   },
-                   {
-                       "id":  "20261216T125311-dda2",
-                       "kind":  "comic",
-                       "status":  "ok",
-                       "summary":  "comic auto -\u003e ok: models-survey exit 0; comic-deploy exit 0; models-install exit 0; models-verify exit 0",
-                       "finished_at":  "2026-12-21T15:23:44+08:00"
-                   },
-                   {
-                       "id":  "20261216T130018-fcfb",
-                       "kind":  "deskfix",
-                       "status":  "ok",
-                       "summary":  "panel up | boot task trigger 1 | launched True | self-heal healthy | branch arena/90e5f729-0fuye",
-                       "finished_at":  "2026-12-21T15:24:15+08:00"
                    }
                ]
 }
