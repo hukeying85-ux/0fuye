@@ -1,6 +1,6 @@
 {
     "schema":  "cgmd.mailbox.worker.v1",
-    "generated_at":  "2026-12-21T23:55:31+08:00",
+    "generated_at":  "2026-12-21T23:58:58+08:00",
     "host":  "DESKTOP-IEUDGS5",
     "ref":  "hub/mailbox",
     "state":  "ran",
@@ -179,10 +179,6 @@
                      "selftest-20261221T144953":  1
                  },
     "log_tail":  [
-                     "2026-12-21 22:51:32 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-21 22:52:29 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-21 22:53:31 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-21 22:54:33 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-21 22:55:48 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-21 22:56:29 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-21 22:57:30 [INFO] mailbox: 0 queued, running at most 1",
@@ -238,10 +234,14 @@
                      "2026-12-21 23:50:31 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-21 23:52:30 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-21 23:53:29 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-21 23:55:04 [INFO] mailbox: 0 queued, running at most 1"
+                     "2026-12-21 23:55:04 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-21 23:56:31 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-21 23:57:29 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-21 23:58:31 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-21 23:58:58 [WARN] peer hukeying85-ux/AgentArena unreachable: hub/mailbox: fatal: unable to access \u0027https://github.com/hukeying85-ux/AgentArena.git/\u0027: schannel: next InitializeSecurityContext failed: SEC_E_ILLEGAL_MESSAGE (0x80090326) "
                  ],
     "call_tail":  [
-                      "mailbox process starting: 2026-12-21T23:54:59"
+                      "mailbox process starting: 2026-12-21T23:58:25"
                   ],
     "peer_repos":  [
                        "hukeying85-ux/0fuye#arena/4e1c3d5c-0fuye",
@@ -453,9 +453,9 @@
                   },
                   {
                       "peer":  "hukeying85-ux/AgentArena",
-                      "status":  "waiting",
+                      "status":  "unreachable",
                       "ran":  0,
-                      "note":  "hub/mailbox: branch not published yet",
+                      "note":  "hub/mailbox: fatal: unable to access \u0027https://github.com/hukeying85-ux/AgentArena.git/\u0027: schannel: next InitializeSecurityContext failed: SEC_E_ILLEGAL_MESSAGE (0x80090326) ",
                       "refs":  [
                                    "hub/mailbox",
                                    "arena/01a090f5-agentarena",
