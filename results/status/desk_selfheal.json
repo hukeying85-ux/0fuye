@@ -1,65 +1,63 @@
 {
     "schema":  "cgmd.desk.selfheal.v1",
-    "generated_at":  "2026-12-21T14:49:45+08:00",
+    "generated_at":  "2026-12-21T14:52:06+08:00",
     "host":  "DESKTOP-IEUDGS5",
     "branch":  "arena/4e1c3d5c-0fuye",
-    "head":  "bc97e36b8",
-    "trigger":  "heal-request",
-    "status":  "repaired",
+    "head":  "20c492919",
+    "trigger":  "scheduled",
+    "status":  "warn",
     "repaired":  [
-                     "poll-task",
-                     "mailbox-recovery",
-                     "power"
+
                  ],
     "checks":  [
                    {
                        "name":  "poll-task",
-                       "status":  "repaired",
-                       "detail":  "last run -0.2 min ago (result 0), started now",
-                       "seconds":  1.38
+                       "status":  "ok",
+                       "detail":  "Ready, last run 0.2 min ago (result 0)",
+                       "seconds":  1.93
                    },
                    {
                        "name":  "watchdog-task",
                        "status":  "ok",
                        "detail":  "present, state Ready",
-                       "seconds":  0.79
+                       "seconds":  0.86
                    },
                    {
                        "name":  "poll-lock",
                        "status":  "ok",
-                       "detail":  "holder pid 22096 alive=True, age 0.2 min",
-                       "seconds":  0.05
+                       "detail":  "no poll lock",
+                       "seconds":  0
                    },
                    {
                        "name":  "mailbox",
                        "status":  "ok",
-                       "detail":  "worker state ran, queued 0",
-                       "seconds":  0.01
+                       "detail":  "worker state no-branch, queued 0",
+                       "seconds":  0
                    },
                    {
                        "name":  "poll-diagnostics",
                        "status":  "ok",
-                       "detail":  "worker report age 32.4 min",
-                       "seconds":  0.05
+                       "detail":  "worker report age 34.9 min",
+                       "seconds":  0.03
                    },
                    {
                        "name":  "mailbox-recovery",
-                       "status":  "repaired",
-                       "detail":  "started direct mailbox pid 3216; previous report age 32.4 min",
-                       "seconds":  6.76
+                       "status":  "warn",
+                       "detail":  "mailbox process already running (pid 3216); no duplicate launched",
+                       "seconds":  0.23
                    },
                    {
                        "name":  "power",
-                       "status":  "repaired",
-                       "detail":  "standby/hibernate timeouts on AC and DC set to 0 (never); a sleeping desk is a silent desk",
-                       "seconds":  0.19
+                       "status":  "ok",
+                       "detail":  "checked 2 min ago, AC sleep stays off",
+                       "seconds":  0.01
                    },
                    {
                        "name":  "panel",
                        "status":  "ok",
                        "detail":  "127.0.0.1:18765 answering",
-                       "seconds":  2.57
+                       "seconds":  3.09
                    }
                ],
-    "signature":  "{\"schema\":\"cgmd.desk.selfheal.v1\",\"generated_at\":\"2026-12-21T14:49:45+08:00\",\"host\":\"DESKTOP-IEUDGS5\",\"branch\":\"arena/4e1c3d5c-0fuye\",\"head\":\"bc97e36b8\",\"trigger\":\"heal-request\",\"status\":\"repaired\",\"repaired\":[\"poll-task\",\"mailbox-recovery\",\"power\"],\"checks\":[{\"name\":\"poll-task\",\"status\":\"repaired\",\"detail\":\"last run -0.2 min ago (result 0), started now\",\"seconds\":1.38},{\"name\":\"watchdog-task\",\"status\":\"ok\",\"detail\":\"present, state Ready\",\"seconds\":0.79},{\"name\":\"poll-lock\",\"status\":\"ok\",\"detail\":\"holder pid 22096 alive=True, age 0.2 min\",\"seconds\":0.05},{\"name\":\"mailbox\",\"status\":\"ok\",\"detail\":\"worker state ran, queued 0\",\"seconds\":0.01},{\"name\":\"poll-diagnostics\",\"status\":\"ok\",\"detail\":\"worker report age 32.4 min\",\"seconds\":0.05},{\"name\":\"mailbox-recovery\",\"status\":\"repaired\",\"detail\":\"started direct mailbox pid 3216; previous report age 32.4 min\",\"seconds\":6.76},{\"name\":\"power\",\"status\":\"repaired\",\"detail\":\"standby/hibernate timeouts on AC and DC set to 0 (never); a sleeping desk is a silent desk\",\"seconds\":0.19},{\"name\":\"panel\",\"status\":\"ok\",\"detail\":\"127.0.0.1:18765 answering\",\"seconds\":2.57}]}"
+    "signature":  "{\"schema\":\"cgmd.desk.selfheal.v1\",\"generated_at\":\"2026-12-21T14:52:06+08:00\",\"host\":\"DESKTOP-IEUDGS5\",\"branch\":\"arena/4e1c3d5c-0fuye\",\"head\":\"20c492919\",\"trigger\":\"scheduled\",\"status\":\"warn\",\"repaired\":[],\"checks\":[{\"name\":\"poll-task\",\"status\":\"ok\",\"detail\":\"Ready, last run 0.2 min ago (result 0)\",\"seconds\":1.93},{\"name\":\"watchdog-task\",\"status\":\"ok\",\"detail\":\"present, state Ready\",\"seconds\":0.86},{\"name\":\"poll-lock\",\"status\":\"ok\",\"detail\":\"no poll lock\",\"seconds\":0},{\"name\":\"mailbox\",\"status\":\"ok\",\"detail\":\"worker state no-branch, queued 0\",\"seconds\":0},{\"name\":\"poll-diagnostics\",\"status\":\"ok\",\"detail\":\"worker report age 34.9 min\",\"seconds\":0.03},{\"name\":\"mailbox-recovery\",\"status\":\"warn\",\"detail\":\"mailbox process already running (pid 3216); no duplicate launched\",\"seconds\":0.23},{\"name\":\"power\",\"status\":\"ok\",\"detail\":\"checked 2 min ago, AC sleep stays off\",\"seconds\":0.01},{\"name\":\"panel\",\"status\":\"ok\",\"detail\":\"127.0.0.1:18765 answering\",\"seconds\":3.09}]}"
 }
