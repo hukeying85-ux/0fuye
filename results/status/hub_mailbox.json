@@ -1,6 +1,6 @@
 {
     "schema":  "cgmd.mailbox.worker.v1",
-    "generated_at":  "2026-12-21T17:40:59+08:00",
+    "generated_at":  "2026-12-21T17:46:57+08:00",
     "host":  "DESKTOP-IEUDGS5",
     "ref":  "hub/mailbox",
     "state":  "ran",
@@ -179,11 +179,6 @@
                      "selftest-20261221T144953":  1
                  },
     "log_tail":  [
-                     "2026-12-21 17:04:53 [INFO] job kind=deskfix",
-                     "2026-12-21 17:05:17 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261219T185425-fe88 (deskfix) -\u003e fail: panel up | boot task trigger 1 | launched False | self-heal healthy | branch arena/90e5f729-0fuye",
-                     "2026-12-21 17:06:34 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-21 17:06:48 [INFO] job kind=comic",
-                     "2026-12-21 17:06:53 [INFO] peer hukeying85-ux/0fuye#arena/4e1c3d5c-0fuye [arena/7a7d9004-0fuye-jobs] job 20261219T220313-6553 (comic) -\u003e ok: comic auto -\u003e ok: models-survey exit 0; comic-deploy exit 0; models-install exit 0; models-verify exit 0",
                      "2026-12-21 17:07:02 [INFO] job kind=deskfix",
                      "2026-12-21 17:07:16 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261219T221023-eedd (deskfix) -\u003e fail: panel up | boot task trigger 1 | launched False | self-heal healthy | branch arena/90e5f729-0fuye",
                      "2026-12-21 17:08:40 [INFO] mailbox: 0 queued, running at most 1",
@@ -238,10 +233,15 @@
                      "2026-12-21 17:37:30 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-21 17:38:31 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-21 17:39:30 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-21 17:40:31 [INFO] mailbox: 0 queued, running at most 1"
+                     "2026-12-21 17:40:31 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-21 17:41:49 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-21 17:43:32 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-21 17:44:31 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-21 17:45:32 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-21 17:46:30 [INFO] mailbox: 0 queued, running at most 1"
                  ],
     "call_tail":  [
-                      "mailbox process starting: 2026-12-21T17:40:25"
+                      "mailbox process starting: 2026-12-21T17:46:24"
                   ],
     "peer_repos":  [
                        "hukeying85-ux/0fuye#arena/4e1c3d5c-0fuye",
