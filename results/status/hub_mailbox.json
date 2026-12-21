@@ -1,6 +1,6 @@
 {
     "schema":  "cgmd.mailbox.worker.v1",
-    "generated_at":  "2026-12-21T21:38:31+08:00",
+    "generated_at":  "2026-12-21T21:40:29+08:00",
     "host":  "DESKTOP-IEUDGS5",
     "ref":  "hub/mailbox",
     "state":  "ran",
@@ -179,7 +179,6 @@
                      "selftest-20261221T144953":  1
                  },
     "log_tail":  [
-                     "2026-12-21 20:36:32 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-21 20:37:29 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-21 20:38:29 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-21 20:39:29 [INFO] mailbox: 0 queued, running at most 1",
@@ -238,10 +237,11 @@
                      "2026-12-21 21:36:31 [WARN] peer hukeying85-ux/0fuye#arena/4e1c3d5c-0fuye fetch failed: git timed out after 116 s",
                      "2026-12-21 21:37:30 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-21 21:37:37 [INFO] job kind=deskfix",
-                     "2026-12-21 21:37:59 [INFO] peer hukeying85-ux/0fuye#arena/4e1c3d5c-0fuye [arena/7a7d9004-0fuye-jobs] job 20261221T133132-5a96 (deskfix) -\u003e fail: panel up | boot task trigger 1 | launched False | self-heal healthy | branch arena/90e5f729-0fuye"
+                     "2026-12-21 21:37:59 [INFO] peer hukeying85-ux/0fuye#arena/4e1c3d5c-0fuye [arena/7a7d9004-0fuye-jobs] job 20261221T133132-5a96 (deskfix) -\u003e fail: panel up | boot task trigger 1 | launched False | self-heal healthy | branch arena/90e5f729-0fuye",
+                     "2026-12-21 21:39:58 [INFO] mailbox: 0 queued, running at most 1"
                  ],
     "call_tail":  [
-                      "mailbox process starting: 2026-12-21T21:37:24"
+                      "mailbox process starting: 2026-12-21T21:39:53"
                   ],
     "peer_repos":  [
                        "hukeying85-ux/0fuye#arena/4e1c3d5c-0fuye",
@@ -257,8 +257,8 @@
     "peers":  [
                   {
                       "peer":  "hukeying85-ux/0fuye#arena/4e1c3d5c-0fuye",
-                      "status":  "ran",
-                      "ran":  1,
+                      "status":  "empty",
+                      "ran":  0,
                       "note":  "44 branch(es) scanned",
                       "refs":  [
                                    "arena/4e1c3d5c-0fuye",
@@ -469,12 +469,7 @@
     "target_job":  "",
     "target_receipt":  null,
     "processed":  [
-                      {
-                          "id":  "20261221T133132-5a96",
-                          "kind":  "deskfix",
-                          "status":  "fail",
-                          "summary":  "panel up | boot task trigger 1 | launched False | self-heal healthy | branch arena/90e5f729-0fuye"
-                      }
+
                   ],
     "recent":  [
                    {
