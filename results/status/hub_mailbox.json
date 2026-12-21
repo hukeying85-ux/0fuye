@@ -1,6 +1,6 @@
 {
     "schema":  "cgmd.mailbox.worker.v1",
-    "generated_at":  "2026-12-21T17:05:42+08:00",
+    "generated_at":  "2026-12-21T17:07:29+08:00",
     "host":  "DESKTOP-IEUDGS5",
     "ref":  "hub/mailbox",
     "state":  "ran",
@@ -179,11 +179,6 @@
                      "selftest-20261221T144953":  1
                  },
     "log_tail":  [
-                     "2026-12-21 16:30:31 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-21 16:30:40 [INFO] job kind=deskfix",
-                     "2026-12-21 16:31:02 [INFO] peer hukeying85-ux/0fuye#arena/4e1c3d5c-0fuye [arena/7a7d9004-0fuye-jobs] job 20261217T152908-469f (deskfix) -\u003e ok: panel up | boot task trigger 1 | launched True | self-heal healthy | branch arena/90e5f729-0fuye",
-                     "2026-12-21 16:31:11 [INFO] job kind=comic",
-                     "2026-12-21 16:31:15 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261217T195709-d09f (comic) -\u003e ok: comic auto -\u003e ok: models-survey exit 0; comic-deploy exit 0; models-install exit 0; models-verify exit 0",
                      "2026-12-21 16:32:31 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-21 16:32:44 [INFO] job kind=deskfix",
                      "2026-12-21 16:33:06 [INFO] peer hukeying85-ux/0fuye#arena/4e1c3d5c-0fuye [arena/7a7d9004-0fuye-jobs] job 20261217T200419-ceca (deskfix) -\u003e ok: panel up | boot task trigger 1 | launched True | self-heal healthy | branch arena/90e5f729-0fuye",
@@ -238,10 +233,15 @@
                      "2026-12-21 17:04:39 [INFO] job kind=comic",
                      "2026-12-21 17:04:44 [INFO] peer hukeying85-ux/0fuye#arena/4e1c3d5c-0fuye [arena/7a7d9004-0fuye-jobs] job 20261219T184716-a108 (comic) -\u003e ok: comic auto -\u003e ok: models-survey exit 0; comic-deploy exit 0; models-install exit 0; models-verify exit 0",
                      "2026-12-21 17:04:53 [INFO] job kind=deskfix",
-                     "2026-12-21 17:05:17 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261219T185425-fe88 (deskfix) -\u003e fail: panel up | boot task trigger 1 | launched False | self-heal healthy | branch arena/90e5f729-0fuye"
+                     "2026-12-21 17:05:17 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261219T185425-fe88 (deskfix) -\u003e fail: panel up | boot task trigger 1 | launched False | self-heal healthy | branch arena/90e5f729-0fuye",
+                     "2026-12-21 17:06:34 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-21 17:06:48 [INFO] job kind=comic",
+                     "2026-12-21 17:06:53 [INFO] peer hukeying85-ux/0fuye#arena/4e1c3d5c-0fuye [arena/7a7d9004-0fuye-jobs] job 20261219T220313-6553 (comic) -\u003e ok: comic auto -\u003e ok: models-survey exit 0; comic-deploy exit 0; models-install exit 0; models-verify exit 0",
+                     "2026-12-21 17:07:02 [INFO] job kind=deskfix",
+                     "2026-12-21 17:07:16 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261219T221023-eedd (deskfix) -\u003e fail: panel up | boot task trigger 1 | launched False | self-heal healthy | branch arena/90e5f729-0fuye"
                  ],
     "call_tail":  [
-                      "mailbox process starting: 2026-12-21T17:04:24"
+                      "mailbox process starting: 2026-12-21T17:06:27"
                   ],
     "peer_repos":  [
                        "hukeying85-ux/0fuye#arena/4e1c3d5c-0fuye",
@@ -470,19 +470,33 @@
     "target_receipt":  null,
     "processed":  [
                       {
-                          "id":  "20261219T184716-a108",
+                          "id":  "20261219T220313-6553",
                           "kind":  "comic",
                           "status":  "ok",
                           "summary":  "comic auto -\u003e ok: models-survey exit 0; comic-deploy exit 0; models-install exit 0; models-verify exit 0"
                       },
                       {
-                          "id":  "20261219T185425-fe88",
+                          "id":  "20261219T221023-eedd",
                           "kind":  "deskfix",
                           "status":  "fail",
                           "summary":  "panel up | boot task trigger 1 | launched False | self-heal healthy | branch arena/90e5f729-0fuye"
                       }
                   ],
     "recent":  [
+                   {
+                       "id":  "20261219T220313-6553",
+                       "kind":  "comic",
+                       "status":  "ok",
+                       "summary":  "comic auto -\u003e ok: models-survey exit 0; comic-deploy exit 0; models-install exit 0; models-verify exit 0",
+                       "finished_at":  "2026-12-21T17:06:53+08:00"
+                   },
+                   {
+                       "id":  "20261219T221023-eedd",
+                       "kind":  "deskfix",
+                       "status":  "fail",
+                       "summary":  "panel up | boot task trigger 1 | launched False | self-heal healthy | branch arena/90e5f729-0fuye",
+                       "finished_at":  "2026-12-21T17:07:16+08:00"
+                   },
                    {
                        "id":  "20261219T184716-a108",
                        "kind":  "comic",
@@ -608,20 +622,6 @@
                        "status":  "fail",
                        "summary":  "comfy drive_stage -\u003e fail: comfy drive_stage -\u003e fail: ValueError: no completed West Trail Wan output found for west_wan4k",
                        "finished_at":  "2026-12-21T16:49:16+08:00"
-                   },
-                   {
-                       "id":  "20261217T234228-343c",
-                       "kind":  "deskfix",
-                       "status":  "ok",
-                       "summary":  "panel up | boot task trigger 1 | launched True | self-heal healthy | branch arena/90e5f729-0fuye",
-                       "finished_at":  "2026-12-21T16:35:13+08:00"
-                   },
-                   {
-                       "id":  "20261218T024230-a5d2",
-                       "kind":  "comic",
-                       "status":  "ok",
-                       "summary":  "comic auto -\u003e ok: models-survey exit 0; comic-deploy exit 0; models-install exit 0; models-verify exit 0",
-                       "finished_at":  "2026-12-21T16:35:26+08:00"
                    }
                ]
 }
