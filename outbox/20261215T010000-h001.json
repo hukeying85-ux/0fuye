@@ -1,0 +1,75 @@
+{
+    "schema":  "cgmd.mailbox.result.v1",
+    "id":  "20261215T010000-h001",
+    "kind":  "krea2",
+    "status":  "ok",
+    "summary":  "krea2 experiments -\u003e ok: 1/1 Krea2 experiments generated",
+    "detail":  {
+                   "receipt":  {
+                                   "schema":  "cgmd.krea2.experiments.v1",
+                                   "ok":  true,
+                                   "experiments":  [
+                                                       {
+                                                           "name":  "west_new08_1792",
+                                                           "width":  1792,
+                                                           "height":  1024,
+                                                           "denoise":  0.38,
+                                                           "seed":  88121508,
+                                                           "steps":  12,
+                                                           "cfg":  1.0,
+                                                           "sampler":  "res_multistep",
+                                                           "scheduler":  "simple",
+                                                           "prompt":  "An original cinematic anime fantasy portrait of an elegant adult woman with silver hair and clear blue eyes, white lilies and crimson roses, translucent iridescent butterfly wings, dark teal night, fine flowing hair strands, luminous skin, intricate gold filigree and pearls, deep layered shadows, warm side light and cool blue rim light. Three-quarter close-up, airy negative space, poised expression, detailed eyelashes, clean readable silhouette. Kani2reR, masterpiece, very aesthetic.",
+                                                           "loras":  [
+                                                                         {
+                                                                             "name":  "Krea_2_in_real_krea2_3320272_epoch_20.safetensors",
+                                                                             "strength_model":  0.7,
+                                                                             "strength_clip":  0.7,
+                                                                             "requested_name":  "anime_in_real"
+                                                                         },
+                                                                         {
+                                                                             "name":  "krea2-masterpieces-v51.safetensors",
+                                                                             "strength_model":  1.0,
+                                                                             "strength_clip":  1.0,
+                                                                             "requested_name":  "masterpiece"
+                                                                         }
+                                                                     ],
+                                                           "shift":  3.1,
+                                                           "ok":  true,
+                                                           "started_at":  "2026-12-21T07:33:26Z",
+                                                           "prompt_id":  "89a47901-51aa-4a7d-b1d4-2031b4181c66",
+                                                           "sample":  "C:\\cgmd\\0fuye\\media\\krea2\\20261221-153238\\krea2_west_new08_1792_seed88121508_1792x1024_denoise0_38_steps12_res_multistep_lora2-b29e0d.png",
+                                                           "bytes":  2798864,
+                                                           "sha256":  "f2cf5bd31a7010dfd7de8667ede9e0f40fc167894bb438f724736ca043253bd5",
+                                                           "seconds":  209.16
+                                                       }
+                                                   ],
+                                   "source":  "C:\\cgmd\\0fuye\\media\\refs\\douyin\\20261209-103206\\原片_08_5376x3072.jpg",
+                                   "source_sha256":  "2d7c257dc942660e82f7bb13237669df06d62b62f03af853b095adb52e17631a",
+                                   "prompt":  "An original cinematic anime fantasy portrait of an elegant adult woman with silver hair and clear blue eyes, white lilies and crimson roses, translucent iridescent butterfly wings, dark teal night, fine flowing hair strands, luminous skin, intricate gold filigree and pearls, deep layered shadows, warm side light and cool blue rim light. Three-quarter close-up, airy negative space, poised expression, detailed eyelashes, clean readable silhouette. Kani2reR, masterpiece, very aesthetic.",
+                                   "model":  "krea2_turbo_fp8_scaled.safetensors",
+                                   "text_encoder":  "qwen3vl_4b_fp8_scaled.safetensors",
+                                   "vae":  "qwen_image_vae.safetensors",
+                                   "loras":  [
+                                                 "Krea_2_in_real_krea2_3320272_epoch_20.safetensors",
+                                                 "krea2-masterpieces-v51.safetensors"
+                                             ],
+                                   "summary":  "1/1 Krea2 experiments generated",
+                                   "seconds":  256.74
+                               },
+                   "exit_code":  0,
+                   "seconds":  256.9848745,
+                   "outdir":  "C:\\cgmd\\0fuye\\results\\cgmd\\krea2\\20261221-153238",
+                   "media_dir":  "C:\\cgmd\\0fuye\\media\\krea2\\20261221-153238"
+               },
+    "logs_tail":  [
+                      "CGMD_EXIT_CODE=0 "
+                  ],
+    "note":  "West Trail new Krea 2 art; ref 08; 1792x1024.",
+    "requested_by":  "user",
+    "peer":  "hukeying85-ux/0fuye#arena/7ed6241a-0fuye",
+    "worker":  "DESKTOP-IEUDGS5",
+    "started_at":  "2026-12-21T15:32:38+08:00",
+    "finished_at":  "2026-12-21T15:36:56+08:00",
+    "seconds":  257.21
+}
