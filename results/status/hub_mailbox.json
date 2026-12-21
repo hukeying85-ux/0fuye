@@ -1,6 +1,6 @@
 {
     "schema":  "cgmd.mailbox.worker.v1",
-    "generated_at":  "2026-12-21T15:04:15+08:00",
+    "generated_at":  "2026-12-21T15:12:44+08:00",
     "host":  "DESKTOP-IEUDGS5",
     "ref":  "hub/mailbox",
     "state":  "ran",
@@ -179,11 +179,6 @@
                      "selftest-20261221T144953":  1
                  },
     "log_tail":  [
-                     "+         $output = \u0026 git -C $Directory @GitArgs 2\u003e\u00261 | Out-String -Wid ...",
-                     "+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
-                     "    + CategoryInfo          : NotSpecified: (fatal: unable t...nnect to server:String) [], RemoteException",
-                     "    + FullyQualifiedErrorId : NativeCommandError",
-                     "2026-12-21 12:32:11 [INFO] mailbox unavailable this cycle",
                      "2026-12-21 13:07:06 [WARN] mailbox fetch failed: git.exe : fatal: unable to access \u0027https://github.com/hukeying85-ux/0fuye.git/\u0027: Failed to connect to github.com port 443 via 127.0.0.1 after 2080 ms: Could not connect to server",
                      "所在位置 C:\\cgmd\\0fuye\\skills\\cgmd-hub\\runner\\Invoke-CgmdMailbox.ps1:168 字符: 19",
                      "+         $output = \u0026 git -C $Directory @GitArgs 2\u003e\u00261 | Out-String -Wid ...",
@@ -238,10 +233,15 @@
                      "2026-12-21 14:58:40 [INFO] job kind=comic",
                      "2026-12-21 14:58:45 [INFO] peer hukeying85-ux/0fuye#arena/4e1c3d5c-0fuye [arena/7a7d9004-0fuye-jobs] job 20261215T053840-2f20 (comic) -\u003e ok: comic auto -\u003e ok: models-survey exit 0; comic-deploy exit 0; models-install exit 0; models-verify exit 0",
                      "2026-12-21 15:01:01 [INFO] job kind=deskfix",
-                     "2026-12-21 15:01:23 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261215T054551-d6c4 (deskfix) -\u003e ok: panel up | boot task trigger 1 | launched True | self-heal healthy | branch arena/7de2a812-0fuye"
+                     "2026-12-21 15:01:23 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261215T054551-d6c4 (deskfix) -\u003e ok: panel up | boot task trigger 1 | launched True | self-heal healthy | branch arena/7de2a812-0fuye",
+                     "2026-12-21 15:04:41 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-21 15:06:54 [INFO] job kind=comic",
+                     "2026-12-21 15:06:59 [INFO] peer hukeying85-ux/0fuye#arena/4e1c3d5c-0fuye [arena/7a7d9004-0fuye-jobs] job 20261216T013122-8eae (comic) -\u003e ok: comic auto -\u003e ok: models-survey exit 0; comic-deploy exit 0; models-install exit 0; models-verify exit 0",
+                     "2026-12-21 15:09:15 [INFO] job kind=deskfix",
+                     "2026-12-21 15:09:43 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261216T013833-5779 (deskfix) -\u003e ok: panel up | boot task trigger 1 | launched True | self-heal healthy | branch arena/7de2a812-0fuye"
                  ],
     "call_tail":  [
-                      "mailbox process starting: 2026-12-21T14:56:25"
+                      "mailbox process starting: 2026-12-21T15:04:35"
                   ],
     "peer_repos":  [
                        "hukeying85-ux/0fuye#arena/4e1c3d5c-0fuye",
@@ -467,19 +467,33 @@
               ],
     "processed":  [
                       {
-                          "id":  "20261215T053840-2f20",
+                          "id":  "20261216T013122-8eae",
                           "kind":  "comic",
                           "status":  "ok",
                           "summary":  "comic auto -\u003e ok: models-survey exit 0; comic-deploy exit 0; models-install exit 0; models-verify exit 0"
                       },
                       {
-                          "id":  "20261215T054551-d6c4",
+                          "id":  "20261216T013833-5779",
                           "kind":  "deskfix",
                           "status":  "ok",
                           "summary":  "panel up | boot task trigger 1 | launched True | self-heal healthy | branch arena/7de2a812-0fuye"
                       }
                   ],
     "recent":  [
+                   {
+                       "id":  "20261216T013122-8eae",
+                       "kind":  "comic",
+                       "status":  "ok",
+                       "summary":  "comic auto -\u003e ok: models-survey exit 0; comic-deploy exit 0; models-install exit 0; models-verify exit 0",
+                       "finished_at":  "2026-12-21T15:06:59+08:00"
+                   },
+                   {
+                       "id":  "20261216T013833-5779",
+                       "kind":  "deskfix",
+                       "status":  "ok",
+                       "summary":  "panel up | boot task trigger 1 | launched True | self-heal healthy | branch arena/7de2a812-0fuye",
+                       "finished_at":  "2026-12-21T15:09:43+08:00"
+                   },
                    {
                        "id":  "20261215T053840-2f20",
                        "kind":  "comic",
@@ -605,20 +619,6 @@
                        "status":  "fail",
                        "summary":  "video animate -\u003e fail: video animate -\u003e fail: animate failed (exit 1, 1 attempt(s)):     hidden_states = attn_output + hidden_states;                     ~~~~~~~~~~~~^~~~~~~~~~~~~~~; RuntimeError: The size of tensor a (65536) must match the size of tensor b (4096) at non-singleton dimension 1",
                        "finished_at":  "2026-12-14T16:06:58+08:00"
-                   },
-                   {
-                       "id":  "20261214T075224-a004",
-                       "kind":  "comfy",
-                       "status":  "ok",
-                       "summary":  "comfy video4k -\u003e ok: video4k: 151 frames -\u003e 3840x2160, 15649853 bytes, 356 s",
-                       "finished_at":  "2026-12-14T16:15:01+08:00"
-                   },
-                   {
-                       "id":  "20261214T075224-a001",
-                       "kind":  "comfy",
-                       "status":  "ok",
-                       "summary":  "comfy survey -\u003e ok: comfy survey -\u003e ok",
-                       "finished_at":  "2026-12-14T15:57:03+08:00"
                    }
                ]
 }
