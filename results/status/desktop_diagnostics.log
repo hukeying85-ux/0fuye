@@ -1,22 +1,5 @@
-# CGMD hub diagnostics (error: fatal: unable to access '[url-redacted] schannel: next InitializeSecurityContext failed: SEC_E_ILLEGAL_MESSAGE (0x80090326) - This error usually occurs when a fatal SSL/TLS alert is received (e.g. handshake failed). More detail may be available in the Windows System event log.) at 2026-12-21T22:29:29+08:00
+# CGMD hub diagnostics (error: fatal: Cannot prompt because user interactivity has been disabled.) at 2026-12-21T22:32:19+08:00
 --- hub log (tail 120) ---
-2026-12-21 22:09:58 [INFO] task is not pending, idling
-2026-12-21 22:10:23 [INFO] poll start branch=arena/90e5f729-0fuye repo=C:\cgmd\0fuye
-2026-12-21 22:10:25 [WARN] discarding local changes before sync: ?? code/panel/data/
-2026-12-21 22:10:25 [INFO] synced to origin/arena/90e5f729-0fuye
-2026-12-21 22:11:02 [INFO] mailbox worker exit 0
-2026-12-21 22:11:02 [INFO] task idle status=idle
-2026-12-21 22:11:02 [INFO] task is not pending, idling
-2026-12-21 22:11:23 [INFO] poll start branch=arena/90e5f729-0fuye repo=C:\cgmd\0fuye
-2026-12-21 22:11:25 [WARN] discarding local changes before sync: ?? code/panel/data/
-2026-12-21 22:11:25 [INFO] synced to origin/arena/90e5f729-0fuye
-2026-12-21 22:12:12 [INFO] mailbox worker exit 0
-2026-12-21 22:12:12 [INFO] task idle status=idle
-2026-12-21 22:12:12 [INFO] task is not pending, idling
-2026-12-21 22:12:22 [INFO] poll start branch=arena/90e5f729-0fuye repo=C:\cgmd\0fuye
-2026-12-21 22:12:24 [WARN] discarding local changes before sync: ?? code/panel/data/
-2026-12-21 22:12:24 [INFO] synced to origin/arena/90e5f729-0fuye
-2026-12-21 22:12:38 [INFO] self-heal pass finished with exit code 0
 2026-12-21 22:12:38 [INFO] self-heal output (tail):
 CGMD_EXIT_CODE=0 
 2026-12-21 22:13:11 [INFO] mailbox worker exit 0
@@ -120,6 +103,23 @@ CGMD_EXIT_CODE=0
 2026-12-21 22:29:23 [INFO] poll start branch=arena/90e5f729-0fuye repo=C:\cgmd\0fuye
 2026-12-21 22:29:29 [ERROR] unhandled error: fatal: unable to access '[url-redacted] schannel: next InitializeSecurityContext failed: SEC_E_ILLEGAL_MESSAGE (0x80090326) - This error usually occurs when a fatal SSL/TLS alert is received (e.g. handshake failed). More detail may be available in the Windows System event log. | 在 Invoke-Git、C:\cgmd\0fuye\skills\cgmd-hub\runner\Invoke-CgmdPoll.ps1 中: 第 476 行
 在 <ScriptBlock>、C:\cgmd\0fuye\skills\cgmd-hub\runner\Invoke-CgmdPoll.ps1 中: 第 740 行
+2026-12-21 22:29:34 [WARN] diagnostics publish failed: fatal: Cannot prompt because user interactivity has been disabled.
+2026-12-21 22:30:23 [INFO] poll start branch=arena/90e5f729-0fuye repo=C:\cgmd\0fuye
+2026-12-21 22:30:27 [WARN] discarding local changes before sync: ?? code/panel/data/
+2026-12-21 22:30:27 [INFO] synced to origin/arena/90e5f729-0fuye
+2026-12-21 22:30:59 [INFO] mailbox worker exit 0
+2026-12-21 22:31:00 [INFO] task idle status=idle
+2026-12-21 22:31:00 [INFO] task is not pending, idling
+2026-12-21 22:31:22 [INFO] poll start branch=arena/90e5f729-0fuye repo=C:\cgmd\0fuye
+2026-12-21 22:31:24 [WARN] discarding local changes before sync: ?? code/panel/data/
+2026-12-21 22:31:24 [INFO] synced to origin/arena/90e5f729-0fuye
+2026-12-21 22:32:14 [INFO] mailbox worker exit 0
+2026-12-21 22:32:14 [INFO] task idle status=idle
+2026-12-21 22:32:14 [INFO] task is not pending, idling
+2026-12-21 22:32:19 [ERROR] unhandled error: fatal: Cannot prompt because user interactivity has been disabled. | 在 Invoke-Git、C:\cgmd\0fuye\skills\cgmd-hub\runner\Invoke-CgmdPoll.ps1 中: 第 476 行
+在 Publish-Results、C:\cgmd\0fuye\skills\cgmd-hub\runner\Invoke-CgmdPoll.ps1 中: 第 566 行
+在 Publish-Heartbeat、C:\cgmd\0fuye\skills\cgmd-hub\runner\Invoke-CgmdPoll.ps1 中: 第 690 行
+在 <ScriptBlock>、C:\cgmd\0fuye\skills\cgmd-hub\runner\Invoke-CgmdPoll.ps1 中: 第 1012 行
 --- last smoke output (tail 120) ---
 CGMD_EXIT_CODE=0 
 --- last selfcheck output (tail 120) ---
@@ -133,13 +133,11 @@ $False��1 �� 0��
  
 CGMD_EXIT_CODE=7 
 --- last mailbox call output (tail 120) ---
-mailbox process pid=11304 started=2026-12-21T22:27:35
+mailbox process pid=9364 started=2026-12-21T22:31:25
 
 
 CGMD_MAILBOX_EXIT=0
 --- mailbox worker log (tail 60) ---
-2026-12-21 21:24:32 [INFO] mailbox: 0 queued, running at most 1
-2026-12-21 21:25:33 [INFO] mailbox: 0 queued, running at most 1
 2026-12-21 21:26:45 [INFO] mailbox: 0 queued, running at most 1
 2026-12-21 21:28:32 [INFO] mailbox: 0 queued, running at most 1
 2026-12-21 21:29:30 [INFO] mailbox: 0 queued, running at most 1
@@ -198,3 +196,5 @@ CGMD_MAILBOX_EXIT=0
 2026-12-21 22:25:32 [INFO] mailbox: 0 queued, running at most 1
 2026-12-21 22:26:32 [INFO] mailbox: 0 queued, running at most 1
 2026-12-21 22:27:41 [INFO] mailbox: 0 queued, running at most 1
+2026-12-21 22:30:34 [INFO] mailbox: 0 queued, running at most 1
+2026-12-21 22:31:31 [INFO] mailbox: 0 queued, running at most 1
