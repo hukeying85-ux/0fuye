@@ -1,32 +1,32 @@
 {
     "schema":  "cgmd.desk.healack.v1",
-    "id":  "heal-20261215T082306",
+    "id":  "heal-20261217T085242",
     "request_schema":  "cgmd.desk.heal.v1",
-    "healed_at":  "2026-12-15T16:23:33+08:00",
+    "healed_at":  "2026-12-21T14:49:45+08:00",
     "host":  "DESKTOP-IEUDGS5",
     "branch":  "arena/4e1c3d5c-0fuye",
-    "head":  "44acc07ea",
+    "head":  "bc97e36b8",
     "status":  "ok",
-    "summary":  "7 check(s), 0 repaired, 0 still broken",
+    "summary":  "8 check(s), 3 repaired, 0 still broken",
     "trigger":  "heal-request",
     "checks":  [
                    {
                        "name":  "poll-task",
-                       "status":  "ok",
-                       "detail":  "Ready, last run 0.1 min ago (result 0)",
-                       "seconds":  1.31
+                       "status":  "repaired",
+                       "detail":  "last run -0.2 min ago (result 0), started now",
+                       "seconds":  1.38
                    },
                    {
                        "name":  "watchdog-task",
                        "status":  "ok",
                        "detail":  "present, state Ready",
-                       "seconds":  0.78
+                       "seconds":  0.79
                    },
                    {
                        "name":  "poll-lock",
                        "status":  "ok",
-                       "detail":  "holder pid 12728 alive=True, age 0.1 min",
-                       "seconds":  0.09
+                       "detail":  "holder pid 22096 alive=True, age 0.2 min",
+                       "seconds":  0.05
                    },
                    {
                        "name":  "mailbox",
@@ -36,21 +36,27 @@
                    },
                    {
                        "name":  "poll-diagnostics",
-                       "status":  "warn",
-                       "detail":  "worker report age 1,404.1 min | 2026-12-15 16:22:21 [INFO] poll start branch=arena/4e1c3d5c-0fuye repo=C:\\cgmd\\0fuye | 2026-12-15 16:22:24 [WARN] discarding local changes before sync: ?? code/panel/data/ | 2026-12-15 16:22:24 [INFO] synced to origin/arena/4e1c3d5c-0fuye | 2026-12-15 16:22:24 [INFO] mailbox worker exit  | 2026-12-15 16:22:24 [INFO] task idle status=idle | 2026-12-15 16:22:24 [INFO] task is not pending, idling | 2026-12-15 16:23:22 [INFO] poll start branch=arena/4e1c3d5c-0fuye repo=C:\\cgmd\\0fuye | 2026-12-15 16:23:26 [WARN] discarding local changes before sync: ?? code/panel/data/ | 2026-12-15 16:23:26 [INFO] synced to origin/arena/4e1c3d5c-0fuye | 2026-12-15 16:23:26 [INFO] self-heal: a heal request arrived on the branch, answering it now",
-                       "seconds":  0.06
+                       "status":  "ok",
+                       "detail":  "worker report age 32.4 min",
+                       "seconds":  0.05
+                   },
+                   {
+                       "name":  "mailbox-recovery",
+                       "status":  "repaired",
+                       "detail":  "started direct mailbox pid 3216; previous report age 32.4 min",
+                       "seconds":  6.76
                    },
                    {
                        "name":  "power",
-                       "status":  "ok",
-                       "detail":  "checked 31 min ago, AC sleep stays off",
-                       "seconds":  0.01
+                       "status":  "repaired",
+                       "detail":  "standby/hibernate timeouts on AC and DC set to 0 (never); a sleeping desk is a silent desk",
+                       "seconds":  0.19
                    },
                    {
                        "name":  "panel",
                        "status":  "ok",
                        "detail":  "127.0.0.1:18765 answering",
-                       "seconds":  2.65
+                       "seconds":  2.57
                    }
                ]
 }
