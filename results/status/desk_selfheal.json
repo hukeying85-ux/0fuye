@@ -1,9 +1,9 @@
 {
     "schema":  "cgmd.desk.selfheal.v1",
-    "generated_at":  "2026-12-21T16:57:04+08:00",
+    "generated_at":  "2026-12-21T16:57:16+08:00",
     "host":  "DESKTOP-IEUDGS5",
     "branch":  "arena/90e5f729-0fuye",
-    "head":  "1c7b20290",
+    "head":  "25b6a5227",
     "trigger":  "scheduled",
     "status":  "healthy",
     "repaired":  [
@@ -13,8 +13,8 @@
                    {
                        "name":  "poll-task",
                        "status":  "ok",
-                       "detail":  "Ready, last run 0.1 min ago (result 0)",
-                       "seconds":  1.5
+                       "detail":  "Ready, last run 0.3 min ago (result 0)",
+                       "seconds":  1.42
                    },
                    {
                        "name":  "watchdog-task",
@@ -25,7 +25,7 @@
                    {
                        "name":  "poll-lock",
                        "status":  "ok",
-                       "detail":  "holder pid 0 alive=False, age 0.7 min",
+                       "detail":  "holder pid 0 alive=False, age 0.9 min",
                        "seconds":  0.03
                    },
                    {
@@ -37,14 +37,14 @@
                    {
                        "name":  "poll-diagnostics",
                        "status":  "ok",
-                       "detail":  "worker report age 1.4 min",
-                       "seconds":  0.03
+                       "detail":  "worker report age 1.6 min",
+                       "seconds":  0.02
                    },
                    {
                        "name":  "mailbox-recovery",
                        "status":  "ok",
-                       "detail":  "worker report age 1.4 min",
-                       "seconds":  0.21
+                       "detail":  "worker report age 1.6 min",
+                       "seconds":  0.23
                    },
                    {
                        "name":  "power",
@@ -56,8 +56,8 @@
                        "name":  "panel",
                        "status":  "ok",
                        "detail":  "127.0.0.1:18765 answering",
-                       "seconds":  2.58
+                       "seconds":  2.49
                    }
                ],
-    "signature":  "{\"schema\":\"cgmd.desk.selfheal.v1\",\"generated_at\":\"2026-12-21T16:57:04+08:00\",\"host\":\"DESKTOP-IEUDGS5\",\"branch\":\"arena/90e5f729-0fuye\",\"head\":\"1c7b20290\",\"trigger\":\"scheduled\",\"status\":\"healthy\",\"repaired\":[],\"checks\":[{\"name\":\"poll-task\",\"status\":\"ok\",\"detail\":\"Ready, last run 0.1 min ago (result 0)\",\"seconds\":1.5},{\"name\":\"watchdog-task\",\"status\":\"ok\",\"detail\":\"present, state Ready\",\"seconds\":0.77},{\"name\":\"poll-lock\",\"status\":\"ok\",\"detail\":\"holder pid 0 alive=False, age 0.7 min\",\"seconds\":0.03},{\"name\":\"mailbox\",\"status\":\"ok\",\"detail\":\"worker state ran, queued 0\",\"seconds\":0},{\"name\":\"poll-diagnostics\",\"status\":\"ok\",\"detail\":\"worker report age 1.4 min\",\"seconds\":0.03},{\"name\":\"mailbox-recovery\",\"status\":\"ok\",\"detail\":\"worker report age 1.4 min\",\"seconds\":0.21},{\"name\":\"power\",\"status\":\"ok\",\"detail\":\"checked 5 min ago, AC sleep stays off\",\"seconds\":0.01},{\"name\":\"panel\",\"status\":\"ok\",\"detail\":\"127.0.0.1:18765 answering\",\"seconds\":2.58}]}"
+    "signature":  "{\"schema\":\"cgmd.desk.selfheal.v1\",\"generated_at\":\"2026-12-21T16:57:16+08:00\",\"host\":\"DESKTOP-IEUDGS5\",\"branch\":\"arena/90e5f729-0fuye\",\"head\":\"25b6a5227\",\"trigger\":\"scheduled\",\"status\":\"healthy\",\"repaired\":[],\"checks\":[{\"name\":\"poll-task\",\"status\":\"ok\",\"detail\":\"Ready, last run 0.3 min ago (result 0)\",\"seconds\":1.42},{\"name\":\"watchdog-task\",\"status\":\"ok\",\"detail\":\"present, state Ready\",\"seconds\":0.77},{\"name\":\"poll-lock\",\"status\":\"ok\",\"detail\":\"holder pid 0 alive=False, age 0.9 min\",\"seconds\":0.03},{\"name\":\"mailbox\",\"status\":\"ok\",\"detail\":\"worker state ran, queued 0\",\"seconds\":0},{\"name\":\"poll-diagnostics\",\"status\":\"ok\",\"detail\":\"worker report age 1.6 min\",\"seconds\":0.02},{\"name\":\"mailbox-recovery\",\"status\":\"ok\",\"detail\":\"worker report age 1.6 min\",\"seconds\":0.23},{\"name\":\"power\",\"status\":\"ok\",\"detail\":\"checked 5 min ago, AC sleep stays off\",\"seconds\":0.01},{\"name\":\"panel\",\"status\":\"ok\",\"detail\":\"127.0.0.1:18765 answering\",\"seconds\":2.49}]}"
 }
