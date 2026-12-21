@@ -1,0 +1,200 @@
+# CGMD hub diagnostics (error: fatal: Cannot prompt because user interactivity has been disabled.) at 2026-12-21T16:27:34+08:00
+--- hub log (tail 120) ---
+2026-12-21 15:40:22 [WARN] another poll is running, exiting
+2026-12-21 15:41:22 [WARN] breaking a stale poll lock: holder pid 0, alive False, age 3.0 min
+2026-12-21 15:41:22 [WARN] another poll is running, exiting
+2026-12-21 15:42:22 [WARN] breaking a stale poll lock: holder pid 0, alive False, age 4.0 min
+2026-12-21 15:42:22 [WARN] another poll is running, exiting
+2026-12-21 15:43:22 [WARN] breaking a stale poll lock: holder pid 0, alive False, age 5.0 min
+2026-12-21 15:43:22 [WARN] another poll is running, exiting
+2026-12-21 15:44:22 [WARN] breaking a stale poll lock: holder pid 0, alive False, age 6.0 min
+2026-12-21 15:44:22 [WARN] another poll is running, exiting
+2026-12-21 15:45:22 [WARN] breaking a stale poll lock: holder pid 0, alive False, age 7.0 min
+2026-12-21 15:45:22 [WARN] another poll is running, exiting
+2026-12-21 15:46:22 [WARN] breaking a stale poll lock: holder pid 0, alive False, age 8.0 min
+2026-12-21 15:46:22 [WARN] another poll is running, exiting
+2026-12-21 15:47:22 [WARN] breaking a stale poll lock: holder pid 0, alive False, age 9.0 min
+2026-12-21 15:47:22 [WARN] another poll is running, exiting
+2026-12-21 15:48:22 [WARN] breaking a stale poll lock: holder pid 0, alive False, age 10.0 min
+2026-12-21 15:48:22 [WARN] another poll is running, exiting
+2026-12-21 15:49:22 [WARN] breaking a stale poll lock: holder pid 0, alive False, age 11.0 min
+2026-12-21 15:49:22 [WARN] another poll is running, exiting
+2026-12-21 15:50:22 [WARN] breaking a stale poll lock: holder pid 0, alive False, age 12.0 min
+2026-12-21 15:50:22 [WARN] another poll is running, exiting
+2026-12-21 15:51:22 [WARN] breaking a stale poll lock: holder pid 0, alive False, age 13.0 min
+2026-12-21 15:51:22 [WARN] another poll is running, exiting
+2026-12-21 15:52:22 [WARN] breaking a stale poll lock: holder pid 0, alive False, age 14.0 min
+2026-12-21 15:52:22 [WARN] another poll is running, exiting
+2026-12-21 15:52:28 [INFO] mailbox worker exit 0
+2026-12-21 15:52:38 [WARN] mailbox step failed: fatal: Cannot prompt because user interactivity has been disabled.
+2026-12-21 15:52:38 [INFO] task idle status=idle
+2026-12-21 15:52:38 [INFO] task is not pending, idling
+2026-12-21 15:53:22 [INFO] poll start branch=arena/90e5f729-0fuye repo=C:\cgmd\0fuye
+2026-12-21 15:53:24 [WARN] discarding local changes before sync: ?? code/panel/data/
+2026-12-21 15:53:24 [INFO] synced to origin/arena/90e5f729-0fuye
+2026-12-21 15:53:29 [WARN] another poll is running, exiting
+2026-12-21 15:53:33 [INFO] self-heal pass finished with exit code 6
+2026-12-21 15:53:33 [INFO] self-heal output (tail):
+CGMD_EXIT_CODE=6 
+2026-12-21 15:53:36 [ERROR] commit failed: On branch arena/90e5f729-0fuye
+Your branch is up to date with 'origin/arena/90e5f729-0fuye'.
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	code/panel/data/
+
+nothing added to commit but untracked files present (use "git add" to track)
+2026-12-21 15:54:22 [WARN] breaking a stale poll lock: holder pid 0, alive False, age 1.0 min
+2026-12-21 15:54:22 [WARN] another poll is running, exiting
+2026-12-21 15:55:22 [WARN] breaking a stale poll lock: holder pid 0, alive False, age 2.0 min
+2026-12-21 15:55:22 [WARN] another poll is running, exiting
+2026-12-21 15:56:22 [WARN] breaking a stale poll lock: holder pid 0, alive False, age 3.0 min
+2026-12-21 15:56:22 [WARN] another poll is running, exiting
+2026-12-21 15:57:22 [WARN] breaking a stale poll lock: holder pid 0, alive False, age 4.0 min
+2026-12-21 15:57:22 [WARN] another poll is running, exiting
+2026-12-21 15:58:22 [WARN] breaking a stale poll lock: holder pid 0, alive False, age 5.0 min
+2026-12-21 15:58:22 [WARN] another poll is running, exiting
+2026-12-21 15:59:22 [WARN] breaking a stale poll lock: holder pid 0, alive False, age 6.0 min
+2026-12-21 15:59:22 [WARN] another poll is running, exiting
+2026-12-21 16:00:22 [WARN] breaking a stale poll lock: holder pid 0, alive False, age 7.0 min
+2026-12-21 16:00:22 [WARN] another poll is running, exiting
+2026-12-21 16:01:22 [WARN] breaking a stale poll lock: holder pid 0, alive False, age 8.0 min
+2026-12-21 16:01:22 [WARN] another poll is running, exiting
+2026-12-21 16:02:22 [WARN] breaking a stale poll lock: holder pid 0, alive False, age 9.0 min
+2026-12-21 16:02:22 [WARN] another poll is running, exiting
+2026-12-21 16:03:22 [WARN] breaking a stale poll lock: holder pid 0, alive False, age 10.0 min
+2026-12-21 16:03:22 [WARN] another poll is running, exiting
+2026-12-21 16:04:22 [WARN] breaking a stale poll lock: holder pid 0, alive False, age 11.0 min
+2026-12-21 16:04:22 [WARN] another poll is running, exiting
+2026-12-21 16:05:22 [WARN] breaking a stale poll lock: holder pid 0, alive False, age 12.0 min
+2026-12-21 16:05:22 [WARN] another poll is running, exiting
+2026-12-21 16:06:22 [WARN] breaking a stale poll lock: holder pid 0, alive False, age 13.0 min
+2026-12-21 16:06:22 [WARN] another poll is running, exiting
+2026-12-21 16:07:22 [WARN] breaking a stale poll lock: holder pid 0, alive False, age 14.0 min
+2026-12-21 16:07:22 [WARN] another poll is running, exiting
+2026-12-21 16:08:22 [WARN] breaking a stale poll lock: holder pid 0, alive False, age 15.0 min
+2026-12-21 16:08:22 [WARN] another poll is running, exiting
+2026-12-21 16:09:22 [WARN] breaking a stale poll lock: holder pid 0, alive False, age 16.0 min
+2026-12-21 16:09:22 [WARN] another poll is running, exiting
+2026-12-21 16:10:22 [WARN] breaking a stale poll lock: holder pid 0, alive False, age 17.0 min
+2026-12-21 16:10:22 [WARN] another poll is running, exiting
+2026-12-21 16:11:22 [WARN] breaking a stale poll lock: holder pid 0, alive False, age 18.0 min
+2026-12-21 16:11:22 [WARN] another poll is running, exiting
+2026-12-21 16:12:22 [WARN] breaking a stale poll lock: holder pid 0, alive False, age 19.0 min
+2026-12-21 16:12:22 [WARN] another poll is running, exiting
+2026-12-21 16:13:22 [WARN] breaking a stale poll lock: holder pid 0, alive False, age 20.0 min
+2026-12-21 16:13:22 [WARN] another poll is running, exiting
+2026-12-21 16:14:22 [WARN] breaking a stale poll lock: holder pid 0, alive False, age 21.0 min
+2026-12-21 16:14:22 [WARN] another poll is running, exiting
+2026-12-21 16:15:22 [WARN] breaking a stale poll lock: holder pid 0, alive False, age 22.0 min
+2026-12-21 16:15:22 [WARN] another poll is running, exiting
+2026-12-21 16:16:22 [WARN] breaking a stale poll lock: holder pid 0, alive False, age 23.0 min
+2026-12-21 16:16:22 [WARN] another poll is running, exiting
+2026-12-21 16:17:22 [WARN] breaking a stale poll lock: holder pid 0, alive False, age 24.0 min
+2026-12-21 16:17:22 [WARN] another poll is running, exiting
+2026-12-21 16:18:22 [WARN] breaking a stale poll lock: holder pid 0, alive False, age 25.0 min
+2026-12-21 16:18:22 [WARN] another poll is running, exiting
+2026-12-21 16:19:22 [WARN] breaking a stale poll lock: holder pid 0, alive False, age 26.0 min
+2026-12-21 16:19:22 [WARN] another poll is running, exiting
+2026-12-21 16:20:22 [WARN] breaking a stale poll lock: holder pid 0, alive False, age 27.0 min
+2026-12-21 16:20:22 [WARN] another poll is running, exiting
+2026-12-21 16:21:22 [WARN] breaking a stale poll lock: holder pid 0, alive False, age 28.0 min
+2026-12-21 16:21:22 [WARN] another poll is running, exiting
+2026-12-21 16:22:22 [WARN] breaking a stale poll lock: holder pid 0, alive False, age 29.0 min
+2026-12-21 16:22:22 [WARN] another poll is running, exiting
+2026-12-21 16:23:22 [WARN] breaking a stale poll lock: holder pid 0, alive False, age 30.0 min
+2026-12-21 16:23:22 [WARN] another poll is running, exiting
+2026-12-21 16:24:22 [WARN] breaking a stale poll lock: holder pid 0, alive False, age 31.0 min
+2026-12-21 16:24:22 [WARN] another poll is running, exiting
+2026-12-21 16:25:22 [WARN] breaking a stale poll lock: holder pid 0, alive False, age 32.0 min
+2026-12-21 16:25:22 [WARN] another poll is running, exiting
+2026-12-21 16:26:22 [WARN] breaking a stale poll lock: holder pid 0, alive False, age 33.0 min
+2026-12-21 16:26:22 [WARN] another poll is running, exiting
+2026-12-21 16:27:20 [INFO] mailbox worker exit 0
+2026-12-21 16:27:22 [WARN] breaking a stale poll lock: holder pid 0, alive False, age 34.0 min
+2026-12-21 16:27:22 [WARN] another poll is running, exiting
+2026-12-21 16:27:26 [WARN] mailbox step failed: fatal: Cannot prompt because user interactivity has been disabled.
+2026-12-21 16:27:26 [INFO] task idle status=idle
+2026-12-21 16:27:26 [INFO] task is not pending, idling
+2026-12-21 16:27:34 [ERROR] unhandled error: fatal: Cannot prompt because user interactivity has been disabled. | 在 Invoke-Git、C:\cgmd\0fuye\skills\cgmd-hub\runner\Invoke-CgmdPoll.ps1 中: 第 476 行
+在 Publish-Results、C:\cgmd\0fuye\skills\cgmd-hub\runner\Invoke-CgmdPoll.ps1 中: 第 566 行
+在 Publish-Heartbeat、C:\cgmd\0fuye\skills\cgmd-hub\runner\Invoke-CgmdPoll.ps1 中: 第 690 行
+在 <ScriptBlock>、C:\cgmd\0fuye\skills\cgmd-hub\runner\Invoke-CgmdPoll.ps1 中: 第 1012 行
+--- last smoke output (tail 120) ---
+CGMD_EXIT_CODE=0 
+--- last selfcheck output (tail 120) ---
+�޷���ֵ��System.String��ת��Ϊ���͡�System.Management.Automation.SwitchParameter�����������������ܲ���ֵ�����֣����� $True��
+$False��1 �� 0��
+����λ�� C:\cgmd\0fuye\skills\cgmd-hub\runner\Test-CgmdHub.ps1:823 �ַ�: 1
++ $json = $report | ConvertTo-Json -Depth 8
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : MetadataError: (:) [], ArgumentTransformationMetadataException
+    + FullyQualifiedErrorId : RuntimeException
+ 
+CGMD_EXIT_CODE=7 
+--- last mailbox call output (tail 120) ---
+mailbox process pid=7120 started=2026-12-21T15:53:36
+
+
+CGMD_MAILBOX_EXIT=0
+--- mailbox worker log (tail 60) ---
+2026-12-21 15:13:39 [INFO] mailbox: 0 queued, running at most 1
+2026-12-21 15:13:55 [INFO] job kind=ping
+2026-12-21 15:13:55 [INFO] peer hukeying85-ux/0fuye#arena/4e1c3d5c-0fuye [arena/7de2a812-0fuye-jobs] job 20261215T081207-8678 (ping) -> ok: DESKTOP-IEUDGS5 alive, gmx 2025.1, 1 gpu(s)
+2026-12-21 15:14:19 [INFO] job kind=deskfix
+2026-12-21 15:14:52 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/90e5f729-0fuye] job 20261214T113555-g000 (deskfix) -> ok: panel up | boot task trigger 1 | launched True | self-heal healthy | branch arena/90e5f729-0fuye
+2026-12-21 15:18:44 [INFO] mailbox: 0 queued, running at most 1
+2026-12-21 15:19:02 [INFO] job kind=comfy
+2026-12-21 15:19:03 [INFO] peer hukeying85-ux/0fuye#arena/4e1c3d5c-0fuye [arena/90e5f729-0fuye] job 20261214T113555-g001 (comfy) -> ok: comfy embed -> ok: embed: frames-4k.mp4, 8000000..9000000 of 15649853 bytes, more to come
+2026-12-21 15:19:06 [INFO] job kind=comfy
+2026-12-21 15:19:07 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/90e5f729-0fuye] job 20261214T113555-g002 (comfy) -> ok: comfy embed -> ok: embed: frames-4k.mp4, 9000000..10000000 of 15649853 bytes, more to come
+2026-12-21 15:21:30 [INFO] mailbox: 0 queued, running at most 1
+2026-12-21 15:21:34 [INFO] job kind=comfy
+2026-12-21 15:21:35 [INFO] peer hukeying85-ux/0fuye#arena/4e1c3d5c-0fuye [arena/90e5f729-0fuye] job 20261214T113555-g002a (comfy) -> fail: comfy drive_stage -> fail: comfy drive_stage -> fail: ValueError: Google Drive mount is unavailable: I:\我的云端硬盘
+2026-12-21 15:21:38 [INFO] job kind=comfy
+2026-12-21 15:21:39 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/90e5f729-0fuye] job 20261214T113555-g003 (comfy) -> ok: comfy embed -> ok: embed: frames-4k.mp4, 10000000..11000000 of 15649853 bytes, more to come
+2026-12-21 15:22:30 [INFO] mailbox: 0 queued, running at most 1
+2026-12-21 15:22:38 [INFO] job kind=comfy
+2026-12-21 15:22:39 [INFO] peer hukeying85-ux/0fuye#arena/4e1c3d5c-0fuye [arena/90e5f729-0fuye] job 20261214T113555-g004 (comfy) -> ok: comfy embed -> ok: embed: frames-4k.mp4, 11000000..12000000 of 15649853 bytes, more to come
+2026-12-21 15:22:43 [INFO] job kind=comfy
+2026-12-21 15:22:43 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/90e5f729-0fuye] job 20261214T113555-g005 (comfy) -> ok: comfy embed -> ok: embed: frames-4k.mp4, 12000000..13000000 of 15649853 bytes, more to come
+2026-12-21 15:23:30 [INFO] mailbox: 0 queued, running at most 1
+2026-12-21 15:23:38 [INFO] job kind=comic
+2026-12-21 15:23:44 [INFO] peer hukeying85-ux/0fuye#arena/4e1c3d5c-0fuye [arena/7a7d9004-0fuye-jobs] job 20261216T125311-dda2 (comic) -> ok: comic auto -> ok: models-survey exit 0; comic-deploy exit 0; models-install exit 0; models-verify exit 0
+2026-12-21 15:23:52 [INFO] job kind=deskfix
+2026-12-21 15:24:15 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261216T130018-fcfb (deskfix) -> ok: panel up | boot task trigger 1 | launched True | self-heal healthy | branch arena/90e5f729-0fuye
+2026-12-21 15:25:40 [INFO] mailbox: 0 queued, running at most 1
+2026-12-21 15:25:53 [INFO] job kind=comic
+2026-12-21 15:25:58 [INFO] peer hukeying85-ux/0fuye#arena/4e1c3d5c-0fuye [arena/7a7d9004-0fuye-jobs] job 20261216T214126-8f40 (comic) -> ok: comic auto -> ok: models-survey exit 0; comic-deploy exit 0; models-install exit 0; models-verify exit 0
+2026-12-21 15:26:06 [INFO] job kind=deskfix
+2026-12-21 15:26:28 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261216T214836-0c4d (deskfix) -> ok: panel up | boot task trigger 1 | launched True | self-heal healthy | branch arena/90e5f729-0fuye
+2026-12-21 15:27:30 [INFO] mailbox: 0 queued, running at most 1
+2026-12-21 15:27:39 [INFO] job kind=comic
+2026-12-21 15:27:44 [INFO] peer hukeying85-ux/0fuye#arena/4e1c3d5c-0fuye [arena/7a7d9004-0fuye-jobs] job 20261217T015555-5356 (comic) -> ok: comic auto -> ok: models-survey exit 0; comic-deploy exit 0; models-install exit 0; models-verify exit 0
+2026-12-21 15:27:52 [INFO] job kind=deskfix
+2026-12-21 15:28:14 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261217T020304-aba5 (deskfix) -> ok: panel up | boot task trigger 1 | launched True | self-heal healthy | branch arena/90e5f729-0fuye
+2026-12-21 15:29:30 [INFO] mailbox: 0 queued, running at most 1
+2026-12-21 15:29:44 [INFO] job kind=comic
+2026-12-21 15:29:48 [INFO] peer hukeying85-ux/0fuye#arena/4e1c3d5c-0fuye [arena/7a7d9004-0fuye-jobs] job 20261217T082129-3eb8 (comic) -> ok: comic auto -> ok: models-survey exit 0; comic-deploy exit 0; models-install exit 0; models-verify exit 0
+2026-12-21 15:29:57 [INFO] job kind=deskfix
+2026-12-21 15:30:18 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/7a7d9004-0fuye-jobs] job 20261217T082837-e566 (deskfix) -> ok: panel up | boot task trigger 1 | launched True | self-heal healthy | branch arena/90e5f729-0fuye
+2026-12-21 15:31:42 [INFO] mailbox: 0 queued, running at most 1
+2026-12-21 15:31:46 [INFO] job kind=comfy
+2026-12-21 15:31:47 [INFO] peer hukeying85-ux/0fuye#arena/4e1c3d5c-0fuye [arena/90e5f729-0fuye] job 20261214T113555-g006 (comfy) -> ok: comfy embed -> ok: embed: frames-4k.mp4, 13000000..14000000 of 15649853 bytes, more to come
+2026-12-21 15:31:51 [INFO] job kind=comfy
+2026-12-21 15:31:51 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/90e5f729-0fuye] job 20261214T113555-g007 (comfy) -> ok: comfy embed -> ok: embed: frames-4k.mp4, 14000000..15000000 of 15649853 bytes, more to come
+2026-12-21 15:32:30 [INFO] mailbox: 0 queued, running at most 1
+2026-12-21 15:32:34 [INFO] job kind=comfy
+2026-12-21 15:32:35 [INFO] peer hukeying85-ux/0fuye#arena/4e1c3d5c-0fuye [arena/90e5f729-0fuye] job 20261214T113555-g008 (comfy) -> ok: comfy embed -> ok: embed: frames-4k.mp4, 15000000..15649853 of 15649853 bytes
+2026-12-21 15:32:38 [INFO] job kind=krea2
+2026-12-21 15:36:56 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/90e5f729-0fuye] job 20261215T010000-h001 (krea2) -> ok: krea2 experiments -> ok: 1/1 Krea2 experiments generated
+2026-12-21 15:38:41 [INFO] mailbox: 0 queued, running at most 1
+2026-12-21 15:38:50 [INFO] job kind=krea2
+2026-12-21 15:48:03 [INFO] peer hukeying85-ux/0fuye#arena/4e1c3d5c-0fuye [arena/90e5f729-0fuye] job 20261215T010000-h002 (krea2) -> ok: krea2 experiments -> ok: 1/1 Krea2 experiments generated
+2026-12-21 15:48:07 [INFO] job kind=krea2
+2026-12-21 15:52:03 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/90e5f729-0fuye] job 20261215T010000-h003 (krea2) -> ok: krea2 experiments -> ok: 1/1 Krea2 experiments generated
+2026-12-21 15:53:42 [INFO] mailbox: 0 queued, running at most 1
+2026-12-21 15:53:51 [INFO] job kind=krea2
+2026-12-21 15:57:47 [INFO] peer hukeying85-ux/0fuye#arena/4e1c3d5c-0fuye [arena/90e5f729-0fuye] job 20261215T010000-h004 (krea2) -> ok: krea2 experiments -> ok: 1/1 Krea2 experiments generated
+2026-12-21 15:57:50 [INFO] job kind=comfy
+2026-12-21 16:26:55 [INFO] peer hukeying85-ux/0fuye#arena/7ed6241a-0fuye [arena/90e5f729-0fuye] job 20261215T010000-h005 (comfy) -> ok: comfy wan_video -> ok: Wan 2.2 weights incomplete; resumable download
