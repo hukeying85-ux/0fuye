@@ -1,6 +1,6 @@
 {
     "schema":  "cgmd.mailbox.worker.v1",
-    "generated_at":  "2026-12-22T18:50:56+08:00",
+    "generated_at":  "2026-12-22T18:52:40+08:00",
     "host":  "DESKTOP-IEUDGS5",
     "ref":  "hub/mailbox",
     "state":  "ran",
@@ -179,9 +179,6 @@
                      "selftest-20261221T144953":  1
                  },
     "log_tail":  [
-                     "2026-12-22 17:47:32 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-22 17:48:31 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-22 17:49:30 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-22 17:50:30 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-22 17:51:47 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-22 17:53:32 [INFO] mailbox: 0 queued, running at most 1",
@@ -238,10 +235,13 @@
                      "2026-12-22 18:47:54 [INFO] job kind=comic",
                      "2026-12-22 18:47:59 [INFO] peer hukeying85-ux/0fuye#arena/4e1c3d5c-0fuye [arena/7a7d9004-0fuye-jobs] job 20261222T104531-e82e (comic) -\u003e ok: comic auto -\u003e ok: models-survey exit 0; comic-deploy exit 0; models-install exit 0; models-verify exit 0",
                      "2026-12-22 18:49:32 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-22 18:50:30 [INFO] mailbox: 0 queued, running at most 1"
+                     "2026-12-22 18:50:30 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-22 18:51:30 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-22 18:51:41 [INFO] job kind=deskfix",
+                     "2026-12-22 18:52:07 [INFO] peer hukeying85-ux/0fuye#arena/4e1c3d5c-0fuye [arena/7a7d9004-0fuye-jobs] job 20261222T104836-f0c4 (deskfix) -\u003e fail: panel up | boot task trigger 1 | launched False | self-heal repaired | branch arena/90e5f729-0fuye"
                  ],
     "call_tail":  [
-                      "mailbox process starting: 2026-12-22T18:50:24"
+                      "mailbox process starting: 2026-12-22T18:51:24"
                   ],
     "peer_repos":  [
                        "hukeying85-ux/0fuye#arena/4e1c3d5c-0fuye",
@@ -257,8 +257,8 @@
     "peers":  [
                   {
                       "peer":  "hukeying85-ux/0fuye#arena/4e1c3d5c-0fuye",
-                      "status":  "empty",
-                      "ran":  0,
+                      "status":  "ran",
+                      "ran":  1,
                       "note":  "44 branch(es) scanned",
                       "refs":  [
                                    "arena/4e1c3d5c-0fuye",
@@ -469,9 +469,21 @@
     "target_job":  "",
     "target_receipt":  null,
     "processed":  [
-
+                      {
+                          "id":  "20261222T104836-f0c4",
+                          "kind":  "deskfix",
+                          "status":  "fail",
+                          "summary":  "panel up | boot task trigger 1 | launched False | self-heal repaired | branch arena/90e5f729-0fuye"
+                      }
                   ],
     "recent":  [
+                   {
+                       "id":  "20261222T104836-f0c4",
+                       "kind":  "deskfix",
+                       "status":  "fail",
+                       "summary":  "panel up | boot task trigger 1 | launched False | self-heal repaired | branch arena/90e5f729-0fuye",
+                       "finished_at":  "2026-12-22T18:52:07+08:00"
+                   },
                    {
                        "id":  "20261222T104531-e82e",
                        "kind":  "comic",
@@ -604,13 +616,6 @@
                        "status":  "fail",
                        "summary":  "panel up | boot task trigger 1 | launched False | self-heal healthy | branch arena/90e5f729-0fuye",
                        "finished_at":  "2026-12-21T17:11:21+08:00"
-                   },
-                   {
-                       "id":  "20261220T005222-8315",
-                       "kind":  "comic",
-                       "status":  "ok",
-                       "summary":  "comic auto -\u003e ok: models-survey exit 0; comic-deploy exit 0; models-install exit 0; models-verify exit 0",
-                       "finished_at":  "2026-12-21T17:08:54+08:00"
                    }
                ]
 }
