@@ -1,10 +1,10 @@
 {
     "schema":  "cgmd.desk.selfheal.v1",
-    "generated_at":  "2026-12-22T15:07:09+08:00",
+    "generated_at":  "2026-12-22T15:08:34+08:00",
     "host":  "DESKTOP-IEUDGS5",
     "branch":  "arena/90e5f729-0fuye",
-    "head":  "373aab2a7",
-    "trigger":  "scheduled",
+    "head":  "e6b36ccd8",
+    "trigger":  "poll",
     "status":  "healthy",
     "repaired":  [
 
@@ -13,20 +13,20 @@
                    {
                        "name":  "poll-task",
                        "status":  "ok",
-                       "detail":  "Ready, last run 0.9 min ago (result 0)",
-                       "seconds":  1.96
+                       "detail":  "Ready, last run 0.4 min ago (result 0)",
+                       "seconds":  1.84
                    },
                    {
                        "name":  "watchdog-task",
                        "status":  "ok",
                        "detail":  "present, state Ready",
-                       "seconds":  0.78
+                       "seconds":  0.83
                    },
                    {
                        "name":  "poll-lock",
                        "status":  "ok",
-                       "detail":  "holder pid 15956 alive=True, age 0.7 min",
-                       "seconds":  0.08
+                       "detail":  "holder pid 28512 alive=True, age 0.1 min",
+                       "seconds":  0.07
                    },
                    {
                        "name":  "mailbox",
@@ -37,27 +37,15 @@
                    {
                        "name":  "poll-diagnostics",
                        "status":  "ok",
-                       "detail":  "worker report age 1.1 min",
+                       "detail":  "worker report age 0.6 min",
                        "seconds":  0.05
                    },
                    {
                        "name":  "mailbox-recovery",
                        "status":  "ok",
-                       "detail":  "worker report age 1.1 min; direct report published",
-                       "seconds":  4.62
-                   },
-                   {
-                       "name":  "power",
-                       "status":  "ok",
-                       "detail":  "checked 25 min ago, AC sleep stays off",
-                       "seconds":  0.01
-                   },
-                   {
-                       "name":  "panel",
-                       "status":  "ok",
-                       "detail":  "127.0.0.1:18765 answering",
-                       "seconds":  2.57
+                       "detail":  "worker report age 0.6 min; direct report published",
+                       "seconds":  4.6
                    }
                ],
-    "signature":  "{\"schema\":\"cgmd.desk.selfheal.v1\",\"generated_at\":\"2026-12-22T15:07:09+08:00\",\"host\":\"DESKTOP-IEUDGS5\",\"branch\":\"arena/90e5f729-0fuye\",\"head\":\"373aab2a7\",\"trigger\":\"scheduled\",\"status\":\"healthy\",\"repaired\":[],\"checks\":[{\"name\":\"poll-task\",\"status\":\"ok\",\"detail\":\"Ready, last run 0.9 min ago (result 0)\",\"seconds\":1.96},{\"name\":\"watchdog-task\",\"status\":\"ok\",\"detail\":\"present, state Ready\",\"seconds\":0.78},{\"name\":\"poll-lock\",\"status\":\"ok\",\"detail\":\"holder pid 15956 alive=True, age 0.7 min\",\"seconds\":0.08},{\"name\":\"mailbox\",\"status\":\"ok\",\"detail\":\"worker state ran, queued 0\",\"seconds\":0.01},{\"name\":\"poll-diagnostics\",\"status\":\"ok\",\"detail\":\"worker report age 1.1 min\",\"seconds\":0.05},{\"name\":\"mailbox-recovery\",\"status\":\"ok\",\"detail\":\"worker report age 1.1 min; direct report published\",\"seconds\":4.62},{\"name\":\"power\",\"status\":\"ok\",\"detail\":\"checked 25 min ago, AC sleep stays off\",\"seconds\":0.01},{\"name\":\"panel\",\"status\":\"ok\",\"detail\":\"127.0.0.1:18765 answering\",\"seconds\":2.57}]}"
+    "signature":  "{\"schema\":\"cgmd.desk.selfheal.v1\",\"generated_at\":\"2026-12-22T15:08:34+08:00\",\"host\":\"DESKTOP-IEUDGS5\",\"branch\":\"arena/90e5f729-0fuye\",\"head\":\"e6b36ccd8\",\"trigger\":\"poll\",\"status\":\"healthy\",\"repaired\":[],\"checks\":[{\"name\":\"poll-task\",\"status\":\"ok\",\"detail\":\"Ready, last run 0.4 min ago (result 0)\",\"seconds\":1.84},{\"name\":\"watchdog-task\",\"status\":\"ok\",\"detail\":\"present, state Ready\",\"seconds\":0.83},{\"name\":\"poll-lock\",\"status\":\"ok\",\"detail\":\"holder pid 28512 alive=True, age 0.1 min\",\"seconds\":0.07},{\"name\":\"mailbox\",\"status\":\"ok\",\"detail\":\"worker state ran, queued 0\",\"seconds\":0.01},{\"name\":\"poll-diagnostics\",\"status\":\"ok\",\"detail\":\"worker report age 0.6 min\",\"seconds\":0.05},{\"name\":\"mailbox-recovery\",\"status\":\"ok\",\"detail\":\"worker report age 0.6 min; direct report published\",\"seconds\":4.6}]}"
 }
