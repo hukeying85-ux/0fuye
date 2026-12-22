@@ -1,6 +1,6 @@
 {
     "schema":  "cgmd.mailbox.worker.v1",
-    "generated_at":  "2026-12-22T16:06:56+08:00",
+    "generated_at":  "2026-12-22T16:11:57+08:00",
     "host":  "DESKTOP-IEUDGS5",
     "ref":  "hub/mailbox",
     "state":  "ran",
@@ -179,11 +179,6 @@
                      "selftest-20261221T144953":  1
                  },
     "log_tail":  [
-                     "2026-12-22 15:00:29 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-22 15:01:32 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-22 15:02:41 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-22 15:04:31 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-22 15:05:31 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-22 15:06:31 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-22 15:07:30 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-22 15:08:45 [INFO] mailbox: 0 queued, running at most 1",
@@ -238,10 +233,15 @@
                      "2026-12-22 16:03:32 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-22 16:04:33 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-22 16:05:33 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-22 16:06:30 [INFO] mailbox: 0 queued, running at most 1"
+                     "2026-12-22 16:06:30 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-22 16:07:39 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-22 16:08:31 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-22 16:09:32 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-22 16:10:31 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-22 16:11:32 [INFO] mailbox: 0 queued, running at most 1"
                  ],
     "call_tail":  [
-                      "mailbox process starting: 2026-12-22T16:06:25"
+                      "mailbox process starting: 2026-12-22T16:11:26"
                   ],
     "peer_repos":  [
                        "hukeying85-ux/0fuye#arena/4e1c3d5c-0fuye",
