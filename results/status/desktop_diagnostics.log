@@ -1,69 +1,57 @@
-# CGMD hub diagnostics (error: fatal: Cannot prompt because user interactivity has been disabled.) at 2026-12-22T09:38:15+08:00
+# CGMD hub diagnostics (error: fatal: Cannot prompt because user interactivity has been disabled.) at 2026-12-22T10:39:17+08:00
 --- hub log (tail 120) ---
-2026-12-22 09:23:24 [WARN] discarding local changes before sync: ?? code/panel/data/
-2026-12-22 09:23:24 [INFO] synced to origin/arena/90e5f729-0fuye
-2026-12-22 09:23:56 [INFO] mailbox worker exit 0
-2026-12-22 09:23:56 [INFO] task idle status=idle
-2026-12-22 09:23:56 [INFO] task is not pending, idling
-2026-12-22 09:24:23 [INFO] poll start branch=arena/90e5f729-0fuye repo=C:\cgmd\0fuye
-2026-12-22 09:24:24 [WARN] discarding local changes before sync: ?? code/panel/data/
-2026-12-22 09:24:24 [INFO] synced to origin/arena/90e5f729-0fuye
-2026-12-22 09:24:56 [INFO] mailbox worker exit 0
-2026-12-22 09:24:56 [INFO] task idle status=idle
-2026-12-22 09:24:56 [INFO] task is not pending, idling
-2026-12-22 09:25:23 [INFO] poll start branch=arena/90e5f729-0fuye repo=C:\cgmd\0fuye
-2026-12-22 09:25:24 [WARN] discarding local changes before sync: ?? code/panel/data/
-2026-12-22 09:25:24 [INFO] synced to origin/arena/90e5f729-0fuye
-2026-12-22 09:26:08 [INFO] mailbox worker exit 0
-2026-12-22 09:26:08 [INFO] task idle status=idle
-2026-12-22 09:26:08 [INFO] task is not pending, idling
-2026-12-22 09:26:23 [INFO] poll start branch=arena/90e5f729-0fuye repo=C:\cgmd\0fuye
-2026-12-22 09:26:24 [WARN] discarding local changes before sync: ?? code/panel/data/
-2026-12-22 09:26:24 [INFO] synced to origin/arena/90e5f729-0fuye
-2026-12-22 09:26:56 [INFO] mailbox worker exit 0
-2026-12-22 09:26:56 [INFO] task idle status=idle
-2026-12-22 09:26:56 [INFO] task is not pending, idling
-2026-12-22 09:27:23 [INFO] poll start branch=arena/90e5f729-0fuye repo=C:\cgmd\0fuye
-2026-12-22 09:27:24 [WARN] discarding local changes before sync: ?? code/panel/data/
-2026-12-22 09:27:24 [INFO] synced to origin/arena/90e5f729-0fuye
-2026-12-22 09:27:42 [INFO] self-heal pass finished with exit code 0
-2026-12-22 09:27:42 [INFO] self-heal output (tail):
+2026-12-22 10:23:24 [INFO] synced to origin/arena/90e5f729-0fuye
+2026-12-22 10:24:12 [INFO] mailbox worker exit 0
+2026-12-22 10:24:12 [INFO] task idle status=idle
+2026-12-22 10:24:12 [INFO] task is not pending, idling
+2026-12-22 10:24:22 [INFO] poll start branch=arena/90e5f729-0fuye repo=C:\cgmd\0fuye
+2026-12-22 10:24:24 [WARN] discarding local changes before sync: ?? code/panel/data/
+2026-12-22 10:24:24 [INFO] synced to origin/arena/90e5f729-0fuye
+2026-12-22 10:24:57 [INFO] mailbox worker exit 0
+2026-12-22 10:24:57 [INFO] task idle status=idle
+2026-12-22 10:24:57 [INFO] task is not pending, idling
+2026-12-22 10:25:22 [INFO] poll start branch=arena/90e5f729-0fuye repo=C:\cgmd\0fuye
+2026-12-22 10:25:24 [WARN] discarding local changes before sync: ?? code/panel/data/
+2026-12-22 10:25:25 [INFO] synced to origin/arena/90e5f729-0fuye
+2026-12-22 10:25:58 [INFO] mailbox worker exit 0
+2026-12-22 10:25:58 [INFO] task idle status=idle
+2026-12-22 10:25:58 [INFO] task is not pending, idling
+2026-12-22 10:26:22 [INFO] poll start branch=arena/90e5f729-0fuye repo=C:\cgmd\0fuye
+2026-12-22 10:26:24 [WARN] discarding local changes before sync: ?? code/panel/data/
+2026-12-22 10:26:24 [INFO] synced to origin/arena/90e5f729-0fuye
+2026-12-22 10:26:39 [INFO] self-heal pass finished with exit code 0
+2026-12-22 10:26:39 [INFO] self-heal output (tail):
 CGMD_EXIT_CODE=0 
-2026-12-22 09:28:13 [INFO] mailbox worker exit 0
-2026-12-22 09:28:13 [INFO] task idle status=idle
-2026-12-22 09:28:13 [INFO] task is not pending, idling
-2026-12-22 09:28:23 [INFO] poll start branch=arena/90e5f729-0fuye repo=C:\cgmd\0fuye
-2026-12-22 09:28:24 [WARN] discarding local changes before sync: ?? code/panel/data/
-2026-12-22 09:28:24 [INFO] synced to origin/arena/90e5f729-0fuye
-2026-12-22 09:28:56 [INFO] mailbox worker exit 0
-2026-12-22 09:28:56 [INFO] task idle status=idle
-2026-12-22 09:28:56 [INFO] task is not pending, idling
-2026-12-22 09:29:23 [INFO] poll start branch=arena/90e5f729-0fuye repo=C:\cgmd\0fuye
-2026-12-22 09:29:25 [WARN] discarding local changes before sync: ?? code/panel/data/
-2026-12-22 09:29:26 [INFO] synced to origin/arena/90e5f729-0fuye
-2026-12-22 09:30:09 [INFO] mailbox worker exit 0
-2026-12-22 09:30:09 [INFO] task idle status=idle
-2026-12-22 09:30:09 [INFO] task is not pending, idling
-2026-12-22 09:30:23 [INFO] poll start branch=arena/90e5f729-0fuye repo=C:\cgmd\0fuye
-2026-12-22 09:30:24 [WARN] discarding local changes before sync: ?? code/panel/data/
-2026-12-22 09:30:24 [INFO] synced to origin/arena/90e5f729-0fuye
-2026-12-22 09:30:56 [INFO] mailbox worker exit 0
-2026-12-22 09:30:56 [INFO] task idle status=idle
-2026-12-22 09:30:56 [INFO] task is not pending, idling
-2026-12-22 09:31:23 [INFO] poll start branch=arena/90e5f729-0fuye repo=C:\cgmd\0fuye
-2026-12-22 09:31:24 [WARN] discarding local changes before sync: ?? code/panel/data/
-2026-12-22 09:31:25 [INFO] synced to origin/arena/90e5f729-0fuye
-2026-12-22 09:31:56 [INFO] mailbox worker exit 0
-2026-12-22 09:31:56 [INFO] task idle status=idle
-2026-12-22 09:31:56 [INFO] task is not pending, idling
-2026-12-22 09:32:23 [INFO] poll start branch=arena/90e5f729-0fuye repo=C:\cgmd\0fuye
-2026-12-22 09:32:24 [WARN] discarding local changes before sync: ?? code/panel/data/
-2026-12-22 09:32:24 [INFO] synced to origin/arena/90e5f729-0fuye
-2026-12-22 09:32:30 [WARN] another poll is running, exiting
-2026-12-22 09:32:34 [INFO] self-heal pass finished with exit code 6
-2026-12-22 09:32:34 [INFO] self-heal output (tail):
+2026-12-22 10:27:22 [WARN] another poll is running, exiting
+2026-12-22 10:27:26 [INFO] mailbox worker exit 0
+2026-12-22 10:27:26 [INFO] task idle status=idle
+2026-12-22 10:27:26 [INFO] task is not pending, idling
+2026-12-22 10:28:22 [INFO] poll start branch=arena/90e5f729-0fuye repo=C:\cgmd\0fuye
+2026-12-22 10:28:33 [WARN] discarding local changes before sync: ?? code/panel/data/
+2026-12-22 10:28:33 [INFO] synced to origin/arena/90e5f729-0fuye
+2026-12-22 10:29:05 [INFO] mailbox worker exit 0
+2026-12-22 10:29:06 [INFO] task idle status=idle
+2026-12-22 10:29:06 [INFO] task is not pending, idling
+2026-12-22 10:29:22 [INFO] poll start branch=arena/90e5f729-0fuye repo=C:\cgmd\0fuye
+2026-12-22 10:29:24 [WARN] discarding local changes before sync: ?? code/panel/data/
+2026-12-22 10:29:24 [INFO] synced to origin/arena/90e5f729-0fuye
+2026-12-22 10:29:57 [INFO] mailbox worker exit 0
+2026-12-22 10:29:57 [INFO] task idle status=idle
+2026-12-22 10:29:57 [INFO] task is not pending, idling
+2026-12-22 10:30:22 [INFO] poll start branch=arena/90e5f729-0fuye repo=C:\cgmd\0fuye
+2026-12-22 10:30:24 [WARN] discarding local changes before sync: ?? code/panel/data/
+2026-12-22 10:30:24 [INFO] synced to origin/arena/90e5f729-0fuye
+2026-12-22 10:31:12 [INFO] mailbox worker exit 0
+2026-12-22 10:31:12 [INFO] task idle status=idle
+2026-12-22 10:31:12 [INFO] task is not pending, idling
+2026-12-22 10:31:22 [INFO] poll start branch=arena/90e5f729-0fuye repo=C:\cgmd\0fuye
+2026-12-22 10:31:24 [WARN] discarding local changes before sync: ?? code/panel/data/
+2026-12-22 10:31:24 [INFO] synced to origin/arena/90e5f729-0fuye
+2026-12-22 10:31:30 [WARN] another poll is running, exiting
+2026-12-22 10:31:39 [INFO] self-heal pass finished with exit code 6
+2026-12-22 10:31:39 [INFO] self-heal output (tail):
 CGMD_EXIT_CODE=6 
-2026-12-22 09:32:36 [ERROR] commit failed: On branch arena/90e5f729-0fuye
+2026-12-22 10:31:41 [ERROR] commit failed: On branch arena/90e5f729-0fuye
 Your branch is up to date with 'origin/arena/90e5f729-0fuye'.
 
 Untracked files:
@@ -71,41 +59,41 @@ Untracked files:
 	code/panel/data/
 
 nothing added to commit but untracked files present (use "git add" to track)
-2026-12-22 09:33:21 [INFO] mailbox worker exit 0
-2026-12-22 09:33:21 [INFO] task idle status=idle
-2026-12-22 09:33:21 [INFO] task is not pending, idling
-2026-12-22 09:33:22 [INFO] poll start branch=arena/90e5f729-0fuye repo=C:\cgmd\0fuye
-2026-12-22 09:33:24 [WARN] discarding local changes before sync: ?? code/panel/data/
-2026-12-22 09:33:24 [INFO] synced to origin/arena/90e5f729-0fuye
-2026-12-22 09:33:55 [INFO] mailbox worker exit 0
-2026-12-22 09:33:55 [INFO] task idle status=idle
-2026-12-22 09:33:55 [INFO] task is not pending, idling
-2026-12-22 09:34:23 [INFO] poll start branch=arena/90e5f729-0fuye repo=C:\cgmd\0fuye
-2026-12-22 09:34:24 [WARN] discarding local changes before sync: ?? code/panel/data/
-2026-12-22 09:34:24 [INFO] synced to origin/arena/90e5f729-0fuye
-2026-12-22 09:34:56 [INFO] mailbox worker exit 0
-2026-12-22 09:34:57 [INFO] task idle status=idle
-2026-12-22 09:34:57 [INFO] task is not pending, idling
-2026-12-22 09:35:23 [INFO] poll start branch=arena/90e5f729-0fuye repo=C:\cgmd\0fuye
-2026-12-22 09:35:24 [WARN] discarding local changes before sync: ?? code/panel/data/
-2026-12-22 09:35:25 [INFO] synced to origin/arena/90e5f729-0fuye
-2026-12-22 09:35:56 [INFO] mailbox worker exit 0
-2026-12-22 09:35:56 [INFO] task idle status=idle
-2026-12-22 09:35:56 [INFO] task is not pending, idling
-2026-12-22 09:36:23 [INFO] poll start branch=arena/90e5f729-0fuye repo=C:\cgmd\0fuye
-2026-12-22 09:36:24 [WARN] discarding local changes before sync: ?? code/panel/data/
-2026-12-22 09:36:24 [INFO] synced to origin/arena/90e5f729-0fuye
-2026-12-22 09:37:06 [INFO] mailbox worker exit 0
-2026-12-22 09:37:06 [INFO] task idle status=idle
-2026-12-22 09:37:06 [INFO] task is not pending, idling
-2026-12-22 09:37:23 [INFO] poll start branch=arena/90e5f729-0fuye repo=C:\cgmd\0fuye
-2026-12-22 09:37:24 [WARN] discarding local changes before sync: ?? code/panel/data/
-2026-12-22 09:37:24 [INFO] synced to origin/arena/90e5f729-0fuye
-2026-12-22 09:37:30 [WARN] another poll is running, exiting
-2026-12-22 09:37:38 [INFO] self-heal pass finished with exit code 6
-2026-12-22 09:37:38 [INFO] self-heal output (tail):
+2026-12-22 10:32:13 [INFO] mailbox worker exit 0
+2026-12-22 10:32:13 [INFO] task idle status=idle
+2026-12-22 10:32:13 [INFO] task is not pending, idling
+2026-12-22 10:32:22 [INFO] poll start branch=arena/90e5f729-0fuye repo=C:\cgmd\0fuye
+2026-12-22 10:32:24 [WARN] discarding local changes before sync: ?? code/panel/data/
+2026-12-22 10:32:24 [INFO] synced to origin/arena/90e5f729-0fuye
+2026-12-22 10:32:57 [INFO] mailbox worker exit 0
+2026-12-22 10:32:57 [INFO] task idle status=idle
+2026-12-22 10:32:57 [INFO] task is not pending, idling
+2026-12-22 10:33:22 [INFO] poll start branch=arena/90e5f729-0fuye repo=C:\cgmd\0fuye
+2026-12-22 10:33:24 [WARN] discarding local changes before sync: ?? code/panel/data/
+2026-12-22 10:33:24 [INFO] synced to origin/arena/90e5f729-0fuye
+2026-12-22 10:33:56 [INFO] mailbox worker exit 0
+2026-12-22 10:33:57 [INFO] task idle status=idle
+2026-12-22 10:33:57 [INFO] task is not pending, idling
+2026-12-22 10:34:22 [INFO] poll start branch=arena/90e5f729-0fuye repo=C:\cgmd\0fuye
+2026-12-22 10:34:24 [WARN] discarding local changes before sync: ?? code/panel/data/
+2026-12-22 10:34:25 [INFO] synced to origin/arena/90e5f729-0fuye
+2026-12-22 10:35:13 [INFO] mailbox worker exit 0
+2026-12-22 10:35:13 [INFO] task idle status=idle
+2026-12-22 10:35:13 [INFO] task is not pending, idling
+2026-12-22 10:35:22 [INFO] poll start branch=arena/90e5f729-0fuye repo=C:\cgmd\0fuye
+2026-12-22 10:35:24 [WARN] discarding local changes before sync: ?? code/panel/data/
+2026-12-22 10:35:24 [INFO] synced to origin/arena/90e5f729-0fuye
+2026-12-22 10:35:56 [INFO] mailbox worker exit 0
+2026-12-22 10:35:56 [INFO] task idle status=idle
+2026-12-22 10:35:56 [INFO] task is not pending, idling
+2026-12-22 10:36:22 [INFO] poll start branch=arena/90e5f729-0fuye repo=C:\cgmd\0fuye
+2026-12-22 10:36:24 [WARN] discarding local changes before sync: ?? code/panel/data/
+2026-12-22 10:36:24 [INFO] synced to origin/arena/90e5f729-0fuye
+2026-12-22 10:36:31 [WARN] another poll is running, exiting
+2026-12-22 10:36:39 [INFO] self-heal pass finished with exit code 6
+2026-12-22 10:36:39 [INFO] self-heal output (tail):
 CGMD_EXIT_CODE=6 
-2026-12-22 09:37:40 [ERROR] commit failed: On branch arena/90e5f729-0fuye
+2026-12-22 10:36:41 [ERROR] commit failed: On branch arena/90e5f729-0fuye
 Your branch is up to date with 'origin/arena/90e5f729-0fuye'.
 
 Untracked files:
@@ -113,10 +101,22 @@ Untracked files:
 	code/panel/data/
 
 nothing added to commit but untracked files present (use "git add" to track)
-2026-12-22 09:38:11 [INFO] mailbox worker exit 0
-2026-12-22 09:38:11 [INFO] task idle status=idle
-2026-12-22 09:38:11 [INFO] task is not pending, idling
-2026-12-22 09:38:15 [ERROR] unhandled error: fatal: Cannot prompt because user interactivity has been disabled. | 在 Invoke-Git、C:\cgmd\0fuye\skills\cgmd-hub\runner\Invoke-CgmdPoll.ps1 中: 第 476 行
+2026-12-22 10:37:13 [INFO] mailbox worker exit 0
+2026-12-22 10:37:13 [INFO] task idle status=idle
+2026-12-22 10:37:13 [INFO] task is not pending, idling
+2026-12-22 10:37:22 [INFO] poll start branch=arena/90e5f729-0fuye repo=C:\cgmd\0fuye
+2026-12-22 10:37:24 [WARN] discarding local changes before sync: ?? code/panel/data/
+2026-12-22 10:37:24 [INFO] synced to origin/arena/90e5f729-0fuye
+2026-12-22 10:37:57 [INFO] mailbox worker exit 0
+2026-12-22 10:37:57 [INFO] task idle status=idle
+2026-12-22 10:37:57 [INFO] task is not pending, idling
+2026-12-22 10:38:22 [INFO] poll start branch=arena/90e5f729-0fuye repo=C:\cgmd\0fuye
+2026-12-22 10:38:24 [WARN] discarding local changes before sync: ?? code/panel/data/
+2026-12-22 10:38:24 [INFO] synced to origin/arena/90e5f729-0fuye
+2026-12-22 10:39:12 [INFO] mailbox worker exit 0
+2026-12-22 10:39:12 [INFO] task idle status=idle
+2026-12-22 10:39:12 [INFO] task is not pending, idling
+2026-12-22 10:39:17 [ERROR] unhandled error: fatal: Cannot prompt because user interactivity has been disabled. | 在 Invoke-Git、C:\cgmd\0fuye\skills\cgmd-hub\runner\Invoke-CgmdPoll.ps1 中: 第 476 行
 在 Publish-Results、C:\cgmd\0fuye\skills\cgmd-hub\runner\Invoke-CgmdPoll.ps1 中: 第 566 行
 在 Publish-Heartbeat、C:\cgmd\0fuye\skills\cgmd-hub\runner\Invoke-CgmdPoll.ps1 中: 第 690 行
 在 <ScriptBlock>、C:\cgmd\0fuye\skills\cgmd-hub\runner\Invoke-CgmdPoll.ps1 中: 第 1012 行
@@ -133,68 +133,68 @@ $False��1 �� 0��
  
 CGMD_EXIT_CODE=7 
 --- last mailbox call output (tail 120) ---
-mailbox process pid=6536 started=2026-12-22T09:37:40
+mailbox process pid=23148 started=2026-12-22T10:38:25
 
 
 CGMD_MAILBOX_EXIT=0
 --- mailbox worker log (tail 60) ---
-2026-12-22 08:38:30 [INFO] mailbox: 0 queued, running at most 1
-2026-12-22 08:39:29 [INFO] mailbox: 0 queued, running at most 1
-2026-12-22 08:40:29 [INFO] mailbox: 0 queued, running at most 1
-2026-12-22 08:41:29 [INFO] mailbox: 0 queued, running at most 1
-2026-12-22 08:42:40 [INFO] mailbox: 0 queued, running at most 1
-2026-12-22 08:43:29 [INFO] mailbox: 0 queued, running at most 1
-2026-12-22 08:44:28 [INFO] mailbox: 0 queued, running at most 1
-2026-12-22 08:45:28 [INFO] mailbox: 0 queued, running at most 1
-2026-12-22 08:46:30 [INFO] mailbox: 0 queued, running at most 1
-2026-12-22 08:47:38 [INFO] mailbox: 0 queued, running at most 1
-2026-12-22 08:48:28 [INFO] mailbox: 0 queued, running at most 1
-2026-12-22 08:49:30 [INFO] mailbox: 0 queued, running at most 1
-2026-12-22 08:50:29 [INFO] mailbox: 0 queued, running at most 1
-2026-12-22 08:51:29 [INFO] mailbox: 0 queued, running at most 1
-2026-12-22 08:52:43 [INFO] mailbox: 0 queued, running at most 1
-2026-12-22 08:53:28 [INFO] mailbox: 0 queued, running at most 1
-2026-12-22 08:54:30 [INFO] mailbox: 0 queued, running at most 1
-2026-12-22 08:55:30 [INFO] mailbox: 0 queued, running at most 1
-2026-12-22 08:56:28 [INFO] mailbox: 0 queued, running at most 1
-2026-12-22 08:57:41 [INFO] mailbox: 0 queued, running at most 1
-2026-12-22 08:58:28 [INFO] mailbox: 0 queued, running at most 1
-2026-12-22 08:59:30 [INFO] mailbox: 0 queued, running at most 1
-2026-12-22 09:00:28 [INFO] mailbox: 0 queued, running at most 1
-2026-12-22 09:01:30 [INFO] mailbox: 0 queued, running at most 1
-2026-12-22 09:02:36 [INFO] mailbox: 0 queued, running at most 1
-2026-12-22 09:03:28 [INFO] mailbox: 0 queued, running at most 1
-2026-12-22 09:04:30 [INFO] mailbox: 0 queued, running at most 1
-2026-12-22 09:05:30 [INFO] mailbox: 0 queued, running at most 1
-2026-12-22 09:06:30 [INFO] mailbox: 0 queued, running at most 1
-2026-12-22 09:07:40 [INFO] mailbox: 0 queued, running at most 1
-2026-12-22 09:08:29 [INFO] mailbox: 0 queued, running at most 1
-2026-12-22 09:09:30 [INFO] mailbox: 0 queued, running at most 1
-2026-12-22 09:10:30 [INFO] mailbox: 0 queued, running at most 1
-2026-12-22 09:11:28 [INFO] mailbox: 0 queued, running at most 1
-2026-12-22 09:12:36 [INFO] mailbox: 0 queued, running at most 1
-2026-12-22 09:13:30 [INFO] mailbox: 0 queued, running at most 1
-2026-12-22 09:14:30 [INFO] mailbox: 0 queued, running at most 1
-2026-12-22 09:15:30 [INFO] mailbox: 0 queued, running at most 1
-2026-12-22 09:16:30 [INFO] mailbox: 0 queued, running at most 1
-2026-12-22 09:17:37 [INFO] mailbox: 0 queued, running at most 1
-2026-12-22 09:18:29 [INFO] mailbox: 0 queued, running at most 1
-2026-12-22 09:19:30 [INFO] mailbox: 0 queued, running at most 1
-2026-12-22 09:20:30 [INFO] mailbox: 0 queued, running at most 1
-2026-12-22 09:21:30 [INFO] mailbox: 0 queued, running at most 1
-2026-12-22 09:22:42 [INFO] mailbox: 0 queued, running at most 1
-2026-12-22 09:23:30 [INFO] mailbox: 0 queued, running at most 1
-2026-12-22 09:24:30 [INFO] mailbox: 0 queued, running at most 1
-2026-12-22 09:25:30 [INFO] mailbox: 0 queued, running at most 1
-2026-12-22 09:26:30 [INFO] mailbox: 0 queued, running at most 1
-2026-12-22 09:27:47 [INFO] mailbox: 0 queued, running at most 1
-2026-12-22 09:28:30 [INFO] mailbox: 0 queued, running at most 1
-2026-12-22 09:29:31 [INFO] mailbox: 0 queued, running at most 1
-2026-12-22 09:30:30 [INFO] mailbox: 0 queued, running at most 1
-2026-12-22 09:31:30 [INFO] mailbox: 0 queued, running at most 1
-2026-12-22 09:32:41 [INFO] mailbox: 0 queued, running at most 1
-2026-12-22 09:33:29 [INFO] mailbox: 0 queued, running at most 1
-2026-12-22 09:34:30 [INFO] mailbox: 0 queued, running at most 1
 2026-12-22 09:35:30 [INFO] mailbox: 0 queued, running at most 1
 2026-12-22 09:36:30 [INFO] mailbox: 0 queued, running at most 1
 2026-12-22 09:37:45 [INFO] mailbox: 0 queued, running at most 1
+2026-12-22 09:38:31 [INFO] mailbox: 0 queued, running at most 1
+2026-12-22 09:39:30 [INFO] mailbox: 0 queued, running at most 1
+2026-12-22 09:40:30 [INFO] mailbox: 0 queued, running at most 1
+2026-12-22 09:41:30 [INFO] mailbox: 0 queued, running at most 1
+2026-12-22 09:42:30 [INFO] mailbox: 0 queued, running at most 1
+2026-12-22 09:43:45 [INFO] mailbox: 0 queued, running at most 1
+2026-12-22 09:45:31 [INFO] mailbox: 0 queued, running at most 1
+2026-12-22 09:46:30 [INFO] mailbox: 0 queued, running at most 1
+2026-12-22 09:47:29 [INFO] mailbox: 0 queued, running at most 1
+2026-12-22 09:48:45 [INFO] mailbox: 0 queued, running at most 1
+2026-12-22 09:49:30 [INFO] mailbox: 0 queued, running at most 1
+2026-12-22 09:50:31 [INFO] mailbox: 0 queued, running at most 1
+2026-12-22 09:51:29 [INFO] mailbox: 0 queued, running at most 1
+2026-12-22 09:52:29 [INFO] mailbox: 0 queued, running at most 1
+2026-12-22 09:53:46 [INFO] mailbox: 0 queued, running at most 1
+2026-12-22 09:55:32 [INFO] mailbox: 0 queued, running at most 1
+2026-12-22 09:56:31 [INFO] mailbox: 0 queued, running at most 1
+2026-12-22 09:57:30 [INFO] mailbox: 0 queued, running at most 1
+2026-12-22 09:58:30 [INFO] mailbox: 0 queued, running at most 1
+2026-12-22 09:59:47 [INFO] mailbox: 0 queued, running at most 1
+2026-12-22 10:00:30 [INFO] mailbox: 0 queued, running at most 1
+2026-12-22 10:01:32 [INFO] mailbox: 0 queued, running at most 1
+2026-12-22 10:02:30 [INFO] mailbox: 0 queued, running at most 1
+2026-12-22 10:03:32 [INFO] mailbox: 0 queued, running at most 1
+2026-12-22 10:04:45 [INFO] mailbox: 0 queued, running at most 1
+2026-12-22 10:06:30 [INFO] mailbox: 0 queued, running at most 1
+2026-12-22 10:07:29 [INFO] mailbox: 0 queued, running at most 1
+2026-12-22 10:08:31 [INFO] mailbox: 0 queued, running at most 1
+2026-12-22 10:09:30 [INFO] mailbox: 0 queued, running at most 1
+2026-12-22 10:10:45 [INFO] mailbox: 0 queued, running at most 1
+2026-12-22 10:11:30 [INFO] mailbox: 0 queued, running at most 1
+2026-12-22 10:12:30 [INFO] mailbox: 0 queued, running at most 1
+2026-12-22 10:13:30 [INFO] mailbox: 0 queued, running at most 1
+2026-12-22 10:14:31 [INFO] mailbox: 0 queued, running at most 1
+2026-12-22 10:15:31 [INFO] mailbox: 0 queued, running at most 1
+2026-12-22 10:16:44 [INFO] mailbox: 0 queued, running at most 1
+2026-12-22 10:17:30 [INFO] mailbox: 0 queued, running at most 1
+2026-12-22 10:18:30 [INFO] mailbox: 0 queued, running at most 1
+2026-12-22 10:19:31 [INFO] mailbox: 0 queued, running at most 1
+2026-12-22 10:20:31 [INFO] mailbox: 0 queued, running at most 1
+2026-12-22 10:21:44 [INFO] mailbox: 0 queued, running at most 1
+2026-12-22 10:22:31 [INFO] mailbox: 0 queued, running at most 1
+2026-12-22 10:23:31 [INFO] mailbox: 0 queued, running at most 1
+2026-12-22 10:24:31 [INFO] mailbox: 0 queued, running at most 1
+2026-12-22 10:25:32 [INFO] mailbox: 0 queued, running at most 1
+2026-12-22 10:26:45 [INFO] mailbox: 0 queued, running at most 1
+2026-12-22 10:28:40 [INFO] mailbox: 0 queued, running at most 1
+2026-12-22 10:29:31 [INFO] mailbox: 0 queued, running at most 1
+2026-12-22 10:30:30 [INFO] mailbox: 0 queued, running at most 1
+2026-12-22 10:31:47 [INFO] mailbox: 0 queued, running at most 1
+2026-12-22 10:32:31 [INFO] mailbox: 0 queued, running at most 1
+2026-12-22 10:33:31 [INFO] mailbox: 0 queued, running at most 1
+2026-12-22 10:34:31 [INFO] mailbox: 0 queued, running at most 1
+2026-12-22 10:35:30 [INFO] mailbox: 0 queued, running at most 1
+2026-12-22 10:36:47 [INFO] mailbox: 0 queued, running at most 1
+2026-12-22 10:37:30 [INFO] mailbox: 0 queued, running at most 1
+2026-12-22 10:38:31 [INFO] mailbox: 0 queued, running at most 1
