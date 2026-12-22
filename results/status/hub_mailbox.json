@@ -1,6 +1,6 @@
 {
     "schema":  "cgmd.mailbox.worker.v1",
-    "generated_at":  "2026-12-22T11:21:20+08:00",
+    "generated_at":  "2026-12-22T11:23:57+08:00",
     "host":  "DESKTOP-IEUDGS5",
     "ref":  "hub/mailbox",
     "state":  "ran",
@@ -179,8 +179,6 @@
                      "selftest-20261221T144953":  1
                  },
     "log_tail":  [
-                     "2026-12-22 10:20:31 [INFO] mailbox: 0 queued, running at most 1",
-                     "2026-12-22 10:21:44 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-22 10:22:31 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-22 10:23:31 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-22 10:24:31 [INFO] mailbox: 0 queued, running at most 1",
@@ -238,10 +236,12 @@
                      "2026-12-22 11:19:31 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-22 11:20:31 [INFO] mailbox: 0 queued, running at most 1",
                      "2026-12-22 11:20:43 [INFO] job kind=comic",
-                     "2026-12-22 11:20:48 [INFO] peer hukeying85-ux/0fuye#arena/4e1c3d5c-0fuye [arena/7a7d9004-0fuye-jobs] job 20261222T031755-5d2b (comic) -\u003e ok: comic auto -\u003e ok: models-survey exit 0; comic-deploy exit 0; models-install exit 0; models-verify exit 0"
+                     "2026-12-22 11:20:48 [INFO] peer hukeying85-ux/0fuye#arena/4e1c3d5c-0fuye [arena/7a7d9004-0fuye-jobs] job 20261222T031755-5d2b (comic) -\u003e ok: comic auto -\u003e ok: models-survey exit 0; comic-deploy exit 0; models-install exit 0; models-verify exit 0",
+                     "2026-12-22 11:22:40 [INFO] mailbox: 0 queued, running at most 1",
+                     "2026-12-22 11:23:31 [INFO] mailbox: 0 queued, running at most 1"
                  ],
     "call_tail":  [
-                      "mailbox process starting: 2026-12-22T11:20:25"
+                      "mailbox process starting: 2026-12-22T11:23:25"
                   ],
     "peer_repos":  [
                        "hukeying85-ux/0fuye#arena/4e1c3d5c-0fuye",
@@ -257,8 +257,8 @@
     "peers":  [
                   {
                       "peer":  "hukeying85-ux/0fuye#arena/4e1c3d5c-0fuye",
-                      "status":  "ran",
-                      "ran":  1,
+                      "status":  "empty",
+                      "ran":  0,
                       "note":  "44 branch(es) scanned",
                       "refs":  [
                                    "arena/4e1c3d5c-0fuye",
@@ -469,12 +469,7 @@
     "target_job":  "",
     "target_receipt":  null,
     "processed":  [
-                      {
-                          "id":  "20261222T031755-5d2b",
-                          "kind":  "comic",
-                          "status":  "ok",
-                          "summary":  "comic auto -\u003e ok: models-survey exit 0; comic-deploy exit 0; models-install exit 0; models-verify exit 0"
-                      }
+
                   ],
     "recent":  [
                    {
