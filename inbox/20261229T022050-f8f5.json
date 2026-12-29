@@ -1,0 +1,15 @@
+{
+  "args": {
+    "action": "auto",
+    "only": "core",
+    "skip_toonflow": true
+  },
+  "created_at": "2026-12-29T02:20:50+00:00",
+  "from": "runner",
+  "host": "runnervmee2he",
+  "id": "20261229T022050-f8f5",
+  "kind": "comic",
+  "note": "zero-touch auto from hukeying85-ux/0fuye@544e475",
+  "schema": "cgmd.mailbox.request.v1",
+  "timeout_s": 420
+}
